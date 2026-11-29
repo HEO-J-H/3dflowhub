@@ -1,0 +1,79 @@
+{
+  "id": "scaling-lr-1900",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "최적화 및 튜닝",
+  "name": "scaling-lr",
+  "title": "scaling-lr — Gaussian의 크기(스케일링) 변화를 조절하는 학습률 설정",
+  "summary": "Scaling LR(Scaling Learning Rate)은 Gaussian Splatting 학습 시 3D Gaussian의 크기(Scale)가 변하는 속도를 조절하는 핵심 파라미터입니다. 포인트의 크기가 너무 급격하게 변하는 것을 막고 최적의 볼륨을 찾도록 돕습니다.",
+  "when": [
+    "학습 초기 Gaussian 포인트들이 너무 커지거나 작아져서 형태가 무너질 때",
+    "미세한 디테일 영역에서 포인트들이 과도하게 팽창하여 노이즈가 생길 때",
+    "전체적인 볼륨감과 표면 두께를 안정적으로 수렴시키고 싶을 때"
+  ],
+  "steps": [
+    "Gaussian Splatting 학습 설정 파일(또는 GUI 학습 인터페이스)을 엽니다.",
+    "Optimization 패널 또는 Hyperparameters 탭으로 이동합니다.",
+    "Scaling LR 설정 필드(또는 Scaling Learning Rate 섹션)를 찾습니다.",
+    "초기값 대비 적절한 배율 또는 수치(예: 0.005 ~ 0.01 범위)를 입력합니다.",
+    "Viewport의 3D Gaussian 크기 변화를 모니터링하며 학습을 실행합니다."
+  ],
+  "params": [
+    {
+      "name": "scaling lr",
+      "desc": "Gaussian 포인트의 스케일 업데이트 속도를 결정하는 기본 학습률입니다."
+    },
+    {
+      "name": "spatial lr scale",
+      "desc": "전체 장르 크기에 비례하여 공간 관련 학습률을 일괄적으로 조절합니다."
+    },
+    {
+      "name": "percent dense",
+      "desc": "Gaussian의 분할과 복제가 일어나는 밀도 임계값을 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "미세한 나뭇잎 표면 정밀화",
+      "steps": [
+        "Scaling LR 값을 기본값보다 낮게 설정합니다.",
+        "포인트가 과도하게 커져 잎사귀 경계가 뭉개지는 현상을 방지합니다.",
+        "디테일한 볼륨 표현을 확인하며 학습을 완료합니다."
+      ]
+    },
+    {
+      "title": "매끄러운 건축물 외벽 최적화",
+      "steps": [
+        "외벽의 평면 구간에서 포인트 크기가 불균일하게 튀는 것을 막습니다.",
+        "Scaling LR을 안정적으로 유지하여 매끄러운 표면을 얻습니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Scaling LR 값이 너무 큼 → 포인트가 과도하게 부풀어 올라 형태가 깨짐. 값을 낮춰서 재학습합니다.",
+    "Scaling LR 값이 너무 작음 → 볼륨 형성이 너무 느려져 평평하게 나옴. 학습 단계를 늘리거나 값을 소폭 상향합니다."
+  ],
+  "related": [
+    "position lr init",
+    "feature lr",
+    "learning rate schedule",
+    "percent dense"
+  ],
+  "videos": [
+    {
+      "id": "VkIJbpdTujE",
+      "title": "3D Gaussian Splatting! - Computerphile",
+      "author": "Computerphile"
+    },
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20scaling-lr",
+  "grounded": false,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-11-29T01:40:56.643540+00:00"
+}
