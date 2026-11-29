@@ -1,0 +1,91 @@
+{
+  "id": "position-lr-max-cf4c",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "최적화 및 튜닝",
+  "name": "position-lr-max",
+  "title": "position-lr-max — 학습 과정 중 3D Gaussian 위치 학습률의 최대값 설정",
+  "summary": "Position-LR-Max는 Gaussian Splatting 학습 과정에서 3D 포인트의 위치 학습률이 도달할 수 있는 최종(최소) 한계값을 설정하는 파라미터입니다. 학습 후반부에 학습률이 너무 작아져 세밀한 디테일 조정을 놓치는 것을 방지합니다.",
+  "when": [
+    "초기 학습률 감쇠로 인해 미세한 지점의 위치 최적화가 멈출 때",
+    "복잡한 기하학적 구조물 재구성 시 후반부 디테일을 더 선명하게 다듬고 싶을 때",
+    "학습이 진행됨에 따라 포인트가 흩어지거나 수렴이 불안정할 때 최적화 하한선을 두고 싶을 때"
+  ],
+  "steps": [
+    "Gaussian Splatting 학습 설정(Training Configuration) 파일이나 GUI 인터페이스를 엽니다.",
+    "Optimization 패널 또는 Hyperparameters 섹션으로 이동합니다.",
+    "Learning Rate Schedule 설정 영역에서 position-lr-init과 position-lr-max 항목을 찾습니다.",
+    "position-lr-max 입력란에 초기값보다 낮은 최종 학습률 한계값(예: 0.000016 등)을 입력합니다.",
+    "Viewport와 손실(Loss) Graph를 모니터링하며 학습을 실행하여 수렴 상태를 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "position-lr-max",
+      "desc": "위치 학습률이 감소할 때 떨어질 수 있는 최솟값(하한선)을 지정합니다."
+    },
+    {
+      "name": "position-lr-init",
+      "desc": "학습 초기 단계에서의 3D 포인트 위치 학습률 시작값입니다."
+    },
+    {
+      "name": "position-lr-delay-mult",
+      "desc": "위치 학습률 지연 및 감쇠에 적용되는 배율(Multiplier)입니다."
+    },
+    {
+      "name": "position-lr-max-steps",
+      "desc": "위치 학습률 감쇠가 적용될 총 학습 스텝(Step) 수입니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "건축물 외관의 미세한 디테일 보정",
+      "steps": [
+        "건물 모델 학습 중 중반 이후 스플랫 위치가 뭉개지는 현상을 확인합니다.",
+        "Optimization 패널에서 position-lr-max 값을 기본값보다 약간 높게 설정합니다.",
+        "남은 스텝 동안 학습을 계속 진행하여 벽면과 창틀의 경계를 선명하게 만듭니다."
+      ]
+    },
+    {
+      "title": "복잡한 식물 잎사귀 재구성",
+      "steps": [
+        "얇고 겹쳐진 잎사귀 영역에서 포인트 수렴이 일찍 멈추는 문제를 파악합니다.",
+        "Learning Rate Schedule 설정에서 position-lr-max 하한선을 적용합니다.",
+        "최적화 과정에서 잎사귀의 입체감과 공간감이 유지되는지 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "position-lr-max 값을 너무 높게 설정함 → 해결: 포인트가 수렴하지 못하고 떨리거나(Jittering) 튀는 현상이 생기므로 값을 낮춰 재설정합니다.",
+    "초기값(position-lr-init)보다 max 값을 높게 지정함 → 해결: 학습률 감쇠 로직이 정상 작동하지 않으므로 init 값보다 작게 설정합니다."
+  ],
+  "related": [
+    "position lr init",
+    "Learning Rate Schedule",
+    "Camera Optimization",
+    "Feature LR"
+  ],
+  "videos": [
+    {
+      "id": "7M-aICZhKvI",
+      "title": "Indoor Gaussian Splatting Tutorial | 3D Reconstruction with MipMap",
+      "author": "MipMap"
+    },
+    {
+      "id": "tTQlxtpviYc",
+      "title": "3D Gaussian Splatting in VR with LichtFeld Studio",
+      "author": "LichtFeld Studio"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20position-lr-max",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Gaussian Splatting",
+    "Training Configuration",
+    "GUI",
+    "Optimization",
+    "Hyperparameters",
+    "Learning Rate Schedule"
+  ],
+  "at": "2026-11-29T01:31:02.440385+00:00"
+}
