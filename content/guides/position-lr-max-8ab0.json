@@ -1,0 +1,92 @@
+{
+  "id": "position-lr-max-8ab0",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "최적화",
+  "name": "position_lr_max",
+  "title": "position_lr_max — 위치 학습률의 최대 임계값 설정",
+  "summary": "position_lr_max는 Gaussian Splatting 학습 중 3D Gaussian 포인트의 위치(Position) 학습률이 도달할 수 있는 최대 한계값을 설정하여, 학습 후반부 디테일 유지와 수렴 속도를 조절하는 파라미터입니다.",
+  "when": [
+    "학습 후반부에 미세한 디테일이나 구조가 뭉개져 선명하지 않을 때",
+    "초기 위치 학습률(position_lr_init)이 너무 빨리 감소하여 구조가 덜 잡힐 때",
+    "카메라 궤적이 복잡하여 포인트의 공간 이동 반경을 세밀하게 제어해야 할 때"
+  ],
+  "steps": [
+    "Gaussian Splatting 학습 설정 파일(arguments.py 또는 훈련 설정 JSON)을 엽니다.",
+    "Optimization 패널 또는 하이퍼파라미터 설정 구역에서 position_lr_max 항목을 찾습니다.",
+    "씬의 스케일과 오브젝트 크기에 맞춰 적절한 소수점 단위의 값을 입력합니다 (예: 0.000016).",
+    "학습을 시작(Train)하고 TensorBoard 또는 Viewport 창에서 포인트 클라우드의 수렴 상태를 모니터링합니다.",
+    "결과물의 디테일이 부족하면 값을 소폭 상향 조정하고 다시 학습을 진행합니다."
+  ],
+  "params": [
+    {
+      "name": "position_lr_max",
+      "desc": "위치 학습률이 가질 수 있는 최종 한계값으로 세밀한 위치 조정 유지에 영향"
+    },
+    {
+      "name": "position_lr_init",
+      "desc": "학습 초기 단계에서의 위치 학습률 시작값"
+    },
+    {
+      "name": "feature_lr",
+      "desc": "시점에 따른 색상 변화를 결정하는 구면 조화 함수(SH) 계수의 학습률"
+    },
+    {
+      "name": "opacity_lr",
+      "desc": "Gaussian 포인트의 투명도 변화를 제어하는 학습률"
+    },
+    {
+      "name": "scaling_lr",
+      "desc": "Gaussian 포인트의 크기(스케일) 변화를 제어하는 학습률"
+    }
+  ],
+  "examples": [
+    {
+      "title": "건축물 외관 재현 시 디테일 강화",
+      "steps": [
+        "건물 외벽의 창틀과 장식 요소가 흐리게 나올 때 학습 설정 파일을 엽니다.",
+        "position_lr_max 값을 기본값보다 약간 높게 설정하여 후반부 위치 보정을 강화합니다.",
+        "학습을 재실행하여 벽면의 미세한 텍스처와 모서리 형태가 선명해졌는지 확인합니다."
+      ]
+    },
+    {
+      "title": "복잡한 곡면 오브젝트 복원",
+      "steps": [
+        "유기적인 곡면 조형물 촬영본을 학습할 때 포인트가 엉뚱한 위치로 튀는 현상을 관찰합니다.",
+        "position_lr_max 한계값을 낮추어 과도한 위치 이동을 억제합니다.",
+        "표면의 매끄러움이 유지되면서 노이즈가 줄어드는지 Viewport에서 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "값을 너무 높게 설정함 → 포인트가 안정화되지 못하고 튀거나 플로터(Floater) 노이즈가 심해집니다 → position_lr_max 값을 낮추고 다시 학습합니다.",
+    "전체 씬 스케일을 고려하지 않음 → 너무 작거나 큰 값으로 인해 학습이 진행되지 않습니다 → 씬의 정규화(Normalization) 상태를 먼저 확인합니다."
+  ],
+  "related": [
+    "position_lr_init",
+    "feature_lr",
+    "opacity_lr",
+    "scaling_lr"
+  ],
+  "videos": [
+    {
+      "id": "LbL0JIZCoKc",
+      "title": "Learn Gaussian Splatting & Photogrammetry from Clinton Jones (Corridor Crew)",
+      "author": "ActionVFX"
+    },
+    {
+      "id": "7M-aICZhKvI",
+      "title": "Indoor Gaussian Splatting Tutorial | 3D Reconstruction with MipMap",
+      "author": "MipMap"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20position_lr_max",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Gaussian Splatting",
+    "JSON",
+    "Optimization"
+  ],
+  "at": "2026-11-29T03:11:44.240093+00:00"
+}
