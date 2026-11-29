@@ -1,0 +1,97 @@
+{
+  "id": "v-ray-v-ray-instancing-46a3",
+  "tool": "V-Ray",
+  "domain": "3D DCC",
+  "group": "렌더링 설정 및 최적화",
+  "name": "V-Ray Instancing",
+  "title": "V-Ray 인스턴싱 — 메모리 부담을 줄이면서 동일한 오브젝트를 대량으로 복제하는 워크플로우",
+  "summary": "V-Ray Instancing은 수천 개의 3D 오브젝트를 메모리 낭비 없이 가볍게 복제하고 렌더링하는 기술입니다. 단 하나의 원본 메시를 참조하여 씬 전체의 데이터 용량을 줄이고 렌더링 속도를 극대화합니다.",
+  "when": [
+    "숲속의 나무나 잔디처럼 수많은 풀잎과 식물을 씬에 배치할 때",
+    "도시 야경의 건물 창문이나 가로등처럼 반복되는 요소를 대량으로 표현할 때",
+    "볼트, 너트, 자갈 등 디테일한 에셋이 화면을 가득 채워 메모리가 부족할 때"
+  ],
+  "steps": [
+    "3ds Max Viewport에서 복제할 원본 3D 오브젝트를 선택합니다.",
+    "상단 메뉴에서 Create → V-Ray → VRayProxy 또는 V-Ray Scatter(또는 3ds Max 기본 Instance 복제)를 실행합니다.",
+    "Proxy 파일로 저장하거나 산포할 영역(Scatter Host) 표면을 지정합니다.",
+    "V-Ray Asset Editor 또는 Modifier 패널을 엽니다.",
+    "배치할 횟수(Count)와 분포(Distribution) 옵션을 조절하여 간격을 설정합니다.",
+    "V-Ray 렌더러를 실행하여 Viewport에서 메모리 부하 없이 렌더링 결과물을 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Proxy File",
+      "desc": "외부에 저장된 .vrmesh 원본 파일을 불러와 메모리를 절약합니다."
+    },
+    {
+      "name": "Count",
+      "desc": "표면이나 지정된 영역에 복제할 Instance의 총 개수를 설정합니다."
+    },
+    {
+      "name": "Scale Variation",
+      "desc": "인스턴스들의 크기를 무작위로 조절하여 자연스러운 변화를 줍니다."
+    },
+    {
+      "name": "Rotation Variation",
+      "desc": "인스턴스들의 회전 값을 무작위로 틀어 단조로움을 없애고 사실감을 높입니다."
+    },
+    {
+      "name": "Surface",
+      "desc": "Instance가 배치될 기준이 되는 지형이나 오브젝트 표면을 지정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "광활한 들판의 풀밭 만들기",
+      "steps": [
+        "평면(Plane) 오브젝트를 생성하여 지형으로 준비합니다.",
+        "잔디 모델을 V-Ray Proxy로 변환하거나 선택합니다.",
+        "V-Ray Scatter 또는 분산 도구를 이용해 지형 표면에 잔디를 배치합니다.",
+        "Scale Variation을 주어 크기를 다양하게 만들고 렌더링합니다."
+      ]
+    },
+    {
+      "title": "도시 가로등과 인도 블록 배치",
+      "steps": [
+        "도로 라인을 따라 가로등 원본 모델을 가져옵니다.",
+        "Path 혹은 Scatter 기능을 통해 간격을 일정하게 복제합니다.",
+        "Rotation Variation으로 약간의 각도 변화를 주어 자연스럽게 연출합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Copy로 복제하여 메모리가 폭발하는 실수 → Instance 또는 VRayProxy 방식을 사용하여 원본을 공유하도록 수정합니다.",
+    "지형 표면 노말 방향이 뒤집혀 Instance가 땅 밑을 향하는 실수 → 지형 오브젝트의 Reset Transform 수행 후 Normal 수정 및 Flip 진행"
+  ],
+  "related": [
+    "VRayProxy",
+    "V-Ray Scatter",
+    "GPU Instancing",
+    "USD instancing"
+  ],
+  "videos": [
+    {
+      "id": "KPIp34wkrTw",
+      "title": "V-Ray for Houdini: Massive Instancing",
+      "author": "Andrei Izrantcev"
+    },
+    {
+      "id": "k9P9XJ3TgyE",
+      "title": "Houdini and V-Ray - setting up Cryptomatte for instancing",
+      "author": "Hristo Velev"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=V-Ray%20V-Ray%20Instancing",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Max Viewport",
+    "Create",
+    "V-Ray",
+    "VRayProxy",
+    "V-Ray Scatter",
+    "Max"
+  ],
+  "at": "2026-11-29T02:31:18.607820+00:00"
+}
