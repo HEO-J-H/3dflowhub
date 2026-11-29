@@ -1,0 +1,99 @@
+{
+  "id": "unity-wheel-collider-6d0a",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "물리",
+  "name": "Wheel Collider",
+  "title": "휠 콜라이더 — 자동차 바퀴의 서스펜션과 마찰력을 시뮬레이션하기 위한 전용 충돌체 및 컴포넌트",
+  "summary": "Unity의 Wheel Collider는 물리 엔진 기반의 차량 바퀴를 시뮬레이션하여 서스펜션, 타이어 마찰, 조향, 구동력을 정밀하게 구현하는 컴포넌트입니다.",
+  "when": [
+    "자동차, 트럭, 버스 등 휠 기반의 차량 게임 오브젝트를 제작할 때",
+    "지형의 요철에 따라 바퀴가 상하로 부드럽게 움직이는 서스펜션을 구현할 때",
+    "가속, 제동, 코너링 시 타이어가 미끄러지는 물리 현상을 시뮬레이션할 때"
+  ],
+  "steps": [
+    "Hierarchy 창에서 차량의 최상위 루트 오브젝트를 선택하고, Create Empty로 바퀴 전용 자식 오브젝트(예: Wheel_FL)를 4개 생성합니다.",
+    "각 바퀴 오브젝트를 차량 섀시(Chassis)의 실제 바퀴 위치에 정확히 배치합니다.",
+    "Hierarchy 창에서 바퀴 오브젝트를 하나 선택합니다.",
+    "Inspector 패널 하단의 Add Component 버튼을 클릭합니다.",
+    "검색창에 Wheel Collider를 입력하고 선택하여 컴포넌트를 추가합니다.",
+    "Inspector 패널의 Wheel Collider 설정에서 Radius, Suspension Distance 등을 모델 크기에 맞게 조절하고, 시각적 3D 메쉬를 자식으로 연결합니다."
+  ],
+  "params": [
+    {
+      "name": "Mass",
+      "desc": "바퀴의 물리적 질량을 설정하며 차량의 무게 중심과 반응에 영향을 줍니다."
+    },
+    {
+      "name": "Radius",
+      "desc": "바퀴 콜라이더의 반지름을 미터 단위로 지정합니다."
+    },
+    {
+      "name": "Suspension Distance",
+      "desc": "서스펜션이 수직으로 움직일 수 있는 최대 거리를 설정합니다."
+    },
+    {
+      "name": "Force App Point Distance",
+      "desc": "서스펜션 힘이 적용되는 지점의 수직 오프셋을 조절하여 차량 전복 성향을 제어합니다."
+    },
+    {
+      "name": "Suspension Spring",
+      "desc": "서스펜션의 스프링 강도(Spring), 감쇠력(Damper), 목표 위치(Target Position)를 설정합니다."
+    },
+    {
+      "name": "Forward Friction",
+      "desc": "진행 방향에 대한 타이어의 마찰력과 미끄러짐 거동을 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "사륜구동(4WD) 자동차 제작",
+      "steps": [
+        "네 바퀴 모두에 Wheel Collider를 각각 추가하고 위치를 맞춥니다.",
+        "차량 루트 오브젝트에 Rigidbody를 추가하여 무게 중심(Center of Mass)을 낮게 설정합니다.",
+        "Script를 작성해 가속 시 후륜 또는 전륜의 Wheel Collider에 motorTorque 값을 전달합니다."
+      ]
+    },
+    {
+      "title": "바퀴 조향(Steering) 구현",
+      "steps": [
+        "앞바퀴 두 개의 Wheel Collider 컴포넌트를 Script에서 참조합니다.",
+        "사용자의 좌우 입력 값에 따라 steerAngle 변수에 원하는 각도를 할당합니다.",
+        "실제 Viewport의 3D 타이어 메쉬가 Wheel Collider의 월드 포즈(World Pose)를 받아 회전하도록 연동합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "바퀴가 차량을 뚫고 떨어짐 → 차량 루트 오브젝트에 Rigidbody 컴포넌트가 추가되어 있는지 확인하고 질량을 높여줍니다.",
+    "차량이 주행 중 쉽게 뒤집힘 → Inspector 패널에서 Rigidbody의 Center of Mass를 낮추고 Force App Point Distance 값을 조절합니다.",
+    "시각적 3D 바퀴가 콜라이더와 따로 노는 현상 → Wheel Collider의 getWorldPose 메서드를 사용하는 Script를 작성하여 3D 메쉬의 위치와 회전을 동기화해야 합니다."
+  ],
+  "related": [
+    "Rigidbody",
+    "Box Collider",
+    "Mesh Collider",
+    "Character Joint"
+  ],
+  "videos": [
+    {
+      "id": "IlqcaNkjMRY",
+      "title": "Unity3D Wheel Colliders",
+      "author": "Bit Galaxis"
+    },
+    {
+      "id": "9Cdky9Wmus8",
+      "title": "Unity Car Controller With Wheel Collider – Easy Tutorial (2025)",
+      "author": "Solo Game Dev"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Wheel%20Collider",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Hierarchy",
+    "Create Empty",
+    "Wheel",
+    "FL"
+  ],
+  "at": "2026-11-29T01:00:50.612110+00:00"
+}
