@@ -1,0 +1,90 @@
+{
+  "id": "unity-lightweight-render-pipeline-light-baking-c70b",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "라이팅",
+  "name": "Lightweight Render Pipeline Light Baking",
+  "title": "라이트 맵 Baking — URP 환경에서 정적 오브젝트의 간접 조명을 미리 계산하여 텍스처로 굽는 워크플로우",
+  "summary": "Unity의 Lightweight Render Pipeline(LWRP, 현 URP의 전신) 환경에서 라이트와 그림자 정보를 미리 계산하여 텍스처(Lightmap)로 저장함으로써 실시간 연산 부하를 크게 줄여주는 기능입니다.",
+  "when": [
+    "모바일 게임이나 저사양 플랫폼에서 부드러운 간접광과 그림자를 구현할 때",
+    "동적으로 움직이지 않는 배경 오브젝트(건물, 지형 등)의 조명을 미리 구워 성능을 최적화할 때",
+    "실시간 라이트 연산으로 프레임 레이트가 떨어지는 것을 방지하고 싶을 때"
+  ],
+  "steps": [
+    "Hierarchy 창에서 조명을 선택하고 Inspector 패널에서 Light Mode를 Baked 또는 Mixed로 설정합니다.",
+    "간접광을 받을 스태틱(Static) 오브젝트들을 선택하고 Inspector 우측 상단의 Static 체크박스를 켭니다.",
+    "Window 메뉴 → Rendering → Lighting Settings 를 엽니다.",
+    "Lighting 창의 Scene 탭 하단에서 Lightmapping Settings를 확인하고 Baked Global Illumination을 체크합니다.",
+    "Lighting 창 우측 하단의 Generate Lighting 버튼을 눌러 라이트맵 Baking을 실행합니다.",
+    "Viewport에서 라이트맵이 적용된 오브젝트들의 음영과 간접광이 올바르게 나타나는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Baked Global Illumination",
+      "desc": "간접광과 바운스 라이팅을 미리 계산할지 여부를 결정합니다."
+    },
+    {
+      "name": "Lightmap Resolution",
+      "desc": "텍스처 1유닛당 구워지는 픽셀 수로, 높을수록 선명하지만 용량이 커집니다."
+    },
+    {
+      "name": "Lightmap Padding",
+      "desc": "라이트맵 텍셀 간의 간격을 조절하여 빛 샘 현상(Bleeding)을 방지합니다."
+    },
+    {
+      "name": "Indirect Multiplier",
+      "desc": "반사되어 들어오는 간접광의 밝기 강도를 조절합니다."
+    },
+    {
+      "name": "Lightmapping",
+      "desc": "CPU 기반(Progressive CPU) 또는 GPU 기반(Progressive GPU) Baking 백엔드를 선택합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "실내 건축 시각화 배경 조명",
+      "steps": [
+        "방 안의 벽과 바닥 오브젝트에 Static 설정을 활성화합니다.",
+        "천장에 Point Light 또는 Spotlight를 배치하고 Mode를 Baked로 설정합니다.",
+        "Lighting 창에서 Generate Lighting을 실행하여 벽면에 반사되는 은은한 간접광을 생성합니다."
+      ]
+    },
+    {
+      "title": "모바일 게임용 야외 지형 그림자",
+      "steps": [
+        "지형(Terrain)과 큰 바위 오브젝트를 Static으로 지정합니다.",
+        "Directional Light의 Mode를 Baked로 설정하여 고정된 태양 그림자를 만듭니다.",
+        "라이트맵을 구워 모바일 기기에서 실시간 그림자 연산 부하를 없애고 프레임을 확보합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "오브젝트에 Static이 켜져 있지 않음 → Inspector 우측 상단 Static 체크박스를 켜고 다시 굽습니다.",
+    "라이트맵 UV가 겹치거나 왜곡됨 → 3D 모델링 툴에서 2번 채널 UV(Lightmap UV)를 새로 펴서 임포트합니다.",
+    "Baking 결과물에 검은 점이나 빛 샘 현상이 발생함 → Lighting 설정에서 Lightmap Padding 값을 늘려줍니다."
+  ],
+  "related": [
+    "Universal Render Pipeline",
+    "Baked lighting and Lightmapping",
+    "Realtime Global Illumination",
+    "Reflection Probes"
+  ],
+  "videos": [
+    {
+      "id": "XjRNWH8Eazo",
+      "title": "LIGHT BAKING in Unity (URP Version)",
+      "author": "GameDev Blueprint"
+    },
+    {
+      "id": "okYhs6kQ0xw",
+      "title": "Basics of Lightmapping in Unity 2020.1",
+      "author": "UGuruz"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Lightweight%20Render%20Pipeline%20Light%20Baking",
+  "grounded": false,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-11-29T00:50:41.035534+00:00"
+}
