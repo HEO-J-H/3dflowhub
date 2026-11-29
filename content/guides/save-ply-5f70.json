@@ -1,0 +1,90 @@
+{
+  "id": "save-ply-5f70",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "렌더링 및 출력",
+  "name": "save_ply",
+  "title": "save_ply — 학습 완료 후 PLY 파일 자동 저장 설정",
+  "summary": "save_ply는 3D Gaussian Splatting 학습 과정에서 생성된 Gaussian 포인트 데이터와 속성을 표준 .ply 파일로 내보내어 다른 뷰어와 DCC 툴에서 활용할 수 있게 해주는 핵심 명령어입니다.",
+  "when": [
+    "학습이 완료된 Gaussian 모델을 Blender나 Unreal Engine 등 외부 3D 프로그램으로 가져가서 활용하고 싶을 때",
+    "특정 반복 횟수(Iteration)에서 생성된 학습 결과물을 백업하거나 중간 검증용 파일로 저장할 때",
+    "학습이 끝난 후 포인트 클라우드 및 3D Gaussian 데이터 구조를 분석하거나 수정해야 할 때"
+  ],
+  "steps": [
+    "Terminal 또는 Command Prompt에서 3D Gaussian Splatting 학습용 Python 가상 환경을 활성화합니다.",
+    "학습 실행 명령어에 --save_ply 인자를 추가하거나, 설정 파일(config.json)에서 출력 경로 및 저장 옵션을 활성화합니다.",
+    "학습을 진행(train.py 실행)하여 지정된 Iteration 도달 시 출력 디렉토리에 .ply 파일이 생성되도록 유도합니다.",
+    "생성된 output 폴더 내부의 point_cloud/iteration_XXXXX 경로에서 최종 .ply 파일을 확인합니다.",
+    "SIBR 뷰어 또는 .ply 지원 Gaussian Splatting 뷰어를 실행하여 저장된 파일을 불러와 결과를 검증합니다."
+  ],
+  "params": [
+    {
+      "name": "--save_ply",
+      "desc": "학습 완료 또는 중간 단계에서 모델 데이터를 .ply 포맷으로 저장하도록 지정하는 플래그"
+    },
+    {
+      "name": "Iteration",
+      "desc": "지정된 반복 횟수마다 .ply 파일을 자동으로 분기하여 저장하는 주기 설정"
+    },
+    {
+      "name": "Source Path",
+      "desc": "이미지 및 카메라 포즈 데이터가 위치한 입력 소스 디렉토리 경로 지정"
+    },
+    {
+      "name": "Model Path",
+      "desc": "학습된 Gaussian 가중치와 .ply 파일이 최종 저장될 출력 디렉토리 경로"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Blender로 학습 결과물 Export",
+      "steps": [
+        "학습 명령어에 --save_ply 옵션을 포함하여 모델 학습을 완료합니다.",
+        "출력된 point_cloud 디렉토리에서 .ply 파일을 확인합니다.",
+        "Blender의 .ply Import 애드온 또는 Gaussian Import 플러그인을 사용하여 파일을 불러옵니다."
+      ]
+    },
+    {
+      "title": "중간 학습 결과 백업용 .ply 저장",
+      "steps": [
+        "설정 파일에서 지정된 Iteration 주기에 따라 .ply 파일이 자동 저장되도록 설정합니다.",
+        "학습 도중 특정 시점의 iteration 폴더로 이동합니다.",
+        "해당 시점의 point_cloud.ply 파일을 복사하여 별도 백업 폴더에 보관합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "학습 명령어에 --save_ply 인자를 누락함 → 학습 완료 후 .ply 파일이 생성되지 않으므로 명령어를 다시 확인하고 재학습합니다.",
+    "경로(Path) 설정 오류로 인한 저장 실패 → 출력 디렉토리 권한을 확인하고 절대 경로를 사용하여 지정합니다.",
+    "잘못된 Iteration 폴더 참조 → point_cloud 하위의 최신 번호(iteration_30000 등) 폴더 내부에 올바른 .ply 파일이 있는지 확인합니다."
+  ],
+  "related": [
+    "Save Iterations",
+    "Iteration Control",
+    "Gaussian Splatting",
+    "Point Cloud"
+  ],
+  "videos": [
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    },
+    {
+      "id": "U3ipg5pG39k",
+      "title": "3D Gaussian Splatting EASIEST Method (Tutorial)",
+      "author": "Bad Decisions Studio "
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20save_ply",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Terminal",
+    "Command Prompt",
+    "D Gaussian Splatting",
+    "Python"
+  ],
+  "at": "2026-11-29T03:01:10.278529+00:00"
+}

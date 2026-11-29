@@ -1,0 +1,93 @@
+{
+  "id": "v-ray-v-ray-scene-exporter-c45a",
+  "tool": "V-Ray",
+  "domain": "3D DCC",
+  "group": "유틸리티 및 데이터",
+  "name": "V-Ray Scene Exporter",
+  "title": "V-Ray 씬 Export — 씬 데이터를 다른 프로그램이나 파이프라인으로 호환되게 내보내는 기능",
+  "summary": "V-Ray Scene Exporter는 3ds Max 등의 3D 씬 데이터(지오메트리, 재질, 조명, 카메라)를 독립된 .vrscene 파일로 내보내어 다른 씬에서 참조하거나 분산 렌더링에 활용하는 기능입니다.",
+  "when": [
+    "복잡한 지오메트리와 무거운 프록시 데이터를 가볍게 참조하여 Viewport 속도를 유지하고 싶을 때",
+    "대형 건축 시각화 프로젝트에서 씬을 여러 파일로 분할하여 협업할 때",
+    "V-Ray Standalone 또는 네트워크 렌더링 팜으로 씬 데이터를 효율적으로 넘겨야 할 때"
+  ],
+  "steps": [
+    "3ds Max 상단 메뉴 바에서 V-Ray 툴바 또는 Rendering 메뉴를 엽니다.",
+    "Export 서브메뉴에서 V-Ray Scene (.vrscene) Export 옵션을 선택합니다.",
+    "대화상자에서 내보낼 파일 경로와 이름을 지정합니다.",
+    "Export 창(Export Settings)에서 지오메트리, 애니메이션, 재질 등 포함할 데이터를 선택합니다.",
+    "Export 버튼을 눌러 .vrscene 파일 생성을 완료합니다.",
+    "Viewport에서 결과물을 확인하거나 V-Ray Proxy / V-Ray Scene 노드로 불러와 렌더링합니다."
+  ],
+  "params": [
+    {
+      "name": "Geometry",
+      "desc": "씬 내의 메쉬 및 지오메트리 데이터를 파일에 포함합니다."
+    },
+    {
+      "name": "Materials",
+      "desc": "오브젝트에 적용된 V-Ray 재질 정보를 함께 내보냅니다."
+    },
+    {
+      "name": "Lights",
+      "desc": "씬에 배치된 조명과 라이트 설정을 포함합니다."
+    },
+    {
+      "name": "Animations",
+      "desc": "시간에 따른 오브젝트 움직임과 Keyframe 애니메이션 데이터를 내보냅니다."
+    },
+    {
+      "name": "Export Animation Range",
+      "desc": "애니메이션을 내보낼 프레임 구간을 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "무거운 숲 배경을 프록시처럼 참조하기",
+      "steps": [
+        "나무 모델링 씬을 V-Ray Scene 파일로 각각 내보냅니다.",
+        "메인 씬에서 Import 또는 V-Ray Scene 노드를 이용해 .vrscene 파일을 불러옵니다.",
+        "Instance 복제를 통해 가볍게 대규모 숲 배경을 구성하고 렌더링합니다."
+      ]
+    },
+    {
+      "title": "외부 렌더 팜으로 씬 넘기기",
+      "steps": [
+        "작업 중인 전체 씬 설정을 .vrscene 포맷으로 한 번에 내보냅니다.",
+        "텍스처 경로와 에셋이 올바르게 포함되었는지 확인합니다.",
+        "V-Ray Standalone 환경에서 파일을 로드하여 렌더링을 실행합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "텍스처 경로가 유실됨 → Export 전 에셋 Tracking(Asset Tracking)에서 경로가 상대 경로이거나 올바른지 확인합니다.",
+    "애니메이션이 깨짐 → Export 설정에서 애니메이션 체크박스가 활성화되었고 프레임 범위가 올바른지 확인합니다."
+  ],
+  "related": [
+    "V-Ray Scene",
+    "V-Ray Proxy",
+    "V-Ray Frame Buffer",
+    "Asset Tracking"
+  ],
+  "videos": [
+    {
+      "id": "xOBx84PZMpw",
+      "title": "How to find and use the Vray Scene Converter option in 3ds Max",
+      "author": "Jake Denham"
+    },
+    {
+      "id": "xDQaW_DlcKI",
+      "title": "V-Ray for SketchUp tutorial — Populating your scene, pt.1: placing Chaos Cosmos assets",
+      "author": "Chaos V-Ray"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=V-Ray%20V-Ray%20Scene%20Exporter",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Max",
+    "V-Ray",
+    "Rendering"
+  ],
+  "at": "2026-11-29T03:01:00.336998+00:00"
+}

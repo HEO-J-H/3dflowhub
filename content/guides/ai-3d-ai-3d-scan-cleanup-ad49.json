@@ -1,0 +1,88 @@
+{
+  "id": "ai-3d-ai-3d-scan-cleanup-ad49",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "AI 3D 에셋 생성 및 변환",
+  "name": "AI 3D scan cleanup",
+  "title": "AI 3D 스캔 정화 — 3D 스캔 데이터의 구멍, 노이즈, 불필요한 플로팅 지오메트리를 자동으로 수정하고 ",
+  "summary": "AI 3D 스캔 데이터의 노이즈와 구멍 난 메시를 자동으로 정리하여 실무에서 바로 쓸 수 있는 정밀한 3D 모델로 다듬어주는 기능입니다.",
+  "when": [
+    "모바일이나 드론으로 촬영한 실사 스캔 모델에 울퉁불퉁한 노이즈와 구멍이 많을 때",
+    "CAD 데이터나 포토그래메트리 결과물을 게임 엔진에 넣기 위해 가볍고 깨끗하게 정리할 때",
+    "사람이나 유기물 형태의 스캔 데이터 표면을 매끄럽게 다듬고 싶을 때"
+  ],
+  "steps": [
+    "스캔한 3D 모델을 3D DCC 툴(Blender, Pixyz Studio 등)로 불러옵니다.",
+    "Modifier 또는 메뉴에서 Cleanup 또는 Decimate 기능을 선택합니다.",
+    "메시의 구멍을 메우기 위해 Fill Holes 또는 Close Holes 옵션을 활성화합니다.",
+    "불필요한 플로팅 노이즈(떠 있는 작은 조각들)를 제거하기 위해 Separate by Loose Parts 후 삭제합니다.",
+    "Smooth 또는 Remesh 노드를 적용하여 표면을 정돈하고 Viewport에서 결과를 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Fill Holes",
+      "desc": "스캔 데이터의 깨진 구멍이나 빈 공간을 주변 면을 기준으로 자동으로 메워줍니다."
+    },
+    {
+      "name": "Decimate",
+      "desc": "불필요하게 촘촘한 폴리곤 개수를 줄여 모델을 최적화합니다."
+    },
+    {
+      "name": "Smooth",
+      "desc": "스캔 표면의 거친 노이즈와 자글자글한 요철을 부드럽게 정돈합니다."
+    },
+    {
+      "name": "Remove Doubles",
+      "desc": "겹쳐 있거나 중복된 Vertex를 병합하여 구조를 깨끗하게 만듭니다."
+    },
+    {
+      "name": "Recalculate Normals",
+      "desc": "뒤집히거나 잘못 정렬된 법선(Normal) 방향을 바깥쪽으로 일괄 정렬합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "스캔 데이터 구멍 메우기",
+      "steps": [
+        "Edit Mode에서 Alt+Shift+Click으로 끊긴 가장자리를 선택합니다.",
+        "메뉴에서 Mesh -> Holes -> Fill Holes를 실행합니다.",
+        "Inspector 패널에서 채워진 면의 평탄도를 조절합니다."
+      ]
+    },
+    {
+      "title": "표면 노이즈 제거 및 최적화",
+      "steps": [
+        "Modifier List에서 Decimate Modifier를 추가합니다.",
+        "Ratio 값을 조절하여 폴리곤 구조를 가볍게 만듭니다.",
+        "Smooth 브러시로 디테일한 울퉁불퉁함을 정리합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "지나치게 높은 Decimate 적용 → 형태의 디테일과 실루엣이 뭉개짐. Ratio 값을 0.5 이상부터 단계적으로 낮추세요.",
+    "노멀 방향 확인 누락 → 모델 내부가 검게 보이거나 렌더링이 깨짐. Recalculate Normals를 먼저 실행하세요."
+  ],
+  "related": [
+    "AI Hallucination Correction",
+    "Decimate To Target",
+    "Repair Mesh",
+    "Remesh"
+  ],
+  "videos": [
+    {
+      "id": "TK4We86t9mY",
+      "title": "Photogrammetry Scan Cleanup Blender Tutorial for 3D Printing",
+      "author": "Museum Scan"
+    },
+    {
+      "id": "w0zvcqF9CmM",
+      "title": "3D Scan cleanup - How to remove trees (or any other object)",
+      "author": "Kroscloud"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=AI%203D%20AI%203D%20scan%20cleanup",
+  "grounded": false,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-11-29T03:01:04.538914+00:00"
+}

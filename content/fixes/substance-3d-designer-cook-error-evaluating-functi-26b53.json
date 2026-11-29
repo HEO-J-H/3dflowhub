@@ -1,0 +1,37 @@
+{
+  "id": "substance-3d-designer-cook-error-evaluating-functi-26b53",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Designer: [Cook] Error evaluating function in gradient node because color keys are reversed",
+  "title": "Designer: [Cook] Error evaluating function in gradient node because color keys a",
+  "summary": "Substance 3D Designer에서 'Designer: [Cook] Error evaluating function in gradient node because color keys are reversed' 오류는 Gradient 노드 내부에서 컬러 키의 위치 값이 서로 뒤바뀌어 렌더링 계산에 실패할 때 발생합니다.",
+  "causes": [
+    "Gradient 노드 편집기에서 컬러 키(Color Key)의 위치 수치가 겹치거나 순서가 뒤집힌 경우",
+    "그래프나 FX-Map, Pixel Processor 등의 외부 함수(Function)에서 잘못된 위치 값을 동적으로 전달한 경우"
+  ],
+  "steps": [
+    "문제가 발생하는 Gradient 노드를 더블 클릭하여 2D View 또는 Properties 패널을 엽니다.",
+    "Properties 패널에서 Gradient Editor를 확인합니다.",
+    "컬러 키들의 위치(Position 값 또는 Timeline 상의 슬라이더 위치)가 올바른 순서(0.0에서 1.0 사이의 오름차순)로 정렬되어 있는지 확인합니다.",
+    "뒤집혀 있거나 순서가 교차된 컬러 키를 올바른 위치로 드래그하거나 정확한 수치로 다시 입력합니다.",
+    "Graph 상단 툴바의 'Compute New Outputs' 버튼을 눌러 Graph를 강제로 재연산(Re-cook)합니다."
+  ],
+  "check": [
+    "Console 창에 해당 Gradient 노드의 Cook 오류 메시지가 사라지는지 확인합니다.",
+    "2D View에서 그라데이션이 끊김이나 에러 없이 정상적으로 렌더링되는지 확인합니다."
+  ],
+  "prevent": [
+    "Gradient 노드 편집 시 컬러 키를 빠르게 이동하다가 겹치거나 교차하지 않도록 수치 입력창을 함께 활용합니다.",
+    "함수를 통해 컬러 위치를 제어하는 경우, 입력값이 항상 0.0~1.0 범위를 유지하고 순서가 유지되도록 Clamp 노드를 배치합니다."
+  ],
+  "keywords": [
+    "Substance Designer 에러",
+    "Gradient node error",
+    "color keys are reversed",
+    "Cook error evaluating function",
+    "그라데이션 노드 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-11-29T03:01:20+00:00"
+}

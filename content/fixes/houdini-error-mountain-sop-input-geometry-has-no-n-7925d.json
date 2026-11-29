@@ -1,0 +1,37 @@
+{
+  "id": "houdini-error-mountain-sop-input-geometry-has-no-n-7925d",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Mountain sop: Input geometry has no normals to displace along",
+  "title": "Error: Mountain sop: Input geometry has no normals to displace along 오류 해결 방법",
+  "summary": "Houdini에서 Mountain SOP 노드가 지오메트리를 변위(Displace)시킬 때 기준이 되는 법선(Normals) 데이터가 존재하지 않아 발생하는 오류입니다. 입력된 지오메트리에 Normal 속성이 없거나 누락되어 노드가 어느 방향으로 노이즈를 적용할지 계산하지 못할 때 나타납니다.",
+  "causes": [
+    "Mountain SOP 노드 이전 단계의 지오메트리(예: Grid, Box 등)에 Normal 속성이 생성되지 않았거나 삭제됨",
+    "입력 지오메트리가 포인트나 Primitive가 없는 빈(Empty) 상태임",
+    "Point Normal이나 Vertex Normal을 계산하는 과정이 누락됨"
+  ],
+  "steps": [
+    "네트워크 뷰에서 Mountain SOP 노드 이전 단계의 지오메트리 스트림을 확인합니다.",
+    "Mountain SOP 노드 바로 앞에 Normal SOP 노드를 추가합니다.",
+    "Normal SOP 노드의 파라미터 패널에서 Compute Normals 옵션이 켜져 있는지 확인하고, Points 단위로 법선이 생성되도록 설정합니다.",
+    "또는 Mountain SOP 노드 내부 또는 상단 파라미터에서 Normal 속성을 참조하도록 설정이 올바른지 확인합니다."
+  ],
+  "check": [
+    "Viewport에서 지오메트리에 산등성이 같은 노이즈 변위가 정상적으로 적용되는지 확인합니다.",
+    "geometry spreadsheet에서 point 속성에 'N' (Normal) 벡터 데이터가 존재하는지 확인합니다."
+  ],
+  "prevent": [
+    "절차적 모델링 시 기본 도형(Grid, Sphere 등) 생성 직후 Normal SOP을 배치하는 습관을 들입니다.",
+    "Attrib Wrangle 등으로 커스텀 지오메트리를 만들 때는 @N 속성을 수동으로 할당합니다."
+  ],
+  "keywords": [
+    "Houdini Mountain SOP 오류",
+    "Input geometry has no normals",
+    "Mountain 노드 법선 없음",
+    "Houdini 노이즈 오류",
+    "Mountain sop N 속성"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-11-29T03:01:15+00:00"
+}
