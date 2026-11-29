@@ -305,7 +305,8 @@ def job_panel() -> None:
 # st.bar_chart 는 휠 스크롤이 차트 확대로 잡혀 페이지가 안 내려가고, 글자 축이 세로로 눕는다 → 고정형 차트로 통일
 import altair as alt  # noqa: E402
 
-DOMAIN_COLORS = {"3D DCC": "#1f5fbf", "AI 3D": "#7cc4fa", "Game Engine": "#e8423f", "VFX": "#f6a5a5"}
+DOMAIN_COLORS = {"3D DCC": "#1f5fbf", "AI 3D": "#7cc4fa", "Game Engine": "#e8423f", "VFX": "#f6a5a5",
+                 "기초 가이드": "#18181B"}
 
 
 def vbars(wide: pd.DataFrame, y_title: str, height: int = 220, line: pd.Series | None = None,
@@ -640,20 +641,28 @@ with h_trend:
         perf = core._load_json(core.ROOT / "memory" / "performance.json", {})
 
         with st.container(border=True):
-            st.markdown("**최근 14일 수집·방문 추이** <span style='color:#f59e0b'>━ 방문(오른쪽 축)</span>",
+            st.markdown("**최근 14일 콘텐츠·방문 추이** <span style='color:#f59e0b'>━ 방문(오른쪽 축)</span>",
                         unsafe_allow_html=True)
             # 날짜 단위 막대: 시간축(03 AM …)은 의미 없음 → 14일을 빠짐없이 '10/19 (월)' 글자 축으로, 수집 없는 날은 0
             days = pd.date_range(end=pd.Timestamp.now(tz="Asia/Seoul").normalize(), periods=14, freq="D").date
             daily = (df.assign(날짜=df["수집일"].dt.date).groupby(["날짜", "도메인"]).size().unstack(fill_value=0)
                      .reindex(days, fill_value=0))
+            # 기초 가이드도 같은 날짜로 쌓음 — 소식만 세면 '오늘 올린 콘텐츠'(가이드 포함)와 숫자가 안 맞았음 (2026-11-29)
+            try:
+                import guides as _g
+                gd = pd.Series([pd.Timestamp(x["at"]).tz_convert("Asia/Seoul").date() for x in _g.load_all() if x.get("at")])
+                daily["기초 가이드"] = gd.value_counts().reindex(days, fill_value=0).values
+            except Exception:  # noqa: BLE001
+                pass
             daily.index = [f"{d:%m/%d}({'월화수목금토일'[d.weekday()]})" for d in days]
             visits_by_day = (perf.get("pages") or {}).get("daily") or {}
             # 사이트 열기 전 날짜는 0 이 아니라 '없음'(선 끊김) — 첫 방문이 있던 날부터 그림
             first = min((k for k, v in visits_by_day.items() if v), default="")
             visits = pd.Series({lbl: (visits_by_day.get(str(d), 0) if str(d) >= first else None)
                                 for lbl, d in zip(daily.index, days)}, dtype="float") if visits_by_day else None
-            vbars(daily, "수집 글", line=visits, line_title="방문")
-            st.caption(f"수집 14일 합계 {int(daily.values.sum())}건 · 하루 평균 {daily.values.sum() / 14:.1f}건"
+            vbars(daily, "올린 콘텐츠", line=visits, line_title="방문")
+            _ng = int(daily["기초 가이드"].sum()) if "기초 가이드" in daily else 0
+            st.caption(f"14일 합계 {int(daily.values.sum())}건(소식 {int(daily.values.sum()) - _ng} · 기초 가이드 {_ng}) · 하루 평균 {daily.values.sum() / 14:.1f}건"
                        + (f" · 방문 14일 합계 {int(visits.sum(skipna=True))}회" if visits is not None
                           else " · 날짜별 방문은 다음 방문 통계 수집(3시간마다) 후 함께 표시됩니다"))
         with h_detail:

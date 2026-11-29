@@ -774,6 +774,8 @@ def _record_purpose(day: str) -> None:
     who = "?"
     for fr in inspect.stack()[2:12]:
         mod = Path(fr.filename).stem
+        if mod.startswith(("test_", "conftest")):  # 테스트 실행은 실제 사용이 아님 — 기록하지 않음
+            return
         if mod != "core":
             who = f"{mod}.{fr.function}"
             break
