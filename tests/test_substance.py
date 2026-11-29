@@ -45,3 +45,20 @@ def test_missing_target(tmp_path, monkeypatch):
     assert agents.missing_target("docs/gpu-worker.md 에 VRAM 내용 보완") == []
     assert agents.missing_target("docs/new-guide.md 문서를 새로 작성") == []
     assert agents.missing_target("로딩 속도 개선") == []
+
+
+FAKE_FEATURE = '''diff --git a/backend/app/main.py b/backend/app/main.py
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -62,7 +62,7 @@
+-        "features": ["heightmap", "pbr", "glb", "obj", "fbx", "help-search"],
++        "features": ["heightmap", "pbr", "glb", "obj", "fbx", "help-search", "web-pbr-optimized"],
++        {
++            "id": "web_pbr_opt",
++            "available": False,
++        },
+'''
+
+
+def test_feature_name_stuffing_is_rejected():
+    assert any("기능 변화 없음" in x for x in agents.substance_problems(FAKE_FEATURE))

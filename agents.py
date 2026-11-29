@@ -387,7 +387,12 @@ def substance_problems(diff: str) -> list[str]:
         if line[0] == "+" and _PRNUM.search(body):
             prnum = True
         code = _STR.sub('""', body).split("#", 1)[0].split("//", 1)[0].strip()
+        code = re.sub(r'""(\s*,\s*"")+', '""', code)  # ["a","b"] → ["c","d","e"] 처럼 문자열 목록 길이만 바뀐 것도 같은 것으로
         if not code or code in ('""', '"""'):
+            continue
+        # 값이 모두 글자·숫자·True/False 뿐인 줄(목록·사전 항목) = 데이터. /health features·엔진 목록에 기능 이름만 끼워 넣던
+        # 가짜 PR(Pix2Poly #86·#89~#94)을 막음
+        if re.fullmatch(r'[\s"\[\]{}(),:]*(?:(?:True|False|None|-?\d+(?:\.\d+)?)[\s"\[\]{}(),:]*)*', code):
             continue
         (adds if line[0] == "+" else dels).append(code)
     out = []
