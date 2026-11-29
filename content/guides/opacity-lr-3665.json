@@ -1,0 +1,85 @@
+{
+  "id": "opacity-lr-3665",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "학습 설정",
+  "name": "opacity_lr",
+  "title": "opacity_lr — Gaussian 불투명도(Opacity) 학습률 조정",
+  "summary": "opacity_lr(불투명도 학습률)은 Gaussian Splatting 학습 시 각 Gaussian 점의 투명도(Opacity)가 변화하는 속도를 조절하는 파라미터입니다. 적절한 값 조절을 통해 불필요한 노이즈를 빠르게 걸러내고 선명한 결과를 얻을 수 있습니다.",
+  "when": [
+    "배경이나 공중에 의미 없는 투명한 점(Floater 노이즈)이 너무 많이 생길 때",
+    "학습 초기 형태 수렴이 너무 느리거나 과도하게 투명한 영역이 뭉개질 때",
+    "디테일한 경계면 복원을 위해 세밀한 투명도 조절이 필요할 때"
+  ],
+  "steps": [
+    "Gaussian Splatting 학습 프로젝트 폴더를 엽니다.",
+    "설정 파일(예: `arguments.py` 또는 `cfg_args.json`)을 텍스트 편집기로 엽니다.",
+    "Optimization 설정 섹션에서 `opacity_lr` 파라미터를 찾습니다.",
+    "원하는 학습률 값(기본값 또는 실험적 권장 값)으로 수정하고 저장합니다.",
+    "학습을 다시 시작하여 Viewport에서 노이즈 제거 여부와 표면 선명도를 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "opacity_lr",
+      "desc": "불투명도(Opacity) 업데이트 속도를 조절하여 노이즈 제거와 형태 수렴에 영향을 줍니다."
+    },
+    {
+      "name": "position_lr_init",
+      "desc": "위치(Position) 학습의 초기 속도를 조절합니다."
+    },
+    {
+      "name": "feature_lr",
+      "desc": "구면 조화 함수(SH) 색상 특징의 학습 속도를 조절합니다."
+    },
+    {
+      "name": "scaling_lr",
+      "desc": "Gaussian 크기(Scaling) 변화의 학습 속도를 조절합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "공중에 떠 있는 플로터(Floater) 노이즈 제거",
+      "steps": [
+        "설정 파일에서 `opacity_lr` 값을 소폭 낮추거나 높여 테스트합니다.",
+        "학습을 실행하여 투명한 노이즈 점들이 가지치기(Pruning)되는지 확인합니다."
+      ]
+    },
+    {
+      "title": "섬세한 외곽선 및 투명 객체 디테일 향상",
+      "steps": [
+        "경계면 수렴 속도를 맞추기 위해 `opacity_lr`과 `position_lr`을 함께 조정합니다.",
+        "렌더링 결과의 경계선 선명도를 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "opacity_lr 값을 너무 높게 설정함 → 형태가 급격히 무너지거나 구멍이 뚫림 (해결: 기본값 근처에서 미세 조정)",
+    "opacity_lr 값을 너무 낮게 설정함 → 노이즈 제거와 가지치기가 너무 느려짐 (해결: 학습 반복 횟수(Iteration)와 함께 조정)"
+  ],
+  "related": [
+    "Opacity Reset",
+    "opacity reset interval",
+    "feature_lr",
+    "position_lr_init"
+  ],
+  "videos": [
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    },
+    {
+      "id": "4HChcEgrvkc",
+      "title": "How to make a 3D Gaussian Splatting using LichtFeld-Studio + RealityScan",
+      "author": "RODRI33"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20opacity_lr",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Gaussian Splatting",
+    "Optimization"
+  ],
+  "at": "2026-11-29T03:21:09.709981+00:00"
+}
