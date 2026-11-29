@@ -1,0 +1,96 @@
+{
+  "id": "v-ray-v-ray-skin-dcd3",
+  "tool": "V-Ray",
+  "domain": "3D DCC",
+  "group": "재질 및 텍스처",
+  "name": "V-Ray Skin",
+  "title": "V-Ray Skin — 인체 피부의 서브서브스 산란(SSS)과 투명도를 자연스럽게 표현하기 위한 인물 피부 ",
+  "summary": "V-Ray Skin은 인체의 피부나 대리석처럼 반투명한 재질 내부로 빛이 침투해 산란하는 효과를 정밀하게 표현하는 전용 셰이더입니다. 사실적인 인물 렌더링에서 플라스틱 같은 느낌을 없애고 생동감을 부여합니다.",
+  "when": [
+    "클로즈업 샷에서 실감 나는 인물 피부 표현이 필요할 때",
+    "밀도가 높고 은은하게 빛이 투과하는 대리석 조각상을 렌더링할 때",
+    "우유나 왁스처럼 반투명한 유기적 물질을 구현할 때"
+  ],
+  "steps": [
+    "Material Editor (Hotkey M)를 엽니다.",
+    "새로운 재질 슬롯을 선택하고 Material / Map Browser에서 V-Ray 카테고리의 VRaySkinMtl을 선택합니다.",
+    "Mesh 오브젝트를 선택하고 생성한 VRaySkinMtl을 적용(Assign Material to Selection)합니다.",
+    "Parameters 패널에서 Overall Color와 Subsurface Color 값을 조절하여 기본 피부 톤을 맞춥니다.",
+    "Scatter Radius 값을 조절하여 빛이 피부 내부로 침투하는 깊이와 범위를 설정합니다.",
+    "Viewport에서 테스트 렌더링(V-Ray Frame Buffer)을 실행하여 빛의 산란 정도를 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Overall Color",
+      "desc": "피부 재질 전체의 기본 색상과 반사 톤을 결정합니다."
+    },
+    {
+      "name": "Subsurface Color",
+      "desc": "빛이 내부로 스며들 때 나타나는 내부 산란의 핵심 색상을 지정합니다."
+    },
+    {
+      "name": "Scatter Radius",
+      "desc": "빛이 표면 아래에서 퍼져나가는 거리(반경)를 밀리미터 단위로 조절합니다."
+    },
+    {
+      "name": "Specular",
+      "desc": "피부 표면의 유분이나 땀에 의한 하이라이트 반사 광을 제어합니다."
+    },
+    {
+      "name": "Reflection",
+      "desc": "피부 표면의 전체적인 반사 강도와 거칠기를 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "실감 나는 인물 얼굴 렌더링",
+      "steps": [
+        "두개골 모델링에 VRaySkinMtl을 적용합니다.",
+        "Subsurface Color에 따뜻한 붉은빛 계열을 입력해 혈관 비침 효과를 줍니다.",
+        "Scatter Radius를 낮게 설정하여 코나 귓바퀴 끝부분의 은은한 투과광을 연출합니다."
+      ]
+    },
+    {
+      "title": "투명한 대리석 조각상 표현",
+      "steps": [
+        "조각상 모델에 VRaySkinMtl을 할당합니다.",
+        "Overall Color에 석재 텍스처 맵을 연결합니다.",
+        "Scatter Radius 값을 넓게 주어 빛이 대리석 내부로 깊게 파고드는 느낌을 냅니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Scatter Radius 값이 너무 클 경우 → 빛이 지나치게 퍼져 안개처럼 뿌옇게 보이므로 값을 낮추고 디테일을 살립니다.",
+    "실제 스케일 단위가 맞지 않는 경우 → 씬의 크기(Unit Setup)가 밀리미터 단위가 아니면 산란 효과가 왜곡되므로 씬 단위를 확인합니다."
+  ],
+  "related": [
+    "VRayMtl",
+    "VRayFastSSS2",
+    "VRayDisplacementMod",
+    "VRayNormalMap"
+  ],
+  "videos": [
+    {
+      "id": "TaQ-7OEBjuk",
+      "title": "V-Ray | How to make REALISTIC HUMAN SKIN | ALSurface, FastSSS2, Subsurface Scattering & Translucency",
+      "author": "Jonas Noell"
+    },
+    {
+      "id": "2wgX3WiNleY",
+      "title": "How to Skin Shader in V-Ray for Cinema 4d",
+      "author": "MographPlus"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=V-Ray%20V-Ray%20Skin",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Material Editor",
+    "Hotkey M",
+    "Material",
+    "Map Browser",
+    "V-Ray",
+    "VRaySkinMtl"
+  ],
+  "at": "2026-11-29T00:31:49.067191+00:00"
+}
