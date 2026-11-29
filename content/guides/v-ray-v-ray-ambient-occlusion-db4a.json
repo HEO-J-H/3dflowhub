@@ -1,0 +1,96 @@
+{
+  "id": "v-ray-v-ray-ambient-occlusion-db4a",
+  "tool": "V-Ray",
+  "domain": "3D DCC",
+  "group": "조명 및 환경",
+  "name": "V-Ray Ambient Occlusion",
+  "title": "V-Ray 앰비언트 오클루전 — 물체 간의 접촉면 음영을 강조하여 입체감을 높이는 설정",
+  "summary": "V-Ray Ambient Occlusion(AO)은 물체의 틈새나 맞닿는 면에 은은한 어둠을 더해 3D 렌더링의 입체감과 깊이감을 자연스럽게 살려주는 렌더링 효과입니다. 복잡한 모델링 수정 없이도 디테일을 극대화할 수 있습니다.",
+  "when": [
+    "건축 인테리어 렌더링에서 벽면과 가구 사이의 접촉면을 뚜렷하게 표현하고 싶을 때",
+    "캐릭터나 하드서페이스 모델의 미세한 홈과 틈새 그림자를 강조하고 싶을 때",
+    "텍스처나 라이팅만으로는 부족한 입체감과 공간감을 빠르게 보완하고 싶을 때"
+  ],
+  "steps": [
+    "3ds Max 상단 메뉴 바에서 Rendering → Render Setup을 엽니다.",
+    "Renderer 탭을 V-Ray로 설정하고, Render Elements 탭으로 이동합니다.",
+    "Add 버튼을 클릭하고 목록에서 VRayExtraTex를 선택해 추가합니다.",
+    "VRayExtraTex 속성창의 Texmap 슬롯을 클릭하고 V-Ray 맵 목록에서 VRayDirt를 선택합니다.",
+    "Render Setup의 Parameters 또는 VRayDirt 옵션에서 Radius와 Occlusion 값을 조절합니다.",
+    "렌더링을 실행하여 Viewport에서 AO 맵이 정상적으로 적용되었는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Radius",
+      "desc": "그림자가 퍼져나가는 거리와 범위를 결정합니다."
+    },
+    {
+      "name": "Color (Dark)",
+      "desc": "틈새에 생기는 그림자의 색상을 설정합니다 (기본값 검은색)."
+    },
+    {
+      "name": "Color (Bright)",
+      "desc": "노출된 면의 밝은 영역 색상을 설정합니다."
+    },
+    {
+      "name": "Subdivs",
+      "desc": "AO 맵의 품질과 노이즈 수준을 결정합니다 (값이 높을수록 깨끗함)."
+    },
+    {
+      "name": "Distribution",
+      "desc": "그림자가 꺾이는 형태와 수렴 방식을 조절합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "건축 실내 몰딩 및 걸레받이 디테일 강화",
+      "steps": [
+        "VRayDirt 맵을 생성하여 벽과 바닥이 만나는 코너 영역에 적용합니다.",
+        "Radius 값을 작게 설정하여 좁은 틈새에만 미세한 그림자가 생기도록 맞춥니다.",
+        "Render Elements에 추가하여 Photoshop Compositing 시 Multiply 모드로 합성합니다."
+      ]
+    },
+    {
+      "title": "기계 부품 및 하드서페이스 틈새 표현",
+      "steps": [
+        "메탈 재질 위에 VRayDirt를 오클루전 Mask로 활용합니다.",
+        "Color (Dark)에 어두운 철판 색상을, Bright에 밝은 금속 색상을 지정합니다.",
+        "패스 렌더링을 통해 이음새 부분의 때가 낀 듯한 효과를 연출합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Radius 값이 너무 클 때 → 그림자가 너무 넓게 퍼져 흑백 얼룩처럼 보입니다. 값을 줄여 좁은 틈새에만 적용되도록 수정하세요.",
+    "Subdivs 값이 너무 낮을 때 → 렌더링 결과물에 지글거리는 노이즈가 발생합니다. Subdivs 값을 높이거나 DMC Sampler 설정을 조정하세요."
+  ],
+  "related": [
+    "VRayExtraTex",
+    "VRayDirt",
+    "Global Illumination",
+    "V-Ray Frame Buffer"
+  ],
+  "videos": [
+    {
+      "id": "M12jpVkd88o",
+      "title": "Combine diffuse and ambient occlusion in V-Ray",
+      "author": "EDUCK Design Tutorials"
+    },
+    {
+      "id": "-wDcjf_56ro",
+      "title": "Tutorial V-Ray para SketchUp | Ambient Occlusion",
+      "author": "Iscar Software de Arquitectura S.L"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=V-Ray%20V-Ray%20Ambient%20Occlusion",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Max",
+    "Rendering",
+    "Render Setup",
+    "Renderer",
+    "V-Ray",
+    "Render Elements"
+  ],
+  "at": "2026-11-29T02:11:13.355008+00:00"
+}
