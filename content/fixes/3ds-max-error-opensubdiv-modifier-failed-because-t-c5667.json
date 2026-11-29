@@ -1,0 +1,40 @@
+{
+  "id": "3ds-max-error-opensubdiv-modifier-failed-because-t-c5667",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "Error: OpenSubdiv modifier failed because topology contains non-quad faces",
+  "title": "Error: OpenSubdiv modifier failed because topology contains non-quad faces 오류 해결",
+  "summary": "3ds Max에서 OpenSubdiv Modifier를 적용할 때, 메시 Topology에 사각형(Quad)이 아닌 면(Triangles, N-gons 등)이 포함되어 있어서 계산에 실패할 때 발생하는 오류 메시지입니다. OpenSubdiv는 기본적으로 사각형 기반의 부드러운 분할 알고리즘을 사용하므로 비사각형 면을 처리하지 못합니다.",
+  "causes": [
+    "Editable Poly 편집 과정에서 삼각형(Triangle)이나 5각형 이상의 N-gon 면이 생성된 경우",
+    "Boolean 연산이나 ProBoolean 작업 후 비정상적인 폴리곤 구조가 남은 경우",
+    "CAD 데이터(STEP, IGES 등)를 임포트하면서 삼각형 위주로 메시가 생성된 경우"
+  ],
+  "steps": [
+    "오류가 발생하는 객체를 선택하고 Command Panel에서 Modify 탭으로 이동합니다.",
+    "Modifier List에서 OpenSubdiv Modifier 바로 아래의 Edit Poly 또는 Editable Poly 레벨로 이동합니다.",
+    "Polygon 서브오브젝트(Hotkey 4)를 활성화합니다.",
+    "Selection 롤아웃의 By Vertex를 해제하고, Selection > Select By > Polygon Count에서 'Num Sides'를 'Not Equal to 4'로 설정하여 비사각형 면을 찾습니다.",
+    "선택된 삼각형이나 N-gon 면들을 Cut 도구(Edit Geometry > Cut)나 Retopology를 사용하여 사각형(Quad) 구조로 정리합니다.",
+    "문제가 되는 부분을 직접 지우고 Bridge나 Target Weld를 사용하여 사각형 폴리곤으로 다시 만듭니다.",
+    "다시 OpenSubdiv Modifier를 켜서 오류가 사라졌는지 확인합니다."
+  ],
+  "check": [
+    "Viewport에서 OpenSubdiv Modifier가 활성화된 상태로 메시가 깨짐 없이 부드럽게 세분화되는지 확인합니다.",
+    "Modifier 스택에서 경고 아이콘이나 오류 메시지가 사라졌는지 확인합니다."
+  ],
+  "prevent": [
+    "모델링 초기 단계부터 사각형(Quad-based) Topology를 유지하며 작업합니다.",
+    "Boolean 연산 후에는 반드시 Edit Poly 레벨에서 남은 삼각형과 N-gons을 정리하는 습관을 들입니다."
+  ],
+  "keywords": [
+    "OpenSubdiv 오류",
+    "non-quad faces 3ds Max",
+    "오픈섭디브 사각형 면",
+    "지오메트리 Topology 오류",
+    "Mesh contains non-quad faces"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-11-29T00:00:50+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "unreal-engine-loganimation-warning-root-motion-is--29a11",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogAnimation: Warning: Root motion is enabled on skeletal mesh but no root bone found",
+  "title": "LogAnimation: Warning: Root motion is enabled on skeletal mesh but no root bone ",
+  "summary": "LogAnimation: Warning: Root motion is enabled on skeletal mesh but no root bone found는 스켈레탈 메시 애셋에 Root Motion이 켜져 있으나 최상위 루트 본(Root Bone)을 찾을 수 없을 때 발생하는 Unreal Engine 경고 메시지입니다.",
+  "causes": [
+    "3D 툴(Blender, Maya 등)에서 익스포트할 때 루트 본(Root)이 누락되었거나 이름이 잘못 지정된 경우",
+    "애니메이션 시퀀스 설정에서 Root Motion이 활성화되어 있으나 스켈레톤 구조에 최상위 루트 본이 없는 경우",
+    "FBX Import 과정에서 Root 본이 자동으로 생성되지 않거나 기존 본 구조가 변형된 경우"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 발생하는 Skeletal Mesh 애셋을 더블 클릭하여 Skeleton Editor를 엽니다.",
+    "Skeleton Tree 패널에서 최상위에 독립된 루트 본(Root 또는 유사한 최상위 본)이 존재하는지 확인합니다.",
+    "3D 제작 툴(Blender 등)로 돌아가서 캐릭터 메시와 애니메이션 계층 구조 최상단에 올바른 루트 본(Root)을 추가합니다.",
+    "FBX 익스포트 시 본 계층 구조(Hierarchy)가 올바르게 포함되도록 설정하고 다시 익스포트합니다.",
+    "Unreal Engine에서 기존 애셋을 Reimport하거나 새로 임포트하여 수정된 본 구조를 반영합니다.",
+    "Animation Sequence 에디터의 Details 패널에서 Root Motion이 필요한 경우가 아니라면 Enable Root Motion 옵션을 끕니다."
+  ],
+  "check": [
+    "Output Log에서 해당 Warning 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Animation Sequence 재생 시 Root Motion이 올바르게 적용되거나 경고 없이 정상 작동하는지 확인합니다."
+  ],
+  "prevent": [
+    "3D 툴에서 캐릭터 릭(Rig)을 제작할 때 항상 표준 루트 본(Root Bone)을 최상단에 배치합니다.",
+    "FBX 익스포트/Import 시 본 구조와 애니메이션 세팅 규칙을 팀 내에서 통일합니다."
+  ],
+  "keywords": [
+    "Root motion is enabled on skeletal mesh",
+    "no root bone found",
+    "루트 본 경고",
+    "Unreal 루트모션 오류",
+    "스켈레탈 메시 루트 본"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-11-29T00:00:54+00:00"
+}
