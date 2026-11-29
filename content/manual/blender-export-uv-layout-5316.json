@@ -1,0 +1,103 @@
+{
+  "id": "blender-export-uv-layout-5316",
+  "guide_id": "blender-export-uv-layout-5316",
+  "tool": "Blender",
+  "name": "Export UV Layout",
+  "title": "UV 레이아웃 이미지로 내보내기",
+  "overview": "Blender의 Export UV Layout은 Edit Mode에서 펼쳐진 UV 아일랜드와 맵 데이터를 이미지 파일(PNG, SVG 등)로 내보내는 기능입니다. Substance Painter나 Photoshop 등 외부 2D 텍스처링 툴에서 페인팅 가이드라인으로 활용할 수 있도록 픽셀 구조와 와이어프레임을 2D 이미지로 렌더링합니다.",
+  "access": "UV Editor 창 내부의 메뉴 바에서 UV → Export UV Layout을 선택합니다.",
+  "options": [
+    {
+      "name": "Image Size",
+      "value": "Min: 64, Max: 32768, Default: 1024",
+      "effect": "내보낼 이미지의 Resolution(픽셀 크기)를 결정합니다. 가로와 세로 Resolution를 각각 설정할 수 있습니다.",
+      "tip": "실무에서는 보통 2048x2048 또는 4096x4096 고해상도로 설정하여 텍스처 Baking 및 페인팅 시 계단 현상을 방지합니다."
+    },
+    {
+      "name": "All UVs",
+      "value": "Default: 체크 해제",
+      "effect": "체크하면 현재 메쉬에 존재하는 모든 UV 레이어와 아일랜드를 내보냅니다. 체크 해제 시 활성화된(Selected) 페이스의 UV만 내보냅니다.",
+      "tip": "부분적인 UV 수정 작업이 아니라 전체 모델링의 텍스처 가이드를 뽑을 때는 켜두는 것이 안전합니다."
+    },
+    {
+      "name": "Format",
+      "value": "PNG, SVG, EPS",
+      "effect": "내보낼 파일의 형식을 지정합니다. PNG는 래스터 비트맵, SVG와 EPS는 벡터 형식입니다.",
+      "tip": "Photoshop 등 일반적인 2D 페인팅은 PNG를 사용하고, 일러스트레이터나 무손실 스케일링이 필요할 때는 SVG를 선택합니다."
+    },
+    {
+      "name": "Fill Opacity",
+      "value": "Min: 0.0, Max: 1.0, Default: 0.0",
+      "effect": "UV 페이스 내부의 채우기 불투명도를 설정합니다. 0이면 투명 배경에 와이어프레임만 출력됩니다.",
+      "tip": "배경 영역을 구별하기 쉽게 하려면 0.1~0.2 정도의 낮은 투명도로 면을 채우는 것이 가독성에 좋습니다."
+    },
+    {
+      "name": "Wire Opacity",
+      "value": "Min: 0.0, Max: 1.0, Default: 1.0",
+      "effect": "UV 엣지(와이어프레임) 선의 불투명도를 조절합니다.",
+      "tip": "배경 불투명도를 높이거나 할 때 선이 묻히지 않도록 기본값 1.0을 유지하는 경우가 많습니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Raster (PNG) Export",
+      "desc": "픽셀 기반의 비트맵 이미지로 내보내며, 지정한 Image Size Resolution에 직접 고정됩니다."
+    },
+    {
+      "name": "Vector (SVG/EPS) Export",
+      "desc": "벡터 형식으로 내보내며, 외부 그래픽 프로그램에서 화질 저하 없이 무한정 확대·축소할 수 있습니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "외부 2D 텍스처 페인팅을 위한 기본 레이아웃 추출",
+      "steps": [
+        "메인 Viewport에서 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "A 키를 눌러 모든 UV Vertex를 선택합니다.",
+        "UV Editor 상단 메뉴에서 UV → Export UV Layout을 클릭합니다.",
+        "파일 형식은 PNG, Image Size는 2048 x 2048로 설정한 뒤 Export UV Layout을 실행합니다.",
+        "저장된 이미지를 Photoshop이나 2D 페인팅 프로그램의 최상단 레이어로 불러와 가이드로 사용합니다."
+      ]
+    },
+    {
+      "title": "선택된 파츠만 따로 추출하여 수정하기",
+      "steps": [
+        "Edit Mode에서 L 키를 사용하여 특정 UV 아일랜드 또는 페이스들만 선택합니다.",
+        "UV Editor 메뉴에서 UV → Export UV Layout을 엽니다.",
+        "옵션 패널에서 All UVs 체크박스를 해제합니다.",
+        "원하는 파일명을 지정하고 Export를 완료합니다."
+      ]
+    },
+    {
+      "title": "벡터 기반 고해상도 가이드라인 제작",
+      "steps": [
+        "Edit Mode에서 대상 오브젝트의 UV를 전체 선택합니다.",
+        "UV 메뉴에서 Export UV Layout을 실행합니다.",
+        "Format을 SVG로 변경하고 원하는 경로에 저장합니다.",
+        "Adobe Illustrator나 Vector Editor로 열어 Resolution 손실 없는 텍스처 가이드를 확인합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "초고해상도(8192px 이상)로 Image Size를 설정하면 Export 과정에서 일시적으로 메모리 사용량이 증가할 수 있습니다.",
+    "매우 복잡한 밀집 메쉬의 경우 All UVs 옵션을 켤 때 UI가 잠시 멈추는 것처럼 보일 수 있으니 연산이 끝날 때까지 기다립니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "내보낸 이미지에 아무런 UV선도 나타나지 않습니다.",
+      "fix": "Edit Mode 상태에서 A 키를 눌러 모든 Vertex가 선택되어 있는지 확인하거나, 숨겨진(Hidden) UV가 없는지 확인하세요."
+    },
+    {
+      "symptom": "외부 프로그램에서 불러왔을 때 픽셀이 너무 깨져 보입니다.",
+      "fix": "Export UV Layout 창의 Image Size가 너무 낮게 설정되어 있는지 확인하고, 2048 또는 4096 이상으로 높여서 다시 내보내세요."
+    },
+    {
+      "symptom": "일부 페이스의 UV가 이미지에 누락되어 출력됩니다.",
+      "fix": "All UVs 옵션이 꺼져 있는지 확인하세요. All UVs가 꺼져 있으면 현재 선택된 페이스의 UV만 내보내집니다."
+    }
+  ],
+  "versions": "",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/editing.html",
+  "grounded": false,
+  "at": "2026-11-29T11:03:38+00:00"
+}
