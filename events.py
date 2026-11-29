@@ -78,9 +78,12 @@ def wevity(pages: int = 2) -> list[dict]:
                     continue
                 deadline = (datetime.now(KST) + timedelta(days=int(m.group(1)))).strftime("%Y-%m-%d")
                 organ = li.select_one(".organ")
-                out.append({"id": "w" + _id(a["href"]), "kind": "공모전", "region": "국내", "title": title[:120],
+                # 같은 공모전이 분야(cidx)·쪽(gp)이 다른 링크로 여러 번 잡혀 중복 → 공모전 번호(ix)만으로 식별 (2026-11-29)
+                ix = (re.search(r"ix=(\d+)", a["href"]) or [None, ""])[1]
+                href = f"?c=find&s=1&gub=1&gbn=view&ix={ix}" if ix else a["href"]
+                out.append({"id": "w" + _id(href), "kind": "공모전", "region": "국내", "title": title[:120],
                             "org": organ.get_text(strip=True)[:60] if organ else "", "fields": fields[:80],
-                            "deadline": deadline, "url": urljoin(WEVITY, a["href"]), "source": "위비티"})
+                            "deadline": deadline, "url": urljoin(WEVITY, href), "source": "위비티"})
             time.sleep(1)
     return out
 
@@ -247,6 +250,13 @@ def load_all(include_past: bool = False) -> list[dict]:
     if not DIR.exists():
         return []
     xs = [x for x in (core._load_json(f, None) for f in DIR.glob("*.json")) if isinstance(x, dict)]
+    # 중복 제거: 제목이 같은 일정은 가장 최근에 본 것 하나만 (예전 링크 방식으로 저장된 파일도 정리)
+    best: dict[str, dict] = {}
+    for x in xs:
+        k = re.sub(r"\W+", "", x.get("title", "")).lower() or x.get("id", "")
+        if k not in best or x.get("seen_at", "") > best[k].get("seen_at", ""):
+            best[k] = x
+    xs = list(best.values())
     today = _today()
     return sorted([x for x in xs if include_past or x.get("deadline", "") >= today], key=lambda x: x.get("deadline", ""))
 
