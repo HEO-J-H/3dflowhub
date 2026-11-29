@@ -1,0 +1,95 @@
+{
+  "id": "blender-extrude-along-normals-22bc",
+  "guide_id": "blender-extrude-along-normals-22bc",
+  "tool": "Blender",
+  "name": "Extrude along normals",
+  "title": "Extrude Along Normals — 노멀 방향 돌출",
+  "overview": "Blender의 Extrude along Normals은 선택된 개별 면들의 법선(Normal) 방향을 기준으로 동시에 돌출을 수행하는 내부 연산 기능입니다. 일반적인 Extrude와 달리 각 면이 자신의 국소 좌표계 법선 벡터를 향해 확장되므로, 복잡한 입체 구조에 균일한 두께의 장갑이나 가시 형태를 만들 때 유용합니다.",
+  "access": "1. Viewport 상단 메뉴: Mesh > Extrude > Extrude Faces Along Normals\n2. Hotkey: Alt + E를 누른 후 'Extrude Faces Along Normals' 선택\n3. 툴바(Toolbar): 좌측 툴바에서 Extrude 영역을 길게 눌러 하위 메뉴 호출",
+  "options": [
+    {
+      "name": "Offset",
+      "value": "실시간 마우스 드래그 / 수치 입력",
+      "effect": "선택한 면들이 각 법선 방향으로 이동하는 거리와 전체적인 두께를 조절합니다.",
+      "tip": "음수(-) 값을 입력하면 안쪽으로 오목하게 들어가는 베벨 및 홈 형태를 만들 수 있습니다."
+    },
+    {
+      "name": "Corrective Perpendicular",
+      "value": "체크박스 (기본 활성화)",
+      "effect": "돌출 시 모서리나 왜곡을 보정하여 인접 면과의 각도를 직각에 가깝게 유지하도록 돕습니다.",
+      "tip": "유기적인 형태를 만들 때 왜곡이 심하다면 이 옵션을 켜고 끄며 차이를 확인하세요."
+    },
+    {
+      "name": "Offset Even",
+      "value": "체크박스 (단축키 Alt)",
+      "effect": "복잡한 각도나 경사진 메쉬에서 면의 두께가 위치별로 달라지지 않고 균일하게 유지되도록 보정합니다.",
+      "tip": "두께가 불균일해져서 생기는 Artifact를 방지하려면 가급적 켜두는 것이 좋습니다."
+    },
+    {
+      "name": "Transform Pivot Point",
+      "value": "Individual Origins / Median Point 등",
+      "effect": "여러 면이 동시에 돌출될 때 기준이 되는 피벗 중심점을 설정합니다.",
+      "tip": "각 면이 독립적인 크기로 뻗어나가게 하려면 Pivot Point를 'Individual Origins'로 설정해야 합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Individual Faces Mode",
+      "desc": "선택된 면들이 서로 연결된 상태가 아니라, 각각 개별적인 면으로 분리되면서 법선 방향으로 돌출됩니다."
+    },
+    {
+      "name": "Connected Region Mode",
+      "desc": "인접한 면들이 서로 연결된 Topology를 유지하면서 통째로 법선 방향 외곽으로 확장됩니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "갑옷 및 메카닉 파츠의 두께감 있는 장갑 제작",
+      "steps": [
+        "Object Mode에서 캐릭터 바디나 Base 메쉬를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "Face Selection 모드(숫자 3 키)로 전환한 뒤, 장갑을 씌울 영역의 면들을 선택합니다.",
+        "Alt + E를 누르고 'Extrude Faces Along Normals'를 실행합니다.",
+        "Mouse를 드래그하여 적절한 두께를 준 뒤, 오페레이터 패널에서 'Offset Even'을 체크하여 균일한 두께를 확보합니다."
+      ]
+    },
+    {
+      "title": "뾰족한 스파이크(가시) 표면 생성",
+      "steps": [
+        "대상 오브젝트를 선택하고 Edit Mode로 진입한 후 A 키로 전체 면을 선택합니다.",
+        "Alt + E > Extrude Faces Along Normals를 실행합니다.",
+        "Offset을 살짝 밀어 일차 두께를 만들고, Mouse 우클릭 후 'Extrude Individual Faces'를 조합하여 뾰족한 뿔 형태를 만듭니다.",
+        "S(Scale) 키를 눌러 각 가시의 끝부분을 안쪽으로 모아 날카롭게 다듬습니다."
+      ]
+    },
+    {
+      "title": "입체적인 Low-Poly 건물 외벽 패널 디자인",
+      "steps": [
+        "큐브나 평면 메쉬를 이용해 건물의 기본 형태를 잡고 Edit Mode에서 원하는 창문 및 패널 위치의 면들을 다중 선택합니다.",
+        "Alt + E를 눌러 노멀 방향 돌출을 실행한 뒤, 음수(-) 값을 입력하여 안쪽으로 움푹 들어간 창틀 구조를 만듭니다.",
+        "Ctrl + R로 루프 컷을 추가해 모서리를 단단하게 정리합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "고밀도 메쉬(High-Poly)에서 전체 면을 선택하고 실행하면 연산 지연이 발생할 수 있으므로, 필요한 부분만 마스크나 부분 선택 후 적용합니다.",
+    "Modifier Stack에 Subsurf나 Solidify가 걸려있는 상태에서 실행하면 Viewport가 무거워질 수 있으므로, 에디트 작업 중에는 Modifier를 잠시 끄는(Viewport Display 비활성화) 것을 권장합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "돌출 방향이 제각각이거나 일부 면이 안쪽으로 파고듭니다.",
+      "fix": "메쉬의 법선(Normal) 방향이 뒤집혀 있는지 확인하세요. Edit Mode에서 A 키로 전체 선택 후 Shift + N을 눌러 Normals를 재계산(Recalculate Outside)합니다."
+    },
+    {
+      "symptom": "돌출 후 스케일이 비대칭으로 늘어나거나 왜곡됩니다.",
+      "fix": "Object 모드로 빠져나온 뒤 A 키 > Apply > All Transforms를 실행하여 오브젝트의 스케일 값이 1.0으로 초기화되었는지 확인합니다."
+    },
+    {
+      "symptom": "Alt + E Hotkey를 눌러도 메뉴가 뜨지 않습니다.",
+      "fix": "현재 모드가 Edit Mode이며 Face 셀렉션 모드가 활성화되어 있는지 확인하세요. Object Mode에서는 이 메뉴가 작동하지 않습니다."
+    }
+  ],
+  "versions": "Blender 2.9x 및 3.x/4.x 버전 기준 동일한 Hotkey(Alt + E)와 오퍼레이터 패널 옵션 구조를 유지하고 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Extrude%20along%20normals",
+  "grounded": true,
+  "at": "2026-11-29T13:12:40+00:00"
+}
