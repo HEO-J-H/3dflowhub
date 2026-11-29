@@ -1,0 +1,107 @@
+{
+  "id": "blender-emission-shader-ad03",
+  "guide_id": "blender-emission-shader-ad03",
+  "tool": "Blender",
+  "name": "Emission shader",
+  "title": "Emission — 빛나는 재질",
+  "overview": "Blender의 Emission 쉐이더는 표면에서 직접 빛을 방출하여 자체 발광하는 재질을 만듭니다. Eevee 렌더러에서는 Bloom 효과와 결합해 네온사인이나 디스플레이를 표현하고, Cycles 렌더러에서는 실제 주변 오브젝트를 비추는 광원(Mesh Light) 역할로 활용됩니다.",
+  "access": "Properties 패널 → Material Properties 탭 → New 클릭 후 Surface를 Emission으로 변경하거나, Shader Editor(Shift+F3)에서 Shift+A → Shader → Emission 노드를 추가합니다.",
+  "options": [
+    {
+      "name": "Color",
+      "value": "RGB 휠 (기본: 흰색)",
+      "effect": "방출되는 빛과 표면 색상을 결정합니다.",
+      "tip": "텍스처 노드를 연결하여 네온 간판의 무늬나 창문의 불빛을 표현할 수 있습니다."
+    },
+    {
+      "name": "Strength",
+      "value": "0.0 ~ 무한대 (기본: 1.0)",
+      "effect": "빛의 밝기와 강도를 조절합니다.",
+      "tip": "Cycles에서 실제 광원으로 사용하려면 값이 수십~수백 이상으로 높아야 주변을 밝힐 수 있습니다."
+    },
+    {
+      "name": "Surface",
+      "value": "Material Output 노드 연결",
+      "effect": "쉐이더의 최종 결과물을 메쉬 표면에 전달합니다.",
+      "tip": "Volume에 연결하면 연기나 안개가 자체 발광하는 효과를 만들 수 있습니다."
+    },
+    {
+      "name": "Mix Shader",
+      "value": "Factor (0.0 ~ 1.0)",
+      "effect": "Principled BSDF와 Emission을 섞어 금속성 반사와 자체 발광을 동시에 표현합니다.",
+      "tip": "SFX 장비나 게임 UI 패널 제작에 유용합니다."
+    },
+    {
+      "name": "Bloom",
+      "value": "Render Properties → Bloom 체크",
+      "effect": "Eevee 렌더에서 밝은 발광 부위 주변으로 빛이 번지는 후가공 효과를 줍니다.",
+      "tip": "Threshold와 Radius 값을 조절해 빛 번짐의 세기를 제어합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "단독 Emission 노드",
+      "desc": "그림자나 하이라이트 없이 완전한 단색 또는 텍스처 자체의 밝기만 표현하며, 주로 UI나 홀로그램에 씁니다."
+    },
+    {
+      "name": "Principled BSDF + Emission 조합",
+      "desc": "기본 재질의 질감(거칠기, 금속성)을 유지하면서 특정 부분만 빛나게 만듭니다."
+    },
+    {
+      "name": "Mesh Light (Cycles)",
+      "desc": "광원이 부족한 실내 씬에서 면 자체를 광원으로 사용하여 부드러운 간접 조명을 얻습니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "네온사인 간판 제작",
+      "steps": [
+        "Curve 오브젝트로 글자 형태를 그리고 Mesh로 변환(Alt+C)합니다.",
+        "Shader Editor를 열고 Principled BSDF를 삭제한 뒤 Emission 노드를 추가합니다.",
+        "Color에 원하는 네온 색상을 지정하고 Strength를 15.0 이상으로 높입니다.",
+        "Render Properties에서 Bloom을 활성화하여 빛 번짐을 더합니다."
+      ]
+    },
+    {
+      "title": "밤거리 창문 불빛 표현",
+      "steps": [
+        "건물 메쉬의 창문 부분만 Face를 선택해 별도 Material Slot을 할당합니다.",
+        "Image Texture 노드를 추가하여 창문 불빛이 켜진 텍스처를 불러옵니다.",
+        "Image Texture의 Color 출력을 Emission 노드의 Color에 연결합니다.",
+        "Strength를 조절해 주변 야경과 어울리는 밝기를 맞춥니다."
+      ]
+    },
+    {
+      "title": "SFX 홀로그램 디스플레이",
+      "steps": [
+        "평면(Plane) 오브젝트를 생성하고 Material Editor를 엽니다.",
+        "Wave Texture나 Noise Texture를 생성하고 ColorRamp를 거쳐 Emission의 Color에 연결합니다.",
+        "Mix Shader를 사용해 투명도(Transparency)와 Emission을 결합합니다.",
+        "Strength를 높여 공중에 떠 있는 홀로그램 느낌을 줍니다."
+      ]
+    }
+  ],
+  "performance": [
+    "Cycles 렌더러에서 Emission 메쉬의 크기가 너무 작고 Strength가 높으면 심한 노이즈(Fireflies)가 발생합니다.",
+    "Mesh Light 사용 시 Object Properties → Ray Visibility에서 Shadow나 Camera 옵션을 끄면 연산 속도를 최적화할 수 있습니다.",
+    "Eevee에서 블룸(Bloom) 수치를 너무 높이면 모바일이나 저사양 기기에서 프레임 저하가 발생할 수 있습니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Emission을 연결했는데 뷰포트나 렌더에서 전혀 빛나지 않습니다.",
+      "fix": "Material Output 노드의 Surface 입력에 Emission 노드가 정확히 연결되었는지 확인하고, Strength 값이 너무 낮지 않은지(1 이상) 확인하세요."
+    },
+    {
+      "symptom": "Cycles로 렌더링할 때 발광체 주변에 하얀 점(노이즈)이글거립니다.",
+      "fix": "Render Properties → Sampling → Clamp Indirect 값을 1.0~10.0 사이로 설정하여 빛의 튀는 현상을 억제하세요."
+    },
+    {
+      "symptom": "Eevee에서 주변을 밝히지 않고 표면만 밝게 보입니다.",
+      "fix": "Eevee는 기본적으로 실시간 광원 계산을 하지 않으므로, 주변을 비추려면 별도의 Point Light나 Area Light를 배치하거나 Screen Space Reflections 설정을 켜야 합니다."
+    }
+  ],
+  "versions": "Blender 4.0 이후 Principled BSDF 노드의 구조가 개편되었으나, Emission 입력 포트는 독립된 쉐이더 노드로 유지되어 기존 작업 방식과 동일하게 호환됩니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Emission%20shader",
+  "grounded": true,
+  "at": "2026-11-29T09:02:19+00:00"
+}
