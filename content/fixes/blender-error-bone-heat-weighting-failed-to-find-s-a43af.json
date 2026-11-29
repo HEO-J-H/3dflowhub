@@ -1,0 +1,40 @@
+{
+  "id": "blender-error-bone-heat-weighting-failed-to-find-s-a43af",
+  "kind": "fix",
+  "tool": "Blender",
+  "error": "Error: Bone heat weighting: failed to find solution for one or more bones",
+  "title": "Error: Bone heat weighting: failed to find solution for one or more bones 오류 해결 ",
+  "summary": "Blender에서 자동 웨이트(Automatic Weights)로 스킨 리깅을 진행할 때, 메쉬의 Topology 오류나 겹침 현상으로 인해 본(Bone)의 영향력을 계산하지 못해 발생하는 오류입니다.",
+  "causes": [
+    "메쉬에 겹친 면(Self-intersection), 중복 정점(Double Vertices), 또는 열린 구멍(Non-manifold geometry)이 존재할 때",
+    "아마추어(Armature)의 본 크기가 너무 작거나 메쉬 내부에서 서로 너무 가깝게 배치되어 영향력 영역이 겹칠 때",
+    "메쉬 오브젝트의 스케일(Scale)이나 회전(Rotation) 값이 1.0/0으로 적용(Apply)되지 않았을 때",
+    "메쉬 구조가 너무 복잡하거나 세밀하여 알고리즘이 해를 찾지 못할 때"
+  ],
+  "steps": [
+    "오브젝트 모드(Object Mode)에서 메쉬를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+    "모든 정점을 선택한 후 A 키를 누르고, 상단 메뉴에서 Mesh > Clean Up > Merge by Distance를 실행하여 중복 정점을 제거합니다.",
+    "Mesh > Clean Up > Non Manifold를 선택하여 비정상적인 지오메트리를 확인하고 수정합니다.",
+    "오브젝트 모드로 돌아와서 메쉬를 선택한 후 Ctrl+A 키를 누르고 'All Transforms'를 선택하여 스케일과 회전을 1.0으로 적용합니다.",
+    "아마추어(Armature)의 본 크기(Bone Size)나 위치가 메쉬 내부에 올바르게 위치하는지 확인합니다.",
+    "다시 메쉬와 아마추어를 순서대로 선택한 뒤 Ctrl+P 키를 누르고 'With Automatic Weights'를 실행합니다."
+  ],
+  "check": [
+    "웨이트 페인팅(Weight Paint) 모드에서 각 본을 선택했을 때 메쉬 전체에 웨이트 컬러(파란색~빨간색)가 올바르게 분배되는지 확인합니다.",
+    "포즈 모드(Pose Mode)에서 본을 움직였을 때 에러 메시지 없이 메쉬가 자연스럽게 변형되는지 확인합니다."
+  ],
+  "prevent": [
+    "리깅을 시작하기 전 반드시 오브젝트 모드에서 Ctrl+A를 눌러 Transform을 적용(Apply)합니다.",
+    "모델링 단계에서 면이 겹치거나 구멍이 뚫린 Non-manifold 지오메트리가 발생하지 않도록 수시로 정리합니다."
+  ],
+  "keywords": [
+    "Blender 자동웨이트 오류",
+    "Bone heat weighting failed",
+    "Blender 리깅 실패",
+    "Automatic Weights 에러",
+    "Blender 본 웨이트"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-11-29T06:12:01+00:00"
+}
