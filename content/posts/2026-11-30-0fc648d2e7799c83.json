@@ -1,50 +1,56 @@
 {
-  "title_ko": "Gaussian Splatting 한계 극복하는 4EVER 동적 렌더링",
+  "title_ko": "4EVER: 4D 타원체를 활용한 Volumetric 비디오 실시간 렌더링",
   "title": "4EVER: Efficient and Exact Rendering for Volumetric Video with 4D Ellipsoids",
   "url": "https://arxiv.org/abs/2611.37956v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
-    "Gaussian Splatting",
-    "동적 씬",
-    "볼륨비디오",
-    "렌더링",
-    "arXiv"
+    "4EVER",
+    "Volumetric Video",
+    "4D Gaussians",
+    "Exact Rendering",
+    "WebGL"
   ],
-  "summary": "4D 타원체와 래스터라이저 최적화를 결합해 볼륨비디오 렌더링의 떨림과 깜빡임 현상을 줄이는 4EVER 연구가 발표되었습니다.",
-  "insight": "기존 3D Gaussian Splatting 기반 동적 씬 재구성에서 발생하던 팝핑과 에일리어싱 문제를 4D 타원체와 Epanechnikov 경계 처리를 통해 해결합니다. 모바일 WebGL 뷰어까지 지원하여 실무 환경에서의 볼륨비디오 활용도를 높입니다.",
+  "summary": "4EVER는 4D 타원체와 Hybrid 투명도를 통해 Volumetric 비디오에서 튀는 현상과 엘리어싱 없이 정확한 렌더링을 실시간으로 달성합니다.",
+  "insight": "이 기술은 향후 Volumetric 비디오 프로덕션에서 렌더링 품질을 크게 높이고 모바일 환경에서도 WebGL을 통해 별도 플러그인 없이 고품질 4D 데이터를 시각화할 수 있는 가능성을 제시합니다. 특히 게임 엔진이나 웹 기반 3D 뷰어에서 튀는 현상(popping) 없는 정확한 볼륨 표현이 가능해질 것으로 기대해 볼 수 있습니다.",
   "try_it": [
-    "arXiv에서 4EVER 논문 원문을 내려받아 4D 타원체 수식 구조를 확인합니다.",
-    "프로젝트 페이지에서 WebGL 모바일 뷰어 데모를 실행해 렌더링 품질을 테스트합니다.",
-    "기존 3D Gaussian Splatting 결과물과 움직임 영역의 평균 제곱 오차(MSE)를 비교해 봅니다."
+    "프로젝트 페이지(https://fhahlbohm.github.io/4ever)에 방문하여 WebGL 뷰어 및 구현체 코드를 확인합니다."
   ],
   "sections": [
     {
-      "heading": "4D 타원체 기반 볼륨비디오 렌더링",
-      "body": "기존 동적 씬 재구성 방식은 3D Gaussian Splatting의 래스터라이저 근사치를 그대로 상속받아 팝핑과 깜빡임 현상이 발생합니다. 4EVER는 씬을 시간적 슬라이스가 3D 타원체인 4D 타원체로 표현하여 공간과 시간에 걸쳐 안티에일리어싱을 적용합니다. 이를 통해 기존 방식 대비 평균 제곱 오차를 10% 이상 줄였습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존 4D Gaussian 기반 동적 장면 복원 방법들은 3D Gaussian Splatting(3DGS)의 래스터라이저 근사치를 그대로 상속받아 튀는 현상(popping), 엘리어싱, 깜빡임 문제를 겪습니다. Primitive를 광선을 따라 적분하지 않고 투영하며, 뷰마다 글로벌 순서로 블렌딩하고, 픽셀 풋프린트나 프레임 레이트를 고려하지 않고 샘플링하기 때문입니다. 본 논문은 소비재 GPU 단 한 개에서 Volumetric 비디오를 정확하고 실시간으로 렌더링하는 것을 목표로 합니다."
     },
     {
-      "heading": "실시간 래스터라이저와 소프트 에지 처리",
-      "body": "정밀 렌더링을 위해 소프트 Epanechnikov 경계를 도입하여 기존 하드에지 Framework가 불리했던 화염과 연기 표현을 보완합니다. 래스터라이저는 각 픽셀의 가장 가까운 프라이미티브를 중첩을 포함하여 정확히 적절히 통합하고 나머지는 타일별 깊이 순서로 블렌딩합니다. 모델을 정규화하여 불투명도가 가장 가까운 프라이미티브에 집중되도록 유도합니다."
+      "heading": "핵심 아이디어",
+      "body": "핵심 관찰은 픽셀의 불투명도 대부분이 가장 가까운 Primitive(core)에 집중되므로, 정확한 렌더링이 필요한 곳에만 국한하면 래스터라이저에서도 비용이 저렴하다는 점입니다. 이를 위해 4D 타원체 표현, Epanechnikov 밀도 프로파일, 그리고 Hybrid 투명도 래스터라이저를 결합합니다."
     },
     {
-      "heading": "빠른 모션 캡처를 위한 옵티마이저",
-      "body": "빠른 움직임을 포착하기 위해 움직이는 콘텐츠를 속도와 함께 조밀하게 초기화합니다. 모든 프라이미티브에 고유한 옵티마이저 클록을 부여하여 짧은 수명을 가진 프라이미티브가 관측 사이에서 페이드아웃되지 않도록 설계되었습니다. 이 구조는 established 벤치마크와 모바일 WebGL 뷰어 환경에서 실용적인 성능을 보여줍니다."
+      "heading": "방법 (단계)",
+      "body": "첫째, 4D 타원체(4D ellipsoids)를 사용하여 시간적 단면이 3D 타원체가 되도록 하고, Epanechnikov 엣지와 공간·시간 안티앨리어싱을 적용합니다. 둘째, 실시간 래스터라이저는 각 픽셀의 가장 가까운 K개 Primitive를 겹침을 포함하여 정확히 적분하고(core), 나머지는 타일별 깊이 순서로 블렌딩합니다(tail). 셋째, 빠른 움직임을 포착하기 위해 움직이는 콘텐츠를 속도와 함께 조밀하게 초기화하고, 각 Primitive에 자체 최적화 클록(observation clock)을 부여합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "확립된 벤치마크에서 4EVER는 전체 프레임과 움직이는 영역 모두에서 평균적으로 기존 기술 대비 10% 이상의 평균 제곱 오차(mean squared error, MSE)를 줄였습니다. 또한 두 Dataset 모두에서 가장 높은 PSNR을 달성했습니다."
+    },
+    {
+      "heading": "Limitations 및 아직 못 하는 것",
+      "body": "기존 Exact Volumetric Ellipsoid Rendering(EVER)은 하드웨어 레이 트레이서가 필요하며 수 시간이 걸리는 최적화 시간과 낮은 프레임 레이트를 가졌던 한계가 있습니다. 4EVER는 래스터라이저에서 이를 해결하려 하지만, 여전히 복잡한 동적 장면에서의 최적화 및 복원 한계를 극복하기 위해 정규화와 전용 훈련 측정(training-time measures)을 필요로 합니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "구현체는 프로젝트 페이지에 공개되어 있으며, 두 가지 Primitive 타입, 모든 렌더 모드, 그리고 테일 근사치 없이 모바일 기기에서도 재생할 수 있는 확률적 투명도(stochastic transparency) 기반 WebGL 뷰어를 포함합니다."
     }
   ],
   "faq": [
     {
-      "q": "4EVER는 어떤 문제를 해결하기 위한 기술인가요?",
-      "a": "기존 3D Gaussian Splatting 기반 동적 씬 재구성에서 발생하는 팝핑, 에일리어싱, 깜빡임 현상을 해결하기 위해 개발되었습니다."
+      "q": "4EVER는 어떤 Primitive를 사용하여 렌더링합니까?",
+      "a": "시간적 단면이 3D 타원체이며 Epanechnikov 밀도 프로파일과 공간·시간 안티앨리어싱을 가진 4D 타원체를 사용합니다."
     },
     {
-      "q": "화염이나 연기 같은 표현도 잘 처리되나요?",
-      "a": "그렇습니다. 소프트 Epanechnikov 경계를 적용하여 기존 하드에지 Framework가 표현하기 어려웠던 화염과 연기 등의 요소를 더 자연스럽게 나타냅니다."
-    },
-    {
-      "q": "모바일 기기에서도 볼 수 있나요?",
-      "a": "연구팀은 모바일 기기를 위한 WebGL 뷰어를 함께 제공하여 볼륨비디오의 실용성을 높였습니다."
+      "q": "기존 방법들과 비교하여 성능은 어떠합니까?",
+      "a": "확립된 벤치마크에서 전체 프레임과 움직이는 영역 모두에서 평균 제곱 오차(MSE)를 10% 이상 줄였으며 최고 PSNR을 달성했습니다."
     }
   ],
   "media": {
@@ -55,5 +61,16 @@
   "notion_id": "",
   "id": "2026-11-30-0fc648d2e7799c83",
   "img_tried": true,
-  "img_ok": "2026-11-30T06:56:04+00:00"
+  "img_ok": "2026-11-30T06:56:04+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-11-30T09:06:32+00:00"
 }
