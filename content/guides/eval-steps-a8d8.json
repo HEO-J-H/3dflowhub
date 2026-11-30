@@ -1,0 +1,83 @@
+{
+  "id": "eval-steps-a8d8",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "데이터 관리",
+  "name": "eval_steps",
+  "title": "eval_steps — 특정 학습 반복 주기에 따라 평가를 수행하도록 설정",
+  "summary": "eval_steps는 3D Gaussian Splatting(3DGS) 학습 과정에서 정량적 평가(PSNR, SSIM 등)와 시각화 렌더링을 수행하는 주기를 설정하는 파라미터입니다. 지정한 반복(Iteration) 간격마다 테스트 셋을 기준으로 모델의 품질을 객관적으로 검증합니다.",
+  "when": [
+    "학습 중 과적합(Overfitting) 발생 여부를 주기적으로 모니터링하고 싶을 때",
+    "렌더링 품질이 특정 구간에서 정체되는지 수치(PSNR)로 확인하고 싶을 때",
+    "학습 진행 상황을 시각적 이미지(Render)로 중간 저장하여 확인하고 싶을 때"
+  ],
+  "steps": [
+    "1. 3D Gaussian Splatting 학습 설정 파일(config.json 또는 argument 파서 Script)을 엽니다.",
+    "2. 학습 파라미터 목록에서 eval_steps 항목을 찾습니다.",
+    "3. 평가를 진행할 반복 간격 숫자(예: 7000, 10000 등)를 입력합니다.",
+    "4. 테스트 셋(Test Split) 경로가 정상적으로 지정되어 있는지 확인합니다.",
+    "5. 학습(Train) Script를 실행하여 지정된 주기마다 로그 및 렌더링 결과가 출력되는지 뷰포트나 콘솔에서 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "eval_steps",
+      "desc": "설정된 반복 횟수마다 테스트 셋을 이용해 품질을 평가하고 로그를 기록합니다."
+    },
+    {
+      "name": "save_iterations",
+      "desc": "평가 단계와 연계하여 모델 체크포인트를 파일로 저장하는 반복 간격입니다."
+    },
+    {
+      "name": "port",
+      "desc": "SIPS Viewer 등을 통해 실시간으로 렌더링 중간 결과를 확인할 때 사용하는 포트 번호입니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "대규모 데이터셋 학습 중 품질 모니터링",
+      "steps": [
+        "eval_steps 값을 7000으로 설정합니다.",
+        "학습을 시작하고 7000 Iteration마다 콘솔에 출력되는 PSNR 수치를 관찰합니다.",
+        "수치가 더 이상 상승하지 않고 정체되는 시점에서 학습을 조기에 종료합니다."
+      ]
+    },
+    {
+      "title": "과적합(Overfitting) 방지 및 체크포인트 비교",
+      "steps": [
+        "eval_steps를 5000 단위로 설정합니다.",
+        "중간에 저장된 평가 이미지와 테스트 셋의 차이를 비교합니다.",
+        "트레이닝 셋에만 과하게 맞춰지는 노이즈 발생 시점을 파악합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Test Split이 설정되지 않았는데 eval_steps를 활성화함 → 데이터셋 폴더 구조에 test 디렉토리가 존재하는지 확인하고 설정 경로를 점검합니다.",
+    "너무 짧은 주기로 eval_steps를 지정해 학습 속도가 현저히 느려짐 → 평가 빈도를 낮추고(예: 5000 또는 10000 간격) 전체 학습 효율을 높입니다."
+  ],
+  "related": [
+    "Test Split",
+    "Opacity Reset",
+    "Densification",
+    "PSNR"
+  ],
+  "videos": [
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    },
+    {
+      "id": "xdDzChfFY_A",
+      "title": "Step-by-Step Unreal Engine 5 Tutorial: 3D Gaussian Splatting for Beginners",
+      "author": "pinkpocketTV"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20eval_steps",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "D Gaussian Splatting",
+    "Script"
+  ],
+  "at": "2026-11-30T01:35:04.442068+00:00"
+}
