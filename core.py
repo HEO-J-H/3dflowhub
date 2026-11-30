@@ -2349,6 +2349,38 @@ def should_run(cfg: dict, state: dict) -> bool:
     return elapsed >= INTERVALS.get(cfg["interval"], 3600) - 60  # cron 지연 여유 1분
 
 
+def send_mail(subject: str, body: str) -> bool:
+    """일이 생겼을 때 바로 메일 (카페 게시 결과·급한 알림). Gmail 은 Secrets 에 SMTP_HOST=smtp.gmail.com,
+    SMTP_USER=Gmail 주소, SMTP_PASSWORD=앱 비밀번호(Google 계정 → 보안 → 2단계 인증 → 앱 비밀번호).
+    받는 주소는 설정 email_to. 하루 event_mail_per_day(기본 10) 통까지 — 메일 폭탄 방지."""
+    import smtplib
+    from email.mime.text import MIMEText
+
+    cfg = load_config()
+    user, pw, to = os.getenv("SMTP_USER", ""), os.getenv("SMTP_PASSWORD", ""), cfg.get("email_to", "")
+    if not (user and pw and to):
+        return False
+    st = _load_json(ROOT / "memory" / "mail_log.json", {})
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if st.get("day") != today:
+        st = {"day": today, "n": 0}
+    if st["n"] >= int(cfg.get("event_mail_per_day", 10)):
+        return False
+    msg = MIMEText(body, _charset="utf-8")
+    msg["Subject"], msg["From"], msg["To"] = f"[3dflowhub] {subject}", user, to
+    host = os.getenv("SMTP_HOST", "") or ("smtp.gmail.com" if user.endswith("@gmail.com") else "smtp.naver.com")
+    try:
+        with smtplib.SMTP_SSL(host, 465, timeout=30) as s:
+            s.login(user, pw)
+            s.send_message(msg)
+    except Exception as e:  # noqa: BLE001
+        log.warning("메일 발송 실패: %s", e)
+        return False
+    st["n"] += 1
+    _save_json(ROOT / "memory" / "mail_log.json", st)
+    return True
+
+
 def send_report_email(cfg: dict, state: dict, stats: dict) -> bool:
     """네이버 SMTP로 실행 리포트 발송. 하루 email_per_day 회 초과 시 생략.
     SMTP_USER / SMTP_PASSWORD 필요 (네이버 메일 → 환경설정 → POP3/IMAP 사용 설정,
@@ -2369,7 +2401,7 @@ def send_report_email(cfg: dict, state: dict, stats: dict) -> bool:
     msg["Subject"] = f"[3dflowhub] 저장 {stats['saved']} / 발행 {stats['published']}"
     msg["From"], msg["To"] = user, cfg["email_to"]
     try:
-        with smtplib.SMTP_SSL(os.getenv("SMTP_HOST", "smtp.naver.com"), 465, timeout=30) as s:
+        with smtplib.SMTP_SSL(os.getenv("SMTP_HOST", "") or ("smtp.gmail.com" if user.endswith("@gmail.com") else "smtp.naver.com"), 465, timeout=30) as s:
             s.login(user, pw)
             s.send_message(msg)
         state["mail_count"] += 1

@@ -177,10 +177,13 @@ def run(now: datetime | None = None) -> str:
         item["status"] = "approved" if item["tries"] < 3 else "failed"  # 일시 오류면 다음 실행에서 다시, 3번 실패하면 멈춤
         item["error"] = str(e)[:300]
         _save(s)
+        if item["status"] == "failed":
+            core.send_mail(f"카페 게시 실패: {item['subject'][:40]}", f"3번 시도했지만 실패했습니다.\n\n이유: {e}\n\n현황판 홍보 탭에서 확인하세요.")
         return f"실패({item['tries']}/3): {e}"
     item.update(status="posted", posted_at=datetime.now(KST).isoformat(timespec="seconds"), article=link)
     item.pop("error", None)  # 앞선 실패 이유는 지움 (현황판에 실패로 보이지 않게)
     _save(s)
+    core.send_mail(f"카페에 글이 올라갔어요: {item['subject'][:40]}", f"{item['subject']}\n\n{link}\n\n글자가 깨지지 않았는지 한 번 확인해 주세요.")
     return f"게시 완료: {item['subject']} → {link}"
 
 
