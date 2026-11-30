@@ -234,8 +234,8 @@ def encoding_test(menu: str | None = None) -> None:
     from urllib.parse import quote_plus
     import getpass
     for k, label in (("NAVER_CLIENT_ID", "Client ID"), ("NAVER_CLIENT_SECRET", "Client Secret"), ("NAVER_REFRESH_TOKEN", "리프레시 토큰")):
-        if not os.getenv(k, "").strip() or "여기에" in os.getenv(k, ""):
-            os.environ[k] = getpass.getpass(f"{label} 붙여넣기 (화면에 안 보임) 후 Enter: ").strip()
+        # 시험 때는 PC 에 남아 있는 값(예전에 잘못 넣은 값일 수 있음)을 쓰지 않고 매번 직접 받음
+        os.environ[k] = getpass.getpass(f"{label} 붙여넣기 (화면에 안 보임) 후 Enter: ").strip().strip('"')
     c = _cfg()
     url = f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{menu or c['menu']}/articles"
     hdr = {"Authorization": f"Bearer {access_token()}"}
