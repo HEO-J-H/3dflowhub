@@ -2572,3 +2572,9 @@ if __name__ == "__main__":
         run_from_config(force=a.force)
         raise SystemExit(0)
     run_pipeline(a.max_items, [d.strip() for d in a.domains.split(",") if d.strip()] or None, not a.no_publish)
+
+
+def site_paused(site: str) -> bool:
+    """유지 모드 사이트(config paused_sites) — AI 관리자·AI 팀·코딩 에이전트가 일하지 않음, 오류 감시만.
+    (Pix2Poly: 상용 툴과 경쟁 의미가 적어 2026-11-30 사장님 결정으로 유지 모드)"""
+    return site in (load_config().get("paused_sites") or [])

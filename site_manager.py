@@ -180,6 +180,8 @@ def run_due() -> list[str]:
     """evolve 가 매 실행 호출 — 주기가 된 사이트 관리자만 일함."""
     done = []
     for site in SITES_WITH_MANAGER:
+        if core.site_paused(site):
+            continue
         try:
             r = review(site)
         except core.LLMBudgetExceeded:

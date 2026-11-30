@@ -373,15 +373,28 @@ def _run_check(role: dict) -> dict:
     return {"role": role["name"], "proposal": made, "note": summary}
 
 
+def watch_paused() -> None:
+    """유지 모드 사이트는 AI 없이 하루 한 번 접속 점검만 (오류는 현황판 알림으로)."""
+    import sites
+    for site in core.load_config().get("paused_sites") or []:
+        last = sites.last_health(site).get("at", "")
+        if site in sites.SITES and last < (datetime.now(timezone.utc) - timedelta(days=1)).isoformat():
+            try:
+                sites.health_check(site)
+            except Exception as e:  # noqa: BLE001
+                core.log.warning("%s 점검 실패: %s", site, e)
+
+
 def run_due(min_capacity: int = 20) -> list[dict]:
     """주기가 된 직원들이 일함 (AI 여력이 있을 때만, 하루 한도 안에서)."""
+    watch_paused()
     if not core.background_ok(min_capacity):  # 뉴스 수집 몫을 남기고
         return []
     done = []
     now = datetime.now(timezone.utc)
     runs_today = [e for e in _events(ROLES_PATH) if e.get("kind") == "run" and e["at"] >= (now - timedelta(days=1)).isoformat()]
     for r in roles().values():
-        if r["status"] != "active":
+        if r["status"] != "active" or core.site_paused(r.get("site", "")):
             continue
         if r.get("last_run") and r["last_run"] > (now - timedelta(hours=r.get("every_hours", 24))).isoformat():
             continue

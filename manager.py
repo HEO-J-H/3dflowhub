@@ -72,7 +72,8 @@ def board() -> dict:
 def manual_todo(site: str | None = None) -> list[dict]:
     """수락했지만 자동 실행 행동이 없어 사람(또는 Claude)이 직접 해야 하는 일 — 완료(done) 표시 전까지 남음."""
     return [p for p in board()["proposals"] if p["status"] == "accepted" and not (p.get("action") or {}).get("type")
-            and (site is None or (p.get("site") or "3dflowhub") == site)]
+            and (site is None or (p.get("site") or "3dflowhub") == site)
+            and not core.site_paused(p.get("site") or "3dflowhub")]  # 유지 모드 사이트의 남은 제안은 할 일에 안 띄움
 
 
 def claude_request(p: dict) -> str:

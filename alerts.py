@@ -97,6 +97,16 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
     except ValueError:
         pass
 
+    # 1.7) 유지 모드 사이트 접속 점검 (AI 없이 하루 한 번 — staff.watch_paused)
+    try:
+        import sites
+        for site in cfg.get("paused_sites") or []:
+            h = sites.last_health(site)
+            if h.get("problems") and any("사이트" in p for p in h["problems"]):
+                out.append(_alert("error", f"{sites.SITES.get(site, {}).get('name', site)} 사이트 문제", "; ".join(h["problems"])[:200]))
+    except Exception:  # noqa: BLE001
+        pass
+
     # 2) 자동 수집 상태
     if runs:
         cur = [r for r in runs if str(r.get("name", "")).startswith("3dflowhub auto")]

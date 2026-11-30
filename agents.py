@@ -720,6 +720,9 @@ if __name__ == "__main__":
                     fh.write("run_agents=1\n")
         raise SystemExit(0)
     if "--target" in sys.argv:
+        if core.site_paused(sys.argv[sys.argv.index("--target") + 1]):
+            print("건너뜀: 유지 모드 사이트 (config paused_sites)")
+            raise SystemExit(0)
         try:
             configure_target(sys.argv[sys.argv.index("--target") + 1])
         except RuntimeError as ex:
