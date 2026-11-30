@@ -232,10 +232,10 @@ def encoding_test(menu: str | None = None) -> None:
     """방식마다 '[시험 A] 한글 테스트' 같은 짧은 글을 올림. 한글이 제대로 보이는 글자를 알려 주면 그 방식으로 고정.
     지금까지(2026-11-30): 폼+UTF-8 한 번=깨짐, 폼+UTF-8 두 번(quote)=999, 폼+MS949=깨짐, multipart 날글자=깨짐."""
     from urllib.parse import quote_plus
-    import getpass
     for k, label in (("NAVER_CLIENT_ID", "Client ID"), ("NAVER_CLIENT_SECRET", "Client Secret"), ("NAVER_REFRESH_TOKEN", "리프레시 토큰")):
         # 시험 때는 PC 에 남아 있는 값(예전에 잘못 넣은 값일 수 있음)을 쓰지 않고 매번 직접 받음
-        os.environ[k] = getpass.getpass(f"{label} 붙여넣기 (화면에 안 보임) 후 Enter: ").strip().strip('"')
+        # getpass 는 윈도 명령 프롬프트에서 붙여넣기(Ctrl+V)가 안 됨 → 보이는 입력 (이 PC 화면에만 보이고 저장 안 함)
+        os.environ[k] = input(f"{label} 붙여넣기(마우스 오른쪽 클릭 또는 Ctrl+V) 후 Enter: ").strip().strip('"')
     c = _cfg()
     url = f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{menu or c['menu']}/articles"
     hdr = {"Authorization": f"Bearer {access_token()}"}
