@@ -1,0 +1,88 @@
+{
+  "id": "percent-dense-73a6",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "학습 설정",
+  "name": "percent_dense",
+  "title": "percent_dense — 밀집화 과정에서 Gaussian이 차지하는 공간 비율 임계값 설정",
+  "summary": "percent_dense는 3D Gaussian Splatting(3DGS) 학습 시 전체 씬에서 밀집화(Densification)가 일어나는 영역의 비율을 제한하여 메모리 사용량과 렌더링 품질을 조절하는 파라미터입니다.",
+  "when": [
+    "VRAM 용량이 부족하여 학습 중 메모리 초과(Out of Memory) 오류가 발생할 때",
+    "디테일이 적은 배경 영역까지 불필요하게 Gaussian 포인트가 과도하게 생성될 때",
+    "대규모 씬(Scene) 학습 시 전체적인 Gaussian 포인트의 최대 개수를 제어하고 싶을 때"
+  ],
+  "steps": [
+    "Gaussian Splatting 학습 설정 파일(arguments.py 또는 훈련 설정 JSON/yaml)을 엽니다.",
+    "Optimization 파라미터 섹션 또는 Densification 설정 영역으로 이동합니다.",
+    "percent_dense 변수 값을 찾습니다 (기본값은 일반적으로 0.01 또는 0.05 사이입니다).",
+    "목표에 맞게 값을 수정합니다 (VRAM 절약을 위해 낮추거나 디테일 유지를 위해 높입니다).",
+    "학습 Script를 재실행하여 Viewport 렌더링 결과와 VRAM 사용량을 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "percent_dense",
+      "desc": "전체 Gaussian 포인트 대비 밀집화 대상 영역의 비율을 조절합니다."
+    },
+    {
+      "name": "densification_interval",
+      "desc": "Gaussian을 복제하거나 분할하는 빈도(반복 횟수)를 설정합니다."
+    },
+    {
+      "name": "opacity_reset_interval",
+      "desc": "투명도(Opacity)가 너무 낮은 Gaussian 포인트를 리셋하는 주기를 설정합니다."
+    },
+    {
+      "name": "position_lr_max",
+      "desc": "위치(Position) 학습률의 최대 한계값을 지정하여 형태 수렴을 돕습니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "VRAM 부족으로 인한 학습 중단 방지",
+      "steps": [
+        "config 파일에서 percent_dense 값을 기존보다 낮게 설정합니다.",
+        "불필요한 영역의 Gaussian 생성을 억제해 메모리 사용량을 줄입니다.",
+        "학습을 재시작하여 에러 없이 완료되는지 확인합니다."
+      ]
+    },
+    {
+      "title": "배경 영역의 Gaussian 과다 생성 최적화",
+      "steps": [
+        "중요 피사체 외에 배경 노이즈가 많을 때 percent_dense를 조정합니다.",
+        "배경에 불필요하게 쌓이는 포인트 밀도를 낮춰 렌더링 속도를 개선합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "percent_dense 값을 지나치게 높임 → VRAM 초과(OOM) 오류 발생 및 학습 속도 저하 → 값을 낮추어 Gaussian 포인트 총량 제한",
+    "percent_dense 값을 너무 낮게 설정 → 디테일한 표현 영역에서 포인트가 부족해져 구멍이 뚫리거나 흐려짐 → 적정 값(0.01~0.05) 범위 내에서 조금씩 조절"
+  ],
+  "related": [
+    "Densification Control",
+    "position_lr_max",
+    "opacity_reset_interval",
+    "Spatial Gradient"
+  ],
+  "videos": [
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    },
+    {
+      "id": "w43KV79LsFw",
+      "title": "Gaussian Splatting! The next big thing in 3D!",
+      "author": "Olli Huttunen"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20percent_dense",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Gaussian Splatting",
+    "JSON",
+    "Optimization",
+    "Densification"
+  ],
+  "at": "2026-11-30T01:45:06.329657+00:00"
+}
