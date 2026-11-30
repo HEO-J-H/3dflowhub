@@ -1,0 +1,102 @@
+{
+  "id": "blender-fbx-and-gltf-export-4b41",
+  "guide_id": "blender-fbx-and-gltf-export-4b41",
+  "tool": "Blender",
+  "name": "FBX and glTF export",
+  "title": "FBX·glTF Export",
+  "overview": "Blender의 FBX 및 glTF Export 기능은 3D 모델, 애니메이션, 재질 데이터를 외부 게임 엔진, 웹 뷰어, 타사 DCC 툴로 손실 없이 전달하는 필수 파이프라인 기능입니다. 내부적으로 Blender의 미터법 단위와 우측 지향(Right-handed) 좌표계를 타겟 플랫폼(Unreal Engine, Unity, 웹)의 표준에 맞게 변환하고 행렬(Matrix)을 재조정합니다.",
+  "access": "상단 메뉴 바에서 File → Export → FBX (.fbx) 또는 glTF 2.0 (.glb/.gltf) 선택. 또는 F3 (Search) 키를 누르고 'Export FBX' 또는 'Export glTF 2.0'을 입력하여 실행.",
+  "options": [
+    {
+      "name": "Selected Objects",
+      "value": "체크박스 / 기본값: 꺼짐",
+      "effect": "씬 전체를 내보내지 않고 Viewport에서 현재 선택된 오브젝트만 추출합니다.",
+      "tip": "특정 에셋만 별도로 추출하여 패키징할 때 필수적으로 켭니다."
+    },
+    {
+      "name": "Apply Scalings",
+      "value": "FBX: FBX All / glTF: 객체 속성 따름 / 기본값: FBX는 All, glTF는 보존",
+      "effect": "오브젝트에 적용된 비정상적인 스케일 값을 메쉬 데이터에 직접 베이크하여 엔진 크기 오류를 방지합니다.",
+      "tip": "게임 엔진에 가져갔을 때 콜라이더나 물리 크기가 찌그러진다면 이 옵션을 확인하세요."
+    },
+    {
+      "name": "Forward / Up Axis",
+      "value": "축 조합 / 기본값: FBX는 -Z Forward / Y Up, glTF는 Y Forward / Z Up",
+      "effect": "내보낼 때 대상 플랫폼의 좌표계 기준에 맞추어 전방(Forward)과 상단(Up) 축을 회전 변환합니다.",
+      "tip": "Unreal Engine이나 Unity로 넘길 때 축이 뉘여진다면 이 항목을 타겟 엔진 사양에 맞게 조정해야 합니다."
+    },
+    {
+      "name": "Bake Animation",
+      "value": "체크박스 / 기본값: 켜짐",
+      "effect": "오브젝트의 애니메이션 및 본(Bone)의 Keyframe을 매 프레임마다 베이크하여 내보냅니다.",
+      "tip": "정적 에셋(Static Mesh)을 내보낼 때는 애니메이션 용량 낭비를 막기 위해 끕니다."
+    },
+    {
+      "name": "Format (glTF)",
+      "value": "glb / gltf 드롭다운 / 기본값: .glb",
+      "effect": "단일 바이너리 파일(.glb)로 묶을지, 텍스처와 JSON(.gltf)으로 분리할지 결정합니다.",
+      "tip": "웹에 곧바로 임베드하거나 단일 파일로 공유할 때는 .glb를 사용합니다."
+    },
+    {
+      "name": "Textures (glTF)",
+      "value": "Automatic / Copy / 기본값: Automatic",
+      "effect": "에셋에 연결된 이미지 텍스처를 glTF Package 내부에 포함하거나 외부 경로로 유지합니다.",
+      "tip": "웹 뷰어 호환성을 높이려면 텍스처가 내장되는 설정을 유지하는 것이 안전합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "FBX Export Mode",
+      "desc": "전통적인 게임 및 VFX 파이프라인 표준 포맷으로, 복잡한 스켈레탈 애니메이션과 다중 머티리얼 구조를 안정적으로 전달합니다."
+    },
+    {
+      "name": "glTF 2.0 Export Mode",
+      "desc": "차세대 웹 표준이자 PBR 머티리얼에 최적화된 포맷으로, 텍스처와 메쉬를 가볍게 압축하여 실시간 웹 렌더링에 적합합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "Unreal Engine용 캐릭터 스켈레탈 에셋 Export",
+      "steps": [
+        "오브젝트 모드에서 캐릭터 메쉬와 아마ature(본)를 함께 선택합니다.",
+        "File → Export → FBX (.fbx)를 엽니다.",
+        "우측 패널에서 'Selected Objects'를 체크하여 불필요한 씬 오브젝트를 제외합니다.",
+        "Transform 탭에서 Forward를 -Z Forward로, Up을 Z Up(또는 엔진 표준)으로 맞춥니다.",
+        "Armature 탭에서 'Add Leaf Bones'를 해제하고, Bake Animation이 켜져 있는지 확인한 후 Export FBX를 누릅니다."
+      ]
+    },
+    {
+      "title": "웹 뷰어용 PBR 가구 에셋 Export",
+      "steps": [
+        "오브젝트를 선택한 상태에서 Ctrl+A를 눌러 'All Transforms'를 적용(Apply)합니다.",
+        "File → Export → glTF 2.0 (.glb/.gltf)을 선택합니다.",
+        "Format을 단일 파일 배포를 위해 .glb로 설정합니다.",
+        "Include 탭에서 'Selected Objects'를 체크하고 텍스처 설정이 포함되어 있는지 확인합니다.",
+        "Export glTF 2.0 버튼을 눌러 웹 전용 최적화 파일을 생성합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "고해상도 스냅샷이나 과도한 폴리곤 수를 가진 메쉬는 Export 전 Decimate나 Subdivision 레벨을 낮추어 파일 크기를 최적화하세요.",
+    "애니메이션 Keyframe이 너무 많을 경우 Bake Animation의 샘플링 간격을 조절하거나 불필요한 본 구조를 정리하세요.",
+    "텍스처 크기가 4K 이상일 경우 glTF/FBX Export 시 메모리 소모가 심하므로 2K 이하로 축소하는 것을 권장합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "엔진에 가져왔을 때 캐릭터가 누워 있거나 방향이 반대로 배치됩니다.",
+      "fix": "Export 옵션의 Transform 탭에서 Forward와 Up 축 설정을 타겟 엔진(예: Unreal은 -Z Forward / Z Up)에 맞게 변경하세요."
+    },
+    {
+      "symptom": "스케일이 1이 아닌 상태로 내보내져 엔진에서 크기가 비정상적으로 거대하거나 작습니다.",
+      "fix": "Export 전 Viewport에서 Ctrl+A를 누르고 'Scale'을 적용(Apply)한 뒤 다시 내보내세요."
+    },
+    {
+      "symptom": "glTF로 내보냈는데 웹에서 텍스처가 완전히 깨지거나 하얗게 나옵니다.",
+      "fix": "glTF 설정 중 PBR 머티리얼(Principled BSDF)의 Base Color 슬롯에 올바른 이미지 텍스처가 연결되어 있는지 확인하고, Export 텍스처 옵션을 체크하세요."
+    }
+  ],
+  "versions": "Blender 4.0 이상 버전부터는 FBX 및 glTF Export UI 패널의 구성과 기본 축 정렬 알고리즘이 일부 개선되어 최신 게임 엔진과의 호환성이 더욱 향상되었습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20FBX%20and%20glTF%20export",
+  "grounded": true,
+  "at": "2026-11-30T19:49:02+00:00"
+}
