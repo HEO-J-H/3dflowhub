@@ -128,12 +128,14 @@ def _cp949_ok(ch: str) -> bool:
 def post(item: dict) -> str:
     """카페 글쓰기 API — 제목·본문은 UTF-8 로 URL 인코딩해서 보내야 한글이 깨지지 않음 (네이버 문서)."""
     c = _cfg()
-    # 인코딩 실험 (2026-11-30): 폼 방식은 UTF-8 한 번=MS949로 읽혀 깨짐, UTF-8 두 번=999, MS949 한 번=UTF-8로 읽혀 깨짐.
-    # → 퍼센트 인코딩을 쓰지 않는 multipart/form-data 로 보냄 (각 칸을 UTF-8 글자 그대로 — 네이버 이미지 첨부 예제와 같은 방식)
-    parts = {"subject": (None, _ms949(item["subject"]).encode("utf-8"), "text/plain; charset=UTF-8"),
-             "content": (None, _ms949(item["content"]).encode("utf-8"), "text/plain; charset=UTF-8")}
-    r = requests.post(f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{c['menu']}/articles", files=parts, timeout=30,
-                      headers={"Authorization": f"Bearer {access_token()}"})
+    # 인코딩 (2026-11-30 시험 A 로 확인): 네이버 자바 예제처럼 UTF-8 '이중' 인코딩, 공백은 + (quote_plus 두 번), 폼 방식
+    # (폼+한 번=깨짐, quote 두 번·multipart=깨짐/999 — 시험 글 A 만 한글 정상)
+    from urllib.parse import quote_plus
+    data = ("subject=" + quote_plus(quote_plus(_ms949(item["subject"])))
+            + "&content=" + quote_plus(quote_plus(_ms949(item["content"]))))
+    r = requests.post(f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{c['menu']}/articles", data=data, timeout=30,
+                      headers={"Authorization": f"Bearer {access_token()}",
+                               "Content-Type": "application/x-www-form-urlencoded"})
     if not r.ok:
         raise RuntimeError(f"카페 게시 실패 {r.status_code}: {r.text[:200]}")
     res = (r.json().get("message") or {}).get("result") or {}
