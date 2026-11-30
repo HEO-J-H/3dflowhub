@@ -113,7 +113,8 @@ def access_token() -> str:
 def post(item: dict) -> str:
     """카페 글쓰기 API — 제목·본문은 UTF-8 로 URL 인코딩해서 보내야 한글이 깨지지 않음 (네이버 문서)."""
     c = _cfg()
-    data = urlencode({"subject": quote(item["subject"]), "content": quote(item["content"])})
+    # 네이버 공식 예제 그대로: 값을 한 번만 quote 해서 직접 이어 붙임 (urlencode 로 한 번 더 감싸면 이중 인코딩 → 403·999, 2026-11-30)
+    data = "subject=" + quote(item["subject"]) + "&content=" + quote(item["content"])
     r = requests.post(f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{c['menu']}/articles", data=data, timeout=30,
                       headers={"Authorization": f"Bearer {access_token()}",
                                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"})
@@ -148,15 +149,20 @@ def run(now: datetime | None = None) -> str:
     if not due(now):
         return f"게시 시각 아님 (초안 {added}개 추가)"
     s = state()
+    for x in s["queue"]:  # 인코딩 수정 전(2026-11-30) 실패한 첫 글은 한 번 더 시도
+        if x["status"] == "failed" and "999" in x.get("error", "") and not x.get("tries"):
+            x["status"] = "approved"
     item = next((x for x in s["queue"] if x["status"] == "approved"), None)
     if not item:
         return "승인된 초안 없음 — 현황판 홍보 탭에서 승인"
     try:
         link = post(item)
     except Exception as e:  # noqa: BLE001
-        item["status"], item["error"] = "failed", str(e)[:300]
+        item["tries"] = item.get("tries", 0) + 1
+        item["status"] = "approved" if item["tries"] < 3 else "failed"  # 일시 오류면 다음 실행에서 다시, 3번 실패하면 멈춤
+        item["error"] = str(e)[:300]
         _save(s)
-        return f"실패: {e}"
+        return f"실패({item['tries']}/3): {e}"
     item.update(status="posted", posted_at=datetime.now(KST).isoformat(timespec="seconds"), article=link)
     _save(s)
     return f"게시 완료: {item['subject']} → {link}"
