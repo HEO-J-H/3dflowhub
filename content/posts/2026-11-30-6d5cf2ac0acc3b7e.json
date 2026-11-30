@@ -1,5 +1,5 @@
 {
-  "title_ko": "Gaussian Splatting SLAM — 기하학 기반 Keyframe 선택",
+  "title_ko": "Geometry-Aware Keyframe Selection for Efficient Gaussian Spl",
   "title": "Geometry-Aware Keyframe Selection for Efficient Gaussian Splatting SLAM",
   "url": "https://arxiv.org/abs/2611.37444v1",
   "domain": "AI 3D",
@@ -12,48 +12,70 @@
     "SuperPoint",
     "LightGlue"
   ],
-  "summary": "기하학적 일관성을 평가해 불필요한 Keyframe을 줄이고 연산 속도를 높인 Gaussian Splatting SLAM Framework 연구입니다.",
-  "insight": "저장 공간 소비량을 최대 71.0% 줄이고 실행 시간을 42.8% 단축하여 실시간 3D 재구성의 한계를 보완합니다. 기존의 시간 샘플링이나 단순 모션 기준 대신 SuperPoint-LightGlue 대응점을 활용해 렌더링 품질 저하 없이 Tracking 오차를 낮춥니다.",
-  "try_it": [
-    "ReplicaMultiagent 또는 AriaMultiagent 벤치마크 데이터셋을 준비합니다.",
-    "Coko-SLAM과 제안된 기하학적 일관성 기반 키프레임 선택 알고리즘의 연산 시간을 비교합니다.",
-    "저장 공간 및 추적 ATE 수치의 변화를 측정합니다."
-  ],
+  "summary": "Gaussian Splatting SLAM에서 중복 Keyframe을 줄이기 위해 기하학적 일치도와 시점 변화를 함께 평가하는 Framework를 제안합니다.",
+  "insight": "이 연구의 기하학적 일치도와 시점 변화 결합 방식은 추후 대규모 실내외 3D 스캔 및 멀티에이전트 실시간 매핑 Pipeline 불필요한 연산을 줄이는 데 기여할 수 있습니다. 특히 모바일 및 멀티에이전트 환경에서 메모리와 Runtime 제약을 해결하기 위한 효율적인 프레임 선별 알고리즘 개발에 참고가 될 수 있습니다.",
+  "try_it": [],
   "sections": [
     {
-      "heading": "기존 Gaussian Splatting SLAM의 Keyframe 중복 문제",
-      "body": "기존의 Keyframe 삽입 방식은 시간적 샘플링이나 개별 모션 기준에 의존하여 후보 관측값과 현재 기준 Keyframe 사이의 기하학적 관계를 명시적으로 고려하지 못합니다. 이로 인해 불필요한 Keyframe이 누적되어 저장 공간 소비와 최적화 오버헤드가 증가하는 문제가 발생합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존의 Gaussian Splatting SLAM(GS-SLAM) 시스템은 연속된 프레임에서 발생하는 중복 관측으로 인해 스토리지 소비와 최적화 연산 오버헤드가 증가하는 문제를 겪습니다. 단순한 시간 간격 샘플링이나 단일 모션 기준은 후보 관측과 현재 기준 Keyframe 사이의 기하학적 관계를 충분히 반영하지 못합니다."
     },
     {
-      "heading": "참조 상대적 Keyframe 선택 Framework 구조",
-      "body": "제안된 Framework는 기하학적 일관성, 상대적 카메라 움직임, 회전 보상 이미지 변위를 기반으로 후보 관측값을 평가합니다. 희소 SuperPoint-LightGlue 대응점을 이뷰 추정으로 기하학적으로 검증하여 일관성 지표를 도출합니다."
+      "heading": "핵심 아이디어",
+      "body": "후보 프레임이 기준 Keyframe에 대해 충분한 변화를 가졌는지 평가하기 위해 참조 상대적(reference-relative) Keyframe 선택 프레임을 도입합니다. SuperPoint와 LightGlue를 통한 희소 대응점(sparse correspondences)의 기하학적 검증, 상대 카메라 운동, 회전 보상된 이미지 변위 등 세 가지 측정 지표를 유효성 기준(utility criterion)으로 결합합니다."
     },
     {
-      "heading": "ReplicaMultiagent 및 AriaMultiagent 실험 결과",
-      "body": "평가된 시퀀스에서 Coko-SLAM과 비교했을 때 저장 공간 소비를 최대 71.0% 줄이고 엔드투엔드 Runtime을 최대 42.8% 단축했습니다. 동시에 경쟁력 있는 렌더링 품질을 유지하며 평균 Tracking ATE를 21.2%에서 57.9%까지 낮추는 성능을 기록했습니다."
+      "heading": "방법",
+      "body": "첫째, SuperPoint로 특징점을 추출하고 LightGlue로 기준 Keyframe과 대응점을 찾습니다. 둘째, RANSAC을 이용해 기본 행렬(essential matrix)을 추정하고 기하학적 일치도 점수 G_i를 계산합니다. 셋째, 상대 카메라 운동 M_i와 회전 보상 호모그래피 기반의 이미지 변위 P_i를 측정하여 시점 변화를 평가하고 이를 종합적인 유효성 점수로 산출합니다."
     },
     {
-      "heading": "다중 선택 단서 통합에 따른 어블레이션 분석",
-      "body": "모션 전용 선택 방식과 제안된 다중 단서 통합 기준을 비교하여 여러 선택 단서를 조합했을 때의 효과를 검증했습니다. 이를 통해 계산 오버헤드를 줄이면서도 Tracking 및 렌더링 성능을 안정적으로 유지할 수 있음을 확인했습니다."
+      "heading": "결과 (논문 수치)",
+      "body": "ReplicaMultiagent와 AriaMultiagent 데이터셋 실험 결과, 제안 방법은 평가된 시퀀스에서 Coko-SLAM 대비 스토리지 소비를 최대 71.0%, 엔드투엔드 Runtime을 최대 42.8% 줄였습니다. 또한 ReplicaMultiagent에서 평균 Tracking ATE를 21.2-57.9% 줄이면서도 경쟁력 있는 렌더링 품질을 달성했습니다."
+    },
+    {
+      "heading": "한계점",
+      "body": "논문에서는 저텍스처, 모션 블러, 고도로 동적인 영역에서는 대응점 품질이 저하될 수 있으며, 실제 기하학적 시차(parallax)가 장면 깊이와 카메라 이동에 따라 달라진다는 점을 언급합니다. 단일 기준 대신 여러 단서를 결합하여 보완하지만 복잡한 동적 환경에서의 한계는 여전히 존재합니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "논문 본문에는 별도의 공개 Source Code URL이 명시되어 있지 않으며, 깃허브 이슈 리포트 관련 링크 및 LaTeXML 기반의 HTML 변환 관련 링크만 포함되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "이 논문에서 제안하는 핵심 알고리즘의 목적은 무엇인가요?",
-      "a": "Gaussian Splatting SLAM에서 중복 Keyframe을 제거하여 저장 공간과 연산 부하를 줄이는 동시에 Tracking 정확도와 렌더링 품질을 유지하는 것입니다."
+      "q": "제안하는 방법은 어떤 측정 지표들을 조합하여 Keyframe을 선택하나요?",
+      "a": "대응점 기반의 기하학적 일치도, 상대 카메라 운동, 그리고 회전 보상된 이미지 변위 등 세 가지 측정을 결합하여 유효성 기준으로 사용합니다."
     },
     {
-      "q": "어떤 데이터셋에서 성능이 검증되었나요?",
-      "a": "ReplicaMultiagent 및 AriaMultiagent 시퀀스에서 기존 Coko-SLAM 방식과 비교 검증되었습니다."
+      "q": "기존 Coko-SLAM과 비교하여 어떤 성능 향상이 있었나요?",
+      "a": "ReplicaMultiagent와 AriaMultiagent 시퀀스에서 스토리지 소비를 최대 71.0%, 엔드투엔드 Runtime을 최대 42.8% 줄였으며, 평균 Tracking ATE를 21.2-57.9% 감소시켰습니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2611.37444v1/Figures/RIVF_Aug30.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2611.37444v1/Figures/RIVF_Aug30.png",
+        "caption": "Fig. 1 : An overview of our approach to keyframing.",
+        "caption_ko": "키프레임 선정 접근 방식의 전체 개요"
+      }
+    ]
   },
   "collected_at": "2026-11-30T06:45:37.889580+00:00",
   "notion_id": "",
   "id": "2026-11-30-6d5cf2ac0acc3b7e",
   "img_tried": true,
-  "img_ok": "2026-11-30T06:56:04+00:00"
+  "img_ok": "2026-11-30T06:56:04+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-11-30T07:06:09+00:00"
 }

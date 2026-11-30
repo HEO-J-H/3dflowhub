@@ -1,59 +1,100 @@
 {
-  "title_ko": "AnyStitch 연구 논문 — 대규모 시차 이미지 스티칭",
+  "title_ko": "AnyStitch: 대형 시차 이미지 스티칭을 위한 생성형 Framework",
   "title": "AnyStitch: Generative Large Parallax Image Stitching",
   "url": "https://arxiv.org/abs/2611.37898v1",
   "domain": "AI 3D",
   "category": "기타 AI 3D",
   "topic": "연구·논문",
   "tags": [
-    "AnyStitch",
-    "SIGGRAPH Asia 2026",
+    "Image Stitching",
+    "Generative Model",
     "3D Gaussian Splatting",
-    "파노라마",
-    "컴퓨터 비전"
+    "Diffusion Transformer",
+    "Computational Photography"
   ],
-  "summary": "SIGGRAPH Asia 2026에 채택된 AnyStitch는 대규모 시차가 존재하는 여러 이미지를 3D 구조 기반 참조 생성 방식으로 매끄러운 파노라마로 결합하는 프레임워크입니다.",
-  "insight": "ACM Transactions on Graphics에 등재된 본 연구는 기존 2D 와프 앤 블렌드 방식의 한계를 극복하기 위해 3D 피드포워드 모델과 HPRoPE를 도입했습니다. 3D Gaussian Splatting 씬을 활용한 감독 학습 데이터셋 구성을 통해 카메라 모션이 큰 다중 뷰 스티칭에서 발생하는 왜곡을 해결합니다.",
+  "summary": "대형 시차가 존재하는 다수의 이미지를 3D 기하학적 사전 지식과 생성형 모델을 결합해 이음새 없이 완벽한 파노라마로 합성하는 프레임워크입니다.",
+  "insight": "이 기술이 발전하면 실사 촬영본이나 드론 캡처에서 대형 시차로 인해 발생하던 스티칭 오류를 획기적으로 줄여, 복잡한 야외 환경이나 건축물 촬영본을 파노라마로 변환하는 작업 흐름이 훨씬 간편해질 가능성이 있습니다. 특히 3D 공간 정보를 활용하는 생성형 툴들과 결합된다면 아티스트가 수동으로 이음새를 수정하는 시간을 크게 아껴줄 수 있습니다.",
   "try_it": [
-    "SIGGRAPH Asia 2026 채택 논문 원문과 arXiv:2611.37898 레퍼런스를 통해 Hierarchical Projected Rotary Positional Encoding 수식을 확인합니다.",
-    "3D Gaussian Splatting 데이터셋을 활용한 지도 미세 조정 방식을 연구 레포지토리에서 검토합니다."
+    "AnyStitch 프로젝트 페이지(https://cecret3350.github.io/AnyStitch/)에 접속합니다.",
+    "다양한 시점과 투영 타입(직선, 원통형, 평행 투영 등)에 따른 파노라마 합성 결과를 확인합니다."
   ],
   "sections": [
     {
-      "heading": "대규모 시차 문제와 기존 방식의 한계",
-      "body": "광시야각 파노라마 스티칭은 계산 사진학과 실감형 시각 콘텐츠 제작에서 필수적이지만 심각한 기하학적 격차로 인해 어려움을 겪습니다. 전통적인 와프 앤 블렌드 기법은 2D 기하학적 변환에만 국한되어 있어 3D 구조를 해결하지 못하고 대규모 시차 씬에서 실패합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존의 'warp-and-blend' 방식은 2D 변환에만 의존해 3D 구조를 해결하지 못하므로, 카메라가 이동하면서 발생하는 대형 시차(Large Parallax) 환경에서는 심각한 왜곡과 스티칭 실패를 유발합니다. 이 논문은 넓은 시야각(FOV) 확보를 위해 다수의 입력을 3D 지오메트리 기반으로 자연스럽게 결합하는 생성형 접근법을 연구합니다."
     },
     {
-      "heading": "참조 기반 생성 방식의 AnyStitch 프레임워크",
-      "body": "AnyStitch는 스티칭 문제를 참조 기반 이미지 생성 프로세스로 재구성하여 인공적인 Artifact를 자연스럽게 방지합니다. 3D 피드포워드 모델을 기반으로 한 Hierarchical Projected Rotary Positional Encoding을 제안하여 입력과 파노라마 캔버스 간의 기하학적 관계를 정확하게 설정합니다."
+      "heading": "핵심 아이디어",
+      "body": "스티칭 문제를 단순히 이미지를 섞는 과정이 아니라 레퍼런스 기반 이미지 생성 과정으로 재정의합니다. 3D 피드포워드 모델로 깊이와 카메라 포즈를 추정하고, 이를 바탕으로 HPRoPE(Hierarchical Projected Rotary Positional Encoding)를 제안하여 입력 레퍼런스와 생성되는 파노라마 사이의 정확한 기하학적 대응 관계를 확립합니다."
     },
     {
-      "heading": "공간 자기회귀 생성과 3D Gaussian Splatting 데이터셋",
-      "body": "생성된 이미지의 해상도가 입력 개수에 따라 달라지므로 유연한 해상도로 시각적으로 일관된 파노라마를 만들기 위해 공간 자기회귀 생성 전략을 설계했습니다. 모델의 지도 미세 조정을 위해 3D Gaussian Splatting 씬을 활용한 한 쌍의 데이터셋을 구축했습니다."
+      "heading": "방법 (단계)",
+      "body": "먼저 3D 피드포워드 모델을 통해 각 입력 이미지의 카메라 포즈와 깊이 맵을 추출합니다. 다음으로 HPRoPE를 계산하여 최종 파노라마 캔버스와의 공간적 매핑을 정밀하게 제어합니다. 마지막으로 Diffusion Transformer(DiT) 기반의 패치 단위 공간 자귀회귀(Spatial Autoregressive) 생성 전략을 통해 다양한 Resolution의 파노라마를 순차적으로 완성합니다."
     },
     {
-      "heading": "다중 뷰 확장성과 동적 씬 처리",
-      "body": "본 프레임워크는 티저 기준 22개 뷰와 같이 변동하는 수의 입력을 매끄럽게 결합할 수 있습니다. 또한 카메라 모션이 큰 조건에서도 타겟 뷰와 투영 유형을 유연하게 제어하며 단순한 동적 씬까지 처리합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "논문은 드론 항공 시점(직선 투영), 캐주얼 워킹 투어(원통형 투영), 거리 뷰(평행 투영) 등 다양한 투영 유형과 22개 이상의 뷰를 포함하는 다중 뷰 입력에서 시각적으로 일관된 고해상도 파노라마를 성공적으로 생성함을 입증했습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "정확한 3D 기하 구조 추정에 의존하므로 깊이 추정이 부정확할 경우 정보 손실이나 구조적 왜곡이 발생할 수 있으며, 복잡한 동적 장면에 대해서는 한계가 존재합니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "3D Gaussian Splatting(3DGS) 장면을 활용하여 대형 시차 입력과 정확한 정답 데이터(Ground Truth)를 쌍으로 묶은 합성 데이터셋인 AnyStitchSyn을 구축하였으며, 프로젝트 페이지(https://cecret3350.github.io/AnyStitch/)가 공개되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "AnyStitch는 어떤 문제를 해결하나요?",
-      "a": "기존 2D 변환 방식이 해결하지 못했던 대규모 시차와 3D 구조 불일치를 극복하여 여러 참조 이미지를 왜곡 없이 매끄러운 파노라마로 결합합니다."
+      "q": "기존 2D 스티칭 방식이 대형 시차 환경에서 실패하는 이유는 무엇인가요?",
+      "a": "2D 변환(호모그래피나 광학 흐름)에만 국한되어 근저에 있는 3D 구조를 해결하지 못하고 겹치는 3D 1구조를 분리해내지 못하기 때문입니다."
     },
     {
-      "q": "어떤 기술적 방법론이 사용되었나요?",
-      "a": "3D 피드포워드 모델 기반의 Hierarchical Projected Rotary Positional Encoding과 공간 자기회귀 생성 전략을 사용하며, 3D Gaussian Splatting 씬으로 구성된 데이터셋으로 학습합니다."
+      "q": "HPRoPE는 어떤 역할을 수행하나요?",
+      "a": "입력 레퍼런스와 생성된 이미지 간의 위치 부호화를 통합하며, 서로 다른 어텐션 헤드에 다양한 투영 정밀도를 할당해 기하학적 정확도와 콘텐츠 충실도를 동시에 보존합니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2611.37898v1/teaser2.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2611.37898v1/teaser2.png",
+        "caption": "Figure 1. Panoramas synthesized by AnyStitch across three distinct scenes with varying projection types. Top : Drone aerial perspective (rectilinear projection). Middle : Casual walking-tour captures ( Knapitsch et al., 2017 ) involving both camera translation and pure rotation (cylindrical projecti",
+        "caption_ko": "그림 1. 세 가지 서로 다른 장면과 투영 유형에서 AnyStitch로 합성된 파노라마 예시입니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2611.37898v1/pipeline.png",
+        "caption": "Figure 2. The pipeline overview of AnyStitch. We first extract depths and camera poses via a 3D feed-forward model to determine the final size of panoramic canvas and compute the Hierarchical Projected RoPE (HPRoPE), establishing precise geometric conditioning. Subsequently, a Diffusion Transformer ",
+        "caption_ko": "그림 2. AnyStitch의 전체 파이프라인 개요입니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2611.37898v1/2head_rope2.png",
+        "caption": "Figure 3. Illustration of HPRoPE. Dense-depth projection captures fine-grained geometry but can lose information around inaccurate depth boundaries, while median-depth projection provides coarse yet stable alignment that better preserves content fidelity. HPRoPE evenly assigns the two projected RoPE",
+        "caption_ko": "그림 3. HPRoPE의 작동 원리 일러스트레이션입니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2611.37898v1/relative_rope.png",
+        "caption": "Figure 4. Relative RoPE in each step of spatial autoregressive generation.",
+        "caption_ko": "그림 4. 공간 자귀회귀 생성의 각 단계별 상대적 RoPE 구조입니다."
+      }
+    ]
   },
   "collected_at": "2026-11-30T06:45:34.848956+00:00",
   "notion_id": "",
   "id": "2026-11-30-8ca471cfca019f54",
   "img_tried": true,
   "enriched": "2026-11-30",
-  "img_ok": "2026-11-30T06:56:02+00:00"
+  "img_ok": "2026-11-30T06:56:02+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-11-30T07:06:05+00:00"
 }
