@@ -1,0 +1,101 @@
+{
+  "id": "blender-fill-f-2cad",
+  "guide_id": "blender-fill-f-2cad",
+  "tool": "Blender",
+  "name": "Fill (F)",
+  "title": "Fill — 면 만들기",
+  "overview": "Blender의 Fill(F)은 선택한 버텍스나 엣지 사이에 위폴리곤 구조를 계산하여 새로운 면을 생성하는 핵심 모델링 명령어입니다. 내부적으로 Vertex 간의 연결 관계를 분석해 단일 면이나 삼각형 조합을 즉시 채워 넣으며, 구멍 난 메쉬를 수리하거나 오픈 외곽선을 닫을 때 필수적으로 사용됩니다.",
+  "access": "1. 3D Viewport Viewport에서 Tab 키를 눌러 Edit Mode 진입\n2. 상단 메뉴 Mesh 코너 -> Faces -> Fill (Hotkey F)\n3. F3 (또는 Space) 키를 누르고 'Fill' 검색 후 실행",
+  "options": [
+    {
+      "name": "Fill",
+      "value": "",
+      "effect": "선택된 Vertex 또는 엣지 루프 사이에 단일 면 또는 삼각형/사각형 면을 생성합니다.",
+      "tip": "4개 이상의 Vertex가 선택된 경우 주로 N-gon(다각형) 형태의 면이 생성되므로 서브디비전 전 Topology 정리에 주의해야 합니다."
+    },
+    {
+      "name": "Grid Fill",
+      "value": "",
+      "effect": "원형이나 사각형의 닫힌 엣지 루프 구멍을 격자(Grid) 패턴의 깔끔한 사각형 폴리곤 메쉬로 채웁니다.",
+      "tip": "구멍을 이루는 외곽 엣지(Vertex)의 개수가 짝수일 때 가장 안정적으로 작동하며, 원형 구멍 메우기에 매우 효과적입니다."
+    },
+    {
+      "name": "Span",
+      "value": "",
+      "effect": "Grid Fill 실행 시 격자의 분할 방향과 Resolution(U/V 방향)를 조절합니다.",
+      "tip": "값의 크기에 따라 메쉬의 흐름(Flow)이 바뀌므로 주변 Topology와 흐름이 이어지도록 맞추어 줍니다."
+    },
+    {
+      "name": "Offset",
+      "value": "",
+      "effect": "Grid Fill 실행 시 격자 패턴의 정렬 위치(회전 값)를 변경합니다.",
+      "tip": "주변 엣지 플로우와 각도가 어긋날 때 회전시켜 대칭을 맞출 수 있습니다."
+    },
+    {
+      "name": "Beauty",
+      "value": "체크박스",
+      "effect": "Grid Fill 내부의 삼각형 분할을 시각적으로 더 균형 잡힌 형태로 자동 정돈합니다.",
+      "tip": "대부분의 경우 켜두는 것이 Topology 품질 유지에 유리합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Vertex Mode (1)",
+      "desc": "Vertex를 개별 순서대로 선택하거나 무작위로 선택한 뒤 F 키를 눌러 연결 및 면 생성"
+    },
+    {
+      "name": "Edge Mode (2)",
+      "desc": "끊어진 엣지 루프나 마주보는 두 엣지를 선택하여 다면체 브릿지 형태로 면 확장"
+    }
+  ],
+  "recipes": [
+    {
+      "title": "원형 구멍을 깔끔한 사각형(Quad) Grid로 메우기",
+      "steps": [
+        "Edge Select(2) 모드에서 Alt + 클릭으로 원형 구멍의 외곽 엣지 루프를 선택합니다.",
+        "상단 메뉴에서 Mesh -> Faces -> Grid Fill을 선택합니다.",
+        "왼쪽 아래 Operator Panel에서 Span과 Offset 값을 조절하여 주변 Topology와 라인을 정렬합니다.",
+        "Viewport에서 사각형 메쉬 패턴이 균일하게 채워졌는지 확인합니다."
+      ]
+    },
+    {
+      "title": "잘려나간 실린더 측면 수동 복구",
+      "steps": [
+        "Edge Select 모드에서 마주보는 두 개의 엣지를 선택합니다.",
+        "Hotkey F 키를 눌러 두 엣지 사이에 사각형 면을 생성합니다.",
+        "필요에 따라 반복해서 F 키를 눌러 열린 측면 라인을 따라 면을 연속적으로 채워 나갑니다.",
+        "Alt + N을 눌러 법선(Normals) 방향이 올바른지 확인합니다."
+      ]
+    },
+    {
+      "title": "N-gon을 다수의 삼각/사각 면으로 변환하기 위한 준비",
+      "steps": [
+        "면(Face Select) 모드에서 구멍이 메워진 거대한 N-gon 면을 선택합니다.",
+        "Alt + J 키를 눌러 N-gon을 쿼드(Quad) 및 삼각 면으로 변환(Triangles to Quads)합니다.",
+        "필요시 Ctrl + T를 눌러 완전한 삼각형 구조로 쪼개어 후속 스컬프나 시뮬레이션에 대비합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "수천 개 이상의 Vertex가 포함된 거대한 엣지 루프에 Grid Fill을 실행하면 연산이 지연될 수 있습니다.",
+    "불필요하게 고밀도인 구멍의 경우 Dissolve 등을 통해 엣지 개수를 줄인 후 Fill을 실행하는 것이 효율적입니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Grid Fill 실행 시 'Selected edges do not form a closed loop' 오류가 발생합니다.",
+      "fix": "선택한 엣지가 중간에 끊어져 있거나 완전히 닫힌 루프(Closed Loop) 형태가 아닙니다. Vertex 간 중복(Double Vertices)이 있는지 확인하고 M 키 -> By Distance로 정리하세요."
+    },
+    {
+      "symptom": "Grid Fill의 Span을 조절해도 원하던 모양으로 메워지지 않습니다.",
+      "fix": "구멍 외곽의 전체 Vertex 개수가 홀수인지 확인하세요. Grid Fill은 짝수 개수 외곽선에서 가장 안정적으로 작동하므로 컷(Knife) 도구 등으로 Vertex 개수를 짝수로 맞춰줍니다."
+    },
+    {
+      "symptom": "F 키로 면을 채웠는데 렌더링 시 해당 면이 검게 나오거나 투명해집니다.",
+      "fix": "면의 법선(Normal) 방향이 뒤집힌 상태입니다. Mesh -> Normals -> Recalculate Outside (Shift + N)를 실행하여 올바른 방향으로 정렬하세요."
+    }
+  ],
+  "versions": "Blender 4.x 대 버전에서도 기본 Fill 및 Grid Fill Hotkey와 패널 구조는 동일하게 유지되며, Topology 계산 속도가 최적화되었습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Fill%20%28F%29",
+  "grounded": false,
+  "at": "2026-11-30T21:59:11+00:00"
+}
