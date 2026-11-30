@@ -1,0 +1,93 @@
+{
+  "id": "ai-3d-ai-displacement-map-generation-55d8",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "AI 3D 텍스처 및 머티리얼",
+  "name": "AI displacement map generation",
+  "title": "AI 디스플레이스먼트맵 생성 — 평면 이미지나 텍스처로부터 실제 지오메트리 굴곡을 표현할 수 있는 고밀도 높",
+  "summary": "AI displacement map generation은 텍스트 프롬프트나 2D 이미지를 기반으로 고밀도 높이맵(Displacement Map)을 자동 생성하여, 3D 모델 표면에 정교한 입체감을 더해주는 최신 기술입니다.",
+  "when": [
+    "수작업으로 스컬프팅하기 번거로운 미세한 벽돌, 가죽, 암석 등의 표면 질감을 빠르게 만들 때",
+    "2D 컨셉 아트나 사진을 바탕으로 즉시 3D 디스플레이스먼트 맵과 노멀 맵을 추출해야 할 때",
+    "로우폴리곤 모델의 실루엣과 요철을 가볍고 빠르게 리얼하게 디테일 업하고 싶을 때"
+  ],
+  "steps": [
+    "AI 3D 제너레이터(또는 Substance Sampler, Adobe Firefly 등)를 실행하고 텍스트 Prompt를 입력하거나 소스 이미지를 업로드합니다.",
+    "Generate 또는 Process 버튼을 눌러 AI가 타일러블(Tiling) 흑백 높이맵과 노멀 맵을 생성하도록 기다립니다.",
+    "생성된 맵의 디테일(Depth, Contrast)과 타일링 상태를 미리보기 창에서 확인하고 파라미터를 조정합니다.",
+    "Export 메뉴를 통해 16-bit 또는 32-bit 포맷(EXR, TIFF 등)의 Displacement Map 파일로 저장합니다.",
+    "Blender, 3ds Max 또는 Unreal Engine 등의 머티리얼 에디터에 해당 맵을 불러와 Displacement 슬롯에 연결합니다."
+  ],
+  "params": [
+    {
+      "name": "Prompt",
+      "desc": "생성하고자 하는 표면 질감이나 패턴을 텍스트로 설명합니다."
+    },
+    {
+      "name": "Depth Scale",
+      "desc": "디스플레이스먼트 맵의 최대 돌출 높이와 깊이감을 조절합니다."
+    },
+    {
+      "name": "Tileability",
+      "desc": "텍스처가 경계선 없이 자연스럽게 반복(Seamless)되도록 설정합니다."
+    },
+    {
+      "name": "Resolution",
+      "desc": "추출할 맵의 Resolution(예: 2K, 4K)를 선택합니다."
+    },
+    {
+      "name": "Normal Map Strength",
+      "desc": "함께 생성되는 노멀 맵의 세부 음영 강도를 조절합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "리얼한 고대 석벽 표면 제작",
+      "steps": [
+        "AI 툴에 'ancient cracked stone wall' Prompt를 입력해 타일링 맵을 생성합니다.",
+        "Depth Scale을 조절하여 균열의 깊이감을 강조한 뒤 16-bit EXR 형식으로 내보냅니다.",
+        "3D 모델의 Displacement 슬롯에 적용하고 렌더러의 서브디비전 설정을 켜서 실루엣을 변형합니다."
+      ]
+    },
+    {
+      "title": "가죽 시트 패턴 자동 생성",
+      "steps": [
+        "가죽 질감의 2D 레퍼런스 이미지를 AI 제너레이터에 업로드합니다.",
+        "Generate Displacement 옵션을 선택하여 흑백 높이맵을 추출합니다.",
+        "머티리얼에 연결하고 스케일을 맞춰 가구 3D 모델에 디테일을 더합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "낮은 비트 맵 사용 → 8-bit 이미지 사용으로 인해 표면에 계단 현상(Banding) 발생. 반드시 16-bit 또는 32-bit EXR 포맷으로 내보내 해결합니다.",
+    "메시의 세분화 부족 → 디스플레이스먼트 맵을 넣었으나 모델이 밋밋함. 모델에 TurboSmooth나 Subdivision Surface를 적용해 폴리곤 밀도를 높여 해결합니다."
+  ],
+  "related": [
+    "Displacement",
+    "Subdivision Surface",
+    "Normal Map",
+    "V-Ray Displacement"
+  ],
+  "videos": [
+    {
+      "id": "ZRfhwA4D1ww",
+      "title": "Create AI-Powered Displacement Maps for Blender (Fast & Easy)",
+      "author": "Karina Design"
+    },
+    {
+      "id": "H76fNVOKt6w",
+      "title": "Generate Displacement Map  with Nano Banana Ai",
+      "author": "R-GameArt"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=AI%203D%20AI%20displacement%20map%20generation",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "AI 3D",
+    "Substance Sampler",
+    "Adobe Firefly",
+    "Prompt"
+  ],
+  "at": "2026-11-30T00:44:52.098893+00:00"
+}
