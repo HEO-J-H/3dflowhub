@@ -1,0 +1,59 @@
+{
+  "title_ko": "Hand2Robot — Gaussian Splatting 기반 로봇 시연 데이터 수집 Framework",
+  "title": "Hand2Robot: An End-user Friendly Demonstration Collection Framework to Facilitate Home Deployment of Imitation Learning",
+  "url": "https://arxiv.org/abs/2611.36978v1",
+  "domain": "AI 3D",
+  "category": "로보틱스·월드모델",
+  "topic": "연구·논문",
+  "tags": [
+    "Gaussian Splatting",
+    "모방 학습",
+    "로보틱스",
+    "RGB-D",
+    "컴퓨터 비전"
+  ],
+  "summary": "Hand2Robot은 사용자의 맨손 RGB-D 녹화를 Gaussian Splatting 씬과 결합하여 로봇 모방 학습용 시연 데이터로 자동 변환하는 프레임워크입니다.",
+  "insight": "원격 조작 인터페이스 없이 인간의 자연스러운 손 동작만으로 모방 학습 데이터를 수집하는 구조입니다. Gaussian Splatting 씬 안에서 궤적을 재생하여 로봇 이미지를 매칭하고, 표면 근전도 센서로 악력을 정밀 제어합니다. 기존 SpaceMouse나 Meta Quest 3 입력 방식에 비해 큐브 조작 과제에서 압도적인 성공률 차이를 보여줍니다.",
+  "try_it": [
+    "egocentric RGB-D 녹화 장비를 활용해 사용자의 맨손 조작 데이터를 수집하는 환경을 설계합니다.",
+    "Gaussian Splatting 씬을 구성하고 궤적 재생을 통해 로봇 이미지를 매칭하는 파이프라인을 검토합니다.",
+    "표면 근전도 센서를 연동하여 물체 파지 시의 악력 제어 데이터 수집 정확도를 테스트합니다."
+  ],
+  "sections": [
+    {
+      "heading": "Hand2Robot 파이프라인과 RGB-D 데이터 변환",
+      "body": "사용자가 자신의 손으로 직접 과제를 시연하면 시스템이 이를 egocentric RGB-D 녹화물로 수집합니다. 수집된 기록은 시각운동 정책 학습 데이터로 변환되어 병렬 조립 그리퍼 제어에 활용됩니다. 원격 조작 장비를 다루는 별도의 기술적 숙련도 없이도 가정 환경에서 데이터 수집 진입 장벽을 낮춥니다."
+    },
+    {
+      "heading": "Gaussian Splatting 기반 궤적 재생",
+      "body": "Gaussian Splatting 씬 내에서 시연 궤적을 다시 재생하여 일치하는 로봇 이미지를 생성합니다. 6개의 파지 특화 접촉 프레임이 그리퍼의 포즈를 정의하며, 조작 단계를 예측해 과제에 알맞은 모션을 선택합니다. 보지 못한 오브젝트를 다룰 때도 기존 단일 규칙 프레임보다 정합 성공 횟수가 높습니다."
+    },
+    {
+      "heading": "근전도 센서 감독과 성능 평가",
+      "body": "보정된 표면 근전도(EMG) 센서를 통해 물체를 잡는 악력을 정밀하게 감독합니다. 연구진은 실험실과 실제 가정 환경을 포함한 7가지 과제를 테스트했으며, Spot과 Stretch 4 로봇에서 각각 88.9%, 87.8%의 매크로 평균 성공률을 기록했습니다. 큐브 과제 비교 실험에서 근전도 감독 없이도 SpaceMouse나 Meta Quest 3보다 높은 수치를 증명했습니다."
+    },
+    {
+      "heading": "실제 배치와 적용 범위",
+      "body": "연구는 로봇 모방 학습의 가정 내 배포를 가속하는 데 초점을 맞추고 있습니다. 복잡한 원격 제어 기기 대신 사람의 맨손 시연과 3D 공간 표현을 잇는 방식을 택했습니다. 데이터 수집 과정의 물리적 제약을 줄이고 실제 환경 적용성을 높이는 방향을 제시합니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hand2Robot은 어떤 데이터를 입력으로 사용하나요?",
+      "a": "사용자의 맨손으로 촬영한 egocentric RGB-D 녹화 데이터를 입력으로 사용합니다."
+    },
+    {
+      "q": "물체 파지 강도는 어떻게 제어되나요?",
+      "a": "보정된 표면 근전도(EMG) 센서를 활용하여 물체를 얼마나 단단히 쥐어야 하는지 감독합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2611.36978v1/images/pipeline_overview.png",
+    "video": ""
+  },
+  "collected_at": "2026-11-30T06:55:56.599262+00:00",
+  "notion_id": "",
+  "id": "2026-11-30-11bf42e7627f1b06",
+  "img_tried": true,
+  "enriched": "2026-11-30"
+}

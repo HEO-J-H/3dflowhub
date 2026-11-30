@@ -1,0 +1,50 @@
+{
+  "title_ko": "Gaussian Splatting 좁은 베이스라인 한계 극복 NBGS 논문",
+  "title": "When 3DGS Meets Narrow Baselines",
+  "url": "https://arxiv.org/abs/2611.36925v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "3DGS",
+    "Narrow Baseline",
+    "NBGS",
+    "Mip-Splatting",
+    "AI 3D"
+  ],
+  "summary": "카메라 간격이 극단적으로 좁은 환경에서 3D Gaussian Splatting의 기하학적 붕괴와 왜곡을 해결하는 NBGS Framework가 발표되었습니다.",
+  "insight": "작은 모션 클립 테스트에서 PSNR 32.01 dB를 기록하여 Mip-Splatting 대비 1.38 dB 향상된 성능을 보여줍니다.",
+  "try_it": [],
+  "sections": [
+    {
+      "heading": "좁은 베이스라인 환경의 3DGS 한계",
+      "body": "표준 Gaussian Splatting은 카메라 간격이 좁은 상황에서 시차가 부족해 씬 기하학적 정보가 심각하게 왜곡되는 문제를 겪습니다. 카메라 범위가 전체 씬 스케일의 1%에서 0.1% 수준으로 좁을 경우 기존 깊이 정규화 방식은 오류를 그대로 학습하게 만듭니다. 또한 스케일 차이를 무시한 절대 니어 컷오프(Near Cutoff) 설정은 렌더링 결과에 블러나 에일리어싱을 유발합니다."
+    },
+    {
+      "heading": "NBGS Framework의 세 가지 핵심 해결책",
+      "body": "제안된 NBGS는 카메라 범위 대신 깊이(Depths)를 이용해 씬 스케일을 표현하여 구조적 붕괴를 막습니다. 각 스파스 역깊이 추정값을 정규 분포로 모델링하고 이를 통해 광선 지도(Ray Supervision)를 가이드합니다. 마지막으로 이 분포들의 근접 경계(Near-side bounds)를 이용해 각 카메라의 니어 평면을 결정함으로써 블러와 에일리어싱을 제거합니다."
+    },
+    {
+      "heading": "정량적 성능 평가 및 정확도 비교",
+      "body": "소형 모션 클립 테스트에서 제안된 Framework는 32.01 dB의 PSNR을 달성해 기존 Mip-Splatting보다 1.38 dB 높은 수치를 기록했습니다. LiDAR 레퍼런스가 포함된 아이폰의 좁은 베이스라인 클립 환경에서도 72.5%의 최고 $\\delta_{1.25}$ 정확도를 보여 기존 방법 대비 우수함을 입증했습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "NBGS는 어떤 문제를 해결하기 위한 기술인가요?",
+      "a": "카메라 간격이 매우 좁은(Narrow Baseline) 캡처 환경에서 3D Gaussian Splatting이 겪는 기하학적 붕괴, 왜곡, 렌더링 블러 현상을 해결합니다."
+    },
+    {
+      "q": "기존 Mip-Splatting과 비교해 성능이 얼마나 향상되었나요?",
+      "a": "소형 모션 클립 기준으로 PSNR이 32.01 dB를 기록해 Mip-Splatting 대비 1.38 dB 향상되었으며, 아이폰 LiDAR 캡처 데이터에서도 72.5%의 정확도를 달성했습니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2611.36925v1/figures/main/teaser.png",
+    "video": ""
+  },
+  "collected_at": "2026-11-30T06:55:59.576759+00:00",
+  "notion_id": "",
+  "id": "2026-11-30-55151ed3a8f186f2",
+  "img_tried": true
+}
