@@ -1,0 +1,97 @@
+{
+  "id": "unity-subsurface-scattering-0884",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "머티리얼 및 셰이더",
+  "name": "Subsurface Scattering",
+  "title": "서브서피스 스캐터링 — 피부나 왁스 재질처럼 빛이 표면 아래를 통과하는 효과",
+  "summary": "Unity에서 Subsurface Scattering(SSS)은 빛이 반투명한 오브젝트 내부로 스며들어 산란하는 현상을 시뮬레이션하여, 피부, 대리석, 식물 잎 등을 더욱 생동감 있게 표현하는 렌더링 기법입니다.",
+  "when": [
+    "인물 캐릭터의 피부 표현에 플라스틱 같은 느낌을 없애고 사실적인 생기를 불어넣고 싶을 때",
+    "대리석 조각상이나 옥(Jade) 재질처럼 은은하게 빛이 투과하는 효과를 내야 할 때",
+    "식물의 잎사귀 뒤에서 빛이 들어올 때 얇은 조직을 통과하는 투명한 느낌을 살릴고 싶을 때"
+  ],
+  "steps": [
+    "Project 창에서 우클릭 후 Create → Material을 선택해 새 머티리얼을 생성합니다.",
+    "Inspector 패널 상단의 Shader 드롭다운을 클릭하고 Universal Render Pipeline (URP) 또는 High Definition Render Pipeline (HDRP)의 Lit 계열 Shader를 선택합니다.",
+    "머티리얼 설정에서 Subsurface Scattering (또는 Diffusion Profile) 옵션을 활성화합니다.",
+    "Subsurface Scattering 맵 슬롯에 제작된 SSS 텍스처를 드래그 앤 드롭하여 연결합니다.",
+    "Scatter Color 또는 Thickness 맵을 조절하여 빛이 투과되는 깊이와 색상을 Viewport에서 확인하며 미세 조정합니다.",
+    "Scene에 조명을 배치하고 오브젝트를 비추며 투과 효과가 자연스럽게 나타나는지 검토합니다."
+  ],
+  "params": [
+    {
+      "name": "Subsurface Scattering",
+      "desc": "빛이 표면 아래로 침투해 산란하는 효과의 활성화 여부와 강도를 조절합니다."
+    },
+    {
+      "name": "Scatter Color",
+      "desc": "오브젝트 내부에서 빛이 산란될 때 띠게 되는 고유의 투과 색상을 지정합니다."
+    },
+    {
+      "name": "Diffusion Profile",
+      "desc": "HDRP에서 빛이 산란되는 반경과 거리를 정밀하게 제어하는 프로필 설정입니다."
+    },
+    {
+      "name": "Thickness Map",
+      "desc": "메시의 두께를 정의하여 얇은 부분은 빛이 많이 투과하고 두꺼운 부분은 적게 투과하도록 만듭니다."
+    },
+    {
+      "name": "Smoothness",
+      "desc": "표면의 매끄러움 정도를 조절하여 반사광과 투과광의 조화를 맞춥니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "판타지 캐릭터 피부 표현",
+      "steps": [
+        "캐릭터 메쉬에 URP Lit 머티리얼을 적용합니다.",
+        "Subsurface Scattering 옵션을 켜고 따뜻한 붉은 톤의 Scatter Color를 지정합니다.",
+        "귀나 코끝 등 얇은 부위에 빛이 투과하는지 Scene 뷰에서 확인합니다."
+      ]
+    },
+    {
+      "title": "숲속 나뭇잎 투과 효과",
+      "steps": [
+        "나뭇잎 메쉬에 양면(Two-Sided) Shader 또는 SSS가 지원되는 머티리얼을 할당합니다.",
+        "역광(Backlighting) 위치에 Directional Light를 배치합니다.",
+        "Thickness 맵을 적용하여 잎맥 사이로 빛이 은은하게 비치도록 조절합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Subsurface Scattering이 적용되지 않고 일반 플라스틱처럼 보임 → Shader가 SSS를 지원하는지(URP/HDRP Lit) 확인하고 옵션을 켜세요.",
+    "빛 투과 효과가 너무 과도하게 번짐 → Scatter Color의 밝기를 낮추거나 Thickness 맵의 대비를 조절하세요.",
+    "조명이 없는 환경에서 효과가 나타나지 않음 → Scene에 강한 역광이나 측면 조명을 추가하여 빛의 투과를 유도하세요."
+  ],
+  "related": [
+    "Universal Render Pipeline",
+    "High Definition Render Pipeline",
+    "V-Ray Subsurface Scattering",
+    "AI Subsurface Scattering Map Generation"
+  ],
+  "videos": [
+    {
+      "id": "MJlbjURNd8k",
+      "title": "How do you make subsurface scattering visible #indie #gamedev #human #unity #SSS #Shading",
+      "author": "Nick's Spiritum"
+    },
+    {
+      "id": "ZoHZF1vYLs4",
+      "title": "How to Create Realistic Materials with Subsurface Scattering in Unity",
+      "author": "Pirani Dev"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Subsurface%20Scattering",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Project",
+    "Create",
+    "Material",
+    "Inspector",
+    "Shader",
+    "Universal Render Pipeline"
+  ],
+  "at": "2026-11-30T03:45:51.330282+00:00"
+}

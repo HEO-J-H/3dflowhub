@@ -1,0 +1,101 @@
+{
+  "id": "unity-root-motion-89b0",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "애니메이션",
+  "name": "Root Motion",
+  "title": "루트 모션 — 애니메이션의 이동값을 캐릭터 트랜스포트에 실제로 반영하는 설정",
+  "summary": "Unity Root Motion은 캐릭터의 애니메이션 데이터에 포함된 위치 이동 값을 활용해 게임 오브젝트의 Transform을 직접 제어하는 기능입니다. 애니메이션과 물리 이동의 어긋남을 막고 자연스러운 움직임을 만듭니다.",
+  "when": [
+    "제자리에서 걷거나 뛰는 애니메이션을 실제 월드 좌표 이동으로 전환할 때",
+    "달리기 중 급정지나 점프 등 발 미끄러짐(Foot Slipping) 없이 정밀한 착지가 필요할 때",
+    "몬스터나 캐릭터가 공격 모션 중 앞으로 전진하는 거리감을 애니메이션에 정확히 맞출 때"
+  ],
+  "steps": [
+    "Project 창에서 애니메이션 FBX 파일을 선택하고 Inspector 창에서 Rig 탭을 확인합니다.",
+    "Animation 탭으로 이동하여 스크롤을 내려 Root Transform 설정 영역을 찾습니다.",
+    "Root Transform Rotation과 Root Transform Position(Y) 등의 Bake 옵션을 필요에 맞게 조정합니다.",
+    "Hierarchy 창에서 캐릭터(Animator 컴포넌트 포함)를 선택하고 Inspector에서 Apply Root Motion 옵션을 체크합니다.",
+    "애니메이션 재생 시 캐릭터가 애니메이션 움직임에 따라 올바르게 이동하는지 Scene 뷰에서 확인합니다.",
+    "필요한 경우 Animator Controller와 Script를 연동해 OnAnimatorMove() 함수로 위치 값을 직접 제어합니다."
+  ],
+  "params": [
+    {
+      "name": "Apply Root Motion",
+      "desc": "애니메이션의 루트 모션 데이터를 게임 오브젝트의 Transform에 반영합니다."
+    },
+    {
+      "name": "Based Upon",
+      "desc": "루트 본의 기준 위치를 결정하며 Bake Into Pose 옵션의 활성화 여부를 정합니다."
+    },
+    {
+      "name": "Bake Into Pose",
+      "desc": "특정 축의 애니메이션 이동 값을 위치 이동 대신 포즈에 고정시킵니다."
+    },
+    {
+      "name": "Root Transform Rotation",
+      "desc": "애니메이션의 회전 값을 캐릭터 회전에 반영할지 여부를 설정합니다."
+    },
+    {
+      "name": "Root Transform Position (Y)",
+      "desc": "수직(Y축) 높이 변화를 애니메이션에 반영하거나 지면에 고정합니다."
+    },
+    {
+      "name": "Root Transform Position (XZ)",
+      "desc": "수평 평면 이동 값을 애니메이션 데이터로 처리할지 결정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "제자리 걷기 애니메이션을 월드 이동으로 전환하기",
+      "steps": [
+        "애니메이션 Import Settings의 Animation 탭을 엽니다.",
+        "Root Transform Position (XZ)의 Bake Into Pose를 끕니다.",
+        "Inspector에서 Apply Root Motion을 체크해 Viewport에서 전진하는지 확인합니다."
+      ]
+    },
+    {
+      "title": "제자리 공격 모션 중 전진 거리 제어하기",
+      "steps": [
+        "공격 애니메이션의 이동 구간만 Bake Into Pose를 끕니다.",
+        "캐릭터 Controller Script에서 OnAnimatorMove()를 오버라이드합니다.",
+        "애니메이션 루트 모션 속도와 캐릭터 이동 속도를 동기화합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Apply Root Motion이 꺼져 있음 → 캐릭터가 애니메이션을 재생하지만 제자리에 멈춰 있는 경우, Animator 컴포넌트의 Apply Root Motion을 체크합니다.",
+    "Root Motion이 켜져 있으나 루트 본이 없음 → 'Root motion is enabled on skeletal mesh but no root bone found' 경고가 발생하며, 3D 모델링 툴에서 최상위 루트 본 구조를 확인하고 재임포트합니다.",
+    "지면 아래로 가라앉거나 공중에 뜸 → Root Transform Position (Y)의 Bake Into Pose 설정을 올바르게 조정하여 높이 값을 맞춥니다."
+  ],
+  "related": [
+    "Animator",
+    "Animation Rigging",
+    "Character Controller",
+    "Avatar Mask"
+  ],
+  "videos": [
+    {
+      "id": "Xl_5roq4UlI",
+      "title": "Root Motion Explained (Unity Tutorial)",
+      "author": "Ketra Games"
+    },
+    {
+      "id": "mNxEetKzc04",
+      "title": "Using Root Motion with a Character Controller (Unity Tutorial)",
+      "author": "Ketra Games"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Root%20Motion",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Project",
+    "FBX",
+    "Inspector",
+    "Rig",
+    "Animation",
+    "Root Transform"
+  ],
+  "at": "2026-11-30T03:45:46.980337+00:00"
+}
