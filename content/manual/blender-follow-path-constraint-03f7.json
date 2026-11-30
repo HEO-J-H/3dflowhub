@@ -1,0 +1,107 @@
+{
+  "id": "blender-follow-path-constraint-03f7",
+  "guide_id": "blender-follow-path-constraint-03f7",
+  "tool": "Blender",
+  "name": "Follow Path constraint",
+  "title": "Follow Path — 경로 따라 이동",
+  "overview": "Blender의 Follow Path constraint는 지정된 곡선(Curve) 경로를 따라 오브젝트나 카메라를 자동으로 이동시키고 회전시키는 제약 조건입니다. 내부적으로 커브의 수학적 파라미터(Path Evaluation Time)를 기반으로 오브젝트의 월드 좌표를 재계산하여 복잡한 Keyframe 작업 없이도 부드러운 Tracking 샷이나 레일 이동 애니메이션을 구현할 수 있습니다.",
+  "access": "Properties 패널(오렌지색 큐브 아이콘) → Object Constraint 탭 → Add Object Constraint 메뉴 → Relationship 카테고리에서 Follow Path 선택",
+  "options": [
+    {
+      "name": "Target",
+      "value": "None (Curve 오브젝트 지정)",
+      "effect": "오브젝트가 따라갈 대상 Curve 또는 Path 오브젝트를 지정합니다.",
+      "tip": "스포이트 아이콘을 클릭하거나 드롭다운에서 직접 커브 오브젝트를 선택합니다."
+    },
+    {
+      "name": "Offset",
+      "value": "실수값 (기본값: 0.0)",
+      "effect": "경로 상에서 오브젝트의 위치를 조절하여 애니메이션합니다.",
+      "tip": "프레임 번호와 연동되거나 Offset 값에 직접 Keyframe을 입력해 이동을 제어합니다."
+    },
+    {
+      "name": "Follow Curve",
+      "value": "체크박스 (기본값: Off)",
+      "effect": "체크하면 오브젝트가 곡선의 기울기와 회전 방향에 맞춰 자연스럽게 회전합니다.",
+      "tip": "카메라가 커브의 회전을 따라가도록 만들 때 반드시 켜야 합니다."
+    },
+    {
+      "name": "Forward Axis",
+      "value": "X, Y, Z, -X, -Y, -Z (기본값: -Z 또는 Y)",
+      "effect": "오브젝트가 경로를 향해 나아갈 로컬 축 방향을 설정합니다.",
+      "tip": "오브젝트가 옆으로 게걸음치듯 움직인다면 이 축 설정을 변경해야 합니다."
+    },
+    {
+      "name": "Up Axis",
+      "value": "X, Y, Z (기본값: Z)",
+      "effect": "오브젝트의 상단(위쪽)을 향할 로컬 축 방향을 지정하여 기울기를 보정합니다.",
+      "tip": "카메라가 뒤집히거나 비스듬하게 기울어질 때 올바른 월드 축(보통 Z)으로 맞춥니다."
+    },
+    {
+      "name": "Fixed Position",
+      "value": "체크박스 (기본값: Off)",
+      "effect": "Offset 값을 프레임 번호 대신 0.0에서 1.0 사이의 정규화된 비율로 고정합니다.",
+      "tip": "전체 애니메이션 길이에 상관없이 커브 전체 길이를 0~1 사이로 정확히 비례 제어할 때 유용합니다."
+    },
+    {
+      "name": "Curve Radius",
+      "value": "체크박스 (기본값: Off)",
+      "effect": "커브 자체의 반경(Radius) 속성에 따라 오브젝트의 스케일이나 크기가 영향을 받도록 합니다.",
+      "tip": "Edit Mode에서 Alt+S로 커브 포인트의 반경을 조절해 연출을 더할 수 있습니다."
+    }
+  ],
+  "modes": [],
+  "recipes": [
+    {
+      "title": "카메라 레일 컷씬 제작",
+      "steps": [
+        "1. Shift+A를 눌러 Curve → Path를 생성하고 탑 뷰에서 카메라가 이동할 곡선 경로를 그립니다.",
+        "2. 카메라(Camera) 오브젝트를 선택하고 Object Constraint 탭에서 Follow Path를 추가합니다.",
+        "3. Target에 1번에서 생성한 Path 커브를 지정하고 Follow Curve에 체크합니다.",
+        "4. Forward Axis와 Up Axis를 카메라가 정면을 바라보도록 설정합니다.",
+        "5. Offset 값에 시작 프레임과 끝 프레임의 Keyframe을 주어 카메라 주행 애니메이션을 완성합니다."
+      ]
+    },
+    {
+      "title": "고정 비율(Fixed Position)을 이용한 열차 이동",
+      "steps": [
+        "1. 기차 오브젝트를 만들고 이동할 레일 형태의 Bezier Curve를 배치합니다.",
+        "2. Follow Path 제약 조건을 추가하고 Target에 레일 커브를 연결합니다.",
+        "3. Fixed Position 옵션을 체크하여 Offset 값이 0.0에서 1.0 사이의 비율로 작동하게 합니다.",
+        "4. Offset에 0(시작)과 1(끝) Keyframe을 입력해 일정한 비율로 움직이게 합니다.",
+        "5. Timeline을 재생하여 기차가 레일 전체를 완주하는지 확인합니다."
+      ]
+    },
+    {
+      "title": "커브 반경(Curve Radius)과 연동한 카메라 줌 연출",
+      "steps": [
+        "1. 경로 커브를 선택하고 Tab을 눌러 Edit Mode로 진입합니다.",
+        "2. 특정 Vertex를 선택하고 Alt+S를 눌러 반경(Radius)을 키우거나 줄입니다.",
+        "3. 카메라의 Follow Path 제약 조건 설정에서 Curve Radius 옵션을 체크합니다.",
+        "4. 카메라가 해당 Vertex를 지날 때 커브 반경 값에 따라 추가적인 움직임이나 효과가 반영되는지 확인합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "복잡한 섭디비전이나 포인트가 많은 High-poly Curve를 Target으로 쓰면 Viewport 재생 시 병목이 생길 수 있으므로 심플한 베지어 커브를 사용합니다.",
+    "여러 오브젝트가 동시에 하나의 커브를 참조할 경우 중복 연산이 발생할 수 있으므로 불필요한 제약 조건은 Bake(Bake Animation)하여 가볍게 만듭니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "오브젝트가 커브 경로를 따라가지 않고 엉뚱한 방향으로 날아갑니다.",
+      "fix": "Target에 올바른 커브가 지정되었는지 확인하고, 오브젝트와 커브의 Transform(Location, Rotation, Scale)이 모두 적용(Ctrl+A → All Transforms)되었는지 확인합니다."
+    },
+    {
+      "symptom": "카메라나 오브젝트가 누워 있거나 뒤집힌 채로 이동합니다.",
+      "fix": "Constraint 패널의 Forward Axis와 Up Axis 설정을 오브젝트의 로컬 방향(예: -Z, Z)에 맞게 변경합니다."
+    },
+    {
+      "symptom": "Offset 값에 Keyframe을 주었는데도 애니메이션이 전혀 움직이지 않습니다.",
+      "fix": "커브 데이터 속성(Curve Properties)에 'Path Animation' 항목이 활성화되어 있는지 확인하거나, Fixed Position 체크 여부에 따라 Offset 입력 범위(프레임 vs 0~1 비율)를 올바르게 지정했는지 확인합니다."
+    }
+  ],
+  "versions": "Blender 4.0 이상 버전에서는 Object Constraint 인터페이스와 패널 디자인이 통합 및 개선되었으나 Follow Path의 기본 파라미터와 동작 원리는 동일합니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Follow%20Path%20constraint",
+  "grounded": true,
+  "at": "2026-11-30T23:59:33+00:00"
+}
