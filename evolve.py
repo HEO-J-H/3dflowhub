@@ -959,6 +959,13 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
         strategy = core.load_strategy()
     except Exception as e:
         log.warning("주간 요약 메일 실패: %s", e)
+    try:  # 네이버 카페(3dmaxs) — 3ds Max 기초 가이드 소개 글 초안·정해진 요일 게시 (공식 API, AI 안 씀)
+        import naver_cafe
+        r = naver_cafe.run()
+        if not r.startswith(("게시 시각 아님", "카페 연결 전 (초안 0")):
+            log.info("네이버 카페: %s", r)
+    except Exception as e:
+        log.warning("네이버 카페 실패: %s", e)
     if force or _due(strategy, "showcase_at", 6 * 86400):  # 이번 주 작품 자동 소개 (주 1회, AI 1회)
         try:
             import showcase

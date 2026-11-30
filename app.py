@@ -1570,8 +1570,33 @@ with h_dec:
                     st.rerun()
 
 with h_promo:
+    # 네이버 카페(3dmaxs) 자동 게시 — 승인 모드에선 여기서 승인한 초안만 정해진 요일(월·수·금 20시)에 올라감
+    import naver_cafe as _nc
+    _cq = _nc.state()["queue"]
+    _cw = [x for x in _cq if x["status"] in ("draft", "approved", "failed")]
+    _cp = [x for x in _cq if x["status"] == "posted"]
+    st.subheader(f"☕ 네이버 카페 3dmaxs ({len(_cw)} 대기 · {len(_cp)} 게시)")
+    _cc = _nc._cfg()
+    st.caption(("🔌 연결됨" if _nc.enabled() else "⚪ 연결 전 — GitHub Secrets 에 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET·NAVER_REFRESH_TOKEN 등록 필요")
+               + f" · {'자동 게시' if _cc['auto'] else '승인한 것만 게시'} · "
+               + "·".join("월화수목금토일"[d] for d in _cc["days"]) + f" {_cc['hour']}시 · 게시판 '초보 3DS MAX'")
+    for x in _cw[:4]:
+        with st.container(border=True):
+            st.markdown(f"**{x['subject']}** — `{ {'draft': '승인 대기', 'approved': '승인됨 · 다음 게시 차례', 'failed': '실패'}[x['status']] }`")
+            if x.get("error"):
+                st.caption(f"실패 이유: {x['error'][:160]}")
+            with st.expander("본문 미리보기"):
+                st.markdown(x["content"], unsafe_allow_html=True)
+            b1, b2 = st.columns(2)
+            if x["status"] != "approved" and b1.button("✅ 승인", key=f"cafe_ok_{x['id']}", width="stretch"):
+                _nc.set_status(x["id"], "approved"); core.git_sync(["memory/cafe.json"], "chore(cafe): 승인 [skip ci]"); st.rerun()
+            if b2.button("건너뛰기", key=f"cafe_skip_{x['id']}", width="stretch"):
+                _nc.set_status(x["id"], "skipped"); core.git_sync(["memory/cafe.json"], "chore(cafe): 건너뜀 [skip ci]"); st.rerun()
+    if _cp:
+        st.caption("최근 게시: " + " · ".join(f"[{p['subject'][:24]}]({p.get('article', '')})" for p in _cp[-3:]))
+    st.divider()
     import staff as _staff
-    waiting = [x for x in _staff.outbox() if x["status"] == "new" and (x.get("site") or "3dflowhub") == "3dflowhub"]
+    waiting =[x for x in _staff.outbox() if x["status"] == "new" and (x.get("site") or "3dflowhub") == "3dflowhub"]
     st.subheader(f"📣 홍보 대기함 ({len(waiting)})")
     st.caption("마케터가 쓴 초안입니다. 오른쪽 위 복사 아이콘으로 복사해 해당 채널에 올린 뒤 '게시함'을 눌러 주세요. "
                "링크에는 채널 표시가 붙어 있어 어디서 방문이 왔는지 집계됩니다. (자동 게시는 하지 않습니다)")
