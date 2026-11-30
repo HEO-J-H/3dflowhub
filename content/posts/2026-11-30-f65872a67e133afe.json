@@ -1,46 +1,51 @@
 {
-  "title_ko": "GazeSplat 연구 논문 — Gaussian Splatting 기반 시선 조작",
+  "title_ko": "GazeSplat: 시선과 음성으로 3DGS 맵에서 객체를 지정하는 모바일 매니퓰레이션",
   "title": "GazeSplat: Binding Instantaneous Gaze to Persistent Object Instances for Out-of-View Mobile Manipulation",
   "url": "https://arxiv.org/abs/2611.36051v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
+    "GazeSplat",
+    "3DGS",
     "Gaussian Splatting",
-    "로보틱스",
-    "연구 논문",
-    "시선 추적",
-    "모바일 매니퓰레이션"
+    "Mobile Manipulation",
+    "HRI",
+    "Eye Tracking"
   ],
-  "summary": "GazeSplat은 공유 3D Gaussian Splatting 맵에서 사용자의 시선과 음성을 지속적인 객체 Instance에 바인딩하여 시야각 밖의 모바일 조작 작업을 수행하는 Framework를 제안합니다.",
-  "insight": "이 연구는 정지 시험 330회에서 85.2%의 콘 투표 정확도를 기록하며 1° 미만의 최소 각도 분리 구간에서 뛰어난 성능을 보입니다. 시각적 식별 마커가 없는 환경에서 유사한 객체를 구분해야 하는 로보틱스 및 3D 공간 컴퓨팅 구현에 직접적인 시사점을 줍니다.",
+  "summary": "사용자의 실시간 시선과 음성을 공유 3D Gaussian Splatting 맵의 지속형 객체 Instance에 바인딩하여, 로봇의 시야 밖에 있는 목표물도 정확히 조작할 수 있는 Framework를 제안합니다.",
+  "insight": "이 연구는 시선 추적과 3D Gaussian Splatting을 결합하여 복잡한 실내 공간에서 음성 및 시선 기반의 직관적인 로봇 제어가 가능함을 보여줍니다. 향후 공간 스캔 데이터와 XR 인터페이스를 연동하는 실무 Pipeline 객체 상호작용 및 내비게이션 제어의 정확도를 높이는 데 응용될 수 있는 가능성이 있습니다.",
   "try_it": [],
   "sections": [
     {
-      "heading": "GazeSplat Framework 개요",
-      "body": "GazeSplat은 사용자의 순간적인 시선을 공유 3D Gaussian Splatting 맵 상의 영구적인 객체 Instance에 바인딩하는 시스템입니다. 시선 트래커 보정을 통해 너비가 결정되는 시선 콘을 활용하며, 각도 가중치가 적용된 렌더링 표면 증거를 집계하여 대상을 선택합니다."
+      "heading": "해결하려는 문제",
+      "body": "로봇과 사용자의 시야가 공유되지 않는 상황에서 '이것을 가져다줘'와 같은 모호한 지시를 내리면, 유사한 객체가 있을 때 로봇이 대상을 특정하기 어렵습니다. 특히 목표물이 로봇의 시야 밖에 있는 경우 기존 시각 관측만으로는 참조 대상을 안정적으로 파악하기 힘듭니다."
     },
     {
-      "heading": "음성 및 단어 수준의 시간적 정렬",
-      "body": "발화된 참조와 시선 바인딩을 연결하기 위해 단어 수준의 시간적 정렬 기법이 사용됩니다. 생성된 바인딩은 로봇의 내비게이션, 대상 재관찰, 조작 과정 전반에 걸쳐 유지됩니다."
+      "heading": "핵심 아이디어",
+      "body": "사용자의 순간 시선을 공유된 metric 3D Gaussian Splatting(3DGS) 맵 내의 지속형 객체 Instance에 바인딩합니다. 시선 트래커 캘리브레이션에 기반한 콘(cone) 쿼리를 통해 렌더링된 표면 증거를 각도에 가중치를 두어 집계하고, 단어 수준의 시간 정렬을 통해 음성 참조와 연결합니다."
     },
     {
-      "heading": "실험 결과 및 성능 평가",
-      "body": "식별 마커가 없는 유사 객체 환경에서 콘 투표 방식은 330회의 정지 시험에서 85.2%, 57회의 보행 시험에서 98.2%의 정확도를 달성했습니다. 특히 1° 미만의 최소 각도 분리 구간에서 기존의 5가지 접지 기준선보다 우수한 성능을 나타냈습니다."
+      "heading": "방법 (단계)",
+      "body": "오프라인에서 다중 뷰 이미지로 3DGS 맵을 구축하고 SAM Mask를 통해 지속형 Instance를 정의합니다. 온라인에서는 안구 운동 교정에 기반한 쿼리 너비의 콘(cone)을 사용하여 시선 방향의 표면 투표를 수집하고 후보를 선정합니다. 단어 수준의 시간 정렬로 음성 참조와 시선 선택 Instance를 연결하며, 저장된 위치는 로봇의 내비게이션과 재관측에 활용됩니다."
     },
     {
-      "heading": "사족보행 로봇 조작 테스트",
-      "body": "사족보행 모바일 매니퓰레이터에 적용된 GazeSplat은 시선-음성 및 명명된 요청을 포함한 38개의 작업 중 36개를 완료했습니다. 특히 로봇이 작업실 외부에 있는 상태에서 시작된 16개의 시선-음성 작업 중 15개를 성공적으로 처리했습니다."
+      "heading": "결과 (논문 수치)",
+      "body": "콘 투표 방식은 330회의 정지 시험에서 85.2%, 57회의 보행 시험에서 98.2%의 정확도를 기록하며 5가지 기준선 모델을 상회했습니다. 사발견 모바일 매니퓰레이터에 적용한 결과, 로봇이 작업실 밖에 위치하여 시작한 16건 중 15건을 포함해 총 38건의 태스크 중 36건을 성공적으로 수행했습니다."
+    },
+    {
+      "heading": "아직 못 하는 것",
+      "body": "사전 매핑된 환경을 전제로 하며, 지도에 등록되지 않은 동적 변화나 미지의 객체에 대한 실시간 대응에는 제한이 있을 수 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "GazeSplat은 어떤 기술을 활용하나요?",
-      "a": "공유 메트릭 3D Gaussian Splatting 맵과 사용자 시선 추적, 음성 인식 및 단어 수준의 시간적 정렬을 결합하여 작동합니다."
+      "q": "GazeSplat은 어떤 표현 방식을 공유 맵으로 사용하나요?",
+      "a": "공유 맵으로 메트릭 3D Gaussian Splatting(3DGS) 맵을 사용합니다."
     },
     {
-      "q": "시야각 밖의 물체를 어떻게 인식하나요?",
-      "a": "로봇의 내비게이션과 지속적인 객체 Instance 바인딩을 통해 대상이 시야에서 벗어난 상태에서도 위치와 정체성을 유지합니다."
+      "q": "시선과 음성 참조는 어떻게 연결되나요?",
+      "a": "단어 수준의 시간 정렬(word-level temporal alignment)을 통해 시선으로 선택된 Instance와 음성 참조를 연결합니다."
     }
   ],
   "media": {
@@ -52,5 +57,16 @@
   "id": "2026-11-30-f65872a67e133afe",
   "img_tried": true,
   "img_ok": "2026-11-30T03:45:30+00:00",
-  "paper_tried": true
+  "paper_tried": true,
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-11-30T11:16:47+00:00"
 }
