@@ -1,0 +1,101 @@
+{
+  "id": "pixyz-studio-export-to-polygon-formats-7e66",
+  "tool": "Pixyz Studio",
+  "domain": "3D DCC",
+  "group": "데이터 변환",
+  "name": "Export to Polygon Formats",
+  "title": "Export to Polygon Formats — 최적화된 3D 모델을 FBX, OBJ, STL 등 다양한 ",
+  "summary": "Pixyz Studio에서 최적화된 CAD 모델을 게임 엔진과 시각화 툴에서 사용할 수 있는 FBX, OBJ, glTF 등의 폴리곤(Mesh) 포맷으로 변환하여 내보내는 기능입니다.",
+  "when": [
+    "대용량 CAD 데이터를 Unreal Engine이나 Unity 같은 게임 엔진으로 가져가야 할 때",
+    "웹 브라우저나 AR/VR 환경에서 가볍게 로드되는 glTF 또는 USDZ 포맷의 3D 에셋이 필요할 때",
+    "제품 디자인 시각화를 위해 폴리곤 구조로 정돈된 메쉬 파일을 DCC 툴(Blender, 3ds Max, Maya 등)로 넘길 때"
+  ],
+  "steps": [
+    "왼쪽 Product Structure (Scene Tree) 패널에서 내보낼 파츠나 어셈블리를 선택합니다.",
+    "상단 메뉴 바에서 File → Export를 선택하거나 Hotkey(Ctrl+Shift+E)를 누릅니다.",
+    "대화 상자에서 형식을 선택하는 드롭다운에서 FBX, OBJ, glTF 또는 USD 중 원하는 폴리곤 포맷을 선택합니다.",
+    "Tessellation(테셀레이션) 옵션에서 폴리곤의 디테일과 허용 오차(Tolerance) 값을 조정하여 메쉬의 밀도를 결정합니다.",
+    "파일 저장 경로와 이름을 지정한 후 Save를 클릭하여 Export를 완료합니다.",
+    "Viewport 및 대상 툴에서 폴리곤 모델의 면 깨짐이나 법선(Normal) 방향을 최종 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Tessellation",
+      "desc": "수학적 곡면인 CAD(B-Rep) 데이터를 게임 엔진에서 읽을 수 있는 폴리곤 삼각형 메쉬로 변환하는 설정입니다."
+    },
+    {
+      "name": "Tolerance",
+      "desc": "CAD 곡면을 폴리곤으로 변환할 때 허용되는 오차 범위로, 낮을수록 고품질 메쉬가 생성됩니다."
+    },
+    {
+      "name": "Sagitta",
+      "desc": "호(Arc)와 현(Chord) 사이의 최대 허용 거리를 조절하여 곡면의 부드러움을 결정합니다."
+    },
+    {
+      "name": "Export Vertex Normals",
+      "desc": "폴리곤 표면의 매끄러운 Shading을 위한 Vertex 노멀 데이터를 함께 내보냅니다."
+    },
+    {
+      "name": "Combine Meshes",
+      "desc": "선택한 어셈블리나 파츠의 개별 메쉬들을 하나의 오브젝트로 합쳐서 내보냅니다."
+    },
+    {
+      "name": "Keep Hierarchy",
+      "desc": "CAD 파일의 원본 제품 구조와 부품 계층 관계를 유지한 채로 내보냅니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Unreal Engine용 FBX 에셋 Export",
+      "steps": [
+        "Product Structure에서 자동차 어셈블리를 선택합니다.",
+        "File → Export를 열고 FBX 포맷을 선택합니다.",
+        "적절한 Tessellation Tolerance를 적용하여 폴리곤 수를 최적화합니다.",
+        "파일을 저장한 뒤 Unreal Engine에 Import하여 확인합니다."
+      ]
+    },
+    {
+      "title": "웹용 glTF 3D 모델 제작",
+      "steps": [
+        "웹 뷰어에 올릴 제품 CAD 모델을 선택합니다.",
+        "Export 메뉴에서 glTF 또는 glb 포맷을 선택합니다.",
+        "텍스처와 메쉬 병합 옵션을 설정한 뒤 내보냅니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Tessellation Tolerance를 너무 낮게 설정함 → 폴리곤 면수가 과도하게 늘어나 파일 용량이 커짐 (적정 오차값을 찾아 테스트하세요)",
+    "스케일 단위가 일치하지 않음 → 다른 툴로 가져갔을 때 모델이 너무 크거나 작게 나옴 (Export 설정에서 Unit Scale을 확인하세요)",
+    "노멀(Normal) 방향이 뒤집힘 → 렌더링 시 면이 투명하게 보임 (Export 전 Fix Normals 기능을 먼저 실행하세요)"
+  ],
+  "related": [
+    "Decimate To Target",
+    "Repair Mesh",
+    "Generate LOD Chain",
+    "Export to CAD formats"
+  ],
+  "videos": [
+    {
+      "id": "MZv3BJrp98g",
+      "title": "Pixyz Studio | Import Formats",
+      "author": "Pixyz"
+    },
+    {
+      "id": "FdpjkbYIWLI",
+      "title": "006. Importing Cad & 3D Files Model in pixyz studio",
+      "author": "TutorialCells "
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Pixyz%20Studio%20Export%20to%20Polygon%20Formats",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Product Structure",
+    "Scene Tree",
+    "File",
+    "Export",
+    "Hotkey"
+  ],
+  "at": "2026-11-30T00:15:00.896925+00:00"
+}
