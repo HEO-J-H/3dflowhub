@@ -4,12 +4,23 @@ import core
 import naver_cafe as nc
 
 
+_CFG = nc._cfg()
+
+
+def test_auto_mode_approves_drafts(monkeypatch, tmp_path):
+    monkeypatch.setattr(nc, "STATE_PATH", tmp_path / "cafe.json")
+    monkeypatch.setattr(nc, "_cfg", lambda: {**_CFG, "auto": True})
+    monkeypatch.delenv("NAVER_REFRESH_TOKEN", raising=False)
+    nc.run()
+    assert all(x["status"] == "approved" for x in nc.state()["queue"])
+
+
 def test_drafts_and_schedule(monkeypatch, tmp_path):
     monkeypatch.setattr(nc, "STATE_PATH", tmp_path / "cafe.json")
     monkeypatch.delenv("NAVER_REFRESH_TOKEN", raising=False)
     assert "연결 전" in nc.run()
     q = nc.state()["queue"]
-    assert len(q) == nc.DRAFTS_AHEAD and all(x["status"] == "draft" for x in q)  # 승인 모드
+    assert len(q) == nc.DRAFTS_AHEAD
     assert all("3dflowhub.kr/learn/" in x["content"] and x["subject"].startswith("[3ds Max") for x in q)
     nc.refill_drafts()
     assert len(nc.state()["queue"]) == nc.DRAFTS_AHEAD  # 이미 3개면 더 만들지 않음
@@ -21,6 +32,7 @@ def test_drafts_and_schedule(monkeypatch, tmp_path):
 
 def test_post_only_approved(monkeypatch, tmp_path):
     monkeypatch.setattr(nc, "STATE_PATH", tmp_path / "cafe.json")
+    monkeypatch.setattr(nc, "_cfg", lambda: {**_CFG, "auto": False})
     for k in ("NAVER_CLIENT_ID", "NAVER_CLIENT_SECRET", "NAVER_REFRESH_TOKEN"):
         monkeypatch.setenv(k, "x")
     sent = []

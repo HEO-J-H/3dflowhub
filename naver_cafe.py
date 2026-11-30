@@ -134,6 +134,13 @@ def due(now: datetime | None = None) -> bool:
 def run(now: datetime | None = None) -> str:
     """자동 실행(evolve)에서 매번 호출 — 초안 채우기 + 때가 되면 승인된 것 한 편 게시."""
     added = refill_drafts()
+    if _cfg()["auto"]:  # 자동 모드: 남아 있던 승인 대기 초안도 바로 승인 (사장님 요청 2026-11-30)
+        s = state()
+        if any(x["status"] == "draft" for x in s["queue"]):
+            for x in s["queue"]:
+                if x["status"] == "draft":
+                    x["status"] = "approved"
+            _save(s)
     if not enabled():
         return f"카페 연결 전 (초안 {added}개 추가) — NAVER_* Secrets 등록 필요"
     if not due(now):
