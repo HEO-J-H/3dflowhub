@@ -1,0 +1,90 @@
+{
+  "id": "spatial-lr-scale-eaa6",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "학습 설정",
+  "name": "spatial_lr_scale",
+  "title": "spatial_lr_scale — 장면의 물리적 크기에 맞춰 위치 학습률 자동 스케일링",
+  "summary": "spatial_lr_scale은 Gaussian Splatting 학습 시 씬(Scene)의 물리적 크기에 맞춰 위치 학습률(Position Learning Rate)을 자동으로 스케일링해주는 핵심 파라미터입니다. 학습 대상의 전체적인 스케일에 따라 수렴 속도와 정확도를 최적화합니다.",
+  "when": [
+    "매우 크거나 작은 오브젝트/장면을 재구성(Reconstruction)할 때",
+    "기본 학습 설정으로 포인트가 너무 퍼지거나 뭉쳐서 수렴이 안 될 때",
+    "커스텀 캡처 데이터셋(Custom Dataset)으로 파인 튜닝을 시작할 때"
+  ],
+  "steps": [
+    "Gaussian Splatting 학습 설정 파일(예: arguments.py 또는 훈련 설정 JSON)을 엽니다.",
+    "Optimization 또는 Hyperparameters 관련 설정 구역을 찾습니다.",
+    "spatial_lr_scale 파라미터 값을 씬의 전반적인 크기(Bounding Box 크기 등)에 맞게 조정합니다.",
+    "설정을 저장한 후, 훈련 Script를 실행하여 Viewport에서 포인트 클라우드의 수렴 상태를 확인합니다.",
+    "Viewport에서 디테일이 무너지지 않고 형태가 올바르게 잡히면 성공입니다."
+  ],
+  "params": [
+    {
+      "name": "spatial_lr_scale",
+      "desc": "씬의 전체 크기에 비례하여 위치 학습률을 스케일링하는 배율 계수입니다."
+    },
+    {
+      "name": "position_lr_init",
+      "desc": "학습 초기 단계에서 3D Gaussian 포인트의 위치 학습률 초기값입니다."
+    },
+    {
+      "name": "position_lr_max",
+      "desc": "위치 학습률이 도달할 수 있는 최대 한계값입니다."
+    },
+    {
+      "name": "scaling_lr",
+      "desc": "Gaussian의 크기(Scale)가 변하는 속도를 조절하는 학습률입니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "초대형 야외 건물 스캔 학습",
+      "steps": [
+        "데이터셋의 전체 Bounding Box 범위를 측정합니다.",
+        "spatial_lr_scale 값을 기본값보다 높여 넓은 공간에서 위치 학습이 빠르게 이루어지도록 설정합니다.",
+        "학습을 실행하고 초반 포인트 확산 상태를 모니터링합니다."
+      ]
+    },
+    {
+      "title": "초소형 오브젝트(매크로 샷) 학습",
+      "steps": [
+        "오브젝트의 실제 물리적 크기 단위를 확인합니다.",
+        "spatial_lr_scale 값을 낮추어 미세한 위치 변화가 정밀하게 학습되도록 조정합니다.",
+        "L1 손실 값과 렌더링 결과의 선명도를 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "씬 크기와 맞지 않게 spatial_lr_scale을 너무 높게 설정함 → 포인트가 사방으로 튀거나 발산(Divergence)함 -> 데이터셋의 씬 바운딩 박스 크기를 재확인하고 기본값(1.0) 기준으로 점진적으로 조절하세요.",
+    "작은 오브젝트에 기본 스케일을 그대로 사용함 → 디테일이 뭉개지고 형태가 흐려짐 -> spatial_lr_scale을 낮추어 정밀한 위치 추정이 가능하도록 변경하세요."
+  ],
+  "related": [
+    "position_lr_init",
+    "position_lr_max",
+    "scaling_lr",
+    "feature_lr"
+  ],
+  "videos": [
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    },
+    {
+      "id": "VkIJbpdTujE",
+      "title": "3D Gaussian Splatting! - Computerphile",
+      "author": "Computerphile"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20spatial_lr_scale",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Gaussian Splatting",
+    "JSON",
+    "Optimization",
+    "Hyperparameters",
+    "Bounding Box"
+  ],
+  "at": "2026-11-30T02:26:16.337409+00:00"
+}
