@@ -1,0 +1,37 @@
+{
+  "id": "maya-error-file-line-x-the-method-setweights-requi-e3dd9",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The method setWeights requires at least one component",
+  "title": "# Error: file: line X: The method setWeights requires at least one component 오류 ",
+  "summary": "Maya에서 스킨 웨이트(Skin Weights) 관련 명령어(예: skinPercent)나 API를 실행할 때, 웨이트를 적용할 대상 컴포넌트(정점 등)가 전혀 지정되지 않아 발생하는 오류입니다.",
+  "causes": [
+    "MEL이나 Python Script에서 선택된 정점이나 컴포넌트 없이 setWeights 메서드나 skinPercent 명령어를 실행한 경우",
+    "Script 인자로 전달된 정점 리스트가 비어 있거나 올바르지 않은 명칭(Path)을 가진 경우",
+    "이전 작업에서 선택 영역이 해제되었거나 잘못된 오브젝트가 선택된 상태로 Script가 실행된 경우"
+  ],
+  "steps": [
+    "Script 에디터(Script Editor)에서 오류가 발생한 라인(line X)을 확인하여 대상 컴포넌트를 올바르게 선택하고 있는지 검토합니다.",
+    "MEL 또는 Python 코드에서 setWeights를 호출하기 전, `cmds.ls(sl=True, o=True)` 또는 관련 API를 통해 유효한 컴포넌트가 선택되었는지 예외 처리(Conditional check)를 추가합니다.",
+    "선택된 정점 리스트가 비어있지 않은지 확인하는 조건문(`if selection:`)을 Script에 삽입합니다.",
+    "Maya UI에서 수동으로 스킨 웨이트를 편집하거나 Paint Weights Tool을 사용하여 컴포넌트가 정상적으로 지정되는지 확인합니다."
+  ],
+  "check": [
+    "수정된 Script를 실행했을 때 Script 에디터에 'The method setWeights requires at least one component' 오류가 더 이상 출력되지 않는지 확인합니다.",
+    "대상 정점에 스킨 웨이트가 의도한 대로 정상 반영되는지 Viewport에서 확인합니다."
+  ],
+  "prevent": [
+    "Script 작성 시 항상 선택된 컴포넌트의 존재 여부를 검증하는 로직을 포함합니다.",
+    "하드코딩된 이름 대신 변수나 동적 선택(Selection list)을 사용할 때 빈 리스트 예외 처리를 철저히 합니다."
+  ],
+  "keywords": [
+    "Maya setWeights 오류",
+    "The method setWeights requires at least one component",
+    "Maya 스킨 웨이트 Script 오류",
+    "skinPercent 컴포넌트 에러",
+    "Maya Python skin weights"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-11-30T00:24:45+00:00"
+}
