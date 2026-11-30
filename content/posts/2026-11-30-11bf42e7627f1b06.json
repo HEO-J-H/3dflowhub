@@ -1,60 +1,97 @@
 {
-  "title_ko": "Hand2Robot — Gaussian Splatting 기반 로봇 시연 데이터 수집 Framework",
+  "title_ko": "Hand2Robot — 인간 시연을 로봇 모방 학습 데이터로 변환하는 Framework",
   "title": "Hand2Robot: An End-user Friendly Demonstration Collection Framework to Facilitate Home Deployment of Imitation Learning",
   "url": "https://arxiv.org/abs/2611.36978v1",
   "domain": "AI 3D",
   "category": "로보틱스·월드모델",
   "topic": "연구·논문",
   "tags": [
+    "Hand2Robot",
+    "Imitation Learning",
     "Gaussian Splatting",
-    "모방 학습",
-    "로보틱스",
-    "RGB-D",
-    "컴퓨터 비전"
+    "Robotics",
+    "Computer Vision"
   ],
-  "summary": "Hand2Robot은 사용자의 맨손 RGB-D 녹화를 Gaussian Splatting 씬과 결합하여 로봇 모방 학습용 시연 데이터로 자동 변환하는 프레임워크입니다.",
-  "insight": "원격 조작 인터페이스 없이 인간의 자연스러운 손 동작만으로 모방 학습 데이터를 수집하는 구조입니다. Gaussian Splatting 씬 안에서 궤적을 재생하여 로봇 이미지를 매칭하고, 표면 근전도 센서로 악력을 정밀 제어합니다. 기존 SpaceMouse나 Meta Quest 3 입력 방식에 비해 큐브 조작 과제에서 압도적인 성공률 차이를 보여줍니다.",
-  "try_it": [
-    "egocentric RGB-D 녹화 장비를 활용해 사용자의 맨손 조작 데이터를 수집하는 환경을 설계합니다.",
-    "Gaussian Splatting 씬을 구성하고 궤적 재생을 통해 로봇 이미지를 매칭하는 파이프라인을 검토합니다.",
-    "표면 근전도 센서를 연동하여 물체 파지 시의 악력 제어 데이터 수집 정확도를 테스트합니다."
-  ],
+  "summary": "사람의 손동작과 egocentric RGB-D 영상 및 sEMG를 활용해 로봇의 병렬 턱 그리퍼 제어 정책 데이터로 자동 변환하는 파이프라인 Hand2Robot(H2R)을 소개합니다.",
+  "insight": "이 연구에서 제시된 egocentric 비디오를 통한 모션 캡처 및 3D 공간 재구성(Gaussian-splatting) 파이프라인은 향후 3D 아티스트들이 가상 캐릭터 애니메이션이나 모션 데이터 수집 작업을 보다 직관적인 실사 기반으로 확장하는 데 응용될 가능성이 있습니다. 특히 로봇 시뮬레이션뿐만 아니라 비디오 데이터로부터 정밀한 3D 접촉 프레임을 추출하는 접근법은 수동 Keyframe 애니메이션 작업의 효율을 높이는 연구 분야에 영감을 줄 수 있습니다.",
+  "try_it": [],
   "sections": [
     {
-      "heading": "Hand2Robot 파이프라인과 RGB-D 데이터 변환",
-      "body": "사용자가 자신의 손으로 직접 과제를 시연하면 시스템이 이를 egocentric RGB-D 녹화물로 수집합니다. 수집된 기록은 시각운동 정책 학습 데이터로 변환되어 병렬 조립 그리퍼 제어에 활용됩니다. 원격 조작 장비를 다루는 별도의 기술적 숙련도 없이도 가정 환경에서 데이터 수집 진입 장벽을 낮춥니다."
+      "heading": "무엇을 풀려는가",
+      "body": "모방 학습(Imitation Learning) 기반의 로봇 배포를 위해 비전문가(고령자 및 가족 구성원 등)가 직접 현장에서 작업을 시연하고 데이터를 수집할 수 있도록 돕고자 합니다. 기존의 물리적 로봇 조작 방식(SpaceMouse나 VR Controller 등)은 비전문가에게 부담이 크며, 데이터 품질이 떨어지는 병목 현상을 해결하고자 합니다."
     },
     {
-      "heading": "Gaussian Splatting 기반 궤적 재생",
-      "body": "Gaussian Splatting 씬 내에서 시연 궤적을 다시 재생하여 일치하는 로봇 이미지를 생성합니다. 6개의 파지 특화 접촉 프레임이 그리퍼의 포즈를 정의하며, 조작 단계를 예측해 과제에 알맞은 모션을 선택합니다. 보지 못한 오브젝트를 다룰 때도 기존 단일 규칙 프레임보다 정합 성공 횟수가 높습니다."
+      "heading": "핵심 아이디어",
+      "body": "로봇을 직접 조작하지 않고 머리 장착형 기기를 통해 사용자가 자연스럽게 수행한 시연 영상을 수집합니다. 쥐는 방식(grasp)과 타이밍을 파악해 병렬 턱 그리퍼(parallel-jaw gripper) 제어 포즈로 변환하며, Gaussian-splat 장면 렌더링과 근전도 센서(sEMG)의 악력 측정을 결합합니다."
     },
     {
-      "heading": "근전도 센서 감독과 성능 평가",
-      "body": "보정된 표면 근전도(EMG) 센서를 통해 물체를 잡는 악력을 정밀하게 감독합니다. 연구진은 실험실과 실제 가정 환경을 포함한 7가지 과제를 테스트했으며, Spot과 Stretch 4 로봇에서 각각 88.9%, 87.8%의 매크로 평균 성공률을 기록했습니다. 큐브 과제 비교 실험에서 근전도 감독 없이도 SpaceMouse나 Meta Quest 3보다 높은 수치를 증명했습니다."
+      "heading": "방법 (단계)",
+      "body": "1) iPhone 헤드밴드 녹화를 통해 egocentric RGB, LiDAR 깊이, 카메라 포즈 및 8채널 sEMG 데이터를 수집합니다. 2) HaMeR를 이용해 MANO 핸드 모델을 복원하고 메트릭 손 기하학 구조를 계산합니다. 3) 인식기를 통해 5개의 조작 단계(approach, commit, grasp, transport/task, release)와 6가지 파지 유형을 예측합니다. 4) 파지 유형별 접촉 프레임 규칙을 적용해 로봇 독립적인 jaw-contact 프레임을 정의합니다. 5) Gaussian-splat 장면을 통해 로봇 시점의 관측 이미지를 재생성합니다."
     },
     {
-      "heading": "실제 배치와 적용 범위",
-      "body": "연구는 로봇 모방 학습의 가정 내 배포를 가속하는 데 초점을 맞추고 있습니다. 복잡한 원격 제어 기기 대신 사람의 맨손 시연과 3D 공간 표현을 잇는 방식을 택했습니다. 데이터 수집 과정의 물리적 제약을 줄이고 실제 환경 적용성을 높이는 방향을 제시합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "실험실 내 6개 작업에서 포스 활성화 정책은 Spot에서 88.9% macro-average success, Stretch 4에서 87.8% 성공률을 기록했습니다. 3명의 성인을 대상으로 한 Cube 작업 연구에서 H2R 시연은 86.7%의 성공률을 달성했으며, 이는 SpaceMouse(45.6%)와 Meta Quest 3(12.2%)를 상회했습니다."
+    },
+    {
+      "heading": "Limitations 및 아직 못 하는 것",
+      "body": "인간의 신체 구조와 로봇 그리퍼 간의 형태학적·동역학적 차이(embodiment mismatch)가 존재하며, 시연 데이터의 품질이 정책 신뢰성에 직접적인 영향을 미칩니다. 완전히 새로운 물체나 복잡한 환경에서의 예외 상황 처리는 추가적인 검증이 필요합니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "본문 내 연구와 관련된 GitHub 이슈 리포트 링크 등이 언급되어 있으나, 구체적인 오픈소스 코드 저장소의 공개 여부와 주소는 본문 발췌 내용에 명시되어 있지 않습니다."
     }
   ],
   "faq": [
     {
-      "q": "Hand2Robot은 어떤 데이터를 입력으로 사용하나요?",
-      "a": "사용자의 맨손으로 촬영한 egocentric RGB-D 녹화 데이터를 입력으로 사용합니다."
+      "q": "Hand2Robot(H2R)은 어떤 장비를 사용하여 시연 영상을 수집하나요?",
+      "a": "머리에 장착한 iPhone(RGB 및 LiDAR 깊이 녹화)과 stationary AprilTag, 그리고 선택적으로 8채널 sEMG를 스트리밍하는 Myo forearm armband를 사용합니다."
     },
     {
-      "q": "물체 파지 강도는 어떻게 제어되나요?",
-      "a": "보정된 표면 근전도(EMG) 센서를 활용하여 물체를 얼마나 단단히 쥐어야 하는지 감독합니다."
+      "q": "H2R은 로봇의 악력을 어떻게 감독(supervise)하나요?",
+      "a": "보정된 8채널 표면 근전도(sEMG) 센서를 통해 사용자가 물체를 얼마나 단단히 잡고 있는지 측정하여 로봇의 그리퍼 명령에 대한 힘(force) 라벨을 제공합니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2611.36978v1/images/pipeline_overview.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2611.36978v1/images/pipeline_overview.png",
+        "caption": "Fig. 1: H2R overview: grasp- and phase-conditioned retargeting,\nGaussian-splat replay, and optional sEMG grip-force labels convert human\ndemonstrations into robot policy training data. Illustrations are schematic.",
+        "caption_ko": "그림 1: H2R 개요 — 파지 및 단계 조건부 리타겟팅, Gaussian-splat 리플레이, sEMG 악력 라벨을 통한 로봇 정책 학습 데이터 변환"
+      },
+      {
+        "src": "https://arxiv.org/html/2611.36978v1/images/recognition_pipeline.png",
+        "caption": "Fig. 2: Offline recognition jointly predicts phase timing and grasp type\nfor retargeting.",
+        "caption_ko": "그림 2: 오프라인 인식기를 통한 단계 타이밍 및 파지 유형 예측"
+      },
+      {
+        "src": "https://arxiv.org/html/2611.36978v1/images/retargeting_overlay.png",
+        "caption": "Fig. 3: H2R’s six grasp types, each shown with the jaw-contact frame. The approach axis, the jaw-closing axis and\ntheir cross product are drawn at the contact origin and projected into the demonstration frame.",
+        "caption_ko": "그림 3: H2R의 6가지 파지 유형과 각각의 턱 접촉 프레임"
+      },
+      {
+        "src": "https://arxiv.org/html/2611.36978v1/rollout_montage.png",
+        "caption": "Fig. 4: Rollout keyframes. Each column is one task and time progresses top to\nbottom: six lab tasks and real-home tomato manipulation.",
+        "caption_ko": "그림 4: 롤아웃 키프레임 — 6가지 실험실 작업 및 실제 가정 내 토마토 조작 작업"
+      }
+    ]
   },
   "collected_at": "2026-11-30T06:55:56.599262+00:00",
   "notion_id": "",
   "id": "2026-11-30-11bf42e7627f1b06",
   "img_tried": true,
   "enriched": "2026-11-30",
-  "img_ok": "2026-11-30T07:05:52+00:00"
+  "img_ok": "2026-11-30T07:05:52+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-11-30T08:56:49+00:00"
 }
