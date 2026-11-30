@@ -1,0 +1,91 @@
+{
+  "id": "unity-gpu-resident-drawer-573f",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "최적화",
+  "name": "GPU Resident Drawer",
+  "title": "GPU 레지던트 드로어 — GPU 기반 인스턴싱과 컬링을 통해 드로우 콜을 줄이는 최적화 기능",
+  "summary": "Unity GPU Resident Drawer는 GPU가 직접 인스턴스화된 데이터를 처리하도록 하여 수많은 오브젝트를 렌더링할 때 CPU 부담을 최소화하고 프레임 레이트를 극적으로 높여주는 최첨단 렌더링 시스템입니다.",
+  "when": [
+    "씬 내에 동일한 메시와 머티리얼을 사용하는 수천 개의 오브젝트가 존재할 때",
+    "기존 GPU 인스턴싱이나 배칭 방식만으로는 CPU 병목 현상이 해결되지 않을 때",
+    "군중 시뮬레이션, 숲, 도시 경관 등 대규모 반복 오브젝트를 효율적으로 최적화해야 할 때"
+  ],
+  "steps": [
+    "Unity Editor의 Project 창에서 빈 공간을 우클릭하고 Create -> Rendering 메뉴로 이동합니다.",
+    "Render Pipeline Asset 또는 관련 설정 에셋에서 GPU Resident Drawer 관련 항목을 활성화합니다.",
+    "Hierarchy 창에서 최적화 대상이 되는 반복 오브젝트들을 선택합니다.",
+    "Inspector 창에서 해당 메시 렌더러 또는 SRP Batcher/GPU Instancing 옵션이 활성화되어 있는지 확인합니다.",
+    "Game 뷰와 Stats 패널을 열어 드로우 콜(Draw Call) 수와 프레임 레이트 변화를 모니터링합니다."
+  ],
+  "params": [
+    {
+      "name": "GPU Resident Drawer",
+      "desc": "GPU 기반의 드로우 서브미션 파이프라인을 활성화하여 CPU 드로우 콜을 줄입니다."
+    },
+    {
+      "name": "Batching",
+      "desc": "유사한 오브젝트들을 하나로 묶어 렌더링 효율을 높입니다."
+    },
+    {
+      "name": "Instance Data",
+      "desc": "GPU 메모리에 인스턴스별 변환 데이터를 직접 업로드하여 관리합니다."
+    },
+    {
+      "name": "Culling",
+      "desc": "시야각 밖의 오브젝트를 GPU 레벨에서 컬링하여 렌더링 부하를 줄입니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "대규모 숲 렌더링 최적화",
+      "steps": [
+        "지형 위에 수천 그루의 나무 메스를 배치합니다.",
+        "나무 머티리얼에서 GPU 인스턴싱 및 GPU Resident Drawer 호환 옵션을 켭니다.",
+        "스태틱 컬링과 결합하여 카메라 시야 밖의 나무를 효율적으로 제외합니다."
+      ]
+    },
+    {
+      "title": "군중 오브젝트 배치",
+      "steps": [
+        "동일한 캐릭터 메시를 복제하여 넓은 광장에 배치합니다.",
+        "GPU Resident Drawer 설정을 활성화하여 CPU에 걸리는 드로우 콜 부하를 제거합니다.",
+        "Stats 창에서 렌더링 성능 지표가 향상되었는지 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "호환되지 않는 Shader 사용 → SRP Batcher나 GPU 인스턴싱을 지원하는 표준 Shader로 교체합니다.",
+    "머티리얼 속성이 서로 다를 경우 → 동일한 머티리얼을 공유하도록 정리하여 배치 효율을 높입니다."
+  ],
+  "related": [
+    "GPU Instancing",
+    "Static Batching",
+    "SRP Batcher",
+    "LOD Group"
+  ],
+  "videos": [
+    {
+      "id": "x7HgRwEynFw",
+      "title": "GPU Resident Drawer In Unity 6 (Improve CPU performance)",
+      "author": "SpeedTutor"
+    },
+    {
+      "id": "trdeAq3WPkQ",
+      "title": "Graphics Features and Tools in Unity 6 Feel Like MAGIC! STP, Resident Drawer, and Occlusion Culling!",
+      "author": "Cam Ayres"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20GPU%20Resident%20Drawer",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Unity Editor",
+    "Project",
+    "Create",
+    "Rendering",
+    "Render Pipeline Asset",
+    "GPU Resident Drawer"
+  ],
+  "at": "2026-11-30T03:55:07.935767+00:00"
+}
