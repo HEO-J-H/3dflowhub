@@ -396,11 +396,14 @@ def plan_today() -> dict:
     save_rate = max(0.2, min(1.0, sum(r.get("saved", 0) for r in runs) / max(1, sum(r.get("collected", 0) for r in runs))))
     need = max(0, news_min - done_today(kst=True).get("news", 0)) / save_rate
     news_floor = -(-int(need) // runs_left) if usable > 20 else 0
+    # 하루 소식 상한 (애드센스 '가치 낮은 콘텐츠' 거절 후 양보다 질 — 2026-11-30 사장님 결정). 넘으면 이번 실행 소식 0
+    news_cap = int(cfg.get("news_daily_max", 0) or 0)
+    news_over = bool(news_cap) and done_today(kst=True).get("news", 0) >= news_cap
     plan = {
         "day": core.llm_day(), "at": _now(), "capacity_left": cap, "runs_left": runs_left,
         "alloc": alloc, "reason": rep.get("allocation_reason") or ("AI 관리자 분석 비율" if rep.get("allocation")
                                                                  else "기본 배분 (AI 관리자 분석 전)"),
-        "news_per_run": max(1, min(15, max(round(per_run_calls * alloc["news"] / CALLS_PER_NEWS), news_floor))) if usable else 0,
+        "news_per_run": 0 if news_over else (max(1, min(15, max(round(per_run_calls * alloc["news"] / CALLS_PER_NEWS), news_floor))) if usable else 0),
         "guides_now": min(3, pending_guides, _share(per_run_calls * alloc["guides"])) if usable else 0,
         "roundups_now": min(3, cand, _share(per_run_calls * alloc["roundups"])) if usable else 0,
         "today_target": {k: int(usable * v / (CALLS_PER_NEWS if k == "news" else 1)) for k, v in alloc.items()},

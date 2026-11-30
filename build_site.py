@@ -2178,8 +2178,13 @@ def archived(p: dict, views: dict, days: int) -> bool:
     에디터 추천 글은 유지. 기초 가이드·오류 해결·툴 비교 같은 오래 보는 콘텐츠는 해당 없음."""
     if p.get("pick"):
         return False
-    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
-    return (p.get("collected_at") or "") < cutoff and not views.get(p["id"], {}).get("views") and is_thin(p)
+    seen = views.get(p["id"], {}).get("views")
+    cfg = core.load_config()
+    # 애드센스 '가치 낮은 콘텐츠' 거절(2026-11-30) 대응 — 아무도 안 본 요약 소식은 짧게만 보여 주고 사이트에서 내림(데이터는 보관):
+    # 얇은 글은 thin_keep_days(7일), 나머지 요약 소식은 news_keep_days(30일). 본 사람이 있거나 에디터 추천이면 유지.
+    keep = int(cfg.get("thin_keep_days", days)) if is_thin(p) else int(cfg.get("news_keep_days", days))
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=min(days, keep))).isoformat()
+    return (p.get("collected_at") or "") < cutoff and not seen
 
 
 def build() -> dict:
