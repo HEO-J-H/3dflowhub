@@ -1,0 +1,97 @@
+{
+  "id": "blender-extrude-individual-faces-1075",
+  "guide_id": "blender-extrude-individual-faces-1075",
+  "tool": "Blender",
+  "name": "Extrude Individual Faces",
+  "title": "Extrude Individual — 면마다 따로 밀어내기",
+  "overview": "Blender의 Extrude Individual Faces는 선택한 여러 면을 서로 연결된 하나의 덩어리로 밀어내는 일반 Extrude와 달리, 각 면이 고유의 법선(Normal) 방향을 기준으로 독립적으로 돌출되는 기능입니다. 복수의 사각형이나 다각형 패턴에서 각각 개별적인 입체감을 동시에 부여할 때 핵심적으로 사용됩니다.",
+  "access": "Edit Mode 진입 후 3D Viewport 상단 메뉴 Face -> Extrude Individual Faces, Mesh 메뉴의 Extrude -> Extrude Individual Faces, 혹은 Alt+E Hotkey를 눌러 나타나는 Extrude 팝업 메뉴에서 선택합니다. 3D Viewport 왼쪽 Toolbar의 Extrude 도구를 길게 눌러 하위 도구로 실행할 수도 있습니다.",
+  "options": [
+    {
+      "name": "Extrude Individual Faces",
+      "value": "",
+      "effect": "선택된 각각의 면을 연결하지 않고 개별 법선 방향으로 독립적으로 돌출시킵니다.",
+      "tip": "여러 면을 동시에 선택하고 실행하면 각 면 사이에 틈(기본 Extrude 시 생기지 않는 측면 폴리곤 경계)이 발생합니다."
+    },
+    {
+      "name": "Offset Even",
+      "value": "Checkbox (Default: False)",
+      "effect": "돌출 또는 축소 시 모서리 두께를 균일하게 유지합니다.",
+      "tip": "복잡한 각도의 면을 다룰 때 두께가 찌그러지는 현상을 방지하려면 켜는 것이 좋습니다."
+    },
+    {
+      "name": "Individual",
+      "value": "Checkbox (Default: True)",
+      "effect": "각 면을 개별 그룹으로 인식하여 개별 피벗 축을 기준으로 확장 또는 축소합니다.",
+      "tip": "이 옵션을 끄면 선택된 전체 영역의 바운딩 박스 중심을 기준으로 모여서 돌출됩니다."
+    },
+    {
+      "name": "Use Normal Flip",
+      "value": "Checkbox (Default: False)",
+      "effect": "돌출 시 면의 노멀 방향을 반전시킵니다.",
+      "tip": "안쪽으로 파고드는 형태나 독특한 리버스 몰딩을 만들 때 유용합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Face Selection Mode",
+      "desc": "숫자 3 키를 눌러 활성화하며, 개별 면 단위를 다중 선택하여 각각 돌출시킬 때 가장 기본이 되는 모드입니다."
+    },
+    {
+      "name": "Alt+E Pop-up Menu",
+      "desc": "Alt+E Hotkey를 눌러 즉시 Extrude Individual Faces를 호출하고 Mouse 드래그나 하단 패널에서 수치를 정밀 제어하는 방식입니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "건물 외벽 창문 및 패널 홈 제작",
+      "steps": [
+        "Object Mode에서 건물의 기본 매쉬를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "Loop Cut (Ctrl+R)을 이용해 외벽에 창문이 들어갈 격자 형태의 면들을 만듭니다.",
+        "Face Select 모드(숫자 3 키)로 전환한 뒤, Shift 키를 누르고 창문이 될 여러 면들을 클릭하여 선택합니다.",
+        "Alt+E를 누르고 Extrude Individual Faces를 선택합니다.",
+        "Mouse를 안쪽으로 살짝 드래그하여 창틀이 들어갈 깊이감을 준 뒤 클릭하여 확정합니다."
+      ]
+    },
+    {
+      "title": "갑옷 표면의 돌기 및 가시 패턴 생성",
+      "steps": [
+        "갑옷 모델의 Edit Mode에서 표면 분할이 완료된 대상 면들을 다중 선택합니다.",
+        "Alt+E를 누르고 Extrude Individual Faces를 실행합니다.",
+        "Mouse를 바깥쪽으로 밀어내어 각 면마다 뾰족한 입체 돌기를 생성합니다.",
+        "필요시 S 키를 눌러 돌출된 끝부분의 크기를 조절하여 뾰족한 가시 형태로 다듬습니다."
+      ]
+    },
+    {
+      "title": "로봇 장갑의 기계적 패널라인(Extrude & Scale 조합)",
+      "steps": [
+        "기계 표면의 사각형 면들을 선택합니다.",
+        "Alt+E -> Extrude Individual Faces를 실행하고 Mouse를 움직이지 않고 바로 클릭하여 제자리 돌출을 만듭니다.",
+        "이어 바로 S 키를 눌러 선택된 면들을 안쪽으로 미세하게 축소(Inset 효과)시킵니다.",
+        "다시 Alt+E를 눌러 안쪽으로 살짝 밀어넣어 하이테크 패널 홈 구조를 완성합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "{'name': '고밀도 메쉬에서의 연산 지연', 'desc': '수만 개 이상의 폴리곤이 있는 상태에서 수천 개의 면을 동시에 Extrude Individual하면 측면 면(Side faces)이 대량으로 생성되어 Viewport가 멈추거나 느려질 수 있습니다.'}",
+    "{'name': '불필요한 서브디비전 일시 중지', 'desc': 'Modifier Stack에 Subdivision Surface가 켜져 있는 상태라면 연산이 무거워지므로, 작업 중에는 Modifier의 Viewport 표시(모니터 아이콘)를 끄고 작업합니다.'}"
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "돌출된 면들의 방향이 제각기 엉뚱한 방향으로 튀어나옵니다.",
+      "fix": "Object Mode로 나와서 Object -> Apply -> Scale을 실행하여 스케일을 1.0으로 초기화한 뒤 다시 시도합니다. 스케일이 깨져 있으면 노멀 방향 계산이 잘못됩니다."
+    },
+    {
+      "symptom": "Extrude Individual Faces 실행 후 면 사이에 검은 선이나 겹침 현상이 발생합니다.",
+      "fix": "면을 돌출할 때 Mouse를 너무 미세하게 움직여 면이 겹쳤을 가능성이 높습니다. 연산 직후 F9 키(또는 왼쪽 아래 Operator Panel)를 열어 Thickness 값을 정수 단위로 직접 입력하거나 M을 눌러 겹친 Vertex를 정리합니다."
+    },
+    {
+      "symptom": "면이 개별적으로 안 움직이고 전체가 한 덩어리로 밀려 나옵니다.",
+      "fix": "일반 Extrude(E)를 잘못 실행했거나 Operator 옵션에서 Individual 체크박스가 꺼져 있는지 확인합니다. Alt+E 메뉴에서 정확히 Extrude Individual Faces를 선택해야 합니다."
+    }
+  ],
+  "versions": "Blender 2.8x 이후부터는 상단 메뉴 구조와 Alt+E 숏컷 메뉴가 통합되어 일관되게 제공되며, 최신 버전에서는 오퍼레이터 패널 내 Offset Even 옵션의 안정성이 향상되었습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/extrude_individual_faces.html",
+  "grounded": true,
+  "at": "2026-11-30T17:48:20+00:00"
+}
