@@ -836,6 +836,32 @@ header .top{position:relative}
 .srp-empty{padding:28px 4px;color:var(--text-2)}.srp-empty ul{margin:8px 0 0;padding-left:20px}
 #results .row.all{display:block;font-weight:700;color:var(--accent);border-bottom:1px solid var(--line)}
 @media (max-width:640px){.srp-form button{padding:0 18px}.srp-list a.t{font-size:17px}}
+
+/* 기초 가이드 목록 (2026-11-30) — 도구 고르기 → 분류 칩 → 한 줄 목록 · 24개씩 페이지 */
+.lt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.lt-tile{display:block;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--clay);overflow:hidden;transition:transform .25s}
+.lt-tile:hover{transform:translateY(-3px)}
+.lt-tile img,.lt-tile .gl-ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--surface-2)}
+.lt-b{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:12px 14px 14px}
+.lt-b b{font-size:17px}.lt-b .n{font:600 12px/1.8 var(--mono);color:var(--muted)}
+.lt-g{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.gl-chips{position:sticky;top:120px;z-index:5;background:var(--bg);padding:8px 0;margin:8px 0 4px;overflow-x:auto;flex-wrap:nowrap!important}
+.gl-chips a{flex:none}
+.gl-list{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--clay);overflow:hidden}
+.gl-row{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);min-height:84px}
+.gl-row:last-child{border-bottom:0}.gl-row:hover{background:var(--accent-soft)}
+.gl-row img,.gl-row .gl-ph{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--surface-2);display:block}
+.gl-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gl-k{font:600 11.5px/1.3 var(--mono);color:var(--accent)}
+.gl-t{font-weight:700;font-size:16px;line-height:1.35}
+.gl-s{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-tags{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.gl-tag{font:600 11px/1 var(--mono);padding:4px 8px;border-radius:99px;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.gl-tag.ok{background:rgba(52,199,89,.14);color:#1f8a3a}
+.pager .pg-first,.pager .pg-last{min-width:40px;padding:0 10px}
+@media (max-width:640px){.gl-row{grid-template-columns:88px 1fr;gap:10px;padding:10px 12px}.gl-row img,.gl-row .gl-ph{width:88px}
+  .gl-tags{display:none}.gl-s{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .gl-chips{top:112px}.pager .pg-first,.pager .pg-last{display:none}}
 """
 CSS_VER = __import__("hashlib").md5(CSS.encode()).hexdigest()[:8]  # 스타일이 바뀌면 주소가 바뀌어 예전 캐시를 안 씀
 
@@ -1145,34 +1171,28 @@ def iso_week(p: dict) -> str:
         return ""
 
 
-def page_window(n: int, total: int, span: int = 2) -> list:
-    """보여 줄 페이지 번호 — 처음·끝 + 현재 앞뒤 span 개, 건너뛴 곳은 None(…)."""
-    # 10쪽 단위 이정표도 함께 — 오래된 쪽까지 클릭 몇 번으로 닿게 (검색 로봇의 탐색 깊이 단축)
-    keep = sorted({1, total, *range(max(1, n - span), min(total, n + span) + 1), *range(10, total, 10)})
-    out: list = []
-    for k in keep:
-        if out and k - out[-1] > 1:
-            out.append(None if k - out[-1] > 2 else k - 1)  # 한 칸만 비면 … 대신 그 번호
-        out.append(k)
-    return out
+def page_window(n: int, total: int, block: int = 10) -> list:
+    """보여 줄 페이지 번호 — 현재 쪽이 속한 10쪽 묶음 (1~10, 11~20 …). 게시판에서 가장 흔한 방식 (2026-11-30 사장님 요청)."""
+    start = (n - 1) // block * block + 1
+    return list(range(start, min(total, start + block - 1) + 1))
 
 
 def pager_html(n: int, total: int, href) -> str:
-    """페이지 이동: ‹ 이전 · 1 … 5 6 [7] 8 9 … 24 · 다음 › (번호를 다 늘어놓지 않음, 휴대폰에선 '7 / 24')."""
+    """페이지 이동: « 처음 · ‹ 이전 · 1 2 3 … 10 · 다음 › · 끝 » (현재 쪽은 빨간 원), 휴대폰에선 '7 / 24'."""
     if total <= 1:
         return ""
-    items = [f'<a class="pg-nav" href="{href(n - 1)}" rel="prev" aria-label="이전 페이지">‹ 이전</a>' if n > 1
-             else '<span class="pg-nav off" aria-hidden="true">‹ 이전</span>']
+
+    def nav(k: int, label: str, cls: str, aria: str, rel: str = "") -> str:
+        if k < 1 or k > total or k == n:
+            return f'<span class="pg-nav off {cls}" aria-hidden="true">{label}</span>'
+        r = f' rel="{rel}"' if rel else ""
+        return f'<a class="pg-nav {cls}" href="{href(k)}"{r} aria-label="{aria}">{label}</a>'
+    items = [nav(1, "«", "pg-first", "처음 페이지"), nav(n - 1, "‹ 이전", "", "이전 페이지", "prev")]
     for k in page_window(n, total):
-        if k is None:
-            items.append('<span class="pg-gap" aria-hidden="true">…</span>')
-        elif k == n:
-            items.append(f'<a class="pg-num on" href="{href(k)}" aria-current="page">{k}</a>')
-        else:
-            items.append(f'<a class="pg-num" href="{href(k)}" aria-label="{k}페이지">{k}</a>')
+        items.append(f'<a class="pg-num on" href="{href(k)}" aria-current="page">{k}</a>' if k == n
+                     else f'<a class="pg-num" href="{href(k)}" aria-label="{k}페이지">{k}</a>')
     items.append(f'<span class="pg-count">{n} / {total}</span>')
-    items.append(f'<a class="pg-nav" href="{href(n + 1)}" rel="next" aria-label="다음 페이지">다음 ›</a>' if n < total
-                 else '<span class="pg-nav off" aria-hidden="true">다음 ›</span>')
+    items += [nav(n + 1, "다음 ›", "", "다음 페이지", "next"), nav(total, "»", "pg-last", f"마지막 페이지 ({total})")]
     return f'<nav class="pager" aria-label="페이지 이동">{"".join(items)}</nav>'
 
 
@@ -1490,6 +1510,11 @@ def learn_url(g: dict) -> str:
     return f"learn/{g['id']}/"
 
 
+def learn_tool_url(tool: str, group: str | None = None) -> str:
+    """기초 가이드 도구별 목록 (/learn/t/blender/), 분류별 (/learn/t/blender/g/모디파이어/)."""
+    return f"learn/t/{slug(tool)}/" + (f"g/{slug(group)}/" if group else "")
+
+
 def guide_h1(g: dict) -> str:
     """가이드 h1 에 도구 이름 (다른 도구의 같은 기능 가이드와 h1 이 겹치지 않게, '블렌더 불리언' 같은 검색에도 맞게)."""
     t, tool = g["title"], g.get("tool", "")
@@ -1646,12 +1671,61 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
     tools: dict[str, list] = defaultdict(list)
     for g in guides_:
         tools[g["tool"]].append(g)
-    nav = "".join(f'<a href="#{e(slug(t))}">{e(t)}<span class="n">{len(gs)}</span></a>' for t, gs in tools.items())
-    secs = "".join(f'<h2 class="sec" id="{e(slug(t))}">{e(t)}</h2><div class="gcards">{"".join(guide_card(g, "../") for g in gs)}</div>'
-                   for t, gs in tools.items())
+    tools = dict(sorted(tools.items(), key=lambda kv: -len(kv[1])))
+    PER = 24
+
+    def row(g: dict, root: str) -> str:
+        """한 줄 목록: 작은 썸네일 · 분류 · 제목 · 한 줄 설명 · 영상 표시 — 카드보다 한 화면에 많이, 훑어보기 쉽게."""
+        v = (g.get("videos") or [None])[0]
+        th = (f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/mqdefault.jpg" alt="" loading="lazy">' if v
+              else '<span class="gl-ph" aria-hidden="true"></span>')
+        tags = ('<span class="gl-tag">▶ 영상</span>' if v else "") + ('<span class="gl-tag ok">✓ 검토</span>' if g.get("reviewed") else "")
+        return (f'<a class="gl-row" href="{root}{learn_url(g)}">{th}<span class="gl-b"><span class="gl-k">{e(g["group"])}</span>'
+                f'<span class="gl-t">{e(g["title"])}</span><span class="gl-s">{e(g.get("summary", "")[:90])}</span></span>'
+                f'<span class="gl-tags">{tags}</span></a>')
+
+    def listing(tool: str, gs: list, group) -> None:
+        all_t = tools[tool]
+        groups = sorted({g["group"] for g in all_t}, key=lambda x: -sum(1 for g in all_t if g["group"] == x))
+        base = OUT / learn_tool_url(tool, group)
+        pages = [gs[i:i + PER] for i in range(0, len(gs), PER)] or [[]]
+        for n, chunk in enumerate(pages, 1):
+            d = base if n == 1 else base / "page" / str(n)
+            root = "../" * len(d.relative_to(OUT).parts)
+            chips = (f'<a class="{"on" if not group else ""}" href="{root}{learn_tool_url(tool)}">전체<span class="n">{len(all_t)}</span></a>'
+                     + "".join(f'<a class="{"on" if group == x else ""}" href="{root}{learn_tool_url(tool, x)}">{e(x)}'
+                               f'<span class="n">{sum(1 for g in all_t if g["group"] == x)}</span></a>' for x in groups))
+            tbase = f"{root}{learn_tool_url(tool, group)}"
+            title = f"{tool} 기초 가이드" + (f" — {group}" if group else "")
+            body = (f'<div class="doc"><p class="crumb"><a href="{root}learn/">기초 가이드</a> › {e(tool)}'
+                    + (f' › {e(group)}' if group else "") + '</p>'
+                    f'<h1>{e(title)}</h1>'
+                    f'<p class="desc">{len(gs)}개 · 기능 하나씩 영상과 따라 하기로 정리했어요. 분류를 골라 좁혀 보세요.</p></div>'
+                    f'<nav class="tabs chips gl-chips" aria-label="분류">{chips}</nav>'
+                    f'<div class="gl-list">{"".join(row(g, root) for g in chunk)}</div>'
+                    + pager_html(n, len(pages), lambda k: tbase + ("" if k == 1 else f"page/{k}/")))
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(page(
+                title + (f" {n}쪽" if n > 1 else "") + f" - {SITE_TITLE}", body, root,
+                desc=f"{tool} {group or ''} 기본 기능 {len(gs)}개를 영상과 단계별 사용법으로",
+                canonical=f"{BASE_URL}/{learn_tool_url(tool, group)}" + ("" if n == 1 else f"page/{n}/")), encoding="utf-8")
+
+    for t, gs in tools.items():
+        listing(t, gs, None)
+        for grp in {g["group"] for g in gs}:
+            listing(t, [g for g in gs if g["group"] == grp], grp)
+
+    def tile(t: str, gs: list) -> str:
+        lead = next((g for g in gs if g.get("videos")), None)
+        img = (f'<img src="https://i.ytimg.com/vi/{e(lead["videos"][0]["id"])}/mqdefault.jpg" alt="" loading="lazy">' if lead
+               else '<span class="gl-ph" aria-hidden="true"></span>')
+        top = sorted({g["group"] for g in gs}, key=lambda x: -sum(1 for g in gs if g["group"] == x))[:3]
+        return (f'<a class="lt-tile" href="{learn_tool_url(t)[len("learn/"):]}">{img}<span class="lt-b"><b>{e(t)}</b>'
+                f'<span class="n">{len(gs)}개</span><span class="lt-g">{" · ".join(e(x) for x in top)}</span></span></a>')
     body = ('<div class="doc"><h1>기초 가이드</h1><p class="desc">모디파이어·메뉴·패널·노드 같은 기본 기능을 '
-            '<b>영상</b>과 <b>따라 하기 단계</b>, <b>활용 예시</b>로 정리합니다. 새 소식과 달리 언제 봐도 유효한 레퍼런스예요. · <a href="../resources/">추천 자료 모음 →</a></p></div>'
-            + (f'<div class="tabs chips">{nav}</div>{secs}' if guides_ else "<p>준비 중입니다 — 매일 몇 개씩 추가됩니다.</p>"))
+            '<b>영상</b>과 <b>따라 하기 단계</b>로 정리했어요. 먼저 <b>쓰는 도구</b>를 고르세요. · <a href="../resources/">추천 자료 모음 →</a></p></div>'
+            + (f'<div class="lt-grid">{"".join(tile(t, gs) for t, gs in tools.items())}</div>'
+               if guides_ else "<p>준비 중입니다 — 매일 몇 개씩 추가됩니다.</p>"))
     (root_dir / "index.html").write_text(page(f"기초 가이드 - {SITE_TITLE}", body, "../",
                                               desc="3ds Max·Blender·Houdini·Unreal 기본 기능을 영상과 단계별 사용법으로"),
                                          encoding="utf-8")
@@ -2264,7 +2338,7 @@ def build() -> dict:
             + f'<span class="lt-t">{e(g["title"].split(" — ")[0])}</span>'
             + ('<span class="lt-v" title="영상 포함" aria-label="영상 포함">▶ 영상</span>' if g.get("videos") else "") + '</a></li>'
             for g in gs if g is not lead][:4])
-        return (f'<div class="box lt"><h3><span aria-hidden="true">📚</span> <a href="{{ROOT}}learn/#{e(slug(t))}">{e(t)}</a>'
+        return (f'<div class="box lt"><h3><span aria-hidden="true">📚</span> <a href="{{ROOT}}{learn_tool_url(t)}">{e(t)}</a>'
                 f'<small class="n">{len(gs)}</small></h3>{hero}<ul class="lt-list">{rows}</ul>'
                 f'<a class="more" href="{{ROOT}}{learn_url(gs[0])}">처음부터 배우기 →</a></div>')
 
