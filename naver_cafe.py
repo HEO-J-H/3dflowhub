@@ -226,19 +226,6 @@ def auth() -> None:
     print(t["refresh_token"])
 
 
-if __name__ == "__main__":
-    if "--auth" in sys.argv:
-        auth()
-    elif "--test" in sys.argv:
-        encoding_test()
-    elif "--dry" in sys.argv:
-        refill_drafts()
-        for x in state()["queue"][:3]:
-            print(x["status"], x["subject"], "\n", x["content"][:400], "\n")
-    else:
-        print(run())
-
-
 # ── 한글 인코딩 시험 (이 PC 에서 사장님이 실행) — 짧은 시험 글 3개를 올려 어느 방식이 맞는지 확인 ──
 def encoding_test(menu: str | None = None) -> None:
     """방식마다 '[시험 A] 한글 테스트' 같은 짧은 글을 올림. 한글이 제대로 보이는 글자를 알려 주면 그 방식으로 고정.
@@ -272,32 +259,3 @@ if __name__ == "__main__":
             print(x["status"], x["subject"], "\n", x["content"][:400], "\n")
     else:
         print(run())
-
-
-# ── 한글 인코딩 시험 (이 PC 에서 사장님이 실행) — 짧은 시험 글 4개를 올려 어느 방식이 맞는지 확인 ──
-def encoding_test(menu: str | None = None) -> None:
-    """방식마다 '[시험 A] 한글 테스트' 같은 짧은 글을 올림. 카페에서 한글이 제대로 보이는 글자(A~D)를 알려 주면 그 방식으로 고정.
-    다 보고 나면 시험 글은 지워 주세요."""
-    from urllib.parse import quote_plus
-    c = _cfg()
-    url = f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{menu or c['menu']}/articles"
-    tok = access_token()
-    s, b = "한글 테스트", "<p>한글 본문 테스트입니다. 3ds Max·Blender</p>"
-    modes = {
-        "A": ("form", "subject=" + quote_plus(quote_plus(s)) + "&content=" + quote_plus(quote_plus(b))),
-        "B": ("form", "subject=" + quote(quote(s, safe=""), safe="") + "&content=" + quote(quote(b, safe=""), safe="")),
-        "C": ("form", "subject=" + quote(quote(s).encode("cp949") if False else quote(s)) + "&content=" + quote(quote(b))),
-        "D": ("multi", None),
-    }
-    for k, (kind, data) in modes.items():
-        subj = f"[시험 {k}] {s}"
-        if kind == "form":
-            data = data.replace(quote_plus(quote_plus(s)), quote_plus(quote_plus(subj))) if k == "A" else \
-                data.replace(quote(quote(s, safe=""), safe=""), quote(quote(subj, safe=""), safe="")) if k == "B" else \
-                data.replace(quote(quote(s)), quote(quote(subj)))
-            r = requests.post(url, data=data, timeout=30, headers={"Authorization": f"Bearer {tok}",
-                                                                    "Content-Type": "application/x-www-form-urlencoded"})
-        else:
-            r = requests.post(url, timeout=30, headers={"Authorization": f"Bearer {tok}"},
-                              files={"subject": (None, quote(subj)), "content": (None, quote(b))})
-        print(k, r.status_code, (r.json().get("message") or {}).get("result", {}).get("articleUrl", "") if r.ok else r.text[:120])
