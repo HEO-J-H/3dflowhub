@@ -1,0 +1,20 @@
+<!-- TITLE: BoschDreams-7V 출시 — 7채널 카메라 월드 모델 | TAGS: BoschDreams-7V,월드 모델,자율주행,Diffusion Transformer,Gaussian Splatting,연구·논문 | CATEGORY: AI 3D/로보틱스·월드모델 | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — BoschDreams-7V는 물리적 상태 진화와 Neural Network 센서 합성을 분리하여 7개 카메라 스트림을 동기화하는 자율주행용 서라운드 뷰 비디오 월드 모델입니다.</p>
+<p style="color:#888;">분류: AI 3D › 로보틱스·월드모델 › 연구·논문</p>
+<h2>BoschDreams-7V 아키텍처와 물리 상태 분리</h2>
+<p>물리적 상태 진화와 Neural Network 센서 합성을 명시적으로 분리하여 작동합니다. 명시적 3D Simulator가 교통 역학을 발전시키고 HDMap 벡터와 배향된 3D 바운딩 박스를 각 교정된 카메라에 투영합니다. 이를 통해 28개 블록의 인과 관계 Diffusion Transformer가 7개의 에지 물리 릭 인접 Graph를 기반으로 포토리얼리틱 렌더링에 집중할 수 있습니다.</p>
+<h2>4단계 커리큘럼 학습과 안티폰 포싱</h2>
+<p>양방향 서라운드 교사와 블록 인과 관계 학생 모델에서 시작하여 몇 단계의 자체 강제 증류를 거쳐 안티폰 포싱 단계로 진행합니다. 이 최종 단계는 Layout-Aware Kernel Score와 역할 분리된 작성자 및 디노이저 저랭크 어댑터를 결합합니다. 디코더 벡터-자코비안 메모리 역전파를 적용하여 역할 간의 그래디언트 충돌을 해결합니다.</p>
+<h2>실시간 480p와 고화질 720p 성능 티어</h2>
+<p>600개 씬 서라운드 벤치마크에서 두 가지 운영 지점을 제공합니다. 480p 1단계 실시간 티어에서는 7개 카메라를 동기화하여 카메라당 10.85 FPS로 스트리밍하며, 720p 4단계 고화질 티어에서는 4.90 m ADE를 기록합니다. 정확한 인플레이스 회전 위치 재기반화와 컴파일된 FP8 커널이 결합되어 고속 연산을 뒷받침합니다.</p>
+<h2>Gaussian Splatting 렌더링 품질 개선 효과</h2>
+<p>확률론적 플로 브릿지 수정자로서 열화된 3D Gaussian Splatting 렌더링 결과를 평균 +1.26 dB PSNR(최대 +2.12 dB)만큼 향상시킵니다. 동시에 FID를 29.6%, FVD를 34.7%, BEV 피처 거리를 17.5%까지 줄여 시각적 안정성을 높입니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">28개의 블록으로 구성된 인과 관계 Diffusion Transformer 구조를 채택하여 다중 카메라 간의 3D 기하학적 일관성을 유지합니다. 컴파일된 FP8 커널과 회전 위치 재기반화 기법을 활용해 480p Resolution에서 카메라당 10.85 FPS의 실시간 스트리밍을 구현합니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. BoschDreams-7V는 어떤 모델인가요?</b><br/>A. 자율주행의 폐루프 검증을 위해 3D 기하학적 일관성을 유지하고 다중 카메라 영상을 실시간으로 생성하는 7채널 서라운드 뷰 비디오 월드 모델입니다.</p>
+<p><b>Q. Gaussian Splatting과의 연동 성능은 어떠한가요?</b><br/>A. 열화된 3D Gaussian Splatting 렌더링을 평균 +1.26 dB PSNR 개선하고 FID를 최대 38.0%까지 낮추는 확률론적 플로 브릿지 역할을 수행합니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-11-26-f09aeb2897d18148.html">NVIDIA RTX Blackwell용 NVFP4 어텐션 최적화 기법</a></li><li><a href="https://3dflowhub.kr/p/2026-11-25-46c974f43e588833.html">라즈베리 파이 5와 Hailo-8L에서 구동되는 경량 깊이 추정</a></li><li><a href="https://3dflowhub.kr/p/2026-11-24-6f72107f04122f62.html">NVIDIA GTC D.C. 오픈 모델과 로봇 브레인 발표</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2611.36334v1" target="_blank" rel="noopener nofollow">BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>

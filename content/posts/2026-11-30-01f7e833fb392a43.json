@@ -1,0 +1,54 @@
+{
+  "title_ko": "BoschDreams-7V 출시 — 7채널 카메라 월드 모델",
+  "title": "BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving",
+  "url": "https://arxiv.org/abs/2611.36334v1",
+  "domain": "AI 3D",
+  "category": "로보틱스·월드모델",
+  "topic": "연구·논문",
+  "tags": [
+    "BoschDreams-7V",
+    "월드 모델",
+    "자율주행",
+    "Diffusion Transformer",
+    "Gaussian Splatting"
+  ],
+  "summary": "BoschDreams-7V는 물리적 상태 진화와 Neural Network 센서 합성을 분리하여 7개 카메라 스트림을 동기화하는 자율주행용 서라운드 뷰 비디오 월드 모델입니다.",
+  "insight": "28개의 블록으로 구성된 인과 관계 Diffusion Transformer 구조를 채택하여 다중 카메라 간의 3D 기하학적 일관성을 유지합니다. 컴파일된 FP8 커널과 회전 위치 재기반화 기법을 활용해 480p Resolution에서 카메라당 10.85 FPS의 실시간 스트리밍을 구현합니다.",
+  "try_it": [],
+  "sections": [
+    {
+      "heading": "BoschDreams-7V 아키텍처와 물리 상태 분리",
+      "body": "물리적 상태 진화와 Neural Network 센서 합성을 명시적으로 분리하여 작동합니다. 명시적 3D Simulator가 교통 역학을 발전시키고 HDMap 벡터와 배향된 3D 바운딩 박스를 각 교정된 카메라에 투영합니다. 이를 통해 28개 블록의 인과 관계 Diffusion Transformer가 7개의 에지 물리 릭 인접 Graph를 기반으로 포토리얼리틱 렌더링에 집중할 수 있습니다."
+    },
+    {
+      "heading": "4단계 커리큘럼 학습과 안티폰 포싱",
+      "body": "양방향 서라운드 교사와 블록 인과 관계 학생 모델에서 시작하여 몇 단계의 자체 강제 증류를 거쳐 안티폰 포싱 단계로 진행합니다. 이 최종 단계는 Layout-Aware Kernel Score와 역할 분리된 작성자 및 디노이저 저랭크 어댑터를 결합합니다. 디코더 벡터-자코비안 메모리 역전파를 적용하여 역할 간의 그래디언트 충돌을 해결합니다."
+    },
+    {
+      "heading": "실시간 480p와 고화질 720p 성능 티어",
+      "body": "600개 씬 서라운드 벤치마크에서 두 가지 운영 지점을 제공합니다. 480p 1단계 실시간 티어에서는 7개 카메라를 동기화하여 카메라당 10.85 FPS로 스트리밍하며, 720p 4단계 고화질 티어에서는 4.90 m ADE를 기록합니다. 정확한 인플레이스 회전 위치 재기반화와 컴파일된 FP8 커널이 결합되어 고속 연산을 뒷받침합니다."
+    },
+    {
+      "heading": "Gaussian Splatting 렌더링 품질 개선 효과",
+      "body": "확률론적 플로 브릿지 수정자로서 열화된 3D Gaussian Splatting 렌더링 결과를 평균 +1.26 dB PSNR(최대 +2.12 dB)만큼 향상시킵니다. 동시에 FID를 29.6%, FVD를 34.7%, BEV 피처 거리를 17.5%까지 줄여 시각적 안정성을 높입니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "BoschDreams-7V는 어떤 모델인가요?",
+      "a": "자율주행의 폐루프 검증을 위해 3D 기하학적 일관성을 유지하고 다중 카메라 영상을 실시간으로 생성하는 7채널 서라운드 뷰 비디오 월드 모델입니다."
+    },
+    {
+      "q": "Gaussian Splatting과의 연동 성능은 어떠한가요?",
+      "a": "열화된 3D Gaussian Splatting 렌더링을 평균 +1.26 dB PSNR 개선하고 FID를 최대 38.0%까지 낮추는 확률론적 플로 브릿지 역할을 수행합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2611.36334v1/fig1.png",
+    "video": ""
+  },
+  "collected_at": "2026-11-30T04:45:48.824118+00:00",
+  "notion_id": "",
+  "id": "2026-11-30-01f7e833fb392a43",
+  "img_tried": true
+}
