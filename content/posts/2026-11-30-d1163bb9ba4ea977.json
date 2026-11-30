@@ -1,5 +1,5 @@
 {
-  "title_ko": "AI 3D 연구 ARCH3D — 계층형 건물 모델 복원",
+  "title_ko": "ARCH3D: 사진으로 계층형 3D 건물을 자동 재구성하는 AI 에이전트",
   "title": "ARCH3D: Agentic Reconstruction of hierarCHical 3D building models",
   "url": "https://arxiv.org/abs/2611.36220v1",
   "domain": "AI 3D",
@@ -7,48 +7,92 @@
   "topic": "연구·논문",
   "tags": [
     "ARCH3D",
-    "건물 복원",
-    "AI 에이전트",
-    "NeRF",
-    "지오메트리"
+    "3D Building Reconstruction",
+    "AI Agent",
+    "BIM",
+    "COLMAP",
+    "SAM3"
   ],
-  "summary": "사진 기반으로 건물 구조를 계층적 3D 모델로 자동 재구성하는 AI 에이전트 기반 방법론인 ARCH3D 논문이 공개되었습니다.",
-  "insight": "NeRF나 3D Gaussian Splatting 같은 시각적 표현은 겉모습만 재현할 뿐 재활용이나 용도 변경에 필요한 구조적 물량 산출 데이터를 담지 못합니다. ARCH3D는 세분화 Mask와 고밀도 COLMAP 재구성을 결합하여 문, 창문, 내부 가전 같은 개별 요소를 수정할 수 있는 계층형 3D 구조물 데이터를 뽑아냅니다. 단순한 시각적 렌더링을 넘어 건축 자재의 종류와 수량을 명확히 파악해야 하는 분야에서 뚜렷한 차별점을 만듭니다.",
-  "try_it": [
-    "arXiv:2611.36220 논문을 통해 AI 에이전트 기반 계층형 3D 건물 모델 복원 알고리즘의 세부 아키텍처를 확인합니다.",
-    "COLMAP 재구성 결과물과 세분화 Mask 데이터를 연동하여 의미론적 3D 모델링 구조를 설계하는 방식을 검토합니다."
-  ],
+  "summary": "ARCH3D는 사진 입력에서 의미론적으로 풍부하고 기하학적으로 정확한 계층형 3D 건물 모델을 생성하는 AI 에이전트 기반 방법입니다.",
+  "insight": "이 기술이 발전하면 기존 건축물의 사진만으로도 편집과 애니메이션이 가능한 BIM(Building Information Modeling) 데이터를 자동으로 구축하는 작업 흐름에 기여할 수 있습니다. 특히 건물 리노베이션이나 자재 재활용 계획을 세울 때 수동 모델링에 소요되는 노력을 크게 줄여주는 가능성을 보여줍니다. 다만 현재 단계의 Prompt 길이 및 최적화 한계에 대한 이해를 바탕으로 실무 적용 범위를 조절하는 접근이 필요합니다.",
+  "try_it": [],
   "sections": [
     {
-      "heading": "ARCH3D 연구 배경과 목적",
-      "body": "건물 해체보다는 재활용과 용도 변경에 초점을 맞추어 건축 자재의 종류와 수량을 정확히 파악할 수 있는 모델링 방식을 제안합니다. 기존의 신경 방사 필드나 3D Gaussian Splatting, NeuS 등은 시각적 형태만 제공할 뿐 의미론적 정보가 부족합니다. 연구진은 사진 분석과 객체 인식을 통해 구조물 요소를 계층적으로 관리할 수 있는 방법을 개발했습니다."
+      "heading": "해결하려는 문제",
+      "body": "유럽 연합 건설 및 철거 폐기물이 전체 폐기물의 35% 이상을 차지하므로 건물의 수명을 연장하고 재사용 가능한 요소를 회수하는 전략이 필요합니다. 이를 위해서는 구조 요소의 종류와 양을 평가할 수 있는 의미론적 정보와 기하학적 정확도를 모두 갖춘 건물이 필요하지만, 기존의 NeRF나 3D Gaussian Splatting 같은 시각적 표현이나 NeuS 같은 다각형 메시는 이러한 정보를 내재적으로 제공하지 않습니다."
     },
     {
-      "heading": "사진 기반 계층적 재구성 원리",
-      "body": "세분화 Mask의 의미론적 단서와 고밀도 COLMAP 재구성의 기하학적 정보를 동시에 활용합니다. AI 에이전트는 이 두 가지 정보를 바탕으로 건물의 세부 요소를 측정하고 3D 모델을 반복적으로 정제합니다. 결과물인 계층형 모델은 내부 가전이나 임시 설치물, 문과 창문 같은 기능적 요소를 쉽게 수정하거나 제거할 수 있습니다."
+      "heading": "핵심 아이디어",
+      "body": "이 연구에서는 사진을 해석하고 개별 객체를 인식하는 AI 에이전트의 능력을 활용합니다. 에이전트는 분할 Mask(segmentation masks)의 의미론적 단서와 조밀한 COLMAP 재구성의 기하학적 정보를 사용하여 건물 요소를 측정합니다. 이러한 측정값과 시각적 관찰은 3D 건물 모델의 구축과 반복적인 개선 과정을 안내합니다."
     },
     {
-      "heading": "평가 및 분석 실험",
-      "body": "다양한 건물 데이터셋을 활용해 기존 방식과 성능을 비교 검증했습니다. 하네스 제어 방식, GPT 모델 변형, 추론 노력도가 재구성 품질에 미치는 영향을 어블레이션 연구로 분석했습니다. 처리 시간과 토큰 비용까지 함께 측정하여 실무 적용 가능성을 따져 보았습니다."
+      "heading": "구현 방법 (파이프라인)",
+      "body": "파이프라인은 먼저 COLMAP을 통해 카메라 내부 파라미터와 포즈를 추정하고 점 구름(point clouds)과 깊이 맵을 생성합니다. 이어지는 단계에서 SAM3를 사용하여 미리 정의된 Prompt로 이미지에 세분화 Mask를 적용하고, 에이전트가 초기화 및 개선(refinement) 단계를 거쳐 Blender에서 매개변수화된 3D 모델을 구축합니다."
+    },
+    {
+      "heading": "결과 및 평가",
+      "body": "논문에서는 다양한 건물 데이터셋에서 방법을 평가하고 기존 연구와 비교를 진행했습니다. 또한 하네스 제어, GPT 모델 변형, 추론 노력 등이 재구성 품질과 시간 및 토큰 비용에 미치는 영향을 어블레이션 연구(ablation study)로 조사했습니다."
+    },
+    {
+      "heading": "한계점",
+      "body": "에이전트를 최적화 도구로 해석하는 과정에서 발견된 제한 사항 중 하나로, Prompt가 길어지면 에이전트가 요구 사항을 간과하거나 이후 라운드에서 적용하지 못하는 문제가 있습니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "논문 본문에는 GitHub 이슈 리포트 링크 등이 언급되어 있으나, 명시적인 오픈소스 코드 저장소나 데이터셋 공개 주소는 본문 텍스트 내에 구체적으로 기재되어 있지 않습니다."
     }
   ],
   "faq": [
     {
-      "q": "ARCH3D는 어떤 문제를 해결하기 위한 기술인가요?",
-      "a": "기존 NeRF나 3D Gaussian Splatting이 시각적 형태만 제공하고 건물의 의미론적·구조적 수치를 제공하지 못하는 한계를 극복하기 위해 개발되었습니다."
+      "q": "ARCH3D는 어떤 입력 데이터를 사용합니까?",
+      "a": "대상 건물의 여러 장의 사진(photographs)을 입력으로 사용합니다."
     },
     {
-      "q": "건물 모델은 어떤 구조로 생성되나요?",
-      "a": "사진 속 객체 인식과 세분화 Mask를 활용해 문, 창문, 내부 가구 등을 분리하고 수정할 수 있는 계층적인 3D 기하학적 모델로 생성됩니다."
+      "q": "출력되는 3D 모델의 특징은 무엇입니까?",
+      "a": "문과 창문 같은 기능적 요소를 포함하며, 첨부된 객체와 내부 가구를 쉽게 제거하거나 수정할 수 있는 계층적(hierarchical)이고 의미론적으로 풍부한 3D 건물 모델을 출력합니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2611.36220v1/teaser_figure.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2611.36220v1/pipeline_figure.png",
+        "caption": "Figure 2 : Pipeline of ARCH3D (best viewed digitally). Our method automatically reconstructs a geometrically accurate and hierarchical 3D building model from the input images. We achieve this by instructing the agent to obtain measurements from the geometric and semantic information extracted from t",
+        "caption_ko": "그림 1: ARCH3D 프레임워크는 입력 사진 세트로부터 개별 구조 요소의 편집 및 애니메이션을 지원하는 계층형 기하학적 3D 건물 모델을 생성합니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2611.36220v1/segmentation_masks_2D_IoU2.png",
+        "caption": "Figure 3 : Segmenting the dataset photograph ( cottage dataset ) using SAM3 and the prompt ”roof” will give a small segmentation mask (left column) due to the occlusion from the tree. The segmentation mask computed in the same way for the rendered image (middle) will however be bigger. We therefore ",
+        "caption_ko": "그림 2: ARCH3D의 전체 파이프라인으로, 이미지에서 추출된 기하학적 및 의미론적 정보를 바탕으로 에이전트가 측정값을 얻고 모델링에 활용합니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2611.36220v1/figures/gallery2.png",
+        "caption": "Figure 4 : A gallery of selected models from all four datasets reconstructed by ARCH3D. For synthetic buildings with repetitive structures ( NYC dataset) which can challenge the SfM from COLMAP, we overlay the buildings with a new texture.",
+        "caption_ko": "그림 3: SAM3와 'roof' 프롬프트를 사용하여 코티지 데이터셋 사진을 분할한 예시입니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2611.36220v1/result_figures.png",
+        "caption": "Figure 5 : Qualitative comparison of the 3D building models generated by ARCH3D and AstraLOD3",
+        "caption_ko": "그림 4: ARCH3D로 재구성한 4가지 데이터셋의 선택된 모델 갤러리입니다."
+      }
+    ]
   },
   "collected_at": "2026-11-30T04:45:51.894485+00:00",
   "notion_id": "",
   "id": "2026-11-30-d1163bb9ba4ea977",
   "img_tried": true,
-  "enriched": "2026-11-30"
+  "enriched": "2026-11-30",
+  "img_ok": "2026-11-30T04:55:40+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-11-30T04:55:58+00:00"
 }
