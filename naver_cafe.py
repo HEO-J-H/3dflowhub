@@ -127,9 +127,9 @@ def _cp949_ok(ch: str) -> bool:
 def post(item: dict) -> str:
     """카페 글쓰기 API — 제목·본문은 UTF-8 로 URL 인코딩해서 보내야 한글이 깨지지 않음 (네이버 문서)."""
     c = _cfg()
-    # 카페 API 는 서버 안에서 MS949 로 처리 → (1) MS949 에 없는 글자(이모지 등)는 빼고 (2) 네이버 자바 예제처럼 UTF-8 로 두 번 인코딩
-    # 한 번만 하면 한글이 깨지고(UTF-8 을 MS949 로 읽음), 이모지가 있으면 999 오류 (2026-11-30 첫 게시 때 둘 다 겪음)
-    data = "subject=" + quote(quote(_ms949(item["subject"]))) + "&content=" + quote(quote(_ms949(item["content"])))
+    # 카페 API 는 받은 바이트를 MS949 로 읽음 (2026-11-30 실험: UTF-8 한 번 → 올라가지만 한글 깨짐, UTF-8 두 번 → 999 오류)
+    # → MS949 로 바꾼 바이트를 한 번만 퍼센트 인코딩. MS949 에 없는 글자(이모지 등)는 미리 뺌
+    data = "subject=" + quote(_ms949(item["subject"]).encode("cp949")) + "&content=" + quote(_ms949(item["content"]).encode("cp949"))
     r = requests.post(f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{c['menu']}/articles", data=data, timeout=30,
                       headers={"Authorization": f"Bearer {access_token()}",
                                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"})
@@ -165,8 +165,10 @@ def run(now: datetime | None = None) -> str:
         return f"게시 시각 아님 (초안 {added}개 추가)"
     s = state()
     for x in s["queue"]:  # 인코딩 수정 전(2026-11-30) 실패한 첫 글은 한 번 더 시도
-        if x["status"] == "failed" and "999" in x.get("error", "") and not x.get("tries"):
+        if x["status"] in ("failed", "approved") and "999" in x.get("error", ""):  # 인코딩 실험 중 실패분은 다시 처음부터
+            x["tries"] = 0
             x["status"] = "approved"
+            x["error"] = "인코딩 변경 후 다시 시도"  # 한 번만 되돌림 (계속 되돌리면 무한 재시도)
     item = next((x for x in s["queue"] if x["status"] == "approved"), None)
     if not item:
         return "승인된 초안 없음 — 현황판 홍보 탭에서 승인"
