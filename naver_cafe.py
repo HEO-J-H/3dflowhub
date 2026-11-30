@@ -102,8 +102,9 @@ def set_status(item_id: str, status: str) -> None:
 # ── 게시 ────────────────────────────────────────────────────────────
 def access_token() -> str:
     r = requests.post("https://nid.naver.com/oauth2.0/token", timeout=20, params={
-        "grant_type": "refresh_token", "client_id": os.environ["NAVER_CLIENT_ID"],
-        "client_secret": os.environ["NAVER_CLIENT_SECRET"], "refresh_token": os.environ["NAVER_REFRESH_TOKEN"]})
+        "grant_type": "refresh_token", "client_id": os.environ["NAVER_CLIENT_ID"].strip().strip('"'),
+        "client_secret": os.environ["NAVER_CLIENT_SECRET"].strip().strip('"'),
+        "refresh_token": os.environ["NAVER_REFRESH_TOKEN"].strip().strip('"')})
     tok = r.json().get("access_token")
     if not tok:
         raise RuntimeError(f"네이버 토큰 갱신 실패: {r.json().get('error_description') or r.text[:120]}")
@@ -231,6 +232,10 @@ def encoding_test(menu: str | None = None) -> None:
     """방식마다 '[시험 A] 한글 테스트' 같은 짧은 글을 올림. 한글이 제대로 보이는 글자를 알려 주면 그 방식으로 고정.
     지금까지(2026-11-30): 폼+UTF-8 한 번=깨짐, 폼+UTF-8 두 번(quote)=999, 폼+MS949=깨짐, multipart 날글자=깨짐."""
     from urllib.parse import quote_plus
+    import getpass
+    for k, label in (("NAVER_CLIENT_ID", "Client ID"), ("NAVER_CLIENT_SECRET", "Client Secret"), ("NAVER_REFRESH_TOKEN", "리프레시 토큰")):
+        if not os.getenv(k, "").strip() or "여기에" in os.getenv(k, ""):
+            os.environ[k] = getpass.getpass(f"{label} 붙여넣기 (화면에 안 보임) 후 Enter: ").strip()
     c = _cfg()
     url = f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{menu or c['menu']}/articles"
     hdr = {"Authorization": f"Bearer {access_token()}"}
