@@ -1,46 +1,54 @@
 {
-  "title_ko": "Gaussian Splatting 워터마크 제어 Cavity Splatting 연구",
+  "title_ko": "Cavity Splatting — 3D Gaussian 씬을 위한 시점 선택형 워터마킹",
   "title": "Seeing a Watermark through Insects: Cavity Splatting in 3D Gaussian Scenes",
   "url": "https://arxiv.org/abs/2611.35523v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
-    "Gaussian Splatting",
-    "NeRF",
-    "Watermark",
-    "Computer Vision",
-    "arXiv"
+    "3D Gaussian Splatting",
+    "Watermarking",
+    "Cavity Splatting",
+    "View-Selective",
+    "NeRF"
   ],
-  "summary": "곤충 겹눈의 색소 세포 구조에서 착안해 특정 시점에서만 워터마크가 보이도록 3D Gaussian Splatting 장면을 제어하는 Cavity Splatting 기법을 제안합니다.",
-  "insight": "NeRF Synthetic 및 Mip-NeRF 360 데이터셋 실험을 통해 특정 시점에서의 가독성은 유지하면서 다른 시점의 노출 Artifact는 억제합니다.",
+  "summary": "3D Gaussian Splatting(3DGS) 씬에서 특정 시점에서는 워터마킹이 보이고 다른 시점에서는 숨겨지도록 만드는 사후 워터마킹 기법인 Cavity Splatting을 제안합니다.",
+  "insight": "이 기법은 아키텍처 스튜디오나 3D 에셋 제작자가 Client에게 씬을 공유할 때, 저작권 표기를 특정 각도에서만 노출시키고 자유로운 워크스루 중에는 방해 요소를 없애는 실무적 시나리오에 응용될 수 있습니다. (가능성) 특히 3DGS 기반의 에셋 배포가 늘어나는 시장에서 원본 모델을 훼손하지 않고 Gauss Primitive를 추가하는 방식의 보안 표준으로 자리 잡을 수 있습니다.",
   "try_it": [],
   "sections": [
     {
-      "heading": "곤충 겹눈 구조에 기반한 Cavity Splatting",
-      "body": "곤충 복안의 색소 세포가 인접 시각 단위를 광학적으로 격리하는 원리에서 착안했습니다. 목표 시야 광선에 정렬된 테이퍼드 캐비티를 구성하여 내부 워터마크와 외부 측벽을 배치합니다. 이를 통해 특정 각도에서만 워터마크가 선택적으로 보이도록 제어합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존의 3D 워터마킹은 주로 복원된 씬 파라미터나 렌더링 이미지에 감지하기 어려운(imperceptible) 메시지를 숨기는 데 집중했습니다. 하지만 건축 시각화 등에서 데이터 소유자는 특정 시점에서 직접 읽을 수 있는 워터마크(visible watermark)를 원하면서도, 일반적인 3D 탐색 중에는 시각적 방해를 줄이고 싶어 합니다. 본 논문은 이미 복원된 3D Gaussian 씬에 대해 원본 씬을 고정하고 추가적인 Gauss Primitive만 최적화하여 뷰 선택적 가시성을 달성하는 사후 워터마킹 문제를 다룹니다."
     },
     {
-      "heading": "경계 인식 배치와 Perceptual Contrast Learning",
-      "body": "캐비티의 경계 인식 배치를 수행하며 Perceptual Contrast Learning(PCL) 알고리즘을 설계합니다. 조리개 구멍을 통해 워터마크가 시각적으로 선명하게 드러나도록 만드는 핵심 기법입니다."
+      "heading": "핵심 아이디어: 곤충 복안에서 영감을 받은 원리",
+      "body": "곤충 복안의 시각 단위(visual unit)를 둘러싼 색소 집합이 인접한 빛의 누출을 광학적으로 차단하는 자연 현상에서 착안했습니다. 연구팀은 타겟 시야 광선에 정렬된 테이퍼드 캐비티(tapered cavity)를 구성하는 Cavity Splatting을 도입했습니다. 이 캐비티는 내부 워터마크와 외부 측벽(sidewalls)으로 이루어진 Gauss 세트로 구성되어, 지정된 카메라에서는 워터마크가 보이고 다른 각도에서는 숨겨집니다."
     },
     {
-      "heading": "블렌딩 최적화를 통한 측벽 Artifact 억제",
-      "body": "Gaussian 장면에 캐비티를 적용할 때 워터마크를 숨기는 측벽 자체가 노출되는 문제를 해결합니다. 블렌딩 최적화(BO) 기법을 도입하여 측벽의 외형을 주변 배경과 자연스럽게 섞이도록 적응적으로 조절합니다."
+      "heading": "방법과 최적화 구조",
+      "body": "먼저 렌더링된 씬 커버리지 경계 근처에 캐비티를 배치하는 경계 인식 배치(boundary-aware placement)를 수행합니다. 이어 조리개를 통해 워터마크가 선명하게 보이도록 인지 대조 학습(Perceptual Contrast Learning, PCL)을 설계했습니다. 또한, 측벽이 다른 시점에서 노출되는 것을 막기 위해 주변 배경과 조화되도록 적응적으로 외형을 조정하는 블렌딩 최적화(Blending Optimization, BO)를 적용합니다."
     },
     {
-      "heading": "다양한 데이터셋을 통한 시점 제어 성능 검증",
-      "body": "NeRF Synthetic, Mip-NeRF 360, RealEstate10K, ACID 데이터셋에서 실험을 진행했습니다. 피드포워드 및 최적화 기반 3D Gaussian Splatting 결과물에서 모두 작동하며 타겟 시점의 가독성을 보존합니다."
+      "heading": "실험 및 성능 결과",
+      "body": "NeRF Synthetic, Mip-NeRF 360, RealEstate10K, ACID 등 4가지 데이터셋과 3가지 복원 백본을 대상으로 실험을 진행했습니다. 글자 A 기준 타겟 시점 인식률은 91–100%, 비타겟 시점 인식률은 0–3.75%를 기록하면서도 양호한 렌더링 충실도를 유지했습니다. 또한 26개 알파벳 평가를 통해 워터마크 내용의 유연성을 입증했고, 워터마크 제거 공격에 대한 강로성(robustness)도 평가했습니다."
+    },
+    {
+      "heading": "아직 못 하는 것과 한계점",
+      "body": "본 논문은 복원된 3D Gaussian 씬에 사후적으로 워터마크를 삽입하는 Framework를 제안했으나, 극단적인 시점 변화나 복잡한 지오메트리 환경에서 측벽의 완벽한 은닉이나 렌더링 부하에 대한 구체적인 실시간 제약 조건은 추가 연구가 필요할 수 있습니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "본문 내용 중 GitHub 이슈 리포트 관련 링크 및 LaTeXML 관련 링크가 언급되어 있으나, 본 논문의 공식 소스 코드 저장소 링크는 본문 텍스트 내에 명시적으로 제공되지 않았습니다."
     }
   ],
   "faq": [
     {
-      "q": "Cavity Splatting은 어떤 원리로 워터마크를 숨기나요?",
-      "a": "곤충 겹눈의 시각 단위 주변 색소 초점에서 착안하여, 특정 시야 광선에 맞춘 테이퍼드 캐비티 구조를 Gaussian으로 배치해 특정 각도에서만 워터마크가 보입니다."
+      "q": "Cavity Splatting은 어떤 데이터와 백본에서 평가되었나요?",
+      "a": "NeRF Synthetic, Mip-NeRF 360, RealEstate10K, ACID의 4가지 데이터셋과 피드포워드(feed-forward) 및 최적화 기반 3DGS를 포함한 3가지 복원 백본에서 평가되었습니다."
     },
     {
-      "q": "측벽이 눈에 띄는 문제는 어떻게 해결하나요?",
-      "a": "블렌딩 최적화(BO) 알고리즘을 사용하여 측벽의 외형을 주변 배경 픽셀과 조화롭게 섞이도록 자동 조정합니다."
+      "q": "워터마크를 숨기기 위해 어떤 최적화 기법이 사용되나요?",
+      "a": "측벽의 외형을 주변 배경과 적응적으로 조화시키는 블렌딩 최적화(Blending Optimization, BO)와 워터마크가 구멍을 통해 잘 보이도록 하는 인지 대조 학습(Perceptual Contrast Learning, PCL)이 사용됩니다."
     }
   ],
   "media": {
@@ -51,5 +59,16 @@
   "notion_id": "",
   "id": "2026-11-30-f4c29365bffbc315",
   "img_tried": true,
-  "img_ok": "2026-11-30T02:44:53+00:00"
+  "img_ok": "2026-11-30T02:44:53+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-11-30T02:55:36+00:00"
 }

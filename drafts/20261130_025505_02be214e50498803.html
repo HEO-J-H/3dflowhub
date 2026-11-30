@@ -1,0 +1,20 @@
+<!-- TITLE: Gaussian Splatting 메모리 절감 기술 SSF-GS 논문 공개 | TAGS: 3D Gaussian Splatting,SSF-GS,MipNeRF360,GPU 메모리,AI 3D,연구·논문 | CATEGORY: AI 3D/가우시안 스플래팅 | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — Gaussian Splatting 학습 시 불필요한 Gauss 생성과 메모리 압박을 줄여주는 정상 상태 필터(SSF) 기법이 발표되었습니다.</p>
+<p style="color:#888;">분류: AI 3D › 가우시안 스플래팅 › 연구·논문</p>
+<h2>불필요한 Gauss 생성을 막는 SSF-GS</h2>
+<p>기존 Gaussian Splatting의 적응형 밀도 제어는 일시적으로 임계값을 넘은 그래디언트 신호에도 Gauss를 분할하거나 복제합니다. SSF-GS는 신호가 안정될 때까지 밀도 제어 결정을 보류하는 플러그인 방식의 정상 상태 필터입니다. 이를 통해 일시적인 신호와 지속적인 필요성을 구분하여 과도한 중간 Gauss 생성을 억제합니다.</p>
+<h2>신호 평활화와 연속 Windows 검증</h2>
+<p>이 기법은 신호 평활화와 정규화된 연속 Windows 검증을 결합하여 동작합니다. Gauss 파라미터를 추가로 최적화함으로써 높은 그래디언트 신호가 실제 추가 용량이 필요한 상황인지를 더 신뢰성 있게 판단합니다. 결과적으로 최종 Gauss 개수와 메모리 압박을 동시에 줄입니다.</p>
+<h2>MipNeRF360 및 Tanks&amp;Temples 벤치마크 결과</h2>
+<p>MipNeRF360, Tanks&amp;Temples, Deep Blending 데이터셋 실험 결과, 바닐라 Gaussian Splatting 대비 최종 Gauss 개수가 17.9%에서 30.6% 감소했습니다. 피크 GPU 메모리는 8.5%에서 11.8% 줄어들었고, 학습 시간은 6.2%에서 14.3% 단축되었으며 PSNR은 동등하거나 더 높게 나타났습니다.</p>
+<h2>가속화 백본과의 조합 및 확장성</h2>
+<p>SSF는 기존의 효율적인 학습 방법들과 결합하여 추가적인 시간 단축 효과를 냅니다. 예를 들어 FastGS, AdpSplit, SSF를 함께 적용한 경우 MipNeRF360 학습 시간이 기존 1,400초에서 250초로 82.1% 단축되었습니다. 또한 동적 및 희소 뷰 재구성 설정에도 확장하여 적용할 수 있습니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">MipNeRF360 테스트에서 최종 Gauss 개수를 17.9%에서 30.6%까지 줄이고 피크 GPU 메모리를 8.5%에서 11.8%까지 낮춰 대규모 장면에 유용합니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. SSF-GS는 어떤 문제를 해결하기 위한 기술인가요?</b><br/>A. Gaussian Splatting 학습 중 일시적인 그래디언트 신호에 반응해 불필요한 Gauss를 과도하게 생성하고 메모리 비용이 증가하는 문제를 해결합니다.</p>
+<p><b>Q. 기존 방식과 비교해 메모리와 학습 시간에 어떤 변화가 있나요?</b><br/>A. MipNeRF360 기준 피크 GPU 메모리가 8.5%~11.8% 줄어들고 학습 시간은 6.2%~14.3% 단축되며 최종 Gauss 개수는 최대 30.6%까지 감소합니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-11-30-3b6e2beeabb95540.html">Gaussian Splatting 카메라 위치추정 SplatTether 논문</a></li><li><a href="https://3dflowhub.kr/p/2026-11-30-f4c29365bffbc315.html">Gaussian Splatting 워터마크 제어 Cavity Splatting 연구</a></li><li><a href="https://3dflowhub.kr/p/2026-11-28-471f75286e0492b0.html">Blender 장면을 Gaussian Splatting으로 변환하는 SplatPilot</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2611.35382v1" target="_blank" rel="noopener nofollow">SSF-GS: Steady-State Filtered Densification for Efficient 3D Gaussian Splatting</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>

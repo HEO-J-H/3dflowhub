@@ -1,0 +1,86 @@
+{
+  "id": "densification-gradients-threshold-ddfe",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "최적화 및 성능",
+  "name": "densification gradients threshold",
+  "title": "densification gradients threshold — Gaussian 생성 조건을 제어하는 그래디언트 임",
+  "summary": "Densification Gradients Threshold는 3D Gaussian Splatting(3DGS) 학습 시 Gauss 포인트를 추가·분할할 기준이 되는 화면 공간 그래디언트의 임계값입니다. 이 값을 조절하여 렌더링 품질과 불필요한 포인트 생성을 제어합니다.",
+  "when": [
+    "복잡한 디테일이나 엣지 부분에 Gauss가 부족해 흐리게 보일 때",
+    "배경이나 평면 영역에 불필요한 Gauss가 과도하게 생성되어 메모리가 낭비될 때",
+    "학습 과정에서 과적합(Overfitting)이나 플로터(Floaters, 공중에 떠 있는 노이즈) 현상이 발생할 때"
+  ],
+  "steps": [
+    "Nerfstudio 또는 사용 중인 3DGS Framework의 학습 설정 파일(config.yaml)을 엽니다.",
+    "Settings 또는 Hyperparameters 섹션에서 Densification Configuration 항목을 찾습니다.",
+    "Densification Gradients Threshold 파라미터(보통 `densify_grad_thresh`로 표기)를 확인합니다.",
+    "목표 디테일에 맞춰 값을 수정합니다 (예: 디테일을 높이려면 낮추고, 노이즈를 줄이려면 높임).",
+    "학습을 재시작하고 Viewport에서 렌더링 품질과 포인트 밀집도를 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "densify_grad_thresh",
+      "desc": "Gaussian 분할을 결정하는 그래디언트 임계값으로, 낮을수록 더 많은 포인트가 생성됩니다."
+    },
+    {
+      "name": "max_screen_size",
+      "desc": "화면에서 Gauss가 차지하는 최대 크기 제한으로, 과도하게 커지는 Artifact를 방지합니다."
+    },
+    {
+      "name": "percent_dense",
+      "desc": "중요 영역에서 추가로 생성되는 Gauss의 밀도 비율을 조절합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "건축물 외관의 날카로운 모서리 디테일 강화",
+      "steps": [
+        "config.yaml 파일에서 densify_grad_thresh 값을 기본값보다 약간 낮춘다.",
+        "학습을 진행하며 건물 엣지 부분에 포인트가 조밀하게 채워지는지 확인한다.",
+        "과도한 노이즈가 발생하면 max_screen_size를 조절해 정리한다."
+      ]
+    },
+    {
+      "title": "단색 배경의 불필요한 플로터(노이즈) 제거",
+      "steps": [
+        "배경 영역에 쓸데없는 Gauss가 생기는지 Viewport에서 확인한다.",
+        "densify_grad_thresh 값을 높여 그래디언트 기준을 엄격하게 바꾼다.",
+        "학습 후 배경이 깨끗하게 정리되었는지 렌더링 결과로 검증한다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "임계값을 너무 낮게 설정함 → 불필요한 Gauss가 폭발적으로 늘어나 VRAM 부족 및 렌더링 속도 저하 발생 (해결: 임계값을 점진적으로 높여가며 적정선 찾기)",
+    "임계값을 너무 높게 설정함 → 중요한 엣지와 미세 디테일이 무시되어 모델이 뭉개짐 (해결: 디테일 영역의 그래디언트 분포를 확인하고 값을 낮추기)"
+  ],
+  "related": [
+    "Densification Control",
+    "Opacity Reset",
+    "Adaptive Density Control",
+    "Gaussian Splatting Optimization"
+  ],
+  "videos": [
+    {
+      "id": "m2dkUMgWHYI",
+      "title": "Gaussian Splatting Explained | Why Your 3D Scan Is Full Of Ghosts",
+      "author": "Omerge"
+    },
+    {
+      "id": "TYDuYWaI9PM",
+      "title": "Gaussian Splatting from Blender to the Web",
+      "author": "Verge3D by Soft8Soft"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20densification%20gradients%20threshold",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Nerfstudio",
+    "DGS Framework",
+    "Settings",
+    "Hyperparameters",
+    "Densification Configuration"
+  ],
+  "at": "2026-11-30T02:55:29.707774+00:00"
+}
