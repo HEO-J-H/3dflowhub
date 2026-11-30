@@ -159,6 +159,8 @@ def run(now: datetime | None = None) -> str:
                 if x["status"] == "draft":
                     x["status"] = "approved"
             _save(s)
+    if core.load_config().get("cafe_paused"):  # 한글 깨짐 원인을 찾을 때까지 게시 멈춤 (2026-11-30)
+        return "게시 멈춤 (cafe_paused)"
     if not enabled():
         return f"카페 연결 전 (초안 {added}개 추가) — NAVER_* Secrets 등록 필요"
     if not due(now):
@@ -227,9 +229,75 @@ def auth() -> None:
 if __name__ == "__main__":
     if "--auth" in sys.argv:
         auth()
+    elif "--test" in sys.argv:
+        encoding_test()
     elif "--dry" in sys.argv:
         refill_drafts()
         for x in state()["queue"][:3]:
             print(x["status"], x["subject"], "\n", x["content"][:400], "\n")
     else:
         print(run())
+
+
+# ── 한글 인코딩 시험 (이 PC 에서 사장님이 실행) — 짧은 시험 글 3개를 올려 어느 방식이 맞는지 확인 ──
+def encoding_test(menu: str | None = None) -> None:
+    """방식마다 '[시험 A] 한글 테스트' 같은 짧은 글을 올림. 한글이 제대로 보이는 글자를 알려 주면 그 방식으로 고정.
+    지금까지(2026-11-30): 폼+UTF-8 한 번=깨짐, 폼+UTF-8 두 번(quote)=999, 폼+MS949=깨짐, multipart 날글자=깨짐."""
+    from urllib.parse import quote_plus
+    c = _cfg()
+    url = f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{menu or c['menu']}/articles"
+    hdr = {"Authorization": f"Bearer {access_token()}"}
+    body = "<p>한글 본문 테스트입니다. 3ds Max</p>"
+    for k in "ABC":
+        subj = f"[시험 {k}] 한글 테스트"
+        if k == "A":  # 네이버 자바 예제와 같은 이중 인코딩 (공백은 +)
+            r = requests.post(url, timeout=30, headers={**hdr, "Content-Type": "application/x-www-form-urlencoded"},
+                              data="subject=" + quote_plus(quote_plus(subj)) + "&content=" + quote_plus(quote_plus(body)))
+        elif k == "B":  # multipart 인데 값은 UTF-8 퍼센트 인코딩 한 번
+            r = requests.post(url, timeout=30, headers=hdr, files={"subject": (None, quote(subj)), "content": (None, quote(body))})
+        else:  # multipart + 이중 인코딩
+            r = requests.post(url, timeout=30, headers=hdr, files={"subject": (None, quote(quote(subj))), "content": (None, quote(quote(body)))})
+        res = (r.json().get("message") or {}).get("result", {}) if r.ok else {}
+        print(k, r.status_code, res.get("articleUrl") or res.get("articleId") or r.text[:150])
+
+
+if __name__ == "__main__":
+    if "--auth" in sys.argv:
+        auth()
+    elif "--test" in sys.argv:
+        encoding_test()
+    elif "--dry" in sys.argv:
+        refill_drafts()
+        for x in state()["queue"][:3]:
+            print(x["status"], x["subject"], "\n", x["content"][:400], "\n")
+    else:
+        print(run())
+
+
+# ── 한글 인코딩 시험 (이 PC 에서 사장님이 실행) — 짧은 시험 글 4개를 올려 어느 방식이 맞는지 확인 ──
+def encoding_test(menu: str | None = None) -> None:
+    """방식마다 '[시험 A] 한글 테스트' 같은 짧은 글을 올림. 카페에서 한글이 제대로 보이는 글자(A~D)를 알려 주면 그 방식으로 고정.
+    다 보고 나면 시험 글은 지워 주세요."""
+    from urllib.parse import quote_plus
+    c = _cfg()
+    url = f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{menu or c['menu']}/articles"
+    tok = access_token()
+    s, b = "한글 테스트", "<p>한글 본문 테스트입니다. 3ds Max·Blender</p>"
+    modes = {
+        "A": ("form", "subject=" + quote_plus(quote_plus(s)) + "&content=" + quote_plus(quote_plus(b))),
+        "B": ("form", "subject=" + quote(quote(s, safe=""), safe="") + "&content=" + quote(quote(b, safe=""), safe="")),
+        "C": ("form", "subject=" + quote(quote(s).encode("cp949") if False else quote(s)) + "&content=" + quote(quote(b))),
+        "D": ("multi", None),
+    }
+    for k, (kind, data) in modes.items():
+        subj = f"[시험 {k}] {s}"
+        if kind == "form":
+            data = data.replace(quote_plus(quote_plus(s)), quote_plus(quote_plus(subj))) if k == "A" else \
+                data.replace(quote(quote(s, safe=""), safe=""), quote(quote(subj, safe=""), safe="")) if k == "B" else \
+                data.replace(quote(quote(s)), quote(quote(subj)))
+            r = requests.post(url, data=data, timeout=30, headers={"Authorization": f"Bearer {tok}",
+                                                                    "Content-Type": "application/x-www-form-urlencoded"})
+        else:
+            r = requests.post(url, timeout=30, headers={"Authorization": f"Bearer {tok}"},
+                              files={"subject": (None, quote(subj)), "content": (None, quote(b))})
+        print(k, r.status_code, (r.json().get("message") or {}).get("result", {}).get("articleUrl", "") if r.ok else r.text[:120])
