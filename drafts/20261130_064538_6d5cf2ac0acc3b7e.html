@@ -1,0 +1,20 @@
+<!-- TITLE: Gaussian Splatting SLAM — 기하학 기반 Keyframe 선택 | TAGS: Gaussian Splatting,SLAM,Keyframe Selection,SuperPoint,LightGlue,연구·논문 | CATEGORY: AI 3D/가우시안 스플래팅 | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — 기하학적 일관성을 평가해 불필요한 Keyframe을 줄이고 연산 속도를 높인 Gaussian Splatting SLAM Framework 연구입니다.</p>
+<p style="color:#888;">분류: AI 3D › 가우시안 스플래팅 › 연구·논문</p>
+<h2>기존 Gaussian Splatting SLAM의 Keyframe 중복 문제</h2>
+<p>기존의 Keyframe 삽입 방식은 시간적 샘플링이나 개별 모션 기준에 의존하여 후보 관측값과 현재 기준 Keyframe 사이의 기하학적 관계를 명시적으로 고려하지 못합니다. 이로 인해 불필요한 Keyframe이 누적되어 저장 공간 소비와 최적화 오버헤드가 증가하는 문제가 발생합니다.</p>
+<h2>참조 상대적 Keyframe 선택 Framework 구조</h2>
+<p>제안된 Framework는 기하학적 일관성, 상대적 카메라 움직임, 회전 보상 이미지 변위를 기반으로 후보 관측값을 평가합니다. 희소 SuperPoint-LightGlue 대응점을 이뷰 추정으로 기하학적으로 검증하여 일관성 지표를 도출합니다.</p>
+<h2>ReplicaMultiagent 및 AriaMultiagent 실험 결과</h2>
+<p>평가된 시퀀스에서 Coko-SLAM과 비교했을 때 저장 공간 소비를 최대 71.0% 줄이고 엔드투엔드 Runtime을 최대 42.8% 단축했습니다. 동시에 경쟁력 있는 렌더링 품질을 유지하며 평균 Tracking ATE를 21.2%에서 57.9%까지 낮추는 성능을 기록했습니다.</p>
+<h2>다중 선택 단서 통합에 따른 어블레이션 분석</h2>
+<p>모션 전용 선택 방식과 제안된 다중 단서 통합 기준을 비교하여 여러 선택 단서를 조합했을 때의 효과를 검증했습니다. 이를 통해 계산 오버헤드를 줄이면서도 Tracking 및 렌더링 성능을 안정적으로 유지할 수 있음을 확인했습니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">저장 공간 소비량을 최대 71.0% 줄이고 실행 시간을 42.8% 단축하여 실시간 3D 재구성의 한계를 보완합니다. 기존의 시간 샘플링이나 단순 모션 기준 대신 SuperPoint-LightGlue 대응점을 활용해 렌더링 품질 저하 없이 Tracking 오차를 낮춥니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. 이 논문에서 제안하는 핵심 알고리즘의 목적은 무엇인가요?</b><br/>A. Gaussian Splatting SLAM에서 중복 Keyframe을 제거하여 저장 공간과 연산 부하를 줄이는 동시에 Tracking 정확도와 렌더링 품질을 유지하는 것입니다.</p>
+<p><b>Q. 어떤 데이터셋에서 성능이 검증되었나요?</b><br/>A. ReplicaMultiagent 및 AriaMultiagent 시퀀스에서 기존 Coko-SLAM 방식과 비교 검증되었습니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-11-30-0fc648d2e7799c83.html">Gaussian Splatting 한계 극복하는 4EVER 동적 렌더링</a></li><li><a href="https://3dflowhub.kr/p/2026-11-30-3eb2861abd230288.html">Edit2MeshGS — 2DGS 기반 3D 편집과 메시 재구성 통합</a></li><li><a href="https://3dflowhub.kr/p/2026-11-30-24391435ac7c75ca.html">CalibGS: 기하학적 오정렬이 있는 콘빔 CT를 위한 자기 보정 Gauss Splatting</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2611.37444v1" target="_blank" rel="noopener nofollow">Geometry-Aware Keyframe Selection for Efficient Gaussian Splatting SLAM</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>
