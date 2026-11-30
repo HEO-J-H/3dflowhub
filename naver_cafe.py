@@ -43,6 +43,8 @@ def state() -> dict:
 
 
 def _save(s: dict) -> None:
+    # 상태(승인·게시)가 바뀌는 파일 — 병합하면 원격 우선 규칙 때문에 바뀐 상태가 되돌아감 → 'at' 이 최신인 쪽 하나를 씀 (core.SNAPSHOT_FILES)
+    s["at"] = datetime.now(timezone.utc).isoformat()
     core._save_json(STATE_PATH, s)
 
 
