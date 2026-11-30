@@ -2125,7 +2125,7 @@ def build_compare() -> int:
                 + f'<p class="crumb"><a href="{root}compare/">← 툴 비교 전체</a> · <a href="{root}learn/">기초 가이드</a> · '
                   f'<a href="{root}fix/">오류 해결</a></p></article>')
         (d / "index.html").write_text(page(
-            f"{x['title']} 툴별 비교 (Blender·Max·Maya·Houdini·Unreal) - {SITE_TITLE}", body, root,
+            f"{x['title']} 툴별 비교 ({'·'.join(r['tool'].split(' (')[0] for r in x['rows'][:5])}) - {SITE_TITLE}", body, root,
             desc=x["summary"], canonical=url,
             extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'), encoding="utf-8")
     idx = "<ul>" + "".join(f'<li><a href="{x["id"]}/">{e(x["title"])}</a> <span class="crumb">{e(x["summary"][:60])}…</span></li>'

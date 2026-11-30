@@ -1,0 +1,38 @@
+{
+  "id": "ai-image-to-3d",
+  "title": "AI 이미지·텍스트 → 3D 모델 생성",
+  "task": "generating 3D models from a photo or text with AI services (Meshy, Tripo, Rodin, Luma) and open-source models (TRELLIS, TripoSR), then cleaning them up in a DCC",
+  "summary": "사진 한 장이나 문장으로 3D 모델을 만들어 주는 AI 서비스와 오픈소스 모델을 실무 기준으로 비교합니다. 결과물은 대부분 그대로 쓰기 어렵기 때문에, 고르는 기준(상업 이용·형식·토폴로지)과 3ds Max·Blender에서 다듬는 순서까지 함께 정리했습니다. 가격·크레딧은 자주 바뀌니 각 공식 사이트에서 확인하세요.",
+  "rows": [
+    {"tool": "Meshy", "where": "meshy.ai → Image to 3D / Text to 3D", "how": "사진이나 설명을 넣고 생성 → 미리보기에서 고른 뒤 텍스처 생성(Texture) → GLB·FBX·OBJ·USDZ로 내려받습니다.", "strength": "텍스처 품질과 작업 화면이 쉬움, 리메시(폴리곤 수 지정) 옵션", "limit": "무료 등급은 크레딧·상업 이용 조건이 제한적 — 요금제별 라이선스 확인 필요"},
+    {"tool": "Tripo", "where": "tripo3d.ai → Create (Image / Text / Multi-view)", "how": "사진 1장 또는 여러 각도 사진을 넣어 생성 → 스타일·리토폴로지·자동 리깅 옵션 → GLB·FBX 등으로 내보냅니다.", "strength": "생성 속도가 빠르고 여러 각도 입력·자동 리깅 지원", "limit": "세부 형태(얇은 부품·글자)는 뭉개지기 쉬움, 상업 이용은 요금제 확인"},
+    {"tool": "Rodin (Hyper3D)", "where": "hyper3d.ai → Rodin Gen", "how": "사진·문장으로 생성 → 쿼드 메시·폴리곤 수·재질(PBR) 옵션을 고르고 내보냅니다.", "strength": "쿼드 위주 메시·PBR 재질 등 후작업을 덜어 주는 옵션", "limit": "고품질 옵션일수록 크레딧 소모가 큼"},
+    {"tool": "Luma (Genie)", "where": "lumalabs.ai → Genie", "how": "문장으로 여러 후보를 만들고 마음에 드는 것을 고해상도로 다시 만듭니다.", "strength": "아이디어 스케치·빠른 시안 확인", "limit": "실무용 정밀 형태보다는 콘셉트용, 기능·정책 변경이 잦음"},
+    {"tool": "TRELLIS (Microsoft, 오픈소스)", "where": "GitHub microsoft/TRELLIS · Hugging Face 데모", "how": "내 PC(NVIDIA GPU 권장)에 설치하거나 Hugging Face 데모에서 사진 → GLB·가우시안·메시로 생성합니다.", "strength": "코드·모델이 MIT 라이선스 — 상업 이용과 내부 파이프라인 연결이 자유로움", "limit": "설치·GPU가 필요, 일부 렌더 의존성(nvdiffrast)은 비상업 라이선스라 따로 확인"},
+    {"tool": "TripoSR (오픈소스)", "where": "GitHub VAST-AI-Research/TripoSR · Hugging Face 데모", "how": "사진 한 장 → 몇 초 만에 메시(OBJ·GLB) 생성, CPU로도 느리게 동작합니다.", "strength": "MIT 라이선스, 가볍고 빠름 — 대량 시안·연구용", "limit": "텍스처·뒷면 품질이 상용 서비스보다 낮음"}
+  ],
+  "pick": [
+    {"case": "제품·소품 시안을 빨리 여러 개 보고 싶을 때", "tool": "Tripo 또는 Luma", "why": "생성이 빠르고 후보를 여러 개 비교하기 쉽습니다."},
+    {"case": "게임·실시간용으로 텍스처까지 바로 쓰고 싶을 때", "tool": "Meshy 또는 Rodin", "why": "폴리곤 수 지정·PBR 재질 옵션이 있어 정리 시간을 줄입니다."},
+    {"case": "회사 파이프라인에 넣거나 데이터를 외부로 보내면 안 될 때", "tool": "TRELLIS (내 PC 설치)", "why": "MIT 라이선스이고 사진이 외부 서버로 나가지 않습니다."},
+    {"case": "상업 프로젝트에 쓸 때 공통", "tool": "모든 서비스", "why": "무료 등급 결과물은 상업 이용이 제한되는 경우가 많습니다. 쓰는 요금제의 이용 약관을 저장해 두세요. Hunyuan3D 처럼 한국이 라이선스 적용 지역에서 빠진 모델도 있습니다."}
+  ],
+  "handoff": [
+    "내려받기는 GLB(텍스처 포함 한 파일) 또는 FBX — 3ds Max는 FBX, Blender는 GLB가 가장 덜 깨집니다.",
+    "가져온 뒤 크기·방향부터 맞추기: AI 결과는 단위가 제각각이라 실제 크기로 스케일, 바닥에 붙이고 정면을 +Y/-Y 규칙에 맞춥니다.",
+    "토폴로지 정리: 삼각형이 많고 고르지 않으므로 Blender는 Remesh·Decimate, 3ds Max는 ProOptimizer·Retopology 도구로 정리합니다.",
+    "UV·텍스처 다시 굽기: 자동 UV가 조각나 있어 새 UV를 펴고 원본 텍스처를 베이크하면 편집이 쉬워집니다."
+  ],
+  "apply": [
+    "배경 소품(돌·상자·가구)을 AI로 만들고, 주인공 에셋은 직접 모델링하는 식으로 역할을 나누면 시간과 품질을 둘 다 챙길 수 있습니다.",
+    "콘셉트 단계에서 AI 결과를 참고 모델로 두고, 그 위에 리토폴로지해서 최종 모델을 만듭니다.",
+    "여러 각도 사진을 넣을 수 있는 서비스(Tripo 등)는 정면·측면·뒷면을 같은 조명으로 찍으면 뒷면 품질이 크게 좋아집니다."
+  ],
+  "pitfalls": [
+    "배경이 복잡한 사진 → 배경까지 형태로 붙음 → 단색 배경이나 배경 제거한 사진을 넣으세요.",
+    "투명·반사 물체(유리·금속)를 그대로 넣음 → 형태가 깨짐 → 무광 사진이나 다른 각도를 씁니다.",
+    "결과를 그대로 게임에 넣음 → 폴리곤 과다·UV 조각으로 무거움 → 리토폴로지·베이크 후 넣으세요.",
+    "무료 등급 결과를 상업 프로젝트에 사용 → 라이선스 위반 위험 → 요금제·약관을 먼저 확인합니다."
+  ],
+  "at": "2026-11-30T12:00:00+00:00"
+}
