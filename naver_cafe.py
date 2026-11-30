@@ -66,7 +66,7 @@ def draft_for(g: dict) -> dict:
     if steps:
         body.append("<p><b>따라 하기 (핵심 3단계)</b><br>" + "<br>".join(f"{i}. {html.escape(s)}" for i, s in enumerate(steps, 1)) + "</p>")
     vid = (g.get("videos") or [None])[0]
-    body.append(f'<p>옵션 전체 설명·응용 예제{"·영상" if vid else ""}·자주 하는 실수는 여기 정리해 두었어요 👇<br>'
+    body.append(f'<p>옵션 전체 설명·응용 예제{"·영상" if vid else ""}·자주 하는 실수는 여기 정리해 두었어요.<br>'
                 f'<a href="{url}">{html.escape(head)} 가이드 전체 보기</a></p>')
     body.append("<p style=\"color:#888\">3dflowhub — 3D 툴 기초부터 최신 소식까지 한국어로 정리하는 곳 (https://3dflowhub.kr)</p>")
     return {"id": g["id"], "subject": subject[:100], "content": "".join(body), "url": url}
@@ -110,11 +110,26 @@ def access_token() -> str:
     return tok
 
 
+def _ms949(t: str) -> str:
+    """MS949(CP949)로 표현할 수 없는 글자(이모지 등)를 뺌."""
+    t = t.replace("—", "-").replace("–", "-").replace("’", "'").replace("“", '"').replace("”", '"')
+    return "".join(ch for ch in t if _cp949_ok(ch))
+
+
+def _cp949_ok(ch: str) -> bool:
+    try:
+        ch.encode("cp949")
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
 def post(item: dict) -> str:
     """카페 글쓰기 API — 제목·본문은 UTF-8 로 URL 인코딩해서 보내야 한글이 깨지지 않음 (네이버 문서)."""
     c = _cfg()
-    # 네이버 공식 예제 그대로: 값을 한 번만 quote 해서 직접 이어 붙임 (urlencode 로 한 번 더 감싸면 이중 인코딩 → 403·999, 2026-11-30)
-    data = "subject=" + quote(item["subject"]) + "&content=" + quote(item["content"])
+    # 카페 API 는 서버 안에서 MS949 로 처리 → (1) MS949 에 없는 글자(이모지 등)는 빼고 (2) 네이버 자바 예제처럼 UTF-8 로 두 번 인코딩
+    # 한 번만 하면 한글이 깨지고(UTF-8 을 MS949 로 읽음), 이모지가 있으면 999 오류 (2026-11-30 첫 게시 때 둘 다 겪음)
+    data = "subject=" + quote(quote(_ms949(item["subject"]))) + "&content=" + quote(quote(_ms949(item["content"])))
     r = requests.post(f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{c['menu']}/articles", data=data, timeout=30,
                       headers={"Authorization": f"Bearer {access_token()}",
                                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"})
