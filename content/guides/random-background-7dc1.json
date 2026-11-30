@@ -1,0 +1,87 @@
+{
+  "id": "random-background-7dc1",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "학습 설정",
+  "name": "random_background",
+  "title": "random_background — 투명 배경 데이터 학습 시 랜덤 배경색 적용",
+  "summary": "random_background는 Gaussian Splatting 학습 시 배경 색상을 무작위로 변경하여, 물체와 배경의 경계를 정확히 분리하고 과적합(Overfitting)을 방지하는 학습 설정 옵션입니다.",
+  "when": [
+    "투명하거나 반사되는 오브젝트 주변에 배경 색이 잔상으로 남을 때",
+    "야외 촬영 데이터에서 일정하지 않은 하늘 색상으로 인해 학습이 흔들릴 때",
+    "객체와 배경의 구분이 모호하여 배경이 물체의 표면에 투영되는 Artifact를 줄이고 싶을 때"
+  ],
+  "steps": [
+    "Gaussian Splatting 학습용 Software(예: Nerfstudio 등)를 실행합니다.",
+    "Project Configuration 또는 Dataset 설정 파일(예: config.yml)을 엽니다.",
+    "Training 파라미터 섹션에서 random_background 항목을 찾습니다.",
+    "random_background 값을 True 또는 지정된 모드(예: random, white, black)로 설정합니다.",
+    "Train 실행 버튼을 눌러 배경 색상이 무작위로 변하며 학습되는 것을 Viewport에서 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "random_background",
+      "desc": "학습 반복(Iteration)마다 배경 색상을 무작위로 변경하여 객체 분리력을 높입니다."
+    },
+    {
+      "name": "background_color",
+      "desc": "random_background가 비활성화되었을 때 고정으로 사용할 단색 배경 지정"
+    },
+    {
+      "name": "iterations",
+      "desc": "배경 변화를 포함하여 모델이 최적화될 총 학습 반복 횟수"
+    }
+  ],
+  "examples": [
+    {
+      "title": "유리 컵 및 투명 오브젝트 학습",
+      "steps": [
+        "Nerfstudio 설정에서 Dataset 옵션을 엽니다.",
+        "random_background를 활성화하여 다양한 색상 배경에서 투명도를 학습시킵니다.",
+        "학습 후 뷰어에서 배경을 투명하게 전환하여 깔끔한 결과물을 확인합니다."
+      ]
+    },
+    {
+      "title": "복잡한 야외 구조물 Splatting",
+      "steps": [
+        "config.yml 파일에서 training 설정 블록으로 이동합니다.",
+        "random_background 파라미터를 True로 설정합니다.",
+        "학습을 진행하여 하늘과 구조물의 경계 오인식을 방지합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "모든 배경이 단색인 Studio 촬영본인데 random_background를 켠 경우 → 학습 시간이 불필요하게 늘어나므로 꺼둠",
+    "배경 색상 범위가 너무 제한적인 경우 → 객체 경계 분리가 제대로 안 되므로 기본 설정의 무작위 생성 범위 유지"
+  ],
+  "related": [
+    "White Background",
+    "Background Color",
+    "Unbounded Scenes",
+    "Dataset"
+  ],
+  "videos": [
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    },
+    {
+      "id": "xbpYkrBMoUU",
+      "title": "Gaussian Splatting tutorial with free software, images and batch files",
+      "author": "Kilian Eisenegger"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20random_background",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Gaussian Splatting",
+    "Software",
+    "Nerfstudio",
+    "Project Configuration",
+    "Dataset",
+    "Training"
+  ],
+  "at": "2026-11-30T02:15:16.489437+00:00"
+}
