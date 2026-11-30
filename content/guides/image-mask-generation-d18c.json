@@ -1,0 +1,86 @@
+{
+  "id": "image-mask-generation-d18c",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "데이터 전처리",
+  "name": "image mask generation",
+  "title": "image mask generation — 불필요한 배경 제거를 위한 입력 이미지 Mask 생성 및 활용",
+  "summary": "Gaussian Splatting(3D Gaussian Splatting) 학습 데이터 준비 단계에서, 이미지 기반 Mask(Image Mask)를 생성하여 배경이나 불필요한 방해 요소를 사전에 제거하는 기술입니다. 깨끗한 피사체 데이터만 추출하여 렌더링 품질을 극대화합니다.",
+  "when": [
+    "촬영 배경에 움직이는 사람이나 차량 등 원치 않는 피사체가 포함되어 있을 때",
+    "유리나 반사면 주변의 노이즈를 줄이고 정확한 피사체만 학습시키고 싶을 때",
+    "배경을 투명하게 처리하여 피사체 중심의 정밀한 3D 모델을 만들고자 할 때"
+  ],
+  "steps": [
+    "사진 촬영 완료 후, 이미지 처리 Software(Photoshop 등) 또는 전용 세그멘테이션 툴(SAM 등)을 실행합니다.",
+    "원본 이미지에서 3D로 변환할 핵심 피사체를 정밀하게 따서 알파 채널(Alpha Channel) 또는 별도의 흑백 Mask 이미지로 저장합니다.",
+    "Mask 이미지의 파일명을 원본 이미지와 매칭되거나 툴에서 인식할 수 있는 규칙에 맞게 지정합니다.",
+    "Nerfstudio 또는 COLMAP 기반의 Gaussian Splatting 학습 Software 프로젝트 폴더에 Mask 디렉토리를 지정합니다.",
+    "학습 설정(Training Settings)에서 Mask 적용 옵션(Use Masks 또는 Mask Path)을 활성화합니다.",
+    "학습을 시작하고, Viewport에서 배경 노이즈 없이 피사체만 깔끔하게 재구성되는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Use Masks",
+      "desc": "학습 과정에서 이미지 Mask를 적용하여 배경 피소프트를 제외할지 여부"
+    },
+    {
+      "name": "Mask Path",
+      "desc": "Mask 이미지 파일들이 저장된 경로를 지정"
+    },
+    {
+      "name": "Invert Mask",
+      "desc": "Mask의 흰색과 검은색 영역을 반전하여 피사체와 배경 인식을 바꿈"
+    },
+    {
+      "name": "Mask Threshold",
+      "desc": "Mask 경계면의 투명도 및 인식 민감도를 조절"
+    }
+  ],
+  "examples": [
+    {
+      "title": "움직이는 행인이 포함된 야외 조형물 촬영",
+      "steps": [
+        "각 프레임 이미지에서 행인 영역을 마스킹합니다.",
+        "배경 노이즈가 제거된 Mask 셋을 생성합니다.",
+        "학습 시 Mask 경로를 연결하여 조형물만 정밀 재구성합니다."
+      ]
+    },
+    {
+      "title": "Studio 제품 촬영 컷 배경 제거",
+      "steps": [
+        "턴테이블 위 제품 사진들의 배경을 일괄 누끼(배경 분리) 처리합니다.",
+        "흑백 Mask 이미지를 별도 폴더로 내보냅니다.",
+        "플로터(Floater) 노이즈 없는 깔끔한 제품 3D 모델을 얻습니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mask 경계면이 너무 칼같이 떨어져 렌더링 시 테두리가 어색해짐 → Feather 또는 Blur 옵션을 미세하게 주어 부드럽게 처리",
+    "원본 이미지와 Mask 이미지의 파일 이름이나 Resolution가 일치하지 않음 → 파일명 규칙과 Resolution를 동일하게 맞춘 후 재시도",
+    "반사 재질 영역까지 Mask로 지워버려 디테일이 손실됨 → 반사면은 남기고 배경 영역만 정확히 마스킹"
+  ],
+  "related": [
+    "Splat Editing",
+    "Masking",
+    "Memory Management",
+    "COLMAP"
+  ],
+  "videos": [
+    {
+      "id": "Xn4h0vJ-wYQ",
+      "title": "Generate 3D from ANY Video! │Gaussian Splatting Tutorial w/ Postshot",
+      "author": "Black Mixture"
+    },
+    {
+      "id": "PYr-LSOf2OY",
+      "title": "Gaussian Splatting for Free: The Ultimate Step-by-Step Guide (Capture, Process & Edit)",
+      "author": "MipMap"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20image%20mask%20generation",
+  "grounded": false,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-11-30T03:05:08.963190+00:00"
+}
