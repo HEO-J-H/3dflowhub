@@ -1,0 +1,74 @@
+{
+  "id": "anti-aliased-opacity-a99f",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "고급 학습 설정",
+  "name": "anti-aliased-opacity",
+  "title": "anti-aliased-opacity — 불투명도 조정을 통한 안티에일리어싱 개선 기법",
+  "summary": "anti-aliased-opacity는 3D Gaussian Splatting 학습 시 픽셀 경계에서 발생하는 계단 현상과 모아레 패턴을 부드럽게 억제해 주는 렌더링 및 학습 옵션입니다. 카메라가 움직일 때 미세한 디테일 영역에서 발생하는 지글거림을 줄여줍니다.",
+  "when": [
+    "머리카락, 나뭇잎, 철망처럼 복잡하고 가늘 털/선 디테일을 렌더링할 때",
+    "고해상도 렌더링이나 카메라 움직임 중에 픽셀 깜빡임(Aliasing)이 심하게 발생할 때",
+    "기본 Gaussian Splatting 렌더 결과물이 거칠고 지저분하게 느껴질 때"
+  ],
+  "steps": [
+    "Gaussian Splatting 학습 프로젝트 폴더를 엽니다.",
+    "학습 설정 파일(예: `arguments.py`, `config.py` 또는 트레이닝 Script 실행 인자)을 텍스트 편집기로 엽니다.",
+    "설정 파라미터 중 안티앨리어싱 관련 옵션(예: `--anti_aliased` 또는 `anti-aliased-opacity`)을 찾습니다.",
+    "해당 옵션을 활성화(True 또는 1)로 설정합니다.",
+    "학습을 재시작하여 뷰포트나 렌더 결과물에서 계단 현상이 줄어들었는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "anti-aliased-opacity",
+      "desc": "투명도 계산 시 안티앨리어싱을 적용하여 경계면의 픽셀 깨짐을 완화합니다."
+    },
+    {
+      "name": "opacity_lr",
+      "desc": "불투명도 학습률을 조절하여 노이즈 제거와 디테일 유지 균형을 맞춥니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "복잡한 나뭇잎 및 식물 군락 학습",
+      "steps": [
+        "식물 데이터셋으로 3DGS 학습을 준비합니다.",
+        "학습 설정에서 anti-aliased-opacity 옵션을 활성화합니다.",
+        "잎사귀 테두리의 지글거림이 줄어드는지 렌더링 결과로 확인합니다."
+      ]
+    },
+    {
+      "title": "철망 울타리나 세밀한 구조물 촬영본 최적화",
+      "steps": [
+        "가늘고 반복적인 패턴이 포함된 객체를 촬영합니다.",
+        "안티앨리어싱 파라미터를 켠 상태로 학습을 진행합니다.",
+        "카메라 패닝 시 선이 끊기거나 깜빡이는 현상이 개선되었는지 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "옵션을 켰으나 전체적인 선예도가 너무 흐려짐 → 학습 반복 횟수(Iteration)를 늘리거나 연관된 스케일 필터링 값을 조정하세요.",
+    "메모리 사용량이 급격히 증가함 → 타일 크기나 배치(Batch) 설정을 조정하여 GPU VRAM 한계를 관리하세요."
+  ],
+  "related": [
+    "opacity_lr",
+    "Opacity Reset",
+    "Antialiasing Gaussian Splatting",
+    "Densification"
+  ],
+  "videos": [
+    {
+      "id": "njfs6qBzbwg",
+      "title": "Convert Aliased Area into Anti-Aliased  in Photoshop 2025 #photoshop #vipulgraphics",
+      "author": "Vipul Graphics"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20anti-aliased-opacity",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Gaussian Splatting",
+    "Script"
+  ],
+  "at": "2026-11-30T02:45:06.192349+00:00"
+}
