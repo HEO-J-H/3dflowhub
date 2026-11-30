@@ -69,6 +69,34 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
     elif core.CLOUD:
         out.append(_alert("warning", "GitHub 토큰(GH_PAT) 확인 불가", "Secrets 에 GH_PAT 가 없거나 잘못됨 — 저장이 안 됩니다"))
 
+    # 1.5) 도메인 만료 (3dflowhub.kr, 가비아 — 만료되면 사이트·검색·애드센스가 모두 끊김)
+    try:
+        exp = date.fromisoformat(str(cfg.get("domain_expires", "")))
+        d = (exp - today).days
+        name = cfg.get("domain_name", "3dflowhub.kr")
+        if d <= 60:
+            out.append(_alert("error" if d <= 14 else "warning", f"도메인 {name} 만료 {dday(d)}",
+                              f"{exp} 만료 — 가비아(gabia.com) → My가비아 → 도메인 → 기간 연장. 자동 연장이 켜져 있는지도 확인", d, "domain"))
+        else:
+            out.append(_alert("info", f"도메인 {name} 만료 {dday(d)}", f"{exp} 만료 예정 (가비아)", d, "domain"))
+    except ValueError:
+        pass
+
+    # 1.6) 애드센스 재신청 (2026-11-30 '가치 낮은 콘텐츠' 거절 → 양보다 질로 바꾸고 4~8주 뒤 재신청)
+    try:
+        ra = date.fromisoformat(str(cfg.get("adsense_reapply_after", "")))
+        d = (ra - today).days
+        pv = ((core._load_json(core.ROOT / "memory" / "performance.json", {}).get("pages") or {}).get("pv_30d")) or 0
+        if d <= 0 and not cfg.get("adsense_reapplied"):
+            out.append(_alert("warning", "애드센스 재신청할 때", f"최근 30일 방문 {pv}회 — adsense.google.com → 사이트 → 3dflowhub.kr → "
+                              "'문제를 수정했음을 확인합니다' 체크 → 검토 요청. 방문이 적으면 2~4주 더 기다리는 것도 방법. "
+                              "신청했으면 설정 adsense_reapplied 를 true 로", d, "adsense"))
+        elif d > 0:
+            out.append(_alert("info", f"애드센스 재신청 {dday(d)}", f"{ra} 이후 재신청 (지금 최근 30일 방문 {pv}회 — 늘어날수록 승인에 유리)",
+                              d, "adsense"))
+    except ValueError:
+        pass
+
     # 2) 자동 수집 상태
     if runs:
         cur = [r for r in runs if str(r.get("name", "")).startswith("3dflowhub auto")]
