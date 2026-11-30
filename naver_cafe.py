@@ -164,6 +164,7 @@ def run(now: datetime | None = None) -> str:
         _save(s)
         return f"실패({item['tries']}/3): {e}"
     item.update(status="posted", posted_at=datetime.now(KST).isoformat(timespec="seconds"), article=link)
+    item.pop("error", None)  # 앞선 실패 이유는 지움 (현황판에 실패로 보이지 않게)
     _save(s)
     return f"게시 완료: {item['subject']} → {link}"
 
