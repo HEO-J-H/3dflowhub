@@ -1,0 +1,91 @@
+{
+  "id": "procedural-terrain-generation",
+  "title": "프로시저럴 지형 생성 및 레이어링",
+  "task": "Generating large-scale terrains using heightmaps, noise functions, erosion simulation, and auto-texturing based on slope and altitude.",
+  "summary": "하이맵, 노이즈, 침식 시뮬레이션, 고도 및 경사도 기반 오토 텍스처링을 활용해 대규모 지형을 생성하는 작업입니다. DCC 내장 모디파이어부터 전문 지형 생성 소프트웨어, 게임 엔진까지 각 도구의 아키텍처와 프로시저럴 처리 방식에 따라 워크플로우가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties -> Modifier 탭 -> Add Modifier -> Displace / Geometry Nodes",
+      "how": "Displace 모디파이어에 텍스처를 적용하거나, Geometry Nodes로 노이즈와 고도 기반 산봉우리 및 계곡을 절차적으로 생성합니다.",
+      "strength": "무료이며 Geometry Nodes로 완벽한 비파괴적 제어가 가능합니다.",
+      "limit": "전용 침식(Erosion) 시뮬레이션이 기본 탑재되지 않아 외부 데이터가 필요합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel -> Modify 탭 -> Displace / Noise / Terrain 모디파이어",
+      "how": "Displace 모디파이어에 그레이스케일 하이트맵을 입력하거나, Terrain 오브젝트로 여러 스플라인과 메시를 합성합니다.",
+      "strength": "익숙한 모디파이어 스택 구조로 기존 에셋과 쉽게 결합됩니다.",
+      "limit": "현대적인 리얼타임 침식 및 복잡한 레이어드 오토 텍스처링은 타사 플러그인에 의존합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Modeling 툴킷 -> Sculpting Toolsets / Bifrost (Graph)",
+      "how": "Sculpting 툴셋의 Stamp나 Erase 브러시로 하이트맵을 반영하거나, Bifrost 그래프를 통해 프로시저럴 노이즈 지형을 구성합니다.",
+      "strength": "애니메이션 파이프라인과의 연계성이 높고 커스텀 브러시 조작이 직관적입니다.",
+      "limit": "대규모 지형 전용 침식 시뮬레이션과 오토 텍스처링 파이프라인이 상대적으로 약합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View -> Tab -> Heightfield 노드 계열 (HeightField, Noise, Erode)",
+      "how": "Heightfield 노드 네트워크를 구축하여 노이즈를 더하고, Erode 노드로 리얼한 물줄기와 퇴적물 시뮬레이션을 수행합니다.",
+      "strength": "업계 최고 수준의 물리 기반 침식 시뮬레이션과 완벽한 프로시저럴 제어.",
+      "limit": "러닝 커브가 매우 높아 초보자가 접근하기 어렵습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Landscape Mode -> Manage / Sculpt / Paint 또는 World Partition",
+      "how": "엔진 내부에서 하이트맵을 임포트하거나 조형 툴로 직접 스컬프팅하며, Landscape Material에서 경사도와 고도에 따라 텍스처를 자동 블렌딩합니다.",
+      "strength": "게임 엔진 실시간 렌더링에 최적화되어 있으며 Nanite와 연동해 방대한 스케일 표현 가능.",
+      "limit": "복잡한 지형 침식 애니메이션이나 외부 시뮬레이션 수정은 별도 툴을 거쳐야 합니다."
+    },
+    {
+      "tool": "World Machine",
+      "where": "Device View -> Generator (Advance Perlin, Layout) -> Filter (Erosion) -> Output",
+      "how": "노드 기반 디바이스 네트워크를 통해 하이트맵과 플로우 맵을 생성하고, 강력한 Thermal/Hydraulic Erosion을 거쳐 익스포트합니다.",
+      "strength": "사실적인 자연 침식 표현과 대규모 하이트맵 생성의 업계 표준.",
+      "limit": "지형 데이터 전용 툴이므로 폴리곤 모델링이나 리깅 등은 수행할 수 없습니다."
+    },
+    {
+      "tool": "Gaea",
+      "where": "Graph -> Generators (Noise, Provider) -> Data/Filt (Erosion) -> Build Manager",
+      "how": "현대적인 노드 그래프 환경에서 고성능 GPU 기반 침식을 적용하고, Data Map을 추출해 오토 텍스처링 마스크로 활용합니다.",
+      "strength": "빠른 GPU 연산 속도와 직관적인 노드 인터페이스, 뛰어난 시각적 결과물.",
+      "limit": "상대적으로 역사 깊은 전문 툴에 비해 대형 파이프라인 연동 문서가 적을 수 있음."
+    }
+  ],
+  "pick": [
+    {
+      "case": "사실적인 산맥과 계곡 침식 시뮬레이션이 가장 중요한 영화/VFX 배경 제작",
+      "tool": "Houdini",
+      "why": "수백만 폴리곤의 높이맵과 정밀한 하이드로릭 에로전(Hydraulic Erosion)을 프로시저럴하게 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "실시간 게임 엔진에서 구동할 방대한 오픈월드 지형과 오토 마테리얼 구축",
+      "tool": "Unreal Engine",
+      "why": "World Partition과 Landscape 시스템이 긴밀하게 연결되어 있어 대규모 지형을 효율적으로 관리하고 렌더링하기 때문입니다."
+    },
+    {
+      "case": "빠른 프로토타이핑과 고품질 노이즈·침식 하이트맵 제작",
+      "tool": "Gaea",
+      "why": "GPU 기반의 빠른 연산 속도와 직관적인 노드 그래프로 고해상도 지형 맵을 단시간에 뽑아낼 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "익스포트 시 높이맵(Heightmap)은 16-bit 또는 32-bit TIFF/RAW 형식으로 저장하여 밴딩 현상(阶梯 현상)을 방지합니다.",
+    "언리얼 엔진이나 타 DCC로 가져갈 때는 Z축이 상단(Up-axis)인지 Y축이 상단인지 확인하고 축 방향(Axis)을 일치시킵니다.",
+    "지형 오브젝트를 익스포트하기 전 트랜스폼(Transform / Scale)을 반드시 초기화(Apply)하여 스케일 왜곡을 막습니다.",
+    "텍스처 레이어 마스크(경사도·고도 맵)는 무손실 압축 포맷을 사용해 컬러 번짐을 방지합니다."
+  ],
+  "apply": [
+    "Gaea나 World Machine에서 추출한 하이트맵을 언리얼 엔진 Landscape에 임포트하고, 높이와 경사도 기반 머티리얼 함수로 바위와 풀을 자동 배치합니다.",
+    "Houdini에서 생성한 에로전 데이터와 플로우맵을 이용해 셰이더 내에서 강줄기에 거품이나 물길 효과를 동적으로 부여합니다.",
+    "블렌더 Geometry Nodes를 활용해 하이트맵의 특정 고도 이상 지역에만 소나무 인스턴스를 대량으로 자동 산포합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '8-bit 이미지로 하이트맵을 익스포트하여 지형 표면이 계단처럼 깨지는 현상', 'fix': '반드시 16-bit 또는 32-bit Floating Point 포맷(EXR, TIFF)으로 하이트맵을 저장하고 불러옵니다.'}",
+    "{'mistake': '블렌더나 맥스에서 지형 임포트 후 Z축 높이가 과도하게 높거나 낮아지는 문제', 'fix': '소프트웨어 간 유닛(Unit) 세팅을 확인하고, 디스플레이스먼트 모디파이어의 Strength나 엔진 내 Z Scale 값을 조정합니다.'}",
+    "{'mistake': '오토 텍스처링 적용 시 급경사 지역에 텍스처가 심하게 늘어나는(Stretching) 현상', 'fix': '월드 포지션 기반 삼면 매핑(Triplanar Mapping)을 셰이더에 적용하여 경사면의 텍스처 왜곡을 보정합니다.'}"
+  ],
+  "at": "2026-12-01T15:52:24+00:00"
+}
