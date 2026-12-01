@@ -8,16 +8,15 @@
   "summary": "입력된 지오메트리를 선형, 원형, 또는 곡선 경로를 따라 자동으로 복제하여 정렬하는 수정자입니다. 간격과 무작위성을 정밀하게 제어할 수 있습니다.",
   "when": [
     "건물의 반복되는 창문이나 난간을 일정한 간격으로 배열할 때",
-    "원형 구조물 주위로 기둥이나 장식 요소를 회전 배치할 때",
-    "울타리나 체인처럼 곡선을 따라 오브젝트를 연속으로 복제할 때"
+    "울타리나 체인처럼 오브젝트를 연속으로 복제할 때",
+    "계단이나 파이프 등 규칙적인 구조물을 모델링할 때"
   ],
   "steps": [
     "복제할 기본 오브젝트를 선택합니다.",
-    "Properties 패널에서 Modifier(렌치) 아이콘을 클릭합니다.",
-    "Add Modifier 메뉴를 엽니다.",
-    "Generate 분류에서 Array를 선택하여 적용합니다.",
-    "Count 값을 올려 복제 개수를 늘립니다.",
-    "Relative 또는 Offset 값을 조절하여 간격을 맞춥니다."
+    "Properties 패널에서 Modifier Properties(렌치 아이콘)를 엽니다.",
+    "Add Modifier를 클릭하고 Generate 분류에서 Array를 선택합니다.",
+    "Count 값을 높여 복제본의 총 개수를 늘립니다.",
+    "Relative Offset 또는 Constant Offset 값을 조절하여 복제 간격을 맞춥니다."
   ],
   "params": [
     {
@@ -50,25 +49,31 @@
       "title": "일직선으로 난간 기둥 복제하기",
       "steps": [
         "기둥 오브젝트에 Array 수정자를 추가합니다.",
-        "Shape를 Line으로 설정합니다.",
-        "Relative Offset의 X 값을 1.5로 지정하여 간격을 넓힙니다.",
-        "Count 값을 높여 필요한 만큼 복제합니다."
+        "Relative Offset의 X 값을 조절하여 기둥 간격을 넓힙니다.",
+        "Count 값을 높여 필요한 만큼 개수를 늘립니다."
       ]
     },
     {
-      "title": "원형 경기장 좌석 배치하기",
+      "title": "일정한 거리로 담장 벽돌 쌓기",
       "steps": [
-        "좌석 오브젝트에 Array 수정자를 추가합니다.",
-        "Shape를 Circle로 변경합니다.",
-        "Radius 값을 조절하여 원의 크기를 키웁니다.",
-        "Align Rotation을 켜서 좌석이 원의 중심을 향하도록 정렬합니다."
+        "벽돌 오브젝트에 Array 수정자를 추가합니다.",
+        "Relative Offset 체크를 해제하고 Constant Offset을 활성화합니다.",
+        "X축 또는 Z축 거리를 수치 단위로 정확하게 입력합니다."
+      ]
+    },
+    {
+      "title": "커브를 따라 늘어나는 체인 만들기",
+      "steps": [
+        "체인 링크 오브젝트에 Array 수정자를 추가합니다.",
+        "Fit Type을 Fit Curve로 변경하고 사용할 Curve 오브젝트를 지정합니다.",
+        "Curve 수정자를 추가로 적용하여 체인이 커브 모양을 따라 휘어지도록 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "복제본이 서로 겹치거나 붙어 있음 → Relative 또는 Offset 값을 오브젝트 크기보다 작게 설정했기 때문입니다. 값과 바운딩 박스를 확인하세요.",
-    "Blender 스케일이 안 맞아서 간격이 이상함 → Object 모드에서 Ctrl+A를 누르고 Scale을 Apply(적용)하지 않아 발생합니다.",
-    "Curve 배열에서 오브젝트가 엉뚱한 곳으로 감 → Curve 오브젝트의 원점(Origin) 위치가 서로 다르기 때문입니다. 두 오브젝트의 원점을 맞추세요."
+    "복제본이 서로 겹치거나 붙어 있음 → Relative 또는 Offset 값이 오브젝트 크기보다 작기 때문입니다. 값이나 바운딩 박스를 확인하세요.",
+    "간격이 비정상적으로 넓거나 좁음 → Object 모드에서 Ctrl+A를 누르고 Scale을 적용하지 않아 발생합니다. Scale을 1로 초기화하세요.",
+    "Curve 배열에서 오브젝트가 엉뚱한 곳으로 튐 → 배열할 오브젝트와 Curve 오브젝트의 원점(Origin) 위치가 다르기 때문입니다. 두 오브젝트의 원점을 일치시키세요."
   ],
   "related": [
     "Curve Modifier",
@@ -98,5 +103,7 @@
     "Add Modifier",
     "Generate",
     "Array"
-  ]
+  ],
+  "improved_at": "2026-12-01T15:32:03.945716+00:00",
+  "improve_note": "실제 블렌더의 Array 수정자 UI 및 파라미터(Relative Offset, Constant Offset, Fit Type 등)에 맞게 단계를 정밀하게 수정하고, 혼동을 주는 가상의 Shape 옵션 내용을 제거했습니다."
 }
