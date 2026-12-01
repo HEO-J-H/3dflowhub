@@ -1,0 +1,38 @@
+{
+  "id": "maya-error-file-line-x-found-duplicate-attribute-n-685ce",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: Found duplicate attribute names on node",
+  "title": "# Error: file: line X: Found duplicate attribute names on node 오류 해결",
+  "summary": "Maya에서 노드(Node)에 중복된 어트리뷰트(Attribute) 이름이 존재할 때 발생하는 오류입니다. 주로 잘못된 Script 실행, 서드파티 플러그인 호환성 문제, 또는 외부 파일 Import 과정에서 발생합니다.",
+  "causes": [
+    "MEL 또는 Python Script를 통해 동일한 이름의 커스텀 어트리뷰트(Custom Attribute)를 중복 생성했을 때",
+    "다른 소프트웨어나 구버전 Maya에서 생성된 파일(ma/mb)을 불러올 때 어트리뷰트 네임스페이스나 구조가 충돌할 때",
+    "오래된 플러그인이나 커스텀 노드가 내부적으로 잘못된 어트리뷰트 구조를 만들었을 때"
+  ],
+  "steps": [
+    "Script 에디터(Script Editor)를 열어 오류가 발생하는 정확한 노드 이름과 라인 번호를 확인합니다.",
+    "Outliner나 Node Editor에서 문제가 되는 노드를 선택하고 Attribute Editor를 엽니다.",
+    "MEL 명령창에 'listAttr -sn [노드이름];'을 입력하여 중복된 어트리뷰트 목록을 확인합니다.",
+    "중복된 커스텀 어트리뷰트를 제거하기 위해 다음 MEL 명령어를 실행합니다: deleteAttr -ic [노드이름].[어트리뷰트이름]",
+    "문제가 해결되지 않는 경우, 해당 노드를 새 파일로 내보내거나(Export Selected) ASCII 파일(.ma)을 텍스트 편집기로 열어 중복된 addAttr 라인을 수동으로 정리합니다."
+  ],
+  "check": [
+    "Script 에디터에서 해당 파일을 다시 로드하거나 씬을 열었을 때 동일한 에러 메시지가 출력되지 않는지 확인합니다.",
+    "Attribute Editor에서 노드의 속성들이 정상적으로 표시되고 충돌 없이 작동하는지 테스트합니다."
+  ],
+  "prevent": [
+    "커스텀 Script 작성 시 어트리뷰트 생성 전 기존 어트리뷰트 존재 여부(attributeExists)를 확인하는 예외 처리를 추가합니다.",
+    "외부 에셋을 Import 또는 Reference 하기 전에 네임스페이스(Namespace) 규칙을 정리합니다."
+  ],
+  "keywords": [
+    "Maya 에러 해결",
+    "Found duplicate attribute names on node",
+    "Maya 어트리뷰트 중복",
+    "Maya Script 에러",
+    "attributeExists Maya"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-01T06:50:21+00:00"
+}
