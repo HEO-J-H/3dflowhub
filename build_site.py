@@ -118,7 +118,14 @@ def feedback_html() -> str:
     """페이지 끝 '도움이 됐나요? 👍 👎' — static/user.js 가 기록 (로그인·개인정보 없음)."""
     return ('<div class="fb" role="group" aria-label="이 페이지가 도움이 됐나요?"><span>이 페이지가 도움이 됐나요?</span>'
             '<button type="button" data-v="up" aria-label="도움이 됐어요">👍</button>'
-            '<button type="button" data-v="down" aria-label="아쉬워요">👎</button><span class="fb-msg" aria-live="polite"></span></div>')
+            '<button type="button" data-v="down" aria-label="아쉬워요">👎</button><span class="fb-msg" aria-live="polite"></span></div>'
+            + CAFE_ASK)
+
+
+CAFE_URL = "https://cafe.naver.com/3dmaxs"
+# 가이드·오류 해결·비교 페이지 끝: 막히면 카페에서 묻기 (2004년부터 운영한 3ds Max 카페 — 사이트 ↔ 카페 연결, 2026-12-01)
+CAFE_ASK = (f'<p class="cafe-ask">막히는 부분이 있나요? <a href="{CAFE_URL}" target="_blank" rel="noopener">3ds Max 클럽(네이버 카페)</a>에 '
+            '질문을 남겨 주세요 — 2004년부터 3D 실무자들이 모인 곳이에요.</p>')
 
 
 def report_button(subject: str, text: str = "오류 제보") -> str:
@@ -862,6 +869,9 @@ header .top{position:relative}
 @media (max-width:640px){.gl-row{grid-template-columns:88px 1fr;gap:10px;padding:10px 12px}.gl-row img,.gl-row .gl-ph{width:88px}
   .gl-tags{display:none}.gl-s{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .gl-chips{top:112px}.pager .pg-first,.pager .pg-last{display:none}}
+
+.cafe-ask{margin:14px 0 0;padding:12px 16px;border-radius:var(--r);background:var(--surface-2);font-size:15px}
+.cafe-ask a{color:var(--accent);font-weight:700}
 """
 CSS_VER = __import__("hashlib").md5(CSS.encode()).hexdigest()[:8]  # 스타일이 바뀌면 주소가 바뀌어 예전 캐시를 안 씀
 
@@ -912,7 +922,7 @@ def page(title: str, body: str, root: str, domain_on: str = "", desc: str = SITE
 <nav class="domains" aria-label="분야"><a href="{root}" class="{"on" if not domain_on else ""}">전체</a>{nav}</nav></div></header>
 <main class="wrap" id="main"><div id="results" class="board" hidden style="margin-top:20px" aria-live="polite"></div>{body}</main>
 <footer><div class="wrap"><div class="cols"><a href="{root}about/">소개</a><a href="{root}showcase/">이번 주 작품</a><a href="{root}resources/">추천 자료</a><a href="{root}weekly/">주간 요약</a>
-<a href="{root}feed.xml">RSS 구독</a><a href="{root}contact/">문의</a><a href="{root}privacy/">개인정보처리방침</a></div>
+<a href="{root}feed.xml">RSS 구독</a><a href="{CAFE_URL}" target="_blank" rel="noopener">네이버 카페</a><a href="{root}contact/">문의</a><a href="{root}privacy/">개인정보처리방침</a></div>
 © {datetime.now():%Y} {SITE_TITLE} · 3D를 배우고 나누는 사람들을 위한 큐레이션 · 원문 저작권은 각 출처에 있습니다 · {mail_link()}</div></footer>
 <script>const ROOT="{root}";(function(){{var SECS=["learn","manual","compare","guide","fix","changes","assets","recipes","resources","weekly","showcase"];var sec=location.pathname.split("/").filter(function(x){{return SECS.indexOf(x)>-1}})[0]||"";
 document.querySelectorAll("[data-sec]").forEach(function(a){{if(a.dataset.sec===sec)a.classList.add("on")}});

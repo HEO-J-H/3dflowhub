@@ -91,6 +91,47 @@ def refill_drafts() -> int:
     return added
 
 
+# 주간 특집 (2026-12-01 카페 살리기): 화요일 = 이번 주 3D 소식 요약, 목요일 = 마감 임박 공모전 — 기초 가이드(월·수·금)와 겹치지 않게
+WEEKLY = {1: "news", 3: "events"}
+
+
+def weekly_item(kind: str, now: datetime | None = None) -> dict | None:
+    """3dflowhub 가 이미 모은 데이터로 카페 글을 만듦 (AI 안 씀)."""
+    k = (now or datetime.now(timezone.utc)).astimezone(KST)
+    day = k.strftime("%Y-%m-%d")
+    menu = str(core.load_config().get("cafe_weekly_menu", "51"))  # 자유게시판
+    utm = "?utm_source=naver_cafe&utm_medium=community&utm_campaign=3dmaxs_weekly"
+    if kind == "news":
+        import build_site
+        since = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+        ps = [p for p in build_site.load_posts() if (p.get("collected_at") or "") >= since and not build_site.is_thin(p)]
+        ps.sort(key=lambda p: (not p.get("pick"), p.get("domain") != "3D DCC"))
+        ps = ps[:6]
+        if len(ps) < 3:
+            return None
+        rows = "".join(f"<p><b>{html.escape(p['title_ko'])}</b><br>{html.escape((p.get('summary') or '')[:120])}<br>"
+                       f'<a href="{SITE}/p/{p["id"]}.html{utm}">자세히 보기</a></p>' for p in ps)
+        return {"id": f"weekly-news-{day}", "kind": kind, "menu": menu,
+                "subject": f"[이번 주 3D 소식] {k:%m월 %d일} — {ps[0]['title_ko'][:30]} 외 {len(ps) - 1}건",
+                "content": "<p>이번 주 3D·게임엔진·AI 3D 소식 중 실무에 도움이 될 만한 것만 골랐어요.</p>" + rows
+                           + f'<p>지난 소식 전체: <a href="{SITE}/weekly/{utm}">3dflowhub 주간 요약</a></p>'}
+    if kind == "events":
+        import events
+        today = k.date()
+        xs = [x for x in events.load_all() if 0 <= (datetime.fromisoformat(x["deadline"]).date() - today).days <= 21][:8]
+        if len(xs) < 2:
+            return None
+        rows = "".join(f"<p><b>D-{(datetime.fromisoformat(x['deadline']).date() - today).days} · {html.escape(x['title'])}</b><br>"
+                       f"{html.escape(x['kind'])} · 마감 {x['deadline'][5:].replace('-', '/')}"
+                       + (f" · {html.escape(x['prize'])}" if x.get("prize") else "")
+                       + f'<br><a href="{html.escape(x["url"])}">공모 안내 보기</a></p>' for x in xs)
+        return {"id": f"weekly-events-{day}", "kind": kind, "menu": menu,
+                "subject": f"[마감 임박 공모전·게임 잼] {k:%m월 %d일} 기준 {len(xs)}건",
+                "content": "<p>3D·영상·게임 관련 공모전과 게임 잼 중 3주 안에 마감되는 것들이에요. 포트폴리오 만들 기회로 써 보세요.</p>" + rows
+                           + f'<p>전체 일정: <a href="{SITE}/events/{utm}">3dflowhub 공모전·게임 잼</a></p>'}
+    return None
+
+
 def set_status(item_id: str, status: str) -> None:
     s = state()
     for x in s["queue"]:
@@ -133,7 +174,7 @@ def post(item: dict) -> str:
     from urllib.parse import quote_plus
     data = ("subject=" + quote_plus(quote_plus(_ms949(item["subject"])))
             + "&content=" + quote_plus(quote_plus(_ms949(item["content"]))))
-    r = requests.post(f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{c['menu']}/articles", data=data, timeout=30,
+    r = requests.post(f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{item.get('menu') or c['menu']}/articles", data=data, timeout=30,
                       headers={"Authorization": f"Bearer {access_token()}",
                                "Content-Type": "application/x-www-form-urlencoded"})
     if not r.ok:
@@ -146,7 +187,7 @@ def due(now: datetime | None = None) -> bool:
     """정해진 요일·시각이 지났고, 오늘 아직 안 올렸으면 True."""
     c = _cfg()
     k = (now or datetime.now(timezone.utc)).astimezone(KST)
-    if k.weekday() not in c["days"] or k.hour < c["hour"]:
+    if (k.weekday() not in c["days"] and k.weekday() not in WEEKLY) or k.hour < c["hour"]:
         return False
     today = k.strftime("%Y-%m-%d")
     return not any(str(x.get("posted_at", "")).startswith(today) for x in state()["queue"])
@@ -174,7 +215,19 @@ def run(now: datetime | None = None) -> str:
             x["tries"] = 0
             x["status"] = "approved"
             x["error"] = "인코딩 변경 후 다시 시도"  # 한 번만 되돌림 (계속 되돌리면 무한 재시도)
-    item = next((x for x in s["queue"] if x["status"] == "approved"), None)
+    wd = (now or datetime.now(timezone.utc)).astimezone(KST).weekday()
+    if wd in WEEKLY:
+        w = weekly_item(WEEKLY[wd], now)
+        if not w:
+            return "특집 글 재료 부족 — 오늘은 건너뜀"
+        old = next((x for x in s["queue"] if x["id"] == w["id"]), None)
+        item = old or {**w, "status": "approved", "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if not old:
+            s["queue"].append(item)
+        if item["status"] != "approved":
+            return "특집 글 이미 처리됨"
+    else:
+        item = next((x for x in s["queue"] if x["status"] == "approved" and not x.get("kind")), None)
     if not item:
         return "승인된 초안 없음 — 현황판 홍보 탭에서 승인"
     try:
@@ -187,7 +240,7 @@ def run(now: datetime | None = None) -> str:
         if item["status"] == "failed":
             core.send_mail(f"카페 게시 실패: {item['subject'][:40]}", f"3번 시도했지만 실패했습니다.\n\n이유: {e}\n\n현황판 홍보 탭에서 확인하세요.")
         return f"실패({item['tries']}/3): {e}"
-    item.update(status="posted", posted_at=datetime.now(KST).isoformat(timespec="seconds"), article=link)
+    item.update(status="posted", posted_at=(now or datetime.now(timezone.utc)).astimezone(KST).isoformat(timespec="seconds"), article=link)
     item.pop("error", None)  # 앞선 실패 이유는 지움 (현황판에 실패로 보이지 않게)
     _save(s)
     core.send_mail(f"카페에 글이 올라갔어요: {item['subject'][:40]}", f"{item['subject']}\n\n{link}\n\n글자가 깨지지 않았는지 한 번 확인해 주세요.")

@@ -25,9 +25,9 @@ def test_drafts_and_schedule(monkeypatch, tmp_path):
     nc.refill_drafts()
     assert len(nc.state()["queue"]) == nc.DRAFTS_AHEAD  # 이미 3개면 더 만들지 않음
     mon_21 = datetime(2026, 11, 30, 12, tzinfo=timezone.utc)   # 월 21시 KST
-    tue_21 = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+    sun_21 = datetime(2026, 12, 6, 12, tzinfo=timezone.utc)   # 일요일은 쉼 (월·수·금 가이드, 화·목 특집)
     mon_10 = datetime(2026, 11, 30, 1, tzinfo=timezone.utc)
-    assert nc.due(mon_21) and not nc.due(tue_21) and not nc.due(mon_10)
+    assert nc.due(mon_21) and not nc.due(sun_21) and not nc.due(mon_10)
 
 
 def test_post_only_approved(monkeypatch, tmp_path):
@@ -42,3 +42,17 @@ def test_post_only_approved(monkeypatch, tmp_path):
     nc.set_status(nc.state()["queue"][0]["id"], "approved")
     assert "게시 완료" in nc.run(mon_21) and len(sent) == 1
     assert nc.run(mon_21).startswith("게시 시각 아님")  # 하루 한 편
+
+
+def test_weekly_special_on_tuesday(monkeypatch, tmp_path):
+    monkeypatch.setattr(nc, "STATE_PATH", tmp_path / "cafe.json")
+    for k in ("NAVER_CLIENT_ID", "NAVER_CLIENT_SECRET", "NAVER_REFRESH_TOKEN"):
+        monkeypatch.setenv(k, "x")
+    monkeypatch.setattr(core, "load_config", lambda: {"cafe_paused": False})
+    monkeypatch.setattr(nc, "weekly_item", lambda kind, now=None: {"id": f"weekly-{kind}", "kind": kind, "menu": "51",
+                                                                    "subject": "S", "content": "C"})
+    sent = []
+    monkeypatch.setattr(nc, "post", lambda item: sent.append(item) or "https://cafe.naver.com/3dmaxs/9")
+    tue_21 = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+    assert "게시 완료" in nc.run(tue_21) and sent[0]["kind"] == "news"
+    assert nc.run(tue_21).startswith("게시 시각 아님")
