@@ -1,0 +1,104 @@
+{
+  "id": "blender-graph-editor-eba6",
+  "guide_id": "blender-graph-editor-eba6",
+  "tool": "Blender",
+  "name": "Graph Editor",
+  "title": "그래프 에디터 — 곡선 다듬기",
+  "overview": "Blender의 Graph Editor는 3D 오브젝트나 캐릭터  본(Bone)의 애니메이션 채널(Location, Rotation, Scale 등)을 시간 축(X축)과 값 축(Y축)의 2차원 Graph로 시각화하여 정밀하게 제어하는 도구입니다. 수학적 커브의 탄젠트 핸들을 조작하여 가속과 감속, 탄성 같은 미세한 물리적 감도를 구현할 수 있습니다.",
+  "access": "에디터 타입 변경 아이콘(Graph Editor) 클릭 | Hotkey Shift+F6 | 화면 분할 후 에디터 드롭다운에서 Animation > Graph Editor 선택 | 상단 작업 공간(Workspace) 탭에서 Animation 선택",
+  "options": [
+    {
+      "name": "Interpolation",
+      "value": "Bezier / Linear / Constant",
+      "effect": "Keyframe 사이의 보간 방식을 결정하여 애니메이션의 전환 감도를 바꿉니다.",
+      "tip": "기본값인 Bezier는 부드러운 가감속을 만들고, 기계적인 움직임에는 Linear를 씁니다."
+    },
+    {
+      "name": "Handle Type",
+      "value": "Auto / Auto Clamped / Vector / Free / Aligned",
+      "effect": "Keyframe 양쪽의 핸들(Tangent) 동작 방식을 설정해 곡선의 꺾임과 부드러움을 제어합니다.",
+      "tip": "V 키를 누르면 Viewport에서 즉시 핸들 타입을 변경할 수 있어 작업 속도가 빨라집니다."
+    },
+    {
+      "name": "Extend Mode",
+      "value": "Constant / Extrapolation / Cyclic",
+      "effect": "애니메이션 시작 전과 종료 후의 구간을 어떻게 처리할지 결정합니다.",
+      "tip": "회전하는 바퀴나 깜빡이는 불빛에는 Cyclic 모드를 적용해 반복 애니메이션을 쉽게 만듭니다."
+    },
+    {
+      "name": "Pivot Point",
+      "value": "Bounding Box Center / 2D Cursor / Individual Origins",
+      "effect": "Keyframe 스케일이나 회전 변환 작업을 수행할 때 기준이 되는 중심점을 설정합니다.",
+      "tip": "여러 Keyframe을 개별적으로 늘리거나 줄일 때는 Individual Origins가 유용합니다."
+    },
+    {
+      "name": "Auto Normalizing",
+      "value": "Checkbox",
+      "effect": "Graph 편집 시 Viewport 배율을 자동으로 조절하여 곡선이 화면 밖으로 벗어나지 않게 유지합니다.",
+      "tip": "값이 너무 크거나 작아 Graph 파형이 보이지 않을 때 켜두면 편리합니다."
+    },
+    {
+      "name": "Modifier",
+      "value": "Noise / Cycles / Envelope 등",
+      "effect": "수학적 수정자를 채널에 추가하여 Keyframe 없이도 흔들림이나 반복 움직임을 자동 생성합니다.",
+      "tip": "카메라 흔들림(Camera Shake) 효과를 줄 때 Noise Modifier를 추가하면 Keyframe을 일일이 찍지 않아도 됩니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Drivers Mode",
+      "desc": "다른 오브젝트의 속성이나 커스텀 프로퍼티를 수식으로 연결하여 애니메이션을 제어합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "자연스러운 바운스(탄성) 감도 주기",
+      "steps": [
+        "애니메이션 Keyframe이 적용된 오브젝트를 선택하고 Graph Editor를 엽니다.",
+        "A 키로 모든 Keyframe을 선택한 뒤, T 키를 눌러 Interpolation을 Bezier로 설정합니다.",
+        "상단 메뉴의 Key > Handle Type > Auto Clamped를 선택하여 꺾이는 구간의 튀는 현상을 방지합니다.",
+        "최종 Keyframe 부근의 핸들을 Alt+G 또는 Mouse로 조작해 튕기는 감도를 미세 조정합니다."
+      ]
+    },
+    {
+      "title": "Noise Modifier로 지진 및 흔들림 효과 만들기",
+      "steps": [
+        "흔들림을 줄 오브젝트의 위치(Location) 채널만 선택합니다.",
+        "우측 사이드바(N 키)에서 Modifiers 탭을 엽니다.",
+        "Add Modifier 드롭다운에서 Noise를 선택합니다.",
+        "Scale과 Strength 값을 조절하여 흔들림의 주기와 강도를 맞춥니다."
+      ]
+    },
+    {
+      "title": "루프(반복) 애니메이션 만들기",
+      "steps": [
+        "반복할 애니메이션 구간의 시작과 끝 Keyframe을 작성합니다.",
+        "Graph Editor에서 대상 채널을 선택하고 Shift+E를 누릅니다.",
+        "Make Cyclic (Extrapolation) 메뉴를 선택하여 무한 반복 상태로 만듭니다."
+      ]
+    }
+  ],
+  "performance": [
+    "씬 내에 수백 개 이상의 오브젝트가 애니메이션 Keyframe을 가질 경우, Graph Editor에서 전체 채널을 한 번에 띄우면 뷰가 무거워집니다.",
+    "필요한 채널만 필터링하려면 우측 상단 필터 아이콘에서 'Only Selected' 옵션을 켜서 선택된 오브젝트의 커브만 표시합니다.",
+    "불필요한 F-Curve Modifier가 많이 쌓여 있다면 에디터 성능 저하의 원인이 되므로 확인 후 정리합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Keyframe을 선택하고 T나 V를 눌러도 모양이 변하지 않습니다.",
+      "fix": "Mouse 커서가 Graph Editor 창 내부를 향하고 있는지 확인하고, 올바른 Keyframe(노란색 점)이 선택되었는지 확인합니다."
+    },
+    {
+      "symptom": "애니메이션 커브가 화면을 벗어나 보이지 않습니다.",
+      "fix": "키보드의 Home 키를 눌러 모든 커브가 화면에 꽉 차도록 뷰를 리셋합니다."
+    },
+    {
+      "symptom": "특정 축(X, Y, Z)의 커브만 편집하고 싶은데 다른 축까지 같이 움직입니다.",
+      "fix": "Graph Editor 좌측 채널 목록에서 편집하려는 특정 축(예: Location X)만 체크하거나 선택한 상태에서 작업합니다."
+    }
+  ],
+  "versions": "Blender 3.x 및 4.x 버전에서 Graph Editor의 전반적인 UI와 Hotkey 체계는 동일하게 유지되고 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Graph%20Editor",
+  "grounded": false,
+  "at": "2026-12-01T06:10:25+00:00"
+}
