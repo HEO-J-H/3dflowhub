@@ -6,16 +6,17 @@
   "title": "Photoshop — 디퓨즈로 Height·Roughness 맵 빠르게 만들기",
   "summary": "사진 한 장(디퓨즈/알베도)만 있을 때 Photoshop 조정 레이어로 Height와 Roughness 맵의 초안을 만드는 방법입니다. 정확한 측정값이 아닌 근사치라 배경·소품용으로 적합합니다.",
   "when": [
-    "스캔 데이터 없이 사진 텍스처만 있을 때",
-    "배경 소품처럼 정밀도가 덜 중요한 재질",
-    "Substance 같은 전용 도구를 쓰기 전 빠른 시안"
+    "전용 PBR 텍스처 생성 도구가 없고 디퓨즈 소스만 빠르게 처리해야 할 때",
+    "배경이나 소품(Prop)용으로 정밀한 스캔 데이터까지는 필요 없을 때",
+    "빠른 시안 제작 및 Prototyping을 위해 임시 맵이 필요할 때"
   ],
   "steps": [
     "디퓨즈 레이어를 복사합니다 (Ctrl+J).",
-    "Height: 복사한 레이어의 채도를 없앱니다 (Image > Adjustments > Hue/Saturation, Ctrl+U에서 Saturation -100).",
-    "Levels(Ctrl+L)나 Brightness/Contrast로 튀어나온 곳은 밝게, 들어간 곳은 어둡게 대비를 키웁니다.",
-    "Roughness: Height 레이어를 다시 복사해 Levels(Ctrl+L)로 전체를 밝게 올립니다 (밝을수록 거친 면).",
-    "각 레이어를 따로 저장(Height.png, Roughness.png)해 엔진·렌더러의 해당 슬롯에 연결합니다."
+    "Height: 복사한 레이어에서 Hotkey Ctrl+Shift+U를 눌러 채도를 없애고 흑백으로 변환합니다.",
+    "Levels(Ctrl+L)나 Curves를 사용하여 튀어나온 부분은 밝게, 들어간 부분은 어둡게 대비를 조절합니다.",
+    "Roughness: Height용으로 만든 흑백 레이어를 다시 복사한 뒤, Levels(Ctrl+L)를 이용해 전체적인 밝기와 명암 범위를 재조절합니다.",
+    "완성된 Height와 Roughness 레이어를 각각 PNG 파일로 개별 Export 합니다.",
+    "엔진이나 렌더러의 해당 채널 슬롯에 텍스처를 연결하여 결과물을 확인합니다."
   ],
   "params": [
     {
@@ -33,16 +34,32 @@
   ],
   "examples": [
     {
-      "title": "벽돌 사진 재질",
+      "title": "벽돌 벽 텍스처",
       "steps": [
-        "줄눈이 어둡게 나오도록 Levels로 대비를 키웁니다.",
-        "Roughness는 전체를 밝게 해 거친 벽면으로 만듭니다."
+        "디퓨즈 맵에서 채도를 제거하고 Levels로 대비를 강하게 줍니다.",
+        "파인 부분인 줄눈(메지)이 어둡게, 벽돌 표면이 밝게 오도록 조정하여 Height 맵을 완성합니다.",
+        "Roughness 맵은 전체적으로 중간톤 이상의 밝기를 주어 벽돌 특유의 거친 표면감을 표현합니다."
+      ]
+    },
+    {
+      "title": "나무 판자 텍스처",
+      "steps": [
+        "나이테의 결을 따라 어두운 부분과 밝은 부분이 대비되도록 Levels를 조절해 Height 맵을 만듭니다.",
+        "Roughness 맵은 나이테의 단단한 결에 따라 반사율이 다르도록 밝기 범위를 좁게 조절합니다."
+      ]
+    },
+    {
+      "title": "콘크리트 바닥 텍스처",
+      "steps": [
+        "미세한 요철과 구멍을 살리기 위해 고주파 디테일을 Levels로 강조하여 Height 맵을 생성합니다.",
+        "전체적인 표면 거칠기를 고려하여 Roughness 맵의 전반적인 밝기를 높여 무광 콘크리트 느낌을 냅니다."
       ]
     }
   ],
   "mistakes": [
-    "그림자·하이라이트가 강한 사진을 그대로 쓰면 빛이 Height에 섞임 → 그늘진 균일 조명 사진을 사용",
-    "Roughness를 Height와 똑같이 두면 재질이 단조로움 → 밝기를 따로 조절"
+    "빛방향이나 그림자가 강한 사진 사용 → 앰비언트 오클루전이나 조명 음영이 Height에 왜곡을 주므로, 가능한 균일한 조명(Flat Lighting)의 소스를 사용해야 합니다.",
+    "Height 맵을 그대로 Roughness에 재사용 → 재질의 거칠기와 높낮이는 물리적 특성이 다르므로 각각 독립적인 Levels 조절을 거쳐야 단조로움을 피할 수 있습니다.",
+    "흑백 변환 시 잘못된 메뉴 경로 사용 → Hue/Saturation 대신 간편하고 정확한 채도 제거 Hotkey(Ctrl+Shift+U)나 흑백(B&W) 조정 레이어를 사용하는 것이 좋습니다."
   ],
   "related": [
     "Normal map",
@@ -67,5 +84,7 @@
     "Image",
     "Adjustments",
     "Hue/Saturation"
-  ]
+  ],
+  "improved_at": "2026-12-01T18:43:06.465756+00:00",
+  "improve_note": "Hue/Saturation의 잘못된 메뉴 경로를 단축키(Ctrl+Shift+U)로 바로잡고, steps를 6단계로 정비하였으며, examples를 3개로 구성하고 실수 항목을 원인과 해결책 형태로 개선함."
 }

@@ -14,10 +14,9 @@
   "steps": [
     "작업할 3D 오브젝트를 선택하고 Properties 패널에서 Modifier 탭을 엽니다.",
     "Add Modifier 메뉴에서 Geometry Nodes를 선택하여 추가합니다.",
-    "Modifier 창의 New 버튼을 눌러 새로운 노드 트리를 생성합니다.",
-    "상단 탭에서 Geometry Nodes 워크스페이스로 이동하여 노드 편집 화면을 엽니다.",
+    "Modifier 창의 New 버튼을 누르거나 상단의 Geometry Nodes 워크스페이스 탭으로 이동하여 노드 편집 화면을 엽니다.",
     "Shift+A 키를 눌러 원하는 노드를 검색하고 추가합니다.",
-    "Group Input과 Group Output 노드 사이에 생성한 노드들을 연결합니다."
+    "Group Input과 Group Output 노드 사이에 생성한 노드들을 연결하여 지오메트리를 제어합니다."
   ],
   "params": [
     {
@@ -49,7 +48,7 @@
     {
       "title": "지형 위에 나무 심기",
       "steps": [
-        "지형 오브젝트에 Geometry Nodes 모디파이어를 추가합니다.",
+        "지형 오브젝트에 Geometry Nodes Modifier를 추가합니다.",
         "Distribute Points on Faces 노드를 추가해 지형 표면에 점을 만듭니다.",
         "Instance on Points 노드를 연결하고 나무 모델을 Instance로 지정합니다.",
         "Random Value 노드를 연결해 나무의 크기와 회전을 무작위로 만듭니다."
@@ -60,21 +59,20 @@
       "steps": [
         "Curve 오브젝트를 만들고 Geometry Nodes를 적용합니다.",
         "Curve to Mesh 노드를 추가합니다.",
-        "Profile Curve에 가벼운 2D Circle 노드를 연결합니다.",
-        "Radius 파라미터를 조절해 두께가 변하는 파이프를 완성합니다."
+        "Profile Curve에 가벼운 2D Curve Circle 노드를 연결합니다."
       ]
     },
     {
-      "title": "절차적 얼음 및 결정 형태 제작",
+      "title": "기본 격자 구조물 복제하기",
       "steps": [
-        "기본 지오메트리에 Geometry Nodes를 적용하고 반복 노드와 노이즈 텍스처를 연결합니다.",
-        "Voronoi Texture와 Noise Texture를 레이어로 쌓아 얼음의 깨진 단면과 날카로운 모서리를 표현합니다.",
-        "Principled BSDF 셰이더를 연계하여 Transmission과 Roughness 값을 조절하고 빛 산란 효과를 부여합니다."
+        "메쉬 오브젝트에 Geometry Nodes Modifier를 추가합니다.",
+        "Mesh to Points 노드를 추가하여 버텍스마다 점을 생성합니다.",
+        "Instance on Points 노드를 연결하여 원하는 소품을 점 위에 배치합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 스케일이 틀어짐 → 뷰포트에서 Ctrl+A를 누르고 Apply Scale을 먼저 실행하세요.",
+    "오브젝트 스케일이 틀어짐 → Viewport에서 Ctrl+A를 누르고 Apply Scale을 먼저 실행하세요.",
     "노드가 적용되지 않음 → Group Input과 Group Output 노드가 바르게 연결되었는지 확인하세요.",
     "Instance 중첩으로 인한 렉 발생 → 지오메트리 뷰에서 점 개수(Density) 값을 낮춰서 확인하세요."
   ],
@@ -133,5 +131,7 @@
         "p:2026-11-07-53fdcc56511c5648"
       ]
     }
-  ]
+  ],
+  "improved_at": "2026-12-01T18:43:29.065036+00:00",
+  "improve_note": "세 번째 예시의 셰이더 관련 검증되지 않은 복잡한 절차를 표준적인 메쉬 복제 예시로 수정하고, 단계 및 예시 형식을 가이드라인에 맞게 정돈함."
 }
