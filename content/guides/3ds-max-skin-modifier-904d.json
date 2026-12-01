@@ -7,16 +7,16 @@
   "title": "Skin — 본에 메시 연결(스키닝)",
   "summary": "Skin modifier는 메쉬를 뼈대와 연결해 리깅하고, 뼈 움직임에 따라 변형되게 합니다.",
   "when": [
-    "복잡한 캐릭터 애니메이션을 만들 때",
-    "다중 뼈대가 하나의 메쉬를 제어해야 할 때",
-    "스킨 가중치를 직접 조정하고 싶을 때"
+    "캐릭터 메시를 골격(Biped 또는 Bone) 움직임에 맞춰 변형시키고 싶을 때",
+    "관절 부위의 자연스러운 구부러짐을 위해 정점 가중치를 정밀하게 제어해야 할 때",
+    "여러 개의 뼈대가 하나의 메시 영역에 복합적으로 영향을 미치도록 설정할 때"
   ],
   "steps": [
-    "Skeleton(또는 Biped)을 만든 후 메쉬를 선택한다",
-    "Modifier List → Add Modifier → Skin 선택한다",
-    "Skin modifier의 Add Bones 버튼을 눌러 리깅할 뼈를 선택한다",
-    "Geometry 롤아웃에서 Envelope(Radius, Falloff) 값을 조정한다",
-    "Weight Table → Paint Weights 로 정밀 가중치를 조정한다"
+    "캐릭터 메시와 뼈대(Biped 또는 Bone)를 장면에 배치한다.",
+    "메시를 선택한 상태에서 Modify 패널의 Modifier List에서 'Skin' Modifier를 적용한다.",
+    "Skin 파라미터 롤아웃의 'Add' 버튼을 클릭하여 연결할 뼈대들을 모두 선택하고 추가한다.",
+    "Envelope 모드를 활성화하여 뼈대의 영향 범위(Radius, Falloff)를 메시 크기에 맞게 조절한다.",
+    "Weight Table 또는 Paint Weights 도구를 사용하여 관절 부위의 정점 가중치를 정밀하게 수정한다."
   ],
   "params": [
     {
@@ -48,24 +48,32 @@
     {
       "title": "인간 캐릭터 팔 리깅",
       "steps": [
-        "팔 뼈(UpperArm, LowerArm)를 Add Bones 로 추가",
-        "Envelope 를 팔 전체에 맞게 확대",
-        "Weight Table에서 UpperArm 과 LowerArm 의 가중치를 Paint"
+        "상완과 하완 뼈를 Add 기능으로 Skin에 추가한다.",
+        "Envelope 반경을 조절하여 팔꿈치 주변의 영향 범위를 설정한다.",
+        "Paint Weights를 이용해 팔꿈치가 꺾일 때 메시가 찌그러지지 않도록 가중치를 부드럽게 칠한다."
       ]
     },
     {
       "title": "동물 꼬리 움직임",
       "steps": [
-        "꼬리 뼈 체인을 Add Bones 로 모두 선택",
-        "각 뼈마다 작은 Envelope 로 자연스러운 휘어짐 구현",
-        "Paint Weights 로 꼬리 끝 정점에 마지막 뼈 가중치 부여"
+        "연속된 꼬리 뼈 체인을 한 번에 선택하여 Add로 추가한다.",
+        "각 뼈의 Envelope 크기를 꼬리 두께에 맞춰 조절한다.",
+        "끝부분으로 갈수록 가중치가 자연스럽게 이어지도록 Weight Table에서 수치를 확인한다."
+      ]
+    },
+    {
+      "title": "의복 및 망토 자연스러운 변형",
+      "steps": [
+        "망토 메시를 등 부위의 뼈대들에 Skin Modifier로 연결한다.",
+        "어깨와 등 상단 뼈의 Envelope를 넓혀 망토가 상체 움직임을 따라가게 한다.",
+        "하단 자락은 Paint Weights를 활용해 주변 뼈들의 영향력을 세밀하게 분배한다."
       ]
     }
   ],
   "mistakes": [
-    "Envelope가 너무 작아 변형이 안 된다 → Radius 값을 늘리거나 Falloff 조정",
-    "Weight이 0으로 남아 뼈 움직임에 반응하지 않음 → Weight Table에서 Normalize Weights 실행",
-    "뼈를 추가한 뒤 Skin modifier를 재적용하지 않음 → Modifier Stack에서 Skin을 다시 선택 후 Apply 클릭"
+    "Envelope 범위가 너무 작아 메시가 본을 따라가지 않음 → Radius 및 Falloff 값을 키워서 영향 범위를 넓혀준다.",
+    "특정 정점에 가중치가 부여되지 않아 움직이지 않음 → Weight Table을 열어 해당 정점의 가중치 합이 올바른지 확인하고 Normalize를 점검한다.",
+    "메시의 형태를 수정한 뒤 스킨이 틀어짐 → Modifier 스택 순서를 확인하고 Skin Modifier 하위의 Edit Envelopes 상태에서 정점 위치를 재조정한다."
   ],
   "related": [
     "Physique",
@@ -95,5 +103,7 @@
     "Modifier List",
     "Add Modifier",
     "Skin"
-  ]
+  ],
+  "improved_at": "2026-12-01T23:34:25.806749+00:00",
+  "improve_note": "실제 3ds Max Skin 모디파이어의 표준 메뉴 경로(Modifier List, Add 버튼)에 맞춰 단계를 수정하고, 예시 3개와 실수 사례를 보강함."
 }

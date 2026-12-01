@@ -7,16 +7,16 @@
   "title": "Proportional Editing — 부드럽게 함께 움직이기",
   "summary": "Proportional Editing은 선택한 요소뿐만 아니라 주변의 선택되지 않은 요소까지 비례하여 부드럽게 변형하는 도구입니다. 흙을 빚듯이 자연스러운 곡면이나 지형을 만들 때 유용합니다.",
   "when": [
-    "로우폴리곤 지형이나 언덕의 높낮이를 자연스럽게 만들 때",
-    "캐릭터의 옷 주름이나 근육의 미세한 볼륨을 조절할 때",
-    "밀도가 높은 메쉬를 각지지 않게 부드럽게 변형하고 싶을 때"
+    "자연스러운 언덕이나 산맥 같은 지형을 만들 때",
+    "캐릭터의 옷 주름이나 유기적인 볼륨을 조절할 때",
+    "메쉬를 딱딱하지 않고 부드럽게 변형하고 싶을 때"
   ],
   "steps": [
-    "Object Mode 또는 Edit Mode로 전환합니다.",
-    "Viewport 상단 헤더에 있는 Proportional Editing 아이콘을 클릭하거나 단축키 O를 눌러 활성화합니다.",
-    "변형 도구(Move G, Rotate R, Scale S 중 하나)를 선택합니다.",
-    "마우스 휠(WheelUp / WheelDown) 또는 PageUp / PageDown 키를 돌려 영향 범위를 조절합니다.",
-    "마우스를 움직여 메쉬를 변형하고 클릭하여 확정합니다."
+    "Object Mode 또는 Edit Mode에서 Vertex, 에지, 페이스 중 원하는 요소를 선택합니다.",
+    "Viewport 상단 헤더의 Proportional Editing 아이콘을 클릭하거나 Hotkey O를 눌러 활성화합니다.",
+    "이동(G), 회전(R), 크기 조절(S) 등의 변형 도구를 실행합니다.",
+    "Mouse 휠(WheelUp / WheelDown)을 굴리거나 PageUp / PageDown 키를 눌러 영향 범위를 조절합니다.",
+    "Mouse를 움직여 메쉬를 변형한 뒤 클릭하여 확정합니다."
   ],
   "params": [
     {
@@ -42,28 +42,32 @@
   ],
   "examples": [
     {
-      "title": "로우폴리곤 산맥 지형 만들기",
+      "title": "자연스러운 언덕 지형 만들기",
       "steps": [
-        "Plane에 세그먼트를 충분히 나눈 뒤 Edit Mode로 진입합니다.",
-        "Proportional Editing을 켭니다 (단축키 O).",
-        "특정 버텍스를 선택하고 위로 이동(G, Z)시킵니다.",
-        "마우스 휠로 반경을 키워 주변 지형이 함께 올라오도록 조절합니다."
+        "세그먼트가 충분히 나뉜 Plane 메쉬를 생성하고 Edit Mode로 진입합니다.",
+        "Proportional Editing을 켜고(O) 이동 도구(G)를 실행합니다.",
+        "중앙의 Vertex를 위로 올리면서 Mouse 휠로 영향 범위를 넓혀 부드러운 산봉우리를 만듭니다."
       ]
     },
     {
-      "title": "손가락 형태 다듬기 (Connected Only 활용)",
+      "title": "가까운 거리의 다른 부위가 함께 변형될 때 (Connected Only)",
       "steps": [
-        "손가락 메쉬의 한쪽 버텍스를 선택합니다.",
-        "Connected Only 옵션을 켭니다 (단축키 Alt + O).",
-        "Proportional Editing을 활성화한 채로 이동(G)시킵니다.",
-        "인접한 다른 손가락에 영향을 주지 않고 선택한 손가락만 부드럽게 늘어납니다."
+        "가깝지만 연결되지 않은 다른 파츠가 함께 움직일 때 Connected Only(Alt + O)를 켭니다.",
+        "선택한 Vertex와 Topology로 연결된 부분만 영향을 받도록 제한합니다."
+      ]
+    },
+    {
+      "title": "감쇠 형태 변경으로 날카로운 봉우리 만들기",
+      "steps": [
+        "Proportional Editing이 활성화된 상태에서 Shift + O를 눌러 Falloff 방식을 Sharp로 변경합니다.",
+        "중앙 Vertex를 끌어올려 뾰족한 산이나 뿔 형태를 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "영향 범위(Radius)가 너무 작거나 커서 변화가 안 보임 → 마우스 휠(WheelUp / WheelDown)을 굴려 반경 크기 조절하기",
-    "원하지 않는 반대편 면까지 변형됨 → Connected Only(Alt + O)를 켜서 연결된 토폴로지만 영향을 주도록 설정하기",
-    "물체가 거대하게 변형됨 → 뷰포트 줌 상태에 따라 영향 범위가 달라지므로 시점을 적당히 조절하기"
+    "영향 범위(Radius)가 너무 작거나 커서 변화가 안 보임 → Mouse 휠(WheelUp / WheelDown)을 굴려 반경 크기 조절하기",
+    "원하지 않는 반대편 면이나 인접한 다른 파츠까지 변형됨 → Connected Only(Alt + O)를 켜서 연결된 Topology만 영향을 주도록 설정하기",
+    "Viewport 줌 상태에 따라 영향 범위가 급격히 달라짐 → Viewport 확대/축소 상태를 확인하며 Mouse 휠로 반경 재조절하기"
   ],
   "related": [
     "Sculpting",
@@ -93,5 +97,7 @@
       "Falloff의 단축키 순환 설명에서 Shift + O에 대한 직관적인 안내가 조금 더 보완되면 좋습니다."
     ],
     "fix_hint": "블렌더의 주요 단축키(O, Shift+O, Alt+O)와 휠을 통한 반경 조절 설명이 실제 작업 순서대로 명확히 드러나도록 작성하세요."
-  }
+  },
+  "improved_at": "2026-12-01T23:34:33.211321+00:00",
+  "improve_note": "단계(steps)를 Blender 3D의 실제 조작 흐름에 맞게 5단계로 명확히 다듬고, 예시(examples)의 구조를 간결하게 통일함."
 }
