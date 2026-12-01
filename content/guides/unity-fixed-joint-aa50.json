@@ -1,0 +1,98 @@
+{
+  "id": "unity-fixed-joint-aa50",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "물리 및 시뮬레이션",
+  "name": "Fixed Joint",
+  "title": "픽스드 조인트 — 두 게임오브젝트의 위치와 회전을 용접한 것처럼 단단히 고정하는 물리 컴포넌트",
+  "summary": "Unity의 Fixed Joint는 두 개의 리지드바디 오브젝트를 단단하게 고정하여 하나의 덩어리처럼 움직이게 만드는 물리 관절 컴포넌트입니다. 본드나 용접처럼 서로 떨어지지 않고 물리 법칙에 따라 함께 이동하고 회전합니다.",
+  "when": [
+    "캐릭터의 손에 무기나 소품을 물리적으로 단단히 쥐여주고 싶을 때",
+    "부서지는 건물이나 오브젝트의 여러 조각을 특정 시점까지 하나로 묶어둘 때",
+    "차량의 바퀴나 문을 차체에 견고하게 연결하여 충돌 시에도 떨어지지 않게 할 때"
+  ],
+  "steps": [
+    "Hierarchy 창에서 Fixed Joint를 적용할 하위 게임오브젝트를 선택합니다.",
+    "Inspector 창 하단의 Add Component 버튼을 클릭합니다.",
+    "검색창에 Fixed Joint를 입력하고 선택하여 컴포넌트를 추가합니다.",
+    "Connected Body 슬롯에 연결할 상위 리지드바디 오브젝트를 드래그하여 할당합니다.",
+    "Play 버튼을 눌러 두 오브젝트가 하나의 고정된 관계로 움직이는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Connected Body",
+      "desc": "이 관절이 연결될 대상 리지드바디 오브젝트를 지정합니다."
+    },
+    {
+      "name": "Break Force",
+      "desc": "관절이 부서지기 위해 필요한 힘의 임계값을 설정합니다."
+    },
+    {
+      "name": "Break Torque",
+      "desc": "관절이 부서지기 위해 필요한 회전력(토크)의 임계값을 설정합니다."
+    },
+    {
+      "name": "Auto Configure Connected Anchor",
+      "desc": "상대 오브젝트의 앵커 위치를 자동으로 계산하여 설정합니다."
+    },
+    {
+      "name": "Enable Collision",
+      "desc": "연결된 두 오브젝트 간의 물리적 충돌을 허용합니다."
+    },
+    {
+      "name": "Mass Scale",
+      "desc": "시뮬레이션에서 상대 오브젝트의 질량 비율을 조절합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "캐릭터 손에 검 붙이기",
+      "steps": [
+        "손 오브젝트와 검 오브젝트에 각각 Rigidbody 컴포넌트를 추가합니다.",
+        "검 오브젝트에 Fixed Joint를 추가하고 Connected Body에 손을 연결합니다.",
+        "Auto Configure Connected Anchor를 켜서 위치를 맞춥니다.",
+        "게임을 실행해 손의 움직임에 따라 검이 완벽하게 고정되어 따라오는지 확인합니다."
+      ]
+    },
+    {
+      "title": "파괴 가능한 상자 조각 연결",
+      "steps": [
+        "상자의 메인 몸체와 뚜껑에 각각 Rigidbody를 설정합니다.",
+        "뚜껑에 Fixed Joint를 추가하고 몸체를 Connected Body로 지정합니다.",
+        "Break Force에 적절한 수치(예: 500)를 입력합니다.",
+        "플레이 중 강한 충돌이 발생하면 관절이 떨어지며 뚜껑이 열리도록 연출합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Rigidbody가 없는 오브젝트에 조인트 추가 → 연결된 오브젝트 모두에 Rigidbody 컴포넌트가 반드시 있어야 합니다.",
+    "오브젝트가 서로 겹쳐서 시작할 때 덜덜 떨리는 현상 → Enable Collision을 끄거나 초기 배치 간격을 살짝 벌려줍니다.",
+    "Break Force를 설정하지 않아 절대 부서지지 않음 → 파괴 연출이 필요하다면 Break Force와 Break Torque 값을 지정해야 합니다."
+  ],
+  "related": [
+    "Configurable Joint",
+    "Hinge Joint",
+    "Spring Joint",
+    "Rigidbody"
+  ],
+  "videos": [
+    {
+      "id": "MElbAwhMvTc",
+      "title": "Fixed, Spring, Hinge, Character & Configurable Joint explained - Unity Tutorial",
+      "author": "DitzelGames"
+    },
+    {
+      "id": "fsW9KAvF80g",
+      "title": "Unity's Constant Force & Fixed Joint Tutorial",
+      "author": "RoBust Games"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Fixed%20Joint",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Hierarchy",
+    "Fixed Joint"
+  ],
+  "at": "2026-12-01T00:09:11.896732+00:00"
+}
