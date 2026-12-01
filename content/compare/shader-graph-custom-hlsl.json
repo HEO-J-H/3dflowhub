@@ -1,0 +1,91 @@
+{
+  "id": "shader-graph-custom-hlsl",
+  "title": "노드 기반 셰이더 그래프 및 커스텀 HLSL",
+  "task": "Building complex real-time materials such as stylized water, subsurface scattering skin, or holographic effects using visual node graphs or custom code blocks.",
+  "summary": "비주얼 노드 그래프나 커스텀 코드를 활용해 스타일라이즈드 워터, 서브서피스 스캐터링 피부, 홀로그램 등 복잡하고 실시간으로 작동하는 재질을 제작하는 작업입니다. 각 DCC 및 엔진은 고유의 렌더러와 셰이더 작성 방식을 사용하므로 파이프라인에 맞는 최적의 선택이 필요합니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor (Material Properties → New)",
+      "how": "Principled BSDF 노드나 Math 노드를 조합하거나, Geometry Nodes 및 Shader Editor에서 Custom Group 노드를 구성해 복잡한 재질을 만듭니다.",
+      "strength": "직관적인 노드 인터페이스와 Eevee를 통한 빠른 실시간 뷰포트 피드백",
+      "limit": "게임 엔진이나 외부 렌더러로 익스포트 시 노드 네트워크 완벽 호환의 한계"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor",
+      "how": "Bitmap, Noise, Color Correction 등의 맵 노드를 연결하거나 OSL(Open Shading Language) 맵을 생성하여 커스텀 연산을 수행합니다.",
+      "strength": "OSL을 통한 강력한 절차적 맵 제어 및 아놀드(Arnold)와의 긴밀한 통합",
+      "limit": "실시간 인터랙티브 뷰포트(Viewport Canvas/Nitrous)에서의 셰이더 표현력 제약"
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade (Material Editor)",
+      "how": "Arnold Surface Shader, Stingray PBS 또는 뷰포트 2.0 기반의 Shader FX 노드 그래프를 열어 비주얼 노드로 복잡한 효과를 구축합니다.",
+      "strength": "유연한 노드 기반 아키텍처와 다양한 업계 표준 렌더러 지원",
+      "limit": "실시간 게임 엔진용 셰이더 제작 시 별도의 Shader FX 설정 필요"
+    },
+    {
+      "tool": "Houdini",
+      "where": "VOPs (VEX Operators) / Solaris (MaterialX)",
+      "how": "Shop 네트워크 또는 VOP 노드 네트워크 안에서 수학적 연산과 노이즈 함수를 조합해 셰이더를 작성하고 MaterialX로 출력합니다.",
+      "strength": "절차적 데이터 및 볼륨·시뮬레이션과 완벽하게 연동되는 강력한 노드 제어",
+      "limit": "학습 곡선이 매우 높고 일반적인 실시간 게임 아티스트에게는 생소함"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser 우클릭 → Material 또는 Material Function / Shader Graph",
+      "how": "Material Editor를 열어 Panner, Fresnel, Custom 노드(HLSL 작성 가능)를 연결하여 복잡한 실시간 셰이더를 구성합니다.",
+      "strength": "HLSL 커스텀 코드 지원, 강력한 노드 라이브러리, 뷰포트와 최종 렌더 결과의 일치",
+      "limit": "복잡한 셰이더 오버레이 시 콤파일 시간 증가 및 모바일 최적화 주의"
+    },
+    {
+      "tool": "ShaderLab",
+      "where": "Unity Editor (Project 창 우클릭 → Create → Shader → URP / HDRP)",
+      "how": "Shader Graph를 사용하거나 텍스트 편집기에서 직접 HLSL 기반의 CGINCLUDE/HLSLPROGRAM 블록을 작성합니다.",
+      "strength": "Unity URP/HDRP 파이프라인과 완벽한 통합 및 모바일 최적화 용이",
+      "limit": "코드 기반 작성 시 구문 오류 발생 시 빌드 실패 및 디버깅의 번거로움"
+    },
+    {
+      "tool": "HLSL",
+      "where": "외부 코드 에디터 (VS Code 등) 또는 엔진 내 Custom 노드",
+      "how": "hlsl 파일을 작성하거나 Unreal/Unity의 커스텀 셰이더 노드 내부에 직접 HLSL 함수와 수학적 공식을 타이핑합니다.",
+      "strength": "엔진과 API에 구애받지 않는 가장 순수하고 강력한 픽셀/버텍스 연산 제어",
+      "limit": "시각적 피드백이 없어 디버깅이 까다롭고 그래픽 수학에 대한 높은 이해도 요구"
+    }
+  ],
+  "pick": [
+    {
+      "case": "게임 엔진(Unreal/Unity)에 곧바로 들어갈 스타일라이즈드 워터 및 홀로그램 제작",
+      "tool": "Unreal Engine",
+      "why": "Material Editor와 Custom 노드를 통해 실시간 왜곡, 뎁스페이드, HLSL 연산을 가장 직관적으로 구현할 수 있기 때문입니다."
+    },
+    {
+      "case": "절차적 패턴과 VEX 기반의 복잡한 물리 시뮬레이션 연동 재질 제작",
+      "tool": "Houdini",
+      "why": "VOP 노드 네트워크를 통해 시뮬레이션 데이터(속도, 파고 등)를 셰이더에 직접 바인딩할 수 있기 때문입니다."
+    },
+    {
+      "case": "DCC 툴 내에서 빠르게 룩개발(Look Dev)을 마치고 아놀드로 렌더링",
+      "tool": "3ds Max",
+      "why": "Slate Material Editor와 OSL 맵을 활용해 복잡한 절차적 텍스처와 효과를 안정적으로 처리할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 재질 노드 네트워크는 호환되지 않으므로, 복잡한 셰이더 효과는 구동하려는 엔진(Unreal/Unity)에서 직접 재구축해야 합니다.",
+    "Substance 나 외부 텍스처 맵으로 구워(Bake)서 넘기는 경우, 색상 공간(ACES / sRGB) 설정이 일치하는지 확인합니다.",
+    "커스텀 셰이더 내에서 사용된 UV 세트 이름과 채널 번호(UV0, UV1)를 익스포트 전 양쪽 툴에서 일치시킵니다.",
+    "FBX 또는 USD 포맷으로 메시를 내보낼 때 재질 슬롯 이름(Material Slot Name)이 유실되지 않도록 명명 규칙을 통일합니다."
+  ],
+  "apply": [
+    "Unreal Engine Material Editor에서 뎁스(Depth Fade) 노드를 활용해 카메라와 만나는 지점이 부드러운 스타일라이즈드 워터 거품 효과 만들기",
+    "Blender Shader Editor에서 Voronoi 노드와 Bump를 조합하여 판타지 게임에 어울리는 마법진 홀로그램 이펙트 구축하기",
+    "Unity Shader Graph에서 Subsurface Scattering 근사 노드를 활용해 모바일 환경에서도 최적화된 실감나는 피부 재질 구현하기"
+  ],
+  "pitfalls": [
+    "{'mistake': 'Unreal Material 또는 Shader Graph에서 HLSL Custom Node 작성 시 세미콜론(;) 누락 또는 잘못된 함수 반환형 지정', 'fix': 'HLSL 문법 검사 후 엔진 내 컴파일 오류 메시지(Error X5000 등)를 참고하여 반환 타입과 구문을 수정합니다.'}",
+    "{'mistake': 'Blender나 3ds Max에서 뷰포트 미리보기만 믿고 익스포트했다가 엔진에서 전혀 다르게 표현되는 문제', 'fix': '실시간 렌더러(Eevee 또는 게임 엔진 뷰포트) 환경에서 수시로 확인하며 노드 연산을 구성합니다.'}",
+    "{'mistake': '텍스처 좌표(UV) 스케일이나 타일링 값이 툴마다 다르게 적용되어 셰이더 패턴이 깨지는 현상', 'fix': 'Texture Coordinate 노드의 UV 채널과 Tiling/Offset 파라미터 값을 각 툴의 스케일에 맞춰 비례 조절합니다.'}"
+  ],
+  "at": "2026-12-01T21:54:07+00:00"
+}

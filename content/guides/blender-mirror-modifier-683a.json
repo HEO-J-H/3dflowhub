@@ -9,14 +9,14 @@
   "when": [
     "캐릭터, 자동차, 가구 등 대칭 구조의 모델링을 효율적으로 제작할 때",
     "중앙 솔기 부분의 정점을 자동으로 병합하여 틈새 없는 메시를 만들 때",
-    "대칭 UV 좌표 반전 및 버텍스 그룹을 좌우로 복사할 때"
+    "대칭 UV 좌표 반전 및 Vertex 그룹을 좌우로 복사할 때"
   ],
   "steps": [
-    "오브젝트의 Origin(중심축)을 대칭의 기준이 될 위치로 이동합니다.",
-    "Properties Panel에서 Modifier Properties 탭을 엽니다.",
-    "Add Modifier 메뉴를 클릭하고 Mirror를 선택합니다.",
-    "축(Axis: X, Y, Z)을 선택하여 대칭 방향을 설정합니다.",
-    "Merge 옵션을 켜서 중앙 정점들이 서로 붙도록 설정합니다."
+    "대칭의 기준이 될 위치로 오브젝트의 Origin(중심점)을 이동합니다.",
+    "Properties Editor에서 Modifier Properties(파란색렌치 아이콘) 탭을 엽니다.",
+    "Add Modifier를 클릭하고 Mirror를 선택합니다.",
+    "원하는 축(Axis: X, Y, Z)을 선택하여 대칭 방향을 설정합니다.",
+    "Merge 옵션을 체크하여 중앙 정점들이 서로 자연스럽게 붙도록 설정합니다."
   ],
   "params": [
     {
@@ -46,25 +46,33 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 헤드 베이스 모델링",
+      "title": "캐릭터 헤드 Base 모델링",
       "steps": [
-        "얼굴의 절반만 모델링한 후 Mirror modifier를 X축으로 적용합니다.",
-        "Clipping과 Merge를 켜서 중앙 정점이 겹치거나 떨어지지 않도록 고정합니다.",
-        "한쪽을 편집하면 반대편이 실시간으로 대칭 생성됩니다."
+        "얼굴의 절반만 남기고 반대편 메시를 삭제합니다.",
+        "Mirror modifier를 추가하고 X축과 Merge, Clipping 옵션을 켭니다.",
+        "한쪽을 편집하여 반대편이 실시간으로 대칭 생성되는 것을 확인합니다."
       ]
     },
     {
       "title": "기계 부품 및 하드서페이스 대칭 디자인",
       "steps": [
-        "오브젝트 중심에 3D Cursor를 위치시키고 Set Origin을 통해 Origin to 3D Cursor를 실행합니다.",
-        "Mirror modifier를 추가하고 필요시 두 개 이상의 축(X, Y)을 동시에 활성화합니다.",
-        "작업 완료 후 Apply를 눌러 메시를 확정합니다."
+        "Object Mode에서 3D Cursor를 원하는 중심 위치에 배치합니다.",
+        "Object 메뉴 > Set Origin > Origin to 3D Cursor를 실행하여 원점을 정렬합니다.",
+        "Mirror modifier를 추가하고 X, Y 축을 동시에 활성화하여 대칭 구조를 확장합니다."
+      ]
+    },
+    {
+      "title": "대칭 오브젝트의 UV 및 텍스처 작업",
+      "steps": [
+        "Mirror modifier의 UV 옵션에서 U 또는 V를 체크하여 UV 좌표도 대칭 반전시킵니다.",
+        "필요에 따라 Bisect와 Flip을 조합하여 대칭면을 정돈합니다.",
+        "모델링 수정이 완료되면 Modifier를 Apply하여 확정합니다."
       ]
     }
   ],
   "mistakes": [
-    "중앙 정점이 하나로 합쳐지지 않고 벌어짐 → Merge 옵션을 켜고 Merge Distance 값을 늘려줍니다.",
-    "대칭축이 오브젝트의 엉뚱한 곳에 위치함 → Shift + S로 3D Cursor를 정렬한 뒤 Set Origin to 3D Cursor를 실행해 원점을 바로잡습니다.",
+    "중앙 정점이 하나로 합쳐지지 않고 벌어짐 → Merge 옵션을 켜고 Merge Distance 값을 약간 늘려줍니다.",
+    "대칭축이 오브젝트의 엉뚱한 곳에 위치함 → 3D Cursor 위치를 확인한 뒤 Set Origin to 3D Cursor를 실행해 원점을 바로잡습니다.",
     "정점이 대칭면을 넘어 겹쳐버림 → Clipping 옵션을 활성화하여 정점이 대칭면을 넘지 못하게 제한합니다."
   ],
   "related": [
@@ -102,5 +110,7 @@
     "Modifier Properties",
     "Add Modifier",
     "Mirror"
-  ]
+  ],
+  "improved_at": "2026-12-01T21:53:53.737155+00:00",
+  "improve_note": "Modifier Properties 탭 경로 구체화 및 실전 예시 3가지 구성, 단계 수 표준화"
 }

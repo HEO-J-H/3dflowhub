@@ -7,15 +7,16 @@
   "title": "Twist — 비틀기",
   "summary": "Twist modifier는 선택한 메쉬를 축을 중심으로 비틀어 형태를 변형시킵니다.",
   "when": [
-    "파이프나 케이블처럼 비틀린 형태가 필요할 때",
-    "복합적인 꼬임을 추가해 자연스러운 움직임을 만들고 싶을 때",
-    "기존 모델에 회전 변형을 비파괴적으로 적용하고 싶을 때"
+    "파이프나 로프, 케이블처럼 나선형으로 꼬인 형태를 표현할 때",
+    "건축 기둥이나 타이포그래피에 회전 변형을 비파괴적으로 주고 싶을 때",
+    "기본 도형을 바탕으로 복합적인 입체감을 빠르고 간편하게 만들 때"
   ],
   "steps": [
-    "Create>Geometry>Standard Primitives(예: Cylinder)",
-    "Select 객체 → Modify panel → Modifier List → Twist",
-    "Parameters 파라미터를 조정 (Angle, Segments 등)",
-    "필요 시 Collapse To를 눌러 적용하거나 Stack에 다른 Modifier 추가"
+    "Create 탭에서 Geometry를 선택하고 Cylinder 등의 오브젝트를 Viewport에 생성합니다.",
+    "생성된 오브젝트를 선택한 상태로 Modify 패널로 이동합니다.",
+    "Modifier List에서 Twist를 선택하여 Modifier를 적용합니다.",
+    "Parameters 롤아웃에서 Angle과 Twist Axis 값을 조절하여 비틀림 형태를 만듭니다.",
+    "부드러운 변형을 위해 필요에 따라 오브젝트 자체의 세그먼트(Height Segments 등)를 늘려줍니다."
   ],
   "params": [
     {
@@ -45,25 +46,33 @@
   ],
   "examples": [
     {
-      "title": "파이프에 나선형 꼬임 만들기",
+      "title": "나선형 기둥 및 토르네이드 형태 만들기",
       "steps": [
-        "Cylinder 생성 → Twist 적용",
-        "Angle을 360도로 설정",
-        "Segments를 20 이상으로 늘려 부드럽게"
+        "Cylinder를 생성하고 Height Segments를 충분히 높여줍니다.",
+        "Twist Modifier를 적용하고 Angle을 720도로 설정하여 2회 회전시킵니다.",
+        "Twist Axis를 Z축으로 설정하여 수직 방향으로 비틀어줍니다."
       ]
     },
     {
-      "title": "케이블을 자연스럽게 휘게 하기",
+      "title": "꼬인 케이블 및 로프 표현하기",
       "steps": [
-        "Spline을 따라 Extrude → Twist 적용",
-        "Twist Axis를 Z로 설정",
-        "Angle을 -180도로 조정"
+        "길쭉한 Box 또는 Cylinder 오브젝트를 준비합니다.",
+        "Twist Modifier를 적용한 뒤 Angle 값을 조절해 미세한 꼬임을 줍니다.",
+        "Enable Limits를 체크하고 Limit 상하단 범위를 지정하여 특정 구간만 비틀어줍니다."
+      ]
+    },
+    {
+      "title": "로고 및 타이포그래피 입체감 변형",
+      "steps": [
+        "Text나 2D Shape에 Extrude Modifier를 적용해 입체 메쉬를 만듭니다.",
+        "Twist Modifier를 스택에 추가하고 Angle 값을 낮게 주어 역동적인 입체 글씨를 연출합니다."
       ]
     }
   ],
   "mistakes": [
-    "Angle을 너무 크게 설정 → 메쉬가 뒤틀려 보임 → Segments를 늘리거나 Angle을 줄이기",
-    "Pivot 위치를 기본값에 두고 사용 → 비틀림 중심이 어긋남 → Pivot을 원하는 위치로 이동"
+    "Angle을 크게 주었는데 메쉬가 꺾이거나 깨져 보임 → 오브젝트의 Height Segments가 부족해서 발생하는 현상이므로 Modifier 적용 전 기본 오브젝트의 세그먼트를 늘려줍니다.",
+    "비틀림의 중심축이 오브젝트의 센터가 아닌 다른 곳에서 일어남 → Gizmo 하위 모드로 전환하여 Pivot 위치와 회전 축을 직접 이동시켜 정렬합니다.",
+    "Enable Limits를 켰으나 범위가 적용되지 않음 → Limit 상단(Upper Limit)과 하단(Lower Limit)의 수치가 0으로 되어 있는지 확인하고 오브젝트 크기에 맞게 값을 조절합니다."
   ],
   "related": [
     "Bend",
@@ -94,5 +103,7 @@
     "Cylinder",
     "Select",
     "Modify"
-  ]
+  ],
+  "improved_at": "2026-12-01T21:53:56.300007+00:00",
+  "improve_note": "메뉴 경로를 정확한 3ds Max 표준 용어(Modify 패널, Modifier List 등)로 수정하고, 세그먼트 부족 현상과 기즈모/피벗 관련 실수를 보완하여 실무 중심의 3가지 예시와 3가지 주의사항으로 재구성함."
 }
