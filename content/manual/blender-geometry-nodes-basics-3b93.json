@@ -1,0 +1,96 @@
+{
+  "id": "blender-geometry-nodes-basics-3b93",
+  "guide_id": "blender-geometry-nodes-basics-3b93",
+  "tool": "Blender",
+  "name": "Geometry Nodes basics",
+  "title": "Geometry Nodes 입문",
+  "overview": "Blender의 Geometry Nodes는 노드 기반의 연산으로 오브젝트의 지오메트리를 동적으로 수정하고 생성하는 절차적 시스템입니다. 이전 단계의 원본 데이터를 Group Input을 통해 받아와 시각적인 노드 연결로 변형한 뒤 Group Output을 통해 다음 스택으로 전달합니다.",
+  "access": "오브젝트 선택 후 Properties 패널의 Modifier 탭(렌치 아이콘)에서 Add Modifier 메뉴를 열고 Geometry Nodes를 선택합니다. 상단 Workspace 탭에서 Geometry Nodes 작업 공간을 선택하거나, 노드 에디터 창에서 New 버튼을 클릭해 진입할 수 있습니다.",
+  "options": [
+    {
+      "name": "Group Input",
+      "value": "Default",
+      "effect": "이전 Modifier 단계나 원본 지오메트리 데이터를 노드 그룹 안으로 가져옵니다.",
+      "tip": "외부에서 조절할 파라미터를 생성하려면 Modifier 패널에서 Input 항목에 값을 추가하여 연결합니다."
+    },
+    {
+      "name": "Group Output",
+      "value": "Default",
+      "effect": "노드 그룹 내부에서 연산이 완료된 최종 지오메트리 결과를 뷰포트나 다음 Modifier로 내보냅니다.",
+      "tip": "출력 소켓이 비어 있으면 오브젝트가 Viewport에서 사라지므로 반드시 메인 지오메트리를 연결해야 합니다."
+    },
+    {
+      "name": "Modifier",
+      "value": "Stack",
+      "effect": "오브젝트의 수정자 스택에서 Geometry Nodes의 실행 순서와 활성 상태를 관리합니다.",
+      "tip": "스택 상단에 배치될수록 연산 우선순위가 높아지며, 다른 Modifier와 조합할 때 순서가 중요합니다."
+    },
+    {
+      "name": "New",
+      "value": "Button",
+      "effect": "빈 새 노드 그룹을 생성하고 오브젝트에 즉시 할당합니다.",
+      "tip": "여러 오브젝트가 동일한 노드 그룹을 공유하게 하려면 팝업 메뉴 대신 데이터블록 드롭다운에서 기존 그룹을 선택합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Modifier Mode",
+      "desc": "오브젝트 스택에 Geometry Nodes를 Modifier 형태로 적용하여 원본 메쉬 데이터를 보존하면서 절차적으로 변형합니다."
+    },
+    {
+      "name": "Node-Based Tools Mode",
+      "desc": "에디트 모드 등에서 실행되는 커스텀 오퍼레이터로 확장하여, 정점이나 면을 직접 편집하는 도구처럼 노드 그룹을 활용합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "기본 메쉬 변형 및 Instance 배치",
+      "steps": [
+        "오브젝트를 선택하고 Modifier 탭에서 Geometry Nodes를 추가합니다.",
+        "Shift+A를 눌러 Distribute Points on Faces 노드를 검색하여 Group Input과 Group Output 사이에 연결합니다.",
+        "Instance on Points 노드를 추가하여 배치된 포인트에 다른 오브젝트 Instance를 연결합니다.",
+        "Viewport에서 Instance가 올바르게 분산되었는지 확인하고 파라미터를 조정합니다."
+      ]
+    },
+    {
+      "title": "절차적 곡선(Curve) 프로파일 생성",
+      "steps": [
+        "Curve 오브젝트를 생성하고 Geometry Nodes를 적용합니다.",
+        "Curve to Mesh 노드를 추가하여 곡선에 단면 프로파일(Profile Curve)을 연결합니다.",
+        "Resample Curve 노드를 추가하여 곡선의 Resolution와 세그먼트 간격을 조절합니다.",
+        "결과물이 둥근 파이프나 케이블 형태로 실시간 변형되는지 확인합니다."
+      ]
+    },
+    {
+      "title": "볼륨(Volume) 데이터 변환 및 제어",
+      "steps": [
+        "메쉬 오브젝트에 Geometry Nodes Modifier를 추가합니다.",
+        "Mesh to Volume 노드를 연결해 메쉬를 볼륨 데이터로 변환합니다.",
+        "Distribute Points in Volume 노드를 사용해 볼륨 내부를 채우는 포인트를 생성합니다.",
+        "Volume to Mesh 노드로 다시 변환하여 유기적인 덩어리 형태를 만듭니다."
+      ]
+    }
+  ],
+  "performance": [
+    "복잡한 노드 트리에서 불필요한 고해상도 메쉬나 과도한 Subdivision 노드는 Viewport 속도를 저하시키므로 Viewport Display 옵션을 낮춰서 작업합니다.",
+    "포인트 Instance(Instances)를 다룰 때는 실제 지오메트리로 변환(Realize Instances)하는 노드를 꼭 필요한 시점에만 사용하여 메모리 부하를 줄입니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Geometry Nodes를 추가했는데 Viewport의 오브젝트가 완전히 사라집니다.",
+      "fix": "Group Output 노드에 지오메트리 소켓이 올바르게 연결되어 있는지 확인하고, 중간 노드에서 데이터 타입이 끊겼는지 점검합니다."
+    },
+    {
+      "symptom": "노드 에디터에서 새 노드를 추가하려고 하는데 원하는 노드가 검색되지 않습니다.",
+      "fix": "Blender 버전에 따라 노드 이름이 변경되었거나 실험적 기능(Experimental Features)이 꺼져 있는지 확인합니다."
+    },
+    {
+      "symptom": "Modifier 스택에서 수치 조절이 불가능하고 고정되어 있습니다.",
+      "fix": "노드 그룹 내부의 Group Input에 해당 파라미터가 연결되어 있지 않은 상태이므로, 필요한 속성을 Input 노드와 연결 후 Modifier 패널에서 제어합니다."
+    }
+  ],
+  "versions": "Blender 버전에 따라 Simulation Nodes 및 새로운 노드 타입(예: Bake 노드 등)이 지속적으로 추가되고 있으므로 최신 공식 문서를 참고하는 것이 좋습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/introduction.html",
+  "grounded": true,
+  "at": "2026-12-01T01:59:50+00:00"
+}
