@@ -1,0 +1,38 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-material-expressio-49a46",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Material expression requires bitmap input",
+  "title": "MAXScript: Runtime error: Material expression requires bitmap input 오류 해결",
+  "summary": "MAXScript: Runtime error: Material expression requires bitmap input 오류는 3ds Max에서 Slate Material Editor의 맵(Map)이나 재질(Material) Script를 작성·실행할 때, 비트맵 입력(Bitmap input)이 필수인 노드에 비트맵 파일이 연결되지 않았을 때 발생하는 Runtime 오류입니다.",
+  "causes": [
+    "Material Expression 노드(예: NormalBump, ColorCorrection 등)에 필수적인 Bitmap Texture 노드가 연결되지 않은 채 Script가 실행됨",
+    "Script 내에서 비트맵 경로(Bitmap texture file path)가 잘못 지정되었거나 빈 값으로 전달됨",
+    "이전 버전에서 작성된 재질 Script를 최신 버전의 3ds Max Slate Material Editor에서 실행하면서 노드 연결 구조가 누락됨"
+  ],
+  "steps": [
+    "Slate Material Editor를 엽니다. (Hotkey: M)",
+    "Script에서 오류를 발생시킨 해당 Material Expression 노드(예: Normal Bump 또는 특수 텍스처 연산 노드)를 찾습니다.",
+    "해당 노드의 입력 핀(Input socket) 중 비트맵을 요구하는 포트에 올바른 Bitmap Texture 노드가 연결되어 있는지 확인합니다.",
+    "MAXScript 리스너(F11)나 Script 코드 내에서 비트맵 텍스처 경로를 지정하는 부분에 유효한 이미지 파일 경로 문자열이 들어가 있는지 점검합니다.",
+    "누락된 Bitmap 노드를 생성하고 알맞은 이미지 파일 경로를 할당한 뒤 재질 Script를 다시 실행합니다."
+  ],
+  "check": [
+    "MAXScript 리스너에 'Runtime error: Material expression requires bitmap input' 메시지가 더 이상 뜨지 않고 재질이 정상적으로 생성 및 적용되는지 확인합니다.",
+    "Slate Material Editor에서 해당 텍스처 노드 체인이 끊김 없이 연결되어 있는지 시각적으로 확인합니다."
+  ],
+  "prevent": [
+    "재질 자동화 Script를 작성할 때, 텍스처 노드가 필요한 표현식(Expression)에는 반드시 유효한 Bitmap 객체 생성이 선행되도록 조건문이나 예외 처리를 추가합니다.",
+    "외부에서 이미지 경로를 받아오는 Script의 경우 파일 존재 여부(doesFileExist) 검사 로직을 포함합니다."
+  ],
+  "keywords": [
+    "Material expression requires bitmap input",
+    "MAXScript 렌더 에러",
+    "3ds Max 재질 Script 오류",
+    "Slate Material Editor Runtime 에러",
+    "MAXScript 비트맵 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-01T03:50:02+00:00"
+}

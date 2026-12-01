@@ -1,0 +1,38 @@
+{
+  "id": "3ds-max-error-editable-poly-collapse-operation-fai-2cfc5",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "Error: Editable Poly collapse operation failed due to invalid topology",
+  "title": "Error: Editable Poly collapse operation failed due to invalid topology 오류 해결",
+  "summary": "3ds Max에서 Edit Poly 상태로 메시를 축소(Collapse)하는 동안 잘못된 Topology 구조로 인해 연산이 실패할 때 발생하는 오류입니다.",
+  "causes": [
+    "열린 모서리(Open Edges)나 T-Junction 등 비정상적인 지오메트리 구조가 포함되어 있음",
+    "중복된 Vertex(Coincident Vertices)나 0 면적의 폴리곤이 존재함",
+    "면의 법선(Normals)이 꼬이거나 뒤집혀 있음"
+  ],
+  "steps": [
+    "오류가 발생한 객체를 선택하고 Command Panel에서 Modify 탭을 엽니다.",
+    "Modifier List에서 Edit Poly 또는 Editable Poly로 이동하여 서브오브젝트 Vertex 레벨(1 키)로 전환합니다.",
+    "Vertex 선택 해제 상태에서 Selection 롤아웃의 Select By Numeric 영역에서 By Vertex 하단의 오류 요소를 확인하거나, 명시적으로 점들을 확인합니다.",
+    "Geometry 롤아웃에서 Weld 임계값(Threshold)을 조정하거나 Collapse 버튼을 누르기 전 명확한 버텍스끼리 연결합니다.",
+    "Modifier List에 STL Check Modifier를 추가하여 겹친 면이나 오픈 에지를 먼저 검사하고 수정합니다."
+  ],
+  "check": [
+    "Collapse 연산을 다시 수행했을 때 오류 메시지 없이 정리가 완료되는지 확인합니다.",
+    "Viewport에서 엣지와 폴리곤이 깨짐 없이 부드럽게 병합되었는지 확인합니다."
+  ],
+  "prevent": [
+    "ProBoolean이나 컷팅 작업 직후 반드시 Viewport에서 Topology 상태를 점검합니다.",
+    "작업 중 주기적으로 STL Check나 XView를 사용하여 잘못된 지오메트리를 사전에 정리합니다."
+  ],
+  "keywords": [
+    "Editable Poly collapse 오류",
+    "invalid topology 3ds Max",
+    "폴리곤 붕괴 오류",
+    "에디터블 폴리 붕괴 실패",
+    "3ds Max collapse failed"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-01T03:50:04+00:00"
+}
