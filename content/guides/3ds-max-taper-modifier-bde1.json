@@ -7,17 +7,16 @@
   "title": "Taper — 끝을 좁히거나 넓히기",
   "summary": "Taper modifier는 선택한 오브젝트의 한쪽 끝을 축소·확대해 형태를 점진적으로 변형시킵니다.",
   "when": [
-    "원통형 혹은 프로파일을 한쪽으로 가늘게 만들고 싶을 때",
-    "다리·파이프·깃발 등 길이가 긴 객체에 자연스러운 굴곡을 주고 싶을 때",
-    "다른 변형(modifier)과 결합해 복합 형태를 만들고 싶을 때"
+    "원통이나 기둥 형태를 한쪽으로 가늘거나 굵게 만들고 싶을 때",
+    "가구 다리, 기둥, 파이프 등 세로로 긴 오브젝트에 점진적인 두께 변화를 줄 때",
+    "기본 도형의 실루엣을 자연스럽게 변형하여 복합적인 형태를 만들고 싶을 때"
   ],
   "steps": [
-    "Create 또는 선택한 객체를 선택한다",
-    "Modifier List → Taper 선택한다",
-    "Select → Affect Pivot Only 로 Pivot을 변형 기준점에 이동한다",
-    "Taper 파라미터창에서 Amount와 Segments를 조정한다",
-    "필요하면 Preserve Volume을 체크한다",
-    "Apply(또는 Collapse)하여 적용한다"
+    "변형할 오브젝트를 선택한다.",
+    "Modifier List에서 Taper를 적용한다.",
+    "Modify 패널에서 Taper 파라미터의 Amount와 Curve 값을 조절하여 형태를 만든다.",
+    "필요에 따라 Primary Axis 및 Effect 축을 변경하여 변형 방향을 맞춘다.",
+    "부드러운 변형을 위해 오브젝트 자체의 세그먼트(Segment)를 미리 충분히 설정한다."
   ],
   "params": [
     {
@@ -43,27 +42,34 @@
   ],
   "examples": [
     {
-      "title": "파이프 끝을 가늘게 만들기",
+      "title": "테이블 다리 제작하기",
       "steps": [
-        "Cylinder를 만든다",
-        "Modifier List → Taper 적용",
-        "Pivot을 파이프 끝으로 이동",
-        "Amount를 -30%로 설정한다"
+        "Cylinder를 생성하고 Height Segments를 충분히 늘린다.",
+        "Modifier List에서 Taper를 적용한다.",
+        "Amount 값을 음수로 설정하여 아래로 갈수록 가늘어지는 다리 모양을 만든다."
       ]
     },
     {
-      "title": "깃발 형태의 플래그폴대",
+      "title": "총구 형태의 파이프 만들기",
       "steps": [
-        "Box를 만든다",
-        "Taper 적용",
-        "Pivot을 바닥에 두고",
-        "Amount를 80%로, Segments를 8로 설정한다"
+        "Tube 또는 Cylinder를 생성한다.",
+        "Taper를 적용하고 Effect를 Both로 설정한다.",
+        "Amount와 Curve를 조절해 중간은 볼록하고 끝은 좁아지는 실루엣을 만든다."
+      ]
+    },
+    {
+      "title": "로켓 노즐 형태 만들기",
+      "steps": [
+        "Cone 또는 Cylinder를 생성한다.",
+        "Taper를 적용한 후 Axis를 적절히 선택한다.",
+        "Amount를 높여 한쪽 끝이 크게 벌어지는 나팔꽃 형태의 노즐을 만든다."
       ]
     }
   ],
   "mistakes": [
-    "Pivot을 이동하지 않으면 전체가 균일하게 변형 → Pivot을 올바른 위치로 이동",
-    "Preserve Volume을 켜두면 기대한 두께 감소가 안 됨 → 필요 시 끄고 조정"
+    "오브젝트 자체의 세그먼트가 부족해 형태가 꺾이는 현상 → 생성 단계나 Edit Poly에서 Segments를 충분히 늘려 해결",
+    "원하지 않는 방향으로 형태가 좁아지는 경우 → Taper 파라미터 내의 Axis 축 설정이 잘못되었는지 확인하고 변경",
+    "Preserve Volume을 켠 상태에서 의도한 두께 조절이 안 되는 경우 → 목적에 맞게 Preserve Volume 체크 해제 후 Amount 재조정"
   ],
   "related": [
     "FFD (Free-Form Deformation)",
@@ -91,5 +97,7 @@
     "Create",
     "Modifier List",
     "Taper"
-  ]
+  ],
+  "improved_at": "2026-12-01T13:52:18.004868+00:00",
+  "improve_note": "실제 3ds Max의 Taper 모디파이어 UI 구조(Amount, Curve, Axis 등)에 맞춰 파라미터 설명을 정확히 보완하고, 잘못된 스텝과 메뉴 경로를 표준화함."
 }

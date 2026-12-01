@@ -7,17 +7,17 @@
   "title": "Shell — 두께 만들기",
   "summary": "Shell modifier adds uniform thickness to a mesh, creating inner and/or outer offset surfaces.",
   "when": [
-    "두께가 필요한 단순 형태를 만들 때",
-    "속이 비어 있는 오브젝트(예: 박스, 파이프)를 만들고 싶을 때",
-    "모서리와 면에 캡을 추가해 밀폐된 형태를 만들고 싶을 때"
+    "평면이나 열린 메시에 두께를 부여하여 입체적인 모델링을 만들 때",
+    "건축 도면의 벽체나 박스, 파이프 등 속이 빈 오브젝트를 제작할 때",
+    "모서리와 절단면에 캡(Cap)을 추가하여 밀폐된 솔리드 형태로 만들 때"
   ],
   "steps": [
-    "객체 선택 → Modify 패널 → Modifier List에서 Shell 선택",
-    "Thickness 파라미터에 원하는 두께 입력",
-    "Inner 체크를 켜면 내부 오프셋, Outer 체크를 켜면 외부 오프셋이 생성됨",
-    "Cap 옵션을 On으로 하면 열린 면이 자동으로 닫힘",
-    "필요에 따라 Segments와 Angle로 세부 형태 조정",
-    "Modifier Stack에서 Collapse To Editable Poly(선택)"
+    "두께를 부여할 대상 객체를 선택합니다.",
+    "Modify 패널의 Modifier List에서 Shell을 선택하여 적용합니다.",
+    "Parameters 롤아웃의 Inner Amount와 Outer Amount를 조절하여 두께를 설정합니다.",
+    "직선이나 꺾인 면의 부드러운 연결을 위해 Segments와 Bevel(Angle) 값을 필요에 따라 조정합니다.",
+    "오픈된 구멍을 막기 위해 Cap 옵션(Cap Bevel 등)이 켜져 있는지 확인합니다.",
+    "작업이 완료되면 Modifier 스택에서 우클릭하여 Collapse To로 편집을 확정합니다."
   ],
   "params": [
     {
@@ -47,28 +47,34 @@
   ],
   "examples": [
     {
-      "title": "빈 박스 만들기",
+      "title": "건축 외벽 만들기",
       "steps": [
-        "Box 생성 → Shell 적용",
-        "Thickness 10 입력, Inner 체크",
-        "Cap On으로 설정",
-        "Collapse To Editable Poly"
+        "Plane 오브젝트 생성 후 Shell 적용",
+        "Outer Amount에 두께값 입력",
+        "Cap 옵션을 켜서 단면을 밀폐형으로 유지"
       ]
     },
     {
-      "title": "파이프 두께 주기",
+      "title": "속이 빈 박스 제작",
       "steps": [
-        "Cylinder 생성 → Shell 적용",
-        "Thickness 5 입력, Outer 체크",
-        "Segments 4로 증가",
-        "Cap Off(양쪽 끝 열림)"
+        "Box 생성 후 Editable Poly로 변환 및 상단 폴리곤 삭제",
+        "Shell Modifier 적용",
+        "Inner Amount를 조절하여 내부 방향으로 두께 부여"
+      ]
+    },
+    {
+      "title": "파이프 및 실린더 두께 주기",
+      "steps": [
+        "Cylinder 생성 후 상하단 뚜껑 삭제",
+        "Shell Modifier 적용",
+        "Outer 또는 Inner 값 입력 및 Segments 조정"
       ]
     }
   ],
   "mistakes": [
-    "Inner를 켜지 않음 → 내부가 비어 있지 않음 → Inner 체크 후 재설정",
-    "Segments를 과도하게 높임 → 뷰포트가 느려짐 → 적절한 값(2~4)으로 조정",
-    "Cap을 끄고 끝을 닫지 않음 → 구멍이 남음 → Cap On으로 변경하거나 Boolean 사용"
+    "Inner/Outer 수치를 올렸으나 변화가 없음 → Amount 값이 0으로 설정되어 있음 → 적절한 두께값 입력",
+    "두께 영역의 모서리가 각지게 꺾임 → Segments 값이 부족함 → Segments를 2 이상으로 증가",
+    "셸 적용 후 면이 뒤집혀 보임 → 노말(Normal) 방향 문제 발생 → Edit Normals 또는 Flip 검토"
   ],
   "related": [
     "TurboSmooth",
@@ -96,5 +102,7 @@
     "Modify",
     "Modifier List",
     "Shell"
-  ]
+  ],
+  "improved_at": "2026-12-01T13:52:20.717864+00:00",
+  "improve_note": "실무에서 자주 쓰이는 3가지 예시로 재구성하고, 3ds Max 최신 버전의 Shell 파라미터 흐름에 맞게 단계와 실수를 자연스러운 한국어로 보완함."
 }

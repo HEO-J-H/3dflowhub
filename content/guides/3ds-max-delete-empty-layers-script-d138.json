@@ -6,16 +6,15 @@
   "title": "MAXScript — 빈 레이어 한 번에 지우기",
   "summary": "오브젝트가 하나도 없는 레이어를 MAXScript 한 줄로 정리합니다. 외부에서 받은 씬이나 여러 번 합친 씬에서 레이어가 수십 개씩 쌓일 때 유용합니다.",
   "when": [
-    "외부 에셋·키트배시를 여러 번 머지해 빈 레이어가 쌓였을 때",
-    "납품 전 씬을 깔끔하게 정리할 때",
-    "레이어 탐색기가 너무 길어 작업이 느려질 때"
+    "외부 에셋이나 킷배시 파일을 여러 번 머지(Merge)하여 빈 레이어가 쌓였을 때",
+    "Client 납품 전 씬 파일을 깔끔하게 정리할 때",
+    "Layer Explorer 목록이 불필요하게 길어져 작업 속도가 느려질 때"
   ],
   "steps": [
-    "Scripting > MAXScript Listener (F11)를 엽니다.",
-    "아래 두 줄을 붙여 넣고 실행합니다: LM = layerManager / for i = (LM.count-1) to 1 by -1 where (lay = LM.getLayer i).canDelete() do LM.deleteLayerByName lay.name",
-    "레이어는 뒤에서부터(번호 큰 것부터) 지워야 번호가 밀리지 않으므로 반복을 역순으로 돕니다.",
-    "canDelete()가 참인 레이어만 지우므로 오브젝트가 있거나 현재 레이어·기본 레이어(0)는 남습니다.",
-    "Layer Explorer에서 정리된 결과를 확인하고 씬을 저장합니다."
+    "상단 메뉴에서 Scripting > MAXScript Listener를 실행합니다 (Hotkey 없음, F11 키 사용 가능).",
+    "Listener 하단의 입력창에 다음 코드를 복사하여 붙여넣습니다: LM = layerManager; for i = (LM.count-1) to 1 by -1 where (lay = LM.getLayer i).canDelete() do LM.deleteLayerByName (lay.name)",
+    "엔터 키를 눌러 Script를 실행하여 비어 있는 레이어를 일괄 삭제합니다.",
+    "Layer Explorer에서 불필요한 레이어가 사라졌는지 확인한 후 씬을 저장합니다."
   ],
   "params": [
     {
@@ -37,23 +36,34 @@
   ],
   "examples": [
     {
-      "title": "머지 후 바로 정리",
+      "title": "외부 에셋 머지 후 즉시 정리",
       "steps": [
-        "File > Import > Merge로 에셋을 가져옵니다.",
-        "Listener에서 위 스크립트를 실행합니다."
+        "File > Import > Merge를 통해 외부 3D 모델링 에셋을 씬으로 가져옵니다.",
+        "불필요한 빈 레이어들이 Layer Explorer에 대거 생성된 것을 확인합니다.",
+        "MAXScript Listener를 열어 빈 레이어 삭제 Script를 실행하여 씬을 정돈합니다."
       ]
     },
     {
-      "title": "툴바 버튼으로 만들기",
+      "title": "툴바 단축 버튼 등록으로 작업 효율화",
       "steps": [
-        "스크립트를 선택해 메인 툴바로 끌어다 놓습니다.",
-        "버튼 한 번으로 정리합니다."
+        "MAXScript Listener 창에서 Script 구문을 드래그하여 Mouse로 선택합니다.",
+        "선택한 텍스트를 드래그하여 3ds Max 메인 툴바 영역에 놓으면 커스텀 버튼이 생성됩니다.",
+        "이후 복잡한 씬에서 버튼 클릭 한 번으로 빈 레이어를 즉시 정리합니다."
+      ]
+    },
+    {
+      "title": "납품 전 최종 씬 최적화",
+      "steps": [
+        "프로젝트 마감 전 불필요한 오브젝트를 모두 정리합니다.",
+        "오브젝트가 비어 있는 더미 레이어들을 MAXScript로 일괄 삭제합니다.",
+        "최종 씬 파일을 저장하여 다른 작업자에게 전달하거나 아카이브합니다."
       ]
     }
   ],
   "mistakes": [
-    "앞에서부터(0부터) 지우는 반복을 쓰면 번호가 밀려 일부가 남음 → 반드시 역순으로",
-    "하위 레이어(중첩)에 오브젝트가 있는 부모 레이어는 지워지지 않음 → 정상 동작"
+    "앞에서부터(0 또는 1부터) 순방향으로 레이어를 지우는 경우 → 인덱스 번호가 밀려 일부 레이어가 삭제되지 않고 남으므로 반드시 역순(by -1)으로 반복문을 작성해야 합니다.",
+    "삭제하려는 레이어가 현재 활성화(Current) 상태인 경우 → 맥스 규상 현재 레이어는 비어 있어도 삭제되지 않으므로, 0번 레이어 등을 기본값으로 바꾼 뒤 실행해야 합니다.",
+    "하위 중첩 레이어에 오브젝트가 포함된 부모 레이어를 지우려 할 때 → 하위 구조에 데이터가 존재하면 canDelete() 조건에 의해 삭제되지 않으므로 정상 동작입니다."
   ],
   "related": [
     "Layer Explorer",
@@ -82,5 +92,7 @@
   "menu_path": [
     "Scripting",
     "MAXScript Listener"
-  ]
+  ],
+  "improved_at": "2026-12-01T13:52:33.021705+00:00",
+  "improve_note": "MAXScript Listener 열기 단축키 설명 정정(F11은 메뉴가 아닌 기능 단축키임), 단계별 번호 명확화, 예시 3개 및 실무 실수 항목 보완"
 }
