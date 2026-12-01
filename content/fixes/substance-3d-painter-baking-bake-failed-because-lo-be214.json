@@ -1,0 +1,39 @@
+{
+  "id": "substance-3d-painter-baking-bake-failed-because-lo-be214",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Painter: [Baking] Bake failed because low-poly mesh has non-matching UV layout",
+  "title": "Painter: [Baking] Bake failed because low-poly mesh has non-matching UV layout 오",
+  "summary": "Substance 3D Painter에서 텍스처 Baking을 진행할 때, 로우 폴리곤 모델의 UV 레이아웃이 텍스처 전송 기준과 일치하지 않아 Baking이 중단되는 오류입니다. 주로 로우 폴리곤 모델을 수정했으나 Painter에 올바른 오브젝트나 최신 파일을 불러오지 않았을 때 발생합니다.",
+  "causes": [
+    "로우 폴리곤 모델에 수정을 가한 후, Substance 3D Painter에 최신 메시(FBX/OBJ)를 업데이트(Reload Mesh)하지 않은 경우",
+    "Baking 타겟으로 지정한 로우 폴리곤 메시가 다른 오브젝트이거나 잘못된 파일 경로를 참조하고 있는 경우",
+    "UV 시퀀스나 UDIM 타일 구성이 하이 폴리곤 및 Baking 설정과 일치하지 않는 경우"
+  ],
+  "steps": [
+    "Substance 3D Painter에서 Edit 메뉴로 이동합니다.",
+    "Project Settings를 클릭하여 현재 프로젝트 설정 창을 엽니다.",
+    "Mesh 파일 항목에서 올바른 최신 로우 폴리곤 3D 파일 경로가 지정되어 있는지 확인합니다.",
+    "또는 Viewport 왼쪽의 Texture Set Settings 패널에서 Bake Mesh Maps를 다시 엽니다.",
+    "High Definition Meshes 영역의 Mesh 슬롯에 올바른 로우 폴리곤과 하이 폴리곤 파일이 정확히 매칭되어 있는지 확인합니다.",
+    "필요한 경우 3D DCC(Blender, Maya 등)에서 UV 레이아웃을 수정한 최신 메시를 다시 내보낸 후 Painter에서 Edit > Reload Mesh를 실행합니다."
+  ],
+  "check": [
+    "Bake Mesh Maps 창에서 다시 Bake 버튼을 눌렀을 때 에러 메시지 없이 Baking이 정상적으로 진행되는지 확인합니다.",
+    "Viewport의 Normal 및 Ambient Occlusion 맵이 디스토션 없이 깔끔하게 표현되는지 확인합니다."
+  ],
+  "prevent": [
+    "로우 폴리곤 모델의 UV 편집이나 수정 작업이 완료된 후에는 반드시 FBX 또는 OBJ 파일을 덮어쓰기 Export 합니다.",
+    "Painter에서 메시 파일을 교체할 때는 항상 Edit > Reload Mesh 기능을 사용하여 최신 상태를 유지합니다."
+  ],
+  "keywords": [
+    "Substance Painter Baking 오류",
+    "non-matching UV layout",
+    "Painter mesh bake failed",
+    "로우 폴리곤 UV 오류",
+    "서브스탠스 페인터 Baking 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-01T00:39:40+00:00"
+}

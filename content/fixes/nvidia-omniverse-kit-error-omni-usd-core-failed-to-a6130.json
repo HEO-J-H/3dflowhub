@@ -1,0 +1,38 @@
+{
+  "id": "nvidia-omniverse-kit-error-omni-usd-core-failed-to-a6130",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Kit: [Error] [omni.usd.core] Failed to save layer because stage contains unsaved changes",
+  "title": "Kit: [Error] [omni.usd.core] Failed to save layer because stage contains unsaved",
+  "summary": "NVIDIA Omniverse에서 현재 USD 스테이지에 저장되지 않은 변경 사항이 남아 있어 레이어를 저장하려고 할 때 발생하는 오류입니다. 주로 수정된 레이어가 아직 디스크에 반영되지 않았거나 세션 레이어(Session Layer)에 변경 사항이 남아 있을 때 발생합니다.",
+  "causes": [
+    "수정된 USD 레이어(Sublayer)가 디스크에 저장되지 않은 상태에서 상위 스테이지를 저장하려고 할 때",
+    "세션 레이어(Session Layer)에 임시로 가해진 변경 사항이 있어 일반적인 파일 저장 경로와 충돌할 때",
+    "외부 파일 참조(Reference)나 페이로드(Payload) 관련 데이터가 수정되었으나 커밋되지 않았을 때"
+  ],
+  "steps": [
+    "Stage 패널에서 현재 작업 중인 USD 구조를 확인합니다.",
+    "Layer 패널(Layers)을 열고, 이름 옆에 수정 표시(*)가 있는 레이어가 있는지 확인합니다.",
+    "수정된 각 레이어(Sublayer)를 Mouse 우클릭하여 'Save Layer' 또는 'Save Layers'를 선택해 개별 저장합니다.",
+    "세션 레이어의 변경 사항이 원인인 경우, 해당 설정을 기본 레이어(Root Layer)로 병합하거나 명시적으로 저장합니다.",
+    "메뉴 바에서 File > Save를 눌러 전체 스테이지를 다시 저장합니다."
+  ],
+  "check": [
+    "콘솔창에 'Kit: [Error]' 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Layer 패널에서 모든 레이어의 저장 상태 표시(*)가 사라지고 정상적으로 저장되었는지 확인합니다."
+  ],
+  "prevent": [
+    "스테이지를 닫거나 종료하기 전에 레이어별 저장 상태(Layer Panel)를 수시로 확인하는 습관을 들입니다.",
+    "다중 사용자 협업(Live Session) 환경에서는 내보내기나 저장 전 다른 참여자와의 변경 사항 동기화 상태를 확인합니다."
+  ],
+  "keywords": [
+    "Omniverse 저장 오류",
+    "Failed to save layer",
+    "unsaved changes USD",
+    "Omniverse 레이어 저장",
+    "Stage save error"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-01T00:39:44+00:00"
+}
