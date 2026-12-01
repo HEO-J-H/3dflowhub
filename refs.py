@@ -129,7 +129,13 @@ def refill_topics(n: int = 16) -> list[str]:
     if len(pending_fixes()) >= REFILL_BELOW or not core.background_ok(2):
         return []
     have = [t[1] for t in all_fixes()]
-    prompt = ("List real, frequently searched error messages or symptoms 3D artists hit in these tools: "
+    try:  # 실제로 사이트에 들어온 검색어 중 오류·문제 관련 (Search Console) — 이미 찾는 사람이 있는 주제부터 (2026-12-01)
+        import gsc
+        hints = [q for q in gsc.top_queries(60) if re.search(r"error|fail|crash|오류|에러|안\s?됨|안\s?되|깨짐|멈춤|느림|not working|missing", q, re.I)][:15]
+    except Exception:  # noqa: BLE001
+        hints = []
+    prompt = (("Our visitors searched these (prefer topics matching them): " + json.dumps(hints, ensure_ascii=False) + "\n" if hints else "")
+              + "List real, frequently searched error messages or symptoms 3D artists hit in these tools: "
               + ", ".join(TOOLS) + ".\nAlready covered (do not repeat): " + json.dumps(have[-80:], ensure_ascii=False)
               + f"\nReturn JSON {{\"items\": [{{\"tool\": one of the tools, \"error\": the exact message text as shown "
                 f"(or the precise symptom in English), \"title_ko\": Korean page title with the message first}}]}} — {n} items, "

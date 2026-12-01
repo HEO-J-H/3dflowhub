@@ -9,14 +9,15 @@
   "when": [
     "기본 도형(Box, Cylinder 등)을 원하는 형태의 커스텀 모델로 변환할 때",
     "Extrude, Bevel, Connect 등을 활용해 디테일한 구조를 만들어낼 때",
-    "불필요한 면을 정리하거나 토폴로지를 수정해야 할 때"
+    "불필요한 면을 정리하거나 Topology를 수정해야 할 때"
   ],
   "steps": [
-    "1. 뷰포트에서 편집할 오브젝트를 선택합니다.",
+    "1. Viewport에서 편집할 오브젝트를 선택합니다.",
     "2. 우측 Command Panel에서 Modifier List를 엽니다.",
-    "3. 목록에서 Edit Poly 모디파이어를 찾아 적용합니다.",
-    "4. 스택(Stack)의 화살표를 열어 Vertex, Edge, Polygon 등의 Sub-Object 레벨을 선택합니다.",
-    "5. 뷰포트에서 요소를 선택하고 Move, Rotate, Scale 등의 툴로 편집합니다."
+    "3. 목록에서 Edit Poly Modifier를 찾아 적용합니다.",
+    "4. Modifier 스택의 'Edit Poly' 좌측 화살표를 눌러 Vertex, Edge, Polygon 등의 Sub-Object 레벨을 확장합니다.",
+    "5. 원하는 서브 오브젝트 레벨을 클릭하여 활성화합니다.",
+    "6. Viewport에서 요소를 선택하고 Move, Rotate, Scale 등의 변형 툴로 편집합니다."
   ],
   "params": [
     {
@@ -46,25 +47,34 @@
   ],
   "examples": [
     {
-      "title": "의자 다리 만들기",
+      "title": "간단한 테이블 상판 제작",
       "steps": [
-        "Box 오브젝트에 Edit Poly 모디파이어를 적용합니다.",
-        "Polygon 레벨에서 하단 면 4개를 선택하고 Extrude로 다리 길이를 뽑아냅니다.",
-        "Scale 툴로 다리 끝부분을 모아 형태를 다듬습니다."
+        "Box 오브젝트에 Edit Poly Modifier를 적용합니다.",
+        "Polygon 레벨에서 상단 면을 선택하고 Inset으로 안쪽 마진을 만듭니다.",
+        "Extrude를 사용하여 위로 돌출시켜 두께감 있는 상판을 완성합니다."
       ]
     },
     {
-      "title": "창문 틀 구멍 뚫기",
+      "title": "의자 다리 만들기",
       "steps": [
-        "평면(Plane)이나 박스 면에 Connect로 가로세로 엣지 루프를 추가합니다.",
-        "Polygon 레벨에서 구멍을 뚫을 위치의 면을 선택합니다.",
-        "Delete 키를 눌러 면을 제거하고 Border 레벨에서 Cap으로 구멍을 막거나 두께를 줍니다."
+        "Box 오브젝트에 Edit Poly Modifier를 적용합니다.",
+        "Polygon 레벨에서 하단 면 4개를 선택하고 Extrude로 다리 길이를 뽑아냅니다.",
+        "Scale 툴을 사용하여 다리 끝부분의 간격을 모아 형태를 다듬습니다."
+      ]
+    },
+    {
+      "title": "창문 틀 홈 파기",
+      "steps": [
+        "박스 형태의 오브젝트에 Edit Poly를 적용하고 Edge 레벨에서 Connect를 이용해 가로세로 엣지 루프를 추가합니다.",
+        "Polygon 레벨에서 홈을 낼 면을 선택합니다.",
+        "Extrude 파라미터의 음수(-) 값을 주어 안쪽으로 들어간 홈을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "Sub-Object 모드를 끄지 않고 다른 툴을 조작함 → 모디파이어 스택에서 최상위 Edit Poly 글자를 클릭해 해제",
-    "필요 없는 복잡한 면(N-Gon)이 생성됨 → Cut이나 Connect를 사용해 삼각/사각 폴리곤으로 재정렬"
+    "Sub-Object 모드가 켜진 상태에서 다른 오브젝트를 선택하려 함 → Modifier 스택의 최상위 Edit Poly 글자를 클릭하여 서브 오브젝트 모드를 해제한 후 선택",
+    "필요 없는 복잡한 N-Gon(다각형) 면이 생성됨 → Cut이나 Connect 툴을 사용해 사각형(Quad) 중심의 Topology로 재정렬",
+    "Target Weld 사용 시 Vertex가 정확히 붙지 않음 → Weld 임계값(Threshold) 거리를 확인하거나 두 Vertex가 서로 충분히 가까이 있는지 확인"
   ],
   "related": [
     "Editable Poly",
@@ -92,5 +102,7 @@
     "Command Panel",
     "Modifier List",
     "Edit Poly"
-  ]
+  ],
+  "improved_at": "2026-12-01T13:47:21.235449+00:00",
+  "improve_note": "스텝을 정확한 6단계로 세분화하고, 서브 오브젝트 활성화 과정을 명확히 수정하였으며, 실무 예시 3가지와 실수 및 해결법 3가지를 보완함"
 }

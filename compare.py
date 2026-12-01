@@ -8,6 +8,9 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
+import json
+import re
+
 import core
 
 DIR = core.ROOT / "content" / "compare"
@@ -47,9 +50,41 @@ def load_all() -> list[dict]:
     return [x for x in (core._load_json(f, None) for f in sorted(DIR.glob("*.json"))) if isinstance(x, dict)]
 
 
+EXTRA_PATH = core.ROOT / "memory" / "compare_topics.json"  # AI 가 보충한 비교 주제 (TOPICS 가 다 끝나면)
+
+
 def pending() -> list[tuple]:
     have = {x["id"] for x in load_all() if not x.get("qa_redo")}  # QA 가 6점 미만이면 다시 만들기
-    return [t for t in TOPICS if t[0] not in have]
+    extra = [tuple(t[:3]) + (list(t[3]) if len(t) > 3 else [],) for t in core._load_json(EXTRA_PATH, [])]
+    return [t for t in TOPICS + extra if t[0] not in have]
+
+
+def refill(n: int = 6) -> list[str]:
+    """비교 주제가 바닥나면 실무에서 자주 비교하는 작업을 새로 고름 (AI 1회, 2026-12-01 남는 AI 여력 활용)."""
+    if pending() or not core.background_ok(3):
+        return []
+    have = [x["title"] for x in load_all()] + [t[1] for t in core._load_json(EXTRA_PATH, [])]
+    out = core._parse_json(core.llm(
+        "Suggest practical 3D workflow tasks that artists compare across tools (Blender, 3ds Max, Maya, Houdini, Unreal, "
+        "Unity, Substance, ZBrush, Cinema 4D). Already covered: " + json.dumps(have, ensure_ascii=False)
+        + f"\nReturn JSON {{\"items\": [{{\"slug\": short-english-slug, \"title_ko\": Korean title, \"task\": English task description, "
+          f"\"extra_tools\": [optional extra tools]}}]}} — {n} items, concrete tasks (e.g. hair grooming, baking normal maps).",
+        system="You are a senior 3D pipeline TD.", max_tokens=900, json_mode=True)) or {}
+    cur = core._load_json(EXTRA_PATH, [])
+    ids = {t[0] for t in TOPICS} | {t[0] for t in cur} | {x["id"] for x in load_all()}
+    added = []
+    for it in out.get("items") or []:
+        if not isinstance(it, dict):
+            continue
+        sl = re.sub(r"[^a-z0-9-]", "", str(it.get("slug", "")).lower())[:40]
+        if not sl or sl in ids or not it.get("title_ko") or not it.get("task"):
+            continue
+        ids.add(sl)
+        cur.append([sl, str(it["title_ko"])[:60], str(it["task"])[:200], [str(x) for x in (it.get("extra_tools") or [])][:3]])
+        added.append(str(it["title_ko"]))
+    if added:
+        core._save_json(EXTRA_PATH, cur)
+    return added
 
 
 def make(slug: str, title: str, task: str, extra: list[str]) -> dict | None:
@@ -98,6 +133,10 @@ def write(max_new: int = 2) -> list[str]:
     import scorecard  # 하루 상한은 품질 성적표가 스스로 조절 (기본 DAILY_MAX)
     left = scorecard.knob("compare_daily") - sum(1 for x in load_all() if x.get("at", "").startswith(today))
     done = []
+    try:
+        refill()
+    except Exception as e:  # noqa: BLE001
+        core.log.info("비교 주제 보충 실패: %s", e)
     for t in pending()[:max(0, min(max_new, left))]:
         try:
             x = make(*t)

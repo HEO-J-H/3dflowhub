@@ -1039,6 +1039,16 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
             log.warning("심화 매뉴얼 생성 실패: %s", e)
         strategy["manual_at"] = _now()
         core._save_json(core.STRATEGY_PATH, strategy)
+    if force or _due(strategy, "improve_at", 90 * 60):  # 기존 기초 가이드 보강: 1.5시간마다 4개 (남는 AI 여력, 하루 약 60회)
+        try:
+            import guides as _g
+            made = _g.improve(4)
+            if made:
+                strategy["history"] = (strategy.get("history", []) + [{"at": _now(), "improved": made}])[-30:]
+        except Exception as e:
+            log.warning("가이드 보강 실패: %s", e)
+        strategy["improve_at"] = _now()
+        core._save_json(core.STRATEGY_PATH, strategy)
     if force or _due(strategy, "compare_at", 3 * 3600):  # 주제별 툴 비교: 3시간마다 조금씩 (하루 상한)
         try:
             import compare

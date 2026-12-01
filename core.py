@@ -772,11 +772,11 @@ def _record_purpose(day: str) -> None:
     """AI 를 부른 곳(모듈.함수)을 하루 단위로 셈 — '오늘 266회 썼는데 결과물 2개' 같은 낭비를 찾기 위해 (2026-11-24)."""
     import inspect
     who = "?"
-    for fr in inspect.stack()[2:12]:
+    for fr in inspect.stack()[2:30]:  # 깊게 — core 안에서 여러 단계 거쳐 부르는 경우 '?' 로 남던 것 (11/30 44회)
         mod = Path(fr.filename).stem
         if mod.startswith(("test_", "conftest")):  # 테스트 실행은 실제 사용이 아님 — 기록하지 않음
             return
-        if mod != "core":
+        if mod not in ("core", "threading", "thread", "__init__", "<string>", "runpy"):
             who = f"{mod}.{fr.function}"
             break
     data = {d: v for d, v in _load_json(LLM_PURPOSE_PATH, {}).items() if d >= day[:8] + "01"}

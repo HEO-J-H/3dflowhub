@@ -65,9 +65,14 @@ def draft_for(g: dict) -> dict:
         body.append("<p><b>이럴 때 씁니다</b><br>" + "<br>".join("· " + html.escape(w) for w in g["when"][:3]) + "</p>")
     if steps:
         body.append("<p><b>따라 하기 (핵심 3단계)</b><br>" + "<br>".join(f"{i}. {html.escape(s)}" for i, s in enumerate(steps, 1)) + "</p>")
+    tip = next((m for m in g.get("mistakes") or [] if "→" in m), "")
+    if tip:  # 실무 팁 한 줄 — 자주 하는 실수와 해결
+        a, b = [x.strip() for x in tip.split("→", 1)]
+        body.append(f"<p><b>💡 실무 팁</b><br>{html.escape(a)} → {html.escape(b)}</p>")
     vid = (g.get("videos") or [None])[0]
     body.append(f'<p>옵션 전체 설명·응용 예제{"·영상" if vid else ""}·자주 하는 실수는 여기 정리해 두었어요.<br>'
                 f'<a href="{url}">{html.escape(head)} 가이드 전체 보기</a></p>')
+    body.append(f"<p>여러분은 {html.escape(head)} 어떤 작업에 주로 쓰세요? 막혔던 경험이나 나만의 팁을 댓글로 나눠 주세요 🙂</p>")
     body.append("<p style=\"color:#888\">3dflowhub — 3D 툴 기초부터 최신 소식까지 한국어로 정리하는 곳 (https://3dflowhub.kr)</p>")
     return {"id": g["id"], "subject": subject[:100], "content": "".join(body), "url": url}
 

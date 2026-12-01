@@ -12,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
 import requests
@@ -526,4 +526,72 @@ def backfill_visuals(force: bool = False) -> int:
         g["menu_path"] = menu_path(g.get("steps", []), g.get("name", ""))
         core._save_json(f, g)
         done += 1
+    return done
+
+
+
+def improve_order() -> list[dict]:
+    """보강 순서: 실제로 본 가이드(조회수) → 검색 노출된 가이드 → 오래된 것. 이미 보강한 것은 30일 뒤 다시."""
+    perf = core._load_json(core.ROOT / "memory" / "performance.json", {})
+    views = ((perf.get("pages") or {}).get("learn") or {})
+    sc = core._load_json(core.ROOT / "memory" / "search_console.json", {})
+    seen = {str(r.get("key", "")) for r in sc.get("pages") or []}
+    cut = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+    gs = [g for g in load_all() if (g.get("improved_at") or "") < cut]
+
+    def score(g):
+        v = int((views.get(g["id"]) or {}).get("views", 0)) if isinstance(views.get(g["id"]), dict) else 0
+        return (-v, not any(g["id"] in u for u in seen), g.get("at", ""))
+    return sorted(gs, key=score)
+
+
+def improve(max_n: int = 4) -> list[str]:
+    """이미 있는 가이드를 더 좋게 (애드센스 '가치 낮은 콘텐츠' 대응 — 새로 만들기보다 보강, 2026-12-01).
+    예시·자주 하는 실수(→ 검색 결과 FAQ)·쓰는 때를 채우고, 단계에 틀린 메뉴 이름이 있으면 고침. 바뀐 칸만 덮어씀."""
+    if not core.background_ok(max_n + 2):
+        return []
+    done = []
+    for g in improve_order()[:max_n]:
+        doc = _doc_text(g.get("doc", {}).get("url") if isinstance(g.get("doc"), dict) else None)
+        prompt = (
+            f"Improve this Korean 3D tool guide for {g['tool']} — {g['name']}. Keep facts conservative; "
+            + (f"official documentation (ground truth):\n{doc[:5000]}\n" if doc else "only well-established facts.\n")
+            + "Current guide JSON:\n" + json.dumps({k: g.get(k) for k in ("title", "summary", "when", "steps", "params",
+                                                                            "examples", "mistakes")}, ensure_ascii=False)
+            + "\nReturn JSON with only these keys, improved in natural Korean (keep English UI names):\n"
+              ' "steps": 4-7 steps — fix any wrong menu path or shortcut,\n'
+              ' "examples": exactly 3 {"title","steps": 2-4 strings} concrete practical use cases,\n'
+              ' "mistakes": 3-4 strings "common mistake → how to fix",\n'
+              ' "when": 3 strings,\n'
+              ' "checked": short Korean note of what you corrected (or "확인함 — 수정 없음")')
+        try:
+            out = core._parse_json(core.llm(prompt, system="You are a meticulous senior 3D instructor and editor.",
+                                            max_tokens=1600, json_mode=True))
+        except core.LLMBudgetExceeded:
+            break
+        except Exception as e:  # noqa: BLE001
+            core.log.info("가이드 보강 실패 %s: %s", g["id"], e)
+            continue
+        if not isinstance(out, dict):
+            continue
+        fx = core.fix_terms
+        new = dict(g)
+        st = [fx(_text(x)) for x in (out.get("steps") or []) if x]
+        if 4 <= len(st) <= 8:
+            new["steps"] = st
+        ex = [{"title": fx(str(x.get("title", ""))), "steps": [fx(str(t)) for t in (x.get("steps") or [])][:5]}
+              for x in (out.get("examples") or []) if isinstance(x, dict) and x.get("title")]
+        if len(ex) >= len(g.get("examples") or []):
+            new["examples"] = ex[:3]
+        mi = [fx(_text(x)) for x in (out.get("mistakes") or []) if x and "→" in _text(x)]
+        if len(mi) >= len(g.get("mistakes") or []):
+            new["mistakes"] = mi[:4]
+        wh = [fx(_text(x)) for x in (out.get("when") or []) if x]
+        if len(wh) >= 2:
+            new["when"] = wh[:4]
+        new["improved_at"] = datetime.now(timezone.utc).isoformat()
+        new["improve_note"] = str(out.get("checked", ""))[:200]
+        if passes_quality(new):
+            core._save_json(GUIDE_DIR / f"{g['id']}.json", new)
+            done.append(g["title"])
     return done
