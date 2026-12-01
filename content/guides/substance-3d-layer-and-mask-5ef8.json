@@ -7,16 +7,16 @@
   "title": "Substance 3D Painter 레이어 및 마스크 기초 가이드",
   "summary": "Substance 3D의 Layer와 Mask는 Photoshop의 레이어 시스템처럼 텍스처를 비파괴적으로 쌓고 마스크로 영역을 조절하는 핵심 기능입니다.",
   "when": [
-    "베이스 재질 위에 먼지, 스크래치, 녹 등의 디테일을 추가할 때",
-    "브러시나 스마트 마스크로 특정 부분만 색상이나 재질을 가리거나 드러낼 때",
-    "수정이 필요할 때 원본을 손상시키지 않고 언제든 레이어와 마스크를 수정할 때"
+    "Base 재질 위에 먼지, 스크래치, 녹 등의 세부 디테일을 추가할 때",
+    "브러시나 Smart Mask를 사용하여 특정 부분만 재질을 가리거나 드러낼 때",
+    "수정이 필요할 때 원본을 손상시키지 않고 언제든 레이어와 Mask를 수정할 때"
   ],
   "steps": [
-    "Layers 패널 하단의 더하기(+) 아이콘을 클릭하여 새 Fill Layer 또는 Paint Layer를 만듭니다.",
-    "만든 레이어의 Properties 패널에서 Base Color, Roughness 등의 채널을 설정합니다.",
-    "레이어를 우클릭하고 Add Mask를 선택하여 Add Black Mask 또는 Add White Mask를 추가합니다.",
-    "Mask를 선택한 상태에서 Toolbar의 Brush 툴을 선택하고 Viewport에서 그려서 영역을 조절합니다.",
-    "필요시 레이어 우클릭 후 Add Generator를 선택해 Smart Mask를 적용하여 자연스러운 웨어하우스를 표현합니다."
+    "Layers 패널 하단의 'Add fill layer' 또는 'Add paint layer' 아이콘을 클릭하여 새 레이어를 만듭니다.",
+    "생성된 레이어의 Properties 패널에서 Base Color, Roughness, Metalness 등의 채널을 설정합니다.",
+    "레이어를 우클릭하고 'Add mask'를 선택한 뒤 'Add black mask' 또는 'Add white mask'를 추가합니다.",
+    "Mask 썸네일을 선택한 상태에서 툴바의 Brush 툴을 선택하고 Viewport에서 직접 그려 영역을 조절합니다.",
+    "필요시 레이어 우클릭 후 'Add generator'를 선택하여 Smart 마스크나 웨어 효과를 적용합니다."
   ],
   "params": [
     {
@@ -48,24 +48,32 @@
     {
       "title": "금속 모서리 까진 표현 (Edge Wear)",
       "steps": [
-        "Fill Layer로 금속 재질을 아래에 깔아둡니다.",
-        "그 위에 페인트 또는 칠해질 페인트 레이어를 올리고 Add Black Mask를 추가합니다.",
-        "마스크를 우클릭하여 Add Generator를 선택한 뒤 Mesh_Edges generator를 적용합니다."
+        "Fill Layer를 사용하여 기본 금속 재질을 아래에 배치합니다.",
+        "그 위에 도색된 표면 색상의 Fill Layer를 올리고 우클릭하여 'Add black mask'를 추가합니다.",
+        "블랙 Mask를 우클릭한 뒤 'Add generator'를 선택하고 'metal_edge_wear' 제너레이터를 적용합니다."
       ]
     },
     {
       "title": "표면 먼지 쌓인 표현",
       "steps": [
-        "먼지 색상의 Fill Layer를 가장 위에 올립니다.",
-        "Add Black Mask를 추가한 후 Add Generator에서 Dirt를 선택합니다.",
-        "Properties에서 Level 값을 조절해 먼지의 양을 늘리거나 줄입니다."
+        "먼지 색상과 거칠기를 가진 Fill Layer를 레이어 스택 가장 위에 올립니다.",
+        "레이어에 'Add black mask'를 추가한 후 우클릭하여 'Add generator'를 선택합니다.",
+        "제너레이터 속성에서 'dirt'를 선택하고 Level 값을 조절해 먼지의 양을 조절합니다."
+      ]
+    },
+    {
+      "title": "특정 부위 스크래치 수작업 표현",
+      "steps": [
+        "스크래치 표현을 위한 밝은 색상의 Paint Layer를 생성합니다.",
+        "레이어에 'Add black mask'를 추가하여 전체 효과를 숨깁니다.",
+        "Mask를 선택한 채 하드한 브러시 Preset을 골라 모델 표면에 직접 스크래치를 그려 넣습니다."
       ]
     }
   ],
   "mistakes": [
-    "마스크를 선택하지 않고 레이어 채널을 칠함 → Layers 패널에서 마스크 썸네일(회색 박스)을 클릭했는지 확인",
-    "Black Mask인데 흰색으로 칠해도 변화가 없음 → 브러시의 Grayscale 값이 흰색(1.0)인지 확인",
-    "Generator가 작동하지 않음 → Texture Set Settings에서 Mesh Maps(Normal, Ambient Occlusion 등)가 베이크 되었는지 확인"
+    "Mask가 아닌 레이어 채널을 직접 칠함 → Layers 패널에서 회색 테두리의 Mask 썸네일을 클릭하여 선택했는지 확인합니다.",
+    "Black Mask에 흰색 브러시로 칠했는데도 아무 반응이 없음 → 브러시 속성의 Grayscale 값이 흰색(1.0)으로 설정되어 있는지 확인합니다.",
+    "Generator나 Smart Mask가 작동하지 않고 효과가 비어 있음 → Texture Set Settings에서 Normal, AO 등의 필수 메시 맵이 정상적으로 Bake되었는지 확인합니다."
   ],
   "related": [
     "Smart Mask",
@@ -93,5 +101,7 @@
     "Fill Layer",
     "Paint Layer"
   ],
-  "at": "2026-10-22T14:56:00.258143+00:00"
+  "at": "2026-10-22T14:56:00.258143+00:00",
+  "improved_at": "2026-12-01T20:23:19.903230+00:00",
+  "improve_note": "실제 Substance 3D Painter의 UI 명칭(Fill layer, Paint layer, Add black mask 등)에 맞춰 단계를 정교화하고, 활용 예시 3가지를 구체적인 3단계 구조로 보완함."
 }

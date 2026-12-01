@@ -12,11 +12,9 @@
     "스켈레탈 애니메이션이 포함된 캐릭터 데이터를 익스포트할 때"
   ],
   "steps": [
-    "메뉴에서 File → Export → Export Selected를 선택합니다.",
-    "파일 형식(Save as type)을 Autodesk FBX (*.FBX)로 지정합니다.",
-    "파일 이름을 입력하고 Save 버튼을 눌러 FBX Export 설정 창을 엽니다.",
-    "Geometry 탭에서 Smooth Groups와 Tangents and Binormals 옵션을 체크합니다.",
-    "Animation 탭에서 필요에 따라 Bake Animation을 켭니다.",
+    "메뉴에서 File > Export > Export Selected를 선택합니다.",
+    "파일 형식(Save as type)을 Autodesk FBX (*.FBX)로 지정하고 저장 경로를 설정합니다.",
+    "FBX Export 설정 창이 나타나면 Geometry, Animation 등 필요한 탭 옵션을 확인합니다.",
     "OK 버튼을 눌러 FBX 파일을 최종 생성합니다."
   ],
   "params": [
@@ -50,7 +48,7 @@
       "title": "Unreal Engine으로 정적 메쉬(Static Mesh) Export",
       "steps": [
         "오브젝트의 Transform(Scale, Rotation)을 Reset XForm으로 초기화합니다.",
-        "File → Export Selected를 통해 FBX 포맷을 선택합니다.",
+        "File > Export Selected를 통해 FBX 포맷을 선택합니다.",
         "Geometry 항목에서 Smooth Groups와 Tangents and Binormals를 켭니다.",
         "애니메이션 체크를 해제한 뒤 Export를 진행합니다."
       ]
@@ -58,38 +56,26 @@
     {
       "title": "캐릭터 애니메이션 데이터 FBX 익스포트",
       "steps": [
-        "리깅된 캐릭터와 바이페드(Biped) 또는본(Bone)을 함께 선택합니다.",
-        "Export Selected로 FBX 창을 엽니다.",
+        "리깅된 캐릭터와 바이페드(Biped) 또는 본(Bone)을 함께 선택합니다.",
+        "File > Export Selected로 FBX 창을 엽니다.",
         "Animation 항목을 체크하고 Bake Animation을 활성화합니다.",
         "프레임 범위를 확인한 후 익스포트합니다."
       ]
     },
     {
-      "title": "Cloth 시뮬레이션 애니메이션 FBX/glTF 익스포트",
+      "title": "Cloth 시뮬레이션 애니메이션 FBX 익스포트",
       "steps": [
-        "Cloth 모디파이어 시뮬레이션 결과를 타임라인 키프레임이나 지오메트리 캐시(Alembic/Point Cache)로 변환합니다.",
-        "모디파이어 스택을 정리하고 베이킹을 거쳐 정점 애니메이션 데이터로 전환합니다.",
-        "File → Export Selected를 통해 FBX 포맷을 선택하고 베이크된 애니메이션 설정을 포함하여 내보냅니다."
+        "Cloth Modifier 시뮬레이션 결과를 지오메트리 캐시(Point Cache 또는 Alembic)로 변환합니다.",
+        "Modifier 스택을 정리하고 정점 애니메이션 데이터로 전환합니다.",
+        "File > Export Selected를 통해 FBX 포맷을 선택하고 베이크된 애니메이션 설정을 포함하여 내보냅니다."
       ]
     }
   ],
   "mistakes": [
-    {
-      "cause": "스케일이 왜곡됨",
-      "solution": "Reset XForm을 실행하지 않고 내보내서 발생한 문제이며, Utilities 탭에서 Reset Selected 후 폴리합본을 다시 진행합니다."
-    },
-    {
-      "cause": "텍스처 경로가 깨짐",
-      "solution": "Embed Media 옵션을 끄고 텍스처 폴더를 공유하지 않아 발생하며, Embed Media를 체크하거나 상대 경로를 맞춥니다."
-    },
-    {
-      "cause": "모델이 눕거나 뒤집혀서 들어옴",
-      "solution": "Up Axis 설정이 타겟 엔진과 일치하지 않아서 발생하며, Z-up 또는 Y-up 축을 확인하고 다시 내보냅니다."
-    },
-    {
-      "cause": "Cloth 애니메이션이 외부 엔진에서 움직이지 않거나 깨짐",
-      "solution": "Cloth 모디파이어의 단순 키프레임 생성만으로는 FBX/glTF 표준 구조에서 인식되지 않으므로, 지오메트리 캐시나 베이킹 과정을 거쳐 정점 애니메이션 형태로 변환 후 내보냅니다."
-    }
+    "스케일이 왜곡됨 → Reset XForm을 실행하지 않고 내보내서 발생한 문제이며, Utilities 탭에서 Reset Selected 후 폴리합본을 다시 진행합니다.",
+    "텍스처 경로가 깨짐 → Embed Media 옵션을 끄고 텍스처 폴더를 공유하지 않아 발생하며, Embed Media를 체크하거나 상대 경로를 맞춥니다.",
+    "모델이 눕거나 뒤집혀서 들어옴 → Up Axis 설정이 타겟 엔진과 일치하지 않아서 발생하며, Z-up 또는 Y-up 축을 확인하고 다시 내보냅니다.",
+    "Cloth 애니메이션이 외부 엔진에서 움직이지 않거나 깨짐 → Cloth 모디파이어의 단순 키프레임 생성만으로는 FBX/glTF 표준 구조에서 인식되지 않으므로, 지오메트리 캐시나 베이킹 과정을 거쳐 정점 애니메이션 형태로 변환 후 내보냅니다."
   ],
   "related": [
     "Reset XForm",
@@ -135,5 +121,7 @@
         "p:2026-10-27-76bbf79df1a4891b"
       ]
     }
-  ]
+  ],
+  "improved_at": "2026-12-01T20:23:32.430452+00:00",
+  "improve_note": "Export 단계의 메뉴 경로를 올바른 표준 형식(File > Export > Export Selected)으로 정리하고, 각 항목의 제약 조건에 맞게 수정을 완료했습니다."
 }
