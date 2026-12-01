@@ -8,15 +8,15 @@
   "summary": "Substance Painter의 레이어와 마스크는 Photoshop의 비파괴 작업 방식처럼 텍스처를 층층이 쌓고 원하는 부분만 골라 칠하는 핵심 기능입니다. 복잡한 표면 표현과 수정 작업을 자유롭게 만들어 줍니다.",
   "when": [
     "금속 표면의 스크래치, 먼지, 녹 등 세부적인 디테일을 레이어별로 분리해서 칠할 때",
-    "특정 영역이나 모서리(Edge)에만 스마트 마스크를 적용하여 자연스러운 웨어(Wear) 효과를 낼 때",
+    "특정 영역이나 모서리(Edge)에만 Smart Mask를 적용하여 자연스러운 웨어(Wear) 효과를 낼 때",
     "전체 텍스처를 손상시키지 않고 언제든지 색상이나 질감 파라미터를 수정하고 싶을 때"
   ],
   "steps": [
-    "Layers 패널 하단의 더하기 아이콘(Add Fill Layer 또는 Add Paint Layer)을 클릭하여 새 레이어를 만듭니다.",
+    "Layers 패널 하단의 'Add Fill Layer' 또는 'Add Paint Layer' 아이콘을 클릭하여 새 레이어를 만듭니다.",
     "Properties 패널에서 Base Color, Roughness, Metallic 등의 채널을 켜거나 끄고 원하는 색상이나 머티리얼을 설정합니다.",
-    "적용할 레이어를 우클릭하고 Add Mask with Color Selection 또는 Add Black Mask를 선택합니다.",
-    "Black Mask를 선택한 경우, 툴바에서 Brush 툴을 고르고 Properties - Brush에서 자국을 남길 색상(White)과 검은색(Black)을 조절하며 뷰포트나 UV에서 마스크를 칠합니다.",
-    "더 정교한 표현을 위해 레이어를 우클릭하여 Add Generator를 추가하고 Dirt나 Edge Dust 같은 시스템을 연결합니다."
+    "적용할 레이어를 우클릭하고 'Add Black Mask' 또는 'Add White Mask'를 선택하여 Mask를 생성합니다.",
+    "Mask 썸네일이 선택된 상태에서 Brush 툴을 고르고, 속성에서 Grayscale(회색조) 값을 조절하며 뷰포트나 UV 상에서 Mask를 직접 칠합니다.",
+    "더 정교한 표현을 위해 레이어를 우클릭하여 'Add Generator'를 추가하고 Dirt나 Edge 등 메시 맵 기반 시스템을 연결합니다."
   ],
   "params": [
     {
@@ -60,17 +60,25 @@
     {
       "title": "철제 박스 모서리 녹 표현",
       "steps": [
-        "Fill Layer를 만들고 갈색 계열의 녹 색상과 높은 Roughness 값을 설정합니다.",
-        "레이어를 우클릭하여 Add Mask with Selection을 선택하고 박스 전체를 마스크 처리합니다.",
-        "레이어에 우클릭하여 Add Generator를 추가하고 Edge 옵션을 선택하여 모서리에만 녹이 슬도록 합니다."
+        "갈색 계열의 색상과 높은 Roughness 값을 가진 Fill Layer를 생성합니다.",
+        "레이어를 우클릭하여 'Add Black Mask'를 추가합니다.",
+        "Mask를 우클릭하고 'Add Generator'를 선택한 뒤, Generator 슬롯에서 Edge 또는 Metal Edge Wear를 선택하여 모서리에만 녹이 슬도록 합니다."
       ]
     },
     {
       "title": "페인트 까짐 효과",
       "steps": [
         "상단에 칠해질 페인트 색상의 Fill Layer를 만듭니다.",
-        "Add Black Mask를 추가하여 효과를 숨깁니다.",
-        "마스크를 우클릭하고 Add Fill을 선택한 뒤, Grayscale 슬롯에 Grunge 맵을 넣고 레벨을 조절해 페인트가 불규칙하게 벗겨진 표현을 만듭니다."
+        "Add Black Mask를 추가하여 효과를 전체적으로 숨깁니다.",
+        "Mask를 우클릭하고 'Add Fill'을 선택한 뒤, Grayscale 슬롯에 Grunge 맵을 넣고 레벨을 조절해 페인트가 불규칙하게 벗겨진 표현을 만듭니다."
+      ]
+    },
+    {
+      "title": "브러시를 이용한 수동 스크래치 추가",
+      "steps": [
+        "상처 색상과 질감을 가진 Paint Layer를 생성합니다.",
+        "Add Black Mask를 추가합니다.",
+        "브러시 툴을 선택하고 흰색으로 설정하여 모델의 모서리나 충격이 가해질 만한 곳에 직접 스크래치를 그려 넣습니다."
       ]
     }
   ],
@@ -163,5 +171,7 @@
         "p:2026-11-06-48bb133c61a72352"
       ]
     }
-  ]
+  ],
+  "improved_at": "2026-12-01T17:04:44.275679+00:00",
+  "improve_note": "스텝 단계의 메뉴 명칭 및 마스크 썸네일 선택 기준을 보완하고, 예시 항목을 정확히 3개로 맞추며 실수 항목을 자연스럽게 정돈함."
 }

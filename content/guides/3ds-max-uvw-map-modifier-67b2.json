@@ -7,16 +7,17 @@
   "title": "UVW Map — 기본 UV 매핑",
   "summary": "UVW Map modifier는 객체에 UV 좌표를 자동으로 생성·변형해 텍스처 매핑을 빠르게 설정합니다.",
   "when": [
-    "복잡한 모델에 기본 UV를 빠르게 만들 때",
-    "텍스처 타일링·스케일을 객체 단위로 조정하고 싶을 때",
-    "다른 UVW modifier와 결합해 복합적인 UV 변형을 만들 때"
+    "단일 객체나 단순한 형태의 오브젝트에 기본 UV를 빠르게 적용할 때",
+    "텍스처의 타일링(반복)과 스케일을 객체 단위로 직관적으로 조정하고 싶을 때",
+    "Unwrap UVW 작업 전, 기본적인 투영 좌표(Projection)를 잡고 싶을 때"
   ],
   "steps": [
-    "객체 선택 → Modifier List → UVW Map 선택",
-    "Mapping Type을 원하는 방식(Planar, Cylindrical, Spherical 등)으로 설정",
-    "Length/Width/Height 혹은 U Tiling·V Tiling 값을 조정해 스케일 맞춤",
-    "Angle 파라미터로 회전 보정 (필요 시)",
-    "필요하면 UVW XForm 등 후속 modifier를 추가하고 스택을 정리"
+    "Viewport에서 매핑을 적용할 객체를 선택합니다.",
+    "Modify 패널의 Modifier List에서 'UVW Map' modifier를 적용합니다.",
+    "Mapping 영역에서 옥켸테의 형태에 맞는 방식(Planar, Cylindrical, Spherical, Box 등)을 선택합니다.",
+    "Gizmo 하위 모드로 진입(Sub-object)하거나 Length, Width, Height, Tiling 파라미터를 조절하여 텍스처의 크기와 비율을 맞춥니다.",
+    "필요에 따라 Alignment(Fit, Center 등) 버튼을 눌러 객체 크기에 맞게 자동으로 정렬합니다.",
+    "작업이 완료되면 상위 객체나 다른 modifier를 선택하여 스택을 유지합니다."
   ],
   "params": [
     {
@@ -46,25 +47,34 @@
   ],
   "examples": [
     {
-      "title": "텍스처 타일링 적용",
+      "title": "벽면에 벽돌 텍스처 타일링 적용",
       "steps": [
-        "객체에 UVW Map 추가 → Mapping Type을 Planar로",
-        "U Tiling·V Tiling을 4로 설정 → 타일링된 텍스처 확인"
+        "벽 객체 선택 후 Modifier List에서 UVW Map 추가",
+        "Mapping Type을 Planar로 설정",
+        "U Tiling과 V Tiling 값을 각각 4로 높여 벽돌 패턴을 촘촘하게 반복"
       ]
     },
     {
-      "title": "원통형 파이프에 UV 입히기",
+      "title": "원통형 기둥에 나무결 텍스처 입히기",
       "steps": [
-        "파이프 선택 → UVW Map → Mapping Type을 Cylindrical로",
-        "Length을 파이프 길이에 맞게 조정",
-        "Angle을 90° 회전시켜 텍스처 정렬"
+        "기둥 객체 선택 후 UVW Map 추가",
+        "Mapping Type을 Cylindrical(원통형)로 설정",
+        "Fit 버튼을 눌러 기둥 크기에 맞게 Gizmo 자동 조절"
+      ]
+    },
+    {
+      "title": "상자(Box) 형태의 가구에 텍스처 매핑",
+      "steps": [
+        "가구 객체 선택 후 UVW Map 추가",
+        "Mapping Type을 Box로 설정하여 6면 모두 자연스럽게 투영",
+        "Length, Width, Height를 조절하여 텍스처가 늘어나지 않도록 비율 맞춤"
       ]
     }
   ],
   "mistakes": [
-    "UV가 뒤집힘 → Modifier Stack에서 UVW Map 위에 Flip UV modifier 추가",
-    "스케일이 비정상 → Length/Width 값을 재조정하거나 Reset Transform 적용",
-    "다른 UV 채널에 적용했음에도 보이지 않음 → UVW Channel List에서 올바른 채널 선택"
+    "텍스처가 늘어나거나 찌그러짐 → Fit 버튼을 누르거나 Length/Width 값을 객체 비율에 맞게 재조정",
+    "텍스처가 한쪽 방향으로만 반복됨 → Tiling 값이 너무 낮거나 높지 않은지 확인 후 U/V Tiling 값 재설정",
+    "기즈모(Gizmo)가 오브젝트와 따로 노거나 엉뚱한 위치에 있음 → Modifier Stack에서 Sub-object인 Gizmo 모드가 켜져 있는지 확인하고 필요 시 Center/Reset 버튼 클릭"
   ],
   "related": [
     "Unwrap UVW",
@@ -91,5 +101,7 @@
   "menu_path": [
     "Modifier List",
     "UVW Map"
-  ]
+  ],
+  "improved_at": "2026-12-01T17:04:53.802081+00:00",
+  "improve_note": "실무에서 주로 사용하는 표준 순서로 단계를 보완하고, Gizmo 조작 및 Fit 기능 등 필수적인 팁을 자연스러운 한국어로 수정함."
 }

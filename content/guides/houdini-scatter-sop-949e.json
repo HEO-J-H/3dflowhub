@@ -8,15 +8,14 @@
   "summary": "Scatter SOP는 지오메트리 표면이나 볼륨 내부에 무작위로 포인트를 생성하는 노드입니다. 파티클 생성, Copy to Points, 파편화 작업 등에 주로 활용됩니다.",
   "when": [
     "지오메트리 표면 위에 풀, 돌, 나무 등을 무작위로 배치하고 싶을 때",
-    "파티클 에미터의 시작 위치(Birthing Location)를 지정할 때",
-    "지오메트리를 조각내기 위한 셀(Cell) 포인트를 생성할 때"
+    "Particle 에미터의 시작 위치(Birthing Location)를 지정할 때",
+    "지오메트리를 조각내기 위한 Voronoi Fracture용 점들을 생성할 때"
   ],
   "steps": [
-    "Scene View 우측 디스플레이 툴바에서 'Display points' 아이콘을 켭니다.",
-    "포인트를 생성할 대상 지오메트리 오브젝트를 선택합니다.",
-    "Model 탭에서 Scatter 툴을 클릭하거나 Tab 메뉴에서 Scatter SOP를 생성합니다.",
-    "포인트가 생성된 것을 확인합니다.",
-    "Parameter Editor에서 Density Scale 또는 Count를 조절하여 포인트 개수를 제어합니다."
+    "포인트를 생성할 대상 Geometry Nodes를 만듭니다.",
+    "Tab 메뉴에서 Scatter 노드를 생성하고 대상 지오메트리 하단에 연결합니다.",
+    "Scene View 우측의 Display Options에서 'Display points' 옵션이 켜져 있는지 확인합니다.",
+    "Parameter Editor에서 Density Scale 또는 Total Count 파라미터를 조절하여 포인트의 밀도나 개수를 제어합니다."
   ],
   "params": [
     {
@@ -46,26 +45,35 @@
   ],
   "examples": [
     {
-      "title": "움직이는 지오메트리에 포인트 고정하기",
+      "title": "애니메이션되는 지오메트리에 포인트 고정하기",
       "steps": [
-        "정적 상태의 'Rest' 지오메트리를 Scatter SOP에 연결합니다.",
-        "Output Options에서 Prim Num Attribute와 Prim UVW Attribute를 켭니다.",
-        "Scatter SOP의 출력을 Attribute Interpolate SOP의 첫 번째 입력에 연결합니다.",
-        "변형되는(Deforming) 지오메트리를 Attribute Interpolate SOP의 두 번째 입력에 연결하여 포인트를 추적합니다."
+        "변형되기 전의 정적 상태(Rest) 지오메트리를 Scatter SOP에 연결합니다.",
+        "Output Options에서 Prim Num Attribute와 Prim UVW Attribute를 활성화합니다.",
+        "Scatter의 출력을 Attribute Interpolate SOP의 첫 번째 입력에 연결합니다.",
+        "변형되는(Deforming) 지오메트리를 Attribute Interpolate SOP의 두 번째 입력에 연결하여 포인트를 표면에 추적시킵니다."
       ]
     },
     {
-      "title": "텍스처 공간을 활용해 포인트 일관성 유지하기",
+      "title": "텍스처를 이용한 포인트 분포 조절하기",
       "steps": [
-        "Generate 파라미터를 'In Texture Space'로 설정합니다.",
-        "모델이 UV를 올바르게 가지고 있는지 확인합니다.",
-        "모델이 수정되거나 잘려 나가더라도 동일한 UV 영역에서 포인트가 유지되는 것을 확인합니다."
+        "Attribute Paint SOP 등을 사용해 모델에 밀도 조절용 컬러 어트리뷰트(Cd 또는 density)를 페인팅합니다.",
+        "Scatter SOP의 Density Attribute 파라미터에 해당 어트리뷰트 이름을 입력합니다.",
+        "칠해진 영역의 농도에 따라 포인트의 밀도가 달라지는 것을 확인합니다."
+      ]
+    },
+    {
+      "title": "텍스처 공간(UV Space)을 활용해 일관성 유지하기",
+      "steps": [
+        "모델이 올바른 UV 좌표를 가지고 있는지 UV Quick Shade 등으로 확인합니다.",
+        "Scatter SOP의 Generate 파라미터를 'In Texture Space'로 설정합니다.",
+        "모델의 폴리 Topology가 변경되거나 일부가 잘려 나가더라도 UV 영역 내에서 포인트 분포의 일관성이 유지되는 것을 확인합니다."
       ]
     }
   ],
   "mistakes": [
     "프레임마다 포인트가 무작위로 깜빡임 → Force Total Count를 켜거나 Rest 지오메트리를 이용해 Attribute Interpolate로 고정",
-    "밀도가 너무 높거나 낮음 → Density Scale 값을 모델 크기에 맞게 조절"
+    "포인트 밀도가 모델 크기에 비해 너무 높거나 낮음 → Density Scale 값을 모델의 스케일에 맞게 조절",
+    "포인트들이 너무 밀집되거나 뭉쳐서 생성됨 → Relax Iterations 값을 올려 포인트 간 최소 간격을 확보"
   ],
   "related": [
     "Attribute Interpolate",
@@ -95,5 +103,7 @@
     "Model",
     "Scatter",
     "Scatter SOP"
-  ]
+  ],
+  "improved_at": "2026-12-01T17:04:50.432432+00:00",
+  "improve_note": "Scatter 노드 생성 경로를 실제 Houdini 워크플로우에 맞게 수정하고, 실무 예시 3가지를 명확한 스텝으로 재구성함."
 }
