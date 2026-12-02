@@ -99,6 +99,8 @@ def similar_open(title: str, site: str, text: str = "") -> bool:
         return True
     words = set(_re.findall(r"[가-힣A-Za-z0-9]{2,}", title))
     files = set(_FILE_RE.findall(f"{title} {text}"))
+    promo = _re.compile(r"홍보|배포|커뮤니티|카페.{0,6}(게시|안내)")
+    is_promo = bool(promo.search(title))
     # 최근 30일 안에 끝낸(done) 제안도 중복으로 봄 — 끝낸 과제가 이름만 바꿔 다시 올라오던 일 (Pix2Poly RAG·높이맵 테스트, 2026-11-20)
     since = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
     for p in board()["proposals"]:
@@ -109,6 +111,9 @@ def similar_open(title: str, site: str, text: str = "") -> bool:
         if words and len(words & other) / max(1, min(len(words), len(other))) >= 0.6:
             return True
         if files and files & set(_FILE_RE.findall(f"{p['title']} {p.get('proposal', '')}")):
+            return True
+        # 사람이 직접 올려야 하는 홍보 할 일은 사이트마다 하나만 열어 둠 (은퇴계산기 네이버 홍보가 같은 뜻으로 계속 새로 올라옴, 2026-12-02)
+        if is_promo and p["status"] in ("new", "held", "accepted") and promo.search(p["title"]):
             return True
     return False
 
