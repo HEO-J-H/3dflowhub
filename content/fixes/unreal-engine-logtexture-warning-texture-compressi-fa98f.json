@@ -1,0 +1,37 @@
+{
+  "id": "unreal-engine-logtexture-warning-texture-compressi-fa98f",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogTexture: Warning: Texture compression failed because texture dimensions are not power of two",
+  "title": "LogTexture: Warning: Texture compression failed because texture dimensions are n",
+  "summary": "LogTexture: Warning: Texture compression failed because texture dimensions are not power of two 메시지는 Unreal Engine에서 텍스처의 가로 또는 세로 Resolution가 2의 제곱수(Power of Two) 규격에 맞지 않아 압축에 실패했을 때 발생하는 경고입니다.",
+  "causes": [
+    "텍스처 이미지의 Resolution(가로 또는 세로 크기)가 2의 제곱수(예: 512, 1024, 2048 등)가 아닌 경우",
+    "외부 이미지 편집 툴에서 임의의 크기로 잘라낸 텍스처를 그대로 임포트한 경우",
+    "텍스처 Import 설정(Texture Editor)에서 2의 제곱수 강제 조절 옵션이 올바르게 설정되지 않은 경우"
+  ],
+  "steps": [
+    "Photoshop이나 외부 이미지 편집 프로그램에서 텍스처 Resolution를 2의 제곱수 크기(예: 512x512, 1024x1024, 2048x2048 등)로 직접 리사이즈합니다.",
+    "Unreal Engine Content Browser에서 해당 텍스처 애셋을 더블 클릭하여 Texture Editor를 엽니다.",
+    "Details 패널의 Advanced(고급) 옵션을 확장하거나 검색창에 Power Of Two를 입력합니다.",
+    "Texture Group 또는 Power of Two 관련 설정에서 NonPowerOfTwo(또는 유사한 패딩/리사이즈 옵션)를 지원하는 설정으로 변경하거나, 이미지 자체를 수정하여 재임포트(Reimport)합니다."
+  ],
+  "check": [
+    "Output Log 창에서 해당 텍스처 관련 Warning 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport 및 Material Editor에서 텍스처가 깨지거나 압축 에러 없이 정상적으로 렌더링되는지 확인합니다."
+  ],
+  "prevent": [
+    "텍스처 소스 제작 시 처음부터 가로·세로 Resolution를 2의 제곱수(POT) 규격에 맞춰 제작합니다.",
+    "Import 전 이미지 크기를 확인하는 습관을 들입니다."
+  ],
+  "keywords": [
+    "Unreal 텍스처 압축 에러",
+    "Power of two 텍스처",
+    "Unreal 2의 제곱수",
+    "LogTexture Warning",
+    "텍스처 Resolution 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-02T01:04:18+00:00"
+}

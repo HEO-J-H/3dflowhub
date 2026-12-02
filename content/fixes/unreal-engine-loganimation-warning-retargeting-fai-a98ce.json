@@ -1,0 +1,38 @@
+{
+  "id": "unreal-engine-loganimation-warning-retargeting-fai-a98ce",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogAnimation: Warning: Retargeting failed because source and target skeletons have different bone counts",
+  "title": "LogAnimation: Warning: Retargeting failed because source and target skeletons ha",
+  "summary": "Unreal Engine에서 애니메이션 리타겟팅(Retargeting)을 수행할 때, 소스(Source) 스켈레톤과 타겟(Target) 스켈레톤의 본(Bone) 개수가 서로 달라 매핑에 실패했음을 알리는 경고 메시지입니다.",
+  "causes": [
+    "서로 다른 캐릭터 모델 간의 리타겟팅 시 척추, 팔다리, 손가락 등의 본 구조(階層 및 개수)가 일치하지 않음",
+    "믹사모(Mixamo) 등의 외부 캐릭터를 Unreal 스켈레톤으로 변환할 때 불필요한 본이 추가되거나 누락됨",
+    "Unreal Engine의 IK 릭(IK Rig)이나 리타겟러(Retargeter) 설정에서 매핑되지 않은 본 구조를 그대로 사용함"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 되는 두 스켈레탈 메시(Skeletal Mesh)를 각각 더 열어 Skeletal Tree 패널에서 본 개수를 확인합니다.",
+    "Unreal Engine 5의 경우, 본 개수가 다를 때 전통적인 뼈대 매핑 대신 IK Rig 기반의 리타겟 시스템을 사용해야 합니다.",
+    "Content Browser에서 우클릭 후 Animation → IK Rig → IK Rig 애셋을 소스용과 타겟용으로 각각 생성합니다.",
+    "각 IK Rig 에디터에서 체인(Retarget Chain)을 설정하여 소스와 타겟의 주요 관절(Root, Spine, Hand 등)을 올바르게 대응시킵니다.",
+    "IK Retargeter 애셋을 새로 만들고 생성한 두 IK Rig를 지정하여 본 개수 차이를 보완하며 애니메이션을 리타겟팅합니다."
+  ],
+  "check": [
+    "IK Retargeter 프리뷰 창에서 애니메이션이 깨지거나 비틀리지 않고 타겟 캐릭터에 자연스럽게 적용되는지 확인합니다.",
+    "Output Log에서 'Retargeting failed' 관련 경고 메시지가 더 이상 출력되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "캐릭터 리깅 및 익스포트 단계에서 동일한 Base 스켈레톤(예: Unreal Mannequin 기준)을 사용합니다.",
+    "외부 애니메이션을 가져올 때는 항상 동일한 본 구조와 명명 규칙(Naming Convention)을 유지합니다."
+  ],
+  "keywords": [
+    "Unreal 애니메이션 리타겟 실패",
+    "스켈레톤 본 개수 다름",
+    "Retargeting failed",
+    "Unreal IK 릭 리타겟",
+    "스켈레탈 메시 애니메이션 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-02T01:04:20+00:00"
+}

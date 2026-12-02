@@ -1,0 +1,38 @@
+{
+  "id": "houdini-error-partition-sop-group-pattern-matches--7295d",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Partition sop: Group pattern matches no primitives",
+  "title": "Error: Partition sop: Group pattern matches no primitives 오류 해결",
+  "summary": "Error: Partition sop: Group pattern matches no primitives 에러는 Houdini에서 Partition SOP 노드의 Group 패턴에 일치하는 Primitive가 하나도 존재하지 않을 때 발생하는 오류입니다.",
+  "causes": [
+    "Partition SOP 노드의 Group 파라미터에 입력한 그룹 이름이나 패턴이 실제 지오메트리에 존재하지 않습니다.",
+    "이전 노드에서 그룹이 생성되지 않았거나 이름이 변경되어 패턴 매칭에 실패했습니다.",
+    "와일드카드 문자(예: *, ?)를 잘못 사용하여 일치하는 Primitive를 찾지 못했습니다."
+  ],
+  "steps": [
+    "Houdini 네트워크 뷰에서 문제가 발생한 Partition SOP 노드를 더블 클릭하여 파라미터 창을 엽니다.",
+    "Group 파라미터 입력란에 적힌 그룹 이름이나 패턴(예: group1, * )이 올바른지 확인합니다.",
+    "지오메트리 스프레드시트(Geometry Spreadsheet) 패널을 열어 현재 존재하는 Primitive 그룹 이름을 정확히 확인합니다.",
+    "필요한 경우 Partition SOP 이전에 Group SOP 노드를 배치하여 대상 Primitive 그룹을 먼저 생성합니다.",
+    "Group 파라미터 옆의 화살표(Select) 버튼을 눌러 Viewport에서 직접 Primitive를 선택해 그룹 패턴을 다시 지정합니다."
+  ],
+  "check": [
+    "노드 상태 표시등이 빨간색 에러에서 초록색(성공)으로 바뀐 것을 확인합니다.",
+    "지오메트리 스프레드시트에서 Primitive가 지정한 규칙에 따라 올바르게 분할(Partition)되었는지 확인합니다."
+  ],
+  "prevent": [
+    "그룹 이름을 직접 입력하는 대신 드롭다운 메뉴나 선택 툴을 사용하여 오타를 방지합니다.",
+    "이전 단계에서 Group SOP 노드가 정상적으로 실행되어 그룹이 생성되었는지 항상 확인합니다."
+  ],
+  "keywords": [
+    "Partition sop 그룹 패턴 오류",
+    "Houdini Partition 에러",
+    "Group pattern matches no primitives",
+    "Houdini Primitive 분할 오류",
+    "파티션 노드 그룹 없음"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-02T01:04:22+00:00"
+}

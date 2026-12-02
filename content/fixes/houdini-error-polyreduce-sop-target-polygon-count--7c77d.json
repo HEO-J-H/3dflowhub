@@ -1,0 +1,36 @@
+{
+  "id": "houdini-error-polyreduce-sop-target-polygon-count--7c77d",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: PolyReduce sop: Target polygon count is greater than input geometry",
+  "title": "Error: PolyReduce sop: Target polygon count is greater than input geometry 오류 해결",
+  "summary": "Houdini의 PolyReduce SOP 노드에서 목표 폴리곤 수(Target Polygon Count)가 입력 지오메트리의 실제 폴리곤 수보다 높게 설정되어 더 이상 줄일 수 없을 때 발생하는 오류입니다. 원본보다 많은 폴리곤을 남기도록 설정된 경우 출력 데이터 생성에 실패하면서 나타납니다.",
+  "causes": [
+    "Target Metric을 'Target Polygon Count'로 설정한 상태에서 지정한 수치가 원본 지오메트리의 폴리곤 수보다 높음",
+    "상위 노드나 애니메이션 과정에서 입력 지오메트리의 폴리곤 수가 줄어들었으나 PolyReduce SOP의 목표 수치가 그대로 유지됨",
+    "Expression이나 변수 연산 실수로 목표 폴리곤 수가 원본 개수보다 크게 계산됨"
+  ],
+  "steps": [
+    "네트워크 뷰(Network View)에서 문제가 발생한 PolyReduce SOP 노드를 더블 클릭하여 파라미터 창을 엽니다.",
+    "Parameters 패널에서 Reduction 상단의 Target Metric 파라미터를 확인합니다.",
+    "Target Metric을 'Target Polygon Count' 대신 'Target Percentage'로 변경하고 비율을 100% 미만으로 낮춥니다.",
+    "만약 'Target Polygon Count'를 꼭 사용해야 한다면, 입력 지오메트리의 현재 폴리곤 수보다 낮은 숫자를 입력합니다."
+  ],
+  "check": [
+    "노드 상태창이나 경고 아이콘이 사라지고 파란색 성공 상태로 바뀌는지 확인합니다.",
+    "Viewport에서 지오메트리가 정상적으로 렌더링되고 면 수가 줄어들었는지 확인합니다."
+  ],
+  "prevent": [
+    "고정된 숫자 대신 Target Percentage(비율) 모드를 사용하여 입력 지오메트리 변동에 유연하게 대응합니다.",
+    "Expression으로 숫자를 제어할 때는 clamp 함수를 사용하여 목표값이 입력 폴리곤 수를 초과하지 않도록 제한합니다."
+  ],
+  "keywords": [
+    "Houdini PolyReduce 오류",
+    "Target polygon count is greater than input geometry",
+    "Houdini 폴리리듀스 에러",
+    "PolyReduce SOP 경고 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-02T01:04:24+00:00"
+}
