@@ -1,0 +1,89 @@
+{
+  "id": "multitile-uv-maritng-udim",
+  "title": "멀티타일 UV 매핑 (UDIM)",
+  "task": "Unwrapping complex assets across multiple UV tiles to maximize texture resolution for cinematic and high-end game production.",
+  "summary": "복잡한 에셋을 여러 장의 UV 타일(UDIM)에 나누어 펴서 시네마틱과 하이엔드 게임 제작에 필요한 극대화된 텍스처 해상도를 확보하는 작업입니다. 각 3D DCC 툴은 고유의 UV 언래핑 알고리즘과 타일 관리 방식을 사용하여 프로젝트 파이프라인에 맞는 최적의 선택이 필요합니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "UV Editing 워크스페이스 또는 Properties 탭의 UV Maps 및 UDIMs",
+      "how": "Tab 키로 Edit Mode에 진입한 후 U를 눌러 Unwrap 또는 Seam을 설정하고, UV Editor에서 Grid 형식을 UDIM 타일 영역(1001, 1002 등)으로 배치합니다.",
+      "strength": "강력하고 빠른 자동 언래핑과 직관적인 UV 조작",
+      "limit": "대규모 프로덕션용 자동 타일 분할 알고리즘이 상용 DCC에 비해 복잡함"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Modifier List → Unwrap UVW",
+      "how": "Unwrap UVW 모디파이어를 적용한 뒤 Pelt Mapping이나 Quick Planar로 면을 나누고, UV Editor 창의 UDIM Grid 기능으로 타일에 배치합니다.",
+      "strength": "세밀한 수동 편집과 정교한 직사각형 평면화(Pelt Mapping)",
+      "limit": "과거 버전에서 UDIM 관리 워크플로우가 다소 번거로울 수 있음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Modeling 메뉴세트 → UV → UV Editor",
+      "how": "UV Editor에서 3D Cut and Sew UV Tool로 심을 자르고 Unfold를 실행한 뒤, Layout UV 옵션에서 UDIM 타일 영역을 지정해 정렬합니다.",
+      "strength": "영화·VFX 업계 표준에 맞춘 강력한 UDIM 레이아웃 및 툴셋",
+      "limit": "초보자가 익히기에 메뉴와 단축키가 많고 복잡함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "네트워크 뷰 → UV Autorepeat 또는 UV Layout 노드",
+      "how": "geometry 레벨에 UV Autorepeat 또는 UV Layout 노드를 연결하고, 파라미터에서 UDIM 타일 수와 패킹 방식을 설정하여 자동 전개합니다.",
+      "strength": "절차적(Procedural) 방식으로 수만 개의 에셋도 한 번에 UDIM 처리 가능",
+      "limit": "수동으로 정교하게 UV를 다듬는 작업에는 부적합함"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Modeling Mode → UV 또는 Content Browser 에셋 상세 설정",
+      "how": "언리얼 에디터의 Modeling Mode 내 UV 도구를 사용하거나, Import 시 Generate Lightmap UVs 및 UDIM 관련 임포트 설정을 활용합니다.",
+      "strength": "엔진 내에서 직접 가벼운 UV 수정 및 UDIM 에셋 배치 확인 가능",
+      "limit": "복잡한 하이폴리곤 에셋의 전문적인 UV 언래핑에는 한계가 있음"
+    },
+    {
+      "tool": "Substance 3D Painter",
+      "where": "File → New Project 및 Texture Set Settings",
+      "how": "프로젝트 생성 시 Use UV Tile workflow를 활성화하고 UDIM(1001, 1002...) 구조로 된 OBJ 또는 FBX 모델을 불러와 텍스처를 칠합니다.",
+      "strength": "타일 경계에서 끊김 없는 매끄러운 3D 페인팅과 뛰어난 UDIM 뷰어 지원",
+      "limit": "텍스처링 전용 툴이므로 모델 자체의 UV 구조를 새로 펴기는 어려움"
+    }
+  ],
+  "pick": [
+    {
+      "case": "영화 및 대규모 VFX 프로덕션 (엄청난 폴리곤과 UDIM 표준 준수 필요)",
+      "tool": "Maya",
+      "why": "업계 표준 파이프라인과 완벽하게 호환되며 복잡한 UDIM 레이아웃을 가장 안정적으로 관리할 수 있기 때문입니다."
+    },
+    {
+      "case": "절차적 자동화 및 대량의 하드서페이스 에셋 처리",
+      "tool": "Houdini",
+      "why": "노드 기반으로 수백 개의 오브젝트에 일괄적으로 UDIM UV를 자동 전개하고 팩킹할 수 있기 때문입니다."
+    },
+    {
+      "case": "인디 게임 개발 및 빠르고 효율적인 개인 작업",
+      "tool": "Blender",
+      "why": "무료이면서도 강력한 UV 편집 기능과 UDIM 그리드 지원으로 비용 부담 없이 고해상도 작업이 가능하기 때문입니다."
+    },
+    {
+      "case": "다중 UDIM 타일 기반의 하이엔드 텍스처링",
+      "tool": "Substance 3D Painter",
+      "why": "UDIM 타일 간 심(Seam) 경계 오류 없이 자연스러운 고해상도 재질 표현이 가능하기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "내보내기 포맷은 FBX 또는 Alembic(ABC)을 사용하여 UDIM 맵핑 정보와 UV 세트를 정확하게 유지합니다.",
+    "씬 간 단위를 일치시키고(예: 미터법), 내보내기 전 각 DCC에서 오브젝트의 Scale을 반드시 1.0으로 Apply(Freeze)합니다.",
+    "머티리얼 및 텍스처 파일 이름에 특수문자나 한글을 배제하고 영문과 언더바(_) 중심의 일관된 네이밍 규칙을 사용합니다.",
+    "Substance 3D Painter로 가져올 때는 'Create texture set per UDIM tile' 또는 UDIM workflow 옵션이 올바르게 켜져 있는지 확인합니다."
+  ],
+  "apply": [
+    "Houdini로 대량의 배경 건물 에셋을 자동 UDIM 처리한 후 Unreal Engine으로 넘겨 시네마틱 배경을 구축합니다.",
+    "Blender에서 하이폴리곤 캐릭터의 파츠별 UV를 1001, 1002 타일에 나누어 배치하고 Substance 3D Painter에서 8K 피부 텍스처를 페인팅합니다.",
+    "Maya에서 정교하게 언래핑된 시네마틱 프롭을 FBX로 익스포트하여 V-Ray 또는 Unreal Engine 5 Lumen 환경에서 극한의 해상도로 렌더링합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': 'Substance 3D Painter에서 UDIM 타일이 겹치거나 텍스처가 깨지는 현상', 'fix': 'DCC에서 UV 셸이 1001, 1002 등 각 타일 박스 영역을 벗어나지 않았는지 확인하고 올바른 UDIM 포맷으로 내보냅니다.'}",
+    "{'mistake': 'Blender나 Maya에서 오브젝트 크기를 키운 후 텍스처 픽셀 밀도(Texel Density)가 타일마다 들쭉날쭉해짐', 'fix': '모든 오브젝트의 Scale을 Apply(Freeze)한 뒤 텍셀 밀도 맞춤 툴을 사용해 타일 전체의 해상도 비율을 통일합니다.'}",
+    "{'mistake': 'FBX 익스포트 시 다중 UV 세트나 UDIM 데이터가 유실되는 문제', 'fix': \"FBX 익스포트 옵션에서 'Tangents and Binormals'와 'Smoothing Groups' 및 'UV Sets' 옵션이 활성화되어 있는지 확인합니다.\"}"
+  ],
+  "at": "2026-12-02T07:05:28+00:00"
+}

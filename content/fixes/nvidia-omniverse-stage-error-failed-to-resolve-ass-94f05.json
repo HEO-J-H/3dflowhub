@@ -1,0 +1,38 @@
+{
+  "id": "nvidia-omniverse-stage-error-failed-to-resolve-ass-94f05",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Stage Error: Failed to resolve asset path because relative URI is invalid",
+  "title": "Stage Error: Failed to resolve asset path because relative URI is invalid 오류 해결",
+  "summary": "NVIDIA Omniverse에서 USD 씬을 로드할 때, 에셋 참조에 사용된 상대 경로(Relative URI)의 형식이나 문법이 잘못되어 파일을 찾지 못할 때 발생하는 오류입니다.",
+  "causes": [
+    "USD 파일 내부 또는 에셋 경로에 지원되지 않는 특수문자나 잘못된 인코딩(예: 공백이나 백슬래시 '\\' 사용)이 포함된 경우",
+    "상대 경로의 기준이 되는 디렉토리 위치가 변경되었거나 잘못 지정된 경우",
+    "외부 참조(Reference)나 서브레이어(Sublayer) 경로에 프로토콜이나 슬래시 표기가 잘못된 경우"
+  ],
+  "steps": [
+    "Stage 패널에서 오류가 발생한 USD Prim(에셋)을 선택합니다.",
+    "Property 패널에서 문제가 되는 Payload나 Reference, 혹은 Texture 경로 속성을 확인합니다.",
+    "경로에 백슬래시('\\')가 포함되어 있다면 USD 표준에 맞는 슬래시('/')로 변경합니다.",
+    "상대 경로가 현재 USD 파일의 위치를 기준으로 올바르게 설정되었는지 확인하고 수정합니다.",
+    "파일 경로에 공백이나 특수문자가 있다면 표준 포맷에 맞게 수정하거나 재지정합니다."
+  ],
+  "check": [
+    "Console 창에 해당 에셋 경로 관련 오류 메시지가 더 이상 나타나지 않는지 확인합니다.",
+    "Viewport에서 누락되었던 에셋이나 텍스처가 정상적으로 로드되어 표시되는지 확인합니다."
+  ],
+  "prevent": [
+    "USD 파일 내부에 에셋을 연결할 때는 항상 백슬래시 대신 슬래시('/')를 사용하는 상대 경로 규칙을 준수합니다.",
+    "에셋 파일명과 폴더 경로에는 가급적 공백과 특수문자 사용을 자제합니다."
+  ],
+  "keywords": [
+    "Omniverse 상대 경로 오류",
+    "USD 에셋 패스 에러",
+    "Failed to resolve asset path",
+    "relative URI is invalid",
+    "Omniverse USD 경로 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-02T07:05:13+00:00"
+}
