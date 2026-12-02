@@ -6,14 +6,17 @@
   "title": "Unity WebGL 빌드를 로컬에서 열기",
   "summary": "Unity WebGL 빌드의 index.html을 더블클릭하면 브라우저 보안 정책 때문에 로딩이 멈추는 경우가 많습니다. 로컬 웹서버로 여는 것이 안전하고 확실합니다.",
   "when": [
-    "빌드 결과를 업로드 전에 내 PC에서 확인할 때",
-    "index.html을 열었는데 로딩 바에서 멈출 때"
+    "Unity WebGL 빌드 결과를 웹 서버에 업로드하기 전에 내 PC에서 정상 작동하는지 확인할 때",
+    "index.html을 브라우저로 열었으나 로딩 바 단계에서 멈추거나 에셋 로드에 실패할 때",
+    "Brotli 또는 Gzip 압축 설정이 적용된 빌드 결과물의 로컬 구동 테스트가 필요할 때"
   ],
   "steps": [
-    "가장 쉬운 방법: Unity에서 File > Build And Run으로 빌드하면 Unity가 임시 로컬 서버로 열어 줍니다.",
-    "이미 빌드한 폴더라면 그 폴더에서 로컬 서버를 실행합니다 (예: python -m http.server 8000).",
-    "브라우저에서 http://localhost:8000 으로 접속합니다.",
-    "압축(Brotli/Gzip) 빌드가 안 열리면 Player Settings > Publishing Settings에서 Decompression Fallback을 켜거나 압축을 끄고 다시 빌드합니다."
+    "가장 빠른 방법: Unity에서 File > Build Settings를 열고 Build And Run을 실행하여 Unity 내장 로컬 서버로 바로 확인합니다.",
+    "이미 빌드된 폴더인 경우, Terminal이나 명령 Prompt를 열고 해당 빌드 폴더로 이동합니다.",
+    "Python이 설치되어 있다면 'python -m http.server 8000' 명령어를 입력해 로컬 웹서버를 구동합니다.",
+    "웹 브라우저를 열고 주소창에 'http://localhost:8000'을 입력하여 접속합니다.",
+    "압축(Brotli/Gzip) 파일이 정상적으로 열리지 않는 경우, Unity의 Player Settings > Publishing Settings에서 Decompression Fallback 옵션을 활성화합니다.",
+    "서버 압축 헤더 문제가 지속되면 Compression Format을 Disabled로 설정한 후 다시 빌드합니다."
   ],
   "params": [
     {
@@ -31,16 +34,32 @@
   ],
   "examples": [
     {
-      "title": "사내 공유용 확인",
+      "title": "로컬 테스트 및 디버깅",
       "steps": [
-        "Build And Run으로 확인합니다.",
-        "문제 없으면 웹서버에 업로드합니다."
+        "빌드 완료 후 브라우저 콘솔 창(F12)을 열어 에러 로그를 확인합니다.",
+        "CORS 정책이나 에셋 로드 오류가 발생하는지 점검합니다.",
+        "정상 동작을 확인한 후 실제 웹 서버 업로드를 준비합니다."
+      ]
+    },
+    {
+      "title": "사내 빠른 공유 및 피드백",
+      "steps": [
+        "사내 로컬 네트워크(LAN) 환경에서 PC의 IP 주소를 확인합니다.",
+        "동일 네트워크의 다른 기기에서 'http://[PC-IP]:8000'으로 접속해 모바일이나 타 기기 호환성을 테스트합니다."
+      ]
+    },
+    {
+      "title": "압축 포맷 및 빌드 검증",
+      "steps": [
+        "Brotli 또는 Gzip 압축 설정으로 최종 빌드 결과물의 용량을 최적화합니다.",
+        "로컬 서버에서 압축 해제가 원활히 이루어지는지 최종 실행 테스트를 거칩니다."
       ]
     }
   ],
   "mistakes": [
-    "브라우저를 --allow-file-access-from-files 옵션으로 실행해 해결 → 보안상 위험하므로 테스트 전용 별도 프로필에서만, 끝나면 반드시 닫기",
-    "압축 빌드를 헤더 설정 없는 서버에 올림 → Decompression Fallback 또는 서버 설정 필요"
+    "index.html 파일을 탐색기에서 직접 더블클릭하여 실행 → 브라우저 보안 정책(CORS)으로 인해 로딩이 멈추므로 반드시 로컬 웹서버를 통해 접속해야 합니다.",
+    "브라우저를 --allow-file-access-from-files 보안 우회 옵션으로 실행 → 보안상 매우 위험하므로 테스트 전용 브로필에서만 제한적으로 사용하고 즉시 닫아야 합니다.",
+    "압축된 빌드 파일을 일반 정적 서버에 그대로 업로드 후 에러 발생 → Decompression Fallback을 켜거나 서버의 MIME 타입 및 압축 헤더 설정을 올바르게 구성해야 합니다."
   ],
   "related": [
     "Player Settings",
@@ -69,5 +88,7 @@
   "menu_path": [
     "File",
     "Build And Run"
-  ]
+  ],
+  "improved_at": "2026-12-02T14:19:44.645278+00:00",
+  "improve_note": "Unity 메뉴 경로 및 WebGL 로컬 서버 구동 절차를 명확하게 다듬고, 3단계의 구체적인 활용 사례와 실무적인 실수 교정 가이드로 보완함"
 }
