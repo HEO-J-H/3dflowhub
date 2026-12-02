@@ -7,16 +7,16 @@
   "title": "Boolean — 합치기·빼기",
   "summary": "Boolean SOP 노드는 두 개의 폴리곤 객체를 결합하거나, 교차선을 찾아내는 Geometry Nodes입니다. 마치 칼로 물체를 자르거나 두 덩어리를 하나로 합치는 연산을 수행합니다.",
   "when": [
-    "두 개 이상의 지오메트리를 합치거나(Union) 겹치는 부분을 도려내고 싶을 때",
+    "두 개 이상의 지오메트리를 하나로 합치거나(Union) 겹치는 부분을 도려내고 싶을 때",
     "복잡한 절단면을 이용해 모델을 조각내어 파괴 효과(Shatter)를 만들 때",
-    "두 모델이 만나는 지점에 폴리라인(Seam)을 생성하고 싶을 때"
+    "두 모델이 만나는 지점에 폴리라인(Seam)이나 교차선을 생성하고 싶을 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "Boolean을 검색하여 Boolean SOP 노드를 생성하고 선택합니다.",
-    "첫 번째 입력(Input 1)에 기본 모델을 연결합니다.",
-    "두 번째 입력(Input 2)에 자르거나 결합할 도구/모델을 연결합니다.",
-    "파라미터 창(Parameter)의 Operation 메뉴에서 원하는 연산 방식을 선택합니다."
+    "네트워크 뷰(Network View)에서 Tab 키를 누르고 Boolean SOP 노드를 생성합니다.",
+    "첫 번째 입력(Input 1)에 기준이 되는 지오메트리를 연결합니다.",
+    "두 번째 입력(Input 2)에 연산할 대상 지오메트리를 연결합니다.",
+    "파라미터 창(Parameter)의 Operation 메뉴에서 Union, Subtract, Intersect 등 원하는 연산 방식을 선택합니다.",
+    "필요에 따라 Seam이나 Shatter 옵션을 활성화하여 추가 결과를 얻습니다."
   ],
   "params": [
     {
@@ -42,26 +42,33 @@
   ],
   "examples": [
     {
-      "title": "박스 타격 및 절단(Shatter)",
+      "title": "기본 형태 결합(Union)",
       "steps": [
-        "Box SOP와 Grid SOP를 생성합니다.",
-        "Boolean SOP 노드를 만들고 두 입력을 연결합니다.",
-        "Operation을 Shatter로 설정하여 모델을 조각냅니다.",
-        "Exploded View 노드를 연결해 조각난 형태를 확인합니다."
+        "Box SOP와 Sphere SOP를 생성합니다.",
+        "Boolean SOP 노드를 만들고 두 입력을 각각 연결합니다.",
+        "Operation을 Union으로 설정하여 두 모델을 하나의 덩어리로 합칩니다."
       ]
     },
     {
-      "title": "모델 간 교차선 추출(Seam)",
+      "title": "모델 파괴 및 조각내기(Shatter)",
       "steps": [
-        "서로 겹쳐 있는 두 개의 기하학적 모델을 각각 준비합니다.",
-        "Boolean SOP의 입력 1과 입력 2에 각각 연결합니다.",
-        "Operation을 Seam으로 변경하여 교차 지점에 폴리라인을 생성합니다."
+        "Box SOP와 Grid SOP(칼날 역할)를 준비합니다.",
+        "Boolean SOP에 연결한 뒤 Operation을 Shatter로 설정합니다.",
+        "Exploded View SOP 노드를 추가하여 조각난 파편들을 시각적으로 확인합니다."
+      ]
+    },
+    {
+      "title": "교차선 추출(Seam)",
+      "steps": [
+        "서로 교차하는 두 개의 서로 다른 모델을 준비하여 Boolean SOP에 각각 연결합니다.",
+        "Operation을 Seam으로 변경하여 두 모델이 만나는 지점에 폴리라인을 생성합니다."
       ]
     }
   ],
   "mistakes": [
-    "폴리곤이 닫혀있지 않은 경우 → Solid가 아닌 Surface로 인식되어 예기치 않은 이중 벽(Double-walls)이 생김. PolyCap 노드 등으로 구멍을 막고 진행합니다.",
-    "잘못된 입력 순서 → Subtract 연산 시 A와 B의 순서에 따라 결과가 반대로 나오므로 입력 포트를 확인합니다."
+    "오픈 폴리곤 사용 → 지오메트리가 닫혀있지 않으면 Solid가 아닌 Surface로 인식되어 예기치 않은 오류가 발생하므로 PolyCap 등으로 구멍을 막고 진행합니다.",
+    "입력 순서 혼동 → Subtract 연산 시 A와 B의 순서에 따라 결과가 완전히 달라지므로 입력 포트(Input 1, 2) 연결 상태를 확인합니다.",
+    "복셀 Resolution 문제 → 정밀하지 않은 결과가 나올 경우 Voxel Size를 낮추어 세밀한 연산이 되도록 조정합니다."
   ],
   "related": [
     "PolyCap",
@@ -89,5 +96,7 @@
     "Network View",
     "Boolean",
     "Boolean SOP"
-  ]
+  ],
+  "improved_at": "2026-12-02T07:55:15.792809+00:00",
+  "improve_note": "스텝을 표준 절차에 맞게 5단계로 정비하고, 실무 예시 3가지를 구체화하였으며, 흔한 실수를 원인과 해결책 형태로 3가지로 보완함."
 }

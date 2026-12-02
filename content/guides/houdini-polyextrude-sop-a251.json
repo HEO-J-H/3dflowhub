@@ -14,9 +14,9 @@
   "steps": [
     "네트워크 뷰(Network View)에서 Tab 키를 누르고 Poly Extrude 노드를 검색하여 생성합니다.",
     "Poly Extrude 노드를 지오메트리 스트림에 연결합니다.",
-    "Viewport 상단이나 파라미터 창의 Group 필드에서 돌출할 면이나 엣지를 지정합니다.",
+    "파라미터 창의 Group 필드에서 돌출할 면이나 엣지 그룹을 지정합니다.",
     "Distance 파라미터를 조절하여 돌출 거리를 설정합니다.",
-    "필요에 따라 Inset 또는 Divisions 값을 높여 디테일을 더합니다."
+    "필요에 따라 Inset 또는 Divisions 값을 조절하여 디테일을 더합니다."
   ],
   "params": [
     {
@@ -48,24 +48,32 @@
     {
       "title": "건물 외벽 창틀 및 몰딩 제작",
       "steps": [
-        "건물 모델의 창문이 될 면들을 선택합니다.",
-        "Poly Extrude 노드를 적용하고 Inset 값을 주어 프레임 두께를 만듭니다.",
+        "건물 모델에서 창문이 될 폴리곤 면들을 선택합니다.",
+        "Poly Extrude 노드를 적용하고 Inset 값을 주어 창틀 프레임 두께를 만듭니다.",
         "Distance 값을 음수(-)로 설정하여 창문 안쪽으로 면을 파냅니다."
       ]
     },
     {
       "title": "커브를 따라 파이프 형태 연장하기",
       "steps": [
-        "파이프가 지나갈 경로를 커브(Curve)로 그립니다.",
-        "시작 면을 Poly Extrude로 돌출시킵니다.",
+        "파이프가 지나갈 경로를 Curve SOP로 그립니다.",
+        "시작 단면을 Poly Extrude로 돌출시킵니다.",
         "Spine Shape을 Curve From Second Input으로 설정하고 커브를 두 번째 입력에 연결합니다."
+      ]
+    },
+    {
+      "title": "다단 계단 구조 만들기",
+      "steps": [
+        "평면 지오메트리에 Poly Extrude 노드를 연결합니다.",
+        "Distance와 Inset 값을 조절하여 첫 번째 단을 만듭니다.",
+        "Divisions와 추가 파라미터를 활용해 계단 형태를 반복 확장합니다."
       ]
     }
   ],
   "mistakes": [
     "그룹 선택 누락 → Group 필드에 올바른 프리미티브나 엣지 그룹이 지정되었는지 확인합니다.",
     "Distance가 0인 상태에서 변화가 없음 → Distance 값을 올려 돌출 거리를 확보합니다.",
-    "Transform 적용 시 엉뚱한 방향으로 회전함 → Transform Extruded Front 활성화 시 Distance와 Twist를 0으로 초기화하고 사용합니다."
+    "Transform 적용 시 엉뚱한 방향으로 변환됨 → Transform Extruded Front 옵션의 기준 축과 수치를 재확인합니다."
   ],
   "related": [
     "Bevel SOP",
@@ -89,5 +97,7 @@
   "grounded": true,
   "at": "2026-10-18T13:27:11.966755+00:00",
   "images": [],
-  "menu_path": []
+  "menu_path": [],
+  "improved_at": "2026-12-02T07:55:13.255449+00:00",
+  "improve_note": "실제 Houdini UI 및 조작 방식을 반영하여 스텝을 정돈하고, 예시 3개를 명확한 단계로 구성하였으며, 실수 항목의 내용을 자연스럽게 보완함."
 }
