@@ -9,13 +9,14 @@
   "when": [
     "건축 모델링에서 두께가 없는 벽체나 창문에 입체감을 줄 때",
     "캐릭터의 옷이나 갑옷 등 얇은 천 구조물을 만들 때",
-    "유리컵이나 컵라면 등 내부 공간이 필요한 속이 빈 오브젝트를 만들 때"
+    "유리컵이나 그릇 등 내부 공간이 필요한 속이 빈 오브젝트를 만들 때"
   ],
   "steps": [
-    "두께를 줄 오브젝트를 선택하고 Properties 패널에서 Modifier(렌치 아이콘) 탭을 엽니다.",
-    "Add Modifier 버튼을 누르고 Generate 분류에서 Solidify를 선택합니다.",
-    "Modifier 스택에서 Thickness 값을 조절하여 원하는 두께를 설정합니다.",
-    "필요에 따라 Offset 값을 조정하여 안쪽이나 바깥쪽으로 두께가 생성되는 방향을 바꿉니다."
+    "두께를 부여할 오브젝트를 선택하고 Properties 패널에서 Modifier Properties(렌치 아이콘) 탭을 엽니다.",
+    "Add Modifier 버튼을 클릭하고 Generate 항목에서 Solidify를 선택합니다.",
+    "Modifier 설정 창에서 Thickness 값을 조절하여 오브젝트의 두께를 설정합니다.",
+    "필요에 따라 Offset 값을 조정하여 안쪽이나 바깥쪽으로 두께가 생성되는 방향을 변경합니다.",
+    "굴곡진 표면에서 두께가 불균일할 경우 Even Thickness 옵션을 활성화합니다."
   ],
   "params": [
     {
@@ -43,23 +44,32 @@
     {
       "title": "유리컵 만들기",
       "steps": [
-        "Cylinder를 생성하고 위쪽 면(Top Face)을 삭제합니다.",
-        "Solidify 모디파이어를 추가하고 Thickness 값을 높여 컵 벽면 두께를 만듭니다.",
-        "Smooth By Angle과 Subdivision Surface 모디파이어를 추가해 부드럽게 다듬습니다."
+        "Cylinder 메시를 생성하고 위쪽 면(Top Face)을 삭제하여 뚫린 원기둥을 만듭니다.",
+        "Solidify Modifier를 추가하고 Thickness 값을 높여 컵 벽면의 두께를 생성합니다.",
+        "Subdivision Surface Modifier를 추가해 부드럽고 매끄러운 컵 형태로 다듬습니다."
       ]
     },
     {
       "title": "건축 벽체 세우기",
       "steps": [
-        "Curve나 Plane으로 평면 벽 경로를 그립니다.",
-        "Mesh로 변환한 뒤 Solidify 모디파이어를 적용합니다.",
-        "Thickness를 조절해 실제 벽 두께를 부여합니다."
+        "Plane을 생성하여 탑뷰(Top View)에서 벽의 평면 형태를 배치합니다.",
+        "Solidify Modifier를 추가하고 Thickness를 조절해 실제 벽의 두께를 부여합니다.",
+        "Edge Split 또는 Bevel Modifier를 더해 모서리 디테일을 정리합니다."
+      ]
+    },
+    {
+      "title": "망토 및 천 의상 제작",
+      "steps": [
+        "캐릭터 등에 부착할 얇은 Plane 형태의 천 오브젝트를 배치합니다.",
+        "Solidify Modifier를 적용하고 Offset을 바깥쪽으로 설정하여 적절한 천의 두께를 부여합니다.",
+        "Cloth 시뮬레이션이나 Sculpt Mode와 함께 사용하여 자연스러운 주름을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "두께가 이상하게 부풀거나 찌그러짐 → 오브젝트 모드에서 Ctrl+A를 누르고 Scale을 적용(Apply)하지 않아서 발생합니다.",
-    "안쪽 면이 검은색으로 깨져 보임 → Normals 방향이 뒤집혔거나 면의 방향이 잘못된 경우로, Edit Mode에서 Alt+N을 눌러 Recalculate Outside를 실행합니다."
+    "두께가 한쪽만 기형적으로 두껍거나 이상하게 부풀어 오름 → 오브젝트 모드에서 Ctrl+A를 누르고 Scale을 Apply(적용)하지 않아서 발생합니다. 스케일을 1.0으로 초기화하세요.",
+    "안쪽 면이 검은색으로 깨지거나 렌더링 시 보이지 않음 → 면의 노멀(Normal) 방향이 뒤집힌 경우입니다. Edit Mode에서 전체 선택(A) 후 Shift+N을 눌러 Recalculate Normals를 실행하세요.",
+    "모서리나 꺾인 부분이 서로 겹쳐서 면이 일그러짐 → Thickness 값이 너무 크거나 Modifier 스택 순서가 잘못된 경우입니다. Thickness를 줄이거나 Boundary Clamp 옵션을 켜서 해결하세요."
   ],
   "related": [
     "Subdivision Surface",
@@ -98,5 +108,7 @@
       "건축 벽체 세우기 과정에서 Curve를 Mesh로 변환하는 단축키 안내가 누락됨"
     ],
     "fix_hint": "모디파이어 가이드를 작성할 때는 오브젝트 변환이나 면 삭제 같은 기초적인 전제 조건의 단축키와 세부 과정을 빠짐없이 적어주세요."
-  }
+  },
+  "improved_at": "2026-12-02T10:57:06.020092+00:00",
+  "improve_note": "단계(steps)를 5단계로 구체화하고, 예시(examples)를 정확히 3개로 확장하였으며, 모디파이어 추가 경로 및 단축키 설명을 다듬음."
 }

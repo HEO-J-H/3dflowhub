@@ -8,14 +8,14 @@
   "summary": "Blender의 Geometry Nodes는 노드 기반으로 지오메트리를 생성하고 변형하는 강력한 절차적(Procedural) 워크플로우 도구입니다. 코딩 없이 시각적인 노드 연결만으로 복잡한 모델링과 애니메이션을 자동화합니다.",
   "when": [
     "반복적인 형태(예: 울타리, 계단, 파이프 라인)를 수동 작업 없이 자동으로 생성할 때",
-    "기존 메쉬 표면 위에 수많은 오브젝트(예: 풀밭, 돌맹이, 숲)를 무작위로 배치할 때",
+    "기존 메쉬 표면 위에 수많은 오브젝트(예: 풀밭, 돌멩이, 숲)를 무작위로 배치할 때",
     "수치가 바뀔 때마다 형태가 실시간으로 유연하게 반응하는 에셋을 만들 때"
   ],
   "steps": [
-    "1. 작업할 베이스 오브젝트를 선택하고 Properties 패널의 Modifier 탭으로 이동합니다.",
-    "2. Add Modifier 메뉴에서 Geometry Nodes를 선택하여 모디파이어를 추가합니다.",
+    "1. 작업할 Base 오브젝트를 선택하고 Properties 패널의 Modifier 속성 탭으로 이동합니다.",
+    "2. Add Modifier 메뉴에서 Geometry Nodes를 선택하여 Modifier를 추가합니다.",
     "3. New 버튼을 클릭하여 새로운 노드 트리를 생성하고 Geometry Nodes 에디터 화면을 엽니다.",
-    "4. Shift + A 키를 눌러 Add 메뉴를 열고 원하는 노드(예: Cube, Transform 등)를 검색하여 추가합니다.",
+    "4. Shift + A 키를 눌러 Add 메뉴를 열고 원하는 노드를 검색하여 추가합니다.",
     "5. Group Input과 Group Output 노드 사이에 새 노드를 연결하여 형태를 변형하고 제어합니다.",
     "6. Modifier 탭에서 파라미터를 조절하여 실시간으로 변화하는 결과를 확인합니다."
   ],
@@ -49,25 +49,33 @@
     {
       "title": "표면 위에 무작위 나무 배치하기",
       "steps": [
-        "지형(Terrain) 메쉬에 Geometry Nodes 모디파이어를 추가합니다.",
+        "지형 메쉬에 Geometry Nodes Modifier를 추가합니다.",
         "Distribute Points on Faces 노드를 연결해 지형 위에 점들을 생성합니다.",
         "Instance on Points 노드를 추가하고 나무 메쉬를 연결합니다.",
         "Density 파라미터를 조절하여 나무의 밀도를 맞춥니다."
       ]
     },
     {
-      "title": "절차적 기둥(Column) 높이 조절하기",
+      "title": "절차적 기둥 높이 조절하기",
       "steps": [
-        "Curve 노드나 Cylinder 노드를 시작점으로 생성합니다.",
+        "Cylinder 노드를 시작점으로 생성하여 기본 도형을 만듭니다.",
         "Transform 노드를 연결하여 Z축 스케일을 조절합니다.",
-        "Group Input에 Scale 값을 연결하여 모디파이어 패널에서 실시간으로 높이를 제어합니다."
+        "Group Input에 Scale 값을 연결하여 Modifier 패널에서 실시간으로 높이를 제어합니다."
+      ]
+    },
+    {
+      "title": "포인트에 무작위 크기 회전 적용하기",
+      "steps": [
+        "Instance on Points 노드가 포함된 노드 체인을 준비합니다.",
+        "Random Value 노드를 추가하여 무작위 수치 생성기를 만듭니다.",
+        "Random Value 노드를 Instance on Points의 Scale 또는 Rotation 소켓에 연결합니다."
       ]
     }
   ],
   "mistakes": [
-    "Ctrl + A를 누르지 않아 스케일이 틀어짐 → Object 모드에서 Ctrl + A를 누르고 Scale을 Apply(적용)합니다.",
-    "노드 연결선이 끊어져 화면에 아무것도 안 나옴 → Group Output 노드의 Geometry 소켓에 최종 노드가 올바르게 연결되어 있는지 확인합니다.",
-    "Instance 오브젝트의 중심점이 엉뚱한 곳에 있음 → Origin to Geometry 기능을 사용하여 오브젝트의 피봇을 중앙으로 재정렬합니다."
+    "Object 모드에서 스케일을 적용하지 않아 간격이나 크기가 틀어짐 → Object 모드에서 Ctrl + A를 누르고 Scale을 Apply(적용)합니다.",
+    "노드 연결선이 잘못되거나 끊어져 화면에 아무것도 안 나옴 → Group Output 노드의 Geometry 소켓에 최종 노드가 올바르게 연결되어 있는지 확인합니다.",
+    "Instance 오브젝트의 중심점이 엉뚱한 곳에 있음 → Object 메뉴의 Set Origin에서 Origin to Geometry 기능을 사용하여 오브젝트의 피봇을 중앙으로 재정렬합니다."
   ],
   "related": [
     "Modifier",
@@ -96,5 +104,7 @@
     "Modifier",
     "Add Modifier",
     "Geometry Nodes"
-  ]
+  ],
+  "improved_at": "2026-12-02T10:57:09.220200+00:00",
+  "improve_note": "실무에서 자주 쓰이는 세 번째 예시(무작위 크기/회전 적용)를 추가하고, 팁과 실수를 Blender 최신 UI 기준으로 매끄럽게 다듬었습니다."
 }
