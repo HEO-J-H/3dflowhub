@@ -7,17 +7,16 @@
   "title": "Kit App Template — 나만의 Omniverse 앱 시작",
   "summary": "NVIDIA Omniverse Kit App Template은 GPU 가속 기반의 OpenUSD 데스크톱 및 클라우드 스트리밍 애플리케이션 개발을 빠르게 시작할 수 있도록 돕는 공식 툴킷입니다.",
   "when": [
-    "OpenUSD 기반의 커스텀 3D 데스크톱 애플리케이션을 직접 개발하고 싶을 때",
+    "OpenUSD 기반의 커스텀 3D Desktop Application을 직접 개발하고 싶을 때",
     "NVIDIA Omniverse Kit SDK를 활용해 Prototype이나 확장 프로그램(Extension)을 만들 때",
     "고성능 3D 시뮬레이션 및 AI 학습용 합성 데이터 생성 툴을 구축할 때"
   ],
   "steps": [
-    "시스템 요구사항 확인 (Windows 10/11 또는 Linux, NVIDIA RTX GPU, Driver 버전 확인)",
-    "필수 소프트웨어 설치 (Git, C++ 개발용 Microsoft Visual Studio 또는 Linux build-essential)",
-    "GitHub에서 kit-app-template 저장소 복제 (Clone) 또는 다운로드",
-    "터미널 또는 명령 Prompt에서 저장소 폴더로 이동",
-    "repo.bat (Windows) 또는 repo.sh (Linux) Script를 실행하여 초기 빌드 및 종속성 다운로드 수행",
-    "VSCode 등 선호하는 IDE를 열어 템플릿 구조 확인 및 커스텀 확장 프로그램 개발 시작"
+    "시스템 요구사항 확인 (Windows 10/11 또는 Linux, NVIDIA RTX GPU 및 권장 그래픽 Driver 버전 확인)",
+    "필수 개발 도구 설치 (Git, 그리고 Windows의 경우 C++ 개발용 Microsoft Visual Studio / Linux의 경우 build-essential)",
+    "GitHub에서 공식 kit-app-template 저장소를 로컬에 복제(Clone)하거나 다운로드",
+    "Terminal 또는 명령 Prompt에서 해당 저장소 폴더로 이동 후 빌드 Script(Windows의 경우 repo.bat, Linux의 경우 repo.sh) 실행",
+    "VS Code 등 선호하는 IDE를 사용하여 프로젝트 구조를 열고 커스텀 확장 프로그램(Extension) 및 UI 개발 시작"
   ],
   "params": [
     {
@@ -43,26 +42,33 @@
   ],
   "examples": [
     {
-      "title": "커스텀 OpenUSD 뷰어 애플리케이션 빌드",
+      "title": "커스텀 OpenUSD 뷰어 Application 빌드",
       "steps": [
         "kit-app-template 저장소를 로컬에 클론합니다.",
-        "repo.bat 또는 repo.sh를 실행하여 초기 환경을 설정합니다.",
-        "templates 폴더 내의 기본 뷰어 템플릿을 수정하여 USD 파일을 불러오는 로직을 작성합니다."
+        "repo.bat 또는 repo.sh를 실행하여 초기 환경을 설정하고 필수 Package를 다운로드합니다.",
+        "templates 폴더 내의 기본 앱 설정을 수정하여 USD 3D 데이터를 불러오고 렌더링하는 뷰어를 구성합니다."
       ]
     },
     {
-      "title": "확장 프로그램(Extension) 추가 및 테스트",
+      "title": "신규 확장 프로그램(Extension) 추가 및 테스트",
       "steps": [
         "extensions 폴더 아래에 새로운 커스텀 확장 폴더를 생성합니다.",
-        "Python 또는 C++을 사용하여 UI 패널과 OpenUSD 조작 코드를 작성합니다.",
-        "Kit 앱을 실행하여 확장 프로그램이 정상적으로 로드되는지 확인합니다."
+        "Python 또는 C++을 활용하여 사용자 정의 UI 패널과 OpenUSD 씬 조작 코드를 작성합니다.",
+        "Kit 기반 앱을 실행하여 새로 만든 확장 프로그램이 정상적으로 로드되고 작동하는지 확인합니다."
+      ]
+    },
+    {
+      "title": "클라우드 스트리밍용 Application 패키징",
+      "steps": [
+        "Kit App Template을 기반으로 개발된 커스텀 3D 앱의 로직과 UI 구성을 완료합니다.",
+        "빌드 툴을 사용하여 배포판을 패키징하고, NVIDIA Omniverse Cloud 스트리밍 환경에 맞게 최적화합니다."
       ]
     }
   ],
   "mistakes": [
-    "그래픽 카드 Driver 버전 불일치 → NVIDIA 공식 문서에서 요구하는 최소 Driver 버전(Windows >=551.78, Linux >=550.54.15) 이상으로 업데이트합니다.",
-    "C++ 워크로드 누락 (Windows) → Visual Studio Installer에서 'Desktop development with C++' 워크로드와 Windows SDK가 설치되었는지 확인합니다.",
-    "인터넷 연결 끊김 → Kit SDK, 확장 프로그램, 툴 다운로드를 위해 빌드 중 안정적인 인터넷 연결이 필수입니다."
+    "그래픽 카드 Driver 버전 불일치 → NVIDIA 공식 문서에서 요구하는 최소 GPU Driver 버전 이상으로 업데이트합니다.",
+    "C++ Workload 누락 (Windows) → Visual Studio Installer에서 'Desktop development with C++' Workload와 Windows SDK가 정상 설치되었는지 확인합니다.",
+    "빌드 중 네트워크 연결 끊김 → Kit SDK 및 필수 종속성 Package 다운로드를 위해 안정적인 인터넷 연결 상태를 유지합니다."
   ],
   "related": [
     "OpenUSD",
@@ -93,5 +99,7 @@
     "Git",
     "Microsoft Visual Studio"
   ],
-  "at": "2026-10-29T11:53:34.220578+00:00"
+  "at": "2026-10-29T11:53:34.220578+00:00",
+  "improved_at": "2026-12-02T17:27:54.367910+00:00",
+  "improve_note": "단계(steps)를 자연스러운 5단계로 정돈하고, 예시(examples)를 3개의 구체적인 실무 유스케이스로 보완하였으며, 실수를 방지하는 가이드와 when 항목을 표준화함."
 }
