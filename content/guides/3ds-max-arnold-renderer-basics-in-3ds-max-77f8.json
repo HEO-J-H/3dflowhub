@@ -12,12 +12,12 @@
     "GPU와 CPU를 모두 활용하여 효율적으로 렌더링 작업을 수행할 때"
   ],
   "steps": [
-    "Rendering 메뉴에서 Render Setup (F10)을 엽니다.",
-    "Common 탭 하단의 Assign Renderer에서 Production을 Arnold로 설정합니다.",
-    "Arnold Renderer 탭에서 GI(Global Illumination)와 Sampling 값을 세팅합니다.",
-    "Standard Material 대신 Arnold의 Standard Surface 재질을 적용합니다.",
-    "Arnold 전용 라이트(Physical Light 등)를 배치합니다.",
-    "Render Production (F9)을 눌러 최종 이미지를 확인합니다."
+    "렌더 설정 Hotkey(F10)를 눌러 Render Setup 창을 엽니다.",
+    "Common 탭 하단의 Assign Renderer 항목에서 Production을 Arnold로 지정합니다.",
+    "Arnold Renderer 탭에서 Sampling 및 Ray Depth 값을 작업 환경에 맞게 조절합니다.",
+    "Material Editor에서 표준 재질 대신 Arnold의 Standard Surface 재질을 적용합니다.",
+    "Create 패널의 Lights에서 Arnold 전용 Light(Physical Light 등)를 배치합니다.",
+    "렌더 설정 창에서 Render Production 버튼(또는 F9)을 눌러 최종 이미지를 확인합니다."
   ],
   "params": [
     {
@@ -45,24 +45,32 @@
     {
       "title": "실내 자연광(Daylight) 렌더링",
       "steps": [
-        "Create → Lights → Arnold → Physical Sky를 뷰포트에 배치합니다.",
-        "Render Setup에서 GI Diffuse Depth 값을 2 이상으로 올립니다.",
-        "Camera (AA) 샘플링을 높여 그림자 영역의 노이즈를 제거합니다."
+        "Create 패널의 Lights에서 Arnold → Physical Sky를 Viewport에 생성합니다.",
+        "Render Setup의 Arnold Renderer 탭에서 GI Diffuse Depth 값을 2 이상으로 올립니다.",
+        "Camera (AA) 샘플링을 적절히 높여 그림자 영역의 노이즈를 정리합니다."
       ]
     },
     {
       "title": "투명한 유리 컵 재질 설정",
       "steps": [
-        "Slate Material Editor를 엽니다.",
-        "Standard Surface 재질을 생성하고 모델에 적용합니다.",
-        "Transmission Weight 값을 1.0으로 올려 완전한 투명함을 만듭니다.",
-        "IOR 값을 유리 수치인 1.5로 설정합니다."
+        "Slate Material Editor를 열고 Standard Surface 재질을 추가하여 오브젝트에 적용합니다.",
+        "Transmission Weight 값을 1.0으로 설정하여 완전한 투명 상태를 만듭니다.",
+        "IOR(굴절률) 값을 유리 표준 수치인 1.5로 입력합니다."
+      ]
+    },
+    {
+      "title": "GPU 렌더링 활성화",
+      "steps": [
+        "Render Setup (F10)의 Arnold Renderer 탭을 엽니다.",
+        "System 카테고리 또는 Render Device 옵션에서 CPU를 GPU로 변경합니다.",
+        "호환되는 그래픽카드를 활용하여 렌더링 속도 단축 효과를 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "노이즈가 심함 → Camera (AA) 샘플링 값을 무조건 올리기보다 각 라이트와 디퓨즈 샘플을 확인하여 조절합니다.",
-    "렌더링 속도가 너무 느림 → 불필요하게 높은 Max Depth 값을 낮추고 GPU 렌더링 활성화를 검토합니다."
+    "노이즈가 심함 → Camera (AA) 샘플링 값만 무조건 올리기보다 Light 샘플 및 각 재질의 디퓨즈 샘플을 확인하여 개별 조절합니다.",
+    "렌더링 속도가 너무 느림 → 불필요하게 높은 Ray Depth 값을 낮추고 GPU 렌더링 활성화를 검토합니다.",
+    "투명한 물체가 검게 나옴 → Transmission Depth나 Ray Depth의 투과(Transmission) 횟수 제한 값이 너무 낮게 설정되어 있는지 확인하고 값을 높여줍니다."
   ],
   "related": [
     "Standard Surface",
@@ -93,5 +101,7 @@
     "Assign Renderer",
     "Production",
     "Arnold"
-  ]
+  ],
+  "improved_at": "2026-12-02T12:37:31.890583+00:00",
+  "improve_note": "F10 단축키 명시, 렌더 설정 단계 보완, 예시 3개 및 실수 교정 3개로 구성 조정 완료"
 }
