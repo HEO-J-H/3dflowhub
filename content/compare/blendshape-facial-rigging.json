@@ -1,0 +1,89 @@
+{
+  "id": "blendshape-facial-rigging",
+  "title": "블렌드셰이프 페이셜 리깅 및 타겟 생성",
+  "task": "Creating facial expression targets (blendshapes/morph targets) and setting up driving node networks for character facial animation.",
+  "summary": "캐릭터 얼굴 애니메이션을 위한 표정 타겟(Blendshape 또는 Morph Target)을 제작하고 이를 제어하는 노드 네트워크를 설정하는 작업입니다. DCC와 게임 엔진마다 셰이프 관리 방식과 드라이버 연결 구조가 달라 파이프라인에 맞는 최적의 선택이 필요합니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Object Data Properties → Shape Keys",
+      "how": "Basis를 기준으로 + 버튼을 눌러 슬롯을 추가하고 Edit Mode에서 버텍스를 이동해 표정 타겟을 만듭니다. Drivers 기능을 활용해 커스텀 본이나 속성으로 블렌드셰이프를 구동합니다.",
+      "strength": "직관적인 셰이프 키 관리와 노드 기반 드라이버 설정",
+      "limit": "복잡한 안면 리깅 네트워크 관리 시 아웃라이너 복잡도 증가"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Modifier List → Morpher 수정자",
+      "how": "메쉬에 Morpher 수정자를 적용하고 채널 슬롯에 각 표정 타겟 메쉬를 로드합니다. Wire Parameters나 Expression Controller를 이용해 컨트롤러 오브젝트와 슬라이더를 연결합니다.",
+      "strength": "안정적인 채널 기반 웨이트 제어 및 모디파이어 스택 연동",
+      "limit": "메쉬 토폴로지가 변경되면 타겟 연결이 끊어지는 문제"
+    },
+    {
+      "tool": "Maya",
+      "where": "Shape Editor (Windows → Animation Editors → Shape Editor) 및 Node Editor",
+      "how": "Shape Editor에서 Blend Shape를 생성하고 타겟을 추가합니다. Node Editor에서 Set Driven Key나 제어 본의 어트리뷰트를 블렌드셰이프 채널에 연결하여 드라이버 네트워크를 구축합니다.",
+      "strength": "업계 표준의 강력한 Node Editor와 세밀한 Blend Shape 디폼 제어",
+      "limit": "노드 연결 구조가 복잡해지면 파이프라인 관리가 까다로움"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Geometry 노드 내부 → Blend Shapes 노드 및 VEX / CHOPs",
+      "how": "Blend Shapes 노드를 통해 여러 입력 지오메트리의 표정을 혼합하고, CHOPs(Channel Operators)나 Attribute VOP을 사용해 수학적 제어 네트워크를 구성합니다.",
+      "strength": "절차적(Procedural) 방식으로 대규모 표정 데이터 및 애니메이션 제어 가능",
+      "limit": "단순 예술적 페이셜 조형 작업에는 오버스펙이자 러닝커브가 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Control Rig 및 Skeletal Mesh Editor의 Curve 탭",
+      "how": "임포트된 블렌드셰이프 커브를 Control Rig 블루프린트에서 매핑하고, 뼈대 움직임이나 외부 입력(MetaHuman 등)과 연동하여 실시간으로 표정을 구동합니다.",
+      "strength": "게임 엔진 내에서 실시간 렌더링과 연동되는 고성능 페이셜 리깅",
+      "limit": "언리얼 내부에서 직접 새로운 타겟 메쉬 조형은 불가능"
+    },
+    {
+      "tool": "ZBrush",
+      "where": "Tool → Layers 패널 및 Morph Target 서브팔레트",
+      "how": "Layers를 이용해 비파괴적으로 각 표정 스컬프팅을 기록하거나, Morph Target(Store MT / Create Diff) 기능을 통해 기본형 대비 변화된 표정 메쉬를 추출합니다.",
+      "strength": "고해상도 디테일과 유기적인 스컬프팅으로 자연스러운 표정 형태 제작",
+      "limit": "애니메이션 드라이빙 네트워크 구축 기능은 없음 (형태 제작용)"
+    }
+  ],
+  "pick": [
+    {
+      "case": "고해상도 스컬프팅 기반으로 정교한 주름과 비대칭 표정 타겟을 만들 때",
+      "tool": "ZBrush",
+      "why": "수백만 폴리곤의 세밀한 피부 주름과 유기적인 형태를 잡는 데 가장 강력하며, Layers와 Morph Target으로 타겟을 쉽게 추출할 수 있기 때문입니다."
+    },
+    {
+      "case": "Maya에서 제작한 복잡한 안면 리그를 게임 엔진용으로 최적화할 때",
+      "tool": "Maya",
+      "why": "업계 표준의 Shape Editor와 Node Editor 조합을 통해 세밀한 립싱크 및 표정 드라이버 네트워크를 완성도 높게 구축할 수 있기 때문입니다."
+    },
+    {
+      "case": "오픈소스 파이프라인으로 캐릭터 모델링부터 표정 제어까지 한 번에 처리할 때",
+      "tool": "Blender",
+      "why": "Shape Keys와 Drivers 기능이 가볍고 강력하며 추가 비용 없이 독립된 애니메이션 파이프라인을 구축할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 블루프린트와 연동해 실시간 페이셜 애니메이션을 구동할 때",
+      "tool": "Unreal Engine",
+      "why": "Control Rig와 Skeletal Mesh Curve 시스템이 강력하여 실시간 렌더링 환경에서 최적의 퍼포먼스를 내기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC에서 엔진으로 내보낼 때는 반드시 FBX Export 옵션에서 Blend Shapes(Morph Targets) 항목이 체크되어 있는지 확인합니다.",
+    "모델의 Scale은 반드시 1.0으로 Apply(Freeze)하고, 축 시스템(Axis)은 대상 프로그램의 기준(Maya/Blender는 Y-Up, Unreal은 Z-Up)에 맞춰 내보냅니다.",
+    "블렌드셰이프 타겟 메쉬들의 정점 순서(Vertex Order)와 토폴로지가 기본 메쉬와 정확히 일치해야 오류가 나지 않습니다.",
+    "드라이버 노드 네트워크는 엔진마다 해석 방식이 다르므로, 최종 애니메이션은 FBX의 애니메이션 커브 또는 엔진 내 Control Rig로 재구축할 준비를 합니다."
+  ],
+  "apply": [
+    "ZBrush에서 스컬프팅한 고도화된 표정 레이어를 Maya/Blender로 가져와 베이스 메쉬의 Shape Key / Blend Shape 타겟으로 등록합니다.",
+    "음성 데이터(Audio) 입력 노드를 블렌드셰이프 드라이버 네트워크에 연결하여 자동 립싱크 프로토타입을 제작합니다.",
+    "Unreal Engine의 Control Rig와 결합하여 본 기반 안면 리지와 블렌드셰이프를 동시에 제어하는 하이브리드 페이셜 시스템을 구축합니다."
+  ],
+  "pitfalls": [
+    "실수: 토폴로지가 수정된 메쉬를 기존 블렌드셰이프 타겟에 적용하려다 에러가 발생함 → 해결: 타겟 메쉬 제작 시 반드시 원본 메쉬를 복제(Duplicate)하여 버텍스 순서를 유지한 상태에서 형태만 변형합니다.",
+    "실수: Blender에서 Scale을 적용하지 않고 셰이프 키를 만들어 엔진에서 형태가 일그러짐 → 해결: 오브젝트 모드에서 Ctrl+A를 눌러 Apply Scale을 실행한 후 표정 작업을 진행합니다.",
+    "실수: Maya Shape Editor에서 타겟 가중치가 1을 넘거나 엉뚱한 방향으로 뒤틀림 → 해결: 로컬 좌표계 기준 스킨 및 디포머 가중치 순서(History)를 점검하고 올바른 순서로 재정렬합니다."
+  ],
+  "at": "2026-12-02T13:06:42+00:00"
+}

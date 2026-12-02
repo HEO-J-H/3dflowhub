@@ -1,0 +1,84 @@
+{
+  "id": "gpu-cloth-simulation-game-engine",
+  "title": "게임 엔진 내 GPU 천 시뮬레이션 설정",
+  "task": "Configuring real-time cloth physics and wind forces using engine-specific components for interactive character costumes.",
+  "summary": "실시간 게임 엔진 및 DCC에서 인터랙티브 캐릭터 의상을 위한 실시간 천 물리 시뮬레이션과 바람(Wind) 힘을 설정하는 작업입니다. 각 툴마다 내장된 물리 엔진의 연산 방식과 컴포넌트 구조가 달라 캐릭터 움직임에 따른 반응성과 성능 최적화에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Physics (물리학) 탭 → Cloth 및 Force Field",
+      "how": "메시 오브젝트에 Cloth 물리 공식을 활성화하고, Wind Force Field를 추가하여 바람의 세기와 난류를 조절합니다.",
+      "strength": "가볍고 직관적인 파라미터로 빠른 설정 가능",
+      "limit": "실시간 게임 엔진 내에서 상호작용하기에는 연산 속도가 제한적"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Modify 탭 → Modifier List → Cloth",
+      "how": "Cloth 모디파이어를 적용한 뒤 Object Properties에서 외부 Forces(Wind 등)를 추가하여 시뮬레이션을 구동합니다.",
+      "strength": "전통적인 시뮬레이션 안정성과 정교한 충돌 처리",
+      "limit": "실시간 인터랙티브 환경보다는 오프라인 베이킹에 최적화됨"
+    },
+    {
+      "tool": "Maya",
+      "where": "nCloth 메뉴 세트 → nMesh → Create nCloth 및 Fields/Solvers → Wind",
+      "how": "nCloth 컴포넌트를 생성하고 Nucleus 노드를 통해 중력, 공기 저항, Wind 노드의 방향과 세기를 제어합니다.",
+      "strength": "강력한 nParticle 및 nCloth 통합 물리 프레임워크",
+      "limit": "실시간 게임 엔진용으로 쓸 때는 캐시 베이킹 과정이 필요"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Vellum 네트워크 (Vellum Cloth 태스크 및 Vellum Wind 노드)",
+      "how": "Vellum Constraint로 의상의 신축성을 정의하고, Vellum Wind 노드와 Force 노드를 연결해 실시간성에 준하는 물리 연산을 수행합니다.",
+      "strength": "노드 기반의 압도적인 물리 시뮬레이션 제어력",
+      "limit": "게임 엔진 실시간 런타임에 직접 연동하기 위한 별도 파이프라인 필요"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Skeletal Mesh Editor → Clothing 데이터 및 Chaos Cloth 설정",
+      "how": "Chaos Cloth 에셋을 생성하고 페인팅된즈(Weight Painting)와 바람 컴포넌트(Wind Directional Source)를 결합해 실시간 인터랙티브 의상을 구현합니다.",
+      "strength": "게임 엔진 내에서 직접 실시간 연산 및 뛰어난 퍼포먼스",
+      "limit": "정교한 주름 생성보다는 최적화와 안정성 위주"
+    },
+    {
+      "tool": "Unity",
+      "where": "GameObject → Effects → Cloth 컴포넌트",
+      "how": "스킨드 메시 렌더러가 있는 캐릭터에 Cloth 컴포넌트를 붙이고 외부 Wind Zone을 배치하여 실시간 바람 효과를 적용합니다.",
+      "strength": "가벼운 컴포넌트 구조로 모바일 및 PC 게임에 즉시 적용 가능",
+      "limit": "복잡한 고해상도 의상에서 충돌 관리가 다소 불안정함"
+    }
+  ],
+  "pick": [
+    {
+      "case": "언리얼 엔진 기반 실시간 액션 RPG 캐릭터 의상",
+      "tool": "Unreal Engine",
+      "why": "Chaos Cloth와 Wind Directional Source를 활용해 런타임 성능 저하 없이 자연스러운 바람 반응을 구현할 수 있습니다."
+    },
+    {
+      "case": "시네마틱 및 고품질 오프라인 의상 애니메이션 제작",
+      "tool": "Houdini",
+      "why": "Vellum 시스템을 통해 가장 사실적이고 섬세한 직물 질감과 바람에 날리는 깃발/옷감 주름을 만들 수 있기 때문입니다."
+    },
+    {
+      "case": "유니티 모바일/인디 게임의 가벼운 망토 및 의상 연출",
+      "tool": "Unity",
+      "why": "내장 Cloth 컴포넌트와 Wind Zone으로 리소스 부담을 최소화하면서 직관적으로 세팅할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "DCC(Blender/Maya/3ds Max)에서 게임 엔진으로 의상을 넘길 때는 반드시 스케일 단위를 통과(Scale Apply)시켜 물리 연산 오류를 방지합니다.",
+    "FBX 또는 USD 포맷 내보내기 시, 옷감에 적용된 가중치(Cloth Weight/Painting) 데이터가 유실되지 않는지 확인합니다.",
+    "축 방향(Axis)은 언리얼 엔진은 Z-up, 유니티는 Y-up 기준에 맞춰 내보내기 설정을 조정합니다.",
+    "메시의 정점(Vertex) 수와 토폴로지가 너무 고밀도이면 실시간 엔진에서 물리 연산 병목이 생기므로 적절히 최적화합니다."
+  ],
+  "apply": [
+    "캐릭터가 이동할 때 발생하는 속도 벡터를 바람 컴포넌트와 연동하여 달릴 때 옷이 뒤로 강하게 쏠리는 효과 구현",
+    "실내와 실외 환경에 따라 Wind Force의 세기와 난류(Turbulence) 값을 동적으로 변경하여 현장감 극대화",
+    "벨트나 장신구 같은 딱딱한 파츠는 Collision Mesh로 지정하여 옷감이 파고드는 현상 방지"
+  ],
+  "pitfalls": [
+    "{'error': '바람을 적용했는데 옷이 형태를 잃고 날아가 버림', 'fix': 'Cloth 설정의 Stretchy/Bend Stiffness(신축 및 굽힘 강도) 값이 너무 낮기 때문이므로 해당 수치를 높여 형태 유지력을 확보합니다.'}",
+    "{'error': '캐릭터가 움직일 때 몸 속으로 의상이 파고듦 (Clipping)', 'fix': '콜리전(Collision) 두께(Thickness) 설정을 늘리거나, 캐릭터 몸체에 맞춘 별도의 충돌 전용 로우폴리 메시를 활용합니다.'}",
+    "{'error': '실시간 엔진에서 시뮬레이션이 덜덜 떨리며 불안정함', 'fix': '서브스텝(Sub-steps) 값이 너무 낮거나 프레임 레이트가 불안정해서 발생하는 현상이므로 물리 서브스텝을 증가시킵니다.'}"
+  ],
+  "at": "2026-12-02T13:06:48+00:00"
+}
