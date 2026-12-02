@@ -9,14 +9,15 @@
   "when": [
     "Omniverse Launcher 또는 개별 앱 실행 시 검은 화면이 뜨거나 즉시 꺼질 때",
     "그래픽카드 Driver 버전이 오래되어 CUDA 또는 RTX 기능이 충돌할 때",
-    "신규 3D 아티스트가 Omniverse 환경 설정을 처음 구축할 때"
+    "신규 3D 아티스트가 Omniverse 환경 설정을 처음 구축하고 앱 구동을 테스트할 때"
   ],
   "steps": [
-    "현재 사용 중인 GPU 모델명과 Driver 버전을 확인합니다.",
-    "NVIDIA 공식 웹사이트 또는 GeForce Experience를 실행합니다.",
-    "Drivers 탭에서 최신 NVIDIA Studio Driver (또는 Game Ready Driver)를 다운로드합니다.",
-    "설치 옵션에서 Clean Installation(클린 설치)을 체크하여 이전 Driver 잔여물을 제거합니다.",
-    "PC를 재부팅한 후 NVIDIA Omniverse Launcher를 다시 실행합니다."
+    "현재 사용 중인 NVIDIA GPU 모델과 설치된 그래픽카드 Driver 버전을 확인합니다.",
+    "NVIDIA 공식 웹사이트 또는 GeForce Experience를 실행하여 최신 Driver를 검색합니다.",
+    "3D 작업 안정성을 위해 NVIDIA Studio Driver(또는 최신 Game Ready Driver)를 다운로드합니다.",
+    "설치 프로그램 실행 후 'Custom(사용자 정의) 설치'를 선택하고 'Perform a clean installation(클린 설치)' 항목에 체크합니다.",
+    "Driver 설치가 완료되면 PC를 완전히 재부팅합니다.",
+    "재부팅 후 NVIDIA Omniverse Launcher를 다시 실행하여 앱 구동 여부를 확인합니다."
   ],
   "params": [
     {
@@ -38,26 +39,36 @@
   ],
   "examples": [
     {
-      "title": "Driver 클린 설치로 실행 오류 해결",
+      "title": "GeForce Experience를 이용한 클린 설치",
       "steps": [
-        "GeForce Experience를 실행합니다.",
-        "Drivers 메뉴에서 최신 Studio Driver를 다운로드합니다.",
-        "Custom Installation을 선택하고 Clean Installation에 체크합니다.",
+        "GeForce Experience 프로그램을 실행하고 'Drivers' 탭으로 이동합니다.",
+        "최신 Studio Driver의 'Download'를 누르고 완료되면 'Custom Installation'을 선택합니다.",
+        "'Perform a clean installation'에 체크한 후 설치를 진행합니다.",
         "설치 완료 후 시스템을 재부팅합니다."
       ]
     },
     {
-      "title": "수동 Driver 업데이트",
+      "title": "NVIDIA 공식 웹사이트를 통한 수동 업데이트",
       "steps": [
         "NVIDIA 공식 Driver 다운로드 페이지에 접속합니다.",
-        "본인의 GPU 시리즈와 운영체제를 선택합니다.",
-        "Driver 타입을 Studio로 선택 후 다운로드 및 실행합니다."
+        "본인의 GPU 제품 시리즈와 운영체제 환경을 올바르게 선택합니다.",
+        "Download Type을 'Studio Driver'로 설정 후 검색 및 다운로드합니다.",
+        "다운로드한 실행 파일을 관리자 권한으로 열어 설치를 완료합니다."
+      ]
+    },
+    {
+      "title": "Driver 충돌로 인한 Omniverse 앱 강제 종료 해결",
+      "steps": [
+        "앱이 즉시 꺼지는 현상이 발생할 때 작업 관리자에서 백그라운드 Omniverse 프로세스를 종료합니다.",
+        "DDU(Display Driver Uninstaller) 등의 도구를 사용하여 기존 Driver 찌꺼기를 안전 모드에서 완전히 삭제합니다.",
+        "최신 NVIDIA Studio Driver를 재설치하고 PC를 재부팅하여 환경을 초기화합니다."
       ]
     }
   ],
   "mistakes": [
-    "재부팅 생략 → Driver 파일이 완전히 로드되지 않아 오류가 지속되므로 반드시 PC를 재부팅합니다.",
-    "Game Ready와 Studio Driver 혼용 → 3D 작업 안정성을 위해 가능하면 Studio Driver를 권장합니다."
+    "재부팅 생략 → Driver 파일이 시스템에 완전히 적용되지 않아 오류가 지속되므로 반드시 PC를 재부팅합니다.",
+    "클린 설치 미체크 → 이전 Driver의 손상된 캐시나 설정이 남아 충돌을 유발하므로 반드시 클린 설치 옵션을 사용합니다.",
+    "잘못된 Driver 선택 → 구형 드라이버나 호환되지 않는 버전을 설치하면 CUDA 초기화 실패로 이어지므로 최신 인증 Driver를 사용합니다."
   ],
   "related": [
     "NVIDIA Omniverse Launcher",
@@ -104,5 +115,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 UI 명칭과 드라이버 업데이트 절차가 정확하게 기술되어 있습니다."
-  }
+  },
+  "improved_at": "2026-12-02T06:15:13.757877+00:00",
+  "improve_note": "단계별 메뉴 경로를 실제 NVIDIA 설치 UI 용어(Custom Installation, Clean Installation)에 맞춰 명확하게 보완하고, 예시와 실수를 현업 기준에 맞게 구체화함."
 }

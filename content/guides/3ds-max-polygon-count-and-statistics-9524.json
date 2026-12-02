@@ -7,16 +7,16 @@
   "title": "폴리곤 수 보기(Statistics)",
   "summary": "3ds Max에서 씬 내 폴리곤 수와 프레임 레이트를 실시간으로 확인하여 최적화 상태를 점검하는 기능입니다. 게임 엔진이나 렌더링 전 성능 저하 요소를 파악할 때 사용합니다.",
   "when": [
-    "게임 엔진이나 웹용으로 에셋을 내보내기 전 폴리곤 예산을 확인할 때",
-    "복잡한 씬에서 뷰포트가 느려질 때 원인이 되는 고폴리곤 오브젝트를 찾을 때",
+    "게임 엔진이나 웹용으로 에셋을 Export 전 폴리곤 예산을 확인할 때",
+    "복잡한 씬에서 Viewport가 느려질 때 원인이 되는 고폴리곤 오브젝트를 찾을 때",
     "클라이언트나 팀에서 요구하는 폴리곤 한도(Poly Count)를 준수하고 있는지 검증할 때"
   ],
   "steps": [
-    "3ds Max 뷰포트 좌측 상단의 Viewport Label(예: [Standard] 또는 [Default])을 클릭합니다.",
-    "메뉴에서 Configure Viewports...를 선택합니다.",
-    "열린 창에서 Statistics 탭으로 이동합니다.",
-    "Show에 체크하여 활성화하고, Total(전체) 또는 Selected(선택) 옵션을 선택합니다.",
-    "단축키 7을 눌러 뷰포트에 폴리곤 카운트 통계를 직접 켜고 끌 수 있습니다."
+    "3ds Max Viewport 좌측 상단의 Viewport 라벨(예: [Standard] 또는 [Default_Lighting])을 클릭합니다.",
+    "열린 메뉴에서 Configure Viewports...를 선택해 설정 창을 엽니다.",
+    "Configure Viewports 창에서 Statistics 탭으로 이동합니다.",
+    "Show Statistics에 체크하고, Total 또는 Selected 옵션을 활성화하여 통계 표시 방식을 설정합니다.",
+    "Viewport가 활성화된 상태에서 Hotkey 7번을 눌러 화면에 폴리곤 카운트 통계를 직접 켜고 끕니다."
   ],
   "params": [
     {
@@ -45,22 +45,31 @@
       "title": "게임 캐릭터 에셋 폴리곤 검수",
       "steps": [
         "캐릭터 모델링을 전체 선택(Ctrl+A)합니다.",
-        "단축키 7을 눌러 뷰포트 통계를 켭니다.",
+        "Hotkey 7을 눌러 Viewport 통계를 켭니다.",
         "Selected 항목의 삼각형(Triangle) 개수가 게임 엔진 제한 수치 내에 있는지 확인합니다."
       ]
     },
     {
-      "title": "무거운 씬에서 고폴리곤 범인 찾기",
+      "title": "무거운 씬에서 고폴리곤 오브젝트 식별",
       "steps": [
-        "단축키 7을 켜서 전체 씬의 폴리곤 수를 확인합니다.",
-        "의심되는 오브젝트들을 하나씩 선택 해제해 봅니다.",
+        "Hotkey 7을 켜서 전체 씬의 폴리곤 수를 확인합니다.",
+        "의심되는 오브젝트들을 하나씩 선택 해제합니다.",
         "Selected 통계를 보며 폴리곤을 과도하게 차지하는 오브젝트를 찾아냅니다."
+      ]
+    },
+    {
+      "title": "Viewport 성능(FPS) 모니터링",
+      "steps": [
+        "Configure Viewports의 Statistics 탭에서 Framerate 옵션을 활성화합니다.",
+        "Hotkey 7을 눌러 Viewport 상단에 프레임 레이트를 표시합니다.",
+        "오브젝트를 조작하거나 애니메이션을 재생하며 Viewport 성능 저하 여부를 실시간으로 체크합니다."
       ]
     }
   ],
   "mistakes": [
     "서브오브젝트 모드에서 수치가 안 맞음 → 전체 씬이나 선택된 오브젝트 기준(Total/Selected) 설정이 꺼져 있거나 올바르지 않은지 확인합니다.",
-    "Modifier 적용 전후 수치 혼동 → TurboSmooth 등의 모디파이어가 뷰포트에서 켜져 있는지(Render 값이 아닌지) 확인합니다."
+    "Modifier 적용 전후 수치 혼동 → TurboSmooth 등의 Modifier가 Viewport와 렌더링 설정 값에 다르게 적용되어 있는지 확인합니다.",
+    "Hotkey 7이 작동하지 않음 → 3ds Max 기본 Hotkey 설정이 변경되었거나 Viewport가 활성화(Active) 상태인지 확인합니다."
   ],
   "related": [
     "Polygon Counter",
@@ -93,5 +102,7 @@
       "TurboSmooth 등의 모디파이어 뷰포트/렌더 설정 차이에 대한 설명이 다소 압축되어 있음"
     ],
     "fix_hint": "단축키와 뷰포트 메뉴 경로 등 기초적인 3ds Max 기능 설명 시, 초보자도 메뉴 위치를 쉽게 찾을 수 있도록 단계를 명확히 구분해 주세요."
-  }
+  },
+  "improved_at": "2026-12-02T06:15:09.145984+00:00",
+  "improve_note": "단축키 7번과 뷰포트 라벨 메뉴 진입 경로를 명확히 수정하고, 실전 예시 3가지와 구체적인 실무 실수 유형을 보완함."
 }
