@@ -1,0 +1,77 @@
+{
+  "id": "procedural-road-generation",
+  "title": "프로시저럴 도로 및 인프라 생성",
+  "task": "Generating roads, railways, and bridges along spline paths with automatic terrain adaptation and intersection blending.",
+  "summary": "스플라인 경로를 따라 도로, 철도, 교량을 생성하고 지형과의 자동 적응 및 교차로 블렌딩을 처리하는 작업입니다. 각 3D DCC와 엔진은 프로시저럴 노드 시스템, 모디파이어 스택, 혹은 엔진 전용 에디터 툴의 아키텍처에 따라 경로 변환 및 지형 스냅 방식이 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Geometry Nodes (Modifier Properties -> Add Modifier -> Geometry Nodes) 및 Curve Primitive 노드",
+      "how": "Curve 노드를 기반으로 프로시저럴하게 프로파일을 압출(Extrude)하고, Raycast 노드를 활용해 지형에 맞게 높낮이를 조절합니다.",
+      "strength": "무료이며 지오메트리 노드를 통해 완벽하게 제어 가능한 커스텀 프로시저럴 도로 생성 시스템 구축 가능",
+      "limit": "교차로 자동 블렌딩이나 복잡한 지형 매칭 로직을 처음부터 직접 노드로 구축해야 하므로 초기 학습 곡선이 높음"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel -> Create -> Shapes -> Line 후 Compound Objects -> Loft 또는 Civil View / 스플라인 기반 Civil 툴",
+      "how": "스플라인 경로에 2D 단면 모양을 Loft하거나 도로 전용 플러그인(Civil View 등)을 사용하여 지형 표면에 정렬하고 교차로를 생성합니다.",
+      "strength": "건축 및 토목(Civil) 시각화 실무에서 오랜 기간 검증된 스플라인 제어 및 도로 에셋 배치 워크플로우 제공",
+      "limit": "기본 기능만으로는 지형과의 실시간 동적 블렌딩이 제한적이며 복잡한 교차로 처리에 수동 편집이 많이 필요함"
+    },
+    {
+      "tool": "Maya",
+      "where": "Create -> Curve Tools 와 Animation/Polygon 메뉴의 Extrude 또는 Mash 노드 네트워크",
+      "how": "커브 경로를 따라 폴리곤 프로파일을 압출하고 MASH 네트워크나 모디파이어를 통해 가드레일, 가로등 등을 스캐터링합니다.",
+      "strength": "애니메이션 커브 및 노드 기반으로 경로 변형을 자유롭고 정교하게 애니메이션화 가능",
+      "limit": "도로 및 지형 맞춤형 전용 툴셋이 부족하여 교차로 블렌딩과 지형 적응 작업을 수동으로 처리해야 함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View -> Tab -> Curve 노드 및 PolyExtrude, Terrain Layer 커넥션 노드",
+      "how": "스플라인 곡선을 입력받아 튜블러(Tubular) 메시로 변환하고, Heightfield 데이터와 연동하여 도로 아래 지형을 자동으로 파내거나 돋우는 블렌딩을 수행합니다.",
+      "strength": "가장 강력한 프로시저럴 지형 연동 및 교차로, 터널, 교량 자동 생성 파이프라인 구축 가능",
+      "limit": "VEX 및 노드 네트워크 구조에 대한 높은 이해도가 필요하며 게임 엔진으로 내보낼 때 별도의 변환 작업 필요"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Landscape Mode -> Splines 툴 또는 PCG(Procedural Content Generation) 프레임워크",
+      "how": "랜드스케이프 스플라인을 생성하여 지형(Landscape)을 실시간으로 변형(Raise/Lower)하고 도로 메시와 교량 자산을 배치합니다.",
+      "strength": "게임 엔진 내에서 지형과 실시간으로 상호작용하며 대규모 오픈월드 도로망을 즉시 구축하고 최적화 가능",
+      "limit": "복잡한 곡면 교차로의 정밀한 형태 제어나 커스텀 단면 프로파일 수정은 3D DCC 작업에 비해 제약이 있음"
+    }
+  ],
+  "pick": [
+    {
+      "case": "언리얼 엔진 오픈월드에서 지형과 즉시 연동되는 도로망을 빠르게 구축할 때",
+      "tool": "Unreal Engine",
+      "why": "랜드스케이프 스플라인 도구를 사용하면 지형 높낮이가 도로에 맞춰 실시간으로 수정되고 교량 연결이 직관적이기 때문입니다."
+    },
+    {
+      "case": "복잡한 파라메트릭 교차로와 터널, 지형 절토/성토 시뮬레이션을 자동화할 때",
+      "tool": "Houdini",
+      "why": "높이맵(Heightfield) 데이터와 스플라인을 완벽하게 연동하여 지형 수정 및 도로 에셋 배치를 하나의 에디팅 시스템으로 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "오픈소스 환경에서 가볍고 유연한 커스텀 도로 생성 모디파이어를 직접 만들고 싶을 때",
+      "tool": "Blender",
+      "why": "지오메트리 노드를 통해 라이선스 비용 없이 원하는 형태의 도로 압출 및 커브 제어 노드 그룹을 영구적으로 활용할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC에서 엔진으로 내보낼 때는 축 방향(Z-up vs Y-up)과 스케일(Scale 1.0 적용, Ctrl+A)을 반드시 확인하고 FBX 또는 USD 포맷으로 익스포트합니다.",
+    "스플라인 데이터를 다른 소프트웨어로 전달할 때는 독점 포맷 대신 표준 FBX 커브 또는 USD Curve 스키마를 사용하여 포인트 왜곡을 방지합니다.",
+    "지형과 도로 메시의 버텍스 오버랩으로 인한 지진(Z-fighting) 현상을 방지하기 위해 도로 메시의 높이를 지형보다 미세하게 위로 오프셋(Offset)합니다.",
+    "도로 세그먼트와 교량 에셋은 모듈러 방식으로 제작하고 피벗(Pivot) 위치를 시작점에 정확히 일치시켜 스플라인 배치 시 정렬 오류를 줄입니다."
+  ],
+  "apply": [
+    "Houdini나 Blender 지오메트리 노드로 제작한 프로시저럴 도로 시스템을 에셋 라이브러리로 등록하여 도시 및 오픈월드 제작 시 반복 작업 시간을 단축합니다.",
+    "언리얼 엔진의 PCG 프레임워크와 랜드스케이프 스플라인을 결합하여 도로 주변의 가로수, 가드레일, 전봇대를 자동으로 산포합니다.",
+    "고해상도 CAD 도로 데이터를 스플라인으로 변환한 뒤 각 DCC에서 저폴리곤 게임용 최적화 도로 및 LOD 모델로 일괄 변환합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': 'Blender 등에서 스케일을 적용(Apply Scale)하지 않은 채 커브 압출을 적용하여 프로파일이 찌그러지는 현상', 'fix': '오브젝트 모드에서 Ctrl+A를 눌러 Scale을 1.0으로 초기화한 뒤 모디파이어를 적용합니다.'}",
+    "{'mistake': '언리얼 엔진 랜드스케이프 스플라인 사용 시 지형 변형(Deform Landscape) 옵션이 켜져 있어 지형이 울퉁불퉁해지는 현상', 'fix': '스플라인 세그먼트 세팅에서 Landscape Deform 옵션을 목적에 맞게 켜고 끄며, Control Point의 지형 탄젠트(Tangent) 값을 조절합니다.'}",
+    "{'mistake': 'Houdini에서 스플라인 리샘플링 시 간격이 일정하지 않아 도로 타일링 텍스처가 늘어나거나 찌그러지는 현상', 'fix': \"Resample 노드에서 'By Length' 옵션을 사용하고 세그먼트 길이를 도로 텍스처의 실제 물리 크기 비율에 정확히 맞춥니다.\"}"
+  ],
+  "at": "2026-12-02T10:05:59+00:00"
+}

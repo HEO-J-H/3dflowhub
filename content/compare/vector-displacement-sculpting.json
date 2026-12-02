@@ -1,0 +1,98 @@
+{
+  "id": "vector-displacement-sculpting",
+  "title": "벡터 디스플레이스먼트 스컬핑",
+  "task": "Sculpting high-frequency details using multi-resolution brushes and vector displacement maps for complex overhangs.",
+  "summary": "멀티레졸루션 브러시와 벡터 디스플레이스먼트 맵(VDM)을 사용하여 복잡한 언더컷과 고주파수 디테일을 스컬프팅하는 작업은 툴마다 브러시 알고리즘과 디비전 관리 방식이 다릅니다. 각 DCC 소프트웨어의 네이티브 및 대체 기능 처리 방식을 이해하면 파이프라인에 맞는 최적의 툴을 선택할 수 있습니다.",
+  "rows": [
+    {
+      "tool": "ZBrush",
+      "where": "Tool → Geometry (Divide / SDiv) / Brush → Vector Displacement Mesh",
+      "how": "SDiv 단계별로 다중 해상도를 유지하며 표준 브러시로 스컬프팅하거나, VDM 브러시로 언더컷이 포함된 입체적 형태를 한 번에 스탬핑합니다.",
+      "strength": "수천만 폴리곤 처리 능력과 완벽한 벡터 디스플레이스먼트 지원",
+      "limit": "토폴로지가 균일하지 않으면 다이나메시나 레토폴로지 작업이 선행되어야 함",
+      "category": "스컬프팅/VFX"
+    },
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Multiresolution / Sculpt Mode → Brush Settings",
+      "how": "Multiresolution 모디파이어를 추가하여 단계를 올린 뒤 Sculpt Mode에서 디테일을 스컬프팅하고, Texture 브러시 슬롯에 EXR 형식의 VDM을 불러와 적용합니다.",
+      "strength": "무료 오픈소스이며 최신 릴리스에서 VDM 브러시 지원이 대폭 강화됨",
+      "limit": "초고밀도 폴리곤에서 ZBrush에 비해 메모리 효율과 반응 속도가 다소 아쉬움",
+      "category": "일반 3D"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Modify Panel → Graphite Modeling Tools → Paint Deform / Displace Modifier",
+      "how": "Edit Poly 상태에서 Paint Deform 브러시로 표면을 변형하거나, 고밀도 메시 모델에 Displace 모디파이어와 맵을 적용해 디테일을 표현합니다.",
+      "strength": "하드서페이스 모델링 및 CAD 데이터 연계 파이프라인에서 친숙함",
+      "limit": "전통적인 유기적 스컬프팅과 VDM 브러시 실시간 스트로크 기능이 제한적임",
+      "category": "일반 3D"
+    },
+    {
+      "tool": "Maya",
+      "where": "Sculpting 탭 → Sculpting Tools / Mesh → Smooth Proxy",
+      "how": "Sculpting 메뉴셋의 브러시 툴을 사용하여 다중 해상도 프리뷰 기반으로 형태를 다듬고 고주파수 디테일을 브러싱합니다.",
+      "strength": "애니메이션 리깅 파이프라인과 원활하게 연동되는 유기적 편집 환경",
+      "limit": "순수 디지털 스컬프팅 전용 툴에 비해 브러시 반응 속도와 옵션이 단순함",
+      "category": "일반 3D"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Sculpt VOP / HeightField 또는 VDB 노드 기반 워크플로우",
+      "how": "VDB 변환을 거쳐 볼륨 및 절차적 노드 기반으로 고주파수 디테일을 생성하고 디스플레이스먼트를 적용합니다.",
+      "strength": "절차적 파이프라인과 방대한 데이터 처리에 압도적인 강점",
+      "limit": "직관적인 손으로 빚는 형태의 감성적 스컬프팅 작업에는 진입장이 높음",
+      "category": "VFX/시뮬레이션"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Landscape Mode / Modeling Mode → Sculpt 스툴 또는 Material VDM",
+      "how": "언리얼 엔진 5의 Modeling Mode 내 스컬프팅 툴을 사용하거나 머테리얼 내에서 VDM 텍스처를 적용해 실시간 지오메트리 변형을 표현합니다.",
+      "strength": "게임 엔진 내에서 직접 실시간 확인 및 수정 가능",
+      "limit": "오프라인 DCC 수준의 고밀도 멀티레졸루션 스컬프팅 세밀함은 부족함",
+      "category": "게임 엔진"
+    },
+    {
+      "tool": "Mudbox",
+      "where": "Sculpt Tools 탭 / Subdivide (Shift+D)",
+      "how": "Multiresolution 레벨을 올리면서 Sculpt 브러시와 스탬프를 사용하여 세부 디테일과 언더컷을 조형합니다.",
+      "strength": "Autodesk 제품군 간의 직관적이고 깔끔한 레이어 기반 워크플로우",
+      "limit": "현재 업데이트가 중단되어 최신 기술이나 플러그인 지원이 제한됨",
+      "category": "스컬프팅/VFX"
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 언더컷과 크리처 피부 주름을 정밀하게 스컬프팅할 때",
+      "tool": "ZBrush",
+      "why": "수천만 폴리곤을 지탱하는 안정적인 멀티레졸루션 시스템과 VDM 브러시 퍼포먼스가 가장 강력하기 때문입니다."
+    },
+    {
+      "case": "추가 라이선스 비용 없이 오픈소스로 멀티레졸루션 스컬프팅을 배울 때",
+      "tool": "Blender",
+      "why": "Multiresolution 모디파이어와 VDM 브러시 기능이 정식 지원되므로 실무급 작업이 가능하기 때문입니다."
+    },
+    {
+      "case": "절차적 데이터와 대규모 에셋 파이프라인 내에서 자동화 처리가 필요할 때",
+      "tool": "Houdini",
+      "why": "노드 기반 VDB 처리를 통해 수작업 없이 일괄적으로 디테일과 디스플레이스먼트를 적용할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 OBJ로 내보낼 때 ZBrush 등에서는 스케일 단위(Scale Units)와 축 방향(Y-Up)을 타겟 DCC 기준과 일치시켜야 합니다.",
+    "멀티레졸루션 모델을 주고받을 때는 최하위 레벨(SDiv 1)의 베이스 메시와 고주파수 노멀/벡터 디스플레이스먼트 맵을 분리하여 내보냅니다.",
+    "Blender에서 내보낼 때는 Apply Scale (Ctrl+A → Scale)을 반드시 실행하여 브러시 크기나 디스플레이스먼트 깊이 오류를 방지합니다.",
+    "VDM 맵은 일반 흑백 맵과 달리 채널 정보가 중요하므로 반드시 32비트 EXR 포맷으로 저장 및 교환해야 합니다."
+  ],
+  "apply": [
+    "ZBrush에서 제작한 복잡한 언더컷 VDM 브러시를 Blender나 Maya 프로젝트에 임포트하여 반복적인 디테일 작업 시간을 단축합니다.",
+    "Houdini의 절차적 노드망과 연계하여 지형 및 갑옷 표면의 반복되는 고주파수 패턴을 대량으로 생성합니다.",
+    "게임 엔진(Unreal Engine) 내에서 런타임 최적화를 위해 로우폴리곤 모델에 VDM 머테리얼을 적용하여 실시간 입체감을 구현합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': 'Blender에서 멀티레졸루션 스컬프팅 시 브러시가 찌그러지거나 깊이가 이상하게 적용됨', 'fix': 'Object 모드에서 Ctrl+A를 눌러 Scale 값을 반드시 1.0으로 Apply 한 후 스컬프팅을 재시도합니다.'}",
+    "{'mistake': 'VDM 브러시 사용 시 언더컷 방향이 왜곡되거나 뒤집혀서 나타남', 'fix': '모델의 UV가 겹치지 않게(Non-overlapping) 올바르게 펴져 있는지 확인하고 맵의 색상 공간(Color Space) 설정이 올바른지 점검합니다.'}",
+    "{'mistake': '멀티레졸루션 단계를 높였을 때 뷰포트가 심하게 느려지거나 다운됨', 'fix': '메시의 폴리곤 밀도가 과도하게 높은지 확인하고, 숨기기(Hide) 기능이나 부분 마스크(Mask)를 활용해 작업 영역을 분할합니다.'}"
+  ],
+  "at": "2026-12-02T10:05:52+00:00"
+}
