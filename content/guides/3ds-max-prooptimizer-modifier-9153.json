@@ -12,11 +12,11 @@
     "복잡한 CAD 데이터를 가볍게 변환하여 작업 속도를 높일 때"
   ],
   "steps": [
-    "뷰포트에서 최적화할 3D 오브젝트를 선택합니다.",
-    "Modifier List에서 ProOptimizer를 찾아 적용합니다.",
-    "Parameters 롤아웃에서 Calculate 버튼을 클릭하여 현재 메시를 분석합니다.",
-    "Vertex % 또는 Vertex Count 값을 조절하여 폴리곤 수를 줄입니다.",
-    "Keep Textures나 Keep Material Boundaries 등 필요한 옵션을 체크합니다."
+    "Viewport에서 최적화할 3D 오브젝트를 선택합니다.",
+    "Modify 패널의 Modifier List에서 ProOptimizer를 찾아 적용합니다.",
+    "Parameters 롤아웃에서 Calculate 버튼을 클릭하여 현재 메시 구조를 분석합니다.",
+    "Vertex % 또는 Vertex Count 값을 조절하여 원하는 만큼 폴리곤 수를 줄입니다.",
+    "필요에 따라 Keep Textures나 Keep Material Boundaries 옵션을 체크하여 디테일을 보호합니다."
   ],
   "params": [
     {
@@ -49,7 +49,7 @@
       "title": "하이폴리곤 스캔 모델 최적화",
       "steps": [
         "스캔 받은 고용량 오브젝트를 선택하고 ProOptimizer를 적용합니다.",
-        "Calculate를 눌러 분석한 뒤, Vertex %를 30%로 낮춥니다.",
+        "Calculate를 눌러 분석한 뒤, Vertex %를 낮추어 용량을 줄입니다.",
         "Keep Textures를 켜서 UV 왜곡을 방지합니다."
       ]
     },
@@ -57,14 +57,23 @@
       "title": "배경 에셋 로우폴리곤 제작",
       "steps": [
         "배경용 건축물 오브젝트에 ProOptimizer를 적용합니다.",
-        "Vertex Count를 낮추어 실시간 렌더링에 적합한 수준으로 맞춥니다.",
+        "Vertex Count를 조절하여 실시간 엔진에 적합한 수준으로 맞춥니다.",
         "Keep Material Boundaries를 켜서 매질 경계의 각을 보존합니다."
+      ]
+    },
+    {
+      "title": "대칭 오브젝트 최적화",
+      "steps": [
+        "대칭 구조의 오브젝트에 ProOptimizer를 적용합니다.",
+        "Calculate를 실행하고 Keep UV Seams 등의 옵션을 점검합니다.",
+        "대칭면의 외형이 무너지지 않는 선에서 Vertex %를 조절합니다."
       ]
     }
   ],
   "mistakes": [
     "Calculate 버튼을 누르지 않고 값을 조절함 → 반드시 Calculate를 먼저 실행한 뒤 값을 줄이세요.",
-    "텍스처 유지 옵션을 끄고 최적화함 → Keep Textures를 체크하여 UV 깨짐을 방지하세요."
+    "텍스처 유지 옵션을 끄고 최적화함 → Keep Textures를 체크하여 UV 깨짐을 방지하세요.",
+    "Modifier를 적용한 뒤 수정 사항을 바로 반영하려 함 → Base 오브젝트의 Topology가 변경되면 Calculate를 다시 실행해야 합니다."
   ],
   "related": [
     "MultiRes",
@@ -91,5 +100,7 @@
   "menu_path": [
     "Modifier List",
     "ProOptimizer"
-  ]
+  ],
+  "improved_at": "2026-12-02T01:14:06.912076+00:00",
+  "improve_note": "Modifier List 경로 구체화, 3개의 구체적인 실무 예시 구성, 그리고 자주 하는 실수 3가지와 해결 방법으로 보완함."
 }

@@ -7,16 +7,16 @@
   "title": "Sweep — 스플라인 따라 단면 뽑기",
   "summary": "Sweep modifier는 프로파일 스플라인을 경로 스플라인에 따라 따라가게 하여 3D 형태를 생성합니다.",
   "when": [
-    "복잡한 파이프·튜브를 만들 때",
-    "프로파일을 경로에 맞춰 회전·스케일링할 때",
-    "다양한 단면을 가진 리본·리드 형태를 만들 때"
+    "복잡한 파이프나 튜브 형태를 제작할 때",
+    "몰딩이나 걸레받이 같은 건축 장식 요소를 만들 때",
+    "단면이 일정하거나 변화하는 입체 구조물을 모델링할 때"
   ],
   "steps": [
-    "경로가 될 Spline을 그린다 (Create → Shapes → Line)",
-    "단면이 될 프로파일 Spline을 만든다 (Create → Shapes → Circle 등)",
-    "경로 Spline을 선택하고 Modifier List → Sweep (단축키 Alt+Q)",
-    "Sweep 파라미터에서 Profile 슬롯에 프로파일 Spline을 드래그한다",
-    "필요에 따라 Segments·Twist·Scale·Cap Ends 등을 조정한다"
+    "경로가 될 Spline을 Viewport에 그린다 (Create → Shapes → Line 등)",
+    "단면이 될 프로파일 Spline을 별도로 생성한다 (Circle, Rectangle 등)",
+    "경로 Spline을 선택한 상태에서 Modifier List에서 Sweep을 적용한다",
+    "Sweep 파라미터 롤아웃에서 Use Custom Section을 선택하고 Pick Profile을 클릭한 뒤 프로파일 Spline을 클릭한다",
+    "필요에 따라 Path/Shape Segments, Pivot Alignment, Cap Ends 등의 옵션을 조정한다"
   ],
   "params": [
     {
@@ -46,28 +46,36 @@
   ],
   "examples": [
     {
-      "title": "파이프 만들기",
+      "title": "원형 파이프 모델링",
       "steps": [
-        "경로 Spline을 직선으로 그린다",
-        "프로파일을 원형 Spline으로 만든다",
-        "경로에 Sweep 적용 후 프로파일 지정",
-        "Segments를 늘리고 Cap Ends를 체크한다"
+        "Line으로 파이프가 지나갈 경로를 그린다",
+        "Circle로 파이프 단면 스플라인을 생성한다",
+        "경로에 Sweep을 적용하고 Pick Profile로 원형을 지정한다",
+        "Cap Ends를 켜서 양쪽 마감면을 생성한다"
       ]
     },
     {
-      "title": "리본 형태",
+      "title": "건축용 몰딩 제작",
       "steps": [
-        "곡선 경로 Spline을 그린다",
-        "얇은 사각형 프로파일을 만든다",
-        "Sweep 적용·프로파일 지정 후 Twist와 Scale 조정",
-        "Cap Ends를 끄고 원하는 길이까지 늘린다"
+        "벽면을 따라 이어지는 경로 스플라인을 준비한다",
+        "Rectangle과 Line을 조합하여 몰딩 단면 프로파일을 만든다",
+        "Sweep을 적용한 뒤 Align 옵션을 조절해 벽에 밀착시킨다"
+      ]
+    },
+    {
+      "title": "트위스트 리본 형태 제작",
+      "steps": [
+        "직선 또는 곡선 경로 스플라인을 생성한다",
+        "얇고 긴 Rectangle 프로파일로 Sweep을 적용한다",
+        "Twist 값을 높여 나선형으로 비틀린 리본 형태를 만든다"
       ]
     }
   ],
   "mistakes": [
-    "프로파일이 경로와 다른 레이어에 있어 인식 안됨 → 프로파일을 같은 레이어에 두거나 레퍼런스 선택",
-    "Segments를 너무 낮게 설정 → 곡선이 거칠어짐, Segments 값을 높인다",
-    "프로파일 방향이 뒤집힘 → 프로파일을 Flip하거나 Align 옵션을 바꾼다"
+    "프로파일이 지정되지 않거나 인식이 안 됨 → Use Custom Section이 체크되어 있는지 확인하고 Pick Profile로 다시 지정",
+    "곡선 경로가 각져 보임 → Path Steps 또는 Segments 값을 높여 부드럽게 조정",
+    "프로파일 방향이나 위치가 어긋남 → Align 롤아웃의 정렬 격자(Alignment Grid)를 변경하거나 프로파일의 Pivot을 수정",
+    "면이 뒤집히거나 꼬임 현상 발생 → 경로 스플라인의 Vertex 순서(Reverse)나 꺾임 정도를 확인"
   ],
   "related": [
     "Extrude",
@@ -98,5 +106,7 @@
     "Line",
     "Circle",
     "Modifier List"
-  ]
+  ],
+  "improved_at": "2026-12-02T01:14:04.678241+00:00",
+  "improve_note": "스위프 적용 단계의 잘못된 단축키(Alt+Q는 격리 모드)와 메뉴 경로를 수정하고, 실제 3ds Max의 'Use Custom Section' 및 'Pick Profile' 명칭에 맞게 절차를 보완함. 실무 활용 예시 3가지를 구체화함."
 }

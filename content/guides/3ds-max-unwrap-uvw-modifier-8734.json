@@ -7,16 +7,16 @@
   "title": "Unwrap UVW — UV 펼치기",
   "summary": "Unwrap UVW modifier는 3D 모델의 UV를 펼쳐 텍스처 매핑을 준비하는 도구입니다.",
   "when": [
-    "복잡한 모델의 UV를 처음 만들 때",
-    "기존 UV를 재배치하거나 리페이스할 때",
-    "텍스처 누락을 방지하기 위해 UV 겹침을 확인할 때"
+    "복잡한 3D 모델의 UV 맵을 새로 제작할 때",
+    "텍스처 맵핑을 위한 2D 공간을 최적화할 때",
+    "기존 UV의 왜곡을 수정하고 재배치할 때"
   ],
   "steps": [
-    "객체 선택 → Modifier List > Unwrap UVW (단축키: Alt+U)",
-    "Modifier Stack에서 Unwrap UVW를 선택하고 ‘Open UV Editor’ 클릭",
-    "UV Editor에서 ‘Select’ 툴로 펼칠 면 선택",
-    "툴바의 ‘Unwrap’ 버튼을 눌러 자동 펼치기 실행",
-    "필요시 ‘Pack’ 버튼으로 UV 섬을 자동 정렬"
+    "편집할 3D 객체 선택 후 Modifier List에서 ‘Unwrap UVW’ 적용",
+    "Modifier Stack에서 Unwrap UVW 하위의 ‘Open UV Editor’ 실행",
+    "UV Editor 창에서 면(Polygon) 또는 심(Seam) 모드로 UV 영역 지정",
+    "Flatten Mapping, Peel, Relax 등의 도구를 사용하여 UV 펼치기",
+    "Pack UVs 기능을 이용해 UV 아일랜드들을 0-1 공간 내에 정렬"
   ],
   "params": [
     {
@@ -46,27 +46,37 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 얼굴 텍스처링",
+      "title": "하드서페이스 모델 UV 작업",
       "steps": [
-        "얼굴 메쉬 선택 → Unwrap UVW 적용",
-        "‘Select’ → 얼굴 전체 면 선택",
-        "‘Unwrap’ 실행 후 ‘Pack’으로 UV 정렬",
-        "UV Editor에서 세부 ‘Relax’로 왜곡 보정"
+        "기계 부품 메쉬 선택 후 Unwrap UVW 적용",
+        "각 면의 경계에 심(Seam)을 생성",
+        "Flatten Mapping을 실행하여 각 부품별 UV 전개",
+        "Pack 기능을 사용하여 UV 아일랜드 정리"
       ]
     },
     {
-      "title": "간단한 상자 모델 UV 설정",
+      "title": "유기적 캐릭터 모델 UV 전개",
       "steps": [
-        "상자 메쉬 선택 → Unwrap UVW 적용",
-        "‘Select’ → 각 면 선택 후 ‘Flatten Mapping’ 사용",
-        "‘Pack’으로 6면을 한 화면에 배치"
+        "캐릭터 메쉬에 Unwrap UVW 적용 후 Open UV Editor 실행",
+        "숨겨진 부위에 심을 넣고 Quick Peel 실행",
+        "Relax 툴을 적용하여 텍스처 왜곡 완화",
+        "픽셀 밀도가 균일하도록 UV 크기 조정"
+      ]
+    },
+    {
+      "title": "프랍(Props) 에셋 텍스처 준비",
+      "steps": [
+        "단순한 가구 또는 소품 메쉬 선택",
+        "Flatten Mapping을 이용해 주요 면들을 빠르게 분할",
+        "필요한 부분은 수동으로 Stitch하여 연결",
+        "Pack UV로 최종 배치 마무리"
       ]
     }
   ],
   "mistakes": [
-    "UV가 겹친 상태로 렌더 → ‘Pack’으로 겹침 해제 후 재배치",
-    "UV 스케일이 너무 작아 텍스처 해상도 저하 → ‘Scale’ 파라미터로 적절히 확대",
-    "자동 펼친 뒤 왜곡이 남음 → ‘Relax’ 옵션을 여러 번 적용"
+    "UV가 서로 겹친 상태로 텍스처 작업 진행 → Pack 기능 또는 수동 이동으로 겹침(Overlap) 해제",
+    "자동 펼치기 후 심한 왜곡 방치 → Relax 기능을 반복 적용하여 왜곡 보정",
+    "UV 아일랜드 간격이 너무 좁아 텍스처가 번짐 → Pack 설정에서 Padding 값을 주어 여백 확보"
   ],
   "related": [
     "UVW Mapping",
@@ -112,5 +122,7 @@
       "메뉴 경로 및 UI 용어 설명에서 일부 기능의 위치가 직관적이지 않음"
     ],
     "fix_hint": "소프트웨어의 기본 단축키와 공식 UI 메뉴 경로는 정확하게 검증된 사실만 기재해야 합니다."
-  }
+  },
+  "improved_at": "2026-12-02T01:14:01.852186+00:00",
+  "improve_note": "단축키 오류(Alt+U) 및 부정확한 메뉴 경로를 수정하고, 단계와 실습 예시를 3ds Max 표준 워크플로우에 맞게 정밀 보완함."
 }
