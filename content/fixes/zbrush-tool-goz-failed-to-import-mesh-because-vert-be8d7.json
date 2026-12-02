@@ -1,0 +1,38 @@
+{
+  "id": "zbrush-tool-goz-failed-to-import-mesh-because-vert-be8d7",
+  "kind": "fix",
+  "tool": "ZBrush",
+  "error": "Tool: GoZ failed to import mesh because vertex order was modified",
+  "title": "Tool: GoZ failed to import mesh because vertex order was modified 오류 해결",
+  "summary": "ZBrush에서 외부 3D 프로그램(Maya, Blender 등)으로 보냈던 메쉬를 GoZ를 통해 다시 가져올 때, 정점 순서(Vertex Order)나 Topology가 수정되어 원래 메쉬와 일치하지 않을 때 발생하는 오류입니다.",
+  "causes": [
+    "외부 프로그램에서 모델링 편집 중 Vertex를 추가·삭제하거나 면을 재구성하여 정점 인덱스가 변경된 경우",
+    "외부 프로그램에서 메쉬를 미러링(Mirror)하거나 대칭(Symmetry) 작업을 거쳐 정점 순서가 뒤바뀐 경우",
+    "외부 프로그램에서 오브젝트를 완전히 새로 만들거나 별도의 메쉬와 결합(Combine/Join)한 경우"
+  ],
+  "steps": [
+    "ZBrush에서 원본 SubTool을 선택합니다.",
+    "외부 프로그램으로 메쉬를 다시 Export 전인 상태의 원본 데이터를 확인합니다.",
+    "외부 프로그램에서 정점 순서를 변경하는 작업(Topology 수정, 면 분할, 메쉬 합치기 등)을 취소하거나 원본 정점 구조를 유지한 상태로 수정 작업을 진행합니다.",
+    "필요한 경우 ZBrush의 Project History나 Morph Target 기능을 활용해 디테일을 복원합니다.",
+    "GoZ 버튼을 다시 눌러 ZBrush로 메쉬를 정상적으로 임포트합니다."
+  ],
+  "check": [
+    "GoZ를 통해 메쉬를 다시 가져올 때 'Tool: GoZ failed to import mesh because vertex order was modified' 오류 메시지가 뜨지 않고 정상적으로 SubTool이 교체되는지 확인합니다.",
+    "ZBrush Viewport에서 모델의 형태와 디테일이 깨짐 없이 잘 들어왔는지 확인합니다."
+  ],
+  "prevent": [
+    "GoZ 연동 작업 중에는 외부 프로그램에서 Vertex 순서나 Topology를 임의로 추가·삭제하지 않습니다.",
+    "형태 수정이 필요한 경우 Topology를 변경하지 않는 스컬프팅 브러시 위주로 작업합니다."
+  ],
+  "keywords": [
+    "GoZ 오류",
+    "ZBrush vertex order modified",
+    "GoZ import mesh error",
+    "ZBrush 고즈 오류",
+    "정점 순서 변경 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-02T04:04:40+00:00"
+}

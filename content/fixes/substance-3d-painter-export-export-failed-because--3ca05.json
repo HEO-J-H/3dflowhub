@@ -1,0 +1,38 @@
+{
+  "id": "substance-3d-painter-export-export-failed-because--3ca05",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Painter: [Export] Export failed because texture set has missing texture channels",
+  "title": "Painter: [Export] Export failed because texture set has missing texture channels",
+  "summary": "Substance 3D Painter에서 텍스처를 내보내(Export)려 할 때, 현재 텍스처 세트(Texture Set)에 Export 설정에서 요구하는 채널(예: Base Color, Normal, Roughness 등)이 누락되어 있어 발생하는 오류입니다.",
+  "causes": [
+    "Texture Set Settings에서 필요한 채널(예: Normal, Height 등)을 추가하지 않은 상태로 Shader를 사용 중인 경우",
+    "Export Configurations에서 선택한 Preset이 요구하는 채널이 현재 텍스처 세트에 존재하지 않는 경우",
+    "커스텀 Shader를 적용했으나 해당 Shader가 요구하는 특정 채널이 빠져 있는 경우"
+  ],
+  "steps": [
+    "Substance 3D Painter 우측 상단의 Texture Set Settings 패널을 엽니다.",
+    "Channels 항목에서 현재 누락된 채널(예: Normal, Roughness 등)의 [+] 버튼을 눌러 추가합니다.",
+    "File 메뉴에서 Export Textures (Ctrl+Shift+E)를 엽니다.",
+    "Output Template을 현재 텍스처 세트 구조에 맞는 Preset(예: PBR Metallic Roughness 등)으로 변경합니다.",
+    "Export 버튼을 눌러 오류 없이 내보내지는지 확인합니다."
+  ],
+  "check": [
+    "Export Textures 창에서 누락된 채널 경고나 빨간색 느낌표 아이콘이 사라졌는지 확인합니다.",
+    "지정한 경로에 누락 없이 모든 텍스처 맵 파일이 정상적으로 생성되었는지 확인합니다."
+  ],
+  "prevent": [
+    "새 프로젝트를 시작하거나 Template을 고를 때 사용하려는 렌더러(Unreal, Unity, V-Ray 등)에 맞는 채널 구성인지 미리 확인합니다.",
+    "커스텀 Shader를 가져올 때는 필요한 텍스처 채널이 모두 포함되어 있는지 Texture Set Settings에서 먼저 점검합니다."
+  ],
+  "keywords": [
+    "Substance Painter 텍스처 Export 오류",
+    "Export failed missing texture channels",
+    "텍스처 세트 채널 누락",
+    "Painter 맵 Export 실패",
+    "Texture Set Settings 채널 추가"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-02T04:04:42+00:00"
+}
