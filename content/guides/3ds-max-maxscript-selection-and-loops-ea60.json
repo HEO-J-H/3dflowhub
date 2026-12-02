@@ -12,11 +12,11 @@
     "특정 규칙에 따라 오브젝트들을 일괄 정렬하거나 배치해야 할 때"
   ],
   "steps": [
-    "상단 메인 메뉴 바에서 Scripting 툴바를 찾습니다.",
-    "Scripting → MAXScript Listener를 클릭하거나 Hotkey F11을 눌러 리스너 창을 엽니다.",
-    "하단 미니 리스너 창이나 상단 대형 창의 입력 칸에 selection(선택된 오브젝트 제어)이나 for 문 구문을 작성합니다.",
+    "상단 메인 메뉴 바에서 'Scripting'을 클릭합니다.",
+    "메뉴 하위 항목에서 'MAXScript Listener'를 클릭하거나 Hotkey F11을 눌러 리스너 창을 엽니다.",
+    "리스너 창의 하단 입력 칸에 selection 또는 for 문 구문을 작성합니다.",
     "예시로 'for o in selection do o.wirecolor = color 255 0 0'을 입력하고 Enter를 누릅니다.",
-    "뷰포트에서 현재 선택된 모든 오브젝트의 와이어프레임 색상이 빨간색으로 변경된 것을 확인합니다."
+    "Viewport에서 현재 선택된 모든 오브젝트의 와이어프레임 색상이 빨간색으로 변경된 것을 확인합니다."
   ],
   "params": [
     {
@@ -40,23 +40,32 @@
     {
       "title": "선택된 모든 오브젝트 이름 뒤에 특정 접미사 붙이기",
       "steps": [
-        "Scripting > MAXScript Listener (F11)를 엽니다.",
+        "MAXScript Listener (F11) 창을 엽니다.",
         "코드 입력창에 'for o in selection do o.name += \"_LOD01\"'을 입력합니다.",
-        "Enter를 눌러 실행하고, Modify 패널에서 이름이 변경되었는지 확인합니다."
+        "Enter를 눌러 실행하고 이름이 변경되었는지 확인합니다."
       ]
     },
     {
       "title": "선택된 오브젝트들의 Z축 위치를 모두 0으로 초기화하기",
       "steps": [
-        "오브젝트 여러 개를 드래그하여 선택합니다.",
+        "변경할 오브젝트들을 다중 선택합니다.",
         "MAXScript Listener 창을 엽니다.",
         "'for o in selection do o.pos.z = 0'을 입력하고 실행합니다."
+      ]
+    },
+    {
+      "title": "선택된 오브젝트들의 렌더러 가시성(Renderable) 끄기",
+      "steps": [
+        "제어할 오브젝트들을 선택합니다.",
+        "MAXScript Listener 창을 엽니다.",
+        "'for o in selection do o.renderable = false'를 입력하고 실행합니다."
       ]
     }
   ],
   "mistakes": [
     "오타나 문법 오류 발생 시 'Runtime Error'가 뜸 → 대소문자와 띄어쓰기 규칙을 다시 확인하고 올바른 변수명을 사용합니다.",
-    "씬 전체 대상 반복문 실행 시 멈춤 현상 발생 → 'objects' 대신 필요한 조건이나 'selection' 범위 내에서만 먼저 테스트합니다."
+    "씬 전체 대상 반복문 실행 시 멈춤 현상 발생 → 'objects' 대신 필요한 조건이나 'selection' 범위 내에서만 먼저 테스트합니다.",
+    "속성 이름이나 메서드를 잘못 입력함 → MAXScript Help (F1)를 참고하여 정확한 속성 키워드를 사용합니다."
   ],
   "related": [
     "MAXScript Listener",
@@ -84,5 +93,7 @@
     "MAXScript Listener",
     "Hotkey F11"
   ],
-  "at": "2026-11-03T14:46:32.779312+00:00"
+  "at": "2026-11-03T14:46:32.779312+00:00",
+  "improved_at": "2026-12-02T22:20:28.204223+00:00",
+  "improve_note": "Scripting 툴바 관련 모호한 표현을 정식 메뉴 경로와 F11 단축키 기준으로 명확히 수정하고, 실무 예시 3개와 흔한 실수 3개로 구조를 보완함"
 }
