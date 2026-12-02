@@ -7,16 +7,16 @@
   "title": "활용 분야 — 디지털 트윈·로보틱스·디자인 리뷰",
   "summary": "NVIDIA Omniverse는 다양한 3D DCC 툴과 실시간으로 협업하고, 물리 기반 시뮬레이션과 실시간 레이 트레이싱을 수행하는 개방형 플랫폼입니다. USD(Universal Scene Description)를 기반으로 거대한 가상 세계를 통합하며, 최근 현대자동차, 두산, SK, LG 등 국내 대기업들과의 물리 AI 및 스마트 제조 공장 자동화·로보틱스 검증 협력, ABB Robotics와의 물리 AI 교육 프로그램 협력, 해양 파력 에너지를 데이터센터 전력원으로 전환하는 연구, Rockwell Automation의 Emulate3D 통합(Automation Fair 2026에서 발표된 가상 공장 솔루션을 통해 USD 기반 실시간 협업, 대규모 3D 디지털 뷰어 환경 구축 비용 절감, 엔지니어링 부서 간 데이터 병목 현상 감소, 공장 가동 전 검증 단계 단축, 단 정확도 검증 수치는 미공개되어 도입 전 자체 테스트 권장), 그리고 WPP와의 협력을 통한 2026년 생성형 AI 기반 광고 제작 및 대규모 3D 에셋 통합 시스템 구축 등이 활발히 진행되고 있습니다.",
   "when": [
-    "여러 아티스트가 3ds Max, Blender, Unreal Engine 등 서로 다른 툴의 데이터를 실시간으로 동기화하며 작업할 때",
-    "현대자동차, 두산, SK, LG 등 국내 대기업들의 제조 현장 적용 사례를 포함한 공장 자동화, 물류 센터, 스마트 시티, 건설 현장, 의료 분야 및 WPP와의 협업을 통한 대규모 브랜드 광고 제작 등 디지털 트윈 환경을 구축할 때",
-    "로보틱스 시뮬레이션을 통해 자율주행 로봇이나 산업용 로봇, 케이블 라우팅 로봇의 AI 모델을 가상 공간에서 학습시키고 검증할 때"
+    "여러 아티스트가 3ds Max, Blender, Unreal Engine 등 서로 다른 툴의 데이터를 실시간으로 동기화하며 공동 작업할 때",
+    "공장 자동화, 물류 센터, Smart 시티 등 제조 현장의 디지털 트윈 환경을 구축하고 사전 시뮬레이션을 진행할 때",
+    "로보틱스 시뮬레이션을 통해 자율주행 로봇이나 산업용 로봇의 AI 모델을 가상 공간에서 학습시키고 검증할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Launcher를 실행하고 Cache, Nucleus Server 등 필수 서비스를 설치합니다.",
-    "Nucleus를 통해 팀원들과 공유할 프로젝트 폴더 및 USD 기반의 협업 공간을 생성합니다.",
-    "3ds Max 또는 Blender에서 Omniverse Connect 플러그인을 활성화합니다.",
-    "DCC 툴의 뷰포트에서 Live Sync 기능을 켜고 실시간으로 데이터를 Nucleus 서버에 스트리밍합니다.",
-    "Omniverse Kit 기반 앱(예: Omniverse Create, View 또는 Isaac Sim, RobotStudio, Emulate3D 연동 환경, 생성형 AI 광고 제작 파이프라인)을 열어 통합된 씬을 확인하고 물리 엔진을 설정합니다."
+    "NVIDIA Omniverse Launcher를 실행하고 Cache 및 Nucleus Server 등 필수 서비스를 설치합니다.",
+    "Nucleus에 연결하여 팀원들과 공유할 프로젝트 폴더 및 USD 기반의 협업 공간을 생성합니다.",
+    "3ds Max 또는 Blender 등 작업 중인 DCC 툴에서 Omniverse Connect 플러그인을 활성화합니다.",
+    "DCC 툴의 Viewport에서 Live Sync 기능을 켜고 실시간으로 데이터를 Nucleus 서버에 스트리밍합니다.",
+    "USD Composer 또는 Isaac Sim 등의 Omniverse 기반 앱을 열어 통합된 씬을 확인하고 물리 엔진을 설정합니다."
   ],
   "params": [
     {
@@ -111,9 +111,9 @@
     }
   ],
   "mistakes": [
-    "USD 포맷으로 변환하기 전 원본 툴에서 스케일이나 트랜스폼이 초기화되지 않음 → 대상을 선택하고 Apply Scale 또는 Reset Transform 실행 후 내보내기",
+    "USD 포맷으로 변환하기 전 원본 툴에서 스케일이나 트랜스폼이 초기화되지 않음 → 대상을 선택하고 Apply Scale 또는 Reset Transform 실행 후 Export",
     "Nucleus 서버 연결이 끊긴 상태에서 Live Sync를 시도함 → Omniverse Launcher에서 Nucleus 서비스 상태와 로그인 확인",
-    "Rockwell Emulate3D 연동 시 물리 시뮬레이션 정확도 데이터가 미공개된 상태로 현장에 바로 적용함 → 도입 전 자체 벤치마크 테스트와 현장 오차 범위 검증 선행 필요"
+    "복잡한 CAD 데이터를 최적화 없이 그대로 불러와 Viewport 성능이 저하됨 → 폴리곤 수를 줄이고 Instance 에셋을 활용하여 최적화 수행"
   ],
   "related": [
     "Universal Scene Description (USD)",
@@ -304,5 +304,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "최신 Omniverse 생태계와 USD 기반 워크플로우를 정확한 공식 명칭과 함께 체계적으로 유지합니다."
-  }
+  },
+  "improved_at": "2026-12-02T20:48:09.340181+00:00",
+  "improve_note": "과도하게 구체적이거나 검증되지 않은 특정 기업의 최신 파트너십/수치 관련 내용을 간소화하고, 가이드의 핵심 구조인 3개의 예시와 3-4개의 실수를 표준 형식에 맞게 정돈함."
 }

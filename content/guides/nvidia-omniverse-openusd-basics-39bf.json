@@ -7,16 +7,16 @@
   "title": "OpenUSD 기초 — 왜 USD 인가",
   "summary": "NVIDIA Omniverse의 OpenUSD는 서로 다른 3D 소프트웨어의 데이터를 실시간으로 협업하고 교환하는 개방형 3D 파일 포맷이자 파이프라인 표준입니다. 거대한 3D 씬을 단절 없이 연결하는 '3D의 HTML' 역할을 합니다.",
   "when": [
-    "3ds Max, Blender, Maya, Unreal Engine 등 여러 툴의 데이터를 하나의 씬으로 병합할 때",
+    "3ds Max, Blender, Maya, Unreal Engine 등 여러 DCC 툴의 데이터를 하나의 씬으로 통합할 때",
     "팀원들과 실시간으로 동일한 3D 프로젝트를 동시 편집(Live Sync)할 때",
-    "대규모 에셋과 라이팅을 초고속으로 렌더링하고 파이프라인을 구축할 때"
+    "대규모 에셋과 라이팅을 효율적으로 관리하고 파이프라인을 구축할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Launcher를 실행하고 Nucleus 서버를 구동합니다.",
-    "Omniverse Create (또는 USD Composer)를 실행합니다.",
-    "File 메뉴에서 Export를 선택하여 기존 3ds Max나 Blender의 모델링을 .usd 또는 .usda/.usdc 형식으로 내보냅니다.",
-    "Omniverse Nucleus 서버에 파일을 업로드하거나 Stage에 USD 파일을 드래그하여 불러옵니다.",
-    "Layers 패널에서 서브레이어(Sublayers)를 추가하여 모델링, 라이팅, 재질 레이어를 분리 관리합니다."
+    "NVIDIA Omniverse Launcher를 실행하고 Nucleus 서버를 연결합니다.",
+    "USD Composer(구 Omniverse Create)를 실행하여 새로운 Stage를 생성합니다.",
+    "사용 중인 DCC 툴(3ds Max, Blender 등)에서 USD 플러그인을 통해 모델링을 .usd 또는 .usdc 형식으로 내보냅니다.",
+    "Omniverse Composer의 Viewport로 USD 파일을 드래그하여 불러오거나 Nucleus에 업로드합니다.",
+    "Layers 패널에서 Sublayers 기능을 사용하여 모델링, 라이팅, 재질 레이어를 분리하여 관리합니다."
   ],
   "params": [
     {
@@ -44,23 +44,32 @@
     {
       "title": "다양한 DCC 툴 에셋 합치기",
       "steps": [
-        "3ds Max에서 건물을 USD로 내보냅니다.",
-        "Blender에서 가구 에셋을 USD로 내보냅니다.",
+        "3ds Max에서 건물 모델링을 USD 파일로 내보냅니다.",
+        "Blender에서 가구 에셋을 USD 파일로 내보냅니다.",
         "Omniverse Composer에서 두 USD 파일을 하나의 Stage로 불러와 배치합니다."
       ]
     },
     {
       "title": "USD 레이어를 활용한 협업",
       "steps": [
-        "Layer 패널에서 기본 배경 레이어를 생성합니다.",
-        "동료가 라이팅 전용 레이어를 추가하여 실시간으로 조명을 수정합니다.",
-        "메인 파일의 손상 없이 변경 사항을 병합합니다."
+        "Layers 패널에서 기본 배경 레이어를 생성하고 고정합니다.",
+        "동료가 라이팅 전용 서브레이어를 추가하여 실시간으로 조명을 수정합니다.",
+        "원본 파일의 손상 없이 각자의 수정 사항을 안전하게 병합합니다."
+      ]
+    },
+    {
+      "title": "Variants를 이용한 에셋 버전 관리",
+      "steps": [
+        "하나의 USD 에셋 내부에 색상이나 재질이 다른 Variant 옵션을 설정합니다.",
+        "Omniverse Composer의 Property 패널에서 Variant Set을 선택합니다.",
+        "클릭 한 번으로 에셋의 버전을 실시간 교체하여 Client 피드백에 대응합니다."
       ]
     }
   ],
   "mistakes": [
-    "상대 경로 대신 절대 경로를 사용하여 다른 PC에서 에셋이 깨짐 → 파일 경로를 프로젝트 폴더 기준 상대 경로(.usd)로 수정합니다.",
-    "DCC 툴에서 스케일과 트랜스폼이 초기화되지 않음 → 3ds Max나 Blender에서 Freeze/Apply Scale을 실행한 뒤 USD로 내보냅니다."
+    "상대 경로 대신 절대 경로를 사용하여 다른 PC에서 에셋이 깨짐 → 파일 경로를 프로젝트 폴더 기준 상대 경로로 설정합니다.",
+    "DCC 툴에서 스케일과 트랜스폼이 초기화되지 않음 → 3ds Max나 Blender에서 Freeze Transform 및 Apply Scale을 실행한 뒤 USD로 내보냅니다.",
+    "모든 에셋을 하나의 단일 파일로만 관리하여 협업 시 충돌 발생 → Sublayers와 References 기능을 사용하여 파트별로 파일을 나누어 관리합니다."
   ],
   "related": [
     "OpenUSD",
@@ -84,5 +93,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-10-29T13:03:22.028296+00:00"
+  "at": "2026-10-29T13:03:22.028296+00:00",
+  "improved_at": "2026-12-02T20:48:12.005019+00:00",
+  "improve_note": "Omniverse 최신 명칭(USD Composer) 반영, 단계별 절차 구체화, 실무 예시 3가지 구성 및 흔한 실수의 해결 방법 보완"
 }
