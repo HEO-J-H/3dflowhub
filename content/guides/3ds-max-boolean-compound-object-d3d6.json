@@ -12,11 +12,11 @@
     "두 오브젝트가 겹치는 교차 영역(Intersection)만 남기고 싶을 때"
   ],
   "steps": [
-    "Create 패널에서 Geometry(지오메트리) 탭으로 이동합니다.",
-    "드롭다운 메뉴를 StandardPrimitives에서 Compound Objects로 변경합니다.",
-    "기준이 될 첫 번째 오브젝트를 선택하고 Boolean 버튼을 클릭합니다.",
-    "Pick Operand 버튼을 누르고 뺄셈이나 덧셈을 할 두 번째 오브젝트를 뷰포트에서 클릭합니다.",
-    "Parameters에서 Operation(Union, Subtraction 등) 방식을 선택하여 결과 형태를 조정합니다."
+    "Create 패널에서 Geometry 탭으로 이동한 뒤, 드롭다운 메뉴를 Standard Primitives에서 Compound Objects로 변경합니다.",
+    "기준이 될 첫 번째 오브젝트(Operand A)를 Viewport에서 선택합니다.",
+    "Compound Objects 롤아웃에서 Boolean 버튼을 클릭합니다.",
+    "Parameters 롤아웃에서 원하는 연산 방식(Union, Subtraction 등)을 먼저 선택합니다.",
+    "Pick Operand 버튼을 클릭하고 Viewport에서 두 번째 오브젝트(Operand B)를 선택하여 연산을 적용합니다."
   ],
   "params": [
     {
@@ -44,24 +44,35 @@
     {
       "title": "벽에 창문 구멍 뚫기",
       "steps": [
-        "벽 모델(A)과 창문 크기의 박스(B)를 준비합니다.",
-        "벽(A)을 선택한 뒤 Create 패널의 Compound Objects → Boolean을 실행합니다.",
-        "Pick Operand B를 누르고 창문 박스(B)를 클릭합니다.",
-        "Subtraction 옵션이 적용되어 벽에 깔끔한 구멍이 뚫립니다."
+        "벽 모델(A)과 창문 크기의 박스(B)를 겹치도록 배치합니다.",
+        "벽(A)을 선택하고 Create 패널의 Compound Objects ➔ Boolean을 실행합니다.",
+        "Parameters에서 Subtraction (A-B)을 선택합니다.",
+        "Pick Operand 버튼을 누르고 창문 박스(B)를 클릭하여 구멍을 뚫습니다."
       ]
     },
     {
       "title": "기계 부품 결합하기",
       "steps": [
-        "기본 판넬 메쉬와 돌출될 원기둥 메쉬를 배치합니다.",
-        "판넬을 선택하고 Boolean 컴파운드 오브젝트를 활성화합니다.",
-        "Union 옵션을 선택하고 원기둥을 피킹하여 하나의 오브젝트로 결합합니다."
+        "기본 판넬 메쉬와 결합할 원기둥 메쉬를 서로 닿게 배치합니다.",
+        "판넬을 선택한 상태로 Compound Objects ➔ Boolean을 실행합니다.",
+        "Parameters에서 Union 옵션을 선택합니다.",
+        "Pick Operand 버튼을 누르고 원기둥을 클릭해 하나의 메쉬로 합칩니다."
+      ]
+    },
+    {
+      "title": "교차 영역만 남겨서 복잡한 장식 만들기",
+      "steps": [
+        "서로 십자로 교차하는 두 개의 박스 오브젝트를 준비합니다.",
+        "첫 번째 박스를 선택하고 Boolean 복합 오브젝트를 활성화합니다.",
+        "Parameters에서 Intersection 옵션을 선택합니다.",
+        "Pick Operand를 누르고 두 번째 박스를 클릭하여 겹치는 부위만 남깁니다."
       ]
     }
   ],
   "mistakes": [
-    "구멍이 뚫리지 않고 면이 깨짐 → 두 오브젝트의 면(Face)이 완전히 겹치거나 노멀(Normal) 방향이 뒤집혀 있는지 확인하고 위치를 살짝 이동합니다.",
-    "불리언 연산 후 수정이 안 됨 → Modifier 패널에서 오퍼랜드(Operand) 하위 레벨로 진입하여 개별 오브젝트의 위치와 크기를 수정할 수 있음을 기억합니다."
+    "구멍이 뚫리지 않고 면이 깨짐 → 두 오브젝트의 면이 완전히 동일한 평상에 겹치거나 노멀 방향이 뒤집혀 발생하므로, 피킹할 오브젝트의 위치를 살짝 이동하거나 Normal 수정자를 확인합니다.",
+    "불리언 연산 후 수정이 안 됨 → Modifier 패널에서 Boolean 오브젝트를 펼치고 Operand 하위 레벨을 선택하면 개별 오브젝트의 위치와 파라미터를 언제든 수정할 수 있습니다.",
+    "오브젝트가 사라지거나 이상하게 겹침 → 연산 방식(Subtraction A-B와 B-A)을 잘못 선택한 경우이므로, Parameters 롤아웃에서 순서나 옵션을 확인합니다."
   ],
   "related": [
     "ProBoolean",
@@ -91,5 +102,7 @@
     "Compound Objects",
     "Boolean"
   ],
-  "at": "2026-10-31T01:09:24.824060+00:00"
+  "at": "2026-10-31T01:09:24.824060+00:00",
+  "improved_at": "2026-12-02T04:35:11.218641+00:00",
+  "improve_note": "Boolean 연산 시 버튼 순서와 오퍼랜드 피킹 절차를 3ds Max 실제 인터페이스에 맞게 정확히 교정하고, 실무 예시 3개와 구체적인 문제 해결법을 보완함."
 }

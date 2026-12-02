@@ -12,13 +12,10 @@
     "외곽선에 두께감을 주어 입체화(Extrude) 작업의 기본 형태를 잡을 때"
   ],
   "steps": [
-    "Create 패널에서 Shapes(라인 아이콘)를 선택하고 뷰포트에 스플라인 2개 이상을 그립니다.",
-    "첫 번째 스플라인을 선택하고 Command Panel -> Modify 탭으로 이동합니다.",
-    "Modifier List에서 Edit Spline 또는 Editable Spline 상태로 들어갑니다.",
-    "서브오브젝트 레벨 3(Spline) 또는 4(Segment)를 활성화합니다.",
-    "Geometry 하위 메뉴에서 Attach 버튼을 눌러 다른 스플라인을 하나의 오브젝트로 병합합니다.",
-    "Boolean 버튼(Union, Subtraction, Intersection 중 선택)을 켜고 병합할 다른 스플라인을 클릭합니다.",
-    "Outline 입력 칸에 수치를 넣고 Enter를 눌러 테두리 선을 생성합니다."
+    "Create 패널의 Shapes에서 Viewport에 2개 이상의 스플라인을 각각 생성합니다.",
+    "기준이 될 첫 번째 스플라인을 선택하고 Modify 탭에서 Editable Spline으로 변환하거나 Edit Spline Modifier를 적용합니다.",
+    "Geometry 롤아웃의 Attach 버튼을 클릭한 뒤, 합칠 다른 스플라인을 Viewport에서 클릭하여 하나의 오브젝트로 병합합니다.",
+    "서브오브젝트 레벨 3(Spline)으로 진입한 후, Boolean(Union, Subtraction, Intersection)을 켜고 대상 스플라인을 클릭하거나 Outline 수치를 입력합니다."
   ],
   "params": [
     {
@@ -46,26 +43,32 @@
     {
       "title": "도넛 모양(중앙에 구멍이 뚫린 판재) 만들기",
       "steps": [
-        "큰 원과 작은 원을 각각 뷰포트에 그립니다.",
-        "큰 원을 선택한 뒤 Edit Spline 모디파이어를 적용합니다.",
-        "Geometry rollout의 Attach를 눌러 작은 원을 선택합니다.",
-        "Boolean에서 Subtraction을 활성화하고 작은 원을 클릭합니다."
+        "큰 원과 작은 원을 각각 Viewport에 생성합니다.",
+        "큰 원에 Edit Spline Modifier를 적용하고 Attach로 작은 원을 하나의 오브젝트로 합칩니다.",
+        "Spline 서브오브젝트 레벨에서 Subtraction 버튼을 켜고 작은 원을 클릭합니다."
       ]
     },
     {
       "title": "액자 프레임 형태의 두께감 있는 외곽선 만들기",
       "steps": [
-        "사각형(Rectangle) 스플라인을 하나 생성합니다.",
-        "Modify 탭에서 Spline 서브오브젝트 레벨로 진입합니다.",
-        "사각형 전체 스플라인을 선택합니다.",
-        "Outline 수치 입력란에 값을 넣고 드래그하여 안쪽 테두리를 만듭니다."
+        "사각형(Rectangle) 스플라인을 하나 생성하고 Edit Spline을 적용합니다.",
+        "Spline 서브오브젝트 레벨로 진입하여 사각형 전체를 선택합니다.",
+        "Geometry 롤아웃의 Outline 입력란에 수치를 입력하거나 드래그하여 안쪽 테두리를 생성합니다."
+      ]
+    },
+    {
+      "title": "두 개의 도형이 겹친 복잡한 외곽선(Union) 만들기",
+      "steps": [
+        "원과 사각형이 일부 겹치도록 Viewport에 각각 생성합니다.",
+        "사각 스플라인에 Edit Spline을 적용하고 Attach로 원을 병합합니다.",
+        "Spline 서브오브젝트 레벨에서 Union 버튼을 켜고 겹쳐진 원을 클릭하여 하나의 외곽선으로 합칩니다."
       ]
     }
   ],
   "mistakes": [
-    "서브오브젝트 레벨이 아닌 Object Level에서 Boolean을 찾음 → Edit Spline 모디파이어 안의 Spline 또는 Segment 레벨로 진입해야 활성화됩니다.",
-    "서로 다른 스플라인이 하나로 묶이지 않음(Attach 누락) → Boolean을 실행하기 전에 반드시 Attach로 두 스플라인을 하나의 오브젝트로 합쳐야 합니다.",
-    "Outline 적용 후 꺾이는 부분이 꼬임 → 스플라인의 꼭짓점(Vertex) 간격이 너무 촘촘하거나 정점 타입이 매끄럽지(Smooth) 않은지 확인하고 정리합니다."
+    "Object Level에서 Boolean이 활성화되지 않음 → 반드시 Edit Spline Modifier 내부의 Spline(레벨 3) 서브오브젝트 레벨로 진입해야 Boolean 옵션이 활성화됩니다.",
+    "Boolean 실행 시 다른 스플라인이 선택되지 않음 → Boolean을 실행하기 전에 Geometry 롤아웃의 Attach 버튼으로 대상 스플라인들을 먼저 하나의 오브젝트로 묶어야 합니다.",
+    "Outline 적용 후 선이 꼬이거나 깨짐 → 정점(Vertex) 간격이 너무 촘촘하거나 꼬인 교차점이 있는지 확인하고 불필요한 Vertex를 정리한 후 다시 시도합니다."
   ],
   "related": [
     "Editable Spline",
@@ -96,5 +99,7 @@
     "Modifier List",
     "Edit Spline"
   ],
-  "at": "2026-10-31T02:09:37.837358+00:00"
+  "at": "2026-10-31T02:09:37.837358+00:00",
+  "improved_at": "2026-12-02T04:35:13.977271+00:00",
+  "improve_note": "스텝 내 서브오브젝트 진입 및 Attach 선행 과정을 명확하게 수정하고, 실습 예시 3가지를 구체적인 단계로 재구성함."
 }
