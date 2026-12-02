@@ -7,15 +7,15 @@
   "title": "Set Origin — 원하는 위치로 원점 옮기기",
   "summary": "Blender의 Set Origin 기능은 오브젝트의 기준점(Origin) 위치를 정합하여 이동, 회전, 스케일의 중심을 제어합니다. 회전축을 맞추거나 애니메이션 기준점을 잡을 때 필수적인 기능입니다.",
   "when": [
-    "오브젝트를 회전시킬 때 원하는 중심축이 아닌 엉뚱한 곳을 기준으로 돌 때",
-    "메시(Geometry)의 중심에 기준점(Origin)을 정확히 일치시키고 싶을 때",
-    "문짝이나 바퀴처럼 특정 지점을 기준으로 회전하는 애니메이션을 세팅할 때"
+    "오브젝트를 회전시킬 때 원치 않는 지점을 기준으로 회전할 때",
+    "메시(Geometry)의 기하학적 중심에 기준점(Origin)을 정확히 일치시키고 싶을 때",
+    "문짝이나 바퀴처럼 특정 모서리나 지점을 기준으로 회전하는 애니메이션을 세팅할 때"
   ],
   "steps": [
     "Blender에서 Object Mode 상태로 기준점을 변경할 오브젝트를 선택합니다.",
-    "상단 메뉴에서 Object ‣ Set Origin 을 클릭합니다.",
-    "원하는 기준점 설정 방식(예: Origin to Geometry)을 선택합니다.",
-    "기준점만 개별로 움직이고 싶다면 Options에서 Affect Only Origins를 체크하여 수정합니다."
+    "상단 Viewport 메뉴에서 Object ‣ Set Origin을 클릭하거나, Mouse 우클릭 후 Set Origin을 선택합니다.",
+    "목적에 맞는 기준점 설정 방식(예: Origin to Geometry)을 목록에서 클릭하여 적용합니다.",
+    "기준점을 수동으로 자유롭게 배치하고 싶다면, 상단 옵션(Options)에서 'Affect Only Origins'를 켜고 Move 툴로 이동합니다."
   ],
   "params": [
     {
@@ -44,25 +44,32 @@
       "title": "문짝 회전축 맞추기",
       "steps": [
         "문 오브젝트를 선택하고 Tab을 눌러 Edit Mode로 진입합니다.",
-        "경첩(회전해야 하는 모서리) 부분의 버텍스를 선택합니다.",
-        "Shift + S를 누르고 Cursor to Selected를 실행하여 3D Cursor를 문 모서리에 배치합니다.",
+        "경첩(회전해야 하는 모서리) 부분의 Vertex를 선택합니다.",
+        "Shift + S를 누르고 'Cursor to Selected'를 실행해 3D Cursor를 해당 위치에 놓습니다.",
         "Object Mode로 돌아와 Object ‣ Set Origin ‣ Origin to 3D Cursor를 실행합니다."
       ]
     },
     {
-      "title": "오브젝트 중심에 기준점 정렬하기",
+      "title": "흩어진 중심점 원위치 시키기",
       "steps": [
         "작업 중 기준점이 엉뚱한 곳으로 이탈한 오브젝트를 선택합니다.",
-        "상단 메뉴에서 Object를 클릭합니다.",
-        "Set Origin을 선택합니다.",
-        "Origin to Geometry를 클릭하여 메시에 기준점을 딱 맞춥니다."
+        "상단 메뉴에서 Object ‣ Set Origin을 클릭합니다.",
+        "'Origin to Geometry'를 선택하여 메시에 기준점을 다시 정확히 맞춥니다."
+      ]
+    },
+    {
+      "title": "수동으로 기준점 위치 정밀 이동하기",
+      "steps": [
+        "오브젝트를 선택한 상태에서 Viewport 우측 상단의 Options를 열어 'Affect Only Origins'를 체크합니다.",
+        "G 키를 누르거나 이동 툴을 사용하여 기준점만 원하는 위치로 드래그하여 배치합니다.",
+        "편집이 끝나면 반드시 Options에서 'Affect Only Origins' 체크를 해제하여 일반 모드로 돌아옵니다."
       ]
     }
   ],
   "mistakes": [
-    "회전 중심이 이상한 곳에 있음 → Object ‣ Set Origin ‣ Origin to Geometry를 실행해 중심을 잡아주세요.",
-    "메시 전체가 움직여버림 → 기준점만 옮기고 싶을 때는 Tool Settings에서 Affect Only Origins 옵션을 켜고 이동해야 합니다.",
-    "스케일이나 회전 값이 틀어져 있음 → Set Origin 전에 Ctrl + A를 눌러 Apply Scale을 먼저 적용해 주세요."
+    "회전 중심이 이상한 곳에 있음 → Object ‣ Set Origin ‣ Origin to Geometry를 실행해 기준점을 메시 중앙으로 재정렬하세요.",
+    "기준점만 옮기려는데 메시 전체가 움직임 → 툴 옵션에서 'Affect Only Origins'를 켜지 않은 상태이므로, 해당 옵션을 체크한 뒤 이동하세요.",
+    "스케일 변형 후 회전축이 비대칭으로 됨 → Set Origin 전에 Ctrl + A를 눌러 Scale 값을 먼저 Apply(적용)해 주세요."
   ],
   "related": [
     "Pivot Points",
@@ -91,5 +98,7 @@
     "Object",
     "Set Origin"
   ],
-  "at": "2026-10-19T13:32:13.810927+00:00"
+  "at": "2026-10-19T13:32:13.810927+00:00",
+  "improved_at": "2026-12-02T15:56:56.886440+00:00",
+  "improve_note": "실제 Blender UI 경로(우클릭 메뉴 포함)와 Affect Only Origins의 위치 및 사용법을 명확하게 다듬고 예시를 3가지로 충실히 보완함."
 }
