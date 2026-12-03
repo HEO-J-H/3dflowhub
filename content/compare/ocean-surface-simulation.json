@@ -1,0 +1,83 @@
+{
+  "id": "ocean-surface-simulation",
+  "title": "오션 및 파도 시뮬레이션",
+  "task": "Generating realistic ocean surfaces, foam, spray, and displacement maps driven by wave spectra and wind parameters.",
+  "summary": "파도 스펙트럼과 바람 매개변수를 기반으로 사실적인 해양 표면, 거품, 스프레이, 디스플레이스먼트 맵을 생성하는 작업입니다. 각 DCC 툴과 엔진은 내장된 유체/오션 솔버와 노드 구조의 차이로 인해 연산 속도와 디테일 표현 방식에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Physics (물리학) 탭 → Ocean",
+      "how": "오션 모디파이어를 추가하고 바람 속도(Wind Velocity)와 크기(Size)를 조절하여 파도 표면을 생성하고 베이크합니다.",
+      "strength": "추가 플러그인 없이 빠른 절차적 파도 생성 가능",
+      "limit": "대규모 시뮬레이션에서 거품(Foam)과 스프레이 세부 제어가 다소 제한적"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Geometry → AEC Extended → Ocean 또는 Phoenix FD",
+      "how": "AEC 오브젝트의 Ocean을 배치하거나 Chaos Phoenix 플러그인을 활용해 바람과 파도 스펙트럼을 설정합니다.",
+      "strength": "건축 및 시각화에서 검증된 빠른 표면 생성",
+      "limit": "고급 거품 및 파말이 시뮬레이션을 위해 서드파티 플러그인 필요"
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴셋 → Fluids → Ocean → Create Ocean",
+      "how": "오션 셰이더와 스펙트럼 매개변수를 조정하고 오션 테스레이션을 통해 카메라 근접 디테일을 높입니다.",
+      "strength": "NURBS 기반의 매끄러운 무한 해양 표면 표현",
+      "limit": "실시간 뷰포트 인터랙션이 무거울 수 있음"
+    },
+    {
+      "tool": "Houdini",
+      "where": "네트워크 뷰(Tab) → Ocean Spectrum, Ocean Evaluate, Ocean Surface",
+      "how": "오션 스펙트럼 노드로 파도 데이터를 만들고 이벨류에이트 노드로 지오메트리나 디스플레이스먼트에 적용합니다.",
+      "strength": "업계 최고 수준의 물리 기반 파도, 거품, 스프레이 통합 시뮬레이션",
+      "limit": "가파른 학습 곡선과 복잡한 노드 네트워크 구성 필요"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Landscape / Water Plugin → Water Mesh / Water Body Ocean",
+      "how": "수중 시스템 플러그인을 활성화하고 워터 바디 오션을 배치하여 물리 기반 파도와 거품 머티리얼을 실시간 렌더링합니다.",
+      "strength": "실시간 렌더링 환경에서 뛰어난 성능과 인터랙티브 물리 연동",
+      "limit": "오프라인 고해상도 시뮬레이션 굽기에는 DCC 연계가 필요"
+    },
+    {
+      "tool": "Cinema 4D",
+      "where": "Create → Scene → Ocean 또는 Volume / Simulation 태그",
+      "how": "오션 오브젝트를 생성하고 파도 높이, 바람 방향, 주파수 파라미터를 조절하여 애니메이션을 만듭니다.",
+      "strength": "직관적인 UI와 빠른 모션그래픽 워크플로우 연동",
+      "limit": "대규모 대양 시뮬레이션의 세밀한 물리 분산 제어는 제한적"
+    }
+  ],
+  "pick": [
+    {
+      "case": "고품질 VFX 영화 수준의 거품과 물보라 파도",
+      "tool": "Houdini",
+      "why": "오션 스펙트럼과 FLIP 유체 시뮬레이션을 결합하여 가장 사실적인 거품과 파말이를 만들 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 실시간으로 작동하는 바다 배경",
+      "tool": "Unreal Engine",
+      "why": "기본 제공되는 워터 플러그인과 오션 머티리얼을 통해 즉시 실시간 상호작용이 가능하기 때문입니다."
+    },
+    {
+      "case": "빠른 배경 디스플레이스먼트 맵 및 룩개발",
+      "tool": "Blender",
+      "why": "오션 모디파이어를 사용해 노드 없이도 몇 번의 클릭만으로 고품질 파도 애니메이션을 얻을 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 오션 지오메트리를 내보낼 때는 반드시 Alembic(.abc) 캐시 형식이나 고해상도 Displacement 맵으로 전달합니다.",
+    "소프트웨어 간 축 시스템 차이(Z-up vs Y-up)를 확인하고 익스포트 시 축 변환 설정을 맞춥니다.",
+    "스케일 단위(Meter 기준 통일)를 일치시켜 파도의 크기와 진폭이 왜곡되지 않도록 합니다.",
+    "텍스처 맵(Normal, Displacement)을 넘길 때는 16-bit 이상 EXR 형식으로 출력하여 밴딩 현상을 방지합니다."
+  ],
+  "apply": [
+    "해안가 지형 데이터와 오션 디스플레이스먼트를 결합하여 리얼한 해수면 인터랙션 연출",
+    "선박이나 캐릭터 이동 경로에 맞춰 파도 거품과 웨이크(Wake) 효과 추가",
+    "바람 속도 파라미터에 키프레임을 주어 잔잔한 바다에서 폭풍우 치는 바다로의 전환 시퀀스 제작"
+  ],
+  "pitfalls": [
+    "{'mistake': '오션 테스레이션 부족으로 파도 디테일이 깨지는 현상', 'fix': '카메라에 가까운 영역일수록 서브디비전 레벨을 높이거나 뷰포트/렌더 테스레이션 값을 조절합니다.'}",
+    "{'mistake': '베이크된 오션 캐시의 프레임 구간이 맞지 않아 애니메이션이 튀는 현상', 'fix': '시뮬레이션 시작 프레임과 캐시 저장 경로를 정확히 일치시키고 오프셋 설정을 확인합니다.'}"
+  ],
+  "at": "2026-12-03T04:09:42+00:00"
+}

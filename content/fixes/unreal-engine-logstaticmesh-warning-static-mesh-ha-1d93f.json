@@ -1,0 +1,38 @@
+{
+  "id": "unreal-engine-logstaticmesh-warning-static-mesh-ha-1d93f",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogStaticMesh: Warning: Static mesh has degenerate tangents",
+  "title": "LogStaticMesh: Warning: Static mesh has degenerate tangents 경고 해결 방법",
+  "summary": "Unreal Engine에서 Static Mesh를 임포트하거나 빌드할 때, 메쉬의 탄젠트(접선) 벡터가 비정상적이거나 면적 계산이 불가능한 삼각형 때문에 계산에 실패하여 발생하는 경고 메시지입니다.",
+  "causes": [
+    "임포트한 3D 모델의 법선(Normal)이나 탄젠트(Tangent) 데이터가 손상되었거나 잘못 생성된 경우",
+    "메쉬에 면적이 0이거나 찌그러진 퇴화된 삼각형(Degenerate triangles)이 포함되어 탄젠트 계산이 꼬인 경우",
+    "Unreal Engine의 Static Mesh Editor 설정에서 탄젠트 생성 옵션이 잘못 지정된 경우"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 되는 Static Mesh 에셋을 더블 클릭하여 Static Mesh Editor를 엽니다.",
+    "Details 패널에서 Build Settings 섹션을 찾습니다.",
+    "Recompute Normals 옵션이 체크되어 있는지 확인하고, 필요하다면 체크를 켭니다.",
+    "Build Tangents 정밀도 설정을 확인하고, 필요시 재계산 옵션을 적용합니다.",
+    "Details 패널 상단의 Apply Changes 버튼을 눌러 변경 사항을 저장하고 에셋을 재빌드합니다."
+  ],
+  "check": [
+    "Output Log에서 해당 Static Mesh에 대한 'Static mesh has degenerate tangents' 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 메쉬의 노멀 방향과 표면 라이팅이 깨지지 않고 부드럽게 렌더링되는지 확인합니다."
+  ],
+  "prevent": [
+    "3D DCC(Blender, Maya 등)에서 FBX로 Export 할 때 Normal과 Tangent 데이터가 올바르게 포함되도록 설정합니다.",
+    "메쉬를 익스포트하기 전에 겹친 면, 뚫린 면, 0 면적의 폴리곤 등 지오메트리 오류를 정리합니다."
+  ],
+  "keywords": [
+    "Unreal Engine 탄젠트 경고",
+    "degenerate tangents 해결",
+    "Static mesh has degenerate tangents",
+    "스태틱 메시 탄젠트 오류",
+    "Unreal 메쉬 노멀 탄젠트 재계산"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-03T04:09:28+00:00"
+}

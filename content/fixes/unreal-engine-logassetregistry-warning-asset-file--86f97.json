@@ -1,0 +1,40 @@
+{
+  "id": "unreal-engine-logassetregistry-warning-asset-file--86f97",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogAssetRegistry: Warning: Asset file is corrupt or unreadable",
+  "title": "LogAssetRegistry: Warning: Asset file is corrupt or unreadable 경고 해결 방법",
+  "summary": "LogAssetRegistry: Warning: Asset file is corrupt or unreadable 경고는 Unreal Engine이 프로젝트 내의 특정 애셋 파일(.uasset 또는 .umap)을 읽어오는 과정에서 손상되었거나 형식을 인식할 수 없을 때 발생합니다. 에디터 크래시나 에셋 누락으로 이어질 수 있습니다.",
+  "causes": [
+    "비정상적인 엔진 강제 종료나 컴퓨터 전원 차단으로 인한 파일 쓰기 중단",
+    "소스 제어(Git, Perforce 등)에서 파일을 체크아웃하거나 동기화하는 도중 파일이 깨짐",
+    "지원하지 않는 외부 프로그램이나 구버전/신버전 간 호환성 문제로 인한 파일 손상",
+    "디스크 용량 부족 또는 파일 시스템 오류"
+  ],
+  "steps": [
+    "Unreal Engine 에디터를 완전히 종료합니다.",
+    "프로젝트 폴더 내의 Saved 폴더와 Intermediate 폴더를 백업 후 삭제합니다. (에디터 재시작 시 자동 재생성됩니다)",
+    "손상된 애셋 파일이 위치한 Content 폴더 내의 해당 .uasset 파일을 외부로 백업합니다.",
+    "소스 제어(Git/SVN/Perforce 등)를 사용 중인 경우, 문제가 발생하기 전의 정상적인 버전으로 해당 애셋을 Revert 또는 Get Latest Revision 합니다.",
+    "소스 제어가 없다면 백업해 둔 원본 파일이나 이전 버전으로 파일을 교체합니다.",
+    "에디터를 다시 실행하고 문제가 발생한 프로젝트를 엽니다."
+  ],
+  "check": [
+    "Output Log 창에서 LogAssetRegistry: Warning: Asset file is corrupt or unreadable 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Content Browser에서 해당 애셋이 정상적으로 로드되며 썸네일과 에디터 Viewport가 올바르게 표시되는지 확인합니다."
+  ],
+  "prevent": [
+    "작업 중 주기적으로 프로젝트를 저장하고, 에디터 비정상 종료를 예방합니다.",
+    "소스 제어 사용 시 커밋 및 동기화 도중 네트워크나 전원이 끊기지 않도록 주의합니다."
+  ],
+  "keywords": [
+    "Unreal 에러 Asset file is corrupt",
+    "LogAssetRegistry Warning",
+    "uasset 파일 손상 해결",
+    "Unreal Engine 애셋 읽기 오류",
+    "corrupt or unreadable 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-03T04:09:30+00:00"
+}

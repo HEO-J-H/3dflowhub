@@ -1,0 +1,83 @@
+{
+  "id": "light-baking-and-lightmaps",
+  "title": "라이트맵 베이킹 및 글로벌 Illumination 최적화",
+  "task": "Baking static lighting data, generating lightmap UVs, and configuring indirect lighting bounces for optimized environments.",
+  "summary": "정적 조명 데이터 베이킹은 게임 엔진과 건축 시각화에서 실시간 연산 부하를 줄이기 위해 간접광과 그림자 정보를 텍스처(Lightmap)로 미리 계산하여 저장하는 작업입니다. DCC 툴은 주로 렌더러에 따른 라이트맵 UV 언랩과 베이킹 패스 설정에 집중하는 반면, 실시간 엔진은 자체 에디터 환경 내에서 라이트맵 파라미터와 GI 솔루션을 직접 제어합니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Render Properties (Cycles) / Bake 패널 및 Shader Editor",
+      "how": "Cycles 렌더러로 설정한 뒤 Bake 패널에서 Bake Type을 Combined 또는 Diffuse로 선택하고 Bake 버튼을 누릅니다. 두 번째 UV 채널(Lightmap UV)을 미리 생성하여 언랩해야 합니다.",
+      "strength": "추가 비용 없이 무료로 강력한 패스 트레이싱 베이킹이 가능합니다.",
+      "limit": "실시간 엔진용 실시간 GI 연동보다는 최종 렌더 결과물 추출에 최적화되어 있습니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Rendering → Render to Texture (또는 Bake to Texture) 및 Unwrap UVW",
+      "how": "오브젝트에 라이트맵용 두 번째 UV 채널을 부여한 뒤, Bake to Texture 패널에서 Output을 추가하고 V-Ray 또는 Arnold 렌더러를 통해 간접광 텍스처를 굽습니다.",
+      "strength": "건축 시각화 파이프라인에서 검증된 정밀한 베이킹 품질을 제공합니다.",
+      "limit": "설정 과정이 복잡하고 씬 구조에 따라 수동 조정이 많이 필요합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Rendering → Lighting/Shading → Transfer Maps 또는 Arnold Render",
+      "how": "Transfer Maps나 Arnold Bake Geometry오브젝트 설정을 통해 라이팅 정보와 앰비언트 오클루전을 UV 세트에 베이킹합니다. 별도의 2번 UV 채널 세팅이 필수적입니다.",
+      "strength": "VFX 및 애니메이션 파이프라인과의 매끄러운 연동성을 제공합니다.",
+      "limit": "게임 엔진 전용 라이트맵 최적화 기능이 직관적이지 않습니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Labs Bake Texture 노드 또는 Mantra / Karma 렌더러",
+      "how": "Houdini Labs의 Bake Texture 노드를 활용하거나 Karma 렌더러를 통해 라이팅 및 GI 정보를오브젝트의 UV 상에 베이킹합니다. SOP 레벨에서 유연한 어트리뷰트 제어가 가능합니다.",
+      "strength": "절차적(Procedural) 파이프라인을 통한 대규모 에셋 일괄 라이트맵 생성이 가능합니다.",
+      "limit": "아티스트 친화적인 UI보다는 노드 기반 설정이라 학습 곡선이 높습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Edit → Project Settings 및 Details 패널 / Build 메뉴",
+      "how": "스태틱 메시 에디터에서 Generate Lightmap UVs를 활성화하고, Build 메뉴를 통해 Swarm Agent 기반의 Lightmass 라이트 맵을 굽거나 Lumen 설정을 적용합니다.",
+      "strength": "엔진 내부에서 간접광 바운스, 라이트맵 해상도, 고품질 GI를 통합 관리합니다.",
+      "limit": "라이트 베이킹 시 빌드 시간이 오래 걸리며 씬 규모에 따라 리소스 소모가 큽니다."
+    },
+    {
+      "tool": "Unity",
+      "where": "Window → Rendering → Lighting 패널 및 Inspector의 Static 체크박스",
+      "how": "오브젝트를 Contribute GI(Static)로 설정하고 Lighting 패널에서 Enlighten 또는 Progressive CPU/GPU Lightmapper를 선택한 뒤 Generate Lighting을 실행합니다.",
+      "strength": "모바일 및 저사양 플랫폼을 위한 경량 라이트맵 최적화 옵션이 다양합니다.",
+      "limit": "대규모 오픈월드 씬에서는 라이트맵 메모리 용량 관리와 압축 설정이 까다롭습니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "모바일 게임 및 저사양 플랫폼을 위한 최적화된 정적 환경 구축",
+      "tool": "Unity",
+      "why": "Progressive Lightmapper와 URP 환경을 결합하여 가벼운 텍스처 크기로 뛰어난 간접광 효과를 얻을 수 있기 때문입니다."
+    },
+    {
+      "case": "하이엔드 건축 시각화 및 실내 인테리어 씬의 사실적인 간접광 표현",
+      "tool": "Unreal Engine",
+      "why": "Lumen의 실시간 GI 또는 고품질 Lightmass 베이킹을 통해 물리적으로 정확한 빛의 반사를 구현할 수 있기 때문입니다."
+    },
+    {
+      "case": "외부 DCC 툴에서 에셋 제작 시 독립적인 라이트맵 텍스처 추출",
+      "tool": "Blender",
+      "why": "Cycles 렌더러의 강력한 Bake 기능을 활용해 엔진에 가져가기 전 완성도 높은 텍스처를 미리 확보할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "{'tip': 'DCC 툴에서 엔진으로 내보낼 때는 반드시 겹치지 않는 두 번째 UV 채널(Lightmap UV)을 생성하고 UV 셸 간에 충분한 패딩(Padding)을 주어야 합니다.'}",
+    "{'tip': 'FBX 내보내기 시 스케일 단위(Scale Factor)를 통일하여 엔진에서의 라이트맵 해상도 왜곡을 방지합니다.'}",
+    "{'tip': '메시 이름은 특수문자를 배제하고 영문과 언더바(_) 중심으로 간결하게 유지하여 엔진 임포트 시 충돌을 막습니다.'}"
+  ],
+  "apply": [
+    "{'title': '실내 건축 시각화 라이트맵 베이킹', 'desc': '3ds Max나 Blender에서 방 구조물의 세컨드 UV를 정리하고, 엔진으로 가져와 간접광 바운스를 높여 실감 나는 실내 조명을 연출합니다.'}",
+    "{'title': '모바일 게임 최적화 에셋 파이프라인', 'desc': 'Unity URP 환경에서 대형 구조물은 스태틱으로 지정하고 라이트맵 텍스처를 구워 런타임 드로우 콜과 연산 부하를 대폭 낮춥니다.'}",
+    "{'title': '대규모 야외 환경 지형 간접광 처리', 'desc': 'Houdini와 Unreal Engine을 연계하여 대형 지형 에셋의 라이트맵 UV를 자동 생성하고 일괄적으로 베이킹 데이터를 구축합니다.'}"
+  ],
+  "pitfalls": [
+    "{'mistake': '라이트맵 UV의 셸이 서로 겹치거나 패딩이 부족한 경우', 'fix': '베이킹 결과물에 검은색 이음새나 빛 새는 현상(Light Bleeding)이 발생하므로 DCC 툴의 UV 언랩 단계에서 셸 간격을 충분히 넓혀줍니다.'}",
+    "{'mistake': '오브젝트의 스케일 값이 1.0으로 적용되지 않은 채 베이킹을 시도하는 경우', 'fix': 'Blender의 경우 Ctrl+A → Apply Scale을 실행하고, 3ds Max는 Reset XForm을 적용한 뒤 라이트맵을 다시 생성합니다.'}",
+    "{'mistake': '라이트맵 해상도(Resolution)를 너무 높게 설정하여 메모리가 초과되는 경우', 'fix': '카메라에 잘 보이지 않는 작은 오브젝트나 먼 거리의 에셋은 라이트맵 해상도를 낮추고 중요한 메인 에셋에만 고해상도를 할당합니다.'}"
+  ],
+  "at": "2026-12-03T04:09:48+00:00"
+}
