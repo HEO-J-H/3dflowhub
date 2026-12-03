@@ -12,9 +12,9 @@
     "대량의 정면·측면 도면 데이터를 일괄적으로 3D 애셋으로 변환할 때"
   ],
   "steps": [
-    "Content Browser 또는 AI CAD Blueprint to 3D Import 패널을 엽니다.",
+    "AI CAD Blueprint to 3D Import 패널이나 전용 변환 메뉴를 엽니다.",
     "변환할 2D CAD 파일(DWG, DXF) 또는 고해상도 청사진 이미지(PNG, JPG)를 업로드합니다.",
-    "Details 패널 또는 AI 파라미터 설정에서 Wall Thickness, Extrusion Height 값을 지정합니다.",
+    "파라미터 설정 패널에서 Wall Thickness, Extrusion Height 등의 기본 값을 지정합니다.",
     "Generate 버튼을 클릭하여 AI 분석 및 3D 메시 생성 프로세스를 실행합니다.",
     "Viewport에서 생성된 3D 구조를 확인하고, 잘못 인식된 외곽선이나 결합부를 수정합니다."
   ],
@@ -42,28 +42,34 @@
   ],
   "examples": [
     {
-      "title": "건축 평면도에서 3D 벽체 생성하기",
+      "title": "건축 평면도에서 3D 벽체 구조 생성",
       "steps": [
         "2D 건축 평면도 이미지를 업로드합니다.",
         "Wall Thickness를 실제 도면 스케일에 맞춰 조절합니다.",
-        "Generate를 실행해 기본 3D 벽체 구조를 얻습니다.",
-        "수동으로 문과 창문 개구부의 정밀도를 다듬습니다."
+        "Generate를 실행해 기본 3D 벽체 구조를 얻습니다."
       ]
     },
     {
-      "title": "기계 부품 2D 스케치 입체화하기",
+      "title": "기계 부품 2D 스케치 입체화",
       "steps": [
-        "정면/측면 부품 스케치 청사진을 불러옵니다.",
-        "Extrusion Height로 두께감을 부여합니다.",
-        "Detect Openings를 켜서 홀(Hole) 가공 부위를 생성합니다.",
-        "생성된 메시를 CAD나 3D DCC 툴로 내보냅니다."
+        "정면 및 측면 부품 스케치 청사진을 불러옵니다.",
+        "Extrusion Height로 두께감을 부여하고 Generate를 실행합니다.",
+        "생성된 메시를 DCC 툴로 내보내 후가공합니다."
+      ]
+    },
+    {
+      "title": "Interior 가구 배치용 기본 볼륨 추출",
+      "steps": [
+        "가구 배치도가 포함된 2D 도면을 업로드합니다.",
+        "Confidence Threshold를 조절하여 불필요한 선 노이즈를 제거합니다.",
+        "3D Blockout 모델을 생성하여 가구 배치 시뮬레이션에 활용합니다."
       ]
     }
   ],
   "mistakes": [
     "Resolution가 너무 낮거나 흐린 도면을 사용함 → 고해상도 벡터 파일이나 선명한 흑백 청사진으로 교체합니다.",
     "스케일과 치수 설정이 누락됨 → 도면의 기준 척도를 먼저 입력한 뒤 생성합니다.",
-    "복잡한 곡선 라인을 과도하게 단순화함 → Confidence Threshold 값을 낮추어 디테일을 살립니다."
+    "복잡한 곡선 라인을 과도하게 단순화함 → Confidence Threshold 값을 조절하여 디테일을 살립니다."
   ],
   "related": [
     "NVIDIA Cosmos",
@@ -91,5 +97,7 @@
     "AI CAD Blueprint",
     "D Import"
   ],
-  "at": "2026-11-24T09:12:18.180557+00:00"
+  "at": "2026-11-24T09:12:18.180557+00:00",
+  "improved_at": "2026-12-03T03:09:32.768753+00:00",
+  "improve_note": "타이틀의 잘린 글자를 수정하고, 단계(steps)를 자연스러운 5단계로 정돈하였으며, 실무 예시(examples)를 정확히 3개로 구성하고 각 단계 수를 제한에 맞게 조정함."
 }

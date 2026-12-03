@@ -7,16 +7,16 @@
   "title": "Symmetry — 좌우 대칭 모델링",
   "summary": "Symmetry modifier는 선택한 객체를 지정한 축을 기준으로 대칭 복제해 하나의 메쉬로 결합합니다.",
   "when": [
-    "대칭 형태를 한 번에 만들고 싶을 때",
-    "양쪽이 동일한 모델(예: 팔, 다리, 차량 바디) 작업 시",
-    "대칭 편집 후에도 하나의 Editable Mesh/Poly로 유지하고 싶을 때"
+    "대칭 형태의 오브젝트를 효율적으로 제작하고 싶을 때",
+    "인간형 캐릭터의 팔, 다리나 차량 바디 등 양쪽이 동일한 구조를 작업할 때",
+    "중앙선 기준 대칭 편집을 유지하면서 한쪽 면만 수정하고 싶을 때"
   ],
   "steps": [
-    "객체 선택 → Modify 패널의 Modifier List에서 \"Symmetry\" 선택",
-    "Modifier Stack에서 Axis를 X/Y/Z 중 원하는 축으로 설정",
-    "필요에 따라 Flip를 켜서 반대쪽을 뒤집고, Offset으로 간격 조정",
-    "Segments와 Angle(각도 대칭) 값을 조절해 추가 세부 구분 설정",
-    "필요하면 Edit Poly 등 하위 모디파이어를 추가해 세부 편집"
+    "대칭의 기준이 될 축에 맞추어 오브젝트의 피벗(Pivot) 위치를 정렬",
+    "Modify 패널의 Modifier List에서 Symmetry Modifier를 적용",
+    "Modifier Stack에서 Axis를 X, Y, Z 중 원하는 대칭 축으로 설정",
+    "필요에 따라 Flip을 체크하여 복제되는 방향을 뒤집고, Offset으로 간격을 미세 조정",
+    "하단에 에디터블 폴리(Editable Poly) 등 추가 Modifier를 쌓아 세부 편집 진행"
   ],
   "params": [
     {
@@ -42,28 +42,36 @@
   ],
   "examples": [
     {
-      "title": "양쪽 다리 모델링",
+      "title": "캐릭터 팔 한쪽 모델링 후 대칭 복사",
       "steps": [
-        "기본 다리 메쉬를 만든 뒤 Edit Poly로 형태 잡기",
-        "Modify → Symmetry → Axis를 X로 설정, Flip 켜기",
-        "Offset을 0으로 두고 Segments를 2~3으로 늘려 다리 연결부 강화",
-        "필요 시 Edit Poly로 양쪽 다리 세부 수정"
+        "캐릭터의 왼쪽 팔 영역만 모델링하고 중심축 정렬 확인",
+        "Modifier List에서 Symmetry 적용 후 Axis를 X축으로 설정",
+        "Flip 체크박스를 토글하여 올바른 방향으로 대칭 복제",
+        "Symmetry 상단에 Edit Poly를 올려 전체적인 연결부 다듬기"
       ]
     },
     {
-      "title": "자동차 차체 좌우 대칭",
+      "title": "자동차 외형 좌우 대칭 제작",
       "steps": [
-        "차체 중앙선을 기준으로 한쪽 면만 모델링",
-        "Modify → Symmetry → Axis를 Y, Flip 켜기",
-        "Angle를 0°, Offset 0으로 설정해 완전 대칭",
-        "전체 차체를 Edit Poly로 다듬어 완성"
+        "차량의 절반만 모델링한 뒤 중앙 절단면의 버텍스들이 축에 딱 맞도록 정렬",
+        "Symmetry Modifier를 적용하고 알맞은 축(Y 또는 X) 선택",
+        "Offset 값을 0으로 설정하여 중앙 틈새가 벌어지지 않도록 밀착",
+        "Welding 임계값을 조절해 중앙 버텍스들이 자연스럽게 붙도록 처리"
+      ]
+    },
+    {
+      "title": "방사형 구조의 원형 오브젝트 제작",
+      "steps": [
+        "부채꼴 모양의 기본 지오메트리 조각 하나를 준비",
+        "Symmetry를 적용하고 Angle 값을 조절하여 회전 대칭 형태 구성",
+        "필요에 따라 Modifier를 중첩하여 다중 대칭 구조 완성"
       ]
     }
   ],
   "mistakes": [
-    "Axis를 잘못 선택 → Modifier Stack에서 Axis를 올바른 축으로 변경",
-    "Flip를 끈 채 적용 → Flip 옵션을 켜서 복제면을 뒤집기",
-    "Offset을 크게 설정 → Offset 값을 0으로 되돌리거나 원하는 거리로 재조정"
+    "오브젝트 피벗이 중앙에 없을 때 대칭이 엉뚱한 위치에서 일어남 → Hierarchy 패널에서 Affect Pivot Only를 사용하여 피벗을 정확한 중앙 축으로 이동",
+    "중앙 Vertex가 떨어져 틈이 생김 → Offset 값을 0으로 맞추거나 Weld Seam 옵션을 활성화하여 Vertex를 결합",
+    "복제된 면의 방향이 뒤집혀 어둡게 나옴 → Flip 옵션을 체크하여 면의 노멀 방향을 바로잡음"
   ],
   "related": [
     "TurboSmooth",
@@ -91,5 +99,7 @@
     "Modify",
     "Modifier List",
     "Symmetry"
-  ]
+  ],
+  "improved_at": "2026-12-03T03:09:40.542754+00:00",
+  "improve_note": "잘못된 메뉴 경로를 수정하고, 실무에 적합한 3가지 구체적인 예시와 명확한 문제 해결 중심의 실수를 재구성함."
 }
