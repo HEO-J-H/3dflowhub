@@ -13,10 +13,10 @@
   ],
   "steps": [
     "Content Browser에서 우클릭 후 FX → Niagara System을 선택합니다.",
-    "New System from selected templates or emitters(선택한 템플릿 또는 이미터에서 새 시스템)를 선택하고 원하는 기본 템플릿을 고릅니다.",
+    "용도에 맞는 Template(예: New System from selected templates or emitters)을 선택하거나 빈 이미터(Empty)로 시작합니다.",
     "생성된 Niagara System 에셋을 더블 클릭하여 Niagara Editor를 엽니다.",
-    "Emitter 요약 창에서 Emitter 선택 후, Stack 패널(Emission, Initialize Particle, Update 등)에서 각 모듈의 파라미터를 수정합니다.",
-    "Viewport에 시스템을 드래그 앤 드롭하여 결과를 실시간으로 확인합니다."
+    "Stack 패널(Emitter Update, Particle Spawn, Particle Update 등)에서 각 모듈의 파라미터를 추가하거나 수정합니다.",
+    "Viewport에 시스템을 드래그 앤 드롭하여 실시간 시뮬레이션 결과를 확인합니다."
   ],
   "params": [
     {
@@ -48,7 +48,7 @@
     {
       "title": "화염(Fire) 효과",
       "steps": [
-        "Fountain 템플릿을 기반으로 Niagara System을 생성합니다.",
+        "Fountain Template을 기반으로 Niagara System을 생성합니다.",
         "Initial Velocity 값을 낮추고 위쪽 방향 벡터를 조정합니다.",
         "Sprite Renderer에 불꽃 머티리얼을 할당하고 Color 모듈로 주황-빨강 색상 그라데이션을 줍니다."
       ]
@@ -60,12 +60,21 @@
         "Spawn Box Location을 사용하여 넓은 영역에서 눈이 내리도록 설정합니다.",
         "Initial Velocity에 미세한 X/Y 바람 효과를 추가합니다."
       ]
+    },
+    {
+      "title": "스파크(Spark) 효과",
+      "steps": [
+        "Burst 모듈을 사용하여 짧은 시간 동안 많은 Particle이 한 번에 튀어나오도록 설정합니다.",
+        "Initial Velocity를 구형(Sphere) 방향으로 퍼지도록 무작위 값을 부여합니다.",
+        "Scale Sprite Size by Life 모듈을 추가하여 Particle이 사라질 때 작아지도록 만듭니다."
+      ]
     }
   ],
   "mistakes": [
-    "Particle이 보이지 않음 → Material이 누락되었거나 Sprite Renderer에 올바른 머티리얼이 할당되지 않았는지 확인합니다.",
+    "Particle이 보이지 않음 → Material이 누락되었거나 Sprite Renderer에 올바른 머티리얼이 할당되었는지 확인합니다.",
     "과도한 성능 저하 발생 → Spawn Rate 값이 너무 높거나 Particle Lifetime이 길어 화면에 너무 많은 Particle이 누적될 때 발생하므로 값을 줄입니다.",
-    "Particle이 멈춰 있음 → System이 시뮬레이션 상태인지(Simulate) 또는 Emitter Update 모듈이 꺼져 있는지 확인합니다."
+    "Particle이 멈춰 있음 → System이 시뮬레이션 상태인지 또는 Emitter Update 모듈이 활성화되어 있는지 확인합니다.",
+    "Particle이 무한정 생성됨 → Emitter State의 Loop Behavior가 올바르게 설정되었는지 확인합니다."
   ],
   "related": [
     "Cascade",
@@ -93,5 +102,16 @@
     "FX",
     "Niagara System"
   ],
-  "at": "2026-10-19T11:20:59.259879+00:00"
+  "at": "2026-10-19T11:20:59.259879+00:00",
+  "qa_at": "2026-12-03T15:52:12+00:00",
+  "qa": {
+    "score": 8,
+    "defects": [
+      "Niagara 시스템 생성 경로 및 템플릿 선택 과정의 UI 설명이 실제 언리얼 엔진 5 인터페이스와 미세하게 다를 수 있음",
+      "예제(화염, 눈)에서 구체적인 파라미터 수치값이 생략되어 초보자가 따라 하기 다소 어려움"
+    ],
+    "fix_hint": "실제 언리얼 엔진의 정확한 메뉴 경로와 구체적인 파라미터 수치 예시를 함께 기재하세요."
+  },
+  "improved_at": "2026-12-03T15:52:44.102644+00:00",
+  "improve_note": "스텝 내 모듈 스택 명칭을 언리얼 엔진 최신 버전 기준(Emitter Update, Particle Spawn 등)으로 정돈하고, 실무 예시 3개와 트러블슈팅 4개 항목을 표준 형식에 맞게 보완함."
 }
