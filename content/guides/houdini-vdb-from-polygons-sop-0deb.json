@@ -13,10 +13,10 @@
   ],
   "steps": [
     "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "vdb from polygons 를 입력하고 엔터를 쳐서 노드를 생성합니다.",
-    "첫 번째 입력(Input 1)에 변환할 폴리곤 메시(Quad 또는 Triangle 메시)를 연결합니다.",
-    "파라미터 창(Parameter Pane)에서 Voxel Size 값을 조절하여 볼륨의 해상도를 설정합니다.",
-    "Distance VDB 또는 Fog VDB 옵션을 켜서 원하는 볼륨 타입을 생성합니다."
+    "vdb from polygons를 입력하고 엔터를 눌러 노드를 생성합니다.",
+    "첫 번째 입력(Input 1)에 변환할 폴리곤 메시를 연결합니다.",
+    "파라미터 창(Parameter Pane)에서 Voxel Size 값을 조절하여 볼륨의 Resolution를 설정합니다.",
+    "Conversion 방식을 Distance VDB 또는 Fog VDB로 설정하여 원하는 볼륨 타입을 생성합니다."
   ],
   "params": [
     {
@@ -60,10 +60,18 @@
         "VDB from Polygons 노드를 연결합니다.",
         "Unsigned Distance Field 옵션을 켜서 닫히지 않은 평면에서도 안전하게 거리 필드를 생성합니다."
       ]
+    },
+    {
+      "title": "내부가 채워진 충돌체(Collision) 볼륨 만들기",
+      "steps": [
+        "Sphere 노드를 생성하여 기본 구 모델을 준비합니다.",
+        "VDB from Polygons 노드를 연결하고 Distance VDB를 선택합니다.",
+        "Fill Interior 옵션을 켜서 내부까지 단단하게 채워진 볼륨을 만듭니다."
+      ]
     }
   ],
   "mistakes": [
-    "입력 지오메트리가 N-gon인 경우 → 자동으로 콰드나 트라이앵글 메시로 변환되지만 예상치 못한 형태가 될 수 있으므로 사전에 Divide 노드 등으로 정리하세요.",
+    "입력 지오메트리가 N-gon인 경우 → 자동으로 처리되나 예상치 못한 형태가 될 수 있으므로 사전에 Divide 노드 등으로 정리하세요.",
     "Voxel Size를 너무 작게 설정한 경우 → 메모리 사용량이 급증하고 연산이 느려지므로 작업 초기에는 넉넉한 값으로 시작하세요.",
     "닫히지 않은(Non-airtight) 모델에서 Fill Interior를 켠 경우 → 내부 판정이 정확히 되지 않으므로 Unsigned Distance Field를 사용하거나 모델의 구멍을 메우세요."
   ],
@@ -89,5 +97,7 @@
   "grounded": true,
   "images": [],
   "menu_path": [],
-  "at": "2026-10-19T11:00:43.500234+00:00"
+  "at": "2026-10-19T11:00:43.500234+00:00",
+  "improved_at": "2026-12-03T14:22:06.424176+00:00",
+  "improve_note": "예시 항목을 3개로 맞추고 파라미터 명칭 및 설명의 정확도를 검수함"
 }
