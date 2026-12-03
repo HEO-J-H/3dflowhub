@@ -9,15 +9,15 @@
   "when": [
     "와인잔, 컵, 화병처럼 중심축을 기준으로 대칭인 오브젝트를 만들 때",
     "기둥, 볼트, 체스말 등 선반(Lathe) 가공 방식의 형태를 제작할 때",
-    "구(Sphere)나 원통의 정밀한 단면 프로파일을 직접 디자인하고 싶을 때"
+    "원통형 모델의 정밀한 단면 프로파일을 직접 디자인하고 싶을 때"
   ],
   "steps": [
-    "Create 패널에서 Shapes(라인 아이콘)로 이동해 Line을 선택합니다.",
-    "Top 또는 Front 뷰포트에서 오브젝트의 단면 절반 모양을 클릭하며 그립니다.",
-    "Modify 패널에서 Vertex 서브오브젝트 모드(단축키 1)로 들어가 버텍스 위치와 곡선을 정돈합니다.",
-    "Modifier List에서 Lathe 모디파이어를 선택해 적용합니다.",
-    "Parameters 롤아웃에서 Align 버튼(Min, Center, Max)을 눌러 회전 중심축을 맞춥니다.",
-    "Segments 값을 높여 표면을 부드럽게 만들고 Weld Core를 켜서 가운데 틈을 막습니다."
+    "Create 패널에서 Shapes 탭으로 이동하여 Line을 선택합니다.",
+    "Top 또는 Front Viewport에서 대칭 형태의 절반 단면을 클릭하여 그립니다.",
+    "Modify 패널에서 Vertex 서브오브젝트 모드(Hotkey 1)로 전환하여 Vertex의 위치와 곡선을 정돈합니다.",
+    "Modifier List에서 Lathe Modifier를 적용합니다.",
+    "Parameters 롤아웃에서 Align 버튼(Min, Center, Max)을 클릭해 회전 중심축을 단면의 올바른 위치에 맞춥니다.",
+    "Segments 값을 높여 표면을 부드럽게 만들고, Weld Core를 켜서 중심축의 틈을 막습니다."
   ],
   "params": [
     {
@@ -49,24 +49,32 @@
     {
       "title": "와인잔 제작",
       "steps": [
-        "Front 뷰에서 와인잔의 오른쪽 단면을 Line으로 그립니다.",
-        "Lathe 모디파이어를 적용하고 Direction을 Z축으로 설정합니다.",
+        "Front 뷰에서 와인잔의 오른쪽 단면 라인을 그립니다.",
+        "Lathe Modifier를 적용하고 Direction을 Z축으로 설정합니다.",
         "Align에서 Min을 눌러 잔의 중심축을 맞추고 Segments를 32로 올립니다."
       ]
     },
     {
-      "title": "클래식 기둥 제작",
+      "title": "Classic 기둥 제작",
       "steps": [
         "Front 뷰에서 홈이 파인 기둥의 단면 프로파일을 스플라인으로 그립니다.",
         "Lathe를 적용하여 360도 회전 바디를 완성합니다.",
-        "Cap Start와 Cap Ends를 체크해 위아래 단면을 막습니다."
+        "Cap Start와 Cap End 옵션을 체크하여 위아래 단면을 막습니다."
+      ]
+    },
+    {
+      "title": "유리 화병 제작",
+      "steps": [
+        "두께감이 있는 화병의 단면을 끊김 없이 하나의 닫힌(Closed) Line으로 그립니다.",
+        "Lathe Modifier를 적용하고 Weld Core를 켜서 내부 단면 구멍을 방지합니다.",
+        "Segments를 높여 매끄러운 곡면의 화병을 완성합니다."
       ]
     }
   ],
   "mistakes": [
-    "회전 중심축이 엉뚱한 곳에 위치하여 모델이 거대하게 왜곡됨 → Align에서 Min 또는 Max를 누르거나 Gizmo를 이동해 축을 단면 끝에 맞춥니다.",
-    "가운데 구멍이 뚫리거나 면이 검게 깨짐 → Weld Core 옵션을 체크하여 중심부 버텍스를 하나로 합칩니다.",
-    "면의 안팎이 뒤집혀서 어둡게 나옴 → Flip Normals를 체크하여 법선 방향을 반대로 뒤집습니다."
+    "회전 중심축이 엉뚱한 곳에 위치하여 모델이 기형적으로 왜곡됨 → Align에서 Min 또는 Max를 누르거나 축(Gizmo)을 이동해 단면 끝에 맞춥니다.",
+    "가운데 구멍이 뚫리거나 면이 검게 깨짐 → Weld Core 옵션을 체크하여 중심부 Vertex를 하나로 합칩니다.",
+    "면의 안팎이 뒤집혀서 어둡게 출력됨 → Flip Normals를 체크하여 법선 방향을 바깥쪽으로 반전시킵니다."
   ],
   "related": [
     "Edit Spline",
@@ -94,5 +102,7 @@
     "Create",
     "Shapes",
     "Line"
-  ]
+  ],
+  "improved_at": "2026-12-03T11:02:53.032751+00:00",
+  "improve_note": "steps의 툴 경로와 단축키 설명을 다듬고, examples를 정확히 3개의 구체적인 사례(와인잔, 기둥, 화병)로 구성함."
 }

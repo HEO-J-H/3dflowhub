@@ -7,17 +7,15 @@
   "title": "Extrude — 스플라인을 입체로",
   "summary": "2D 스플라인(Spline) 모양에 두께와 깊이를 주어 3D 입체 모델로 변환하는 가장 기초적인 모디파이어입니다. 평면적인 선을 손쉽게 볼륨감 있는 오브젝트로 바꿉니다.",
   "when": [
-    "2D 캐드(CAD) 도면 선을 바탕으로 건물 벽체나 기둥을 세울 때",
+    "2D 캐드(CAD) 도면이나 선을 바탕으로 건물 벽체나 기둥을 세울 때",
     "입체적인 로고나 타이포그래피(텍스트) 3D 모델링을 만들 때",
     "창틀, 문짝, 액자 등 일정한 단면을 가진 길쭉한 구조물을 만들 때"
   ],
   "steps": [
-    "Top 뷰포트에서 Line 또는 Shape 도구를 이용해 2D 스플라인을 그립니다.",
-    "메인 툴바에서 Select and Move (W)를 눌러 스플라인을 선택합니다.",
-    "Command Panel의 Modify 탭으로 이동합니다.",
-    "Modifier List 드롭다운 메뉴를 열고 Extrude를 찾아 선택합니다.",
-    "Parameters rollout에서 Amount 값을 조절해 두께(높이)를 부여합니다.",
-    "필요에 따라 Segments 값을 높여 면의 분할을 추가합니다."
+    "Shape 패널에서 Line 또는 Text 등 원하는 2D 스플라인을 생성합니다.",
+    "Modify 탭으로 이동하여 Modifier List에서 Extrude Modifier를 선택합니다.",
+    "Parameters 롤아웃의 Amount 값을 조절하여 입체적인 두께를 부여합니다.",
+    "필요에 따라 Segments 값을 높여 높이 방향의 면 분할을 추가합니다."
   ],
   "params": [
     {
@@ -43,25 +41,31 @@
   ],
   "examples": [
     {
-      "title": "3D 글자 로고 제작",
+      "title": "3D 타이포그래피 로고 제작",
       "steps": [
-        "Text 스플라인으로 원하는 문구를 타이핑합니다.",
-        "Modifier List에서 Extrude를 적용합니다.",
-        "Amount 값을 높여 입체적인 글자 두께를 만듭니다."
+        "Text 도구로 원하는 문구를 타이핑하여 2D 글씨 스플라인을 만듭니다.",
+        "Extrude Modifier를 적용하고 Amount 값을 올려 입체적인 글자를 완성합니다."
       ]
     },
     {
-      "title": "건축 외벽 생성",
+      "title": "건축 도면 벽체 세우기",
       "steps": [
-        "Line 도구로 방의 평면 외곽선을 닫힌 형태(Closed Spline)로 그립니다.",
-        "Extrude 모디파이어를 적용합니다.",
-        "Amount에 천장 높이만큼 수치를 입력해 벽체를 세웁니다."
+        "Line 도구로 방의 외곽선을 닫힌 형태(Closed Spline)로 그립니다.",
+        "Extrude를 적용한 뒤 Amount에 천장 높이 값을 입력해 벽체를 올립니다."
+      ]
+    },
+    {
+      "title": "단면이 일정한 몰딩 구조물 제작",
+      "steps": [
+        "Shape에서 Rectangle이나 커스텀 단면 선을 그립니다.",
+        "Extrude를 적용하여 길쭉한 형태의 기둥이나 몰딩 오브젝트로 변환합니다."
       ]
     }
   ],
   "mistakes": [
-    "스플라인이 닫혀있지 않아(Open Spline) 뚜껑이 안 생기는 경우 → Vertex 서브오브젝트에서 Weld를 실행하거나 Line 생성 시 Start와 End 버텍스를 연결해 닫힌 형태로 만듭니다.",
-    "Extrude 후 면이 까맣게 깨져 보이는 경우 → 노멀(Normal)이 뒤집힌 상태이므로 Normal 모디파이어를 추가하거나 Edit Poly에서 Flip을 실행합니다."
+    "스플라인이 닫혀있지 않아(Open Spline) 내부 면이 뚫려 보이는 경우 → Edit Spline의 Vertex 레벨에서 Weld를 실행하거나 Line 생성 시 시작점과 끝점을 연결하여 닫힌 스플라인으로 만듭니다.",
+    "Extrude 결과물이 까맣게 뒤집혀 보이거나 조명에 이상하게 반응하는 경우 → Normal Modifier를 추가하거나 Edit Poly로 변환 후 Flip 기능으로 법선 방향을 바로잡습니다.",
+    "Amount 값을 올렸음에도 면이 전혀 생성되지 않는 경우 → 스플라인이 다중으로 겹쳐 있거나 비정상적인 세그먼트 오류일 수 있으므로 Spline 서브오브젝트에서 Vertex 정리 및 중복 선을 삭제합니다."
   ],
   "related": [
     "Bevel",
@@ -92,5 +96,7 @@
     "Select",
     "Move",
     "Command Panel"
-  ]
+  ],
+  "improved_at": "2026-12-03T11:02:55.690799+00:00",
+  "improve_note": "스플라인 Extrude 모디파이어 가이드의 단계(steps)를 정확하고 표준적인 작업 순서로 다듬고, 실무 예시(examples)를 구체적인 3가지 케이스로 보완하였으며, 초보자가 자주 겪는 실수와 해결법(mistakes)을 명확하게 수정했습니다."
 }
