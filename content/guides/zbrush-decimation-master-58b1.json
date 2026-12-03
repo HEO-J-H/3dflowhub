@@ -7,15 +7,16 @@
   "title": "Decimation Master — 폴리곤 줄이기",
   "summary": "Decimation Master는 ZBrush에서 고해상도 모델의 폴리곤 수를 손실 최소화하면서 빠르게 감소시켜 실시간 Viewport와 파일 용량을 최적화하는 플러그인입니다.",
   "when": [
-    "게임 엔진에 내보낼 저폴리 모델이 필요할 때",
-    "3D 프린팅용 경량 파일을 만들 때",
-    "Viewport 성능이 떨어져 작업이 끊길 때"
+    "게임 엔진이나 외부 프로그램에 내보낼 로우폴리곤 모델이 필요할 때",
+    "3D 프린팅용 STL 등의 경량 파일 포맷을 만들 때",
+    "고해상도 메쉬로 인해 Viewport 작업 속도가 느려질 때"
   ],
   "steps": [
-    "ZBrush에서 모델을 로드하고 SubTool을 선택합니다",
-    "Zplugin 메뉴 → Decimation Master → Pre‑process Current SubTool 클릭",
-    "Zplugin 메뉴 → Decimation Master → Decimate Current 를 열고 Target % 혹은 Target Polygon Count 를 설정합니다",
-    "Apply 버튼을 눌러 디시메이션을 적용합니다"
+    "ZBrush에서 대상 SubTool을 선택합니다.",
+    "Zplugin 메뉴 → Decimation Master에서 필요에 따라 Preserve UVs 또는 Preserve Polypaint 옵션을 체크합니다.",
+    "Pre‑process Current SubTool 버튼을 클릭하여 모델 분석을 완료합니다.",
+    "Target % 또는 Target Polygon Count 슬라이더로 목표 수치를 설정합니다.",
+    "Decimate Current 버튼을 눌러 폴리곤 감축을 적용합니다."
   ],
   "params": [
     {
@@ -45,26 +46,35 @@
   ],
   "examples": [
     {
-      "title": "게임용 캐릭터 저폴리화",
+      "title": "게임 엔진용 캐릭터 최적화",
       "steps": [
-        "고해상도 캐릭터를 로드",
-        "Pre‑process 후 Target % 를 10% 로 설정",
-        "Apply 후 SubTool을 Export > OBJ 로 Export"
+        "고해상도 스컬프팅 모델 로드 및 SubTool 선택",
+        "Pre‑process Current SubTool 실행",
+        "Target %를 낮게 설정 후 Decimate Current 적용",
+        "OBJ 또는 FBX로 Export"
       ]
     },
     {
-      "title": "3D 프린팅용 경량 모델",
+      "title": "3D 프린팅용 스캔 모델 경량화",
       "steps": [
-        "스캔한 고해상도 메쉬를 불러오기",
-        "Preserve UVs 끄고 Target Polygon Count 를 50,000 으로 지정",
-        "Apply 후 PolyMesh3D 로 변환"
+        "고밀도 3D 스캔 메쉬 불러오기",
+        "Pre‑process Current SubTool 실행",
+        "Target Polygon Count로 폴리곤 수 제한 설정 후 Decimate Current 실행"
+      ]
+    },
+    {
+      "title": "텍스처 및 폴리페인트가 있는 오브젝트 수정",
+      "steps": [
+        "Preserve UVs 및 Preserve Polypaint 옵션 활성화",
+        "Pre‑process Current SubTool 실행",
+        "원하는 수치로 Decimate Current 적용하여 텍스처 손상 방지"
       ]
     }
   ],
   "mistakes": [
-    "Pre‑process 를 생략 → 디시메이션 품질이 크게 떨어짐 → 다시 Pre‑process 후 재시도",
-    "Target % 를 너무 낮게 설정 → 실루엣이 변형됨 → 비율을 5~15% 사이로 조정",
-    "Preserve UVs 를 끈 채로 텍스처를 사용 → UV가 깨짐 → 적용 전에 Preserve UVs 를 켜기"
+    "Pre‑process 단계를 건너뜀 → 디시메이션 오류 발생 또는 품질 저하 → 반드시 Pre‑process Current SubTool을 먼저 실행 후 Decimate 실행",
+    "UV가 있는 상태에서 Preserve UVs를 끄고 적용 → 텍스처 및 매핑 깨짐 → 적용 전 Preserve UVs 옵션 켜기",
+    "한 번에 너무 낮은 퍼센트로 줄여 실루엣이 망가짐 → 단계를 나누어 점진적으로 감축하거나 Adaptive 옵션 활용"
   ],
   "related": [
     "ZRemesher",
@@ -95,5 +105,7 @@
     "Pre",
     "Current SubTool"
   ],
-  "at": "2026-11-09T02:16:25.666374+00:00"
+  "at": "2026-11-09T02:16:25.666374+00:00",
+  "improved_at": "2026-12-03T00:01:04.122712+00:00",
+  "improve_note": "ZBrush의 실제 Decimation Master 워크플로우에 맞춰 단계를 5단계로 정밀화하고, 예시 3개와 실수/해결법의 인과관계를 명확하게 교정함."
 }

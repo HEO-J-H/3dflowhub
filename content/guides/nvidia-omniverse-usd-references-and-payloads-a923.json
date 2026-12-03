@@ -7,16 +7,16 @@
   "title": "Reference·Payload — 무거운 자산 불러오기",
   "summary": "NVIDIA Omniverse에서 USD(Universal Scene Description)의 References와 Payloads는 거대한 3D 장신구를 가볍게 불러오고 메모리를 효율적으로 관리하는 핵심 기능입니다.",
   "when": [
-    "수천 개의 오브젝트가 포함된 대형 건축 또는 자동차 조립 씬을 다룰 때",
+    "수천 개의 오브젝트가 포함된 대형 건축 또는 자동차 조립 씬을 효율적으로 다룰 때",
     "다른 아티스트가 작업 중인 에셋을 내 씬에 실시간으로 참조(Reference)해 가져올 때",
     "무거운 모델링 데이터를 필요할 때만 메모리에 로드(Payload)하여 작업 속도를 최적화할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 앱(예: Omniverse Create 또는 USD Composer)을 실행합니다.",
-    "Stage 패널에서 참조를 추가할 대상 프림(Prim)을 마우스 우클릭합니다.",
-    "메뉴에서 Add -> Reference를 선택하여 외부 .usd 파일을 불러옵니다.",
-    "메이저 에셋의 메모리 점유를 줄이려면 Add -> Payload를 사용하여 필요할 때만 로드되도록 설정합니다.",
-    "Property 패널에서 불러온 USD 에셋의 트랜스폼과 속성을 확인하고 조정합니다."
+    "NVIDIA Omniverse 앱(예: USD Composer)을 실행합니다.",
+    "Stage 패널에서 외부 USD 파일을 불러올 위치의 프림(Prim)을 Mouse 우클릭합니다.",
+    "메뉴에서 Add -> Reference(또는 Payload)를 선택하여 외부 .usd 파일을 지정합니다.",
+    "Property 패널에서 불러온 에셋의 경로와 트랜스폼을 확인하고 조정합니다.",
+    "Payload로 지정된 에셋의 경우, 필요에 따라 Context 메뉴에서 Load/Unload를 전환하여 메모리를 관리합니다."
   ],
   "params": [
     {
@@ -40,22 +40,31 @@
     {
       "title": "대규모 건축 단지 씬 구성",
       "steps": [
-        "빈 마스터 USD 씬을 생성합니다.",
-        "각 동별 건물 USD 파일을 Stage 패널에서 Reference로 불러옵니다.",
-        "배치가 끝나면 전체적인 레이아웃을 확인합니다."
+        "빈 마스터 USD 씬을 생성하고 기준이 될 아키텍처 Grid를 준비합니다.",
+        "각 동별 건물 USD 파일을 Stage 패널에서 Reference로 불러와 단지 전체 레이아웃을 구성합니다.",
+        "전체적인 배치가 끝나면 확인하고 필요시 각 건물의 위치를 조정합니다."
       ]
     },
     {
       "title": "팀 프로젝트 에셋 협업",
       "steps": [
-        "동료가 업데이트한 캐릭터 USD 파일을 내 씬에 Reference로 연결합니다.",
-        "동료가 파일을 수정하면 내 씬에 실시간으로 변경 사항이 반영되는지 확인합니다."
+        "동료가 작업 중인 캐릭터 또는 프롭의 USD 파일을 내 씬에 Reference로 연결합니다.",
+        "동료가 원본 USD 파일을 업데이트했을 때 내 씬에 실시간으로 변경 사항이 반영되는지 확인합니다."
+      ]
+    },
+    {
+      "title": "헤비 에셋 메모리 최적화",
+      "steps": [
+        "폴리곤 수가 매우 많은 고해상도 차량 모델 USD 파일을 준비합니다.",
+        "Add -> Payload를 사용하여 씬에 불러온 뒤, 초기 로딩 시 Unload 상태로 메모리 부하를 줄입니다.",
+        "해당 차량 주변 작업이 필요할 때만 Load 상태로 전환하여 작업을 진행합니다."
       ]
     }
   ],
   "mistakes": [
-    "참조된(Referenced) 에셋 내부의 요소를 직접 수정하려 함 → 원본 USD 파일을 열어서 수정하거나 SubLayer/Variant를 사용해야 합니다.",
-    "모든 무거운 에셋을 Payload 처리하지 않고 Reference로만 불러와 메모리가 부족해짐 → 거대한 에셋은 Payload로 전환하여 Unload 상태로 작업합니다."
+    "참조된(Referenced) 에셋 내부의 요소를 마스터 씬에서 직접 수정하려 함 → 원본 USD 파일을 열어서 수정하거나 Overrides를 활용해야 합니다.",
+    "모든 무거운 에셋을 Payload 처리하지 않고 Reference로만 불러와 메모리가 부족해짐 → 거대한 에셋은 Payload로 불러와 평소에 Unload 상태로 유지합니다.",
+    "외부 USD 파일 경로를 상대 경로가 아닌 절대 경로로 지정하여 다른PC에서 링크가 유실됨 → 프로젝트 폴더 기준의 상대 경로를 사용합니다."
   ],
   "related": [
     "Sublayers",
@@ -83,5 +92,7 @@
     "Omniverse Create",
     "USD Composer"
   ],
-  "at": "2026-10-29T13:34:14.087368+00:00"
+  "at": "2026-10-29T13:34:14.087368+00:00",
+  "improved_at": "2026-12-03T00:00:59.214593+00:00",
+  "improve_note": "Omniverse USD Composer 기준 메뉴 경로(Add -> Reference/Payload)를 명확히 하고, 예시 3개 및 흔한 실수 3개로 확장 및 보완함."
 }

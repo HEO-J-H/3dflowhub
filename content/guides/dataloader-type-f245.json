@@ -1,0 +1,79 @@
+{
+  "id": "dataloader-type-f245",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "학습 설정",
+  "name": "dataloader_type",
+  "title": "데이터로더 타입 — 학습 시 사용할 데이터 로딩 방식(colmap, as-is 등) 설정",
+  "summary": "dataloader_type은 Gaussian Splatting 학습 시 이미지 데이터를 메모리에 로드하는 방식을 결정하는 옵션입니다. VRAM 용량과 데이터셋 크기에 맞춰 학습 속도와 안정성을 최적화합니다.",
+  "when": [
+    "대용량 4K 이상 이미지 데이터셋을 학습할 때 VRAM 부족 현상이 발생할 때",
+    "SSD 읽기 속도가 빠른 시스템에서 데이터 로딩 병목 현상을 해결하고 싶을 때",
+    "메모리 사용량을 제한하면서 안정적으로 대규모 씬을 학습하고자 할 때"
+  ],
+  "steps": [
+    "1단계: Gaussian Splatting 학습 설정 파일(예: config.py 또는 argument parser 파일)을 엽니다.",
+    "2단계: 코드 내에서 dataloader_type 파라미터가 선언된 위치를 찾습니다.",
+    "3단계: 데이터셋 크기와 시스템 환경에 맞춰 dataloader_type 값을 지정합니다 (예: colmap, fov).",
+    "4단계: Terminal에서 학습 명령어(예: python train.py -s [dataset_path])를 실행하여 데이터 로딩 방식을 적용합니다.",
+    "5단계: 학습 시작 시 뷰포트나 콘솔 창에서 이미지 로딩 속도와 VRAM 점유율 변화를 모니터링합니다."
+  ],
+  "params": [
+    {
+      "name": "dataloader_type",
+      "desc": "이미지 로딩 및 전처리 방식을 결정하는 파라미터 (기본값 설정에 따라 다름)"
+    },
+    {
+      "name": "colmap",
+      "desc": "COLMAP 구조 기반의 데이터셋을 표준 방식으로 메모리에 로드"
+    },
+    {
+      "name": "full",
+      "desc": "모든 이미지를 VRAM에 미리 올려 처리 속도를 극대화 (고용량 VRAM 필수)"
+    }
+  ],
+  "examples": [
+    {
+      "title": "대용량 드론 촬영 씬 학습 시 메모리 최적화",
+      "steps": [
+        "1단계: 학습 설정 파일에서 dataloader_type 옵션을 확인합니다.",
+        "2단계: VRAM 오버플로우를 방지하기 위해 메모리 친화적인 로더 타입으로 변경합니다.",
+        "3단계: 학습을 실행하여 메모리 에러 없이 안정적으로 진행되는지 확인합니다."
+      ]
+    },
+    {
+      "title": "빠른 로딩으로 반복 학습 속도 개선",
+      "steps": [
+        "1단계: 고속 NVMe SSD 환경에서 dataloader_type을 최적화 설정으로 변경합니다.",
+        "2단계: 반복 학습(Iteration) 중 데이터 로딩 지연 시간이 줄어드는지 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "VRAM 용량이 부족한 상태에서 전체 이미지 로드 방식을 선택함 → Out of Memory(OOM) 에러 발생 시 메모리 효율적인 dataloader_type으로 변경",
+    "데이터셋 경로가 잘못 지정된 상태에서 로더를 실행함 → 경로를 다시 확인하고 올바른 이미지 디렉토리 연결"
+  ],
+  "related": [
+    "Test Split",
+    "Image Downscaling",
+    "Point Cloud Initialization",
+    "Iterations"
+  ],
+  "videos": [
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    },
+    {
+      "id": "aX8MTlr9Ypc",
+      "title": "Lichtfeld Studio: The Best Open-Source 3D Gaussian Splatting Software? (Full Tutorial)",
+      "author": "Pixel Reconstruct"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20dataloader_type",
+  "grounded": false,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-03T00:00:40.376036+00:00"
+}
