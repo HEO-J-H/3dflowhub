@@ -8,15 +8,15 @@
   "summary": "Slate Material Editor는 노드 기반 인터페이스를 통해 머티리얼과 맵을 시각적으로 연결하고 관리하는 3ds Max의 에디터입니다. 복잡한 셰이더 네트워크를 직관적으로 파악하고 수정할 수 있습니다.",
   "when": [
     "여러 맵과 블렌딩이 포함된 복잡한 PBR 머티리얼을 구성할 때",
-    "기존 Compact Material Editor의 슬롯 개수 부족을 해결하고 싶을 때",
-    "다른 프로젝트의 머티리얼 노드 네트워크를 복사해서 가져올 때"
+    "기존 Compact Material Editor의 슬롯 개수 제한을 극복하고 대규모 프로젝트를 관리할 때",
+    "다른 프로젝트의 머티리얼 노드 네트워크를 뷰(View) 단위로 복사하여 재사용할 때"
   ],
   "steps": [
-    "상단 메인 툴바에서 Slate Material Editor 아이콘을 클릭하거나 단축키 M을 누릅니다.",
-    "좌측 Material/Map Browser 패널에서 원하는 머티리얼(예: Standard 또는 Physical)을 우측의 빈 뷰(View) 영역으로 드래그합니다.",
-    "머티리얼 노드의 출력 포트(우측 점)를 드래그하여 Diffuse Color, Bump 등의 입력 포트(좌측 점)에 연결합니다.",
-    "노드 헤더를 더블 클릭하여 파라미터 팽널(Parameter Editor)을 열고 세부 값을 조절합니다.",
-    "완성된 머티리얼 노드를 선택하고 뷰포트의 오브젝트에 Assign Material to Selection 버튼으로 적용합니다."
+    "상단 메인 툴바에서 Slate Material Editor 아이콘을 클릭하거나 Hotkey M을 눌러 에디터를 엽니다.",
+    "좌측 Material/Map Browser 패널에서 원하는 머티리얼(예: Physical Material 등)을 우측의 빈 뷰(View) 영역으로 드래그하여 생성합니다.",
+    "Bitmap 맵 등을 뷰에 추가한 뒤, 맵 노드의 출력 소켓(우측 점)을 드래그하여 머티리얼의 입력 소켓(좌측 점)에 연결합니다.",
+    "머티리얼 노드를 더블 클릭하여 Parameter Editor를 열고 세부 속성 값을 조절합니다.",
+    "완성된 머티리얼 노드를 선택한 상태에서 상단 툴바의 'Assign Material to Selection' 버튼을 눌러 Viewport의 오브젝트에 적용합니다."
   ],
   "params": [
     {
@@ -49,23 +49,31 @@
       "title": "텍스처 맵 연결하기",
       "steps": [
         "Material/Map Browser에서 General > Bitmap을 뷰 영역으로 드래그합니다.",
-        "파일 탐색기 창이 뜨면 사용할 이미지를 선택합니다.",
-        "Bitmap 노드의 출력 점을 Physical 머티리얼의 Base Color Map 입력 점에 연결합니다."
+        "파일 탐색기 창이 나타나면 사용할 이미지 파일을 선택합니다.",
+        "Bitmap 노드의 출력 점을 Physical Material의 Base Color Map 입력 점에 연결합니다."
       ]
     },
     {
       "title": "여러 뷰(View)로 작업 나누기",
       "steps": [
         "Slate Material Editor 상단의 탭 영역에서 + 버튼을 눌러 새 뷰를 추가합니다.",
-        "뷰 이름을 우클릭하여 'Environment' 또는 'Character' 등으로 변경합니다.",
-        "목적에 맞는 머티리얼 노드들만 따로 배치하여 깔끔하게 관리합니다."
+        "새로 생긴 뷰 탭을 우클릭하여 이름을 지정합니다.",
+        "목적에 맞는 머티리얼 노드들만 따로 배치하여 복잡한 네트워크를 체계적으로 관리합니다."
+      ]
+    },
+    {
+      "title": "불필요한 노드 정리하기",
+      "steps": [
+        "작업 중 연결이 끊기거나 사용하지 않는 노드들이 뷰 영역에 쌓였는지 확인합니다.",
+        "에디터 상단 툴바 또는 메뉴에서 'Delete Unused Nodes' 기능을 실행합니다.",
+        "현재 머티리얼 네트워크와 무관한 미사용 노드들이 일괄 정리되어 뷰가 깔끔해집니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처가 뷰포트에 보이지 않음 → Show Shaded Material in Viewport 버튼이 꺼져 있는지 확인하고 켭니다.",
-    "노드 연결선이 꼬이고 복잡해짐 → New Tab을 생성하여 기능별로 노드를 분산시켜 정리합니다.",
-    "수정이 뷰포트에 반영되지 않음 → 대상 오브젝트가 올바르게 선택되었는지, 머티리얼이 제대로 할당되었는지 확인합니다."
+    "텍스처가 Viewport에 보이지 않음 → 상단 메뉴 또는 툴바에서 'Show Shaded Material in Viewport'가 활성화되어 있는지 확인하고 켭니다.",
+    "노드 연결선이 꼬이고 복잡해짐 → 상단 탭에서 새 뷰(New Tab)를 생성하여 파츠별로 노드를 분산시켜 정리합니다.",
+    "수정 사항이 Viewport에 반영되지 않음 → 대상 오브젝트가 올바르게 선택되었는지, 올바른 머티리얼이 할당되었는지 확인합니다."
   ],
   "related": [
     "Compact Material Editor",
@@ -99,5 +107,7 @@
       ],
       "skipped": true
     }
-  ]
+  ],
+  "improved_at": "2026-12-03T04:49:42.404627+00:00",
+  "improve_note": "단계(steps)를 5단계로 정돈하고 정확한 메뉴 흐름 반영, examples를 정확히 3개로 구성 및 2~4개 단계 적용, 실수를 3개로 정리함."
 }

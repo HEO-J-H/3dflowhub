@@ -7,16 +7,16 @@
   "title": "Noise — 표면에 불규칙한 굴곡",
   "summary": "Noise modifier는 절차적인 무작위 변위를 적용해 표면에 거친 디테일을 추가합니다.",
   "when": [
-    "자연스러운 거친 표면을 만들 때",
-    "복제된 메쉬에 변형을 주고 싶을 때",
-    "다른 변형 앞에 기본 디테일을 추가하고 싶을 때"
+    "지형, 바위 등 자연스러운 거친 표면을 만들 때",
+    "여러 오브젝트에 미세한 무작위 변형을 주고 싶을 때",
+    "다른 변형 Modifier와 조합해 기본 디테일을 추가할 때"
   ],
   "steps": [
-    "Create → Geometry → Plane (또는 원하는 Primitive)",
-    "Select object → Modifier List → Noise",
-    "Noise 파라미터 창 열기 (Modifier Stack에서 Noise 클릭)",
-    "Strength, Scale, Frequency 등 원하는 값으로 조정",
-    "필요 시 Turbulence·Octaves·Seed 추가 조정 후 다른 Modifier와 스택"
+    "불규칙한 변형을 적용할 대상 메쉬를 선택합니다.",
+    "Command Panel의 Modify 탭으로 이동합니다.",
+    "Modifier List에서 Noise를 선택하여 적용합니다.",
+    "Parameters에서 Strength(강도)와 Scale(크기)을 조절하여 형태를 잡습니다.",
+    "필요에 따라 Fractal 체크박스를 켜고 Turbulence와 Octaves를 조절해 디테일을 더합니다."
   ],
   "params": [
     {
@@ -46,26 +46,34 @@
   ],
   "examples": [
     {
-      "title": "돌 바위 표면 만들기",
+      "title": "바위와 지형 표면 제작",
       "steps": [
-        "Plane 생성 → Subdivision Surface 적용",
-        "Modifier List → Noise 적용 → Strength 20, Scale 5",
-        "TurboSmooth 추가 → 최종 렌더"
+        "Plane 생성 후 세그먼트를 충분히 높여 면을 나눕니다.",
+        "Noise Modifier를 적용하고 Scale을 조절합니다.",
+        "Strength 값을 높여 표면이 울퉁불퉁하게 솟아오르게 만듭니다."
       ]
     },
     {
-      "title": "전선에 불규칙한 굴곡 부여",
+      "title": "천(Fabric)의 구겨진 질감 표현",
       "steps": [
-        "Cylinder 생성 → Height 조정",
-        "Modifier List → Noise 적용 → Strength 5, Scale 2",
-        "Bend Modifier 적용 → 원하는 각도로 굽힘",
-        "필요 시 Strength 미세 조정"
+        "Plane 또는 Box 오브젝트를 생성하고 세그먼트를 잘게 쪼갭니다.",
+        "Noise Modifier를 적용하고 Scale을 작게 설정합니다.",
+        "Strength를 낮게 설정하여 미세한 천의 주름을 표현합니다."
+      ]
+    },
+    {
+      "title": "거친 바다 수면 표현",
+      "steps": [
+        "고밀도 Plane을 생성하여 물판을 만듭니다.",
+        "Noise 적용 후 Fractal 옵션을 켜고 Turbulence를 활성화합니다.",
+        "Scale과 Strength를 조절해 불규칙한 파도 굴곡을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "Strength 값을 과도하게 높임 → 표면이 뒤틀림 → 값을 낮추고 Octaves로 디테일 보강",
-    "Scale을 0에 가깝게 설정 → 변형이 거의 안 보임 → 최소 0.01 이상으로 설정"
+    "Strength 값을 과도하게 높임 → 메쉬가 심하게 찢어지거나 뒤틀림 → 값을 적당히 낮추고 세그먼트 밀도를 확인합니다.",
+    "낮은 세그먼트 메쉬에 적용함 → 노이즈가 각지게 표현됨 → MeshSmooth나 TurboSmooth 또는 엣지 세그먼트를 추가한 뒤 적용합니다.",
+    "Scale 값을 너무 작거나 크게 설정함 → 노이즈가 보이지 않거나 너무 뭉개짐 → 씬 스케일에 맞춰 Scale 값을 적절히 조절합니다."
   ],
   "related": [
     "Bend",
@@ -96,5 +104,7 @@
     "Primitive",
     "Select",
     "Modifier List"
-  ]
+  ],
+  "improved_at": "2026-12-03T04:49:37.095439+00:00",
+  "improve_note": "메뉴 경로(Create 탭 대신 Modifier List 직접 적용)를 수정하고, 단계 및 실무 예시를 3가지로 보완 및 정돈함."
 }
