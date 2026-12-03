@@ -7,16 +7,15 @@
   "title": "Snapping — 스냅 설정",
   "summary": "Blender의 Snapping 기능은 오브젝트나 메시 요소를 다른 대상에 정확히 정렬하고 맞닿게 배치할 수 있도록 돕는 필수 도구입니다. 자석 아이콘으로 켜고 끌 수 있으며 이동, 회전, 스케일 작업 시 활용됩니다.",
   "when": [
-    "오브젝트의 바닥면을 다른 오브젝트의 표면에 정확히 붙이고 싶을 때",
-    "버텍스나 에지를 기준으로 두 개의 오브젝트를 딱 맞아떨어지게 배치할 때",
-    "리토폴로지 작업 시 다른 모델의 표면을 따라 면을 생성하거나 붙일 때"
+    "오브젝트의 특정 면이나 바닥을 다른 오브젝트의 표면에 정확히 붙이고 싶을 때",
+    "버텍스나 에지를 기준으로 두 개의 오브젝트나 요소를 딱 맞아떨어지게 배치할 때",
+    "Retopology 작업 시 다른 모델의 표면을 따라 버텍스나 면을 생성하고 붙일 때"
   ],
   "steps": [
-    "3D Viewport 상단 헤더에 있는 자석 아이콘(Snap On/Off)을 클릭하거나 Shift + Tab 키를 눌러 Snapping을 활성화합니다.",
-    "변환(이동·회전·스케일) 중 임시로 스냅을 켜려면 Ctrl 키를 누르고 있습니다.",
-    "헤더의 드롭다운 메뉴에서 Snap Target(Vertex, Edge, Face 등)을 선택하여 스냅할 대상 유형을 지정합니다.",
-    "Shift + Ctrl + Tab 단축키를 눌러 Snap Base(Closest, Center, Median, Active)를 설정하여 기준점을 정합니다.",
-    "오브젝트를 이동(G)하면 지정한 대상에 정확히 스냅됩니다."
+    "3D Viewport 상단 헤더 중앙에 있는 자석 아이콘(Snap On/Off)을 클릭하거나 Shift + Tab 키를 눌러 Snapping을 활성화합니다.",
+    "자석 아이콘 바로 우측의 드롭다운 메뉴(Snap Target)에서 Vertex, Edge, Face 등 스냅 기준이 될 요소 유형을 선택합니다.",
+    "오브젝트를 이동(G), 회전(R), 스케일(S) 변환하는 동안 Viewport 상단의 'Snap Base' 옵션을 통해 기준점(Closest, Center, Median, Active 등)을 조정합니다.",
+    "변환 도중 일시적으로 스냅 기능을 반전(켜기/끄기)하려면 Ctrl 키를 누른 채 조작합니다."
   ],
   "params": [
     {
@@ -46,28 +45,34 @@
   ],
   "examples": [
     {
-      "title": "오브젝트 바닥면을 바닥 그리드에 딱 맞추기",
+      "title": "오브젝트 바닥면을 Grid에 딱 맞추기",
       "steps": [
         "Object Mode에서 대상 오브젝트를 선택합니다.",
-        "Shift + Tab을 눌러 Snapping을 켭니다.",
-        "Snap Target을 Increment 또는 Grid로 설정합니다.",
-        "G 키를 누르고 Z축을 제한하여 바닥 면에 정확히 안착시킵니다."
+        "Shift + Tab을 눌러 Snapping을 켜고 Target을 Increment로 설정합니다.",
+        "G 키를 누르고 Z축(G -> Z)을 제한하여 원하는 Grid 위치에 안착시킵니다."
       ]
     },
     {
-      "title": "버텍스를 다른 오브젝트의 버텍스에 정확히 일치시키기",
+      "title": "Vertex를 다른 오브젝트의 Vertex에 정확히 일치시키기",
       "steps": [
         "Tab 키를 눌러 Edit Mode로 진입합니다.",
         "Snapping을 활성화하고 Snap Target을 Vertex로 설정합니다.",
-        "이동할 버텍스를 선택하고 G 키를 누릅니다.",
-        "목표 버텍스 위로 마우스를 가져가 정확히 스냅시킵니다."
+        "이동할 Vertex를 선택하고 G 키를 누른 뒤, 목표 Vertex 위로 Mouse를 가져가 스냅시킵니다."
+      ]
+    },
+    {
+      "title": "오브젝트를 다른 오브젝트 표면에 붙이기 (Face Snapping)",
+      "steps": [
+        "대상 오브젝트를 선택하고 G 키를 눌러 이동을 시작합니다.",
+        "상단 헤더의 Snap Target을 Face로 변경하고 'Project individual elements' 옵션을 켭니다.",
+        "배치하고자 하는 표면 위로 Mouse를 올려 정확히 부착합니다."
       ]
     }
   ],
   "mistakes": [
-    "스냅이 작동하지 않음 → 3D Viewport 상단의 자석 아이콘(Snap On)이 켜져 있는지 확인하거나 Shift + Tab을 누릅니다.",
-    "원하지 않는 지점이 스냅 기준으로 잡힘 → Snap Base 설정(Closest, Center 등)이 올바르게 되어 있는지 확인합니다.",
-    "크기나 비율이 어긋남 → 오브젝트 변환 전 Ctrl + A를 눌러 Apply Scale을 실행했는지 확인합니다."
+    "스냅이 전혀 작동하지 않음 → 3D Viewport 상단의 자석 아이콘(Snap On)이 켜져 있는지 확인하거나 Shift + Tab을 다시 누릅니다.",
+    "원하지 않는 지점이 스냅 기준으로 잡힘 → Snap Base 설정(Closest, Center 등)이 작업 목적에 맞게 올바르게 선택되어 있는지 확인합니다.",
+    "스냅 거리가 어긋나거나 엉뚱한 위치에 붙음 → 오브젝트의 스케일 값이 1.이 아닐 수 있으므로 Object Mode에서 Ctrl + A -> Apply Scale을 실행합니다."
   ],
   "related": [
     "Proportional Editing",
@@ -115,5 +120,7 @@
     "Off",
     "Snapping"
   ],
-  "at": "2026-10-19T13:32:22.339483+00:00"
+  "at": "2026-10-19T13:32:22.339483+00:00",
+  "improved_at": "2026-12-03T22:14:03.518912+00:00",
+  "improve_note": "실제 블렌더 인터페이스에 맞게 Snap Base 및 단축키 설명을 다듬고, 실용적인 예시 3가지를 구성함."
 }
