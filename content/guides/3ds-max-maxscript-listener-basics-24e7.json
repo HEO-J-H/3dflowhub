@@ -12,10 +12,10 @@
     "선택된 오브젝트들의 정보나 에러 로그를 빠르게 점검할 때"
   ],
   "steps": [
-    "3ds Max 상단 메인 메뉴바에서 Scripting 툴바를 찾습니다.",
-    "Scripting 툴바에서 MAXScript → MAXScript Listener를 클릭하거나 단축키 F11을 누릅니다.",
-    "상단 Windows(Macro Recorder 영역)에서 뷰포트 조작이나 오브젝트 생성 등의 작업이 어떻게 코드로 변환되는지 확인합니다.",
-    "하단 Windows(Interactive Windows)의 흰색 입력창에 원하는 MAXScript 명령어나 표현식을 직접 입력합니다.",
+    "3ds Max 상단 메인 메뉴바에서 'Scripting' 메뉴를 클릭합니다.",
+    "드롭다운 메뉴에서 'MAXScript Listener...'를 선택하거나 Hotkey F11을 눌러 리스너 창을 엽니다.",
+    "상단 창(Macro Recorder 영역)에서 Viewport 조작이나 오브젝트 생성 등의 작업이 코드로 변환되는지 확인합니다.",
+    "하단 창(Interactive Window)의 입력 커서 위치에 원하는 MAXScript 명령어를 직접 입력합니다.",
     "키보드의 Enter 키를 눌러 명령어를 실행하고 결과를 확인합니다."
   ],
   "params": [
@@ -41,7 +41,7 @@
       "title": "선택한 모든 오브젝트의 이름을 콘솔에 출력하기",
       "steps": [
         "F11을 눌러 MAXScript Listener를 엽니다.",
-        "하단 창에 for o in selection do print o.name 을 입력합니다.",
+        "하단 Interactive Window에 'for o in selection do print o.name'을 입력합니다.",
         "Enter 키를 눌러 실행하고 하단에 출력되는 이름을 확인합니다."
       ]
     },
@@ -49,14 +49,23 @@
       "title": "지정한 개수만큼 박스 오브젝트 일괄 생성하기",
       "steps": [
         "MAXScript Listener를 실행합니다.",
-        "for i in 1 to 5 do box pos:[i*30, 0, 0] 를 입력합니다.",
+        "하단 입력창에 'for i in 1 to 5 do box pos:[i*30, 0, 0]'을 입력합니다.",
         "Enter 키를 눌러 X축 방향으로 30 간격의 박스 5개를 생성합니다."
+      ]
+    },
+    {
+      "title": "선택한 오브젝트들의 위치(Position)를 원점으로 초기화하기",
+      "steps": [
+        "이동시킬 오브젝트들을 Viewport에서 선택합니다.",
+        "MAXScript Listener 창을 엽니다.",
+        "하단 입력창에 'for o in selection do o.pos = [0,0,0]'을 입력하고 실행합니다."
       ]
     }
   ],
   "mistakes": [
-    "대소문자 오타 및 구문 오류 → 3ds Max는 변수와 명령어의 대소문자를 구분하므로 철자와 문법을 다시 확인합니다.",
-    "Macro Recorder 코드를 무조건 복사하여 실행할 때의 오류 → UI 중심의 기록 코드는 불필요한 컨텍스트가 포함될 수 있으므로 일반화된 문법으로 수정하여 사용합니다."
+    "대소문자 및 구문 오류 → 3ds Max는 변수와 명령어의 구문을 엄격히 확인하므로 스펠링과 문법을 다시 점검합니다.",
+    "Macro Recorder 코드를 무조건 복사하여 사용할 때의 오류 → UI 중심의 기록 코드는 불필요한 컨텍스트가 포함될 수 있으므로 일반화된 문법으로 수정합니다.",
+    "Hotkey 오인으로 인한 창 닫힘 오류 → 리스너 창 내부가 아닌 메인 Viewport 상태에서 Hotkey를 혼동하지 않도록 주의합니다."
   ],
   "related": [
     "MAXScript",
@@ -85,5 +94,7 @@
     "Scripting",
     "MAXScript",
     "MAXScript Listener"
-  ]
+  ],
+  "improved_at": "2026-12-03T06:20:04.960969+00:00",
+  "improve_note": "메뉴 경로를 정확한 표현으로 다듬고, 실무에서 유용한 예제 3가지와 구체적인 실수 방지 가이드를 보완함."
 }

@@ -9,14 +9,14 @@
   "when": [
     "건축 도면의 2D 평면 벽체에 입체적인 두께를 줄 때",
     "캐릭터의 옷이나 갑옷 등 얇은 천 구조물을 모델링할 때",
-    "유리컵이나 그릇 같은 투명한 객체에 실제 두께감을 표현할 때"
+    "유리컵이나 그릇 같은 객체에 실제 두께감을 표현할 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Properties 패널에서 Modifier(렌치 아이콘) 탭을 엽니다.",
-    "Add Modifier 를 클릭하고 Generate 분류에서 Solidify 를 선택합니다.",
-    "Thickness 값을 조절하여 메쉬에 원하는 만큼의 두께를 부여합니다.",
-    "Offset 값을 조절하여 두께가 안쪽, 바깥쪽, 혹은 중앙 기준으로 생성될지 결정합니다.",
-    "복잡한 구조라면 Mode를 Complex로 변경하여 겹침 현상을 방지합니다."
+    "오브젝트를 선택하고 Properties 패널에서 Modifier 탭(렌치 아이콘)을 클릭합니다.",
+    "Add Modifier 메뉴를 열고 Generate 항목에서 Solidify를 선택합니다.",
+    "Thickness 값을 조절하여 메쉬에 원하는 두께를 부여합니다.",
+    "Offset 값을 조절하여 두께가 안쪽, 바깥쪽, 혹은 양방향으로 생성될지 결정합니다.",
+    "필요에 따라 Even Thickness나 Fill Rim 등의 옵션을 조정하여 디테일을 다듬습니다."
   ],
   "params": [
     {
@@ -48,24 +48,32 @@
     {
       "title": "건축 벽체 모델링",
       "steps": [
-        "Plane으로 건물의 평면 라인을 그립니다.",
+        "Plane 오브젝트로 건물의 평면 라인을 그립니다.",
         "Solidify modifier를 추가하고 Thickness를 높여 벽체 두께를 만듭니다.",
-        "Material Offset을 조절해 벽 안쪽과 바깥쪽 머티리얼을 다르게 지정합니다."
+        "Material Offset을 조절해 벽 안쪽과 바깥쪽 머티리얼 슬롯을 다르게 지정합니다."
       ]
     },
     {
       "title": "컵 만들기",
       "steps": [
-        "Cylinder 메쉬를 추가하고 윗면(Top face)을 삭제합니다.",
+        "Cylinder 오브젝트를 추가하고 윗면(Top face)을 삭제하여 열린 상태로 만듭니다.",
         "Solidify modifier를 추가하고 Thickness를 주어 컵의 벽 두께를 만듭니다.",
         "Subdivision Surface modifier를 추가하여 부드러운 컵 형태를 완성합니다."
+      ]
+    },
+    {
+      "title": "천막 및 망토 제작",
+      "steps": [
+        "Plane 또는 얇은 곡면 메쉬를 준비합니다.",
+        "Solidify modifier를 추가하여 적절한 두께를 부여합니다.",
+        "Even Thickness를 켜서 꺾이는 모서리의 두께가 찌그러지지 않게 유지합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 크기가 찌그러짐(Non-uniform scale) → Object 모드에서 Ctrl+A를 누르고 Apply Scale을 실행하여 두께가 균일하게 나오도록 수정합니다.",
-    "법선(Normals)이 뒤집혀 두께가 이상하게 생성됨 → Edit 모드에서 전체 선택(A) 후 Shift+N을 눌러 Normal을 재계산합니다.",
-    "모서리가 겹치고 깨지는 현상 발생 → Mode를 Simple에서 Complex로 변경하고 Even Thickness 옵션을 조절합니다."
+    "오브젝트 크기가 찌그러짐(Non-uniform scale) → Object 모드에서 Ctrl + A를 누르고 Scale을 적용(Apply)하여 두께가 균일하게 나오도록 수정합니다.",
+    "법선(Normals)이 뒤집혀 두께가 이상하게 생성됨 → Edit 모드에서 전체 선택(A) 후 Shift + N을 눌러 Normal을 재계산합니다.",
+    "모서리가 겹치고 깨지는 현상 발생 → Modifier 설정에서 Mode를 Complex로 변경하고 Even Thickness 옵션을 켜서 해결합니다."
   ],
   "related": [
     "Subdivision Surface",
@@ -114,5 +122,7 @@
     "Add Modifier",
     "Generate",
     "Solidify"
-  ]
+  ],
+  "improved_at": "2026-12-03T06:20:07.623906+00:00",
+  "improve_note": "단계를 표준 블렌더 워크플로우에 맞게 정돈하고, 예시를 정확히 3개로 맞추었으며, 단축키 표기와 메뉴 경로를 검증함."
 }
