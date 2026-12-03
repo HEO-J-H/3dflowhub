@@ -1,0 +1,79 @@
+{
+  "id": "train-split-fraction-4114",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "데이터셋",
+  "name": "train_split_fraction",
+  "title": "훈련셋 분할 비율 — 전체 이미지 데이터 중 학습용으로 사용할 비율 지정",
+  "summary": "train_split_fraction은 Gaussian Splatting 학습 시 전체 이미지 데이터셋에서 학습용(Train)과 테스트용(Test)으로 나누는 비율을 조절하는 파라미터입니다. 모델이 보지 않은 영역에 대한 일반화 성능과 렌더링 품질을 객관적으로 평가할 수 있게 돕습니다.",
+  "when": [
+    "과적합(Overfitting)을 방지하고 실제 렌더링 품질을 엄격하게 검증하고 싶을 때",
+    "전체 촬영 이미지 중 특정 비율을 PSNR 등 정량적 평가용(Test Set)으로 빼두고 싶을 때",
+    "대규모 커스텀 데이터셋 학습 시 학습 속도와 검증 데이터의 균형을 맞출 때"
+  ],
+  "steps": [
+    "Terminal 또는 명령 Prompt를 엽니다.",
+    "프로젝트 워크스페이스 디렉토리로 이동합니다.",
+    "학습 명령어 실행 시 --train_split_fraction 인자를 추가합니다.",
+    "예시: ns-train nerfstudio --data [데이터경로] nerfacto --pipeline.datamanager.train_split_fraction 0.8 명령어를 입력합니다.",
+    "학습이 시작되면 지정된 비율(예: 80%)은 학습에, 나머지는 테스트셋(Eval)으로 분할되는지 로그에서 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "train_split_fraction",
+      "desc": "전체 이미지 중 학습용 데이터셋으로 사용할 비율을 지정합니다 (기본값 보통 0.9 또는 0.8)."
+    },
+    {
+      "name": "eval_mode",
+      "desc": "평가 시 사용할 샘플링 모드나 주기를 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "일반적인 9:1 데이터 분할 학습",
+      "steps": [
+        "전체 촬영 이미지 100장이 담긴 디렉토리를 준비합니다.",
+        "--train_split_fraction 0.9 옵션을 설정하여 90장은 학습에 사용합니다.",
+        "남은 10장은 평가(Test)용으로 자동 분리하여 학습 중 PSNR을 측정합니다."
+      ]
+    },
+    {
+      "title": "엄격한 검증을 위한 8:2 데이터 분할",
+      "steps": [
+        "복잡한 조명 환경이나 디테일한 오브젝트 데이터를 수집합니다.",
+        "--train_split_fraction 0.8 옵션을 적용하여 테스트셋 비중을 높입니다.",
+        "과적합 여부를 더 정확하게 모니터링합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "비율을 1.0으로 설정하여 테스트셋이 아예 없는 경우 → 과적합 여부를 객관적으로 확인할 수 없으므로 0.8~0.9 사이로 설정합니다.",
+    "이미지 총 장수가 너무 적은데 테스트 비율을 높인 경우 → 학습 데이터가 부족해지므로 이미지 총 장수에 맞춰 적절한 분할 비율을 선택합니다."
+  ],
+  "related": [
+    "Test Split",
+    "Eval",
+    "Custom Dataset",
+    "PSNR"
+  ],
+  "videos": [
+    {
+      "id": "M43IxX_QitA",
+      "title": "Why Does This Bike Disappear? 3D Gaussian Splatting Explained",
+      "author": "DKKAI"
+    },
+    {
+      "id": "7M-aICZhKvI",
+      "title": "Indoor Gaussian Splatting Tutorial | 3D Reconstruction with MipMap",
+      "author": "MipMap"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20train_split_fraction",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Terminal",
+    "Prompt"
+  ],
+  "at": "2026-12-03T00:18:44.355548+00:00"
+}
