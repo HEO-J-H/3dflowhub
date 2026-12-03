@@ -1,0 +1,90 @@
+{
+  "id": "densify-grad-thresh-7a73",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "최적화",
+  "name": "densify_grad_thresh",
+  "title": "밀집화 그래디언트 임계값 — Gaussian 분할 및 생성 기준이 되는 그래디언트 한계값 설정",
+  "summary": "densify_grad_thresh 파라미터는 3D Gaussian Splatting 학습 시 새로운 Gaussian 포인트를 생성하고 분할할 기준이 되는 그래디언트 임계값을 설정합니다. 이 값을 조절하여 렌더링 디테일과 불필요한 메모리 팽창을 제어합니다.",
+  "when": [
+    "복잡한 디테일 영역에 Gaussian 포인트가 부족하여 구멍이 뚫려 보일 때",
+    "배경이나 단색 면에 불필요한 플로터(Floater) 노이즈가 과도하게 생성될 때",
+    "학습 과정에서 VRAM 메모리가 부족하거나 렌더링 속도가 지나치게 느려질 때"
+  ],
+  "steps": [
+    "Nerfstudio 또는 사용 중인 3D Gaussian Splatting 학습 Framework의 설정 파일(config.yaml 또는 train.py)을 엽니다.",
+    "Training Configuration 또는 Optimization 섹션으로 이동합니다.",
+    "densify_grad_thresh 파라미터 항목을 찾습니다.",
+    "현재 씬의 복잡도에 따라 값을 수정합니다 (디테일이 필요하면 낮추고, 노이즈를 줄이려면 높입니다).",
+    "학습(Train)을 재실행하여 뷰포트나 TensorBoard에서 포인트 밀도 변화를 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "densify_grad_thresh",
+      "desc": "Gaussian 포인트 분할 및 복제를 결정하는 화면 공간 그래디언트 임계값입니다."
+    },
+    {
+      "name": "densification_interval",
+      "desc": "포인트를 밀집화(Densification)하는 반복 주기(Iteration interval)를 설정합니다."
+    },
+    {
+      "name": "opacity_reset_interval",
+      "desc": "투명도가 지나치게 낮은 포인트를 주기적으로 초기화하여 정리하는 주기입니다."
+    },
+    {
+      "name": "stop_density_from",
+      "desc": "특정 학습 반복(Iteration) 도달 시 포인트 밀집화 과정을 중단합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "미세한 모발 및 털 디테일 살리기",
+      "steps": [
+        "config.yaml 파일에서 densify_grad_thresh 값을 기본값보다 낮게 설정합니다.",
+        "학습을 실행하여 그래디언트 변화가 심한 머리카락 주변에 더 많은 Gauss가 생성되도록 유도합니다.",
+        "렌더링 결과 화면에서 모발의 결이 부드럽고 선명해졌는지 확인합니다."
+      ]
+    },
+    {
+      "title": "단색 배경의 플로터 노이즈 제거",
+      "steps": [
+        "config.yaml 파일에서 densify_grad_thresh 값을 높여 민감도를 낮춥니다.",
+        "학습을 재시작하여 평평한 벽이나 하늘 영역에 불필요한 포인트가 생기는 것을 방지합니다.",
+        "배경이 깨끗하게 정돈되었는지 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "임계값을 너무 낮게 설정함 → 불필요한 포인트가 급증하여 VRAM 부족 및 렌더링 속도 저하 발생 (해결: densify_grad_thresh 값을 점진적으로 높여가며 최적점 찾기)",
+    "임계값을 너무 높게 설정함 → 디테일한 구조물이나 엣지 부분이 뭉개지고 구멍이 생김 (해결: 디테일 영역만 임계값을 낮추거나 학습 반복 횟수 조정)"
+  ],
+  "related": [
+    "Densification Control",
+    "Densification Gradients Threshold",
+    "Opacity Reset",
+    "Adaptive Density Control"
+  ],
+  "videos": [
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    },
+    {
+      "id": "w43KV79LsFw",
+      "title": "Gaussian Splatting! The next big thing in 3D!",
+      "author": "Olli Huttunen"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20densify_grad_thresh",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Nerfstudio",
+    "D Gaussian Splatting",
+    "Framework",
+    "Training Configuration",
+    "Optimization"
+  ],
+  "at": "2026-12-03T00:29:00.668192+00:00"
+}
