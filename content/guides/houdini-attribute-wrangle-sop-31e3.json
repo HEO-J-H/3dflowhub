@@ -14,10 +14,9 @@
   "steps": [
     "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
     "Attribute Wrangle을 검색하여 선택하고 배치합니다.",
-    "수정할 Geometry Nodes의 출력 단자를 Attribute Wrangle의 입력 단자에 연결합니다.",
-    "Run Over 파라미터에서 코드를 실행할 대상(Points, Primitives, Vertices 등)을 선택합니다.",
-    "VEXpression 입력창에 원하는 VEX 코드(예: @P.y += 1.0;)를 작성합니다.",
-    "노드 상태를 확인하여 에러가 없는지 검토합니다."
+    "대상 Geometry Nodes의 출력 단자를 Attribute Wrangle의 입력 단자에 연결합니다.",
+    "Run Over 파라미터에서 코드를 실행할 대상(Points, Primitives 등)을 선택합니다.",
+    "VEXpression 입력창에 원하는 VEX 코드(예: @P.y += 1.0;)를 작성합니다."
   ],
   "params": [
     {
@@ -49,23 +48,28 @@
     {
       "title": "포인트 높이(Y축) 랜덤 오프셋 주기",
       "steps": [
-        "Attribute Wrangle 노드를 생성하고 지오메트리에 연결합니다.",
         "Run Over를 Points로 설정합니다.",
         "VEXpression에 @P.y += fit01(rand(@ptnum), 0.0, 2.0); 코드를 작성합니다."
       ]
     },
     {
-      "title": "디스플레이 컬러(Cd) 변경하기",
+      "title": "디스플레이 컬러(Cd) 주황색으로 변경하기",
       "steps": [
-        "Attribute Wrangle 노드를 지오메트리 하단에 연결합니다.",
         "Run Over를 Points로 설정합니다.",
-        "VEXpression에 @Cd = set(1.0, 0.5, 0.0); 코드를 입력하여 주황색으로 지정합니다."
+        "VEXpression에 @Cd = set(1.0, 0.5, 0.0); 코드를 입력합니다."
+      ]
+    },
+    {
+      "title": "노이즈를 이용해 지오메트리 변형하기",
+      "steps": [
+        "Run Over를 Points로 설정합니다.",
+        "VEXpression에 @P += vnoise(@P * 0.5) * 0.5; 코드를 입력하여 울퉁불퉁하게 만듭니다."
       ]
     }
   ],
   "mistakes": [
     "프레임 변수 사용 실수 ($F 대신 @Frame 사용) → 애니메이션 시 프레임 1로 고정되는 문제를 방지하기 위해 @Frame, @Time, @TimeInc 변수를 사용합니다.",
-    "VEX 문법 오타 및 타입 불일치 → 세미콜론(;) 누락이나 vector와 float 타입 혼용 시 컴파일 에러가 발생하므로 노드 아이콘의 에러를 확인합니다.",
+    "VEX 문법 오타 및 타입 불일치 → 세미콜론(;) 누락이나 vector와 float 타입 혼용 시 Compile 에러가 발생하므로 노드 아이콘의 에러를 확인합니다.",
     "존재하지 않는 어트리뷰트 직접 읽기 → 초기화되지 않은 어트리뷰트를 참조하면 예상치 못한 결과가 나오므로 기본값을 확인하거나 선언 후 사용합니다."
   ],
   "related": [
@@ -93,5 +97,7 @@
   "menu_path": [
     "Network View",
     "Attribute Wrangle"
-  ]
+  ],
+  "improved_at": "2026-12-03T09:31:31.963723+00:00",
+  "improve_note": "단계(steps)를 5단계로 간소화하고, 예시(examples)를 정확히 3개로 맞추었으며 문장 표현을 자연스럽게 다듬었습니다."
 }

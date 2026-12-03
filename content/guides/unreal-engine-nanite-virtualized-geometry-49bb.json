@@ -9,15 +9,14 @@
   "when": [
     "영화 품질의 고도화된 하이폴리 스캔 에셋을 씬에 대량으로 배치할 때",
     "멀리 있는 오브젝트가 작아질 때 자동으로 폴리곤을 줄여 프레임 저하를 막고 싶을 때",
-    "전통적인 노말 맵 Baking(Normal Map Baking) 작업을 생략하고 원본 지오메트리로 작업하고 싶을 때",
-    "대규모 오픈월드 환경에서 Nanite Foliage와 PCG를 활용해 수백만 개의 식생을 퍼포먼스 저하 없이 배치할 때"
+    "전통적인 노말 맵 Baking(Normal Map Baking) 작업을 생략하고 원본 지오메트리로 작업하고 싶을 때"
   ],
   "steps": [
-    "Content Browser에서 Nanite를 적용할 Static Mesh 에셋을 더블클릭하여 Static Mesh Editor를 엽니다.",
-    "Details 패널에서 Nanite Settings 항목을 찾습니다.",
+    "콘텐츠 브라우저(Content Browser)에서 Nanite를 적용할 Static Mesh 에셋을 더블클릭하여 스태틱 메시 에디터를 엽니다.",
+    "디테일(Details) 패널에서 Nanite Settings 카테고리를 찾습니다.",
     "Enable Nanite 체크박스를 활성화합니다.",
-    "Apply 버튼을 클릭하여 설정을 저장합니다.",
-    "Viewport의 View Mode를 Nanite Visualization으로 변경하여 적용 상태를 확인합니다."
+    "에디터 상단의 Apply 버튼을 클릭하여 설정을 적용하고 저장합니다.",
+    "Viewport의 뷰 모드(View Mode)를 Nanite Visualization으로 변경하여 적용 상태를 확인합니다."
   ],
   "params": [
     {
@@ -49,23 +48,24 @@
     {
       "title": "클로즈업 바위 지형 연출",
       "steps": [
-        "지형 및 바위 모델의 폴리곤 밀도를 극한으로 높인 채 임포트합니다.",
-        "Nanite를 활성화하여 노말 맵 없이도 실루엣이 유지되도록 설정합니다.",
+        "지형 및 바위 모델의 폴리곤 밀도를 높인 채 임포트합니다.",
+        "Nanite를 활성화하여 실루엣이 유지되도록 설정합니다.",
         "카메라를 바위에 바짝 붙여도 각진 부분 없이 매끄러운 렌더링을 확인합니다."
       ]
     },
     {
-      "title": "Procedural Nanite Foliage 배치",
+      "title": "대규모 배경 에셋 배치",
       "steps": [
-        "Unreal Engine PCG 툴을 열고 식생 배치 규칙을 정의합니다.",
-        "Foliage Asset에 Enable Nanite를 켜고 PCG 노드에 연결합니다.",
-        "프로시저에 따라 수백만 개의 나무와 풀을 자동 배치하고, Nanite Visualization으로 성능을 확인합니다."
+        "대형 건축물이나 바위 군락 에셋에 Nanite를 활성화합니다.",
+        "씬 전체에 에셋을 복제하여 대규모 환경을 구성합니다.",
+        "Nanite Visualization 모드로 전환하여 폴리곤 Cluster가 효율적으로 관리되는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "스켈레탈 메시(Skeletal Mesh)에 적용 시도 → Nanite는 현재 전통적인 스켈레탈 애니메이션이 있는 캐릭터에는 제한적으로 지원되므로 주로 Static Mesh에 사용해야 합니다.",
-    "작은 소품이나 평면에 무분별한 적용 → 폴리곤이 매우 적은 단순한 오브젝트에 Nanite를 켜면 오히려 오버헤드가 발생할 수 있으므로 고폴리곤 에셋 위주로 적용합니다."
+    "스켈레탈 메시에 무리한 적용 시도 → Nanite는 기본적으로 Static Mesh 위주로 설계되었으므로, 스켈레탈 메시 사용 시 엔진 버전별 지원 범위를 확인하고 적용해야 합니다.",
+    "저폴리곤 단순 오브젝트에 Nanite 활성화 → 폴리곤이 매우 적은 단순한 에셋에 Nanite를 켜면 오히려 메모리 및 처리 오버헤드가 발생할 수 있으므로 고폴리곤 에셋 위주로 적용합니다.",
+    "에디터 변경 후 Apply 버튼 누락 → 상세 패널에서 Enable Nanite를 체크한 뒤 상단의 Apply 버튼을 눌러야 실제 빌드 데이터에 반영됩니다."
   ],
   "related": [
     "Lumen",
@@ -127,5 +127,7 @@
         "p:2026-11-10-1ef5c1ad2b6f4d53"
       ]
     }
-  ]
+  ],
+  "improved_at": "2026-12-03T09:31:38.298163+00:00",
+  "improve_note": "steps의 메뉴 경로를 최신 언리얼 엔진 UI 용어에 맞게 정돈하고, when 항목을 3개로 간소화하였으며, 실무적인 실수 및 해결 방법(mistakes)을 구체적인 형태로 개선함."
 }
