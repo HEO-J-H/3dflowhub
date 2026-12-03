@@ -9,14 +9,16 @@
   "when": [
     "폴리곤 수가 많아 Edit Mode에서 직접 수정하기 번거로운 오브젝트를 변형할 때",
     "여러 개의 오브젝트를 하나의 격자로 동시에 제어하고 싶을 때",
-    "원형을 유지한 채 부드럽고 유기적인 곡선 변형을 주고 싶을 때"
+    "원형을 유지한 채 부드럽고 유기적인 곡선 변형을 주고 싶을 때",
+    "유기적인 애니메이션이나 형태 수정을 비파괴 방식으로 적용하고 싶을 때"
   ],
   "steps": [
-    "Shift+A 를 누르고 Lattice를 추가합니다.",
-    "Lattice 오브젝트를 선택하고 S 키로 크기를 조절하여 변형할 오브젝트를 감쌉니다.",
-    "변형할 메쉬 오브젝트를 선택하고 Properties 패널의 Modifier(렌치) 탭으로 갑니다.",
-    "Add Modifier를 클릭하고 Lattice를 선택합니다.",
-    "Modifier 설정의 Object 항목에서 추가한 Lattice 오브젝트를 지정합니다."
+    "Shift+A 키를 누르고 Lattice 오브젝트를 Viewport에 추가합니다.",
+    "Lattice 오브젝트를 선택하고 S(Scale) 키를 눌러 변형할 대상 오브젝트를 완전히 감싸도록 크기를 조절합니다.",
+    "Lattice 데이터 속성(Data Properties)에서 U, V, W Resolution 값을 조절하여 제어점의 개수를 설정합니다.",
+    "변형할 메쉬 오브젝트를 선택하고 Properties 패널에서 Modifier 속성 탭으로 이동합니다.",
+    "Add Modifier 메뉴를 열고 Deform 카테고리에서 Lattice를 선택합니다.",
+    "Modifier 설정의 Object 항목 스포이트나 드롭다운을 이용해 생성한 Lattice 오브젝트를 지정합니다."
   ],
   "params": [
     {
@@ -38,25 +40,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 표정 및 형태 변형",
+      "title": "캐릭터 실루엣 및 비율 수정",
       "steps": [
-        "캐릭터 머리 주위에 Lattice를 배치합니다.",
-        "Lattice를 Edit Mode(Tab)로 전환하여 포인트들을 이동합니다.",
-        "캐릭터의 전체적인 인상과 실루엣을 부드럽게 수정합니다."
+        "캐릭터 메쉬를 감싸는 Lattice를 생성하고 크기와 Resolution를 설정합니다.",
+        "Lattice를 Edit Mode(Tab)로 전환하여 제어점들을 이동합니다.",
+        "캐릭터의 전체적인 체형이나 머리 크기를 부드럽게 변형합니다."
       ]
     },
     {
       "title": "여러 오브젝트 동시 휘기",
       "steps": [
-        "길쭉한 여러 개의 오브젝트를 감싸는 큰 Lattice를 생성합니다.",
-        "각 오브젝트에 Lattice modifier를 추가하고 동일한 Lattice를 지정합니다.",
-        "Lattice의 형태를 변형하여 모든 오브젝트를 한 번에 휘게 만듭니다."
+        "일렬로 배치된 여러 개의 오브젝트를 모두 감싸는 큰 Lattice를 추가합니다.",
+        "각각의 메쉬 오브젝트에 Lattice modifier를 추가하고 동일한 Lattice를 지정합니다.",
+        "Lattice의 제어점을 조작하여 모든 오브젝트를 한 번에 동일한 곡선으로 휘게 만듭니다."
+      ]
+    },
+    {
+      "title": "애니메이션을 위한 유기적인 형태 변화",
+      "steps": [
+        "오브젝트에 적용된 Lattice modifier의 Lattice를 애니메이션용으로 배치합니다.",
+        "Lattice의 셰이프 키(Shape Keys)나 뼈대(Armature)를 이용해 Lattice 자체를 변형합니다.",
+        "메쉬를 직접 건드리지 않고도 부드러운 애니메이션 변형 효과를 만들어냅니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트가 변형되지 않음 → Modifier의 Object 칸에 Lattice가 올바르게 지정되었는지 확인합니다.",
-    "Particle에 적용했는데 반응이 없음 → Modifier Stack에서 Lattice modifier를 Particle System 아래로 이동합니다."
+    "오브젝트가 전혀 변형되지 않음 → Modifier의 Object 칸에 올바른 Lattice 오브젝트가 지정되었는지 확인합니다.",
+    "Lattice의 크기를 키웠는데도 변형 범위가 좁음 → Object Mode에서 스케일을 조절했는지 확인하고 필요시 Ctrl+A를 눌러 스케일을 Apply(적용)합니다.",
+    "수정자가 의도치 않은 방향으로 뒤틀림 → Lattice 오브젝트와 대상 오브젝트의 회전(Rotation) 값이 일치하는지 확인합니다."
   ],
   "related": [
     "Proportional Editing",
@@ -87,5 +98,7 @@
     }
   ],
   "menu_path": [],
-  "at": "2026-10-19T10:50:47.855653+00:00"
+  "at": "2026-10-19T10:50:47.855653+00:00",
+  "improved_at": "2026-12-03T12:42:43.219394+00:00",
+  "improve_note": "Lattice 추가 과정에서 해상도 조절 단계를 추가하고, 메뉴 경로와 단축키 및 일반적인 실수 항목을 최신 블렌더 환경에 맞게 구체적으로 보완함."
 }

@@ -7,16 +7,16 @@
   "title": "Track View 커브 에디터 — 애니메이션 다듬기",
   "summary": "Track View Curve Editor는 애니메이션 커브를 시각적으로 정밀하게 제어하여 타이밍과 감도를 수정하는 도구입니다. 마치 그래프의 곡선을 그리듯 오브젝트의 움직임을 부드럽게 다듬습니다.",
   "when": [
-    "키프레임 사이의 움직임이 너무 기계적이거나 딱딱할 때",
+    "Keyframe 사이의 움직임이 너무 기계적이거나 딱딱할 때",
     "공이 튀어 오를 때 착지 순간의 가속감을 극대화하고 싶을 때",
     "카메라 패스 이동 시 출발과 정지가 자연스러운 부드러운 감속을 원할 때"
   ],
   "steps": [
-    "애니메이션 키프레임이 적용된 오브젝트를 선택합니다.",
-    "상단 메인 툴바에서 Track View - Curve Editor 아이콘을 클릭하거나, 우클릭 메뉴에서 Curve Editor를 선택합니다.",
-    "좌측 Controller 창에서 애니메이션된 트랙(Transform 등)을 확장합니다.",
-    "그래프 뷰에서 키프레임 포인트를 선택하고 Tangent(접선) 핸들을 조작하여 커브 형태를 수정합니다.",
-    "상단 툴바의 Tangent 유형 버튼(예: Smooth, Linear, Fast)을 클릭하여 전체적인 보간 방식을 변경합니다."
+    "애니메이션 Keyframe이 적용된 오브젝트를 선택합니다.",
+    "상단 메인 툴바에서 'Curve Editor' 아이콘을 클릭하거나, 메뉴에서 [Graph Editors] > [Curve Editor]를 선택합니다.",
+    "좌측 계층 구조(Controller) 창에서 오브젝트의 애니메이션 트랙(Transform 등)을 확장합니다.",
+    "Graph 뷰에서 Keyframe 포인트를 선택하고 탄젠트(Tangent) 핸들을 조작하여 곡선 형태를 수정합니다.",
+    "상단 툴바의 탄젠트 유형 버튼(Smooth, Linear 등)을 클릭하여 보간 방식을 변경합니다."
   ],
   "params": [
     {
@@ -48,24 +48,32 @@
     {
       "title": "공이 튀어 오르는 애니메이션 타이밍 조절",
       "steps": [
-        "Position Z 트랙의 최하단 키프레임을 선택합니다.",
+        "Position Z 트랙의 바닥에 닿는 Keyframe을 선택합니다.",
         "Break Tangents를 사용하여 양쪽 핸들을 분리합니다.",
-        "핸들을 위로 꺾어 바닥에 닿는 순간의 반동과 가속감을 강조합니다."
+        "핸들을 조절하여 바닥에 닿는 순간의 반동과 가속감을 강조합니다."
       ]
     },
     {
       "title": "카메라 회전의 부드러운 출발과 정지",
       "steps": [
-        "Rotation 트랙의 시작과 끝 키프레임을 선택합니다.",
-        "Set Tangents to Smooth를 적용합니다.",
-        "탄젠트 핸들을 길게 늘려 천천히 출발하고 멈추는(Ease-in/Ease-out) 효과를 줍니다."
+        "Rotation 트랙의 시작과 끝 Keyframe을 선택합니다.",
+        "Set Tangents to Smooth를 적용하여 부드러운 곡선을 만듭니다.",
+        "탄젠트 핸들을 조절해 천천히 출발하고 멈추는(Ease-in/Ease-out) 효과를 줍니다."
+      ]
+    },
+    {
+      "title": "등속 운동(Linear)을 활용한 기계적 움직임",
+      "steps": [
+        "반복해서 움직여야 하는 왕복 운동 오브젝트의 트랙을 선택합니다.",
+        "키프레임들을 모두 선택한 뒤 Set Tangents to Linear를 적용합니다.",
+        "가속 구간 없이 일정한 속도로 움직이는 모션을 완성합니다."
       ]
     }
   ],
   "mistakes": [
-    "키프레임이 안 보임 → 타임슬라이더나 Controller 창에서 올바른 트랙(Position, Rotation, Scale)이 확장되었는지 확인합니다.",
+    "Keyframe이 안 보임 → 좌측 Controller 창에서 올바른 트랙(Position, Rotation 등)이 확장되었는지 확인합니다.",
     "핸들이 같이 움직여서 꺾인 선을 못 만듦 → Lock Tangents가 켜져 있는지 확인하고 Break Tangents를 실행합니다.",
-    "곡선을 수정했는데 애니메이션에 반영이 안 됨 → Auto Key가 꺼져 있는지, 올바른 키프레임 포인트를 선택했는지 확인합니다."
+    "곡선을 수정했는데 애니메이션에 반영이 안 됨 → 커브 에디터는 이미 생성된 Keyframe의 보간을 수정하는 도구이므로, 올바른 Keyframe 포인트를 선택했는지 확인합니다."
   ],
   "related": [
     "Dope Sheet",
@@ -92,5 +100,7 @@
   "menu_path": [
     "Track View",
     "Curve Editor"
-  ]
+  ],
+  "improved_at": "2026-12-03T12:42:05.196030+00:00",
+  "improve_note": "커브 에디터 실행 경로 보완, 예시 3개로 확장, 실수 항목의 원인과 해결책 명확화"
 }
