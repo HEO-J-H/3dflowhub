@@ -12,11 +12,11 @@
     "타일링 텍스처 맵들을 개별 이미지(Albedo, Normal, Roughness 등)로 추출할 때"
   ],
   "steps": [
-    "Substance 3D Sampler를 실행하고 내보낼 프로젝트나 머티리얼을 엽니다.",
-    "화면 우측 상단 또는 메뉴 바에서 Export 패널이나 버튼을 클릭합니다.",
-    "Export 설정 창에서 파일 포맷(예: glTF, USD, FBX, EXR 등)을 선택합니다.",
-    "저장할 경로(Directory)를 지정하고 Resolution와 채널 옵션을 확인합니다.",
-    "하단의 Export 버튼을 클릭하여 파일을 내보냅니다."
+    "Substance 3D Sampler에서 Export를 진행할 프로젝트를 엽니다.",
+    "상단 메뉴 바 또는 패널에서 Export 탭이나 아이콘을 클릭하여 Export 설정 창을 엽니다.",
+    "Export Target 및 File Format에서 원하는 파일 형식(예: glTF, USD, FBX, PNG 등)을 선택합니다.",
+    "저장할 디렉토리 경로를 지정하고, Resolution과 필요한 텍스처 채널 옵션을 확인합니다.",
+    "창 하단의 Export 버튼을 눌러 파일을 생성합니다."
   ],
   "params": [
     {
@@ -42,27 +42,35 @@
   ],
   "examples": [
     {
-      "title": "Unreal Engine용 머티리얼 Export",
+      "title": "Unreal Engine용 머티리얼 텍스처 Export",
       "steps": [
-        "Sampler에서 완성된 머티리얼의 Export 설정 창을 엽니다.",
-        "Export Target을 Unreal Engine 프리셋으로 선택합니다.",
-        "Resolution를 2K 또는 4K로 지정한 뒤 Export를 실행합니다.",
-        "추출된 텍스처 맵들을 Unreal Engine Content Browser로 드래그하여 가져옵니다."
+        "Sampler에서 완성된 머티리얼의 Export 패널을 엽니다.",
+        "타겟 엔진에 맞춰 텍스처 포맷과 Resolution(2K 또는 4K)을 설정합니다.",
+        "Base Color, Normal, Roughness 등의 맵을 선택하고 Export를 실행합니다.",
+        "추출된 텍스처를 Unreal Engine 콘텐츠 브라우저로 임포트합니다."
       ]
     },
     {
       "title": "웹용 glTF 에셋 Export",
       "steps": [
-        "Sampler에서 3D 모델에 적용된 상태의 머티리얼을 확인합니다.",
-        "Export 설정에서 포맷을 glTF 또는glb로 선택합니다.",
-        "Mesh와 텍스처가 모두 포함되도록 옵션을 체크합니다.",
-        "파일을 내보내 WebGL 뷰어에서 렌더링 결과를 확인합니다."
+        "Sampler에서 3D 오브젝트에 적용된 상태의 머티리얼을 확인합니다.",
+        "Export 포맷을 glTF 또는 glb로 지정합니다.",
+        "Mesh와 텍스처가 함께 포함되도록 옵션을 체크한 뒤 내보냅니다."
+      ]
+    },
+    {
+      "title": "Blender용 FBX 및 맵 Export",
+      "steps": [
+        "Export 설정에서 포맷을 FBX로 선택하고 메시 포함 여부를 확인합니다.",
+        "필요한 PBR 텍스처 맵들을 지정된 폴더로 한 번에 추출합니다.",
+        "Blender에서 FBX를 불러온 뒤 텍스처 맵을 Shader 노드에 연결합니다."
       ]
     }
   ],
   "mistakes": [
     "텍스처 Resolution가 너무 낮게 설정됨 → Export 설정에서 Resolution 값을 2K 또는 4K로 높여서 다시 내보냅니다.",
-    "필요한 맵 채널이 누락됨 → Export Maps 목록에서 누락된 채널(예: Roughness, Metallic)이 체크되어 있는지 확인합니다."
+    "필요한 맵 채널이 누락됨 → Export Maps 목록에서 누락된 채널(예: Roughness, Metallic)이 체크되어 있는지 확인합니다.",
+    "저장 경로를 찾지 못함 → Export 설정 창의 Directory 항목에서 파일이 저장될 올바른 폴더 경로가 지정되었는지 확인합니다."
   ],
   "related": [
     "Substance 3D Painter",
@@ -89,5 +97,7 @@
     "Substance 3D Sampler",
     "Export"
   ],
-  "at": "2026-11-12T01:09:09.196034+00:00"
+  "at": "2026-11-12T01:09:09.196034+00:00",
+  "improved_at": "2026-12-03T01:38:47.685437+00:00",
+  "improve_note": "스텝을 명확한 순서의 5단계로 정돈하고, 예시 3가지를 구체적인 실무 활용 케이스로 보완하였으며, 실수를 3가지 항목으로 정비함."
 }
