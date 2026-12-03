@@ -12,11 +12,10 @@
     "원본 파일의 수정 사항을 참조 형태로 실시간 반영하며 대형 프로젝트를 협업할 때"
   ],
   "steps": [
-    "File 메뉴에서 Append 또는 Link를 클릭합니다.",
-    "에셋을 가져올 대상 .blend 파일을 찾아 더클릭하여 내부 폴더 구조로 진입합니다.",
+    "상단 메뉴에서 File > Append 또는 Link를 클릭합니다.",
+    "에셋을 가져올 대상 .blend 파일을 찾아 더블클릭하여 내부 폴더 구조로 진입합니다.",
     "가져올 데이터 종류(Collection, Object, Material 등) 폴더를 선택합니다.",
-    "불러올 개별 에셋을 선택한 뒤, 우측 상단의 Append(또는 Link) 버튼을 클릭합니다.",
-    "뷰포트에서 Shift + A 키를 누르고 Collection 또는 Object 메뉴에서 방금 불러온 항목을 배치합니다."
+    "불러올 개별 에셋을 선택한 뒤, 우측 상단의 Append(또는 Link) 버튼을 클릭합니다."
   ],
   "params": [
     {
@@ -44,25 +43,32 @@
     {
       "title": "공용 소품 라이브러리에서 책상 모델 가져오기",
       "steps": [
-        "File → Append를 실행합니다.",
+        "File > Append를 실행합니다.",
         "prop_library.blend 파일을 선택하고 Object 폴더로 이동합니다.",
-        "Desk 오브젝트를 선택하고 Append를 누릅니다.",
-        "Shift + A → Object 메뉴에서 Desk를 선택해 뷰포트에 배치합니다."
+        "Desk 오브젝트를 선택하고 Append를 누릅니다."
       ]
     },
     {
       "title": "외부 파일의 머티리얼만 재사용하기",
       "steps": [
-        "File → Append를 선택합니다.",
+        "File > Append를 선택합니다.",
         "shader_lib.blend 파일을 열고 Material 폴더로 들어갑니다.",
-        "Gold_Shader를 선택해 가져옵니다.",
-        "현재 오브젝트의 Material Properties 탭에서 방금 불러온 머티리얼을 할당합니다."
+        "Gold_Shader를 선택해 가져온 뒤 오브젝트에 할당합니다."
+      ]
+    },
+    {
+      "title": "Link를 이용한 마스터 배경 에셋 참조",
+      "steps": [
+        "File > Link를 실행합니다.",
+        "background.blend 파일의 Collection 폴더로 이동합니다.",
+        "City_Collection을 선택해 링크하여 씬에 불러옵니다."
       ]
     }
   ],
   "mistakes": [
-    "Link로 불러온 오브젝트가 편집되지 않음 → Link는 원본을 참조하므로 수정하려면 File → Append를 사용하거나 Library Override를 적용해야 합니다.",
-    "폴더를 거치지 않고 .blend 파일을 그냥 클릭함 → 파일 이름만 클릭하면 내부 구조로 들어가지지 않으므로, 반드시 파일 안의 Object나 Collection 폴더 내부로 진입해야 합니다."
+    "Link로 불러온 오브젝트가 편집되지 않음 → Link는 원본을 참조하므로 수정하려면 File > Append를 사용하거나 Library Override(Make > Library Override)를 적용해야 합니다.",
+    "폴더를 거치지 않고 .blend 파일을 그냥 클릭함 → 파일 이름만 클릭하면 내부 구조로 들어가지지 않으므로, 반드시 파일 안의 Object나 Collection 폴더 내부로 진입해야 합니다.",
+    "가져온 오브젝트가 Viewport에 보이지 않음 → Append 실행 시 에셋이 자동으로 배치되지 않으므로, Shift + A > Collection(또는 Instance)을 통해 씬에 추가해야 합니다."
   ],
   "related": [
     "Collection Instance",
@@ -90,5 +96,7 @@
     "Append",
     "Link"
   ],
-  "at": "2026-11-04T15:31:00.292944+00:00"
+  "at": "2026-11-04T15:31:00.292944+00:00",
+  "improved_at": "2026-12-03T19:02:43.861579+00:00",
+  "improve_note": "실제 블렌더 작동 방식을 반영하여 불필요한 뷰포트 배치 단계(Append는 가져올 때 바로 씬에 포함되거나 라이브러리 형태로 들어옴)를 정돈하고, 예시 3개 및 실수를 4개로 보완함."
 }

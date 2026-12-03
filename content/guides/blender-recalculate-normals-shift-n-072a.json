@@ -7,16 +7,15 @@
   "title": "Normals — 면 방향 뒤집기·재계산",
   "summary": "Blender의 Recalculate Normals 기능은 선택한 면의 방향을 자동으로 정렬하여 바깥쪽(또는 안쪽)을 바라보게 만들어 주는 도구입니다. 뒤집힌 면으로 인해 렌더링이 깨지거나 조명이 어색해지는 문제를 해결합니다.",
   "when": [
-    "임포트한 모델의 면이 뒤집혀서 검게 보거나 렌더링될 때",
-    "Extrude 작업 중 면이 안쪽을 향하게 뒤틀렸을 때",
+    "외부에서 임포트한 모델의 면이 뒤집혀서 검게 보이거나 렌더링될 때",
+    "Extrude 등의 모델링 작업 중 면이 안쪽을 향하게 뒤틀렸을 때",
     "머티리얼이나 조명이 비정상적으로 어두운 면을 정리할 때"
   ],
   "steps": [
     "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
     "A 키를 눌러 모든 메시를 선택합니다(특정 면만 수정하려면 해당 면만 선택).",
-    "메뉴에서 Mesh ‣ Normals ‣ Recalculate Outside 경로를 선택하거나 단축키 Shift+N을 누릅니다.",
-    "안쪽으로 모으려면 Shift+Ctrl+N(Recalculate Inside)을 사용합니다.",
-    "필요시 하단 Adjust Last Operation 패널에서 옵션을 확인합니다."
+    "상단 메뉴에서 Mesh ‣ Normals ‣ Recalculate Outside를 선택하거나, Hotkey Shift + N을 누릅니다.",
+    "필요에 따라 안쪽으로 정렬하려면 Shift + Ctrl + N을 누르거나, 실행 후 하단의 Adjust Last Operation 패널에서 Inside 옵션을 체크합니다."
   ],
   "params": [
     {
@@ -37,7 +36,7 @@
       "title": "뒤집힌 캐릭터 의상 수정하기",
       "steps": [
         "의상 오브젝트를 선택하고 Tab 키로 Edit Mode에 진입합니다.",
-        "A 키로 전체 선택 후 Shift+N을 눌러 노멀을 바깥쪽으로 정렬합니다.",
+        "A 키로 전체 선택 후 Shift + N을 눌러 노멀을 바깥쪽으로 정렬합니다.",
         "Viewport Overlays에서 Face Orientation을 켜고 모든 면이 파란색인지 확인합니다."
       ]
     },
@@ -45,14 +44,23 @@
       "title": "내부 공간(방 안쪽) 모델링 만들기",
       "steps": [
         "방 구조물 메시에 들어가서 전체 면을 선택합니다.",
-        "Shift+Ctrl+N을 눌러 Recalculate Inside를 실행합니다.",
-        "카메라가 안쪽에 있을 때 면이 올바르게 렌더링되는지 확인합니다."
+        "Shift + Ctrl + N을 눌러 안쪽 방향으로 노멀을 재계산합니다.",
+        "Viewport 오버레이에서 면이 올바르게 정렬되었는지 확인합니다."
+      ]
+    },
+    {
+      "title": "일부 뒤틀린 면 수동으로 뒤집기",
+      "steps": [
+        "전체 재계산 후에도 어둡게 남은 특정 면을 개별 선택합니다.",
+        "Mesh ‣ Normals ‣ Flip 메뉴를 실행하여 방향을 정반대로 뒤집습니다.",
+        "조명과 Shading이 매끄럽게 표현되는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "면이 뒤집혔는데 수정하지 않음 → Viewport Overlays에서 Face Orientation을 켜서 파란색(정상)과 빨간색(뒤집힘)을 확인하고 Recalculate(Shift+N)를 실행하세요.",
-    "일부 면만 정렬이 안 됨 → 전체 선택(A)이 아닌 상태에서 실행했거나 메시에 구멍이나 겹친 정점이 있을 수 있으니 머지(Merge by Distance) 후 다시 시도하세요."
+    "면이 뒤집혔는데 수정하지 않음 → Viewport Overlays에서 Face Orientation을 켜서 파란색(정상)과 빨간색(뒤집힘)을 확인하고 Recalculate(Shift + N)를 실행하세요.",
+    "일부 면만 정렬이 안 됨 → 전체 선택(A)이 아닌 상태에서 실행했거나 메시에 겹친 정점이 있을 수 있으니 머지(Merge by Distance) 후 다시 시도하세요.",
+    "안쪽을 보는 모델인데 바깥쪽으로 정렬됨 → 방이나 동굴 같은 내부 공간은 Recalculate Inside(Shift + Ctrl + N)를 사용해야 정상적으로 렌더링됩니다."
   ],
   "related": [
     "Face Orientation",
@@ -88,5 +96,7 @@
     "Normals",
     "Recalculate Outside"
   ],
-  "at": "2026-10-19T13:31:29.530288+00:00"
+  "at": "2026-10-19T13:31:29.530288+00:00",
+  "improved_at": "2026-12-03T19:02:59.643669+00:00",
+  "improve_note": "메뉴 경로(Mesh ‣ Normals ‣ Recalculate Outside) 및 단축키(Shift+N, Shift+Ctrl+N)를 정확하게 다듬고, 실전 활용 예시 3개와 실수 안내 3가지를 가이드 규격에 맞게 보완함."
 }
