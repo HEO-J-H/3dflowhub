@@ -1,0 +1,39 @@
+{
+  "id": "3ds-max-error-proboolean-operation-failed-due-to-o-cbea9",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "Error: ProBoolean operation failed due to open edges or self-intersection",
+  "title": "Error: ProBoolean operation failed due to open edges or self-intersection 오류 해결 ",
+  "summary": "3ds Max에서 ProBoolean 연산을 수행할 때, 피연산자(Operand) 오브젝트에 열린 모서리(Open Edges)나 자체 교차(Self-intersection) 구조가 포함되어 있어 연산이 실패할 때 발생하는 오류입니다.",
+  "causes": [
+    "부울 연산에 사용하려는 오브젝트에 닫히지 않은 열린 면(Open Edges)이 존재할 때",
+    "메시의 면들이 서로 겹치거나 자체 교차(Self-intersection)하는 비정상적인 지오메트리 구조를 가질 때",
+    "오브젝트의 스케일(Scale) 값이 1.0으로 초기화되지 않았거나 변환(Transform) 정보가 깨져 있을 때"
+  ],
+  "steps": [
+    "문제가 되는 오브젝트를 선택하고 Command Panel의 Modify 탭에서 Editable Poly 또는 Edit Poly Modifier를 적용합니다.",
+    "Modifier List에서 STL Check Modifier를 추가하여 빨간색으로 표시되는 열린 모서리나 교차 오류 영역을 시각적으로 확인합니다.",
+    "서브오브젝트 레벨에서 Border(3) 또는 Vertex(1)를 선택하고, 상단 메뉴의 Tools > Select By ID 또는 Edge 하단의 Cap, Bridge, Collapse 기능을 이용해 열린 모서리를 닫습니다.",
+    "메시의 겹침 현상을 해결하기 위해 Editable Poly 상태에서 Polygon 서브오브젝트로 이동한 후, Geometry 루프의 Detect Intersections나 수정 도구를 사용하여 교차된 면을 정리합니다.",
+    "오브젝트를 선택한 상태에서 상단 메인 툴바의 Utilities(망치 아이콘) > Reset XForm을 실행한 후 Reset Selected를 누르고, Mouse 우클릭 후 Collapse to로 변환합니다.",
+    "ProBoolean 연산을 다시 시도합니다."
+  ],
+  "check": [
+    "ProBoolean 연산 수행 시 에러 메시지 없이 오브젝트가 정상적으로 결합·차감됩니다.",
+    "STL Check Modifier를 다시 적용했을 때 오류 영역(빨간색 표시)이 나타나지 않습니다."
+  ],
+  "prevent": [
+    "ProBoolean 연산을 수행하기 전에 항상 대상 오브젝트에 Reset XForm을 적용하여 변환 값을 초기화합니다.",
+    "오브젝트 생성 후 Edit Poly나 Edit Mesh 단계에서 모서리가 열려 있거나 면이 겹치지 않는지 확인합니다."
+  ],
+  "keywords": [
+    "ProBoolean 오류",
+    "open edges self intersection",
+    "3ds Max 부울 연산 실패",
+    "ProBoolean failed",
+    "오브젝트 교차 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-03T01:08:56+00:00"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "rigidbody-destruction-simulation",
+  "title": "리지드바디 파괴 시뮬레이션 및 콜리전",
+  "task": "Simulating rigid body fracturing, debris dispersion, and collision interactions for structural destruction FX.",
+  "summary": "구조물 파괴 FX는 강체 파괴(Rigid Body Fracture), 파편 비산(Debris Dispersion), 충돌 상호작용을 계산하여 사실적인 파괴 시뮬레이션을 만드는 작업입니다. 각 툴마다 내장된 Voronoi 분해 알고리즘과 물리 솔버의 정밀도, 그리고 실시간 처리 방식에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Object → Quick Effects → Cell Fracture (또는 Geometry Nodes)",
+      "how": "Cell Fracture 애드온을 사용하여 오브젝트를 조각내고, Rigid Body 월드와 충돌 설정을 적용하여 파편의 비산을 시뮬레이션합니다.",
+      "strength": "무료 애드온 기본 내장 및 빠른 세팅",
+      "limit": "대규모 복잡한 파괴 시 솔버 성능 한계"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Geometry → tyFlow (또는 MassFX)",
+      "how": "tyFlow 파티클 시스템의 Voronoi Fracture 연산자와 Rigid Body 물리 노드를 조합하여 정교한 파괴와 파편 흩어짐을 구현합니다.",
+      "strength": "업계 표준 tyFlow를 통한 강력하고 세밀한 제어",
+      "limit": "외장 플러그인(tyFlow) 의존도가 높음"
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴셋 → Mash 또는 Bullet Physics",
+      "how": "Bullet Solver를 활용해 강체 충돌을 계산하거나 MASH 네트워크로 파편의 분산과 애니메이션을 제어합니다.",
+      "strength": "마야 기본 불렛(Bullet) 물리 엔진 활용 가능",
+      "limit": "절단 및 파괴 전용 노드가 상대적으로 복잡함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Voronoi Fracture / RBD Bullet Solver",
+      "how": "Voronoi Fracture SOP으로오브젝트를 정교하게 조각내고, RBD Bullet Solver DOP으로 충돌과 파편의 물리 운동을 시뮬레이션합니다.",
+      "strength": "프로시저럴 파괴의 끝판왕, 무한한 제어력",
+      "limit": "가장 가파른 학습 곡선"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Geometry Collection / Chaos Destruction",
+      "how": "Chaos Destruction 시스템을 이용해 메시를 Fracture하고, 레벨 내에서 실시간 물리 충격과 파편 비산을 시뮬레이션합니다.",
+      "strength": "게임 엔진 내에서 실시간 인터랙션 및 최적화",
+      "limit": "에디터 내 파괴 에셋 세팅이 다소 번거로움"
+    }
+  ],
+  "pick": [
+    {
+      "case": "게임 엔진에서 실시간으로 무너지는 건물 파괴 FX",
+      "tool": "Unreal Engine",
+      "why": "Chaos Destruction 시스템을 통해 인게임 물리 충돌과 파편 반응을 실시간으로 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "영화 급의 복잡하고 거대한 도시 파괴 VFX 시뮬레이션",
+      "tool": "Houdini",
+      "why": "RBD Bullet Solver와 Voronoi Fracture 조합으로 수백만 개의 파편과 디테일한 파괴 연출을 가장 완벽하게 제어할 수 있습니다."
+    },
+    {
+      "case": "빠른 일정 내에 건물 붕괴 컷씬 제작",
+      "tool": "3ds Max",
+      "why": "tyFlow의 직관적인 노드 구성과 강력한 파괴 프리셋으로 고품질 파괴 씬을 빠르게 완성할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 이동 시 오리진(Origin/Pivot) 위치가 어긋나지 않도록 중앙(World Origin)으로 정렬합니다.",
+    "파괴 에셋을 내보낼 때는 복잡한 애니메이션보다 정적(Static) 메시 상태의 조각들로 분할하여 FBX 또는 USD로 익스포트합니다.",
+    "시뮬레이션 전 반드시 스케일(Scale)을 1.0으로 Apply(Freeze)하여 물리 연산 오류를 방지합니다."
+  ],
+  "apply": [
+    "건물이 미사일에 맞았을 때 벽면이 갈라지며 파편이 사방으로 튀기는 폭발 씬 제작",
+    "달리는 차량이 장애물과 충돌할 때 구조물이 부서지는 실시간 게임 플레이 연출",
+    "거대 로봇의 발걸음에 바닥 콘크리트가 깨지고 파편이 비산하는 타이밍 맞춤 FX"
+  ],
+  "pitfalls": [
+    "{'cause': '파괴할 원본 메시에 두께(Thickness)가 없거나 면이 겹쳐 있는 경우', 'fix': 'Solidify 모디파이어나 쉘(Shell)을 주어 완벽한 밀폐형(Closed Manifold) 볼륨으로 만듭니다.'}",
+    "{'cause': '파편(Debris)의 폴리곤 수가 너무 많아 시뮬레이션 속도가 급격히 느려질 때', 'fix': '시뮬레이션용 로우폴리 대용량(Proxy) 메시를 사용하고 렌더링 시에만 하이폴리로 교체합니다.'}"
+  ],
+  "at": "2026-12-03T01:09:14+00:00"
+}
