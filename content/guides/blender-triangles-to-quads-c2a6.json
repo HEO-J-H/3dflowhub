@@ -8,14 +8,14 @@
   "summary": "인접한 삼각형 폴리곤을 합쳐 사각형(Quad) 폴리곤으로 변환합니다. Triangulate Faces의 정반대 기능입니다.",
   "when": [
     "임포트한 CAD 데이터나 외부 모델의 삼각 폴리곤(Triangle) 정리가 필요할 때",
-    "서브디비전(Subdivision Surface) 적용 전 깨끗한 사각형 토폴로지를 만들고 싶을 때",
+    "서브디비전(Subdivision Surface) 적용 전 깨끗한 사각형 Topology를 만들고 싶을 때",
     "스캔 데이터나 생성 AI로 얻은 메쉬를 편집하기 쉽게 바꿀 때"
   ],
   "steps": [
     "Object Mode에서 대상 메쉬를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
     "A 키를 눌러 전체 면을 선택합니다(특정 부분만 하려면 해당 면만 선택).",
-    "상단 메뉴에서 Face -> Triangles to Quads를 클릭하거나 Alt + J 단축키를 누릅니다.",
-    "필요한 경우 하단 옵션 패널에서 Max Face Angle이나 Topology Influence 값을 조정합니다."
+    "상단 메뉴에서 Mesh -> Faces -> Triangles to Quads를 클릭하거나 Alt + J Hotkey를 누릅니다.",
+    "필요한 경우 하단 왼쪽의 연산자 패널(Operator Panel)에서 Max Face Angle이나 Max Shape Angle 등의 값을 조정합니다."
   ],
   "params": [
     {
@@ -53,17 +53,26 @@
       ]
     },
     {
-      "title": "서브디비전 적용 전 토폴로지 최적화",
+      "title": "서브디비전 적용 전 Topology 최적화",
       "steps": [
         "모델의 특정 영역만 선택합니다.",
         "Alt + J를 실행하고 Topology Influence를 높여 기존 흐름에 맞춥니다.",
-        "남은 삼각형은 컷팅 툴로 수동 정리합니다."
+        "남은 삼각형은 나이프 툴 등으로 수동 정리합니다."
+      ]
+    },
+    {
+      "title": "UV 및 심(Seam) 경계 유지하기",
+      "steps": [
+        "UV 맵이나 심이 지정된 모델의 Edit Mode로 진입합니다.",
+        "Alt + J를 실행한 뒤 Compare Seam과 Compare UVs 옵션을 체크합니다.",
+        "텍스처 깨짐을 방지하며 안전하게 사각형으로 변환합니다."
       ]
     }
   ],
   "mistakes": [
     "삼각형이 사각형으로 바뀌지 않고 그대로 남음 → Max Face Angle 값이 너무 낮거나 각도 제한에 걸린 것이므로 값을 높여줍니다.",
-    "변환 후 메쉬 표면이 울퉁불퉁해짐 → 스케일이 적용되지 않았을 수 있으므로 Object Mode에서 Ctrl + A -> Apply Scale을 먼저 실행하세요."
+    "변환 후 메쉬 표면이 울퉁불퉁해짐 → 오브젝트 스케일이 적용되지 않았을 수 있으므로 Object Mode에서 Ctrl + A -> Apply Scale을 먼저 실행하세요.",
+    "원하지 않는 경계선이나 UV 영역까지 면이 합쳐짐 → 연산자 패널에서 Compare Seam 또는 Compare UVs 옵션을 켜서 해결합니다."
   ],
   "related": [
     "Triangulate Faces",
@@ -106,5 +115,7 @@
     "Triangles",
     "Quads"
   ],
-  "at": "2026-10-19T13:33:44.785158+00:00"
+  "at": "2026-10-19T13:33:44.785158+00:00",
+  "improved_at": "2026-12-04T03:04:54.728401+00:00",
+  "improve_note": "메뉴 경로를 'Mesh -> Faces -> Triangles to Quads'로 정확히 수정하고, 실전 예시 3개와 실수 및 해결법 3가지를 명확하게 보완함."
 }
