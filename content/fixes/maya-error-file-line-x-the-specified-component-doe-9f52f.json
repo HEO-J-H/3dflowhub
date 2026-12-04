@@ -1,0 +1,37 @@
+{
+  "id": "maya-error-file-line-x-the-specified-component-doe-9f52f",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The specified component does not exist on the target node",
+  "title": "# Error: file: line X: The specified component does not exist on the target node",
+  "summary": "Maya에서 MEL이나 Python Script 실행 중 또는 애니메이션/리그 파일 로드 시, 존재하지 않는 구성 요소(Vertex, Edge, Face 등)를 참조하려고 할 때 발생하는 오류입니다.",
+  "causes": [
+    "스크립트나 릭 파일이 지정한 컴포넌트(예: pCube1.vtx[99])가 모델링 수정 과정에서 삭제되었거나 개수가 줄어든 경우",
+    "네임스페이스(Namespace)가 일치하지 않아 타겟 노드나 컴포넌트를 올바르게 찾지 못하는 경우",
+    "히스토리(History) 삭제나 타폴로지(Topology) 변경으로 인해 기존 컴포넌트 인덱스 번호가 바뀐 경우"
+  ],
+  "steps": [
+    "오류 메시지에 나오는 파일 경로와 줄 번호(line X)를 확인하여 문제가 발생한 스크립트나 노드를 파악합니다.",
+    "Script Editor를 열어 해당 라인 주변의 MEL 또는 Python 코드가 참조하는 컴포넌트 이름과 오브젝트 이름을 검사합니다.",
+    "Outliner나 Attribute Editor에서 대상 노드의 이름과 네임스페이스가 코드에서 지정한 값과 정확히 일치하는지 확인합니다.",
+    "모델링의 타폴로지가 변경되어 컴포넌트 번호가 틀어진 경우, Script의 컴포넌트 인덱스 범위를 수정하거나 재바인딩합니다."
+  ],
+  "check": [
+    "Script를 다시 실행하거나 파일을 불러올 때 Script Editor에 더 이상 해당 에러 메시지가 출력되지 않는지 확인합니다.",
+    "대상 컴포넌트가 Viewport에서 정상적으로 선택되고 조작되는지 확인합니다."
+  ],
+  "prevent": [
+    "모델링 완료 후 컴포넌트 인덱스를 직접 참조하는 하드코딩된 Script 사용을 최소화합니다.",
+    "참조(Reference) 파일 수정 시 상위 파일이나 Script와의 호환성을 검토합니다."
+  ],
+  "keywords": [
+    "Maya 에러",
+    "The specified component does not exist",
+    "Maya MEL 오류",
+    "컴포넌트 참조 에러",
+    "Maya Script 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-04T04:23:53+00:00"
+}

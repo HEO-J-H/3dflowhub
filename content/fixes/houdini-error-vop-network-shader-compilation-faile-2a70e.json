@@ -1,0 +1,37 @@
+{
+  "id": "houdini-error-vop-network-shader-compilation-faile-2a70e",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Vop network: Shader compilation failed because surface output is missing",
+  "title": "Error: Vop network: Shader compilation failed because surface output is missing ",
+  "summary": "Houdini에서 렌더 Shader를 컴파일할 때 필수적인 Surface 출력 노드가 누락되어 발생하는 오류입니다. Material Builder나 VOP 네트워크 안에 아웃풋 노드가 없거나 연결이 끊어졌을 때 나타납니다.",
+  "causes": [
+    "VOP 네트워크(예: Material Builder) 내부에 Surface 출력 노드(Output)가 존재하지 않는 경우",
+    "Surface 출력 노드의 'surface' 입력 포트에 Shader 결과물 노드가 연결되지 않은 경우",
+    "네트워크를 복사하거나 병합하는 과정 실수로 출력 연결이 유실된 경우"
+  ],
+  "steps": [
+    "문제가 발생한 VOP 네트워크(예: Material Builder) 내부로 더블 클릭하여 들어갑니다.",
+    "네트워크 뷰(Network View)에서 Tab 키를 누르고 'Output' 노드를 검색하여 생성합니다.",
+    "기존에 작성된 Shader Graph(예: Principled Shader 등)의 출력 포트를 새로 만든 Output 노드의 'surface' 입력 포트에 연결합니다.",
+    "네트워크 상위 레벨로 나와서 Shader Compile 오류가 사라졌는지 확인합니다."
+  ],
+  "check": [
+    "네트워크 뷰에 더 이상 빨간색 오류 경고 아이콘이 표시되지 않는지 확인합니다.",
+    "Karma 또는 Mantra 렌더러로 오브젝트를 렌더링했을 때 Shader가 정상적으로 적용되는지 확인합니다."
+  ],
+  "prevent": [
+    "새로운 VOP Shader 네트워크를 만들 때 항상 기본으로 생성되는 Output 노드를 삭제하지 않고 유지합니다.",
+    "커스텀 Material Builder를 구성할 때는 최종 출력 노드와 연결 상태를 먼저 확인한 후 파라미터를 조절합니다."
+  ],
+  "keywords": [
+    "Houdini Shader Compile 오류",
+    "Shader compilation failed surface output",
+    "VOP network 오류 해결",
+    "Houdini Material Builder 출력 누락",
+    "Error Vop network Shader compilation"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-04T04:24:01+00:00"
+}

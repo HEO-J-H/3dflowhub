@@ -1,0 +1,39 @@
+{
+  "id": "zbrush-zplugin-decimation-master-failed-because-me-085c6",
+  "kind": "fix",
+  "tool": "ZBrush",
+  "error": "Zplugin: Decimation Master failed because mesh has open boundaries or non-manifold geometry",
+  "title": "Zplugin: Decimation Master failed because mesh has open boundaries or non-manifo",
+  "summary": "ZBrush에서 Decimation Master를 실행할 때 메쉬에 열린 구멍(Open Boundaries)이나 비정상적인 폴리곤 구조(Non-manifold geometry)가 존재하여 폴리곤 최적화 연산을 진행할 수 없을 때 발생하는 오류입니다.",
+  "causes": [
+    "메쉬의 일부 면이 삭제되었거나 정상적으로 닫히지 않아 열린 구멍(Open Boundaries)이 있는 경우",
+    "하나의 엣지에 3개 이상의 면이 공유되거나 내부 면이 겹쳐 있는 등 Non-manifold geometry 구조가 포함된 경우",
+    "GoZ 등을 통해 다른 DCC 툴에서 가져온 모델링 데이터에 비정상적인 Topology가 포함된 경우"
+  ],
+  "steps": [
+    "Tool Palette에서 문제가 되는 서브툴(SubTool)을 선택합니다.",
+    "Tool > Geometry > Modify Topology 메뉴를 엽니다.",
+    "Check Mesh 버튼을 눌러 메쉬에 오류가 있는지 검사합니다.",
+    "Tool > Geometry > Modify Topology 메뉴에서 Close Holes 버튼을 클릭하여 열린 구멍을 메웁니다.",
+    "Tool > Geometry > Modify Topology 메뉴에서 Del & Patch 나 Fix Mesh 등의 기능을 사용하여 Non-manifold geometry를 정리합니다.",
+    "Zplugin > Decimation Master에서 Pre-process Current를 다시 실행합니다."
+  ],
+  "check": [
+    "Check Mesh 실행 시 뷰포트나 상단 메시지에 오류 경고가 뜨지 않는지 확인합니다.",
+    "Pre-process Current가 오류 없이 완료되고 Decimation Master 슬라이더를 조절할 수 있는지 확인합니다."
+  ],
+  "prevent": [
+    "다른 DCC 툴에서 모델을 가져오기 전에 엣지 경계와 법선(Normals)을 정리합니다.",
+    "다이나믹 서브디비전이나 스컬프팅 작업 중 겹치는 면이나 얇은 두께의 열린 구조가 생기지 않도록 주의합니다."
+  ],
+  "keywords": [
+    "ZBrush Decimation Master 오류",
+    "open boundaries non-manifold geometry",
+    "Zplugin Decimation Master failed",
+    "ZBrush 구멍 메우기 Close Holes",
+    "Check Mesh 오류 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-04T04:24:03+00:00"
+}
