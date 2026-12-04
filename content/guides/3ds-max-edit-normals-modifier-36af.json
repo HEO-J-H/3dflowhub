@@ -7,16 +7,15 @@
   "title": "Edit Normals — 노멀 직접 다듬기",
   "summary": "Edit Normals 모디파이어는 오브젝트의 버텍스 노멀(Vertex Normal) 방향을 수동으로 편집하여 빛의 반사나 Shading을 원하는 대로 제어하는 도구입니다. 하드 표면 모델링에서 특정 면의 음영을 매끄럽게 만들거나 각지게 표현할 때 사용합니다.",
   "when": [
-    "임포트한 CAD 데이터나 게임 에셋의 노멀이 깨져서 이상한 음영이 생길 때",
+    "임포트한 CAD 데이터나 외부 에셋의 노멀이 깨져서 어색한 음영이 생길 때",
     "하드 표면 모델의 특정 모서리나 면의 Shading을 수동으로 고정하고 싶을 때",
-    "낮은 폴리곤 모델의 버텍스 노멀을 조작해 부드러운 곡선 느낌을 가짜로 낼 때"
+    "낮은 폴리곤 모델의 Vertex 노멀을 조작해 부드러운 곡선 느낌을 연출할 때"
   ],
   "steps": [
-    "Command Panel의 Create에서 원하는 3D 오브젝트를 선택합니다.",
-    "Command Panel -> Modify 탭으로 이동합니다.",
-    "Modifier List에서 Edit Normals를 선택해 적용합니다.",
-    "Modifier 스택에서 Edit Normals 하위의 노란색 Sub-Object(Vertex) 아이콘을 클릭합니다.",
-    "뷰포트에서 조작할 버텍스 노멀 라인을 선택하고 Rotate나 Move 도구로 방향을 수정합니다."
+    "Viewport에서 수정하고자 하는 3D 오브젝트를 선택합니다.",
+    "Modify 탭으로 이동한 뒤, Modifier List에서 'Edit Normals'를 선택하여 적용합니다.",
+    "Modifier 스택에서 Edit Normals 하위의 Sub-Object(Vertex) 아이콘을 활성화합니다.",
+    "Viewport에서 조작할 Vertex 노멀 라인을 선택하고, Rotate 또는 Move 도구를 사용하여 방향을 수정합니다."
   ],
   "params": [
     {
@@ -48,8 +47,8 @@
     {
       "title": "기계 부품의 날카로운 모서리 Shading 수정",
       "steps": [
-        "부품 오브젝트에 Edit Normals 모디파이어를 적용합니다.",
-        "Sub-Object(Vertex) 모드에서 깨진 Shading 부근의 버텍스를 선택합니다.",
+        "부품 오브젝트에 Edit Normals Modifier를 적용합니다.",
+        "Sub-Object(Vertex) 모드에서 깨진 Shading 부근의 Vertex를 선택합니다.",
         "노멀 선의 방향을 인접한 면의 방향과 일치시키거나 회전하여 음영을 정돈합니다."
       ]
     },
@@ -57,14 +56,23 @@
       "title": "실린더 이음새의 빛 반사 부드럽게 만들기",
       "steps": [
         "실린더 모델에 Edit Normals를 추가합니다.",
-        "이음새 부분의 버텍스 노멀들을 선택합니다.",
+        "이음새 부분의 Vertex 노멀들을 선택합니다.",
         "Unify 기능을 사용하여 노멀 방향을 맞추고 어색한 빛 꺾임을 제거합니다."
+      ]
+    },
+    {
+      "title": "하드 표면 모델의 특정 면 각지게 강조하기",
+      "steps": [
+        "하드 표면 모델에서 각을 살리려는 면의 Vertex를 선택합니다.",
+        "Break 기능을 사용하여 공유된 노멀을 분리합니다.",
+        "각 노멀의 방향을 해당 면 수직 방향으로 정렬하여 날카로운 경계를 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "노멀 수정 후 Edit Poly 등을 추가하면 데이터가 꼬임 → Edit Normals는 가능한 한 스택의 최상단이나 최종 출력 직전에 적용하세요.",
-    "서브오브젝트 모드를 끄지 않고 다른 명령을 실행함 → 반드시 Sub-Object 아이콘을 다시 눌러 해제한 뒤 다른 작업으로 넘어가세요."
+    "노멀 수정 후 상단에 Edit Poly 등을 추가해 Topology를 변경함 → 노멀 데이터가 틀어지므로 Edit Normals는 모델링 수정이 완전히 끝난 최상단에 적용하세요.",
+    "서브오브젝트 모드가 켜진 상태로 다른 Modifier를 만짐 → 반드시 Sub-Object(Vertex) 아이콘을 다시 클릭해 해제한 후 스택 조작을 진행하세요.",
+    "Unify 적용 시 전체 Vertex가 하나로 묶임 → 의도치 않은 면까지 노멀이 통일될 수 있으므로 필요한 Vertex만 선택해서 적용하세요."
   ],
   "related": [
     "Edit Poly",
@@ -94,5 +102,7 @@
     "Modifier List",
     "Edit Normals"
   ],
-  "at": "2026-10-28T00:06:37.497553+00:00"
+  "at": "2026-10-28T00:06:37.497553+00:00",
+  "improved_at": "2026-12-04T22:30:00.686279+00:00",
+  "improve_note": "Create 패널에서 오브젝트를 선택한다는 잘못된 단계를 Modify 탭 기준의 올바른 흐름으로 수정하고, 예시 3개와 실수 항목을 보완함."
 }
