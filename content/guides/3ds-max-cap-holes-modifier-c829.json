@@ -7,16 +7,15 @@
   "title": "Cap Holes — 구멍 막기",
   "summary": "Cap Holes 모디파이어는 3ds Max에서 열려 있는 폴리곤 메시의 구멍을 자동으로 막아 면을 생성해 주는 필수 도구입니다. 구멍의 경계선을 감지하여 삼각형 또는 다각형 면으로 깔끔하게 메워줍니다.",
   "when": [
-    "외곽선(Border)이 열려 있는 실린더나 튜브 형태의 끝부분을 막을 때",
-    "CAD 데이터나 외부에서 가져온 헐거워진 모델링의 구멍을 빠르게 메울 때",
-    "Extrude 등으로 뚫린 단면을 막아서 솔리드(Solid) 모델로 만들 때"
+    "열린 경계선(Border)이 존재하는 실린더나 튜브 형태의 끝부분을 막을 때",
+    "외부에서 가져온 모델링 데이터의 빈 구멍을 빠르게 메울 때",
+    "오픈된 단면을 채워 솔리드(Solid) 형태의 기본 기하체로 전환할 때"
   ],
   "steps": [
-    "구멍을 막을 오브젝트를 선택합니다.",
-    "Command Panel에서 Modify 탭으로 이동합니다.",
-    "Modifier List를 열고 Cap Holes를 선택합니다.",
-    "필요에 따라 생성된 면의 삼각형 분할 방식을 옵션에서 조정합니다.",
-    "결과를 확인한 후 필요시 Edit Poly 등을 추가하여 후가공합니다."
+    "구멍이 뚫려 있는 오브젝트를 Viewport에서 선택합니다.",
+    "Command Panel의 Modify 탭으로 이동합니다.",
+    "Modifier List를 열고 'Cap Holes' Modifier를 적용합니다.",
+    "필요에 따라 파라미터 옵션을 조정하여 생성되는 면의 형태를 다듬습니다."
   ],
   "params": [
     {
@@ -38,25 +37,34 @@
   ],
   "examples": [
     {
-      "title": "파이프 끝단 막기",
+      "title": "파이프 끝단 캡 생성",
       "steps": [
-        "Cylinder 오브젝트를 생성하고 Height Segments를 올립니다.",
-        "Editable Poly로 변환 후 한쪽 끝의 Polygon 면들을 삭제하여 구멍을 냅니다.",
-        "Modifier List에서 Cap Holes를 적용해 구멍을 막습니다."
+        "Cylinder 오브젝트를 생성하고 Editable Poly로 변환합니다.",
+        "한쪽 끝의 Polygon 면들을 삭제하여 열린 구멍을 만듭니다.",
+        "Cap Holes Modifier를 적용하여 구멍을 막습니다."
       ]
     },
     {
-      "title": "단순 상자 모서리 구멍 메우기",
+      "title": "외부 수입 모델링 구멍 메우기",
       "steps": [
-        "Box 모델에서 일부 면을 지워 빈 공간을 만듭니다.",
-        "Cap Holes 모디파이어를 적용하여 열린 경계면을 메웁니다.",
-        "Smooth New Faces 옵션을 켜서 주변 면과 부드럽게 이어지게 합니다."
+        "CAD나 다른 프로그램에서 가져온 메시 모델 중 누락된 면이 있는 부분을 찾습니다.",
+        "해당 오브젝트에 Cap Holes Modifier를 적용합니다.",
+        "Select New Faces 옵션을 켜서 메워진 영역을 확인합니다."
+      ]
+    },
+    {
+      "title": "실린더 절단면 솔리드화",
+      "steps": [
+        "Tube 오브젝트를 생성하고 일부 면을 지워 단면을 노출시킵니다.",
+        "Cap Holes를 적용해 열린 엣지 영역을 평면으로 메웁니다.",
+        "Smooth New Faces 설정을 조정해 외형을 정돈합니다."
       ]
     }
   ],
   "mistakes": [
-    "구멍이 깨끗하게 막히지 않고 면이 꼬임 → 경계선(Border)의 버텍스가 겹쳐 있거나 꼬여 있는지 Check 후 Weld 실행",
-    "모디파이어가 작용하지 않음 → 오픈된 엣지가 두 개 이상이거나 넌매니폴드(Non-manifold) 구조인지 확인 후 수정"
+    "구멍이 정상적으로 막히지 않음 → 열린 엣지가 넌매니폴드(Non-manifold) 구조이거나 복잡하게 얽혀 있는지 확인 후 수정",
+    "면이 꼬이거나 깨짐 → 경계선 근처에 겹쳐 있는 Vertex가 있는지 확인하고 Weld 실행",
+    "Modifier가 작동하지 않음 → 선택한 오브젝트가 Editable Poly 또는 Editable Mesh 상태인지 확인"
   ],
   "related": [
     "Edit Poly",
@@ -85,5 +93,7 @@
     "Modifier List",
     "Cap Holes"
   ],
-  "at": "2026-10-26T15:34:26.930111+00:00"
+  "at": "2026-10-26T15:34:26.930111+00:00",
+  "improved_at": "2026-12-04T12:38:44.154883+00:00",
+  "improve_note": "단계(steps)를 4단계로 간소화하고, 예시(examples)를 3개로 맞추며, 실수(mistakes) 항목을 보완함."
 }

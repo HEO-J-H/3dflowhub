@@ -13,10 +13,11 @@
   ],
   "steps": [
     "Viewport에서 자르고 싶은 오브젝트를 선택합니다.",
-    "Command Panel에서 Modify 탭으로 이동합니다.",
-    "Modifier List를 열고 Slice를 선택하여 적용합니다.",
-    "Gizmo 서브오브젝트 모드를 켜고 Move나 Rotate로 절단면의 위치와 각도를 조절합니다.",
-    "필요에 따라 Split 옵션을 체크하여 면을 실제로 분할합니다."
+    "Command Panel의 Modify 탭으로 이동합니다.",
+    "Modifier List에서 Slice modifier를 선택하여 적용합니다.",
+    "Stack에서 Slice Plane(Gizmo) 서브오브젝트를 활성화합니다.",
+    "Move와 Rotate 도구를 사용하여 절단면의 위치와 각도를 조절합니다.",
+    "필요에 따라 Split이나 Cap Cross Section 옵션을 체크하여 단면을 정리합니다."
   ],
   "params": [
     {
@@ -44,23 +45,32 @@
     {
       "title": "건축 단면 모형 제작",
       "steps": [
-        "건물 실린더나 박스 오브젝트에 Slice modifier를 적용합니다.",
-        "Gizmo를 이동해 건물의 절반 위치에 단면을 맞춥니다.",
-        "Remove Top을 체크하여 상단을 날려내고 내부 구조가 보이게 만듭니다."
+        "건물 모델링 오브젝트에 Slice modifier를 적용합니다.",
+        "Gizmo를 이동해 건물의 단면을 보여줄 위치에 맞춥니다.",
+        "Remove Top을 체크하여 상단을 숨기고 내부 구조가 보이게 만듭니다."
       ]
     },
     {
-      "title": "오브젝트 반쪽 자르기",
+      "title": "대칭 작업을 위한 반쪽 자르기",
       "steps": [
-        "대칭 작업을 위해 오브젝트 중앙에 Slice Plane을 배치합니다.",
-        "Split 옵션을 켜서 오브젝트를 두 조각으로 나눕니다.",
-        "Edit Poly를 추가하여 한쪽 면을 지우고 Symmetry modifier를 적용합니다."
+        "오브젝트 중앙에 Slice Plane 위치를 맞춥니다.",
+        "Split 옵션을 켜서오브젝트를 두 파트로 분할합니다.",
+        "Edit Poly modifier를 추가해 불필요한 반대쪽 면을 삭제합니다."
+      ]
+    },
+    {
+      "title": "단면이 막힌 절단면 생성",
+      "steps": [
+        "오브젝트에 Slice modifier를 적용하고 절단면 위치를 잡습니다.",
+        "Split과 Cap Cross Section 옵션을 동시에 체크합니다.",
+        "잘린 단면이 빈틈없이 폴리곤 면으로 채워지는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "잘린 면이 뻥 뚫려 보임 → Cap Cross Section 옵션을 체크하거나 Edit Poly에서 Cap 홀 메우기를 실행합니다.",
-    "오브젝트가 잘리지 않음 → Gizmo가 오브젝트 위치에 있는지 확인하고 Slice Plane이 올바른 방향을 향하는지 회전시킵니다."
+    "잘린 면이 뻥 뚫려 보임 → Cap Cross Section 옵션을 체크하거나 Edit Poly에서 Cap 기능을 사용해 홀을 메웁니다.",
+    "오브젝트가 잘리지 않음 → Gizmo가 오브젝트 범위 내에 있는지 확인하고 Slice Plane이 올바른 방향을 향하는지 회전시킵니다.",
+    "원하지 않는 파트가 사라짐 → Remove Top 또는 Remove Bottom이 잘못 체크되어 있는지 확인하고 해제합니다."
   ],
   "related": [
     "Symmetry",
@@ -90,5 +100,7 @@
     "Modifier List",
     "Slice"
   ],
-  "at": "2026-10-26T15:07:57.252135+00:00"
+  "at": "2026-10-26T15:07:57.252135+00:00",
+  "improved_at": "2026-12-04T12:38:40.655344+00:00",
+  "improve_note": "Slice Plane 서브오브젝트 활성화 단계를 명확히 보완하고, 실무 예시 3가지와 트러블슈팅을 최신 3ds Max 기준으로 정돈함."
 }
