@@ -12,11 +12,10 @@
     "복잡한 오브젝트를 임시로 로우폴리곤 버전으로 변환하여 작업 속도를 높일 때"
   ],
   "steps": [
-    "최적화할 오브젝트를 선택하고 Command Panel로 갑니다.",
-    "Modify 탭으로 이동하여 Modifier List를 엽니다.",
-    "목록에서 MultiRes를 찾아 클릭하여 적용합니다.",
-    "Parameters 롤아웃에서 Generate 버튼을 눌러 현재 메시 데이터를 분석합니다.",
-    "Vertex Percent 또는 Vertex Count 값을 조절하여 원하는 폴리곤 수로 줄입니다."
+    "최적화할 오브젝트를 선택하고 Command Panel의 Modify 탭으로 이동합니다.",
+    "Modifier List를 열고 목록에서 MultiRes를 선택하여 적용합니다.",
+    "Parameters 롤아웃의 Vertex Cost 드롭아웃 영역에서 Generate 버튼을 눌러 메시 데이터를 분석합니다.",
+    "Vertex Percent 또는 Vertex Count 값을 조절하여 목표 폴리곤 수로 줄입니다."
   ],
   "params": [
     {
@@ -42,25 +41,34 @@
   ],
   "examples": [
     {
-      "title": "스캔 데이터 용량 줄이기",
+      "title": "고밀도 스캔 데이터 최적화",
       "steps": [
-        "고용량 스캔 모델을 불러옵니다.",
-        "MultiRes 모디파이어를 적용합니다.",
-        "Generate를 누른 뒤 Vertex Percent를 낮춰 폴리곤을 정리합니다."
+        "지형이나 인체 등 하이폴리곤 스캔 모델을 불러옵니다.",
+        "MultiRes Modifier를 적용하고 Generate를 클릭합니다.",
+        "Vertex Percent를 낮추어 실루엣을 유지하며 용량을 가볍게 줄입니다."
       ]
     },
     {
-      "title": "배경용 프록시 오브젝트 만들기",
+      "title": "배경 오브젝트(프록시) 경량화",
       "steps": [
-        "주변 배경 건물의 하이폴리곤 모델을 선택합니다.",
-        "MultiRes를 적용하고 Generate를 클릭합니다.",
-        "Vertex Count를 낮추어 가벼운 로우폴리곤 형태를 만듭니다."
+        "카메라와 멀리 떨어진 배경 소품 오브젝트들을 선택합니다.",
+        "MultiRes를 적용한 뒤 Generate를 실행합니다.",
+        "Vertex Count를 낮추어 씬의 전체 폴리곤 부하를 줄입니다."
+      ]
+    },
+    {
+      "title": "불필요한 Vertex 병합을 통한 정리",
+      "steps": [
+        "메시 구조를 단순화할 오브젝트에 MultiRes를 적용합니다.",
+        "Generate를 눌러 데이터를 분석합니다.",
+        "Merge Vertices 옵션을 활용해 인접한 Vertex를 정리합니다."
       ]
     }
   ],
   "mistakes": [
-    "Generate 버튼을 누르지 않고 수치를 조절하여 변화가 없음 → 먼저 Generate 버튼을 클릭해 데이터를 생성하세요.",
-    "너무 과도하게 폴리곤을 줄여 실루엣이 망가짐 → Vertex Percent 값을 높이거나 Maintain Base Vertex를 켜서 형태를 유지하세요."
+    "Generate 버튼을 누르지 않고 수치를 조절하여 변화가 없음 → 먼저 Generate 버튼을 클릭해 메시 데이터를 생성하세요.",
+    "너무 과도하게 폴리곤을 줄여 실루엣이 망가짐 → Vertex Percent 값을 높이거나 Maintain Base Vertex를 활용해 형태를 유지하세요.",
+    "에디터블 폴의 서브 오브젝트 레벨에서 Modifier를 적용함 → 오브젝트 전체를 선택한 상태에서 Modifier List를 열어 적용하세요."
   ],
   "related": [
     "ProOptimizer",
@@ -95,5 +103,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 메뉴 경로와 파라미터 기능 설명이 정확하며, 실무 활용 예시와 트러블슈팅이 잘 포함되어 있습니다."
-  }
+  },
+  "improved_at": "2026-12-04T15:59:39.902278+00:00",
+  "improve_note": "실제 3ds Max의 MultiRes 모디파이어 작동 방식에 맞추어 단계(steps)와 주의사항(mistakes)을 더 정확하고 실용적인 내용으로 보완함."
 }
