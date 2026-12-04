@@ -12,11 +12,10 @@
     "로우 폴리곤 모델의 디테일을 높여 렌더링 품질을 개선할 때"
   ],
   "steps": [
-    "1. 뷰포트에서 부드럽게 만들 메쉬 오브젝트를 선택합니다.",
+    "1. Viewport에서 부드럽게 만들 메쉬 오브젝트를 선택합니다.",
     "2. Command Panel에서 Modify 탭으로 이동합니다.",
-    "3. Modifier List 드롭다운을 엽니다.",
-    "4. 목록에서 Mesh Smooth를 찾아 클릭하여 적용합니다.",
-    "5. Parameters rollout에서 Iterations 값을 조절해 세분화 단계를 높입니다."
+    "3. Modifier List를 열고 'MeshSmooth'를 선택하여 적용합니다.",
+    "4. Parameters 롤아웃에서 Iterations 값을 조절하여 세분화 단계를 설정합니다."
   ],
   "params": [
     {
@@ -44,23 +43,32 @@
     {
       "title": "기계 부품 모서리 둥글게 만들기",
       "steps": [
-        "1. 각진 박스 오브젝트를 준비합니다.",
-        "2. Mesh Smooth 모디파이어를 적용합니다.",
+        "1. 각진 박스 오브젝트를 생성합니다.",
+        "2. MeshSmooth Modifier를 적용합니다.",
         "3. Iterations 값을 2로 설정해 날카로운 모서리를 부드럽게 다듬습니다."
       ]
     },
     {
       "title": "로우 폴리곤 구체 매끄럽게 만들기",
       "steps": [
-        "1. 면이 적은 구체(GeoSphere)를 생성합니다.",
-        "2. Mesh Smooth 모디파이어를 추가합니다.",
-        "3. Iterations를 높여 울퉁불퉁한 면을 매끈한 원형으로 만듭니다."
+        "1. 면이 적은 로우 폴리곤 구체 오브젝트를 생성합니다.",
+        "2. MeshSmooth Modifier를 추가합니다.",
+        "3. Iterations 값을 높여 울퉁불퉁한 면을 매끈한 원형으로 만듭니다."
+      ]
+    },
+    {
+      "title": "실시간 작업 속도 최적화하기",
+      "steps": [
+        "1. 고밀도 메쉬에 MeshSmooth를 적용합니다.",
+        "2. Use Render Iterations를 체크합니다.",
+        "3. Viewport Iterations는 낮추고 Render Iterations를 높여 Viewport 버벅임을 방지합니다."
       ]
     }
   ],
   "mistakes": [
     "Iterations 값을 너무 높여 폴리곤 수가 급증함 → Iterations 값을 2~3 이하로 낮추고 Render Iterations를 활용하세요.",
-    "스택 순서 오류로 인해 형태가 무너짐 → Edit Poly나 Editable Poly 상위에 Mesh Smooth가 위치하는지 확인하세요."
+    "스택 순서 오류로 인해 형태가 무너짐 → Edit Poly나 Editable Poly 상위에 MeshSmooth가 위치하는지 확인하세요.",
+    "실수로 과도한 세분화를 적용하여 Viewport가 멈춤 → ESC 키로 연산을 중단하고 Iterations 값을 낮추세요."
   ],
   "related": [
     "TurboSmooth",
@@ -89,5 +97,7 @@
     "Modifier List",
     "Mesh Smooth"
   ],
-  "at": "2026-10-26T13:53:46.296594+00:00"
+  "at": "2026-10-26T13:53:46.296594+00:00",
+  "improved_at": "2026-12-04T09:28:19.864051+00:00",
+  "improve_note": "실무 활용 예시를 3개로 맞추고, 단계 및 실수를 명확하게 보완하였습니다."
 }

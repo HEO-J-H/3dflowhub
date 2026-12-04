@@ -7,16 +7,17 @@
   "title": "OpenSubdiv — 크리스 지원 서브디비전",
   "summary": "OpenSubdiv 모디파이어는 폴리곤 모델의 면을 부드럽게 세분화하여 매끄러운 곡면을 만드는 산업 표준 서브디비전 표면 알고리즘입니다. Pixar의 기술을 기반으로 하여 고성능 GPU 가속을 지원합니다.",
   "when": [
-    "캐릭터나 유기적 형태의 하드스페이스 모델링을 부드럽게 다듬을 때",
-    "로우 폴리곤 베이스 메쉬를 유지하면서 렌더링 시 고해상도 곡면을 얻고 싶을 때",
-    "CAD 데이터나 정밀한 기계 부품의 곡선을 매끄럽게 표현할 때"
+    "캐릭터나 유기적 형태, 하드서페이스 모델링을 부드럽게 다듬을 때",
+    "로우 폴리곤 Base 메쉬를 유지하면서 렌더링 시 고해상도 곡면을 얻고 싶을 때",
+    "정밀한 기계 부품 및 곡선을 매끄럽게 표현할 때"
   ],
   "steps": [
     "Viewport에서 부드럽게 만들 3D 오브젝트를 선택합니다.",
-    "Command Panel의 Modify 탭으로 이동합니다.",
-    "Modifier List를 열고 OpenSubdiv를 선택합니다.",
-    "Subdivision Iterations 값을 조절하여 세분화 단계를 높입니다.",
-    "Crease나 Edge 데이터를 활용해 각진 부분을 제어합니다."
+    "우측 Command Panel의 Modify 탭으로 이동합니다.",
+    "Modifier List를 열고 'OpenSubdiv'를 선택하여 적용합니다.",
+    "Subdivision Iterations 값을 조절하여 Viewport의 세분화 단계를 높입니다.",
+    "필요에 따라 Render Iterations 값을 설정하여 렌더링 시의 세밀함을 따로 제어합니다.",
+    "Crease 값이나 추가 엣지를 활용해 각진 모서리의 형태를 제어합니다."
   ],
   "params": [
     {
@@ -40,23 +41,32 @@
     {
       "title": "로봇 장갑 하드서페이스 제작",
       "steps": [
-        "Box 오브젝트를 생성하고 Edit Poly 모디파이어를 적용합니다.",
-        "Edge 챔퍼를 이용해 각진 모서리에 루프 엣지를 추가합니다.",
-        "OpenSubdiv를 적용하고 Iterations를 2로 설정합니다."
+        "Box 오브젝트를 생성하고 Edit Poly Modifier를 적용합니다.",
+        "Edge 챔퍼나 Connect를 이용해 모서리 주변에 지지 엣지(Support Edge)를 추가합니다.",
+        "OpenSubdiv Modifier를 적용하고 Iterations를 2로 설정하여 각진 면을 제어합니다."
       ]
     },
     {
       "title": "기계 부품 파이프 연결부",
       "steps": [
-        "Cylinder 오브젝트를 만들고 Height Segments를 1로 설정합니다.",
-        "OpenSubdiv 모디파이어를 추가합니다.",
-        "절단면 주변에 Edge를 추가하여 파이프 끝단의 각진 정도를 조절합니다."
+        "Cylinder 오브젝트를 만들고 기본 세그먼트를 간소하게 설정합니다.",
+        "OpenSubdiv Modifier를 추가하여 전체적인 곡면을 부드럽게 만듭니다.",
+        "절단면 주변에 Edge를 추가하여 파이프 끝단의 단단함(Sharpness)을 조절합니다."
+      ]
+    },
+    {
+      "title": "유기적 캐릭터 헤드 Base 메쉬",
+      "steps": [
+        "로우 폴리곤으로 제작된 얼굴 베쉬 메쉬를 선택합니다.",
+        "OpenSubdiv를 적용하여 Viewport에서 실시간으로 부드러운 곡면 상태를 확인합니다.",
+        "Isoline Display를 켜서 와이어프레임을 깔끔하게 보며 디테일을 수정합니다."
       ]
     }
   ],
   "mistakes": [
     "세그먼트(Edges)가 너무 적은 상태에서 적용해 형태가 무너짐 → 모서리 주변에 Edge를 추가(Connect 또는 SwiftLoop)하여 형태를 유지합니다.",
-    "스케일 값이 틀어져 면이 울퉁불퉁해짐 → Utilities 탭에서 Reset XForm을 실행한 후 모디파이어를 다시 적용합니다."
+    "오브젝트 스케일이 비균등하게 틀어져 면이 울퉁불퉁해짐 → Utilities 탭에서 Reset XForm을 실행한 후 Modifier를 다시 적용합니다.",
+    "Viewport와 렌더링 Iterations를 모두 너무 높게 설정해 Viewport가 멈춤 → Subdivision Iterations는 낮게 유지하고 Render Iterations 값을 높여서 해결합니다."
   ],
   "related": [
     "Turbosmooth",
@@ -86,5 +96,7 @@
     "Modifier List",
     "OpenSubdiv"
   ],
-  "at": "2026-10-26T14:02:14.050211+00:00"
+  "at": "2026-10-26T14:02:14.050211+00:00",
+  "improved_at": "2026-12-04T09:29:42.725387+00:00",
+  "improve_note": "실무 워크플로우에 맞추어 단계(steps)를 구체화하고, 3가지 예시(examples)와 3가지 주의사항(mistakes)을 보강 및 정돈함."
 }
