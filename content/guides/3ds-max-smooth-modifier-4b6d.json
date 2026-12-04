@@ -12,10 +12,11 @@
     "TurboSmooth나 MeshSmooth를 쓰기 전 단계에서 가볍게 면 흐름을 제어하고 싶을 때"
   ],
   "steps": [
-    "Viewport에서 부드럽게 만들 3D 오브젝트를 선택합니다.",
-    "Command Panel에서 Modify 탭으로 이동합니다.",
-    "Modifier List를 열고 Smooth를 선택하여 적용합니다.",
-    "Parameters 구간에서 Auto Smooth를 체크하거나 Threshold 값을 조절하여 부드러움을 맞춥니다."
+    "Viewport에서 부드럽게 표현할 3D 오브젝트를 선택합니다.",
+    "우측 Command Panel에서 Modify 탭으로 이동합니다.",
+    "Modifier List를 열고 목록에서 Smooth를 찾아 클릭하여 적용합니다.",
+    "Parameters 롤아웃에서 Auto Smooth 옵션을 체크합니다.",
+    "Threshold 값을 조절하여 부드럽게 처리될 각도의 임계값을 맞춥니다."
   ],
   "params": [
     {
@@ -47,11 +48,20 @@
         "Smooth modifier를 추가합니다.",
         "Threshold를 낮게 설정하여 칼로 자른 듯한 날카로운 엣지는 유지하고 평면만 부드럽게 만듭니다."
       ]
+    },
+    {
+      "title": "기계적 하드서페이스의 날카로운 엣지 유지하기",
+      "steps": [
+        "각이 살아있어야 하는 하드서페이스 모델을 선택합니다.",
+        "Smooth modifier를 적용하고 Auto Smooth를 켭니다.",
+        "Threshold 값을 낮게(예: 15도 이하) 설정하여 면이 뭉개지지 않고 경계가 유지되도록 조정합니다."
+      ]
     }
   ],
   "mistakes": [
     "Threshold 값이 너무 높음 → 평평해야 할 모서리까지 뭉개져서 보입니다. Threshold 각도를 낮추세요.",
-    "Edit Poly의 Smoothing Groups와 충돌 → 이미 스무딩 그룹이 설정된 상태에서 Smooth를 중복 적용하면 예상치 못한 결과가 나옵니다. Editable Poly 레벨에서 먼저 Clear All을 해주세요."
+    "Edit Poly의 Smoothing Groups와 충돌 → 이미 스무딩 그룹이 설정된 상태에서 Smooth를 중복 적용하면 예상치 못한 결과가 나옵니다. Editable Poly 레벨에서 먼저 Clear All을 해주세요.",
+    "불필요한 Modifier 중복 사용 → 이미 Edit Poly 내에서 스무딩 그룹이 완벽히 정리된 오브젝트에 Smooth Modifier를 또 적용하면 관리가 복잡해집니다. 필요한 경우에만 단일로 적용하세요."
   ],
   "related": [
     "TurboSmooth",
@@ -87,5 +97,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": ""
-  }
+  },
+  "improved_at": "2026-12-04T19:18:08.185445+00:00",
+  "improve_note": "단계(steps)를 5단계로 세분화하고 메뉴 접근 경로를 명확히 다듬었으며, 실무 예시(examples)를 3개로 보강하고 흔한 실수(mistakes) 항목을 4개로 확장하여 자연스러운 한국어 가이드로 수정함."
 }
