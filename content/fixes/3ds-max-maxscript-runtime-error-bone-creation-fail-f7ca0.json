@@ -1,0 +1,37 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-bone-creation-fail-f7ca0",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Bone creation failed because parent node is invalid",
+  "title": "MAXScript: Runtime error: Bone creation failed because parent node is invalid 오류",
+  "summary": "MAXScript를 사용하여 뼈대(Bone)를 생성하는 도중 지정한 부모 노드(Parent Node)가 유효하지 않거나 이미 삭제되어 참조할 수 없을 때 발생하는 Runtime 오류입니다. Script 실행 시 뼈대의 상위 계층 구조를 잘못 지정했거나 오브젝트가 누락되었음을 의미합니다.",
+  "causes": [
+    "부모 노드로 지정하려는 오브젝트 변수(Variable)가 정의되지 않았거나 undefined 상태인 경우",
+    "Script 실행 도중 부모 오브젝트가 삭제(Delete)되었거나 이름이 변경되어 찾을 수 없는 경우",
+    "MAXScript의 bone() 생성 함수 호출 시 parent 파라미터에 잘못된 노드 핸들이나 인자가 전달된 경우"
+  ],
+  "steps": [
+    "MAXScript Editor 또는 Listener를 열고 에러가 발생한 코드 라인(예: bone() 함수 및 parent: 속성)을 확인합니다.",
+    "부모 노드로 지정할 오브젝트가 올바르게 생성되었는지 확인하기 위해 코드로 노드 존재 여부를 검사합니다 (예: if isValidNode parentObj then ...).",
+    "부모 노드 변수가 누락된 경우 올바른 Scene 오브젝트를 다시 할당하거나 올바른 노드 이름(Name)이나 핸들(Handle)을 지정합니다.",
+    "뼈대 생성 코드 실행 전 부모 노드의 유효성을 검사하는 예외 처리 구문(try-catch)을 추가하여 안전하게 제어합니다."
+  ],
+  "check": [
+    "MAXScript Listener에 Runtime 오류 메시지 없이 뼈대 객체가 정상적으로 생성되고 계층 구조(Hierarchy)가 올바르게 묶이는지 확인합니다.",
+    "Track View 나 Scene Explorer에서 새로 생성된 Bone이 지정한 부모 노드 아래에 올바르게 연결되었는지 확인합니다."
+  ],
+  "prevent": [
+    "Script 실행 전 대상 노드가 실제로 존재하는지 검사하는 유효성 검사 코드를 필수로 포함합니다.",
+    "동적으로 노드를 생성하고 삭제하는 복잡한 자동화 Script 작성 시 변수 범위와 메모리 해제 타이밍을 철저히 관리합니다."
+  ],
+  "keywords": [
+    "3ds Max 뼈대 생성 오류",
+    "MAXScript Bone creation failed",
+    "parent node is invalid",
+    "MAXScript Runtime 에러",
+    "3ds Max 본 생성 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-04T01:15:07+00:00"
+}

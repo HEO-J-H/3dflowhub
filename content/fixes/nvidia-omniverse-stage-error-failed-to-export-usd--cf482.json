@@ -1,0 +1,38 @@
+{
+  "id": "nvidia-omniverse-stage-error-failed-to-export-usd--cf482",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Stage Error: Failed to export USD file because layer contains relative external references",
+  "title": "Stage Error: Failed to export USD file because layer contains relative external ",
+  "summary": "NVIDIA Omniverse에서 상대 경로(Relative Path)로 연결된 외부 참조나 서브레이어가 포함된 상태로 USD 파일을 내보내려 할 때 발생하는 오류입니다. 파일 위치가 변경되었거나 절대 경로 체계와 충돌이 발생할 때 주로 나타납니다.",
+  "causes": [
+    "외부 참조(Reference)나 서브레이어가 절대 경로가 아닌 상대 경로로 지정된 상태에서 프로젝트 폴더 구조가 변경된 경우",
+    "다른 드라이브나 네트워크 경로로 에셋을 불러온 상태에서 상대 경로로 Export를 시도한 경우",
+    "임시 폴더나 권한이 제한된 위치에서 상대 경로 해석에 실패한 경우"
+  ],
+  "steps": [
+    "Stage 패널에서 외부 참조(Reference)나 서브레이어로 연결된 USD 레이어들을 확인합니다.",
+    "Property 패널에서 해당 레이어의 파일 경로(Asset Path)가 상대 경로(./ 또는 ../)로 지정되어 있는지 확인합니다.",
+    "경로 문제를 해결하기 위해 필요시 해당 참조를 절대 경로(Absolute Path)로 변환하거나 파일을 동일한 디렉토리 구조로 재배치합니다.",
+    "Layer 패널에서 변경된 레이어들을 각각 우클릭하여 'Save As' 또는 올바른 경로로 저장합니다.",
+    "파일 구조를 정리한 후 다시 Export 기능을 실행합니다."
+  ],
+  "check": [
+    "오류 메시지 없이 USD 파일이 지정된 경로에 정상적으로 Export 되는지 확인합니다.",
+    "Stage 패널의 외부 참조와 서브레이어들이 깨짐 없이 올바르게 로드되는지 확인합니다."
+  ],
+  "prevent": [
+    "프로젝트를 구성할 때 가급적 에셋을 단일 프로젝트 디렉토리 내부로 수집하여 상대 경로 충돌을 방지합니다.",
+    "공유 프로젝트나 외부 에셋을 사용할 때는 절대 경로 체계를 사용하거나 경로를 사전에 검토합니다."
+  ],
+  "keywords": [
+    "NVIDIA Omniverse 오류",
+    "USD Export 실패",
+    "상대 경로 오류",
+    "External References",
+    "Stage Error Export"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-04T01:14:56+00:00"
+}
