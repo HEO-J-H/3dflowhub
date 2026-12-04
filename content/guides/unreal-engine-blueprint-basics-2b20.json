@@ -7,18 +7,18 @@
   "title": "Unreal Engine 블루프린트 기초 가이드",
   "summary": "Unreal Engine에서 C++ 코드 없이 노드 연결만으로 게임 로직과 인터랙션을 만드는 시각적 Script 시스템입니다. 캐릭터 움직임, 문 열림, 아이템 획득 같은 기능을 구현할 때 사용합니다.",
   "when": [
-    "플레이어가 다가가면 열리는 자동문이나 상호작용 오브젝트를 만들 때",
-    "캐릭터의 체력, 아이템 인벤토리 같은 게임 규칙과 데이터를 관리할 때",
-    "레벨 안에 배치된 소품에 애니메이션이나 반복되는 이벤트를 넣을 때"
+    "플레이어가 다가가면 열리는 자동문이나 상호작용 오브젝트를 구현할 때",
+    "캐릭터의 체력, 점수, 아이템 인벤토리 등 게임 규칙과 데이터를 관리할 때",
+    "레벨에 배치된 소품에 애니메이션, 사운드, 반복되는 이벤트를 넣을 때"
   ],
   "steps": [
-    "Content Browser 빈 공간에서 우클릭 후 Blueprint Class를 선택합니다.",
-    "부모 클래스로 Actor를 선택하고 블루프린트 이름을 지정합니다.",
-    "만든 블루프린트를 더블 클릭해 Blueprint Editor 창을 엽니다.",
-    "Viewport 탭에서 Add 버튼을 눌러 Static Mesh 등 시각적 요소를 추가합니다.",
-    "Event Graph 탭으로 이동해 Event BeginPlay나 OnComponentBeginOverlap 같은 이벤트를 배치합니다.",
-    "이벤트 출력 핀을 드래그해 원하는 기능 노드를 검색하고 연결합니다.",
-    "툴바의 Compile과 Save 버튼을 누른 뒤 레벨에 블루프린트를 배치합니다."
+    "콘텐츠 브라우저(Content Browser) 빈 공간에서 우클릭 후 [Blueprint Class]를 선택합니다.",
+    "부모 클래스로 Actor 등 필요한 클래스를 선택하고 이름을 지정합니다.",
+    "생성된 Blueprint 에셋을 더블 클릭해 Blueprint 에디터(Blueprint Editor)를 엽니다.",
+    "컴포넌트(Components) 패널에서 [Add] 버튼을 눌러 Static Mesh 등 필요한 컴포넌트를 추가합니다.",
+    "이벤트 Graph(Event Graph) 탭으로 이동하여 Event BeginPlay나 컴포넌트 오버랩 이벤트 등을 배치합니다.",
+    "노드의 실행 핀을 드래그하여 필요한 로직 노드를 검색하고 연결합니다.",
+    "툴바의 [Compile]과 [Save] 버튼을 눌러 변경 사항을 저장하고 레벨에 배치합니다."
   ],
   "params": [
     {
@@ -48,26 +48,34 @@
   ],
   "examples": [
     {
-      "title": "플레이어 접근 시 불이 켜지는 조명",
+      "title": "플레이어 접근 시 켜지는 Point Light 조명",
       "steps": [
-        "Blueprint Class로 Actor를 만들고 Point Light 컴포넌트를 추가합니다.",
-        "Components 창에서 Light 컴포넌트를 우클릭하여 Add OnComponentBeginOverlap 이벤트를 추가합니다.",
-        "이벤트의 다른 핀에서 Set Intensity 노드를 연결해 밝기 값을 높여줍니다."
+        "Actor Blueprint를 생성하고 Point Light와 Collision 컴포넌트를 추가합니다.",
+        "Collision 컴포넌트의 디테일 패널 하단에서 OnComponentBeginOverlap 이벤트를 추가합니다.",
+        "오버랩 이벤트의 Out 핀에서 Set Intensity 노드를 연결하여 Light의 밝기 값을 높여줍니다."
       ]
     },
     {
-      "title": "특정 키를 누르면 문이 열리는 상호작용",
+      "title": "화면 좌측 상단에 텍스트를 출력하는 디버그 메시지",
       "steps": [
-        "Actor 블루프린트에 Box Collision과 Door Mesh를 추가합니다.",
-        "플레이어가 Box Collision에 들어올 때 Enable Input 노드로 키 입력을 활성화합니다.",
-        "Keyboard E 노드와 Timeline 노드를 연결해 문의 회전 값을 서서히 바꿉니다."
+        "Blueprint 이벤트 Graph를 엽니다.",
+        "Event BeginPlay 노드 실행 핀에서 드래그하여 Print String 노드를 검색해 연결합니다.",
+        "Print String의 In String 입력란에 원하는 텍스트를 입력하고 Compile 후 플레이합니다."
+      ]
+    },
+    {
+      "title": "Timeline을 이용한 오브젝트 이동 연출",
+      "steps": [
+        "Actor Blueprint 내부에 움직일 Static Mesh 컴포넌트를 배치합니다.",
+        "이벤트 Graph에 우클릭하여 Add Timeline을 추가하고 내부 커브를 설정합니다.",
+        "Timeline의 Update 핀과 Set Relative Location 노드를 연결하여 매 프레임 위치를 변경합니다."
       ]
     }
   ],
   "mistakes": [
-    "Compile 버튼을 누르지 않아 변경된 노드 로직이 게임에 반영되지 않음 → 수정 후 반드시 Compile과 Save를 누릅니다.",
-    "Event Tick에 무거운 연산을 매 프레임 넣어 프레임 드랍이 발생함 → Tick 대신 타이머나 오버랩 이벤트로 변경합니다.",
-    "Cast 노드 실패 시 처리(Cast Failed)를 연결하지 않아 에러가 발생함 → 실패 핀에 Print String이나 분기 처리를 추가합니다."
+    "Compile 버튼을 누르지 않아 변경된 노드 로직이 게임에 반영되지 않음 → 수정 후 반드시 툴바의 Compile과 Save를 누릅니다.",
+    "Event Tick 노드에 무거운 연산을 매 프레임 처리하여 프레임 드랍이 발생함 → Tick 대신 타이머나 오버랩 이벤트, 커스텀 이벤트로 대체합니다.",
+    "Cast 노드 실패 시 처리(Cast Failed)를 연결하지 않아 의도치 않은 에러가 발생함 → 실패 핀에 분기 처리나 Print String을 추가하여 예외 처리를 합니다."
   ],
   "related": [
     "Level Blueprint",
@@ -94,5 +102,7 @@
     "Content Browser",
     "Blueprint Class"
   ],
-  "at": "2026-10-24T07:02:22.545217+00:00"
+  "at": "2026-10-24T07:02:22.545217+00:00",
+  "improved_at": "2026-12-04T07:47:04.979437+00:00",
+  "improve_note": "전반적인 블루프린트 제작 단계와 UI 명칭을 Unreal Engine 표준에 맞게 다듬고, 실무에서 자주 발생하는 실수를 명확한 해결책과 함께 보완함."
 }
