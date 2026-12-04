@@ -7,16 +7,16 @@
   "title": "UV 레이아웃 이미지로 내보내기",
   "summary": "Blender의 UV Editor에서 펼쳐진 UV 맵을 정렬, 변형, 스냅, 병합하여 텍스처링과 페인팅 효율을 극대화합니다. 낭비되는 공간을 줄이고 픽셀 밀도를 최적화합니다.",
   "when": [
-    "UV를 펼친 후 겹치거나 찢어진 조각들을 깔끔하게 배치할 때",
-    "대칭 모델의 한쪽 UV를 반대쪽으로 복사하거나 미러링할 때",
-    "텍스처 해상도를 효율적으로 쓰기 위해 UV Island의 크기를 조절하고 픽셀에 스냅할 때"
+    "Substance Painter나 Photoshop 등 외부 프로그램에서 텍스처링할 때 가이드 라인이 필요할 때",
+    "제작된 UV 배치 상태를 시각적인 이미지 파일로 기록하거나 공유할 때",
+    "텍스처 Resolution에 맞춰 UV 껍질의 비율과 외곽선을 확인하고 싶을 때"
   ],
   "steps": [
-    "메인 뷰포트에서 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+    "메인 Viewport에서 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
     "상단 탭에서 UV Editing 워크스페이스로 이동하거나 UV Editor를 엽니다.",
-    "A 키를 눌러 모든 UV 버텍스를 선택합니다.",
-    "Transform 단축키 G(Move), R(Rotate), S(Scale)를 사용하여 UV를 조절합니다.",
-    "필요한 경우 UV 메뉴에서 Snap(Shift+S)이나 Merge(M)를 실행해 정렬과 병합을 마무리합니다."
+    "A 키를 눌러 모든 UV Vertex를 선택합니다.",
+    "UV 메뉴에서 Export UV Layout을 선택하여 설정 창을 엽니다.",
+    "이미지 저장 경로, 형식(PNG 등), Resolution(Image Size)를 설정한 뒤 Export UV Layout 버튼을 클릭합니다."
   ],
   "params": [
     {
@@ -46,6 +46,14 @@
   ],
   "examples": [
     {
+      "title": "외부 2D 페인팅 프로그램(Substance Painter, Photoshop 등) 작업을 위한 UV 가이드 이미지 추출하기",
+      "steps": [
+        "Blender의 UV Editor에서 Export UV Layout을 실행합니다.",
+        "Image Size를 2048x2048 등 필요한 Resolution로 설정합니다.",
+        "투명 배경의 PNG 파일로 저장하여 2D 편집 프로그램의 레이어 가이드로 불러옵니다."
+      ]
+    },
+    {
       "title": "대칭 캐릭터 UV 한쪽만 작업 후 복사하기",
       "steps": [
         "대칭 모델의 한쪽 UV만 먼저 깔끔하게 정리합니다.",
@@ -54,18 +62,18 @@
       ]
     },
     {
-      "title": "UV 버텍스를 픽셀 그리드에 딱 맞게 정렬하기",
+      "title": "UV Vertex를 픽셀 Grid에 딱 맞게 정렬하기",
       "steps": [
         "UV Editor에서 텍스처 이미지를 미리 로드합니다.",
-        "정렬할 UV 버텍스를 선택합니다.",
+        "정렬할 UV Vertex를 선택합니다.",
         "Shift+S를 눌러 Snap 메뉴를 띄운 후 Selected to Pixels를 선택합니다."
       ]
     }
   ],
   "mistakes": [
-    "이미지가 로드되지 않은 상태에서 픽셀 스냅 기능을 사용함 → UV Editor에 대상 텍스처 이미지를 먼저 로드해야 합니다.",
-    "대칭 복사(Copy Mirrored UV) 시 축 설정이 잘못됨 → 메쉬가 제작된 방향(예: -X to +X)과 일치하는 Mesh Axis 옵션을 선택해야 합니다.",
-    "스케일 값이 적용되지 않은 상태에서 UV 조작 → 오브젝트 모드에서 Ctrl+A를 눌러 Scale을 1.0으로 Apply한 뒤 UV를 편집해야 합니다."
+    "오브젝트의 스케일이 적용되지 않은 상태에서 UV를 내보냄 → 오브젝트 모드에서 Ctrl+A를 눌러 Scale을 1.0으로 Apply한 뒤 UV 작업을 진행해야 합니다.",
+    "너무 낮은 Resolution로 UV 레이아웃을 내보냄 → 텍스처 페인팅 시 선명도가 떨어지므로 최소 2048x2048 이상의 Resolution로 설정하여 내보내야 합니다.",
+    "대칭 복사(Copy Mirrored UV) 시 축 설정이 잘못됨 → 메쉬가 제작된 방향(예: -X to +X)과 일치하는 Mesh Axis 옵션을 선택해야 합니다."
   ],
   "related": [
     "Unwrap",
@@ -108,5 +116,7 @@
     }
   ],
   "menu_path": [],
-  "at": "2026-10-19T13:34:14.218692+00:00"
+  "at": "2026-10-19T13:34:14.218692+00:00",
+  "improved_at": "2026-12-04T04:44:35.700996+00:00",
+  "improve_note": "기존 가이드가 편집 및 정렬 위주로 되어 있어, 타이틀인 'UV 레이아웃 이미지로 내보내기(Export UV Layout)'에 걸맞도록 실제 내보내기 단계와 관련된 내용으로 steps를 보완하고 구체적인 실무 예시 3가지를 재구성함."
 }
