@@ -1,0 +1,37 @@
+{
+  "id": "substance-3d-painter-export-export-failed-because--c4a40",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Painter: [Export] Export failed because output directory is read-only or path is invalid",
+  "title": "Painter: [Export] Export failed because output directory is read-only or path is",
+  "summary": "Substance 3D Painter에서 텍스처를 내보낼(Export) 때 지정한 저장 경로가 읽기 전용이거나 경로에 잘못된 형식이 포함되어 파일을 생성하지 못할 때 발생하는 오류입니다. 권한 문제나 유효하지 않은 문자열로 인해 발생합니다.",
+  "causes": [
+    "출력 폴더가 운영체제 또는 네트워크 드라이브에서 '읽기 전용(Read-only)'으로 설정되어 있는 경우",
+    "저장 경로(폴더명 또는 파일 이름)에 허용되지 않는 특수문자나 공백, 유니코드 문자가 포함된 경우",
+    "OneDrive, Dropbox 등 클라우드 동기화 서비스가 해당 폴더를 잠그고 있는 경우"
+  ],
+  "steps": [
+    "Export 설정 창에서 Output Directory 경로를 확인하고, Windows Explorer나 macOS Finder에서 해당 폴더의 속성(Properties)을 엽니다.",
+    "속성 창의 General 탭 하단에서 Read-only(읽기 전용) 체크박스가 켜져 있다면 해제하고 Apply를 누릅니다.",
+    "폴더 경로 또는 파일 이름 접두사(File prefix)에 \\, /, :, *, ?, \", <, >, | 등의 특수문자가 포함되어 있는지 확인하고 수정합니다.",
+    "필요한 경우 Output Directory 옆의 폴더 아이콘을 눌러 로컬 드라이브의 완전히 새로운 경로(예: C:\\SubstanceOutput)를 새로 지정합니다.",
+    "Substance 3D Painter를 관리자 권한으로 실행한 후 다시 Export를 시도합니다."
+  ],
+  "check": [
+    "Export 버튼을 눌렀을 때 오류 메시지 없이 'Export successfully completed' 창이 나타나는지 확인합니다.",
+    "지정한 폴더에 최신 날짜와 시간으로 텍스처 파일들이 정상 생성되었는지 확인합니다."
+  ],
+  "prevent": [
+    "프로젝트 파일과 텍스처 출력 경로는 가급적 클라우드 동기화 폴더를 피하고 로컬 드라이브(C:, D:)를 사용합니다.",
+    "저장 경로와 파일 이름에는 영문 알파벳, 숫자, 언더바(_) 위주로 명명하는 습관을 들입니다."
+  ],
+  "keywords": [
+    "Substance Painter 텍스처 Export 오류",
+    "Painter Export failed path is invalid",
+    "Substance 3D 페인터 읽기 전용 오류",
+    "Painter 텍스처 저장 경로 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-04T07:26:53+00:00"
+}

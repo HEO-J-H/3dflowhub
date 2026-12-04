@@ -1,0 +1,39 @@
+{
+  "id": "nvidia-omniverse-kit-error-omni-hydra-failed-to-lo-a5329",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Kit: [Error] [omni.hydra] Failed to load texture because image file path is invalid or inaccessible",
+  "title": "Kit: [Error] [omni.hydra] Failed to load texture because image file path is inva",
+  "summary": "NVIDIA Omniverse에서 텍스처를 로드하는 동안 지정된 이미지 파일의 경로가 잘못되었거나 접근 권한이 없어 불러오지 못할 때 발생하는 오류입니다. USD 스테이지 내에 정의된 텍스처 에셋의 경로가 깨졌거나 파일이 누락되었음을 의미합니다.",
+  "causes": [
+    "USD 파일 내에 기록된 텍스처 이미지의 절대 경로 또는 상대 경로가 실제 파일 위치와 일치하지 않음",
+    "다른 컴퓨터나 네트워크 드라이브에서 프로젝트를 가져오는 과정에서 텍스처 파일이 누락됨",
+    "사용자 계정 권한 문제로 인해 해당 이미지 파일 경로에 읽기 접근이 불가능함",
+    "지원하지 않는 이미지 포맷이거나 파일 이름에 특수문자·공백이 포함되어 경로 인식이 실패함"
+  ],
+  "steps": [
+    "Stage 패널에서 오류를 발생시킨 USD Material 또는 Shader Primitive를 선택합니다.",
+    "Property 패널에서 텍스처 경로(예: diffuse:texture, file 등) 파라미터를 확인합니다.",
+    "입력된 이미지 파일 경로가 실제 디스크 상에 존재하는지 확인하고, 파일이 이동했다면 경로를 올바르게 수정합니다.",
+    "상대 경로를 사용하는 경우, USD 파일(.usda, .usdc)과 텍스처 폴더의 상대적 위치가 올바른지 확인합니다.",
+    "필요한 경우 텍스처 파일을 프로젝트 리소스 디렉토리로 복사한 뒤 경로를 재지정(Relink)합니다."
+  ],
+  "check": [
+    "Omniverse Viewport나 렌더러에서 텍스처가 누락된 오브젝트에 머티리얼과 이미지가 정상적으로 표시되는지 확인합니다.",
+    "Console 또는 Terminal 창에서 [omni.hydra] 관련 텍스처 로드 에러 메시지가 더 이상 출력되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "프로젝트를 공유하거나 아카이브할 때 텍스처를 포함하는 Relative Path(상대 경로) 구조를 유지하거나 Package 기능을 사용합니다.",
+    "텍스처 파일 이름에는 공백이나 특수문자 대신 영문, 숫자, 언더바(_)를 사용합니다."
+  ],
+  "keywords": [
+    "Omniverse 텍스처 오류",
+    "omni.hydra texture path",
+    "USD 텍스처 경로 누락",
+    "Omniverse Failed to load texture",
+    "USD Shader 이미지 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-04T07:27:00+00:00"
+}
