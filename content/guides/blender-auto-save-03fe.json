@@ -12,11 +12,10 @@
     "중요한 작업 도중 수동 저장(Ctrl+S)을 깜빡하는 실수를 방지하고 싶을 때"
   ],
   "steps": [
-    "Blender를 실행하고 상단 메뉴에서 Edit → Preferences 를 엽니다.",
-    "Preferences 창 왼쪽에서 Save & Load 탭을 선택합니다.",
+    "Blender를 실행하고 상단 메뉴에서 Edit → Preferences...를 엽니다.",
+    "Preferences 창 왼쪽 사이드바에서 Save & Load 탭을 선택합니다.",
     "Auto Save 항목에 체크하여 기능을 활성화합니다.",
-    "Timer (Minutes) 옵션에서 자동 저장 간격을 분 단위로 설정합니다.",
-    "필요에 따라 Save Versions 값을 조절하여 백업 파일(.blend1, .blend2 등) 개수를 지정합니다."
+    "Timer (Minutes) 옵션에서 자동 저장 간격을 분 단위로 설정합니다."
   ],
   "params": [
     {
@@ -49,23 +48,31 @@
       "title": "크래시 발생 후 최근 작업 복구하기",
       "steps": [
         "Blender를 다시 실행합니다.",
-        "상단 메뉴에서 File → Recover → Auto Save 를 선택합니다.",
-        "임시 디렉토리에서 가장 최근에 저장된 백업 파일을 선택하여 불러옵니다."
+        "상단 메뉴에서 File → Recover → Auto Save...를 선택합니다.",
+        "열리는 파일 브라우저에서 가장 최근에 생성된 임시 백업 파일을 선택하여 불러옵니다."
       ]
     },
     {
-      "title": "다중 버전 백업 파일 관리하기",
+      "title": "다중 버전 백업 파일(.blend1 등) 관리하기",
       "steps": [
-        "Preferences의 Save & Load 탭에서 Save Versions 값을 3으로 설정합니다.",
-        "작업을 진행하며 수동으로 여러 번 저장(Ctrl+S)합니다.",
-        "프로젝트 폴더에서 .blend, .blend1, .blend2, .blend3 확장자의 백업 파일들이 생성된 것을 확인합니다."
+        "Preferences의 Save & Load 탭에서 Save Versions 값을 원하는 개수(예: 3)로 설정합니다.",
+        "작업을 진행하며 수동으로 저장(Ctrl+S)을 반복합니다.",
+        "프로젝트 폴더에서 원본 파일 외에 .blend1, .blend2 같은 확장자의 백업 파일이 생성된 것을 확인합니다."
+      ]
+    },
+    {
+      "title": "임시 디렉토리 경로 확인 및 정리하기",
+      "steps": [
+        "Preferences의 File Paths 탭을 엽니다.",
+        "Data 항목의 Temporary 디렉토리 경로를 확인합니다.",
+        "운영체제의 해당 폴더로 이동하여 필요 없어진 오래된 임시 백업 파일들을 정리합니다."
       ]
     }
   ],
   "mistakes": [
-    "자동 저장을 과도하게 짧은 시간(예: 1분)으로 설정함 → 대용량 파일에서 잦은 디스크 쓰기로 인한 일시적 끊김 현상 발생 → Timer (Minutes)를 10~15분 정도로 적절히 조절합니다.",
-    "백업 파일의 저장 위치를 모름 → 크래시 후 파일을 찾지 못함 → File → Recover → Auto Save 경로를 통해 Temporary Directory에 있는 백업본을 확인합니다.",
-    "수정된 이미지를 수동으로 저장하지 않음 → 텍스처 변경 사항 손실 → Save Modified Images 옵션을 Always Save로 설정하거나 종료 전 수동으로 이미지를 저장합니다."
+    "자동 저장 간격을 너무 짧게(예: 1분) 설정함 → 대용량 파일 작업 시 잦은 디스크 쓰기로 끊김 현상 발생 → Timer (Minutes)를 10~15분 정도로 적절히 설정합니다.",
+    "크래시 직후 원본 파일만 열어보고 데이터가 날아갔다고 오해함 → File → Recover → Auto Save 경로를 통해 임시 저장된 백업본을 확인합니다.",
+    "수정된 외부 이미지가 함께 저장되지 않음 → Save Modified Images 옵션이 꺼져 있거나 이미지를 수동 저장하지 않음 → 외부 텍스처는 별도로 저장(Save)하거나 관련 옵션을 확인합니다."
   ],
   "related": [
     "Recover Auto Save",
@@ -109,5 +116,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 Blender 설정 항목과 메뉴 경로를 정확히 반영하고 한국어 3D 실무 용어로 매끄럽게 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-04T01:25:23.802027+00:00",
+  "improve_note": "steps를 4단계로 간소화하고 정확한 메뉴 경로(Preferences..., Auto Save...)를 반영했으며, examples를 정확히 3개로 맞추고 mistakes의 가독성을 교정함."
 }
