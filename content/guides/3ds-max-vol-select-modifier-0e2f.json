@@ -5,18 +5,17 @@
   "group": "모디파이어",
   "name": "Vol. Select modifier",
   "title": "Vol. Select — 영역으로 부분 선택",
-  "summary": "Vol. Select(Volume Selection) 모디파이어는 3차원 공간의 영역(구, 상자 등)을 이용해 오브젝트의 버텍스나 페이스를 직관적으로 선택하는 기능입니다. 마치 돋보기로 특정 부위를 비추듯 복잡한 모델링의 일부를 쉽게 골라낼 수 있습니다.",
+  "summary": "Vol. Select Modifier는 3차원 공간의 영역을 이용해 오브젝트의 버텍스나 페이스를 선택하는 기능입니다. 복잡한 모델링의 특정 부위에만 변형을 주거나 영향력 범위를 지정할 때 씁니다.",
   "when": [
-    "캐릭터나 복잡한 오브젝트의 특정 부위에만 부드럽게 디포메이션(Deformation)을 주고 싶을 때",
-    "Particle이나 메시 스무스 등이 적용될 영역을 볼륨(Volume) 형태로 제한하고 싶을 때",
-    "웨이트 페인팅(Weight Painting) 작업을 하기 전, 대략적인 영향력 범위를 빠르게 지정하고 싶을 때"
+    "캐릭터나 복잡한 오브젝트의 특정 부위에만 부드럽게 변형을 주고 싶을 때",
+    "Particle이나 특정 효과가 적용될 영역을 볼륨 형태로 제한하고 싶을 때",
+    "웨이트 페인팅 작업을 하기 전 영향력 범위를 빠르게 지정하고 싶을 때"
   ],
   "steps": [
-    "Command Panel에서 Modify 탭으로 이동합니다.",
-    "Modifier List에서 Vol. Select를 선택하여 적용합니다.",
-    "Parameters 밖의 Select By에서 Vertex 또는 Face 중 원하는 선택 단위를 고릅니다.",
-    "Volume 설정을 Box, Sphere, Mesh 중 원하는 모양으로 변경합니다.",
-    "Gizmo 서브오브젝트를 활성화(5 키 또는 Gizmo 아이콘 클릭)한 뒤 Move, Rotate, Scale 도구로 선택 영역의 위치와 크기를 조절합니다."
+    "Modify 패널에서 Modifier List를 열어 Vol. Select를 적용한다.",
+    "Parameters 패널의 Select By에서 Vertex 또는 Face 중 선택 단위를 고른다.",
+    "Volume 옵션에서 Box, Sphere, Cylinder 중 원하는 형태를 지정한다.",
+    "Gizmo 서브오브젝트를 활성화하고 이동, 회전, 크기 조절 도구로 영역을 맞춘다."
   ],
   "params": [
     {
@@ -46,27 +45,37 @@
   ],
   "examples": [
     {
-      "title": "실린더 형태 파이프의 중간 부분만 부풀리기",
+      "title": "파이프 중간 부위 부풀리기",
       "steps": [
-        "세그먼트가 충분히 많은 Cylinder를 생성합니다.",
-        "Vol. Select 모디파이어를 적용하고 Volume을 Cylinder로 설정합니다.",
-        "Gizmo를 이동해 파이프의 원하는 중간 부위에 영역을 맞춥니다.",
-        "Soft Selection을 켜서 부드러운 감쇄를 준 뒤 Spherify나 Bend 모디파이어를 추가로 스택에 쌓습니다."
+        "세그먼트가 충분한 실린더를 생성한다.",
+        "Vol. Select를 적용하고 Volume을 Cylinder로 설정한다.",
+        "Gizmo를 이동해 파이프 중간 부위에 영역을 맞춘다.",
+        "Soft Selection을 켠 뒤 Bend Modifier를 추가한다."
       ]
     },
     {
-      "title": "지형(Plane)의 특정 구역만 높이기",
+      "title": "지형의 특정 구역 높이기",
       "steps": [
-        "세그먼트가 촘촘한 Plane을 생성합니다.",
-        "Vol. Select 모디파이어를 Vertex 모드로 적용하고 Sphere 볼륨을 선택합니다.",
-        "Gizmo를 위로 올려 지형 일부에만 영향력을 줍니다.",
-        "Displace 또는 Edit Poly(Soft Selection 활용)를 연계해 해당 부위만 위로 올립니다."
+        "세그먼트가 촘촘한 플레인을 생성한다.",
+        "Vol. Select를 Vertex 모드로 적용하고 Sphere 볼륨을 선택한다.",
+        "Gizmo를 이동해 지형 일부에 영역을 둔다.",
+        "Displace Modifier를 연계해 해당 부위만 올린다."
+      ]
+    },
+    {
+      "title": "캐릭터 어깨 부위 웨이트 잡기",
+      "steps": [
+        "캐릭터 메시를 선택하고 Vol. Select를 적용한다.",
+        "Volume을 Sphere로 설정하고 어깨 위치에 놓는다.",
+        "Soft Selection을 활성화해 감쇄 값을 조절한다.",
+        "Skin Modifier와 연계해 웨이트 흐름을 잡는다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트의 세그먼트(Segments)가 너무 부족한 경우 → 선택 영역이 각지게 잡히므로 세그먼트를 충분히 늘린 뒤 적용합니다.",
-    "Vol. Select 뒤에 모디파이어를 쌓았는데 효과가 안 나타나는 경우 → Select By가 Face 또는 Vertex로 정확히 지정되었는지, Stack 순서가 올바른지 확인합니다."
+    "오브젝트의 세그먼트가 부족한 경우 → 선택 영역이 각지게 잡히므로 세그먼트를 늘린 뒤 적용한다.",
+    "Vol. Select 뒤에 Modifier를 쌓았는데 효과가 없는 경우 → Select By 설정과 스택 순서를 확인한다.",
+    "Gizmo가 보이지 않거나 조작되지 않는 경우 → 서브오브젝트 레벨에서 Gizmo가 활성화되었는지 확인한다."
   ],
   "related": [
     "Soft Selection",
@@ -96,5 +105,7 @@
     "Vol",
     "Select"
   ],
-  "at": "2026-10-30T00:15:06.940981+00:00"
+  "at": "2026-10-30T00:15:06.940981+00:00",
+  "improved_at": "2026-12-05T18:02:28.086340+00:00",
+  "improve_note": "검색용 summary 분량을 90~150자로 맞추고, 단계와 예시를 구체적인 서술형 문장으로 정돈함."
 }

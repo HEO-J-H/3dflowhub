@@ -5,18 +5,17 @@
   "group": "모델링",
   "name": "Smooth Vertices",
   "title": "Smooth Vertices — 점 고르게",
-  "summary": "Smooth Vertices는 선택한 버텍스의 위치를 주변 버텍스의 평균 위치로 부드럽게 정렬하여 거친 면을 정리하는 기능입니다. 찰흙 표면을 살짝 문질러 다듬는 것처럼 지오메트리를 매끄럽게 만듭니다.",
+  "summary": "Blender Smooth Vertices 기능은 선택한 Vertex 위치를 주변 평균값으로 정렬해 거친 면을 정리합니다. Retopology 후 울퉁불퉁한 표면을 매끄럽게 다듬을 때 씁니다.",
   "when": [
-    "스컬프팅이나 리토폴로지 작업 후 울퉁불퉁해진 버텍스 흐름을 정리할 때",
-    "하드 표면 모델링에서 불필요하게 꺾인 모서리나 면을 부드럽게 완화할 때",
-    "외부에서 가져온 메시(Mesh)의 깨진 버텍스 위치를 일괄 정리할 때"
+    "스컬프팅이나 Retopology 작업 후 불규칙해진 Vertex 흐름을 정리할 때",
+    "하드 표면 모델링에서 꺾인 모서리와 면을 부드럽게 완화할 때",
+    "외부 메시의 깨진 Vertex 위치를 고르게 정돈할 때"
   ],
   "steps": [
-    "Tab 키를 눌러 Edit Mode로 진입합니다.",
-    "Vertex Select 모드(숫자 1 키)로 전환합니다.",
-    "부드럽게 다듬고 싶은 버텍스들을 선택합니다.",
-    "상단 메뉴에서 Mesh → Vertices → Smooth Vertices를 클릭하거나 우클릭 메뉴에서 선택합니다.",
-    "하단(또는 F9)에 나타나는 Adjust Last Operation 패널에서 수치를 조정합니다."
+    "Tab 키를 눌러 Edit Mode로 전환합니다.",
+    "Vertex Select 모드에서 다듬고 싶은 Vertex를 선택합니다.",
+    "상단 메뉴의 Mesh → Vertices → Smooth Vertices를 클릭합니다.",
+    "F9 키를 눌러 나타나는 Adjust Last Operation 패널에서 Factor와 Iterations 수치를 조정합니다."
   ],
   "params": [
     {
@@ -34,25 +33,33 @@
   ],
   "examples": [
     {
-      "title": "울퉁불퉁한 리토폴로지 표면 정리",
+      "title": "Retopology 표면 정리",
       "steps": [
-        "리토폴로지가 끝난 메시의 정렬이 불규칙한 부분만 선택합니다.",
+        "정렬이 불규칙한 메시 영역을 선택합니다.",
         "Smooth Vertices를 실행합니다.",
-        "Factor 값을 낮게 주고 Iterations를 2~3회 반복하여 자연스럽게 연결합니다."
+        "Factor를 낮게 설정하고 Iterations를 2~3회 반복합니다."
       ]
     },
     {
-      "title": "유기적 형태의 곡선부 다듬기",
+      "title": "곡선부 형태 다듬기",
       "steps": [
-        "캐릭터나 생물의 관절 주변 버텍스를 선택합니다.",
-        "Smooth Vertices를 실행해 찌그러진 라인을 둥글게 폅니다."
+        "캐릭터 관절 주변의 Vertex를 선택합니다.",
+        "Smooth Vertices를 실행해 찌그러진 라인을 폅니다."
+      ]
+    },
+    {
+      "title": "축 제한 스무딩",
+      "steps": [
+        "특정 방향으로만 정렬이 필요한 Vertex를 선택합니다.",
+        "Smooth Vertices를 실행합니다.",
+        "패널에서 특정 축을 해제해 변형을 막습니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 모드에서 실행함 → 반드시 Tab 키를 눌러 Edit Mode에서 버텍스를 선택한 후 실행해야 합니다.",
-    "스케일이 적용되지 않아 한쪽으로 찌그러짐 → Object Mode에서 Ctrl+A를 눌러 Apply Scale을 먼저 실행한 뒤 스무딩을 적용하세요.",
-    "전체 버텍스에 과도하게 적용해 형태가 무너짐 → Factor 값을 낮게 시작하고 필요한 부분만 선택(Vertex Group 활용)하여 적용하세요."
+    "Object Mode에서 실행함 → 반드시 Tab 키를 눌러 Edit Mode에서 Vertex를 선택한 후 실행한다.",
+    "스케일 값 미적용으로 찌그러짐 → Object Mode에서 Ctrl+A를 눌러 Apply Scale을 실행한 뒤 스무딩을 적용한다.",
+    "전체 Vertex에 과도하게 적용해 형태가 무너짐 → Factor 값을 낮게 시작하고 필요한 부분만 선택해 적용한다."
   ],
   "related": [
     "Subdivision Surface",
@@ -82,5 +89,7 @@
     "Vertices",
     "Smooth Vertices"
   ],
-  "at": "2026-10-30T00:27:25.220987+00:00"
+  "at": "2026-10-30T00:27:25.220987+00:00",
+  "improved_at": "2026-12-05T18:02:39.382690+00:00",
+  "improve_note": "메뉴 경로를 정확히 맞추고 불필요한 번역투 표현을 자연스러운 한국어 구문으로 고쳤습니다."
 }

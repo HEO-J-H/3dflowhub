@@ -5,18 +5,18 @@
   "group": "OpenUSD",
   "name": "UsdLux lights",
   "title": "UsdLux — USD 조명",
-  "summary": "NVIDIA Omniverse의 UsdLux는 OpenUSD 표준을 기반으로 정밀한 물리적 조명을 설정하는 시스템입니다. 다양한 광원 타입을 조합하여 실사 같은 라이팅 환경을 구축합니다.",
+  "summary": "NVIDIA Omniverse에서 OpenUSD 표준 기반의 정밀한 물리적 조명을 설정하는 UsdLux 기능입니다. 다양한 광원 타입을 조합해 실사 같은 라이팅 환경을 구축할 때 씁니다.",
   "when": [
     "USD 기반의 3D Pipeline 일관된 라이팅 환경을 구축할 때",
-    "Area Light, Dome Light 등 다양한 형태의 물리적 광원을 배치할 때",
-    "Omniverse Create나 Viewport에서 실시간으로 라이팅과 렌더링 품질을 확인할 때"
+    "Area Light와 Dome Light 등 다양한 형태의 물리적 광원을 배치할 때",
+    "Omniverse Viewport에서 실시간으로 라이팅과 렌더링 품질을 확인할 때"
   ],
   "steps": [
     "Omniverse 앱을 실행하고 Stage 패널을 엽니다.",
-    "Viewport 상단의 Create 메뉴 또는 Stage 패널 우클릭을 누릅니다.",
-    "Light 항목에서 원하는 UsdLux 광원(예: DistantLight, DomeLight, RectLight)을 선택합니다.",
-    "Property 패널에서 Intensity, Exposure, Color 등의 파라미터를 조정합니다.",
-    "Transform 툴(W, E, R)을 사용하여 씬 내에서 광원의 위치와 방향을 정렬합니다."
+    "Stage 패널 빈 곳을 우클릭하거나 상단 메뉴에서 Create를 누릅니다.",
+    "Light 항목에서 DistantLight, DomeLight, RectLight 같은 원하는 UsdLux 광원을 선택합니다.",
+    "Property 패널에서 Intensity, Exposure, Color 파라미터를 조정합니다.",
+    "이동 및 회전 Hotkey를 사용하여 씬 내에서 광원의 위치와 방향을 정렬합니다."
   ],
   "params": [
     {
@@ -42,25 +42,34 @@
   ],
   "examples": [
     {
-      "title": "실내 스튜디오 3점 라이팅 설정",
+      "title": "실내 Studio 3점 라이팅 설정",
       "steps": [
-        "Create -> Light -> RectLight 경로로 주 광원(Key Light)을 생성합니다.",
-        "두 번째 RectLight를 생성하여 반대편에 배치하고 Intensity를 낮춰 보조 광원(Fill Light)으로 활용합니다.",
-        "DistantLight를 추가하고 각도를 조절하여 은은한 림 라이트(Rim Light)를 더합니다."
+        "Create 메뉴에서 Light, RectLight 순으로 골라 주 광원을 생성합니다.",
+        "두 번째 RectLight를 생성해 반대편에 배치하고 Intensity를 낮춰 보조 광원으로 활용합니다.",
+        "DistantLight를 추가하고 각도를 조절해 림 Light를 더합니다."
       ]
     },
     {
-      "title": "HDRI 환경 광원(Dome Light) 적용",
+      "title": "HDRI 환경 광원 적용",
       "steps": [
-        "Create -> Light -> DomeLight를 선택하여 씬 전체를 감싸는 돔 라이트를 생성합니다.",
-        "Property 패널의 Texture 파일 경로에서 HDR 이미지를 불러옵니다.",
+        "Create 메뉴의 Light 항목에서 DomeLight를 선택해 돔 Light를 생성합니다.",
+        "Property 패널의 텍스처 경로에서 HDR 이미지를 불러옵니다.",
         "Rotate 파라미터를 조절해 배경 환경과 반사 맵의 방향을 맞춥니다."
+      ]
+    },
+    {
+      "title": "스포트라이트 초점 맞추기",
+      "steps": [
+        "Create 메뉴에서 SpotLight를 선택해 광원을 배치합니다.",
+        "Property 패널의 Shaping 항목에서 Cone Angle과 Cone Softness를 조절합니다.",
+        "광원의 회전 값을 조절해 피사체에 빛을 집중시킵니다."
       ]
     }
   ],
   "mistakes": [
-    "빛이 너무 어둡거나 안 보임 → Intensity나 Exposure 값이 너무 낮게 설정되었는지 확인하고 단위를 높입니다.",
-    "HDRI 반사가 왜곡됨 → Dome Light의 투영 방식(Texture Format) 설정이 올바른지 확인합니다."
+    "빛이 너무 어둡거나 안 보임 → Intensity나 Exposure 값이 너무 낮게 설정되었는지 확인하고 값을 높입니다.",
+    "HDRI 반사가 왜곡됨 → Dome Light의 텍스처 포맷 설정이 올바른지 확인합니다.",
+    "그림자가 너무 거칠게 나옴 → Light 속성에서 Ray Tracing 관련 샘플링이나 섀도우 파라미터를 조정합니다."
   ],
   "related": [
     "OpenUSD",
@@ -91,5 +100,7 @@
     "Light",
     "UsdLux"
   ],
-  "at": "2026-10-30T00:27:17.213800+00:00"
+  "at": "2026-10-30T00:27:17.213800+00:00",
+  "improved_at": "2026-12-05T18:02:33.311330+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps 경로를 실제 옴니버스 UI에 맞게 정돈했으며, examples 3개와 mistakes 3개로 구성했습니다."
 }
