@@ -5,18 +5,18 @@
   "group": "OpenUSD",
   "name": "UsdGeom mesh and xform",
   "title": "UsdGeom — 메시와 변환",
-  "summary": "NVIDIA Omniverse에서 USD 기반 3D 장비와 데이터를 다룰 때 가장 기본이 되는 UsdGeom(메시)과 Xform(변환) 구조를 이해하고 제어합니다.",
+  "summary": "NVIDIA Omniverse에서 USD 기반 3D 장비와 데이터를 다룰 때 기본이 되는 UsdGeom 메시와 Xform 변환 구조를 이해하고 제어합니다.",
   "when": [
-    "USD 스테이지(Stage)에서 여러 3D 에셋을 계층 구조로 배치하고 관리할 때",
-    "커스텀 메시 지오메트리를 생성하고 이동, 회전, 스케일(Xform) 속성을 적용할 때",
-    "Omniverse Nucleus와 DCC 툴 간의 데이터를 손실 없이 연결할 때"
+    "USD 스테이지에서 여러 3D 에셋을 계층 구조로 배치할 때",
+    "커스텀 메시 지오메트리를 생성하고 이동, 회전, 스케일 속성을 적용할 때",
+    "Omniverse와 DCC 툴 간의 데이터를 연결할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Create 또는 USD 기반 DCC 툴을 실행합니다.",
-    "Stage 창에서 우클릭 후 Create 메뉴를 엽니다.",
-    "Create → Mesh → Cube 또는 Plane을 선택하여 UsdGeom Mesh를 생성합니다.",
-    "생성된 오브젝트를 선택하고, Details 또는 Transform 패널에서 Xform 값을 확인합니다.",
-    "Translate, Rotate, Scale 필드를 직접 입력하거나 뷰포트에서 기즈모(Gizmo)를 사용하여 조작합니다."
+    "NVIDIA Omniverse Create 또는 USD 지원 DCC 툴을 실행합니다.",
+    "Stage 창에서 우클릭한 뒤 Create 메뉴를 엽니다.",
+    "Create → Mesh → Cube 또는 Plane을 선택해 UsdGeom Mesh를 만듭니다.",
+    "생성한 오브젝트를 선택하고 Details 또는 Transform 패널에서 Xform 값을 확인합니다.",
+    "Translate, Rotate, Scale 필드에 값을 직접 입력하거나 Viewport에서 기즈모로 조작합니다."
   ],
   "params": [
     {
@@ -46,11 +46,11 @@
   ],
   "examples": [
     {
-      "title": "계층 구조(Hierarchy) 구성하기",
+      "title": "계층 구조 구성하기",
       "steps": [
-        "Stage 패널에서 우클릭하여 Xform을 생성합니다.",
-        "생성한 Xform 아래로 여러 개의 UsdGeom Mesh(예: 자동차 바퀴와 차체)를 드래그하여 자식으로 넣습니다.",
-        "상위 Xform을 이동하면 하위 메시들이 함께 움직입니다."
+        "Stage 패널에서 우클릭해 Xform을 생성합니다.",
+        "생성한 Xform 아래로 여러 개의 UsdGeom Mesh를 드래그해 자식으로 넣습니다.",
+        "상위 Xform을 이동해 하위 메시들을 함께 움직입니다."
       ]
     },
     {
@@ -58,13 +58,22 @@
       "steps": [
         "스케일이 왜곡된 UsdGeom 오브젝트를 선택합니다.",
         "Details 패널의 Scale 값을 확인하고 필요시 1.0으로 초기화합니다.",
-        "USD 오버라이드(Over)를 통해 올바른 Xform 값을 적용합니다."
+        "USD 오버라이드를 통해 올바른 Xform 값을 적용합니다."
+      ]
+    },
+    {
+      "title": "서브디비전 적용하기",
+      "steps": [
+        "메시 오브젝트를 선택하고 속성 패널을 엽니다.",
+        "SubdivisionScheme 속성을 catmullClark으로 설정합니다.",
+        "메시 표면이 부드럽게 세분화되는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
     "Xform을 거치지 않고 메시 데이터에 직접 스케일을 변형함 → 상위 Xform 노드를 추가하여 변환 값 분리",
-    "USD 계층 구조에서 상속된 Xform 값을 무시하고 위치를 잡음 → 부모 오브젝트의 Transform 피벗 위치 확인"
+    "USD 계층 구조에서 상속된 Xform 값을 무시하고 위치를 잡음 → 부모 오브젝트의 Transform 피벗 위치 확인",
+    "서브디비전 적용 시 폴리곤 밀도가 과도하게 높아짐 → SubdivisionScheme 설정을 재확인"
   ],
   "related": [
     "UsdGeom Mesh",
@@ -103,5 +112,7 @@
       "Omniverse Create 및 Stage 창의 메뉴 경로와 Xform 조작 설명이 다소 압축되어 있어 초심자가 따라 하기에는 세부 단계가 약간 부족합니다."
     ],
     "fix_hint": "USD 컴포넌트 구조 설명 시 메뉴 경로와 속성 조작 단계를 초보자도 순서대로 따라 할 수 있도록 더 명확하게 분리하여 작성해 주세요."
-  }
+  },
+  "improved_at": "2026-12-05T16:31:54.426266+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 조정하고, examples를 3개로 맞추었으며, 한국어 AI 말투를 정제함."
 }

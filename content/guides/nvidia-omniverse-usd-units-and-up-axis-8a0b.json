@@ -5,19 +5,19 @@
   "group": "OpenUSD",
   "name": "USD units and up axis",
   "title": "단위·위쪽 축 맞추기 (cm·m, Y·Z up)",
-  "summary": "NVIDIA Omniverse에서 USD 파일 간 크기 단위와 상단 축(Up Axis)을 통일하여, 서로 다른 DCC 툴 간의 에셋 Import 시 발생하는 스케일 왜곡과 방향 오류를 방지합니다.",
+  "summary": "NVIDIA Omniverse의 Stage 세팅에서 USD 파일의 크기 단위와 상단 축을 설정하는 기능입니다. 서로 다른 DCC 툴 에셋을 가져올 때 스케일 왜곡이나 방향 오류를 방지합니다.",
   "when": [
     "Blender, 3ds Max, Maya 등 각기 다른 툴의 에셋을 Omniverse Scene에 모을 때",
     "USD 파일이 잘못된 회전 방향이나 크기로 불러와질 때",
     "다른 아티스트와 USD 파이프라인을 공유하기 전 표준 단위를 맞출 때"
   ],
   "steps": [
-    "NVIDIA Omniverse에서 USD 파일을 불러오거나 에디터를 엽니다.",
-    "상단 메뉴에서 Edit → Preferences 를 선택합니다.",
+    "NVIDIA Omniverse 앱에서 프로젝트 파일을 엽니다.",
+    "Edit 패널에서 Preferences를 선택합니다.",
     "좌측 메뉴에서 Stage 항목을 클릭합니다.",
-    "Stage 세팅 패널에서 Meters Per Unit 항목을 원하는 물리적 단위(예: 0.01 = 센티미터)로 설정합니다.",
-    "Up Axis 항목에서 Z 또는 Y 중 사용할 상단 축을 선택합니다.",
-    "설정을 저장하고 뷰포트에서 에셋의 방향과 크기가 올바르게 정렬되었는지 확인합니다."
+    "Stage 세팅 패널에서 Meters Per Unit 값을 센티미터 기준 0.01로 입력합니다.",
+    "Up Axis 항목에서 Z 또는 Y 중 프로젝트 표준 축을 선택합니다.",
+    "Viewport에서 에셋의 크기와 방향이 바르게 정렬되었는지 확인합니다."
   ],
   "params": [
     {
@@ -33,21 +33,29 @@
     {
       "title": "Blender에서 만든 Z-up 에셋을 Y-up 기준 프로젝트로 가져오기",
       "steps": [
-        "Stage 세팅에서 Up Axis를 Y로 변경합니다.",
-        "임포트할 USD 에셋의 방향이 올바르게 90도 회전되는지 확인합니다."
+        "Stage 세팅에서 Up Axis를 Y로 지정한다.",
+        "임포트한 USD 에셋의 방향이 바르게 회전되는지 확인한다."
       ]
     },
     {
-      "title": "센티미터(cm) 단위를 미터(m) 단위 씬에 맞추기",
+      "title": "센티미터 단위를 미터 단위 씬에 맞추기",
       "steps": [
-        "Meters Per Unit 값을 0.01로 설정합니다.",
-        "에셋 크기가 실제 물리적 크기와 일치하는지 확인합니다."
+        "Meters Per Unit 값을 0.01로 설정한다.",
+        "에셋 크기가 실제 물리적 크기와 일치하는지 확인한다."
+      ]
+    },
+    {
+      "title": "다양한 DCC 툴의 에셋 크기 통일하기",
+      "steps": [
+        "프로젝트 전용 Stage 설정 화면을 연다.",
+        "Meters Per Unit 값을 팀 표준 단위로 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "서로 다른 Up Axis(예: Z-up과 Y-up) 혼용 → 에셋이 옆으로 누워서 불러와짐: Stage Settings에서 Up Axis를 프로젝트 표준에 맞게 일치시킵니다.",
-    "단위(Meters Per Unit) 미설정으로 인한 거대한 오브젝트 생성 → 오브젝트가 카메라 뷰에서 사라짐: 원본 툴과 Omniverse Stage의 단위를 확인하고 값을 통일합니다."
+    "서로 다른 Up Axis 혼용으로 에셋이 옆으로 눕는 현상 → Stage Settings에서 Up Axis를 프로젝트 표준에 맞춘다.",
+    "단위 미설정으로 오브젝트가 거대해져 카메라에서 사라지는 현상 → 원본 툴과 Omniverse Stage 단위를 확인해 값을 통일한다.",
+    "Import 시 스케일 왜곡 발생 → Meters Per Unit 값을 소수점 단위까지 정확히 입력한다."
   ],
   "related": [
     "USD",
@@ -80,5 +88,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "오픈USD 파이프라인의 핵심 설정 경로와 축 변환 원리를 명확하게 유지하여 실무 가이드의 완성도를 높입니다."
-  }
+  },
+  "improved_at": "2026-12-05T16:31:52.147491+00:00",
+  "improve_note": "summary 글자 수를 검색 최적화 기준에 맞추고, steps와 examples의 문체를 자연스러운 한국어로 정돈함"
 }

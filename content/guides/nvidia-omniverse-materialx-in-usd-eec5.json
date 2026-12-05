@@ -5,19 +5,19 @@
   "group": "OpenUSD",
   "name": "MaterialX in USD",
   "title": "MaterialX — USD 재질 표준",
-  "summary": "MaterialX는 DCC 툴과 게임 엔진, USD 환경에서 재질과 Shader를 완벽하게 호환하기 위한 오픈 표준 머티리얼 포맷입니다. NVIDIA Omniverse에서 USD 파일과 함께 사용하여 플랫폼 간 일관된 룩개발을 제공합니다.",
+  "summary": "NVIDIA Omniverse와 USD 환경에서 재질과 Shader를 호환하기 위한 MaterialX 오픈 표준 포맷 기능이다. 여러 DCC 툴에서 제작한 머티리얼을 손실 없이 공유하고 플랫폼 간 일관된 룩개발을 할 때 쓴다.",
   "when": [
-    "Blender, Maya, Houdini 등 여러 툴에서 제작한 Shader를 NVIDIA Omniverse로 가져와 동일한 품질로 렌더링할 때",
-    "USD 기반의 Pipeline 협업하며 아티스트 간 재질 데이터를 손실 없이 공유해야 할 때",
+    "Blender, Maya, Houdini에서 제작한 Shader를 NVIDIA Omniverse로 가져와 동일한 품질로 렌더링할 때",
+    "USD 기반 Pipeline 협업하며 아티스트 간 재질 데이터를 손실 없이 공유해야 할 때",
     "실시간 렌더러와 패스 트레이서 모두에서 호환되는 표준화된 표면 Shader를 구축할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Create 또는 USD 기반의 DCC 툴(예: Maya, Houdini)을 엽니다.",
-    "Stage 패널 또는 Material Graph에서 새로운 MaterialX Shader 네트워크를 생성합니다.",
+    "NVIDIA Omniverse Create 또는 USD 지원 DCC 툴을 엽니다.",
+    "Stage 패널에서 Material Graph를 열고 새로운 MaterialX Shader 네트워크를 만듭니다.",
     "Standard Surface 또는 UsdPreviewSurface 노드를 배치하여 기본 재질 속성을 설정합니다.",
-    "Base Color, Roughness, Normal 등의 텍스처 맵을 각 입력 소켓에 연결합니다.",
-    "USD 파일로 내보내기(Export)를 진행할 때 MaterialX 포맷(.mtlx)으로 재질 데이터를 저장합니다.",
-    "Omniverse Viewport에서 결과물을 확인하고 패스 트레이싱 품질을 검토합니다."
+    "Base Color와 Roughness 텍스처 맵을 각 입력 소켓에 연결합니다.",
+    "USD 파일로 Export를 진행할 때 .mtlx 포맷으로 재질 데이터를 저장합니다.",
+    "Omniverse Viewport에서 결과물을 확인하고 패스 Tracing 품질을 검토합니다."
   ],
   "params": [
     {
@@ -50,7 +50,7 @@
       "title": "금속 패널 재질 설정",
       "steps": [
         "Standard Surface 노드를 생성하고 Metallic 값을 1.0으로 설정합니다.",
-        "브러시드 메탈(Brushed Metal) 노멀 맵을 Normal 입력에 연결합니다.",
+        "브러시드 메탈 노멀 맵을 Normal 입력에 연결합니다.",
         "Roughness를 조절하여 표면의 반사 광택을 거칠게 만듭니다."
       ]
     },
@@ -59,13 +59,22 @@
       "steps": [
         "Transmission 노드를 활성화하여 유리의 투명도를 높입니다.",
         "IOR 값을 유리 표준 수치인 1.5로 입력합니다.",
-        "Omniverse에서 패스 트레이싱을 켜고 빛의 굴절과 그림자를 확인합니다."
+        "Omniverse에서 패스 Tracing을 켜고 빛의 굴절과 그림자를 확인합니다."
+      ]
+    },
+    {
+      "title": "가죽 질감 머티리얼 구성",
+      "steps": [
+        "Standard Surface 노드에 가죽 Base 컬러 맵을 연결합니다.",
+        "Bump 노드를 추가하고 가죽 노멀 맵을 연결하여 미세한 요철을 표현합니다.",
+        "Roughness 맵을 연결하여 빛 반사의 퍼짐을 조절합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처 경로가 상대 경로가 아닌 로컬 절대 경로로 지정됨 → USD 파일과 텍스처를 같은 프로젝트 폴더 내 relative path로 정리",
-    "지원하지 않는 커스텀 Shader 노드 사용 → Standard Surface 및 UsdPreviewSurface 등 표준 노드 세트만 활용"
+    "텍스처 경로가 상대 경로가 아닌 로컬 절대 경로로 지정됨 → USD 파일과 텍스처를 같은 프로젝트 폴더 내 상대 경로로 정리합니다.",
+    "지원하지 않는 커스텀 Shader 노드 사용 → Standard Surface 및 UsdPreviewSurface 표준 노드 세트만 활용합니다.",
+    "텍스트 컬러 색공간 설정 오류 → Base Color 텍스처의 색공간을 sRGB로 올바르게 지정합니다."
   ],
   "related": [
     "USD",
@@ -96,5 +105,7 @@
     "Houdini",
     "Stage"
   ],
-  "at": "2026-10-30T00:15:02.380532+00:00"
+  "at": "2026-10-30T00:15:02.380532+00:00",
+  "improved_at": "2026-12-05T16:32:00.408481+00:00",
+  "improve_note": "요약문을 검색 최적화 기준에 맞추고, examples를 3개로 늘렸으며, 실수를 구체적인 해결 방식으로 다듬음."
 }

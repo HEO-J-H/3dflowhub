@@ -5,18 +5,18 @@
   "group": "OpenUSD",
   "name": "UsdShade materials",
   "title": "UsdShade — USD 재질 구조",
-  "summary": "NVIDIA Omniverse의 UsdShade는 USD 표준을 기반으로 서로 다른 3D 애플리케이션 간에 머티리얼과 Shader 네트워크를 손실 없이 공유하고 관리하는 표준 머티리얼 시스템입니다.",
+  "summary": "NVIDIA Omniverse의 UsdShade는 여러 3D 툴 사이에서 USD 표준 기반 머티리얼과 Shader 네트워크를 손실 없이 공유하고 관리하는 기능이다. 표준화된 외형을 유지하며 협업할 때 쓴다.",
   "when": [
     "Autodesk Maya, 3ds Max, Blender, Unreal Engine 등 여러 툴에서 동일한 머티리얼을 일관되게 사용하고 싶을 때",
-    "OpenUSD Pipeline 실시간 레이트레이싱과 패스레이싱을 위한 표준 Shader 네트워크를 구성할 때",
+    "실시간 레이트레이싱과 패스레이싱을 위한 표준 Shader 네트워크를 구성할 때",
     "여러 아티스트가 협업하며 에셋의 외형과 텍스처 경로를 표준화된 방식으로 연결해야 할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Nucleus 또는 USD 지원 DCC 툴을 실행합니다.",
-    "Stage 창에서 머티리얼을 적용할 오브젝트를 선택합니다.",
-    "Create 메뉴에서 Material을 선택하여 새로운 UsdShade 기반 머티리얼 네트워크를 생성합니다.",
-    "Graph Editor 또는 Material Graph를 열어 Shader 노드를 추가하고 Base Color, Roughness 등의 속성을 연결합니다.",
-    "만들어진 머티리얼을 마우스 우클릭하여 Bind Material 선언을 통해 선택한 오브젝트에 할당합니다."
+    "USD 지원 DCC 툴이나 NVIDIA Omniverse를 실행한다.",
+    "Stage 패널에서 머티리얼을 적용할 오브젝트를 선택한다.",
+    "Create 메뉴에서 Material을 골라 새로운 UsdShade 기반 머티리얼 네트워크를 만든다.",
+    "Graph Editor 또는 Material Graph를 열어 Shader 노드를 추가하고 Base Color, Roughness 속성을 연결한다.",
+    "만든 머티리얼을 우클릭하고 Bind Material을 골라 선택한 오브젝트에 할당한다."
   ],
   "params": [
     {
@@ -44,22 +44,29 @@
     {
       "title": "기본 금속 재질 설정",
       "steps": [
-        "Create 메뉴에서 UsdPreviewSurface Shader를 생성합니다.",
-        "Metallic 값을 1.0으로 설정하여 완전한 금속 질감으로 만듭니다.",
-        "Roughness 값을 0.2로 낮추어 매끄러운 광택을 표현합니다."
+        "Create 메뉴에서 UsdPreviewSurface Shader를 생성한다.",
+        "Metallic 값을 1.0으로 올려 완전한 금속 질감으로 바꾼다.",
+        "Roughness 값을 0.2로 낮추어 매끄러운 광택을 표현한다."
       ]
     },
     {
       "title": "텍스처 맵 연결",
       "steps": [
-        "Material Graph에 UvTextureReader 노드를 추가합니다.",
-        "Albedo 텍스처 파일을 불러와 Base Color 입력 슬롯에 연결합니다.",
-        "Tiling 속성을 조절하여 텍스처 반복 간격을 맞춥니다."
+        "Material Graph에 UvTextureReader 노드를 추가한다.",
+        "알베도 텍스처 파일을 불러와 Base Color 입력 슬롯에 연결한다.",
+        "Tiling 속성을 조절하여 텍스처 반복 간격을 맞춘다."
+      ]
+    },
+    {
+      "title": "유리 재질 투명도 설정",
+      "steps": [
+        "UsdPreviewSurface Shader의 Opacity 값을 낮춘다.",
+        "Roughness를 0으로 설정해 투명한 표면 반사를 만든다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처 경로가 상대 경로가 아닌 로컬 절대 경로로 지정되어 다른 사용자에게 보이지 않음 → Nucleus 서버나 상대 경로(Relative Path)로 경로 수정",
+    "텍스처 경로가 상대 경로가 아닌 로컬 절대 경로로 지정되어 다른 사용자에게 보이지 않음 → Nucleus 서버나 상대 경로로 경로 수정",
     "서브레이어 간 머티리얼 바인딩 충돌로 텍스처가 깨짐 → Sublayer 순서를 확인하고 Material Prim의 오버라이드 구조 정리",
     "지원하지 않는 DCC 전용 커스텀 Shader 노드를 직접 연결함 → 표준 UsdPreviewSurface 노드 기반으로 네트워크 재구성"
   ],
@@ -92,5 +99,7 @@
     "Create",
     "Material"
   ],
-  "at": "2026-10-30T00:05:01.431404+00:00"
+  "at": "2026-10-30T00:05:01.431404+00:00",
+  "improved_at": "2026-12-05T16:31:56.983752+00:00",
+  "improve_note": "summary 길이 조정, 한국어 문체 개선 및 예시 3개로 확장"
 }
