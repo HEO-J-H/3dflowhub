@@ -1,0 +1,37 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-skin-modifier-requ-9260b",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Skin modifier requires a valid envelope selection",
+  "title": "MAXScript: Runtime error: Skin modifier requires a valid envelope selection 오류 해",
+  "summary": "MAXScript: Runtime error: Skin modifier requires a valid envelope selection 오류는 3ds Max에서 스킨(Skin) Modifier의 엔벨롭(Envelope), 본(Bone), 또는 Vertex 선택 작업(예: SelectBone, SelectCrossSection 등)을 Script로 제어할 때, 올바른 대상이 선택되지 않은 상태에서 명령이 실행되어 발생합니다.",
+  "causes": [
+    "Script 내에서 본이나 엔벨롭 인덱스가 올바르게 지정되지 않았거나 범위를 벗어난 경우",
+    "Skin Modifier가 추가된 오브젝트나 하위 구성 요소(Sub-object)가 활성화되지 않은 상태에서 선택 명령이 실행된 경우",
+    "MAXScript로 서브오브젝트 레벨이 올바르게 설정되지 않은 상태에서 엔벨롭 관련 속성에 접근하려는 경우"
+  ],
+  "steps": [
+    "Command Panel -> Modify 탭에서 해당 오브젝트에 Skin Modifier가 적용되어 있는지 확인합니다.",
+    "MAXScript 코드 내에서 Modifier 하위 레벨(예: subObjectLevel = 1 또는 subObjectLevel = 3)을 명시적으로 선언하여 올바른 서브오브젝트 모드로 진입하도록 코드를 수정합니다.",
+    "선택하고자 하는 본의 인덱스 번호가 유효한지(예: 1부터 skinOps.GetNumberBones() 사이의 값인지) 확인합니다.",
+    "skinOps.SelectBone <skin> <boneIndex> 함수를 호출하기 전에 대상이 되는 본이나 Vertex가 올바르게 지정되었는지 디버깅 코드를 추가합니다."
+  ],
+  "check": [
+    "Script를 재실행했을 때 'Runtime error: Skin modifier requires a valid envelope selection' 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport와 Modify 패널에서 의도한 본과 엔벨롭이 올바르게 선택되는지 확인합니다."
+  ],
+  "prevent": [
+    "Skin 관련 MAXScript 함수를 실행하기 전에 항상 오브젝트 선택 상태와 subObjectLevel을 먼저 확인하는 조건문을 작성합니다.",
+    "존재하지 않는 본 인덱스나 잘못된 Vertex 번호가 전달되지 않도록 유효성 검사(Error Handling) 로직을 포함합니다."
+  ],
+  "keywords": [
+    "MAXScript Skin error",
+    "Skin modifier requires a valid envelope selection",
+    "3ds Max Script 스킨 오류",
+    "skinOps 오류 해결",
+    "3ds Max MAXScript Runtime 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-05T01:49:17+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "maya-error-file-line-x-the-referenced-file-has-bee-7209b",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The referenced file has been edited and requires manual reload",
+  "title": "# Error: file: line X: The referenced file has been edited and requires manual r",
+  "summary": "Maya에서 외부 파일이 참조(Reference)된 상태로 열려 있는 동안 원본 파일이 외부에서 수정되어, 변경 사항을 수동으로 다시 불러와야(Reload) 할 때 발생하는 경고 및 오류 메시지입니다.",
+  "causes": [
+    "작업 중인 메인 씬 파일을 닫지 않은 채, 다른 아티스트나 프로그램이 원본 참조 파일(.mb, .ma)을 수정하고 저장한 경우",
+    "네트워크 공유 폴더나 협업 파이프라인 환경에서 원본 에셋이 업데이트된 경우"
+  ],
+  "steps": [
+    "메인 메뉴에서 File → Reference Editor를 엽니다.",
+    "Reference Editor 창에서 문제가 발생한 참조 파일 항목을 찾습니다.",
+    "해당 참조 파일의 상태(Status)가 'File has been edited' 또는 'Needs Reload'로 표시되어 있는지 확인합니다.",
+    "메뉴 바에서 File → Reload를 클릭하거나, Reference Editor 내부의 해당 파일 아이콘에서 우클릭 후 Reload를 선택합니다.",
+    "만약 편집 중인 로컬 데이터와 충돌이 예상된다면, 원본 상태를 완전히 다시 불러오기 위해 File → Unload 후 다시 Load를 실행합니다."
+  ],
+  "check": [
+    "Reference Editor에서 해당 파일의 상태가 정상(Loaded)으로 바뀌고 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 외부 원본 파일의 수정 사항이 올바르게 반영되었는지 확인합니다."
+  ],
+  "prevent": [
+    "협업 중인 에셋을 수정할 때는 팀원들과 작업 일정을 조율하여 동시에 수정하는 상황을 피합니다.",
+    "참조된 원본 파일을 수정하기 전, 메인 씬 파일에서 해당 참조를 잠시 언로드(Unload)하거나 파일을 닫고 작업합니다."
+  ],
+  "keywords": [
+    "Maya 참조 오류",
+    "The referenced file has been edited",
+    "Maya 레퍼런스 리로드",
+    "Reference Editor reload",
+    "Maya 레퍼런스 업데이트"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-05T01:49:31+00:00"
+}

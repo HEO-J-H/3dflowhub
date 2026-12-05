@@ -8,15 +8,15 @@
   "summary": "Blender에서 불필요한 엣지나 버텍스를 면을 지우지 않고 깔끔하게 제거하여 토폴로지를 정리합니다.",
   "when": [
     "루프 컷(Loop Cut)으로 생긴 불필요한 엣지를 제거하여 와이어프레임을 정리할 때",
-    "버텍스 두 개를 병합하지 않고 연결된 엣지만 부드럽게 없애고 싶을 때",
-    "모델링 리토폴로지 과정에서 복잡한 구조를 단순화할 때"
+    "Vertex 두 개를 병합하지 않고 연결된 엣지만 부드럽게 없애고 싶을 때",
+    "모델링 Retopology 과정에서 복잡한 구조를 단순화할 때"
   ],
   "steps": [
     "Tab 키를 눌러 Edit Mode로 진입합니다.",
     "Vertex 선택 모드(1) 또는 Edge 선택 모드(2)로 전환합니다.",
-    "제거할 버텍스나 엣지를 선택합니다.",
-    "X 키를 누르거나 마우스 우클릭을 합니다.",
-    "메뉴에서 Dissolve Vertices 또는 Dissolve Edges를 선택합니다."
+    "제거할 Vertex, 엣지, 또는 면을 선택합니다.",
+    "X 키 또는 Delete 키를 눌러 컨텍스트 메뉴를 엽니다.",
+    "메뉴에서 'Dissolve Vertices', 'Dissolve Edges', 또는 'Dissolve Faces' 중 알맞은 항목을 선택합니다."
   ],
   "params": [
     {
@@ -46,17 +46,26 @@
       ]
     },
     {
-      "title": "끊긴 버텍스 정리",
+      "title": "끊긴 Vertex 정리",
       "steps": [
-        "면 안쪽에 홀로 남겨진 버텍스를 선택합니다.",
+        "면 안쪽에 홀로 남겨진 Vertex를 선택합니다.",
         "X 키를 누릅니다.",
-        "Dissolve Vertices를 선택해 불필요한 점을 없애고 사각형 면을 복구합니다."
+        "Dissolve Vertices를 선택해 불필요한 점을 없애고 면 구조를 유지합니다."
+      ]
+    },
+    {
+      "title": "불필요한 면 경계 합치기",
+      "steps": [
+        "Face 선택 모드(3)로 전환하고 인접한 두 개 이상의 면을 선택합니다.",
+        "X 키를 누릅니다.",
+        "Dissolve Faces를 선택하여 경계선을 없애고 하나의 면으로 만듭니다."
       ]
     }
   ],
   "mistakes": [
     "Delete 대신 Dissolve를 써야 하는데 Delete를 눌러 구멍이 뚫림 → Ctrl+Z 후 올바른 Dissolve 메뉴 사용",
-    "Edges 대신 Vertices를 잘못 선택해 의도하지 않은 면 구조가 망가짐 → 선택 모드(1, 2, 3)를 확인 후 다시 실행"
+    "Edges 대신 Vertices를 잘못 선택해 의도하지 않은 면 구조가 망가짐 → 선택 모드(1, 2, 3)를 확인 후 다시 실행",
+    "Hotkey X를 눌렀을 때 Dissolve가 아닌 'Delete Vertices'가 바로 실행됨 → X 키 대신 Mouse 우클릭을 하거나 컨텍스트 메뉴에서 정확한 Dissolve 항목을 선택"
   ],
   "related": [
     "Loop Cut",
@@ -92,5 +101,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 문서의 메뉴 경로와 단축키를 정확히 반영하고, Delete와 Dissolve의 차이를 명확히 설명합니다."
-  }
+  },
+  "improved_at": "2026-12-05T01:50:47.153062+00:00",
+  "improve_note": "단계(steps)를 5단계로 명확히 수정하고, 예시(examples)를 3가지로 확충하며, 실수(mistakes) 항목을 3개로 정리함."
 }

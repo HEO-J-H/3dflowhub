@@ -1,0 +1,39 @@
+{
+  "id": "blender-error-bevel-modifier-failed-because-vertex-2b23e",
+  "kind": "fix",
+  "tool": "Blender",
+  "error": "Error: Bevel modifier failed because vertex overlap or zero-length edges exist",
+  "title": "Error: Bevel modifier failed because vertex overlap or zero-length edges exist 오",
+  "summary": "Blender에서 Bevel Modifier를 적용할 때, 모델링 내부에 겹친 정점이나 길이가 0인 선(제로렝스 엣지)이 존재하여 모따기 연산을 수행하지 못할 때 발생하는 오류입니다.",
+  "causes": [
+    "메쉬에 동일한 위치에 겹쳐 있는 중복 정점(Double Vertices)이 존재할 때",
+    "길이가 0이거나 면을 이루지 않는 고립된 엣지(Zero-length Edges)가 있을 때",
+    "이전 작업 중 실수로 생성된 내부 면(Internal Faces)이나 비정상적인 지오메트리 구조가 있을 때"
+  ],
+  "steps": [
+    "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+    "A 키를 눌러 모든 정점을 선택합니다.",
+    "상단 메뉴에서 Mesh > Clean Up > Merge by Distance를 실행합니다.",
+    "화면 하단(또는 F9 팝업)의 Merge by Distance 패널에서 Distance 값을 확인하고 필요시 미세하게 조정하여 중복 정점을 정리합니다.",
+    "이어 상단 메뉴에서 Mesh > Clean Up > Delete Loose를 실행하여 쓸모없는 단독 엣지와 정점을 제거합니다.",
+    "Tab 키를 눌러 Object Mode로 돌아온 뒤, Viewport에서 Ctrl + A > Apply > Scale을 실행해 스케일을 1.0으로 초기화합니다."
+  ],
+  "check": [
+    "Object Mode에서 Bevel Modifier를 다시 추가하거나 값을 조절했을 때 에러 메시지가 사라지고 정상적으로 모따기가 적용되는지 확인합니다.",
+    "메시 오버레이(Viewport Overlays)에서 면의 방향(Face Orientation)이 모두 파란색으로 올바르게 정렬되어 있는지 확인합니다."
+  ],
+  "prevent": [
+    "Extrude나 Involve 같은 모델링 작업 후 불필요한 중복 정점이 생기지 않도록 주기적으로 Merge by Distance를 실행합니다.",
+    "새로운 Modifier를 적용하기 전 항상 Object Mode에서 Ctrl + A를 눌러 Scale 값을 1로 유지합니다."
+  ],
+  "keywords": [
+    "Blender Bevel 에러",
+    "Bevel modifier failed",
+    "Blender 정점 겹침 오류",
+    "제로렝스 엣지 해결",
+    "Blender 베벨 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-05T01:49:05+00:00"
+}

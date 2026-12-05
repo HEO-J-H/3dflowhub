@@ -1,0 +1,38 @@
+{
+  "id": "unreal-engine-loganimation-warning-animation-seque-66767",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogAnimation: Warning: Animation sequence contains missing tracks for target skeleton",
+  "title": "LogAnimation: Warning: Animation sequence contains missing tracks for target ske",
+  "summary": "Unreal Engine에서 애니메이션을 임포트하거나 리타게팅할 때, 타겟 스켈레톤에 필요한 본 트랙(Track)이 애니메이션 시퀀스에 누락되어 발생하는 경고입니다. 애니메이션 데이터와 스켈레톤 구조가 일치하지 않을 때 나타납니다.",
+  "causes": [
+    "애니메이션 FBX 파일에 타겟 스켈레톤의 필수 본(Bone) 애니메이션 데이터가 포함되지 않은 경우",
+    "서로 다른 뼈대 구조를 가진 캐릭터 간에 애니메이션을 임포트하거나 잘못된 스켈레톤을 지정한 경우",
+    "Blender나 Maya 등 외부 DCC 툴에서 익스포트할 때 본 계층 구조나 애니메이션 Bake가 누락된 경우"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 발생한 Animation Sequence를 더블 클릭하여 에디터를 엽니다.",
+    "에디터 상단의 SkelMesh나 Skeleton 설정에서 올바른 타겟 Skeleton 애셋이 연결되어 있는지 확인합니다.",
+    "외부 DCC 툴(Blender, Maya 등)에서 애니메이션을 다시 익스포트할 때, 모든 본(Bone)의 애니메이션 데이터가 Bake되었는지 확인합니다.",
+    "스켈레톤 구조가 다를 경우, IK Rig와 IK Retargeter를 사용하여 올바른 본 매핑을 다시 설정합니다.",
+    "Unreal Engine에서 FBX 재임포트(Reimport) 시 Import Uniform Scale 및 스켈레톤 설정 옵션을 올바르게 지정합니다."
+  ],
+  "check": [
+    "애니메이션 시퀀스 에디터에서 재생 시 누락된 본 관련 경고(Warning) 로그가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 캐릭터가 깨짐 현상 없이 정상적으로 애니메이션을 수행하는지 확인합니다."
+  ],
+  "prevent": [
+    "애니메이션을 익스포트할 때 항상 스켈레톤에 속한 모든 본의 트랙이 포함되도록 설정합니다.",
+    "공유된 스켈레톤 구조를 사용하는 캐릭터 간에만 애니메이션을 직접 임포트하고, 다른 구조는 IK Retargeter를 활용합니다."
+  ],
+  "keywords": [
+    "Animation sequence contains missing tracks",
+    "Unreal 애니메이션 본 누락",
+    "스켈레톤 트랙 오류",
+    "FBX 애니메이션 Import 경고",
+    "Unreal Retargeting missing tracks"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-05T01:50:18+00:00"
+}
