@@ -338,7 +338,7 @@ def make_guide(tool: str, group: str, name: str, title_ko: str, url: str | None)
     ))
     try:
         out = core._parse_json(core.llm(prompt, system="You are a senior 3D instructor writing concise Korean docs."
-                                        + core.playbook("common", "guide_writer", limit=6000),
+                                        + core.playbook("common", "guide_writer", limit=6000) + core.playbook("seo_writing", "humanize_ko", limit=7000),
                                         max_tokens=1600, json_mode=True))
     except core.LLMBudgetExceeded:
         raise
@@ -563,9 +563,11 @@ def improve(max_n: int = 4) -> list[str]:
               ' "examples": exactly 3 {"title","steps": 2-4 strings} concrete practical use cases,\n'
               ' "mistakes": 3-4 strings "common mistake → how to fix",\n'
               ' "when": 3 strings,\n'
+              ' "summary": 90-150 Korean chars for search results — what it does + when to use it, tool and feature names included,\n'
               ' "checked": short Korean note of what you corrected (or "확인함 — 수정 없음")')
         try:
-            out = core._parse_json(core.llm(prompt, system="You are a meticulous senior 3D instructor and editor.",
+            out = core._parse_json(core.llm(prompt, system="You are a meticulous senior 3D instructor and editor."
+                                            + core.playbook("seo_writing", "humanize_ko", limit=7000),
                                             max_tokens=1600, json_mode=True))
         except core.LLMBudgetExceeded:
             break
@@ -586,12 +588,19 @@ def improve(max_n: int = 4) -> list[str]:
         mi = [fx(_text(x)) for x in (out.get("mistakes") or []) if x and "→" in _text(x)]
         if len(mi) >= len(g.get("mistakes") or []):
             new["mistakes"] = mi[:4]
+        sm = fx(str(out.get("summary", ""))).strip()
+        if 60 <= len(sm) <= 170:  # 검색 결과 설명 (SEO 규칙에 맞춰 다듬은 것)
+            new["summary"] = sm
         wh = [fx(_text(x)) for x in (out.get("when") or []) if x]
         if len(wh) >= 2:
             new["when"] = wh[:4]
         new["improved_at"] = datetime.now(timezone.utc).isoformat()
         new["improve_note"] = str(out.get("checked", ""))[:200]
-        if passes_quality(new):
+        # 품질 기준(옵션 2개+·근거) 미달이던 옛 가이드도 보강은 저장 — 전에는 저장을 안 해서 같은 가이드가 매번 맨 앞에서
+        # AI 만 쓰고 끝났음(2026-12-05). 단계가 4개 미만으로 망가진 결과만 버리되, 그때도 표시해서 다음엔 건너뜀
+        if len(new.get("steps") or []) >= 4:
             core._save_json(GUIDE_DIR / f"{g['id']}.json", new)
             done.append(g["title"])
+        else:
+            core._save_json(GUIDE_DIR / f"{g['id']}.json", {**g, "improved_at": new["improved_at"], "improve_note": "보강 실패 — 다음 차례에 다시"})
     return done

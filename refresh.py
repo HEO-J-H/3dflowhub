@@ -148,7 +148,7 @@ def _rewrite(kind: str, x: dict) -> dict | None:
               'If nothing relevant or new, return {"changed": false}.')
     try:
         out = core._parse_json(core.llm(prompt, system="You are a careful technical editor." +
-                                        core.playbook("common", "guide_writer", limit=6000), max_tokens=3000, json_mode=True))
+                                        core.playbook("common", "guide_writer", limit=6000) + core.playbook("seo_writing", "humanize_ko", limit=7000), max_tokens=3000, json_mode=True))
     except core.LLMBudgetExceeded:
         raise
     except Exception as e:  # noqa: BLE001
