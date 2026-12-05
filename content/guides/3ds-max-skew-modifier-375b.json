@@ -5,18 +5,17 @@
   "group": "모디파이어",
   "name": "Skew modifier",
   "title": "Skew — 한쪽으로 기울이기",
-  "summary": "Skew modifier는 3ds Max에서 오브젝트의 형태를 기울이거나 전단(Shear) 변형을 주는 수정자입니다. 마치 바람에 밀리듯 한쪽 방향으로 밀려나는 형태를 손쉽게 만들 수 있습니다.",
+  "summary": "3ds Max Skew Modifier는 오브젝트의 형태를 한쪽으로 기울이거나 전단 변형을 주는 기능입니다. 건축물 기둥을 비스듬하게 만들거나 바람에 밀린 간판을 표현할 때 씁니다.",
   "when": [
     "건물의 외벽이나 기둥이 비스듬하게 기울어진 형태를 만들 때",
     "바람을 받아 한쪽으로 쏠린 깃발이나 간판을 표현할 때",
     "단순한 박스나 실린더를 역동적인 비대칭 형태로 변형할 때"
   ],
   "steps": [
-    "Command Panel에서 Create 탭으로 이동해 박스나 실린더 등의 오브젝트를 생성합니다.",
-    "Modifier List를 열고 Skew를 선택하여 적용합니다.",
-    "Parameters 롤아웃에서 Angle 값을 조절하여 기울어지는 정도를 설정합니다.",
-    "Axis 옵션에서 변형이 일어날 축(X, Y, Z)을 선택합니다.",
-    "Gizmo 서브오브젝트 모드로 전환하여 뷰포트에서 기즈모의 위치와 회전을 조절합니다."
+    "Modify 패널로 이동하여 대상 오브젝트를 선택합니다.",
+    "Modifier List에서 Skew를 선택하여 수정자를 적용합니다.",
+    "Parameters 롤아웃에서 Angle과 Direction 값을 조절하여 기울기를 맞춥니다.",
+    "Axis 옵션에서 변형이 일어날 기준 축을 지정합니다."
   ],
   "params": [
     {
@@ -56,15 +55,23 @@
     {
       "title": "바람에 밀린 간판 표현하기",
       "steps": [
-        "얇고 긴 Box 오브젝트를 세웁니다.",
-        "Skew modifier를 적용하고 Axis를 적절한 축으로 변경합니다.",
+        "얇고 긴 Box 오브젝트를 생성합니다.",
+        "Skew Modifier를 적용하고 Axis를 적절한 축으로 변경합니다.",
         "Direction 값을 조절해 간판이 밀려나는 방향을 맞춥니다."
+      ]
+    },
+    {
+      "title": "건축물 외벽 전단 변형 주기",
+      "steps": [
+        "세그먼트가 나뉜 벽체 오브젝트를 준비합니다.",
+        "Skew를 적용한 뒤 Limit Effect를 켜서 특정 높이까지만 기울어지게 제한합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트의 세그먼트 부족으로 형태가 꺾이지 않고 부서져 보임 → Height Segments를 충분히 늘려줍니다.",
-    "원하는 방향으로 기울어지지 않음 → Axis나 Direction 값을 변경하거나 Gizmo를 회전시킵니다."
+    "세그먼트 부족으로 형태가 꺾이지 않고 부서져 보임 → Height Segments를 늘립니다.",
+    "원하는 방향으로 기울어지지 않음 → Axis나 Direction 값을 변경합니다.",
+    "전체 오브젝트가 불필요하게 변형됨 → Limit Effect를 켜서 범위를 제한합니다."
   ],
   "related": [
     "Bend",
@@ -102,5 +109,7 @@
       "일부 파라미터(Angle, Axis, Direction, Limit Effect, Upper Limit)의 설명이 나열되어 있으나 Lower Limit 등 연관 파라미터가 누락되었습니다."
     ],
     "fix_hint": "공식 문서의 파라미터 사양을 정확히 확인하고 실제 3ds Max UI 동작과 일치하도록 설명해 주세요."
-  }
+  },
+  "improved_at": "2026-12-05T13:21:09.172256+00:00",
+  "improve_note": "Create 탭 경로를 Modify 패널로 바로 수정하고, Create 탭 관련 단계를 정리했으며, examples를 3개로 맞추고 mistakes를 3개로 조정했습니다."
 }
