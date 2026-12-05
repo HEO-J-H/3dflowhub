@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Material modifier",
   "title": "Material — 재질 ID 지정",
-  "summary": "Material Modifier는 오브젝트의 지오메트리를 변경하지 않고 특정 Material ID를 부여하거나 UV 좌표 채널을 변경할 때 사용하는 수정자입니다. 복잡한 모델링 수정 없이 빠르게 재질 영역을 지정할 수 있습니다.",
+  "summary": "3ds Max의 Material Modifier 기능으로 오브젝트 지오메트리를 변경하지 않고 Material ID를 부여하거나 채널을 제어할 때 쓴다. 면마다 다른 재질을 나누어 적용하고 싶을 때 유용하다.",
   "when": [
-    "하나의 오브젝트 내에서 면(Face)마다 다른 재질(Material ID)을 나누어 적용하고 싶을 때",
-    "기존 UV 맵핑을 유지한 채 특정 채널(Material ID/Mapping Channel)만 별도로 제어하고 싶을 때",
-    "복잡한 서브오브젝트 선택 없이 modifier stack 구조 내에서 재질 속성을 일괄 관리하고 싶을 때"
+    "하나의 오브젝트 내에서 면마다 다른 Material ID를 나누어 적용하고 싶을 때",
+    "기존 UV 맵핑을 유지한 채 특정 채널만 별도로 제어하고 싶을 때",
+    "복잡한 서브오브젝트 선택 없이 Modifier 스택 구조 내에서 재질 속성을 관리하고 싶을 때"
   ],
   "steps": [
-    "Command Panel에서 Material Modifier를 적용할 대상 오브젝트를 선택합니다.",
-    "Modify 탭으로 이동한 뒤, Modifier List에서 Material을 찾아 선택하여 추가합니다.",
-    "Modifier Stack에서 Material modifier 하위의 Sub-object 레벨(Face 또는 Polygon)로 진입합니다.",
-    "뷰포트에서 재질을 다르게 지정할 면들을 마우스로 드래그하여 선택합니다.",
-    "Parameters 파트롤에서 Set ID 숫자를 입력하고 Set 버튼을 눌러 원하는 Material ID를 부여합니다."
+    "Command Panel에서 Material Modifier를 적용할 오브젝트를 선택한다.",
+    "Modify 패널 → Modifier List → Material 순서로 이동하여 수정자를 추가한다.",
+    "Modifier Stack에서 Material 하위의 Face 또는 Polygon 레벨로 진입한다.",
+    "Viewport에서 재질을 다르게 지정할 면들을 선택한다.",
+    "Parameters 롤아웃에서 Set ID 숫자를 입력하고 Set 버튼을 눌러 Material ID를 부여한다."
   ],
   "params": [
     {
@@ -40,25 +40,31 @@
     {
       "title": "건물 외벽과 창문 재질 분리",
       "steps": [
-        "건물 모델링 오브젝트를 선택합니다.",
-        "Material modifier를 적용하고 Sub-object(Polygon) 모드로 전환합니다.",
-        "창문 영역의 폴리곤들을 선택하고 Material ID를 2로 설정합니다.",
-        "Multi/Sub-Object Material을 생성하여 ID 1번에는 외벽, 2번에는 창문 재질을 연결합니다."
+        "건물 모델링 오브젝트를 선택하고 Material Modifier를 적용한다.",
+        "Sub-object(Polygon) 모드에서 창문 영역의 폴리곤들을 선택한다.",
+        "Set ID를 2로 설정한 뒤 Multi/Sub-Object 재질을 연결한다."
       ]
     },
     {
       "title": "스마트폰 액자와 몸체 영역 나누기",
       "steps": [
-        "스마트폰 섀시 모델링을 선택합니다.",
-        "Material modifier를 추가한 뒤 화면 액정 부분의 면들을 선택합니다.",
-        "Set ID를 3으로 지정하여 기존 바디 재질 ID와 분리합니다."
+        "스마트폰 섀시 모델링을 선택한 후 Material Modifier를 추가한다.",
+        "화면 액정 부분의 면들을 선택한다.",
+        "Set ID를 3으로 지정하여 기존 바디 재질 ID와 분리한다."
+      ]
+    },
+    {
+      "title": "가구의 나무 프레임과 금속 손잡이 영역 지정",
+      "steps": [
+        "가구 모델링을 선택하고 Material Modifier를 적용한다.",
+        "손잡이 면들을 선택하고 Set ID를 2로 입력한다."
       ]
     }
   ],
   "mistakes": [
-    "Sub-object 레벨로 진입하지 않고 ID를 바꿈 → Material modifier 하위의 Polygon 또는 Face 레벨을 먼저 활성화해야 합니다.",
-    "Multi/Sub-Object 재질을 사용하지 않음 → Material ID를 지정했더라도 뷰포트에 재질이 다르게 보이지 않는다면 슬롯에 Multi/Sub-Object 타입의 재질이 할당되어 있는지 확인하세요.",
-    "Edit Poly 단계의 기존 ID와 충돌 → Edit Poly 내에서 이미 지정된 ID와 Material modifier의 설정이 겹치지 않도록 스택 순서를 확인하세요."
+    "Sub-object 레벨로 진입하지 않고 ID를 바꿈 → Material Modifier 하위의 Polygon 또는 Face 레벨을 먼저 활성화한다.",
+    "Multi/Sub-Object 재질을 사용하지 않음 → Material ID를 지정했더라도 Viewport에 재질이 다르게 보이지 않는다면 슬롯에 Multi/Sub-Object 타입 재질이 할당되었는지 확인한다.",
+    "Edit Poly 단계의 기존 ID와 충돌 → Edit Poly 내에서 이미 지정된 ID와 Material Modifier 설정이 겹치지 않도록 스택 순서를 확인한다."
   ],
   "related": [
     "Multi/Sub-Object",
@@ -85,5 +91,7 @@
     "Command Panel",
     "Material Modifier"
   ],
-  "at": "2026-10-29T14:06:08.426650+00:00"
+  "at": "2026-10-29T14:06:08.426650+00:00",
+  "improved_at": "2026-12-05T14:51:33.212241+00:00",
+  "improve_note": "Parameters 파트롤 오타 수정, steps 메뉴 경로 수정, examples 3개로 확장"
 }
