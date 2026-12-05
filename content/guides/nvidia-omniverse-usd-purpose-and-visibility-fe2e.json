@@ -5,17 +5,17 @@
   "group": "OpenUSD",
   "name": "USD purpose and visibility",
   "title": "Purpose·Visibility — 보이는 것 정리",
-  "summary": "NVIDIA Omniverse에서 USD(Universal Scene Description)의 Purpose와 Visibility 속성을 활용해 씬 내 오브젝트의 용도를 정의하고 렌더링 시 표시 여부를 제어합니다. 대규모 3D Pipeline 효율적인 씬 최적화가 가능합니다.",
+  "summary": "NVIDIA Omniverse에서 USD의 Purpose와 Visibility 속성으로 오브젝트 용도를 정의하고 렌더링 표시 여부를 제어합니다. 대규모 3D Pipeline 효율적인 씬 최적화를 수행할 때 씁니다.",
   "when": [
     "복잡한 어셈블리 씬에서 가이드, 프록시, 렌더용 지오메트리를 구분해야 할 때",
-    "대규모 아키텍처 및 VFX 프로젝트에서 불필요한 오브젝트를 숨겨 뷰포트 성능을 높일 때",
-    "다양한 부서(애니메이션, 라이팅, 렌더링) 간에 표준화된 방식으로 오브젝트 가시성을 관리할 때"
+    "대규모 아키텍처 및 VFX 프로젝트에서 불필요한 오브젝트를 숨겨 Viewport 성능을 높일 때",
+    "다양한 부서 간에 표준화된 방식으로 오브젝트 가시성을 관리할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 뷰포트 또는 Stage 패널에서 제어할 USD Prim(오브젝트)을 선택합니다.",
-    "Property 패널(또는 Details 패널)로 이동하여 Purpose 및 Visibility 관련 속성을 확인합니다.",
-    "Purpose 속성에서 드롭다운 메뉴를 통해 Default, Guide, Proxy, Render 중 하나를 선택합니다.",
-    "Visibility 속성에서 Inherited 또는 Invisible을 설정하여 뷰포트 및 렌더링 시 표시 여부를 결정합니다."
+    "NVIDIA Omniverse Viewport 또는 Stage 패널에서 제어할 USD Prim을 선택합니다.",
+    "Property 패널로 이동하여 Purpose 및 Visibility 관련 속성을 확인합니다.",
+    "Purpose 속성에서 드롭다운 메뉴를 열어 Default, Guide, Proxy, Render 중 하나를 선택합니다.",
+    "Visibility 속성에서 Inherited 또는 Invisible을 설정하여 표시 여부를 결정합니다."
   ],
   "params": [
     {
@@ -45,25 +45,32 @@
   ],
   "examples": [
     {
-      "title": "헤비한 캐릭터 모델을 가벼운 프록시로 대체하기",
+      "title": "헤비한 캐릭터 모델을 프록시로 대체하기",
       "steps": [
         "Stage 패널에서 하이폴리곤 캐릭터 지오메트리를 선택합니다.",
-        "Purpose를 Proxy로 설정하여 애니메이션 작업 시 가볍게 표시되도록 합니다.",
-        "최종 렌더링용 하이폴리곤은 Purpose를 Render로 설정해 구분합니다."
+        "Purpose를 Proxy로 설정해 애니메이션 작업 시 가볍게 표시되도록 합니다."
       ]
     },
     {
-      "title": "작업용 가이드 라인을 숨기고 최종 결과물만 보기",
+      "title": "작업용 가이드 라인 숨기기",
       "steps": [
-        "씬 내에 배치된 배치용 가이드 박스들을 선택합니다.",
+        "씬 내에 배치된 가이드 박스들을 선택합니다.",
         "Purpose 속성을 Guide로 변경합니다.",
-        "뷰포트 필터에서 Guide를 끄면 작업용 가이드가 화면에서 숨겨집니다."
+        "Viewport 필터에서 Guide를 끄면 화면에서 숨겨집니다."
+      ]
+    },
+    {
+      "title": "최종 렌더 전용 오브젝트 분리하기",
+      "steps": [
+        "세부 디테일이 포함된 렌더용 지오메트리를 선택합니다.",
+        "Purpose 속성을 Render로 지정합니다."
       ]
     }
   ],
   "mistakes": [
-    "Purpose 설정을 변경했음에도 뷰포트에 계속 보이는 경우 → 뷰포트의 Display/Purge 필터 옵션이 켜져 있는지 확인하고 끕니다.",
-    "Visibility를 Invisible로 바꿨는데 자식 오브젝트까지 안 꺼지는 경우 → 부모의 Visibility 상속(Inherited) 상태와 계층 구조를 재확인합니다."
+    "Purpose 설정을 바꿨는데도 Viewport에 계속 보이는 경우 → Viewport의 Display 필터 옵션을 확인하고 끕니다.",
+    "Visibility를 Invisible로 바꿨는데 자식 오브젝트가 꺼지지 않는 경우 → 부모의 Visibility 상속 상태와 계층 구조를 재확인합니다.",
+    "Guide 오브젝트가 렌더링에 나오는 경우 → 렌더러 설정에서 Guide 목적지가 비활성화되어 있는지 점검합니다."
   ],
   "related": [
     "USD Stage",
@@ -97,5 +104,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "USD의 Purpose 및 Visibility 속성 활용법과 실무 예시가 명확하게 잘 작성되었습니다."
-  }
+  },
+  "improved_at": "2026-12-05T19:41:57.827551+00:00",
+  "improve_note": "요약 글자수를 검색 최적화 기준에 맞추고, 불필요한 예시를 정돈하여 실무 활용성을 높였습니다."
 }
