@@ -8,15 +8,16 @@
   "summary": "Circle SOP는 지정된 축과 반경을 가진 2D 원형이나 원호를 생성하는 기본 노드입니다. 모델링의 기준이 되는 커브나 파이프의 단면을 만들 때 철사를 구부리듯 사용합니다.",
   "when": [
     "원형 파이프나 케이블의 단면 프로파일을 만들 때",
-    "회전(Revolve)이나 스윕(Sweep) 노드의 기준이 되는 원형 커브가 필요할 때",
-    "원형 배열이나 가이드라인 배치를 위한 위치 좌표를 잡을 때"
+    "Revolve나 Sweep SOP의 단면 커브가 필요할 때",
+    "링 형태의 기본 지오메트리를 생성할 때"
   ],
   "steps": [
     "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "검색창에 circle을 입력하고 Circle 노드를 선택해 생성합니다.",
-    "파라미터 창(Parameter Pane)에서 Primitive Type을 Polygon이나 NURBS로 변경합니다.",
-    "Radius 파라미터로 원의 크기를 조절합니다.",
-    "Rows나 Divisons 값을 조절하여 해상도(폴리곤 수)를 맞춥니다."
+    "검색창에 'Circle'을 입력하고 Circle SOP를 선택하여 생성합니다.",
+    "파라미터 창(Parameter Pane)에서 Primitive Type을 Polygon이나 NURBS로 설정합니다.",
+    "Radius 파라미터를 조절하여 원의 크기를 지정합니다.",
+    "Orientation 파라미터에서 원이 생성될 기준 축(XY, YZ, ZX)을 선택합니다.",
+    "Divisions 또는 Rows 값을 조절하여 세그먼트(Resolution)를 설정합니다."
   ],
   "params": [
     {
@@ -42,25 +43,31 @@
   ],
   "examples": [
     {
-      "title": "원형 파이프 단면 만들기",
+      "title": "원형 파이프 단면 생성",
       "steps": [
         "Circle SOP를 생성하고 Primitive Type을 Polygon으로 설정합니다.",
-        "Radius 값을 작게(예: 0.2) 입력합니다.",
-        "Extrude SOP와 연결하여 입체적인 파이프를 만듭니다."
+        "Radius 값을 조절하여 파이프 단면의 크기를 맞추고, Extrude SOP와 연결합니다."
       ]
     },
     {
-      "title": "회전체(Vase) 베이스 라인",
+      "title": "회전체(Revolve) 모델링 가이드",
       "steps": [
-        "Circle SOP로 밑면 크기의 원을 만듭니다.",
-        "Transform SOP로 위로 이동시키고 크기를 조절합니다.",
-        "Skin SOP나 Loft 방식으로 연결해 그릇 형태를 만듭니다."
+        "Circle SOP로 단면의 기본 크기를 설정합니다.",
+        "Revolve SOP와 연결하여 컵이나 항아리 같은 회전체를 생성합니다."
+      ]
+    },
+    {
+      "title": "스윕(Sweep) 노드용 프로파일 활용",
+      "steps": [
+        "Circle SOP를 작은 반경의 Polygon 타입으로 생성합니다.",
+        "Curve SOP로 그린 경로(Backbone)와 함께 Sweep SOP에 연결하여 케이블 형태를 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "폴리곤 수가 너무 적어 원이 각져 보이는 경우 → Rows 값을 높여 세그먼트를 추가합니다.",
-    "원이 원하는 방향으로 눕지 않은 경우 → Orientation 파라미터에서 축(Axis)을 변경합니다."
+    "폴리곤 원이 각져 보이는 경우 → Divisions 또는 Rows 값을 높여 세그먼트를 추가합니다.",
+    "원이 원하지 않는 방향으로 누워 있는 경우 → Orientation 파라미터에서 축(XY, YZ, ZX)을 변경합니다.",
+    "완전한 원 대신 일부만 필요한 경우 → Arc 옵션을 활성화하여 각도를 조절합니다."
   ],
   "related": [
     "Tube SOP",
@@ -93,5 +100,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 노드 기능과 파라미터 정보를 정확하게 반영하고, 올바른 영문 UI 명칭과 실무 예제를 유지합니다."
-  }
+  },
+  "improved_at": "2026-12-05T08:20:27.221014+00:00",
+  "improve_note": "실제 Houdini Circle SOP 파라미터 명칭(Divisions/Rows)을 정확하게 반영하고, 불확실한 설명과 단계를 간결하게 다듬었습니다."
 }
