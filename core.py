@@ -772,7 +772,10 @@ def _record_purpose(day: str) -> None:
     """AI 를 부른 곳(모듈.함수)을 하루 단위로 셈 — '오늘 266회 썼는데 결과물 2개' 같은 낭비를 찾기 위해 (2026-11-24)."""
     import inspect
     who = "?"
-    for fr in inspect.stack()[2:30]:  # 깊게 — core 안에서 여러 단계 거쳐 부르는 경우 '?' 로 남던 것 (11/30 44회)
+    core_fn = ""  # core 안에서 시작된 호출(소식 요약 등)은 core.<함수> 로 — '?' 로 남던 하루 20~25회의 정체
+    for fr in inspect.stack()[2:30]:
+        if Path(fr.filename).stem == "core" and not core_fn and fr.function not in ("llm", "_consume_llm_budget", "_record_purpose", "_call"):
+            core_fn = fr.function  # 깊게 — core 안에서 여러 단계 거쳐 부르는 경우 '?' 로 남던 것 (11/30 44회)
         mod = Path(fr.filename).stem
         if mod.startswith(("test_", "conftest")):  # 테스트 실행은 실제 사용이 아님 — 기록하지 않음
             return
@@ -781,6 +784,8 @@ def _record_purpose(day: str) -> None:
             break
     data = {d: v for d, v in _load_json(LLM_PURPOSE_PATH, {}).items() if d >= day[:8] + "01"}
     today = data.setdefault(day, {})
+    if who == "?" and core_fn:
+        who = f"core.{core_fn}"
     today[who] = today.get(who, 0) + 1
     _save_json(LLM_PURPOSE_PATH, data)
 

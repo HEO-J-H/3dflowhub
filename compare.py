@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import json
 import re
@@ -63,6 +63,11 @@ def refill(n: int = 6) -> list[str]:
     """비교 주제가 바닥나면 실무에서 자주 비교하는 작업을 새로 고름 (AI 1회, 2026-12-01 남는 AI 여력 활용)."""
     if pending() or not core.background_ok(3):
         return []
+    st = core.load_strategy()  # 실패해도 매 실행 다시 묻지 않게 6시간에 한 번 (12/03~04 하루 7~8회 헛호출)
+    if st.get("compare_refill_at", "") > (datetime.now(timezone.utc) - timedelta(hours=6)).isoformat():
+        return []
+    st["compare_refill_at"] = datetime.now(timezone.utc).isoformat()
+    core._save_json(core.STRATEGY_PATH, st)
     have = [x["title"] for x in load_all()] + [t[1] for t in core._load_json(EXTRA_PATH, [])]
     out = core._parse_json(core.llm(
         "Suggest practical 3D workflow tasks that artists compare across tools (Blender, 3ds Max, Maya, Houdini, Unreal, "
