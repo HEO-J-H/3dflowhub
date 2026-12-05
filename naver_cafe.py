@@ -215,11 +215,7 @@ def run(now: datetime | None = None) -> str:
     if not due(now):
         return f"게시 시각 아님 (초안 {added}개 추가)"
     s = state()
-    for x in s["queue"]:  # 인코딩 수정 전(2026-11-30) 실패한 첫 글은 한 번 더 시도
-        if x["status"] in ("failed", "approved") and "999" in x.get("error", ""):  # 인코딩 실험 중 실패분은 다시 처음부터
-            x["tries"] = 0
-            x["status"] = "approved"
-            x["error"] = "인코딩 변경 후 다시 시도"  # 한 번만 되돌림 (계속 되돌리면 무한 재시도)
+    # (11/30 인코딩 실험용 '실패분 되돌리기'는 실패→되돌림이 매 실행 반복돼 무한 재시도가 되어 제거, 2026-12-05)
     wd = (now or datetime.now(timezone.utc)).astimezone(KST).weekday()
     if wd in WEEKLY:
         w = weekly_item(WEEKLY[wd], now)
@@ -289,29 +285,28 @@ def auth() -> None:
 
 # ── 한글 인코딩 시험 (이 PC 에서 사장님이 실행) — 짧은 시험 글 3개를 올려 어느 방식이 맞는지 확인 ──
 def encoding_test(menu: str | None = None) -> None:
-    """방식마다 '[시험 A] 한글 테스트' 같은 짧은 글을 올림. 한글이 제대로 보이는 글자를 알려 주면 그 방식으로 고정.
-    지금까지(2026-11-30): 폼+UTF-8 한 번=깨짐, 폼+UTF-8 두 번(quote)=999, 폼+MS949=깨짐, multipart 날글자=깨짐."""
+    """2차 시험 (2026-12-05): 짧은 글은 방식 A(UTF-8 이중 인코딩)로 성공했는데 실제 글은 999 — 무엇 때문인지 좁히기.
+    같은 방식 A 로 실제 초안을 조금씩 바꿔 4개 올림: 전체 / 링크 뺌 / HTML 뺌 / 앞부분만. 성공·실패를 화면에 표시."""
+    import re as _re
     from urllib.parse import quote_plus
     for k, label in (("NAVER_CLIENT_ID", "Client ID"), ("NAVER_CLIENT_SECRET", "Client Secret"), ("NAVER_REFRESH_TOKEN", "리프레시 토큰")):
-        # 시험 때는 PC 에 남아 있는 값(예전에 잘못 넣은 값일 수 있음)을 쓰지 않고 매번 직접 받음
-        # getpass 는 윈도 명령 프롬프트에서 붙여넣기(Ctrl+V)가 안 됨 → 보이는 입력 (이 PC 화면에만 보이고 저장 안 함)
         os.environ[k] = input(f"{label} 붙여넣기(마우스 오른쪽 클릭 또는 Ctrl+V) 후 Enter: ").strip().strip('"')
     c = _cfg()
     url = f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{menu or c['menu']}/articles"
-    hdr = {"Authorization": f"Bearer {access_token()}"}
-    body = "<p>한글 본문 테스트입니다. 3ds Max</p>"
-    for k in "ABC":
-        subj = f"[시험 {k}] 한글 테스트"
-        if k == "A":  # 네이버 자바 예제와 같은 이중 인코딩 (공백은 +)
-            r = requests.post(url, timeout=30, headers={**hdr, "Content-Type": "application/x-www-form-urlencoded"},
-                              data="subject=" + quote_plus(quote_plus(subj)) + "&content=" + quote_plus(quote_plus(body)))
-        elif k == "B":  # multipart 인데 값은 UTF-8 퍼센트 인코딩 한 번
-            r = requests.post(url, timeout=30, headers=hdr, files={"subject": (None, quote(subj)), "content": (None, quote(body))})
-        else:  # multipart + 이중 인코딩
-            r = requests.post(url, timeout=30, headers=hdr, files={"subject": (None, quote(quote(subj))), "content": (None, quote(quote(body)))})
+    hdr = {"Authorization": f"Bearer {access_token()}", "Content-Type": "application/x-www-form-urlencoded"}
+    item = next((x for x in state()["queue"] if not x.get("kind")), None)
+    full = _ms949(item["content"])
+    variants = {"1-전체": full,
+                "2-링크뺌": _re.sub(r"<a [^>]*>(.*?)</a>", lambda m: m.group(1), full),
+                "3-HTML뺌": _re.sub(r"<[^>]+>", " ", full),
+                "4-앞부분": full[:400]}
+    print(f"원래 글 길이: {len(full)}자")
+    for k, body in variants.items():
+        subj = f"[시험 {k}] 지울 글"
+        data = "subject=" + quote_plus(quote_plus(subj)) + "&content=" + quote_plus(quote_plus(body))
+        r = requests.post(url, data=data, timeout=30, headers=hdr)
         res = (r.json().get("message") or {}).get("result", {}) if r.ok else {}
-        print(k, r.status_code, res.get("articleUrl") or res.get("articleId") or r.text[:150])
-
+        print(k, f"{len(body)}자", "성공" if r.ok else f"실패 {r.status_code}", res.get("articleUrl") or res.get("articleId") or r.text[:120])
 
 if __name__ == "__main__":
     if "--auth" in sys.argv:
