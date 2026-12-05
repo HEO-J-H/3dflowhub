@@ -959,6 +959,13 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
         strategy = core.load_strategy()
     except Exception as e:
         log.warning("주간 요약 메일 실패: %s", e)
+    try:  # 이번 주 추천 오픈소스 (GitHub, 주 1회, AI 1회) — 사장님 원칙: GitHub 의 검증된 오픈소스를 항상 참고
+        import scout
+        r = scout.run()
+        if r != "이번 주 이미 함":
+            log.info("추천 오픈소스: %s", r)
+    except Exception as e:
+        log.warning("추천 오픈소스 실패: %s", e)
     try:  # 네이버 카페(3dmaxs) — 3ds Max 기초 가이드 소개 글 초안·정해진 요일 게시 (공식 API, AI 안 씀)
         import naver_cafe
         r = naver_cafe.run()

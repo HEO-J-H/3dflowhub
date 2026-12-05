@@ -1057,6 +1057,19 @@ with t_auto:
     else:
         st.info("실행 기록을 불러오지 못했습니다.")
 
+    st.subheader("🔭 이번 주 추천 오픈소스 (GitHub)")
+    _sc = core._load_json(core.ROOT / "memory" / "scout.json", {})
+    if _sc.get("picks"):
+        st.caption(f"AI 관리자가 매주 한 번 고름 · {ago(_sc.get('at', ''))} · 별 150개 이상·최근 3개월 관리·MIT/Apache 등만 · "
+                   "설치가 필요한 것은 사장님이 직접 (규칙만 옮겨 쓸 수 있는 건 AI 관리자가 반영)")
+        _how = {"adopt-rules": "규칙 옮겨 쓰기", "install": "설치해서 쓰기", "reference": "참고"}
+        for _p in _sc["picks"]:
+            st.markdown(f"**[{_p['repo']}]({_p['url']})** · ★{_p['stars']:,} · {_p['license']} · {_p['area']}"
+                        + (f" · `{_how.get(_p.get('how'), _p.get('how'))}`" if _p.get("how") else "")
+                        + f"  \n{_p.get('why') or _p.get('desc', '')}")
+    else:
+        st.caption("다음 자동 실행 때 첫 추천이 만들어집니다 (주 1회).")
+
     st.subheader("🧬 자율 진화 현황 (strategy.json)")
     try:
         strat = remote_strategy()

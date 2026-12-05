@@ -128,6 +128,7 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
         out.append(_alert("warning", "오늘 AI 사용량 소진", f"{core.llm_reset_kst()} (한국 시간) 리셋 후 자동 재개"))
     elif cap < 30:
         out.append(_alert("info", f"오늘 AI 여력 {cap}회 남음", f"리셋 {core.llm_reset_kst()} (한국 시간)"))
+    out += ai_health(cfg)
 
     # 4) AI 관리자
     try:
@@ -209,3 +210,42 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
                           d, "rem:" + r.get("title", "")))
 
     return sorted(out, key=lambda a: (LEVEL_ORDER[a["level"]], a["days"] if a["days"] is not None else 9999))
+
+
+def ai_health(cfg: dict | None = None) -> list[dict]:
+    """AI 여력 상시 점검 (사장님 원칙 2026-12-05: 'AI 남은 여력 이상이 없는지 항상 관리').
+    어제 하루(AI 하루 기준)를 보고: ① 너무 많이 남음(버려지는 여력) ② 한도를 다 써 버림 ③ 어디서 썼는지 모르는 호출
+    ④ 한 작업이 결과 없이 많이 씀 — 가이드 보강·제작은 실제로 저장된 개수와 비교."""
+    cfg = cfg or core.load_config()
+    out: list[dict] = []
+    budget = int(cfg.get("llm_daily_budget", 280))
+    usage = core._load_json(core.LLM_USAGE_PATH, {})
+    purpose = core._load_json(core.ROOT / "memory" / "llm_purpose.json", {})
+    days = sorted(d for d in usage if d < core.llm_day())
+    if not days:
+        return out
+    y = days[-1]
+    v = usage[y]
+    used = sum(v.values()) if isinstance(v, dict) else int(v)
+    if used < budget * 0.55:
+        out.append(_alert("info", f"AI 여력이 많이 남음 — 어제 {used}/{budget}회",
+                          "남는 몫을 기존 가이드 보강·오류 해결에 더 쓰도록 보강 개수를 늘릴 수 있어요 (evolve 의 improve 개수)", key="ai_spare"))
+    elif used >= budget:
+        out.append(_alert("warning", f"어제 AI 한도를 다 씀 ({used}/{budget}회)",
+                          "어떤 작업이 많이 썼는지 사이드바 '오늘 AI 어디에 썼나'에서 확인 — 소식 수집 몫이 밀렸을 수 있어요", key="ai_full"))
+    p = {k: n for k, n in (purpose.get(y) or {}).items() if not k.startswith("test_")}
+    unknown = sum(n for k, n in p.items() if k == "?" or k.startswith("?"))
+    if unknown > max(10, used * 0.1):
+        out.append(_alert("info", f"어디서 썼는지 모르는 AI 호출 {unknown}회", "core._record_purpose 기록 범위 확인", key="ai_unknown"))
+    try:  # 결과 없이 쓴 작업: 가이드 보강·제작
+        import guides
+        made = {"guides.improve": sum(1 for g in guides.load_all() if str(g.get("improved_at", "")).startswith(y)),
+                "guides.make_guide": sum(1 for g in guides.load_all() if str(g.get("at", "")).startswith(y))}
+        for k, n_made in made.items():
+            calls = p.get(k, 0)
+            if calls >= 20 and n_made == 0:
+                out.append(_alert("warning", f"AI 낭비 의심: {k} {calls}회 썼는데 결과 0개",
+                                  "같은 주제가 품질 기준에서 계속 떨어지는지 확인", key="ai_waste_" + k))
+    except Exception:  # noqa: BLE001
+        pass
+    return out
