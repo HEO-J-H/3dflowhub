@@ -1,0 +1,98 @@
+{
+  "id": "realtime-foliage-wind-shader",
+  "title": "실시간 식생 바람 셰이더 제작",
+  "task": "Create a wind animation shader using vertex color masking and world-position offset for foliage and grass in real-time engines.",
+  "summary": "정점 색상 마스킹과 월드 포지션 오프셋(WPO)을 활용해 풀과 나뭇잎이 바람에 흔들리는 애니메이션 셰이더를 제작하는 작업입니다. 각 DCC와 엔진은 노드 아키텍처와 셰이더 컴파일 방식에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor → Add → Vector → Separate XYZ & Combine XYZ",
+      "how": "Geometry 노드나 버텍스 페인팅으로 마스크를 칠하고, Shader Editor에서 진동 함수를 더해 월드 포지션을 변형합니다.",
+      "strength": "무료로 빠르게 노드 프로토타이핑 가능",
+      "limit": "실시간 엔진용 WPO 설정이 뷰포트와 다를 수 있음"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor → Standard Surface / OSL Map",
+      "how": "OSL 맵이나 Vertex Paint 모디파이어로 마스크를 지정하고 위치 오프셋을 계산합니다.",
+      "strength": "맥스 기본 파이프라인과의 높은 호환성",
+      "limit": "실시간 엔진 연동 시 별도 셰이더 재작성 필요"
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade → Node Editor",
+      "how": "Vertex Color를 읽어오는 node와 sin/cos 함수 노드를 조합해 포지션 오프셋을 계산합니다.",
+      "strength": "정밀한 버텍스 채널 제어 가능",
+      "limit": "노드 그래프 설정이 다소 복잡함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "VEX / SOP Network → Point VOP",
+      "how": "Point VOP 내부에서 @Cd(버텍스 컬러)와 sin 함수를 결합해 포지션을 직접 오프셋시킵니다.",
+      "strength": "프로시저럴한 애니메이션과 완벽한 제어",
+      "limit": "실시간 엔진용 셰이더로 내보낼 때 USD/FBX 변환 주의"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Material Editor → World Position Offset 노드",
+      "how": "VertexColor의 채널을 마스크로 쓰고 Sine 노드와 곱한 뒤 World Position Offset에 연결합니다.",
+      "strength": "엔진 내에서 가장 직관적이고 강력한 실시간 퍼포먼스",
+      "limit": "머티리얼 복잡도에 따라 렌더 비용 증가"
+    },
+    {
+      "tool": "Shader Graph",
+      "where": "Unity Shader Graph → Position 노드 (World)",
+      "how": "Vertex 모드에서 Position 노드에 Sine 파형과 Vertex Color 마스크를 더해 Final Position에 연결합니다.",
+      "strength": "URP/HDRP 환경에서 시각적으로 빠른 세팅",
+      "limit": "유니티 SRP 버전별 노드 차이 존재"
+    },
+    {
+      "tool": "HLSL",
+      "where": "Custom Expression / Sub-shader 파일",
+      "how": "버텍스 셰이더 단계에서 pos.xyz += sin(_Time.y + pos.x) * vColor.r 코드로 직접 변형합니다.",
+      "strength": "최적의 성능과 완벽한 커스텀 제어",
+      "limit": "HLSL 문법 및 그래픽스 파이프라인 지식 필요"
+    },
+    {
+      "tool": "Substance Designer",
+      "where": "Graph → FX-Maps / 3D View",
+      "how": "바람에 흔들리는 노멀 및 오프셋 맵을 절차적으로 구워 텍스처 채널에 저장합니다.",
+      "strength": "텍스처 기반의 가벼운 디테일 표현 가능",
+      "limit": "버텍스 애니메이션 자체는 DCC나 엔진에서 처리해야 함"
+    }
+  ],
+  "pick": [
+    {
+      "case": "실시간 오픈월드 게임 제작",
+      "tool": "Unreal Engine",
+      "why": "World Position Offset 노드와 Nanite/Foliage 시스템이 연동되어 대규모 풀밭 표현에 가장 유리합니다."
+    },
+    {
+      "case": "에셋 제작 및 프로시저럴 검증",
+      "tool": "Houdini",
+      "why": "Point VOP를 이용해 대량의 나뭇잎 메시 버텍스에 물리적 바람 움직임을 수학적으로 정확하게 부여할 수 있습니다."
+    },
+    {
+      "case": "유니티 기반 모바일/PC 게임 개발",
+      "tool": "Shader Graph",
+      "why": "시각적 노드 편집으로 URP 환경에서 가볍고 빠르게 바람 셰이더를 구현할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "FBX 내보내기 시 반드시 Vertex Color 옵션을 체크해야 마스크 데이터가 유지됩니다.",
+    "툴 간 축 체계(Y-Up vs Z-Up) 차이로 인해 바람 방향이 달라질 수 있으니 임포트 설정에서 축을 확인합니다.",
+    "모델의 스케일(Scale)이 1.0이 아니면 WPO 계산 주기가 틀어지므로 반드시 Apply Scale을 실행합니다.",
+    "머티리얼 파라미터 이름과 버텍스 채널(R, G, B) 매핑 규칙을 팀 내에서 통일합니다."
+  ],
+  "apply": [
+    "풀 메시의 뿌리 부분은 버텍스 컬러 Black, 윗부분은 White로 칠해 하단 고정 상단 흔들림을 구현합니다.",
+    "글로벌 바람 유니폼 변수를 만들어 전체 풀과 나무의 바람 세기를 실시간으로 조절합니다.",
+    "카메라 거리와 연동해 멀리 있는 풀의 바람 연산을 간소화하여 프레임 드랍을 방지합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '바람을 주었는데 풀 전체가 통째로 움직여요', 'fix': 'Vertex Color 페인팅이 뿌리 쪽은 검은색, 잎 끝으로 갈수록 흰색 그라데이션으로 정확히 들어갔는지 확인합니다.'}",
+    "{'mistake': '엔진으로 가져오니 바람 움직임이 너무 빠르거나 느려요', 'fix': 'WPO에 곱해지는 시간(_Time 또는 Time 노드)의 승수(Multiplier) 값을 줄이거나 늘려 속도를 조절합니다.'}",
+    "{'mistake': '나무나 풀의 스케일을 키웠더니 바람에 흔들리는 폭이 비정상적으로 커져요', 'fix': 'Object Scale을 1.0으로 초기화(Apply Scale)한 뒤 오프셋 계산식의 스케일 계수를 재조정합니다.'}"
+  ],
+  "at": "2026-12-05T23:42:43+00:00"
+}
