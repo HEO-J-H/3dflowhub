@@ -1,0 +1,38 @@
+{
+  "id": "substance-3d-designer-cook-error-evaluating-functi-8e105",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Designer: [Cook] Error evaluating function in bitmap node because file format is not supported",
+  "title": "Designer: [Cook] Error evaluating function in bitmap node because file format is",
+  "summary": "Substance 3D Designer에서 'Designer: [Cook] Error evaluating function in bitmap node because file format is not supported' 오류는 비트맵 노드에 연결하거나 로드하려 한 이미지 파일의 포맷이 지원되지 않거나 손상되었을 때 발생합니다.",
+  "causes": [
+    "지원하지 않는 이미지 포맷(예: 특정 압축 방식의 TIFF, 구형 PSD, 특수 RAW 등)을 비트맵 노드에 불러왔을 때",
+    "파일 확장명은 정상이나 실제 내부 파일 포맷이 다른 잘못된 파일일 때",
+    "네트워크 드라이브나 외부 경로의 파일이 손상되었거나 접근 중 인코딩 문제가 발생했을 때"
+  ],
+  "steps": [
+    "Explorer 패널 또는 Graph 뷰에서 문제가 발생한 Bitmap 노드를 선택합니다.",
+    "Properties 패널에서 Input Image 파라미터 경로를 확인하여 연결된 파일 형식을 파악합니다.",
+    "해당 이미지 파일을 Photoshop이나 이미지 뷰어에서 열어 표준 PNG 또는 JPG, 8/16-bit TGA 포맷으로 다시 저장합니다.",
+    "Properties 패널의 Input Image에서 새로 저장한 표준 포맷의 파일을 다시 로드(Reload)하거나 교체합니다.",
+    "Graph를 재계산(F5 키 또는 Cook Graph)하여 오류가 사라지는지 확인합니다."
+  ],
+  "check": [
+    "스니펫 또는 2D View에서 비트맵 노드의 이미지가 깨짐 없이 정상적으로 렌더링되는지 확인합니다.",
+    "Log 패널(Window > Views > Log)에서 '[Cook] Error evaluating function...' 경고 메시지가 더 이상 출력되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "Substance 3D Designer에서 지원하는 표준 이미지 포맷(PNG, JPG, BMP, TGA 등)을 사용합니다.",
+    "외부 텍스처를 프로젝트에 임포트하기 전 프로젝트 폴더 구조 내부로 복사하여 경로 오류와 포맷 호환성 문제를 예방합니다."
+  ],
+  "keywords": [
+    "Substance Designer 비트맵 오류",
+    "file format is not supported",
+    "Bitmap 노드 파일 형식 오류",
+    "Substance 3D Cook Error",
+    "이미지 포맷 지원 안 됨"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-05T05:09:30+00:00"
+}

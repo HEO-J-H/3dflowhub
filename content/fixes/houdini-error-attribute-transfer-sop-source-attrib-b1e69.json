@@ -1,0 +1,38 @@
+{
+  "id": "houdini-error-attribute-transfer-sop-source-attrib-b1e69",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Attribute transfer sop: Source attribute name does not exist on source geometry",
+  "title": "Error: Attribute transfer sop: Source attribute name does not exist on source ge",
+  "summary": "Error: Attribute transfer sop: Source attribute name does not exist on source geometry 에러는 Houdini의 Attribute Transfer SOP 노드에서 소스 지오메트리(두 번째 입력)에 지정된 이름의 어트리뷰트가 실제로 존재하지 않을 때 발생하는 오류입니다.",
+  "causes": [
+    "Attribute Transfer SOP의 'Source Attribute' 입력란에 오타가 있거나 존재하지 않는 어트리뷰트 이름을 적었을 때",
+    "두 번째 입력(Source)으로 연결된 지오메트리에 해당 어트리뷰트가 아직 생성되지 않았거나 이전 노드에서 삭제되었을 때",
+    "포인트(Point) 어트리뷰트와 Primitive 어트리뷰트의 종류가 서로 달라 인식하지 못할 때"
+  ],
+  "steps": [
+    "Attribute Transfer SOP 노드를 더블클릭하여 파라미터 창을 엽니다.",
+    "Attribute 탭 또는 상단의 'Source Attribute' 입력 필드에서 지정한 어트리뷰트 이름을 확인합니다.",
+    "노드 네트워크에서 두 번째 입력(Source)에 연결된 이전 노드를 선택하고, Viewport 우측 상단의 디스플레이 옵션에서 Point Attributes나 Primitive Attributes가 활성화되어 있는지 확인합니다.",
+    "필요한 경우 Source 지오메트리 앞에 Attribute Create SOP 노드를 추가하여 동일한 이름의 어트리뷰트를 미리 생성합니다.",
+    "Geometry Spreadsheet 패널을 열어 Source 입력 지오메트리에 해당 어트리뷰트가 정확히 존재하는지 목록을 확인합니다."
+  ],
+  "check": [
+    "Houdini Viewport 하단 상태 표시줄의 빨간색 오류 메시지가 사라지고 노드 상태가 초록색(Valid)으로 바뀝니다.",
+    "Geometry Spreadsheet에서 타겟 지오메트리로 어트리뷰트가 정상적으로 전송(Transfer)되었는지 확인합니다."
+  ],
+  "prevent": [
+    "어트리뷰트 이름을 직접 타이핑하는 대신 Attribute Create SOP나 Attribute Promote SOP에서 복사하여 사용합니다.",
+    "입력 지오메트리를 변경하거나 노드 체인을 수정할 때 어트리뷰트 이름이 유지되는지 Geometry Spreadsheet로 수시로 점검합니다."
+  ],
+  "keywords": [
+    "Houdini 어트리뷰트 트랜스퍼 에러",
+    "Attribute transfer sop 오류",
+    "Source attribute does not exist",
+    "Houdini attribute transfer",
+    "Houdini source attribute name"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-05T05:09:20+00:00"
+}

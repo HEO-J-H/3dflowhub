@@ -1,0 +1,37 @@
+{
+  "id": "nvidia-omniverse-stage-error-failed-to-export-usd--052a4",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Stage Error: Failed to export USD file because layer contains circular dependencies",
+  "title": "Stage Error: Failed to export USD file because layer contains circular dependenc",
+  "summary": "NVIDIA Omniverse에서 USD 파일을 내보내려 할 때, 레이어 간에 순환 참조(Circular Dependencies)가 발생하여 파일 Export가 차단되는 오류입니다. A 레이어가 B를 참조하고 다시 B가 A를 참조하는 등의 구조적 문제가 원인입니다.",
+  "causes": [
+    "서브레이어(Sublayer)나 참조(Reference) 관계에서 A 파일이 B를 참조하고 동시에 B 파일이 A를 참조하는 순환 구조 형성",
+    "USD 컴포지션(Composition) 아크 설정 실수로 인해 상위 레이어가 하위 레이어를 다시 호출",
+    "복잡한 에셋 조립 과정에서 세션 레이어(Session Layer)와 외부 파일 간의 참조 엉킴"
+  ],
+  "steps": [
+    "Stage 패널을 열어 현재 스테이지의 레이어 계층 구조와 참조 관계를 검토합니다.",
+    "외부 참조(Reference)나 서브레이어(Sublayer) 목록에서 서로 맞물려 있는 순환 고리(A ➔ B ➔ A)를 찾습니다.",
+    "불필요하거나 중복된 참조 및 서브레이어 연결을 제거(Remove Sublayer / Remove Reference)하여 단방향 트리 구조로 정리합니다.",
+    "문제가 되는 에셋을 독립된 USD 파일로 다시 구성한 뒤 올바른 방향으로 다시 참조시킵니다.",
+    "파일 메뉴에서 File > Export를 다시 시도하여 오류가 사라졌는지 확인합니다."
+  ],
+  "check": [
+    "콘솔창에 'circular dependencies' 관련 오류 메시지 없이 USD 파일 Export가 성공적으로 완료되는지 확인합니다.",
+    "Stage 패널에서 레이어 트리가 계층 구조(Hierarchy)를 유지하며 무한 루프 연결이 없는지 확인합니다."
+  ],
+  "prevent": [
+    "USD 에셋을 조립할 때 상하위 관계를 명확히 하고 순환 참조가 생기지 않도록 파이프라인 규칙을 유지합니다.",
+    "복잡한 참조 구조를 만들기 전에 레이어 의존성 Graph를 미리 설계합니다."
+  ],
+  "keywords": [
+    "Omniverse 순환 참조 오류",
+    "Stage Error circular dependencies",
+    "USD 파일 Export 실패",
+    "Omniverse 레이어 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-05T05:09:33+00:00"
+}
