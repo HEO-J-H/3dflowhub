@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Data Channel modifier",
   "title": "Data Channel — 정점 데이터로 절차적 효과",
-  "summary": "Data Channel modifier는 3ds Max에서 메시(Mesh)의 정점, 엣지, 폴리곤 데이터를 직접 읽고 수정하여 프로시저럴한 애니메이션과 변형을 만드는 강력한 모디파이어입니다. 마치 시각적 프로그래밍처럼 데이터를 조합해 복잡한 효과를 쉽게 줍니다.",
+  "summary": "Data Channel Modifier는 3ds Max에서 메시의 정점과 채널 데이터를 읽고 수정해 절차적 변형을 만드는 도구다. 정점 기반 애니메이션을 만들거나 특정 영역에만 Modifier 효과를 제한할 때 쓴다.",
   "when": [
-    "버텍스의 위치나 채널 데이터를 활용해 파라메트릭한 애니메이션을 만들 때",
-    "지오메트리 데이터를 조건부로 선택하여 특정 모디파이어 효과를 제한할 때",
-    "커스텀 채널(Vertex Color, Selection 등)을 계산하고 실시간으로 변형할 때"
+    "Vertex 위치나 채널 데이터를 활용해 절차적 애니메이션을 만들 때",
+    "지오메트리 데이터를 조건부로 선택해 특정 Modifier 효과를 제한할 때",
+    "커스텀 채널을 계산하고 실시간으로 변형할 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Command Panel -> Modify 탭으로 갑니다.",
-    "Modifier List에서 Edit Poly 또는 Editable Poly 상태의 오브젝트에 Data Channel 모디파이어를 추가합니다.",
-    "Data Channel 파라미터에서 Operation을 설정하여 데이터를 입력(Input)할지 수정(Modify)할지 선택합니다.",
-    "Input 서브 메뉴에서 대상 데이터 유형(예: Position, Selection 등)을 지정합니다.",
-    "Modifier List에서 하위에 적용될 변형 모디파이어(예: XForm, Noise 등)를 함께 배치하여 데이터를 연동합니다."
+    "오브젝트를 선택하고 Modify 패널로 이동한다.",
+    "Modifier List에서 Data Channel Modifier를 추가한다.",
+    "Data Channel 파라미터에서 Operation을 설정해 작업 방식을 선택한다.",
+    "Input 서브 메뉴에서 대상 데이터 유형을 지정한다.",
+    "변형 Modifier를 함께 배치해 데이터를 연동한다."
   ],
   "params": [
     {
@@ -42,26 +42,34 @@
   ],
   "examples": [
     {
-      "title": "버텍스 위치 기반 노이즈 애니메이션",
+      "title": "Vertex 위치 기반 노이즈 애니메이션",
       "steps": [
-        "오브젝트에 Data Channel 모디파이어를 추가합니다.",
-        "Input Channel을 Position으로 설정합니다.",
-        "Noise 모디파이어를 Data Channel 위에 쌓아 위치 데이터를 기반으로 흔들림을 줍니다."
+        "오브젝트에 Data Channel Modifier를 추가한다.",
+        "Input Channel을 Position으로 설정한다.",
+        "Noise Modifier를 Data Channel 위에 쌓아 위치 데이터를 기반으로 흔들림을 준다."
       ]
     },
     {
-      "title": "선택 영역(Selection) 데이터 활용",
+      "title": "선택 영역 데이터 활용",
       "steps": [
-        "Editable Poly에서 특정 폴리곤을 미리 선택합니다.",
-        "Data Channel 모디파이어를 추가하여 Selection 데이터를 입력받습니다.",
-        "선택된 영역에만 특정 변형 모디파이어 효과가 집중되도록 마스킹합니다."
+        "Editable Poly에서 특정 폴리곤을 미리 선택한다.",
+        "Data Channel Modifier를 추가해 Selection 데이터를 입력받는다.",
+        "선택된 영역에만 특정 변형 Modifier 효과가 집중되도록 마스킹한다."
+      ]
+    },
+    {
+      "title": "웨이트 기반 Modifier 제어",
+      "steps": [
+        "Vertex Paint 등으로 정점에 웨이트 값을 부여한다.",
+        "Data Channel에서 해당 채널을 입력 소스로 지정한다.",
+        "상단 Modifier의 적용 범위를 웨이트 값에 따라 조절한다."
       ]
     }
   ],
   "mistakes": [
-    "데이터 채널이 비어 있음 → Input Channel이나 Map Channel 설정을 올바른 데이터 소스로 지정했는지 확인",
-    "모디파이어 스택 순서 오류 → Data Channel은 데이터를 공급하거나 수정하므로, 영향을 받을 모디파이어보다 항상 아래나 올바른 스택 위치에 배치",
-    "서브디비전 부족 → 버텍스 단위 데이터를 사용할 때 오브젝트의 세그먼트가 너무 적어 효과가 깨짐 → Turbosmooth나 Tessellate 추가"
+    "데이터 채널이 비어 있음 → Input Channel이나 Map Channel 설정을 올바른 데이터 소스로 지정했는지 확인한다",
+    "Modifier 스택 순서 오류 → Data Channel은 데이터를 공급하거나 수정하므로 영향을 받을 Modifier 아래에 배치한다",
+    "서브디비전 부족 → Vertex 단위 데이터를 사용할 때 오브젝트의 세그먼트가 너무 적어 효과가 깨지면 Turbosmooth나 Tessellate을 추가한다"
   ],
   "related": [
     "Edit Poly",
@@ -98,5 +106,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 3ds Max 모디파이어 스택 구조와 Data Channel의 작동 원리를 정확하게 기술하였으며, UI 명칭과 문제 해결 과정이 실무적으로 잘 작성되었습니다."
-  }
+  },
+  "improved_at": "2026-12-05T22:52:28.576619+00:00",
+  "improve_note": "summary를 90~150자로 조정하고 문장 체계를 매끄럽게 다듬었으며, examples를 3개로 맞추고 실수를 '문제 → 해결' 구조로 정비함."
 }

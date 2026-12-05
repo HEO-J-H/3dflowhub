@@ -5,18 +5,18 @@
   "group": "OpenUSD",
   "name": "usdview and usdcat tools",
   "title": "usdview·usdcat — 명령줄 도구",
-  "summary": "NVIDIA Omniverse의 핵심 구성 요소인 usdview와 usdcat은 USD(Universal Scene Description) 파일의 구조를 빠르게 시각화하고 커맨드라인에서 검사·변환할 수 있는 강력한 툴입니다.",
+  "summary": "USD 파일의 구조를 시각화하고 커맨드라인에서 검사·변환할 수 있는 usdview와 usdcat은 대용량 3D 씬을 빠르게 확인할 때 쓴다.",
   "when": [
-    "USD 파일의 복잡한 계층 구조(Hierarchy)와 Primitive를 가볍게 미리 보고 싶을 때",
-    "대용량 USD 파일을 텍스트 형태(USDA)나 바이너리(USDC)로 변환하거나 내용을 확인할 때",
+    "USD 파일의 복잡한 계층 구조와 Primitive를 가볍게 미리 보고 싶을 때",
+    "대용량 USD 파일을 텍스트 형태나 바이너리로 변환하거나 내용을 확인할 때",
     "파이프라인 내에서 3D 씬 데이터의 오류를 빠르게 디버깅하고 검증할 때"
   ],
   "steps": [
-    "터미널 또는 명령 Prompt를 엽니다.",
-    "usdview 명령어를 입력하고 뒤에 확인할 USD 파일 경로를 지정하여 실행합니다 (예: usdview scene.usda).",
-    "usdview 뷰포트에서 마우스 내비게이션을 사용하여 씬을 회전·이동하며 오브젝트를 확인합니다.",
-    "Left Sidebar의 Prim Tree에서 계층 구조를 선택하여 Inspector 패널에서 속성(Attributes)과 메타데이터를 검사합니다.",
-    "파일 변환이 필요할 때는 usdcat 명령어를 사용해 포맷을 변환합니다 (예: usdcat input.usda -o output.usdc)."
+    "Terminal 또는 명령 Prompt를 엽니다.",
+    "usdview 명령어를 입력하고 뒤에 확인할 USD 파일 경로를 지정하여 실행합니다.",
+    "usdview Viewport에서 Mouse 내비게이션을 사용하여 씬을 회전·이동하며 오브젝트를 확인합니다.",
+    "Left Sidebar의 Prim Tree에서 계층 구조를 선택하여 Inspector 패널에서 속성과 메타데이터를 검사합니다.",
+    "파일 변환이 필요할 때는 usdcat 명령어를 사용해 포맷을 변환합니다."
   ],
   "params": [
     {
@@ -48,23 +48,32 @@
     {
       "title": "USD 파일의 구조와 프로퍼티 검사하기",
       "steps": [
-        "터미널을 열고 usdview [파일명.usd]를 입력하여 뷰어를 실행합니다.",
-        "Prim Tree에서 특정 메쉬나 라이트 Primitive를 클릭합니다.",
+        "Terminal을 열고 usdview [파일명.usd]를 입력하여 뷰어를 실행합니다.",
+        "Prim Tree에서 특정 메쉬나 Light Primitive를 클릭합니다.",
         "Inspector 패널에서 트랜스폼 값과 커스텀 속성이 올바르게 들어갔는지 확인합니다."
       ]
     },
     {
       "title": "USDA 텍스트 파일을 USDC 바이너리로 변환하기",
       "steps": [
-        "터미널을 실행합니다.",
+        "Terminal을 실행합니다.",
         "usdcat input.usda -o output.usdc 명령어를 입력하여 실행합니다.",
         "생성된 USDC 파일의 용량이 줄어들었는지 확인합니다."
+      ]
+    },
+    {
+      "title": "명령줄에서 USD 씬 요약 정보 출력하기",
+      "steps": [
+        "Terminal을 엽니다.",
+        "usdcat input.usd 명령어를 입력하여 파일 내용을 텍스트로 출력합니다.",
+        "출력된 텍스트를 통해 레이어 구성과 메타데이터를 빠르게 파악합니다."
       ]
     }
   ],
   "mistakes": [
     "usdview 실행 시 경로 오류 발생 → 파일 경로에 공백이나 잘못된 문자가 있는지 확인하고 절대 경로로 입력합니다.",
-    "usdcat으로 변환 시 포맷 에러 → 확장자(.usda, .usdc, .usd)가 올바르게 지정되었는지 확인합니다."
+    "usdcat으로 변환 시 포맷 에러 → 확장자가 올바르게 지정되었는지 확인합니다.",
+    "명령어 인식 불가 → 환경 변수에 USD 경로가 올바르게 설정되었는지 확인합니다."
   ],
   "related": [
     "USD",
@@ -100,5 +109,7 @@
       "Storm 렌더러 외에 Hydra 딜리게이트 설정 방법에 대한 구체적인 예시가 부족합니다."
     ],
     "fix_hint": "명령어나 파라미터는 코드 블록으로 구분하고 UI 패널 명칭은 명확한 단계별 목록으로 정리하면 독자가 따라 하기 더 쉽습니다."
-  }
+  },
+  "improved_at": "2026-12-05T22:52:26.144606+00:00",
+  "improve_note": "요약문 글자 수 조정 및 예시 항목 보강, 반복 표현 정제"
 }
