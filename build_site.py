@@ -872,6 +872,22 @@ header .top{position:relative}
 
 .cafe-ask{margin:14px 0 0;padding:12px 16px;border-radius:var(--r);background:var(--surface-2);font-size:15px}
 .cafe-ask a{color:var(--accent);font-weight:700}
+
+/* 화면 점검 반영 (2026-12-05, UI UX Pro Max 기준: 대비 4.5:1·터치 44px·본문 12px 이상) */
+:root{--muted:#5E5E66;--accent:#C8260F;--accent-2:#C8260F}
+@media (prefers-color-scheme:dark){:root{--muted:#A1A1AA;--accent:#FF3B26;--accent-2:#FF3B26}}
+.iconbtn{width:44px!important;height:44px!important}
+.search input{min-height:44px}
+footer .cols a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.gl-k,.gl-tag,.b-lab,.card .kicker,.gcard .k,.lt-b .n,.evmeta .pill{font-size:12px!important}
+.pager a.pg-num.on{background:var(--accent)!important}
+.tk-track a{display:inline-flex;align-items:center;min-height:44px}
+h2.sec a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.k,.lt-v{font-size:12px!important}
+.box h3 a,.box .more{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:420px){.mnav-t{display:none}.mnav summary{min-width:44px;justify-content:center}header .top{gap:4px!important;padding-left:12px!important}.logo .word{font-size:18px!important}}
+@media (max-width:820px){.search:not(:focus-within){flex:none;width:44px}.search:not(:focus-within) input{width:44px;padding:0 0 0 30px}}
+.lt-v{color:var(--text-2)!important;background:var(--surface-2)!important}
 """
 CSS_VER = __import__("hashlib").md5(CSS.encode()).hexdigest()[:8]  # 스타일이 바뀌면 주소가 바뀌어 예전 캐시를 안 씀
 
@@ -1014,7 +1030,7 @@ def nav_tail(root: str) -> str:
     return (f'<button class="iconbtn themebtn" type="button" aria-label="화면 모드: 자동" title="화면 모드 (자동 → 라이트 → 다크)">'
             f'<span class="th-auto" aria-hidden="true">◐</span><span class="th-light" aria-hidden="true">☀</span><span class="th-dark" aria-hidden="true">☾</span></button>'
             f'<a class="iconbtn" href="{root}saved/" aria-label="저장한 글" title="저장한 글">☆</a>'
-            f'<details class="mnav"><summary aria-label="메뉴 열기"><span aria-hidden="true">☰</span> 메뉴</summary>'
+            f'<details class="mnav"><summary aria-label="메뉴 열기"><span aria-hidden="true">☰</span><span class="mnav-t"> 메뉴</span></summary>'
             f'<div class="sheet"><div class="sheet-in">{sheet}<div class="msec"><a href="{root}about/">소개</a>'
             f'<a href="{root}contact/">문의</a></div></div></div></details>')
 
