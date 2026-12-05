@@ -12,11 +12,12 @@
     "기계 장치의 유연한 케이블이나 피스톤 연결부를 만들 때"
   ],
   "steps": [
-    "Create 패널에서 Shapes > Line을 선택해 뼈대가 따라갈 스플라인 커브를 뷰포트에 그립니다.",
-    "Systems 패널에서 Bones를 선택해 구부러질 위치에 뼈대(Bone Chain)를 생성합니다.",
-    "뼈대 체인을 선택하고 Animation > Ik Solvers > Spline IK Solver를 클릭한 뒤, 시작 뼈대와 끝 뼈대 그리고 스플라인을 차례로 클릭하여 링크합니다.",
-    "Modifier List에서 Spline IK Control modifier를 적용하거나, 생성된 IK 헬퍼(Helper)의 파라미터를 이용해 뼈대 개수를 스플라인 노드와 연결합니다.",
-    "Sub-object 모드(Modify 탭)나 Spline의 Vertex를 수정하여 뼈대의 곡선을 조절합니다."
+    "Create 패널의 Shapes에서 Line을 선택해 뼈대가 따라갈 기준 스플라인 커브를 Viewport에 생성합니다.",
+    "Systems 패널에서 Bones를 선택해 구부러질 위치에 뼈대 체인(Bone Chain)을 생성합니다.",
+    "Animation 메뉴의 IK Solvers에서 Spline IK Solver를 선택한 뒤, 시작 뼈대와 끝 뼈대, 그리고 기준 스플라인을 차례대로 클릭하여 연결합니다.",
+    "생성된 Spline IK Solver 또는 뼈대 체인을 선택하고, Modifier List에서 Spline IK Control modifier를 적용합니다.",
+    "Modifier 패널에서 'Create Helpers' 버튼을 눌러 스플라인의 정점을 제어할 헬퍼 오브젝트를 생성합니다.",
+    "생성된 헬퍼를 이동하거나 스플라인의 Vertex를 수정하여 뼈대의 곡선을 조절합니다."
   ],
   "params": [
     {
@@ -44,23 +45,32 @@
     {
       "title": "구부러지는 전선 애니메이션",
       "steps": [
-        "S모양의 Line을 그리고 Bone 체인을 생성합니다.",
+        "S자 형태의 Line을 그리고 그 위에 Bone 체인을 생성합니다.",
         "Spline IK Solver를 적용하여 뼈대가 선을 따라가도록 연결합니다.",
-        "라인의 Vertex를 이동하여 전선의 형태를 실시간으로 바꿉니다."
+        "Modifier에서 Create Helpers를 실행하고 헬퍼를 움직여 전선의 형태를 바꿉니다."
       ]
     },
     {
       "title": "캐릭터의 꼬리 리깅",
       "steps": [
-        "캐릭터 엉덩이에서 끝까지 뻗는 Bone 체인을 배치합니다.",
-        "동일한 경로의 Spline을 생성하고 Spline IK Control modifier를 적용합니다.",
-        "헬퍼 오브젝트를 이용해 꼬리를 좌우로 흔드는 애니메이션을 만듭니다."
+        "캐릭터의 꼬리 부위에 맞추어 Bone 체인을 배치합니다.",
+        "동일한 경로의 스플라인을 생성하고 Spline IK Solver로 연결합니다.",
+        "생성된 헬퍼 오브젝트를 이용해 꼬리를 자연스럽게 흔드는 애니메이션을 만듭니다."
+      ]
+    },
+    {
+      "title": "유연한 유압 호스 연결",
+      "steps": [
+        "기계 장치 사이에 연결될 호스 형태의 Line과 Bone을 준비합니다.",
+        "Spline IK Solver와 Control modifier를 적용하여 뼈대를 제어합니다.",
+        "장치가 움직일 때 호스가 자연스럽게 늘어나고 꺾이도록 헬퍼를 연동합니다."
       ]
     }
   ],
   "mistakes": [
-    "뼈대(Bone)와 스플라인의 축 방향이 일치하지 않아 꺾이는 현상 → Bone 생성 시 Axis Alignment 설정 확인",
-    "스플라인의 세그먼트가 너무 적어 뼈대가 부드럽게 휘지 않음 → Spline의 Interpolation에서 Steps 값을 높여 해결"
+    "뼈대(Bone)와 스플라인의 축 방향이 일치하지 않아 꺾이는 현상 → Bone 생성 시 올바른 Axis Alignment 설정 확인",
+    "스플라인의 세그먼트가 너무 적어 뼈대가 부드럽게 휘지 않음 → Line의 Interpolation에서 Steps 값을 높여 해결",
+    "헬퍼가 스플라인 정점에 생성되지 않거나 제어가 안 됨 → Spline IK Control modifier의 올바른 노드 연결 상태 확인"
   ],
   "related": [
     "Path Deform",
@@ -91,5 +101,7 @@
     "Bones",
     "Bone Chain"
   ],
-  "at": "2026-10-28T00:36:37.179185+00:00"
+  "at": "2026-10-28T00:36:37.179185+00:00",
+  "improved_at": "2026-12-05T03:29:50.541166+00:00",
+  "improve_note": "Spline IK Solver 적용 및 헬퍼 생성 절차를 실제 3ds Max 워크플로우에 맞게 6단계로 세분화하고, 메뉴 경로와 사용법을 정확하게 수정함"
 }
