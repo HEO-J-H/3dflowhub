@@ -171,6 +171,17 @@ def _cp949_ok(ch: str) -> bool:
         return False
 
 
+def _cafe_html(t: str) -> str:
+    """카페 API 가 받는 형태로: <p> 문단만 남기고 다른 태그(<b>·<br>·<a>)는 뺌 — 태그가 있으면 999 (2026-12-05 2차 시험:
+    HTML 뺀 글만 성공, 짧은 <p> 글은 성공). 링크는 주소 글자로 남기면 카페가 자동으로 링크로 바꿈. <br> 은 문단 나눔으로."""
+    import re as _re
+    t = _re.sub(r"<br\s*/?>", "</p><p>", t)
+    t = _re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', lambda m: f"{m.group(2)} {m.group(1)}", t)
+    t = _re.sub(r"<(?!/?p>)[^>]+>", "", t)          # <p>, </p> 말고 모든 태그 제거
+    t = _re.sub(r"<p>\s*</p>", "", t)
+    return t
+
+
 def post(item: dict) -> str:
     """카페 글쓰기 API — 제목·본문은 UTF-8 로 URL 인코딩해서 보내야 한글이 깨지지 않음 (네이버 문서)."""
     c = _cfg()
@@ -178,7 +189,7 @@ def post(item: dict) -> str:
     # (폼+한 번=깨짐, quote 두 번·multipart=깨짐/999 — 시험 글 A 만 한글 정상)
     from urllib.parse import quote_plus
     data = ("subject=" + quote_plus(quote_plus(_ms949(item["subject"])))
-            + "&content=" + quote_plus(quote_plus(_ms949(item["content"]))))
+            + "&content=" + quote_plus(quote_plus(_cafe_html(_ms949(item["content"])))))
     r = requests.post(f"https://openapi.naver.com/v1/cafe/{c['club']}/menu/{item.get('menu') or c['menu']}/articles", data=data, timeout=30,
                       headers={"Authorization": f"Bearer {access_token()}",
                                "Content-Type": "application/x-www-form-urlencoded"})
