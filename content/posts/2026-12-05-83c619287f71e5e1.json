@@ -37,6 +37,21 @@
     {
       "heading": "Blender 5.3 렌더 엔진별 기능 확장",
       "body": "Blender 5.3은 Cycles와 EEVEE의 기능적 경계를 넓히는 업데이트가 포함되었습니다. Cycles는 물리 기반 경로 추적 엔진으로 정확한 빛의 경로를 계산하며 Dispersion 기능을 완벽하게 소화합니다. 반면 EEVEE는 실시간 레이 Tracing 엔진으로서 화면 공간 효과와 쉐이더를 빠르게 처리하는 데 집중합니다."
+    },
+    {
+      "heading": "Blender 5.3 Dispersion 사용을 위한 Cycles 렌더러 설정",
+      "body": "Blender 5.3의 Principled BSDF에 추가된 Dispersion 슬라이더는 Cycles 렌더러 환경에서만 작동하므로, 작업 전 렌더 엔진이 Cycles로 설정되어 있는지 확인해야 합니다. EEVEE는 실시간 레이 Tracing 기반으로 작동하여 이 물리 기반 파장 분산 기능을 직접 지원하지 않습니다. 정확한 무지개 빛 분산 효과를 얻으려면 반드시 Cycles 엔진을 활성화하고 렌더 설정과 노이즈 대책을 함께 점검해야 합니다.",
+      "added": true
+    },
+    {
+      "heading": "Dispersion Scale과 Abbe Number를 활용한 유리 재질 표현",
+      "body": "유리 내부의 정밀한 무지개 분산 스펙트럼을 제어하려면 Dispersion Scale과 Abbe Number 값을 조합해야 합니다. 일반적인 유리는 IOR 1.5 수준을 기준으로 설정하며, 다이아몬드처럼 빛의 굴절과 분산이 강한 재질은 IOR 2.4와 Abbe Number 20 조합을 적용하여 넓은 범위의 빛 스펙트럼을 만들어낼 수 있습니다. 이 파라미터 조작을 통해 복잡한 노드 트리 없이도 사실적인 보석 및 유리 렌더링이 가능해집니다.",
+      "added": true
+    },
+    {
+      "heading": "Cycles 디스퍼전 렌더링 시 노이즈 제어와 Indirect Clamping",
+      "body": "Cycles가 가시광선 파장을 무작위로 샘플링하는 특성상 Dispersion 기능을 켜면 렌더링 노이즈가 급격히 증가하는 트레이드오프가 발생합니다. 유리 내부에서 과도하게 반짝이는 컬러 파편이나 핫스팟 현상을 억제하려면 Indirect Light Clamping 값을 높여주어야 합니다. 최종 이미지의 품질을 확보하기 위해 샘플 카운트를 점진적으로 높이면서 노이즈가 정돈되는 과정을 모니터링하는 작업이 필수적입니다.",
+      "added": true
     }
   ],
   "faq": [
@@ -47,6 +62,14 @@
     {
       "q": "렌더링 시 발생하는 컬러 노이즈는 어떻게 해결하나요?",
       "a": "Indirect Light Clamping 값을 높여주면 유리 내부에서 발생하는 무지개빛 노이즈를 정리하는 데 도움이 됩니다."
+    },
+    {
+      "q": "Blender 5.3의 Dispersion 기능은 EEVEE에서도 사용할 수 있나요?",
+      "a": "아니요, 이 기능은 물리 기반 경로 추적을 수행하는 Cycles 렌더러 환경에서만 작동하며 EEVEE에서는 지원되지 않습니다."
+    },
+    {
+      "q": "Dispersion 적용 시 발생하는 노이즈는 어떻게 줄이나요?",
+      "a": "가시광선 파장 샘플링으로 인해 늘어난 노이즈와 반짝이는 반사 불꽃을 줄이려면 Indirect Light Clamping 값을 높이고 샘플 카운트를 조절해야 합니다."
     }
   ],
   "media": {
@@ -57,5 +80,23 @@
   "notion_id": "",
   "id": "2026-12-05-83c619287f71e5e1",
   "img_ok": "2026-12-05T17:11:39+00:00",
-  "enriched": "2026-12-05"
+  "enriched": "2026-12-05",
+  "refs": [],
+  "videos": [
+    {
+      "id": "P_VPy7W3hsc",
+      "title": "How to Make Rainbow Glass Dispersion in Blender",
+      "author": "Blend Tweaks"
+    },
+    {
+      "id": "WE05xYySyQ8",
+      "title": "Blender 5.3 NEW Glass Feature Is INSANE - Realistic Glass Dispersion Material | Blender 3D Tutorial",
+      "author": "ArtSyndrom3"
+    }
+  ],
+  "enriched_at": "2026-12-05T17:31:52+00:00",
+  "quality": {
+    "before": 874,
+    "after": 1599
+  }
 }
