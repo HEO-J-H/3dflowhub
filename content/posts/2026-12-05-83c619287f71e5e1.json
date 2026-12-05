@@ -1,0 +1,61 @@
+{
+  "title_ko": "Blender 5.3 Principled BSDF Dispersion 슬라이더",
+  "title": "Rainbow glass in Blender 5.3: the new Dispersion slider in Principled BSDF",
+  "url": "https://www.blendernation.com/2026/12/04/rainbow-glass-in-blender-5-3-the-new-dispersion-slider-in-principled-bsdf/",
+  "domain": "3D DCC",
+  "category": "Blender",
+  "topic": "업데이트·출시",
+  "tags": [
+    "Blender",
+    "Principled BSDF",
+    "Dispersion",
+    "Cycles",
+    "Transmission",
+    "블렌더"
+  ],
+  "summary": "Blender 5.3의 Principled BSDF에 추가된 Dispersion 슬라이더를 사용하여 복잡한 노드 조합 없이 유리 재질의 무지개 빛 분산 효과를 직접 렌더링하는 방법을 다룹니다.",
+  "insight": "Blender 5.3에서 새로 도입된 Dispersion Scale과 Dispersion Abbe Number 파라미터는 기존 노드 조작 없이도 Cycles 렌더러에서 자연스러운 빛의 분산 현상을 구현합니다. 단, 무작위 파장 샘플링 특성 때문에 렌더링 노이가 증가하므로 Indirect Light Clamping 조절이 필수적입니다. 다이아몬드 같은 보석 재질을 표현할 때 별도의 RGB 분할 트릭 없이도 물리적으로 정확한 무지개 빛을 얻을 수 있습니다.",
+  "try_it": [
+    "Cycles 렌더 엔진을 활성화하고 뷰포트나 최종 렌더 설정에서 가시광선 샘플링 상태를 확인합니다.",
+    "Principled BSDF 노드의 Transmission 패널에서 Dispersion Scale과 Abbe Number 파라미터를 입력합니다.",
+    "다이아몬드 재질을 연출하기 위해 IOR을 2.4로 설정하고 Abbe Number를 20으로 낮춰 무지개 분산 폭을 넓힙니다.",
+    "분산 효과로 인해 발생하는 컬러 노이즈와 반사 불꽃을 잡기 위해 Indirect Light Clamping 값을 조절합니다."
+  ],
+  "sections": [
+    {
+      "heading": "Principled BSDF Transmission 패널의 Dispersion 슬라이더",
+      "body": "과거에는 유리 프리즘 효과를 내기 위해 커스텀 노드 그룹이나 RGB 분할 방식을 조합해야 했습니다. Blender 5.3 버전부터 Principled BSDF 노드 내부에 Dispersion 기능이 기본 탑재되었습니다. 이제 Transmission 패널에서 슬라이더를 조작하는 것만으로 유리 재질의 무지개 빛 분산 효과를 직접 렌더링할 수 있습니다."
+    },
+    {
+      "heading": "Dispersion Scale과 Abbe Number 설정 방법",
+      "body": "이 기능은 Cycles 렌더러 환경에서만 작동하며 EEVEE에서는 지원되지 않습니다. 분산의 양은 대략 Dispersion Scale을 Abbe Number로 나눈 값으로 결정됩니다. 예를 들어 일반 유리는 IOR 1.5 수준이지만 다이아몬드와 같은 재질은 IOR 2.4와 Abbe Number 20 조합을 사용하여 넓은 스펙트럼의 분산을 만들 수 있습니다."
+    },
+    {
+      "heading": "Cycles 렌더링 노이즈 제어와 Light Clamping",
+      "body": "Cycles가 가시광선 파장을 무작위로 샘플링하기 때문에 디스퍼전 적용 시 렌더링 노이가 늘어나는 트레이드오프가 발생합니다. 유리 내부에서 반짝이는 컬러 반사 불꽃 현상을 줄이려면 Indirect Light Clamping 값을 높여야 합니다. 샘플 카운트를 높여가며 렌더링 이미지가 깨끗해지는 과정을 모니터링하는 작업이 수반됩니다."
+    },
+    {
+      "heading": "Blender 5.3 렌더 엔진별 기능 확장",
+      "body": "Blender 5.3은 Cycles와 EEVEE의 기능적 경계를 넓히는 업데이트가 포함되었습니다. Cycles는 물리 기반 경로 추적 엔진으로 정확한 빛의 경로를 계산하며 Dispersion 기능을 완벽하게 소화합니다. 반면 EEVEE는 실시간 레이 Tracing 엔진으로서 화면 공간 효과와 쉐이더를 빠르게 처리하는 데 집중합니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Blender 5.3의 Dispersion 기능은 어떤 렌더 엔진에서 지원되나요?",
+      "a": "Cycles 렌더 엔진에서만 작동하며, Eevee에서는 지원되지 않습니다."
+    },
+    {
+      "q": "렌더링 시 발생하는 컬러 노이즈는 어떻게 해결하나요?",
+      "a": "Indirect Light Clamping 값을 높여주면 유리 내부에서 발생하는 무지개빛 노이즈를 정리하는 데 도움이 됩니다."
+    }
+  ],
+  "media": {
+    "image": "https://www.blendernation.com/wp-content/uploads/2026/12/opt-2-rainbow-0m30-800x450.jpg.webp",
+    "video": "https://www.youtube.com/watch?v=BuEytawnsmI"
+  },
+  "collected_at": "2026-12-05T17:11:39.568138+00:00",
+  "notion_id": "",
+  "id": "2026-12-05-83c619287f71e5e1",
+  "img_ok": "2026-12-05T17:11:39+00:00",
+  "enriched": "2026-12-05"
+}
