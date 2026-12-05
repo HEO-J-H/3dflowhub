@@ -1,0 +1,77 @@
+{
+  "id": "usd-stage-composition-pipeline",
+  "title": "USD 스테이지 구성 및 레이어링 파이프라인",
+  "task": "Assembling complex scenes, managing layer overrides, and variant sets using Universal Scene Description (USD) for collaborative pipelines.",
+  "summary": "Universal Scene Description(USD)을 활용해 복잡한 3D 장면을 조립하고 레이어 오버라이드와 Variant Sets를 관리하는 방법을 다룹니다. 각 DCC와 게임 엔진은 내부 데이터 구조와 씬 그래프 표현 방식이 달라 가져오기 및 내보내기 설정에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "File → Export / Import → Universal Scene Description (.usd, .usdc, .usda)",
+      "how": "USD 아키텍처 기반의 서브레이어와 Variant Sets를 가져오고 내보내며, Outliner에서 씬 계층을 USD 프레미티브로 관리합니다.",
+      "strength": "가벼운 뷰포트와 노드 기반의 유연한 에셋 관리",
+      "limit": "복잡한 엔터프라이즈 급 레이어 파이프라인 연동은 USD 전문 DCC에 비해 제한적"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "File → Export / Import → USD Export / Import",
+      "how": "USD 스테이지를 구성하고 맥스 노드를 USD 프리미티브로 매핑하며, MaterailX 및 표준 머티리얼을 USD로 변환합니다.",
+      "strength": "익숙한 모디파이어 스택과 에셋 관리 흐름 속에서 USD 스테이지 제어",
+      "limit": "솔라리스 같은 전용 라이팅·레이어 컴포지션 툴셋 부재"
+    },
+    {
+      "tool": "Maya",
+      "where": "File → Export / Import / Universal Scene Description (USD) 및 USD Stage 노드",
+      "how": "Maya USD 플러그인을 통해 USD 데이터를 네이티브 Maya DAG와 동기화하며, Outliner에서 레이어와 Variant를 직접 제어합니다.",
+      "strength": "탄탄한 네이티브 USD 연동으로 파이프라인 통합성이 높음",
+      "limit": "복잡한 대규모 레이어 스택 편집 시 UI 반응 속도가 저하될 수 있음"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Solaris 데스크톱 레이아웃 → LOPs 네트워크 (Sublayer, Reference, Variant Switch 노드)",
+      "how": "LOP(Lighting Operators) 네트워크를 통해 USD 씬 그래프를 노드 기반으로 조립하고, 강력한 레이어 컴포지션과 오버라이드를 수행합니다.",
+      "strength": "업계 최고 수준의 노드 기반 레이어 관리와 Variant 제어",
+      "limit": "절차적 생성에 특화되어 단순 에셋 수정에는 학습 곡선이 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Import / Open USD Stage (USD Stage 패널)",
+      "how": "USD 파일을 실시간으로 읽어 들여 Nanite와 Lumen 환경에서 거대한 씬을 조립하고 레이어와 Variant를 라이브로 전환합니다.",
+      "strength": "실시간 렌더링 환경에서 USD 스테이지를 즉시 확인하고 인터랙션 가능",
+      "limit": "에디터 내에서 복잡한 USD 레이어 구조를 직접 수정하는 작업은 제한적"
+    }
+  ],
+  "pick": [
+    {
+      "case": "절차적인 레이어 조립과 대규모 씬 컴포지션이 필요할 때",
+      "tool": "Houdini",
+      "why": "LOP 노드를 이용해 수많은 에셋과 Variant Sets를 가장 빠르고 유연하게 엮을 수 있습니다."
+    },
+    {
+      "case": "Maya 애니메이션 데이터와 USD 파이프라인을 실시간으로 연동할 때",
+      "tool": "Maya",
+      "why": "네이티브 USD 스테이지 노드를 통해 아티스트가 익숙한 환경에서 레이어 오버라이드를 다룰 수 있습니다."
+    },
+    {
+      "case": "최종 실시간 렌더링과 엔진 내에서 Variant를 전환하며 검수할 때",
+      "tool": "Unreal Engine",
+      "why": "USD Stage 패널을 열어 머티리얼과 지오메트리 Variant를 지연 없이 실시간으로 테스트할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "모든 DCC 간 내보내기 시 축 시스템은 Y-up, 단위는 미터(Meters) 또는 센티미터(cm)로 통일합니다.",
+    "에셋 이름과 Prim 경로에는 공백과 특수문자를 배제하고 영문 스네이크 케이스(_ )나 카멜 케이스를 사용합니다.",
+    "참조(Reference) 경로가 깨지지 않도록 프로젝트 루트 폴더 기준으로 상대 경로를 유지합니다.",
+    "머티리얼 오버라이드 손실을 막기 위해 MaterialX 또는 USD Preview Surface 표준 셰이더를 사용합니다."
+  ],
+  "apply": [
+    "Houdini Solaris에서 조립한 USD 씬을 Unreal Engine의 USD Stage로 불러와 실시간 배경 레이아웃을 완성합니다.",
+    "Blender에서 제작한 파츠별 모델링을 Variant Set로 묶어 Maya와 3ds Max 간 공유 에셋 파이프라인을 구축합니다.",
+    "Omniverse Nucleus 서버에 USD 루트 레이어를 올리고 여러 아티스트가 동시에 레이어 오버라이드를 테스트합니다."
+  ],
+  "pitfalls": [
+    "{'case': 'USD를 가져왔는데 에셋의 위치나 스케일이 비정상적으로 큼', 'fix': '내보내기와 가져오기 옵션에서 단위(Scale Units)와 업축(Up Axis) 설정이 일치하는지 확인합니다.'}",
+    "{'case': 'Variant Sets가 활성화되지 않거나 목록이 비어 있음', 'fix': 'USD 내보내기 시 Variant 정의가 올바른 Prim에 작성되었는지, LOP 또는 Outliner에서 Variant Set 이름이 맞는지 점검합니다.'}",
+    "{'case': '레이어 오버라이드 내용이 저장되지 않고 초기화됨', 'fix': '세션 레이어(Session Layer)에 작업한 내용이 서브레이어(Sublayer) 파일로 올바르게 저장(Save Layer)되었는지 확인합니다.'}"
+  ],
+  "at": "2026-12-05T14:31:08+00:00"
+}

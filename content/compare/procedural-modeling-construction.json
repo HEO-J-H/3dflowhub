@@ -1,0 +1,84 @@
+{
+  "id": "procedural-modeling-construction",
+  "title": "프로시저럴 모델링 및 건설 구조물 생성",
+  "task": "Procedural modeling and generation of parametric architectural or mechanical structures using node-based networks.",
+  "summary": "노드 네트워크를 활용해 매개변수 기반의 건축물이나 기계 구조물을 프로시저럴로 생성하고 수정하는 작업입니다. 각 3D DCC와 게임 엔진은 고유의 노드 그래프 아키텍처와 모디파이어 스택 방식에 따라 파라미터 제어 및 인스턴싱 구현 방식이 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender Geometry Nodes",
+      "where": "Properties -> Modifier -> Add Modifier -> Geometry Nodes",
+      "how": "지정된 커브나 메쉬 입력 소스를 바탕으로 노드 에디터에서 인스턴스 배치와 형태 변형 로직을 조립합니다.",
+      "strength": "직관적인 노드 편집과 실시간 뷰포트 피드백",
+      "limit": "복잡한 조건문 처리가 Houdini에 비해 제한적"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel -> Create -> Shapes 또는 Modifier List -> Edit Poly / Path Deform",
+      "how": "스플라인 경로와 기본 도형을 생성한 뒤 모디파이어 스택을 쌓거나 Max Creation Graph(MCG) 에셋을 불러와 파라미터를 제어합니다.",
+      "strength": "풍부한 기본 모디파이어와 직관적인 스택 구조",
+      "limit": "완전한 노드 기반 절차적 구조물 생성 시 확장성이 낮음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Windows -> Node Editor 또는 Modeling Toolkit",
+      "how": "컨스트럭션 히스토리와 노드 연결을 통해 히스토리를 유지하며 형태를 변형하고 파라미터를 노출합니다.",
+      "strength": "전통적인 DAG 구조를 활용한 세밀한 애니메이션 연동",
+      "limit": "절차적 에셋 생성을 위한 전용 노드 네트워크의 가시성이 낮음"
+    },
+    {
+      "tool": "Maya Bifrost",
+      "where": "Windows -> Bifrost Graph Editor",
+      "how": "비프스트 그래프 에디터에서 노드를 조합하여 절차적 메쉬 생성 및 구조물 어셈블리 시스템을 구축합니다.",
+      "strength": "강력한 다목적 프로시저럴 노드 시스템",
+      "limit": "초기 학습 곡선이 가파르고 뷰포트 최적화 설정이 필요함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View -> Tab 키 후 SOP 노드 검색 (예: Grid, Copy to Points)",
+      "how": "지오메트리 네트워크(SOP) 내에서 노드를 직렬 및 병렬로 연결하여 매개변수 기반의 완전한 절차적 구조물을 만듭니다.",
+      "strength": "업계 최고 수준의 프로시저럴 제어력과 유연성",
+      "limit": "비예술가형 UI와 가파른 학습 곡선"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser -> Blueprint 클래스 생성 후 Construction Script 작성",
+      "how": "블루프린트 컨스트럭션 스크립트와 PCG(Procedural Content Generation) 프레임워크를 조합해 뷰포트에서 실시간으로 파라미터 구조물을 제어합니다.",
+      "strength": "게임 엔진 내에서 실시간 매개변수 조절 및 렌더링",
+      "limit": "정교한 폴리곤 단위의 프로시저럴 모델링 편집에는 한계가 있음"
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 규칙과 파라미터를 지닌 대규모 건축/기계 모듈을 제작할 때",
+      "tool": "Houdini",
+      "why": "노드 기반의 완벽한 프로시저럴 제어로 수많은 바리에이션을 한 번에 생성할 수 있습니다."
+    },
+    {
+      "case": "블렌더 작업 환경에서 커브와 메쉬를 결합한 기계적 구조물을 빠르게 만들 때",
+      "tool": "Blender Geometry Nodes",
+      "why": "추가 플러그인 없이 애드온 수준의 강력한 노드 에디팅을 실시간으로 활용할 수 있습니다."
+    },
+    {
+      "case": "언리얼 엔진 레벨 내에서 실시간으로 파라미터를 바꿔가며 구조물을 배치할 때",
+      "tool": "Unreal Engine",
+      "why": "블루프린트와 PCG를 연동해 엔진 안에서 즉시 결과물을 확인하고 인터랙션할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 이동 시 축 시스템 차이(Z-up vs Y-up)를 고려하여 익스포트 시 축 설정을 확인합니다.",
+    "스케일 값 왜곡을 막기 위해 내보내기 전 Transform Apply(Blender의 경우 Ctrl+A -> All Transforms)를 반드시 실행합니다.",
+    "SubD 레벨이나 고해상도 메쉬는 FBX 또는 USD 포맷으로 변환할 때 폴리곤 밀도를 적절히 조절합니다.",
+    "절차적 구조물에 부여된 파라미터나 인스턴스는 베이크(Bake) 처리하여 정적 메쉬로 전환한 뒤 내보냅니다."
+  ],
+  "apply": [
+    "건축 시각화에서 창문, 난간, 파이프 라인을 파라미터 기반으로 대량 생성하여 디자인 수정에 유연하게 대응합니다.",
+    "sci-fi 메카닉 디자인에서 패널라인과 볼트 요소를 노드 규칙으로 자동 배치해 작업 시간을 단축합니다.",
+    "게임 배경 제작 시 모듈식 벽체와 구조물을 절차적으로 결합해 레벨 디자인의 다양성을 높입니다."
+  ],
+  "pitfalls": [
+    "{'mistake': 'Blender에서 노드 수정을 거쳤으나 오브젝트 크기가 비정상적으로 적용되는 현상', 'fix': 'Object 모드에서 Ctrl+A를 눌러 Scale 값을 1.0으로 초기화합니다.'}",
+    "{'mistake': 'Houdini에서 만든 구조물을 FBX로 내보냈을 때 인스턴스가 깨지는 현상', 'fix': '익스포트 전 Pack and Instance 노드나 Copy to Points 결과를 실제 메쉬로 고정(Bake)합니다.'}",
+    "{'mistake': '언리얼 엔진 블루프린트 컨스트럭션 스크립트 실행 시 뷰포트가 멈추거나 버벅이는 현상', 'fix': '루프 연산 횟수(Iterations)를 낮추고 LOD 및 Nanite 설정을 최적화합니다.'}"
+  ],
+  "at": "2026-12-05T14:30:57+00:00"
+}
