@@ -1,0 +1,82 @@
+{
+  "id": "dynamic-fracture-voronoi-destruction",
+  "title": "다이나믹 프랙처 및 보로노이 파괴 시스템",
+  "task": "Setting up procedural fracture patterns, Voronoi splitting, and rigid body debris clustering for complex destruction sequences.",
+  "summary": "구조물 파괴와 강체 분산 시뮬레이션은 Voronoi 알고리즘과 물리 솔버를 사용해 오브젝트를 조각내고 충돌을 계산하는 작업입니다. 툴마다 내장된 절차적 분해 방식과 실시간 물리 연동 수준에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Fracture (또는 Cell Fracture 애드온)",
+      "how": "Cell Fracture 애드온으로 오브젝트를 여러 조각으로 나누고 Rigid Body 물리 시뮬레이션을 설정합니다.",
+      "strength": "내장 기능과 파이썬 스크립트로 빠른 파편 생성 가능",
+      "limit": "대규모 복잡한 시뮬레이션에서 베이킹과 연산 속도 저하"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Geometry → TyFlow (또는 MassFX)",
+      "how": "tyFlow 파티클 시스템을 이용해 Voronoi 분해와 강체 물리 충돌, 파편 클러스터링을 절차적으로 처리합니다.",
+      "strength": "tyFlow를 통한 정교하고 유연한 노드 기반 파괴 제어",
+      "limit": "기본 MassFX만으로는 복잡한 분쇄 연산에 한계가 있음"
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴셋 → Mash 또는 Bullet (또는 Bifrost)",
+      "how": "Bullet 물리 엔진과 Voronoi Fracture 도구를 결합하여 강체 파괴와 충돌을 시뮬레이션합니다.",
+      "strength": "MASH와 연계한 직관적인 파편 연출",
+      "limit": "전용 파괴 솔버의 기능이 전문 툴에 비해 단순함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "네트워크 뷰 → Tab → Voronoi Fracture 노드 및 RBD Bullet Solver",
+      "how": "노드 기반으로 Voronoi 패턴을 만들고 RBD 재질과 상호작용을 계산하여 정밀한 파괴 시퀀스를 구축합니다.",
+      "strength": "업계 최고 수준의 대규모 파괴 및 파편 제어",
+      "limit": "가파른 학습 곡선"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → 3D Mesh 우클릭 → Fracture",
+      "how": "Chaos Destruction 시스템의 Geometry Collection을 생성하고 Fracture 에디터에서 균열을 설정합니다.",
+      "strength": "실시간 게임 엔진 내에서 직접 파괴와 물리 연동 가능",
+      "limit": "소스 메시의 토폴로지 품질에 결과가 크게 좌우됨"
+    },
+    {
+      "tool": "Maya Bullet",
+      "where": "FX 메뉴셋 → Bullet → Voronoi Fracture",
+      "how": "Bullet 솔버를 활용해 강체 간의 충돌과 파편 비산을 계산합니다.",
+      "strength": "빠른 강체 충돌 계산",
+      "limit": "세밀한 파편 군집 제어가 어려움"
+    }
+  ],
+  "pick": [
+    {
+      "case": "영화 및 VFX 수준의 대규모 건물 붕괴",
+      "tool": "Houdini",
+      "why": "절차적 노드 네트워크로 수백만 개의 파편과 클러스터를 정밀하게 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 실시간 상호작용하는 파괴",
+      "tool": "Unreal Engine",
+      "why": "Chaos Destruction을 통해 플레이어의 물리적 충격에 즉각 반응하는 구조물을 만들 수 있기 때문입니다."
+    },
+    {
+      "case": "빠른 프로토타이핑 및 중소규모 모션그래픽",
+      "tool": "Blender",
+      "why": "Cell Fracture와 Rigid Body를 사용해 복잡한 플러그인 없이 빠르게 결과를 낼 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 이동 시 미터(Meter) 단위와 Z-Up 또는 Y-Up 축 방향을 일치시킵니다.",
+    "내보내기 전 Transform 속성(Scale, Rotation)을 반드시 Apply(초기화)합니다.",
+    "파편 오브젝트는 식별 가능한 이름 규칙(Prefix)을 적용해 내보냅니다."
+  ],
+  "apply": [
+    "건물이 무너지는 애니메이션을 제작할 때 메인 구조물과 미세한 파편(Debris) 레이어를 분리하여 합성합니다.",
+    "게임 배경에 쓰일 실시간 파괴 오브젝트를 Unreal Engine Chaos로 가져와 최적화된 LOD를 설정합니다.",
+    "Houdini에서 생성한 고폭발 파괴 시뮬레이션을 USD 포맷으로 변환해 파이프라인 전반에 공유합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '파편이 서로 겹치거나 뚫고 나가는 현상', 'fix': '콜리전 헐(Collision Hull) 두께를 조정하고 솔버의 서브스텝(Sub-steps) 값을 늘립니다.'}",
+    "{'mistake': 'Blender에서 셀 프랙처 후 파편이 제자리에서 터지는 현상', 'fix': '오브젝트의 Origin(원점)이 올바른 위치에 있는지 확인하고 스케일을 적용합니다.'}"
+  ],
+  "at": "2026-12-05T20:33:52+00:00"
+}
