@@ -1,0 +1,37 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-editable-poly-face-3febc",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Editable_Poly face index out of range",
+  "title": "MAXScript: Runtime error: Editable_Poly face index out of range 오류 해결",
+  "summary": "MAXScript: Runtime error: Editable_Poly face index out of range 오류는 3ds Max에서 Script를 실행할 때 존재하지 않는 면(Face) 번호를 참조하려고 할 때 발생하는 Runtime 오류입니다. 주로 삭제된 폴리곤이나 잘못된 인덱스를 호출할 때 발생합니다.",
+  "causes": [
+    "폴리곤을 삭제하거나 병합하여 전체 면 개수가 줄어들었으나, Script가 이전의 높은 면 번호를 그대로 참조할 때",
+    "배열이나 루프에서 면 인덱스 범위를 1부터 시작하는 3ds Max의 기준에 맞추지 않고 0이나 잘못된 값으로 계산했을 때",
+    "비어 있거나 선택된 오브젝트가 없는 상태에서 면 속성에 접근하려고 할 때"
+  ],
+  "steps": [
+    "MAXScript Listener (F11) 또는 Editor에서 에러가 발생한 Script 라인을 확인합니다.",
+    "Script 내 면 인덱스를 다루는 반복문(For loop) 범위가 현재 오브젝트의 실제 면 개수(polyOp.getNumFaces)를 초과하지 않는지 검토합니다.",
+    "오브젝트를 수정(Edit Poly 작업 등)하기 전후로 면 번호가 변경되므로, 하드코딩된 면 번호 대신 최신 상태의 인덱스를 동적으로 가져오도록 코드를 수정합니다.",
+    "Script 실행 전 대상 오브젝트가 Editable Poly 타입인지, 그리고 면이 실제로 존재하는지 확인하는 조건문(if isValidNode 등)을 추가합니다."
+  ],
+  "check": [
+    "Script를 다시 실행했을 때 MAXScript Listener에 더 이상 Runtime error가 출력되지 않는지 확인합니다.",
+    "Viewport에서 Script가 의도한 면에 정상적으로 적용되는지 확인합니다."
+  ],
+  "prevent": [
+    "Script 작성 시 항상 polyOp.getNumFaces를 통해 현재 면의 총 개수를 동적으로 조회하여 범위 초과를 방지합니다.",
+    "모델링 수정 작업으로 면 번호가 바뀔 수 있는 시점에서는 인덱스 기반 접근보다 명시적인 이름이나 선택(Selection) 상태를 활용합니다."
+  ],
+  "keywords": [
+    "MAXScript face index out of range",
+    "3ds Max 스마트스크립트 오류",
+    "Editable_Poly 에러",
+    "MAXScript Runtime 에러",
+    "폴리곤 인덱스 초과"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-06T02:22:47+00:00"
+}

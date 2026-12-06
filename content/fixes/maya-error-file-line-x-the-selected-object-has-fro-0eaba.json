@@ -1,0 +1,37 @@
+{
+  "id": "maya-error-file-line-x-the-selected-object-has-fro-0eaba",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The selected object has frozen transforms and cannot be reset",
+  "title": "# Error: file: line X: The selected object has frozen transforms and cannot be r",
+  "summary": "Maya에서 트랜스폼이 Freeze된 오브젝트를 초기화(Reset Transformation)하려고 할 때 발생하는 오류입니다. 이미 변환 값이 영점 처리되어 있어 초기화 명령을 수행할 수 없습니다.",
+  "causes": [
+    "이미 Freeze Transformations를 실행한 오브젝트에 다시 Reset Transform 명령을 내린 경우",
+    "스크립트나 플러그인이 프리즈된 오브젝트를 대상으로 일괄 초기화(Reset)를 실행할 때",
+    "그룹 하위의 계층 구조나 피벗 조정 과정에서 트랜스폼 상태가 충돌을 일으킨 경우"
+  ],
+  "steps": [
+    "오류를 일으킨 오브젝트를 Outliner나 Viewport에서 선택합니다.",
+    "메뉴바에서 Modify → Reset Transformations 대신 Transform 속성이 이미 기본값(Translate/Rotate 0, Scale 1)인지 확인합니다.",
+    "만약 Script 실행 중 발생했다면, Script 에디터(Script Editor)에서 선택한 오브젝트의 Freeze 상태를 건너뛰도록 조건을 수정합니다.",
+    "멜(MEL) 명령어를 직접 쓸 경우, `undo`나 `freezeTransform` 상태를 체크하는 예외 처리를 추가합니다."
+  ],
+  "check": [
+    "Channel Box에서 Translate와 Rotate 값이 0, Scale 값이 1로 고정되어 있는지 확인합니다.",
+    "동일한 스크립트나 명령어를 다시 실행했을 때 에러 메시지가 더 이상 출력되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "이미 프리즈된 오브젝트에 불필요한 Reset Transform 명령을 반복하지 않도록 Script 로직을 점검합니다.",
+    "작업 전 오브젝트의 상태(Attribute)를 확인하는 조건문을 Script에 포함합니다."
+  ],
+  "keywords": [
+    "Maya 에러 해결",
+    "The selected object has frozen transforms",
+    "Maya Freeze 트랜스폼 오류",
+    "Reset Transformation 에러",
+    "frozen transforms cannot be reset"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-06T02:22:53+00:00"
+}

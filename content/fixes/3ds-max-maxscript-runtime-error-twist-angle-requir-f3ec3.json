@@ -1,0 +1,37 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-twist-angle-requir-f3ec3",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Twist angle requires valid gizmo bounds",
+  "title": "MAXScript: Runtime error: Twist angle requires valid gizmo bounds 오류 해결",
+  "summary": "MAXScript: Runtime error: Twist angle requires valid gizmo bounds 오류는 3ds Max에서 Twist Modifier를 Script로 제어할 때 기즈모의 범위나 크기 값이 올바르지 않아 발생하는 Runtime 오류입니다.",
+  "causes": [
+    "Twist Modifier가 생성되거나 Script로 호출될 때 기즈모(Gizmo)의 상하 바운즈(Bounds) 값이 0이거나 초기화되지 않은 경우",
+    "Script 내에서 기즈모 하위 오브젝트의 위치나 크기 속성을 비정상적인 값으로 설정한 경우",
+    "선택된 오브젝트에 Twist Modifier가 올바르게 적용되지 않은 상태에서 Script가 파라미터에 접근한 경우"
+  ],
+  "steps": [
+    "Command Panel의 Modify 탭에서 오브젝트에 Twist Modifier가 정상적으로 추가되어 있는지 확인합니다.",
+    "Modifier List 아래의 서브오브젝트 수준에서 Gizmo를 선택하고 Viewport에서 기즈모의 크기와 위치가 올바른지 확인합니다.",
+    "MAXScript 리스너(F11)에서 해당 Modifier의 기즈모 바운즈 속성(예: .gizmo length 또는 상하 범위 값)에 0보다 큰 유효한 값이 들어가도록 코드를 수정합니다.",
+    "Script 실행 전 addModifier 명령어로 Modifier를 추가한 후 한 틱(tick) 쉬거나 Particle/지오메트리 갱신을 기다린 뒤 각 속성을 제어하도록 코드를 보완합니다."
+  ],
+  "check": [
+    "MAXScript 리스너 창에서 더 이상 Runtime 오류 메시지가 출력되지 않는지 확인합니다.",
+    "Viewport에서 트위스트 효과가 오브젝트에 정상적으로 적용되는지 확인합니다."
+  ],
+  "prevent": [
+    "Script로 Modifier를 생성할 때 기즈모의 크기나 높이 속성을 누락하지 않고 함께 정의합니다.",
+    "Modifier 추가 직후 속성 값을 변경하기 전에 노드 갱신 과정을 고려하여 Script 구조를 작성합니다."
+  ],
+  "keywords": [
+    "Twist angle requires valid gizmo bounds",
+    "MAXScript Twist 오류",
+    "3ds Max Twist 기즈모 오류",
+    "MAXScript Runtime 에러",
+    "Twist modifier gizmo size"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-06T02:22:49+00:00"
+}
