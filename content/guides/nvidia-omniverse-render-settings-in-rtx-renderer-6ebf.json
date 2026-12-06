@@ -5,18 +5,18 @@
   "group": "USD Composer",
   "name": "Render settings in RTX renderer",
   "title": "RTX 렌더 설정",
-  "summary": "NVIDIA Omniverse의 RTX 렌더러 설정을 통해 실시간 패스 트레이싱과 고품질 레이 트레이싱 결과물을 빠르게 얻습니다. 물리 기반 렌더링 환경에서 시각적 품질과 성능의 균형을 맞출 수 있습니다.",
+  "summary": "NVIDIA Omniverse Render Settings 패널에서 RTX 렌더러의 패스 Tracing과 실시간 모드를 설정하는 기능입니다. 물리 기반 렌더링 환경에서 시각적 품질과 성능의 균형을 맞출 때 사용합니다.",
   "when": [
-    "건축 인테리어 시각화에서 정확한 반사와 전역 조명(Global Illumination)이 필요할 때",
-    "대규모 USD 씬을 실시간 레이 트레이싱으로 부드럽게 검토할 때",
-    "최종 렌더링 출력을 위해 노이즈가 적고 선명한 패스 트레이싱 결과물을 만들 때"
+    "건축 Interior 시각화에서 정확한 반사와 전역 조명(Global Illumination)이 필요할 때",
+    "대규모 USD 씬을 실시간 레이 Tracing으로 부드럽게 검토할 때",
+    "최종 렌더링 출력을 위해 노이즈가 적고 선명한 패스 Tracing 결과물을 만들 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Kit 기반 앱(예: Isaac Sim, USD Composer)을 엽니다.",
-    "상단 메뉴에서 Window > Rendering > Render Settings를 선택해 패널을 엽니다.",
-    "Renderer 드롭다운 메뉴에서 Real-Time 대신 Path Tracing 또는 RTX Real-Time 모드를 선택합니다.",
-    "Samples per Pixel 값을 조절하여 렌더링 품질과 속도를 타협합니다.",
-    "Denoiser 옵션을 활성화하여 패스 트레이싱의 노이즈를 실시간으로 줄입니다."
+    "NVIDIA Omniverse 기반 앱을 엽니다.",
+    "상단 메뉴에서 Window → Rendering → Render Settings를 선택해 패널을 엽니다.",
+    "Renderer 메뉴에서 Path Tracing 또는 RTX Real-Time 모드를 선택합니다.",
+    "Samples per Pixel 값을 조절해 렌더링 품질과 속도를 맞춥니다.",
+    "Denoiser 옵션을 켜서 패스 Tracing 노이즈를 줄입니다."
   ],
   "params": [
     {
@@ -44,23 +44,31 @@
     {
       "title": "실내 건축 렌더링 품질 높이기",
       "steps": [
-        "Render Settings에서 Renderer를 Path Tracing으로 변경합니다.",
-        "Max Bounces 값을 높여 빛이 방 안 구석까지 자연스럽게 닿도록 합니다.",
-        "Denoiser를 켜서 렌더링 잔상을 빠르게 정리합니다."
+        "Render Settings에서 Renderer를 Path Tracing으로 변경한다.",
+        "Max Bounces 값을 높여 빛이 방 안 구석까지 자연스럽게 닿도록 한다.",
+        "Denoiser를 켜서 렌더링 잔상을 빠르게 정리한다."
       ]
     },
     {
-      "title": "실시간 인터랙티브 작업 속도 최적화",
+      "title": "실시간 Interactive 작업 속도 최적화",
       "steps": [
-        "Renderer를 RTX Real-Time으로 설정합니다.",
-        "Reflections와 Shadows 옵션을 조절해 프레임 레이트를 확보합니다.",
-        "복잡한 라이팅 영역은 샘플링 한도를 낮춰 뷰포트 반응 속도를 유지합니다."
+        "Renderer를 RTX Real-Time으로 설정한다.",
+        "Reflections와 Shadows 옵션을 조절해 프레임 레이트를 확보한다.",
+        "복잡한 라이팅 영역은 샘플링 한도를 낮춰 Viewport 반응 속도를 유지한다."
+      ]
+    },
+    {
+      "title": "유리 및 거울 반사 표현 정밀 제어",
+      "steps": [
+        "Path Tracing 모드에서 Max Bounces 수치를 4 이상으로 올린다.",
+        "Firefly Filter를 활성화해 반사 표면의 튀는 노이즈를 잡는다."
       ]
     }
   ],
   "mistakes": [
-    "샘플 수(Samples per Pixel)를 무조건 너무 높게 설정함 → 렌더링 속도가 지나치게 느려지므로 Denoiser와 조합하여 적정 수준을 찾습니다.",
-    "Max Bounces 값을 너무 낮게 설정함 → 유리잔이나 거울 내부의 빛 반사가 검게 렌더링되므로 반사 횟수를 늘려줍니다."
+    "Samples per Pixel을 무조건 높게 설정함 → 렌더링 속도가 지나치게 느려지므로 Denoiser와 조합해 적정 수준을 찾는다.",
+    "Max Bounces 값을 너무 낮게 설정함 → 유리잔이나 거울 내부의 빛 반사가 검게 렌더링되므로 반사 횟수를 늘린다.",
+    "Denoiser를 끈 채로 패스 Tracing을 구동함 → 노이즈가 제거되는 데 오랜 시간이 걸리므로 디노이저를 함께 켠다."
   ],
   "related": [
     "USD",
@@ -91,5 +99,7 @@
     "Rendering",
     "Render Settings"
   ],
-  "at": "2026-10-31T01:39:26.624962+00:00"
+  "at": "2026-10-31T01:39:26.624962+00:00",
+  "improved_at": "2026-12-06T09:54:24.046046+00:00",
+  "improve_note": "메뉴 경로 표기를 화살표로 통일하고 예시와 실수를 규격에 맞게 보완함."
 }
