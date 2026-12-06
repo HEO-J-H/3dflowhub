@@ -5,20 +5,19 @@
   "group": "기본 조작",
   "name": "Digital Assets (HDA) basics",
   "title": "HDA — 나만의 노드 만들기",
-  "summary": "Digital Asset (HDA)은 Houdini의 노드 네트워크를 하나의 재사용 가능한 컴포넌트로 패키징해, 사용자 정의 인터페이스와 버전을 관리할 수 있게 해줍니다.",
+  "summary": "Houdini Digital Asset (HDA) 기능을 활용해 노드 네트워크를 재사용 가능한 컴포넌트로 패키징하고 사용자 정의 인터페이스를 구성할 때 쓴다.",
   "when": [
     "복잡한 프로시저를 여러 씬에서 재사용하고 싶을 때",
-    "팀 작업 시 동일한 툴을 공유·버전 관리해야 할 때",
-    "노드 네트워크를 깔끔하게 정리하고 파라미터만 노출하고 싶을 때"
+    "팀 작업 시 동일한 툴을 공유하고 버전 관리해야 할 때",
+    "노드 네트워크를 정리하고 필요한 파라미터만 노출하고 싶을 때"
   ],
   "steps": [
-    "Network View에서 원하는 SOP/OBJ 네트워크를 만든다",
-    "네트워크 바깥을 클릭해 네트워크 레벨을 선택한 뒤 오른쪽 클릭 → Create Digital Asset 선택",
-    "Create Digital Asset 대화상에서 Name, Label, Save Location 지정 후 Accept",
-    "Type Properties 창이 열리면 Parameters 탭에서 노출할 파라미터를 Add → Rename, Default 설정",
-    "Optional: Scripts 탭에서 Init Script나 OnCreated Script 추가",
-    "Apply → Accept 후 HDA 파일(.hda) 저장",
-    "Content Browser 혹은 Tab 메뉴에서 새 HDA를 검색·드래그해 씬에 배치"
+    "Network View에서 원하는 SOP 또는 OBJ 네트워크를 만든다.",
+    "네트워크를 Mouse 우클릭하고 Type Properties 대신 Create Digital Asset을 선택한다.",
+    "Create Digital Asset 대화상자에서 Name, Label, Save Location을 지정한 뒤 Accept를 누른다.",
+    "Type Properties 창의 Parameters 탭에서 노출할 파라미터를 추가하고 이름과 기본값을 설정한다.",
+    "Apply와 Accept를 차례로 눌러 HDA 파일(.hda)로 저장한다.",
+    "Tab 메뉴에서 새로 만든 HDA를 검색해 씬에 배치한다."
   ],
   "params": [
     {
@@ -50,26 +49,35 @@
     {
       "title": "파이프 굽히기 HDA",
       "steps": [
-        "Curve SOP와 Sweep SOP를 연결해 파이프 형태 만들기",
-        "Subnet에 네트워크를 넣고 오른쪽 클릭 → Create Digital Asset",
-        "Parameters 탭에 'Bend Angle' (Float) 추가",
-        "HDA를 씬에 배치하고 Bend Angle 값을 조정해 파이프 굽힘"
+        "Curve SOP와 Sweep SOP를 연결해 기본 파이프 형태를 만든다.",
+        "네트워크를 Mouse 우클릭하고 Create Digital Asset을 선택한다.",
+        "Parameters 탭에 Bend Angle 파라미터를 추가한다.",
+        "씬에 HDA를 배치하고 Bend Angle 값을 조정해 파이프를 굽힌다."
       ]
     },
     {
       "title": "랜덤 트리 생성기",
       "steps": [
-        "L-System SOP와 Copy SOP를 연결해 기본 트리 만들기",
-        "Subnet에 넣고 Create Digital Asset",
-        "Parameters에 'Branch Density'와 'Height Scale' 추가",
-        "HDA를 여러 씬에 배치해 각각 다른 트리 형태 생성"
+        "L-System SOP와 Copy SOP를 연결해 트리 모델을 만든다.",
+        "서브넷으로 묶은 뒤 Create Digital Asset을 실행한다.",
+        "Branch Density와 Height Scale 파라미터를 추가한다.",
+        "HDA를 여러 씬에 배치해 각각 다른 형태의 나무를 만든다."
+      ]
+    },
+    {
+      "title": "단풍잎 Particle 산포기",
+      "steps": [
+        "Scatter SOP와 Copy to Points SOP를 연결해 단풍잎을 배치한다.",
+        "네트워크를 선택하고 Create Digital Asset을 실행한다.",
+        "Count와 Scale Variation 파라미터를 노출시킨다.",
+        "지형 지오메트리에 HDA를 적용해 잎의 밀도와 크기를 조절한다."
       ]
     }
   ],
   "mistakes": [
-    "파라미터 이름을 중복 지정 → 파라미터 창에서 이름을 고유하게 바꾸고 Save",
-    "HDA를 수정했지만 기존 Instance에 반영되지 않음 → Asset → Reload Asset 또는 Reload All Assets 실행",
-    "버전 저장을 안 함 → 파일 → Save Asset As 로 새 버전 저장 후 팀에 공유"
+    "파라미터 이름을 중복 지정함 → 파라미터 창에서 이름을 고유하게 바꾸고 저장한다.",
+    "HDA를 수정했는데 기존 Instance에 반영되지 않음 → Asset 메뉴에서 Reload Asset을 실행한다.",
+    "버전 저장을 누락함 → File 메뉴에서 Save Asset As를 골라 새 버전으로 저장한다."
   ],
   "related": [
     "Parameter Interface",
@@ -98,5 +106,7 @@
     "OBJ",
     "Create Digital Asset"
   ],
-  "at": "2026-11-07T03:08:53.514110+00:00"
+  "at": "2026-11-07T03:08:53.514110+00:00",
+  "improved_at": "2026-12-06T13:04:55.743040+00:00",
+  "improve_note": "summary 글자 수를 맞추고, steps의 메뉴 경로 오류를 수정했으며, examples를 3개로 맞추었다."
 }

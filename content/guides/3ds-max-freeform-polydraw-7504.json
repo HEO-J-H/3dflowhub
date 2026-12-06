@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Freeform PolyDraw",
   "title": "PolyDraw — 표면 위에 그리며 모델링",
-  "summary": "Freeform PolyDraw는 3ds Max의 Graphite Modeling Tools 안에서 마우스 브러시로 폴리곤을 직접 그리거나 수정하는 리토폴로지 및 모델링 도구입니다.",
+  "summary": "Freeform PolyDraw는 3ds Max Graphite Modeling Tools에서 Mouse 브러시로 폴리곤을 직접 그리거나 수정하는 Retopology 및 모델링 도구입니다. 하이폴리곤 스캔 데이터를 로우폴리곤 게임 에셋으로 변환하거나 유기적 형태를 패치할 때 씁니다.",
   "when": [
     "하이폴리곤 스캔 모델이나 스컬프팅 결과물을 로우폴리곤 게임용 에셋으로 리토폴로지할 때",
     "기존 표면 위에 새로운 지오메트리를 자연스럽게 스냅하여 그릴 때",
     "불규칙한 유기적 형태의 표면을 빠르게 패치하거나 수정할 때"
   ],
   "steps": [
-    "Ribbon 인터페이스를 엽니다 (기본 단축키 Shift+Ctrl+X).",
-    "Modeling 탭에서 Polygon Modeling 그룹을 찾습니다.",
-    "Graphite Modeling Tools에서 Freeform 탭을 클릭합니다.",
-    "PolyDraw 패널에서 New Object 또는 기존 오브젝트를 선택하고 적절한 도구(예: DrawAll, Step Build)를 선택합니다.",
-    "대상 오브젝트(Grid 또는 고정된 메쉬) 표면 위에서 마우스 드래그하여 폴리곤을 생성합니다."
+    "상단 메인 메뉴에서 Rendering 또는 Graphite Modeling Tools 리본 인터페이스를 엽니다 (Hotkey Shift+Ctrl+X).",
+    "Modeling 탭의 Polygon Modeling 그룹에서 Graphite Modeling Tools를 활성화합니다.",
+    "Freeform 탭을 누르고 PolyDraw 패널에서 New Object를 선택해 빈 폴리곤 오브젝트를 생성합니다.",
+    "Draw On 드롭다운에서 Surface를 지정하고 대상이 될 메쉬를 선택합니다.",
+    "Step Build나 DrawAll 같은 도구를 골라 표면 위에서 Mouse로 드래그하며 폴리곤을 그립니다."
   ],
   "params": [
     {
@@ -42,26 +42,35 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 스컬프팅 모델 리토폴로지",
+      "title": "캐릭터 스컬프팅 모델 Retopology",
       "steps": [
-        "하이폴리곤 캐릭터 스컬프 메쉬를 준비합니다.",
-        "Freeform 탭에서 New Object를 눌러 빈 에디터블 폴리를 생성합니다.",
-        "Step Build 도구를 선택하고 캐릭터 표면을 따라 쿼드(Quad) 면을 그립니다.",
-        "Shift 키를 눌러 에지를 연장하며 얼굴이나 몸체 형태를 감쌉니다."
+        "하이폴리곤 캐릭터 스컬프 메쉬를 Viewport에 배치합니다.",
+        "Freeform 탭에서 New Object를 눌러 빈 에디터블 폴리를 만듭니다.",
+        "Step Build를 선택하고 캐릭터 표면을 따라 쿼드 면을 채워나갑니다.",
+        "Shift 키를 누른 상태로 에지를 연장하며 형태를 잡습니다."
       ]
     },
     {
-      "title": "갑옷 및 장신구 베이스 패치 제작",
+      "title": "갑옷 및 장신구 Base 패치 제작",
       "steps": [
-        "복잡한 곡면을 가진 오브젝트 위에 PolyDraw를 활성화합니다.",
+        "복잡한 곡면을 가진 대상 오브젝트를 Draw On 표면으로 지정합니다.",
         "DrawAll 도구로 원하는 외곽 라인을 따라 면을 빠르게 생성합니다.",
-        "Conform을 사용하여 표면 굴곡에 완벽히 밀착시킵니다."
+        "Conform을 사용하여 표면 굴곡에 메쉬를 밀착시킵니다."
+      ]
+    },
+    {
+      "title": "유기적 형태의 지형 보수",
+      "steps": [
+        "구멍이 난 불규칙한 지형 메쉬를 씬에 불러옵니다.",
+        "PolyDraw 패널을 열고 대상 메쉬를 Surface로 등록합니다.",
+        "Step Build 도구로 끊긴 면과 면 사이를 연결해 빈 곳을 메웁니다."
       ]
     }
   ],
   "mistakes": [
-    "스냅 대상 설정 누락 → Viewport 상단 드롭다운에서 'Draw On: Surface'를 켜고 대상 오브젝트를 지정해야 합니다.",
-    "Vertex가 서로 붙지 않음 → Tolerance 값이 너무 작거나 Auto Weld 옵션이 꺼져 있는지 확인하세요."
+    "스냅 대상 설정 누락 → Draw On 설정을 Surface로 바꾼 뒤 대상 오브젝트를 지정해야 합니다.",
+    "Vertex가 서로 붙지 않음 → Tolerance 값이 너무 작거나 Auto Weld 옵션이 꺼져 있는지 확인합니다.",
+    "면이 Viewport 뒤로 생성됨 → Draw On 옵션이 Grid로 설정되어 있는지 확인하고 Surface로 변경합니다."
   ],
   "related": [
     "Graphite Modeling Tools",
@@ -91,5 +100,7 @@
     "Graphite Modeling Tools",
     "Freeform"
   ],
-  "at": "2026-11-01T00:03:42.201602+00:00"
+  "at": "2026-11-01T00:03:42.201602+00:00",
+  "improved_at": "2026-12-06T13:05:10.348510+00:00",
+  "improve_note": "summary를 90~150자로 조정하고 steps 메뉴 경로를 보완했으며, examples를 3개로 맞추고 실습 실수를 보완함."
 }
