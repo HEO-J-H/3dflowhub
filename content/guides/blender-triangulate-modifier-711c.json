@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Triangulate modifier",
   "title": "Triangulate — 삼각면으로",
-  "summary": "Blender의 Triangulate modifier는 사각형이나 오각형 이상의 다각형(N-gon) 메시를 삼각형으로 자동 변환합니다. 게임 엔진 내보내기 전이나 시뮬레이션의 안정성을 높일 때 주로 사용합니다.",
+  "summary": "Blender의 Triangulate Modifier는 사각형이나 N-gon 메시를 삼각형으로 자동 변환하는 기능이다. 게임 엔진 Export 전이나 물리 시뮬레이션의 안정성을 높일 때 쓴다.",
   "when": [
-    "Unreal Engine이나 Unity로 3D 모델을 내보내기 전 사각 폴리곤을 삼각형으로 정리할 때",
+    "Unreal Engine이나 Unity 같은 게임 엔진으로 3D 모델을 Export 전 사각 폴리곤을 삼각형으로 정리할 때",
     "Cloth나 Fluid 같은 물리 시뮬레이션에서 계산 오류를 줄이고 싶을 때",
-    "Subdivision Surface 적용 전후로 특정 영역의 면 분할을 강제하고 싶을 때"
+    "오각형 이상의 복잡한 N-gon 면을 게임용 삼각형 구조로 일괄 변환할 때"
   ],
   "steps": [
-    "메시 오브젝트를 선택하고 Properties 패널에서 Modifier 탭(렌치 아이콘)을 클릭합니다.",
-    "Add Modifier 버튼을 누르고 Edit 분류에서 Triangulate를 선택합니다.",
-    "Modifier 스택에서 옵션을 조정하여 삼각형 분할 방식을 설정합니다.",
-    "필요시 Apply 버튼을 눌러 모디파이어를 메시로 확정합니다."
+    "메시 오브젝트를 선택하고 Properties 패널에서 Modifier 속성 탭을 엽니다.",
+    "Add Modifier 메뉴를 누르고 Modify 분류에서 Triangulate를 선택합니다.",
+    "Modifier 패널에서 Quad Method와 N-gon Method 항목을 조정하여 삼각형 분할 방식을 설정합니다.",
+    "설정을 마친 뒤 오브젝트 모드에서 Apply 버튼을 눌러 Modifier를 확정합니다."
   ],
   "params": [
     {
@@ -37,25 +37,33 @@
   ],
   "examples": [
     {
-      "title": "게임 엔진용 최적화 모델 준비",
+      "title": "게임 엔진 내보내기용 사각면 분할",
       "steps": [
-        "하이폴리곤 모델에 Triangulate modifier를 추가합니다.",
-        "Quad Method를 Beauty로 설정하여 깔끔한 삼각형 흐름을 만듭니다.",
-        "FBX 형식으로 내보내기 전에 모디파이어를 적용(Apply)합니다."
+        "내보낼 3D 모델을 선택하고 Triangulate Modifier를 추가합니다.",
+        "Quad Method를 Beauty로 지정해 불필요한 왜곡을 줄입니다.",
+        "FBX 또는 OBJ 파일로 Export 직전에 Modifier를 적용(Apply)합니다."
       ]
     },
     {
-      "title": "클로스 시뮬레이션 안정화",
+      "title": "물리 시뮬레이션 안정성 확보",
       "steps": [
-        "천 시뮬레이션을 적용할 평면(Plane) 오브젝트를 준비합니다.",
-        "Subdivide로 기본 면을 나눈 뒤 Triangulate modifier를 추가합니다.",
-        "시뮬레이션 실행 시 찢어짐 현상이 줄어드는지 확인합니다."
+        "천이나 유체 시뮬레이션을 적용할 오브젝트를 준비합니다.",
+        "시뮬레이션 모디파이어보다 위에 Triangulate Modifier를 배치합니다.",
+        "계산 중 면이 꼬이거나 찢어지는지 재생하며 확인합니다."
+      ]
+    },
+    {
+      "title": "특정 다각형 조건별 선별 분할",
+      "steps": [
+        "Min Vertices 값을 조절해 오각형 이상의 N-gon 면만 골라 삼각형으로 바꿉니다.",
+        "와이어프레임 뷰로 전환해 지정된 정점 수 이상의 면만 분할되었는지 검토합니다."
       ]
     }
   ],
   "mistakes": [
-    "Subdivision Surface보다 위에 두는 실수 → Triangulate modifier는 가급적 스택 하단이나 내보내기 직전에 배치해야 와이어프레임이 깨지지 않습니다.",
-    "적용 후 UV 왜곡을 확인하지 않는 실수 → 면이 삼각형으로 쪼개지면서 기존 UV 맵에 미세한 뒤틀림이 생길 수 있으므로 텍스처를 함께 확인해야 합니다."
+    "Subdivision Surface 위에 배치하는 실수 → Modifier 스택 상단에 두면 부드러운 곡선 형태가 깨지므로 서브디비전 아래에 두거나 Export 직전에 적용한다.",
+    "적용 후 UV 왜곡을 확인하지 않는 실수 → 면이 삼각형으로 쪼개지면서 텍스처 좌표가 틀어질 수 있으므로 UV 에디터에서 맵 상태를 함께 점검한다.",
+    "스킨 무게 값 조절 중 적용하는 실수 → 리깅된 캐릭터에 무분별하게 적용하면 애니메이션 변형 시 관절 부위가 꺾이므로 백업 후 진행한다."
   ],
   "related": [
     "Weighted Normal",
@@ -85,5 +93,7 @@
     "Edit",
     "Triangulate"
   ],
-  "at": "2026-10-31T00:39:16.866284+00:00"
+  "at": "2026-10-31T00:39:16.866284+00:00",
+  "improved_at": "2026-12-06T05:03:36.327104+00:00",
+  "improve_note": "메뉴 경로와 단계를 실제 블렌더 UI 기준으로 바로잡고, 예시와 실수를 구체적인 작업 환경에 맞춰 보완함"
 }

@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Target Weld",
   "title": "Target Weld — 점 끌어 붙이기",
-  "summary": "Target Weld는 두 개의 버텍스를 하나로 합쳐주는 필수 편집 기능입니다. 마우스 드래그 한 번으로 버텍스를 정확히 붙일 수 있습니다.",
+  "summary": "3ds Max의 Target Weld 기능으로 두 Vertex를 Mouse 드래그 한 번에 정확히 합치는 방법을 알아봅니다. 끊어진 면을 연결하거나 틈을 메울 때 유용합니다.",
   "when": [
-    "모델링 중 끊어진 버텍스를 서로 연결할 때",
-    "Extrude나 Bridge 작업 후 남은 구멍이나 틈을 메울 때",
-    "복잡한 토폴로지를 정리하고 불필요한 버텍스를 줄일 때"
+    "모델링 중 끊어진 Vertex를 서로 연결할 때",
+    "Extrude 작업 후 남은 틈을 메울 때",
+    "복잡한 Topology를 정리하고 불필요한 Vertex를 줄일 때"
   ],
   "steps": [
-    "3ds Max에서 오브젝트를 선택하고 Modifier List에서 Edit Poly 또는 Editable Poly를 적용합니다.",
-    "Ribbon 메뉴나 Command Panel의 Modify 탭에서 Sub-object Level을 Vertex(단축키 1)로 변경합니다.",
-    "Edit Vertices 롤아웃에서 Target Weld 버튼을 클릭하거나 단축키 Alt + W를 누릅니다.",
-    "첫 번째 버텍스를 클릭한 채 마우스를 드래그하여 붙이고자 하는 두 번째 버텍스 위에서 마우스 버튼을 놓습니다.",
-    "작업이 끝나면 Target Weld 버튼을 다시 클릭하거나 우클릭하여 해제합니다."
+    "오브젝트를 선택하고 Editable Poly 또는 Edit Poly Modifier를 적용합니다.",
+    "Modify 패널에서 Sub-object Level을 Vertex(Hotkey 1)로 변경합니다.",
+    "Edit Vertices 롤아웃에서 Target Weld 버튼을 클릭합니다.",
+    "첫 번째 Vertex를 클릭한 채 Mouse를 드래그하여 두 번째 Vertex 위에서 놓습니다.",
+    "작업을 마치려면 Target Weld 버튼을 다시 누르거나 우클릭합니다."
   ],
   "params": [
     {
@@ -34,25 +34,31 @@
   ],
   "examples": [
     {
-      "title": "실수로 끊어진 면 연결하기",
+      "title": "끊어진 면 연결하기",
       "steps": [
-        "Vertex 레벨에서 끊어진 두 버텍스 중 하나를 선택합니다.",
-        "Target Weld를 활성화합니다.",
-        "첫 번째 버텍스를 드래그하여 인접한 버텍스에 붙입니다."
+        "Vertex 레벨에서 끊어진 두 Vertex 중 하나를 선택합니다.",
+        "Target Weld를 켠 뒤 첫 번째 Vertex를 드래그해 인접한 Vertex에 붙입니다."
       ]
     },
     {
       "title": "실린더 모서리 틈새 메우기",
       "steps": [
-        "오픈된 엣지나 버텍스 주변의 틈을 확인합니다.",
-        "Target Weld로 열려 있는 버텍스를 인접한 정렬된 버텍스로 끌어다 붙입니다.",
-        "MeshSmooth나 TurboSmooth를 적용해 표면이 매끄러운지 확인합니다."
+        "열려 있는 Vertex 주변의 틈을 확인합니다.",
+        "Target Weld로 열린 Vertex를 인접한 정렬된 Vertex로 끌어다 붙입니다."
+      ]
+    },
+    {
+      "title": "외곽선 정리하기",
+      "steps": [
+        "모델링 과정에서 중복 생성된 Vertex를 찾습니다.",
+        "Target Weld를 이용해 인접한 Vertex를 하나로 합쳐 Topology를 정리합니다."
       ]
     }
   ],
   "mistakes": [
-    "Target Weld가 안 먹히는 경우 → 버텍스가 서로 다른 오브젝트(Element)에 있는지 확인하고 Attach 후 시도합니다.",
-    "의도치 않은 버텍스가 붙는 경우 → 뷰포트를 확대하여 정확한 버텍스를 클릭하고 드래그했는지 확인합니다."
+    "Target Weld가 안 먹히는 경우 → Vertex가 서로 다른 오브젝트에 있는지 확인하고 Attach 후 시도한다.",
+    "의도치 않은 Vertex가 붙는 경우 → Viewport를 확대하여 정확한 Vertex를 클릭하고 드래그한다.",
+    "Vertex가 합쳐지지 않는 경우 → 서브 오브젝트 레벨이 Vertex로 지정되어 있는지 확인한다."
   ],
   "related": [
     "Collapse",
@@ -83,5 +89,7 @@
     "Ribbon",
     "Command Panel"
   ],
-  "at": "2026-10-31T00:39:12.978174+00:00"
+  "at": "2026-10-31T00:39:12.978174+00:00",
+  "improved_at": "2026-12-06T05:03:33.354089+00:00",
+  "improve_note": "Target Weld의 잘못된 단축키(Alt + W)를 삭제하고, 검색용 요약문을 가이드라인에 맞게 90~150자로 조정했으며, 실용적인 예시 3개와 구체적인 실수 해결법 3개를 구성함."
 }

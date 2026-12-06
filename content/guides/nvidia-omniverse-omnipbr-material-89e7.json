@@ -5,17 +5,16 @@
   "group": "USD Composer",
   "name": "OmniPBR material",
   "title": "OmniPBR — 기본 PBR 재질",
-  "summary": "NVIDIA Omniverse의 표준 PBR 재질로, USD 기반 Pipeline 금속, 플라스틱, 유리 등 다양한 표면 질감을 일관되게 표현합니다. 사실적인 물리 기반 렌더링을 구현할 때 기본으로 사용합니다.",
+  "summary": "NVIDIA Omniverse에서 USD 기반 표준 PBR 재질을 설정하고 금속, 플라스틱 등 다양한 표면 질감을 일관되게 표현할 때 사용하는 기능입니다.",
   "when": [
     "Omniverse Create나 View에서 USD 씬의 기본 머티리얼을 빠르게 세팅할 때",
-    "다른 3D DCC(3ds Max, Blender, Maya 등)에서 가져온 모델에 표준 PBR 텍스처를 적용할 때",
-    "실시간 레이 트레이싱 환경에서 물리적으로 정확한 반사와 거칠기를 표현할 때"
+    "다른 3D DCC에서 가져온 모델에 표준 PBR 텍스처를 적용할 때",
+    "실시간 레이 Tracing 환경에서 물리적으로 정확한 반사와 거칠기를 표현할 때"
   ],
   "steps": [
     "Stage 패널 또는 Viewport에서 머티리얼을 적용할 Mesh를 선택합니다.",
-    "Create 메뉴나 Material 브라우저를 엽니다.",
-    "Create → Material → OmniPBR 경로를 선택하여 새 OmniPBR 머티리얼을 생성합니다.",
-    "Mesh를 우클릭하거나 속성창에서 Bind Material을 선택해 해당 머티리얼을 오브젝트에 할당합니다.",
+    "Create 메뉴에서 Material을 선택한 뒤 OmniPBR을 클릭하여 새 머티리얼을 생성합니다.",
+    "Mesh를 우클릭하고 Bind Material을 선택해 해당 머티리얼을 오브젝트에 할당합니다.",
     "Property 패널에서 Albedo, Metallic, Roughness 텍스처 경로를 지정하고 값을 조절합니다."
   ],
   "params": [
@@ -62,12 +61,20 @@
         "Metallic 값을 0으로 유지하여 비금속으로 설정합니다.",
         "Roughness 값을 0.6 이상으로 높여 거친 무광 질감을 만듭니다."
       ]
+    },
+    {
+      "title": "유리 컵 투명도 표현",
+      "steps": [
+        "유리 모델에 OmniPBR 머티리얼을 할당합니다.",
+        "Opacity 값을 낮추거나 투명도 맵을 연결합니다.",
+        "Roughness를 낮추어 투명한 표면 반사를 살립니다."
+      ]
     }
   ],
   "mistakes": [
     "Metallic 값을 0과 1 사이의 애매한 회색으로 과도하게 설정함 → 금속은 보통 0 또는 1에 가까운 값을 사용해야 현실적입니다.",
     "Roughness 맵을 적용하지 않고 슬라이더만 조절함 → 텍스처 디테일이 사라지므로 맵과 슬라이더를 조합해 사용하세요.",
-    "Normal Map의 강도가 너무 강하거나 뒤집힘 → Normal Map의 세기를 낮추거나 그린 채널을 반전(Invert)시켜 수정합니다."
+    "Normal Map의 강도가 너무 강하거나 뒤집힘 → Normal Map의 세기를 낮추거나 그린 채널을 반전시켜 수정합니다."
   ],
   "related": [
     "OmniGlass",
@@ -98,5 +105,7 @@
     "Material",
     "OmniPBR"
   ],
-  "at": "2026-10-31T00:49:19.442742+00:00"
+  "at": "2026-10-31T00:49:19.442742+00:00",
+  "improved_at": "2026-12-06T05:03:38.716590+00:00",
+  "improve_note": "summary 글자 수를 검색 최적화 기준에 맞추고 예시 항목을 3개로 보완함"
 }

@@ -5,18 +5,18 @@
   "group": "USD Composer",
   "name": "Materials in USD Composer (MDL)",
   "title": "MDL 재질 입히기",
-  "summary": "NVIDIA Omniverse USD Composer에서 MDL(Material Definition Language)을 사용하여 물리적으로 정확한 재질을 적용하고 실시간으로 편집하는 방법입니다. 실제 물리 법칙을 따르는 사실적인 표면을 구현합니다.",
+  "summary": "NVIDIA Omniverse USD Composer에서 MDL을 사용하여 물리적으로 정확한 재질을 적용하고 실시간으로 편집합니다. 사실적인 표면을 구현할 때 씁니다.",
   "when": [
     "건축 시각화에서 실제와 같은 유리, 금속, 콘크리트 재질을 표현할 때",
-    "USD 기반 Pipeline 여러 3D DCC 툴 간의 재질 호환성이 필요할 때",
-    "RTX 실시간 패스 트레이싱 환경에서 물리적으로 정확한 라이팅과 반사를 보고 싶을 때"
+    "USD 기반 Pipeline 여러 3D 도구 간의 재질 호환성이 필요할 때",
+    "RTX 실시간 패스 Tracing 환경에서 물리적으로 정확한 라이팅과 반사를 확인하고 싶을 때"
   ],
   "steps": [
-    "USD Composer를 실행하고 Stage 창에서 재질을 적용할 3D 모델을 선택합니다.",
-    "Content 창 또는 Materials 탭을 열어 원하는 MDL 재질을 찾습니다.",
-    "재질을 드래그하여 뷰포트의 모델이나 상단의 Material 바인딩 영역에 드롭합니다.",
-    "Property 창에서 선택한 MDL 재질의 파라미터를 조정합니다.",
-    "Viewport 상단의 렌더러를 RTX Real-Time 또는 RTX Path Traced로 전환하여 결과를 확인합니다."
+    "USD Composer를 실행하고 Stage 창에서 재질을 입힐 3D 모델을 선택한다.",
+    "Content 창이나 Materials 패널을 열어 원하는 MDL 재질을 찾는다.",
+    "재질을 드래그하여 Viewport의 모델이나 Material 바인딩 영역에 놓는다.",
+    "Property 패널에서 선택한 MDL 재질의 파라미터를 조정한다.",
+    "Viewport 상단의 렌더러를 RTX Real-Time 또는 RTX Path Traced로 전환해 결과를 확인한다."
   ],
   "params": [
     {
@@ -44,23 +44,32 @@
     {
       "title": "금속 파이프 재질 적용",
       "steps": [
-        "Materials에서 Metal 카테고리를 엽니다.",
-        "Brushed Aluminum MDL 재질을 파이프 모델에 드래그하여 적용합니다.",
-        "Property 창에서 Roughness 값을 높여 거친 금속 느낌을 냅니다."
+        "Materials 패널에서 Metal 카테고리를 연다.",
+        "Brushed Aluminum MDL 재질을 파이프 모델에 드래그해 적용한다.",
+        "Property 패널에서 Roughness 값을 높여 거친 금속 느낌을 낸다."
       ]
     },
     {
       "title": "투명 유리 창문 설정",
       "steps": [
-        "Glass 카테고리에서 Clear Glass MDL을 창문 Mesh에 드롭합니다.",
-        "Index of Refraction 값을 1.5로 맞춰 유리의 굴절을 표현합니다.",
-        "RTX Path Traced 렌더러로 전환하여 빛의 투과를 확인합니다."
+        "Glass 카테고리에서 Clear Glass MDL을 창문 메시(Mesh)에 드롭한다.",
+        "Index of Refraction 값을 1.5로 맞춰 유리의 굴절을 표현한다.",
+        "RTX Path Traced 렌더러로 전환해 빛의 투과를 확인한다."
+      ]
+    },
+    {
+      "title": "목재 바닥 재질 편집",
+      "steps": [
+        "Wood 카테고리에서 원하는 MDL 재질을 바닥 모델에 적용한다.",
+        "Property 패널의 Tiling 파라미터를 조절해 나뭇결 패턴의 크기를 맞춘다.",
+        "Roughness 값을 낮춰 광택이 나는 마감으로 바꾼다."
       ]
     }
   ],
   "mistakes": [
-    "재질이 적용되었는데 회색으로 보임 → RTX Path Traced 렌더러나 라이팅 환경이 켜져 있는지 확인합니다.",
-    "텍스처 스케일이 너무 크거나 작음 → UV 좌표 스케일이나 MDL의 Tiling 파라미터를 조절합니다."
+    "재질이 적용되었는데 회색으로 보임 → RTX Path Traced 렌더러나 라이팅 환경이 켜져 있는지 확인한다.",
+    "텍스처 스케일이 너무 크거나 작음 → UV 좌표 스케일이나 MDL의 Tiling 파라미터를 조절한다.",
+    "투명 재질 뒤가 검게 나옴 → Max Ray Depth 설정이 너무 낮지 않은지 확인한다."
   ],
   "related": [
     "USD",
@@ -99,5 +108,7 @@
       "MDL 파라미터 중 Tiling 조절 방법이 문제 해결 팁에만 언급되고 본문 단계에 빠져 있습니다."
     ],
     "fix_hint": "UI 메뉴 경로와 파라미터 조절 단계를 실제 Omniverse 인터페이스 기준으로 더 상세히 기술해 주세요."
-  }
+  },
+  "improved_at": "2026-12-06T05:03:31.504615+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps와 examples 수량을 조건에 맞게 조정했으며, 자연스러운 한국어 문체로 다듬음"
 }
