@@ -1,0 +1,89 @@
+{
+  "id": "procedural-node-based-geometry-nodes",
+  "title": "노드 기반 프로시저럴 지오메트리 구축",
+  "task": "Building parametric and non-destructive modeling networks using node graphs for modular asset creation.",
+  "summary": "노드 그래프를 활용해 매개변수 기반의 건축물이나 기계 구조물을 프로시저럴로 생성하고 수정하는 작업입니다. 각 3D DCC와 게임 엔진은 고유의 노드 그래프 아키텍처와 모디파이어 스택 방식에 따라 파라미터 제어 및 인스턴싱 구현 방식이 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier Properties → Add Modifier → Geometry Nodes",
+      "how": "지오메트리 노드 에디터에서 메시, 커브, 인스턴스 노드를 연결해 비파괴 모듈러 에셋을 구성합니다. 그룹 입력을 통해 수치 파라미터를 실시간으로 제어할 수 있습니다.",
+      "strength": "가벼운 워크플로와 강력한 에디터 인터페이스",
+      "limit": "복잡한 복셀 연산이나 대규모 도시 단위 시뮬레이션에서는 성능 저하 발생"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Shapes / Geometry, 또는 Modifier List의 OSL 및 블록 방식",
+      "how": "맥로스크립트와 파라메트릭 모디파이어 스택, 혹은 USD 기반 오퍼레이션을 활용해 에셋을 구성합니다. 최근 Spillway 및 프로시저럴 워크플로가 강화되고 있습니다.",
+      "strength": "기존 모디파이어 스택과 연동되는 친숙한 편집",
+      "limit": "완전한 노드 기반 프로시저럴 에셋 제작에는 외부 플러그인이나 구형 시스템 의존도가 높음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Windows → Node Editor, 또는 Bifrost Graph Editor",
+      "how": "Bifrost Graph를 열어 커스텀 노드 네트워크를 구축하고, 노드 기반으로 프로시저럴 구조물과 인스턴스 어레이를 생성합니다.",
+      "strength": "Bifrost를 통한 강력한 수학적 연산 및 절차적 메쉬 생성",
+      "limit": "초기 학습 곡선이 높고 UI 반응 속도가 무거울 수 있음"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → SOPs (Geometry Level) 및 HDAs",
+      "how": "SOP 레벨에서 노드 네트워크를 조합하여 완벽한 프로시저럴 에셋을 만들고, 디지털 에셋(HDA)으로 패키징하여 타 DCC나 게임 엔진으로 보냅니다.",
+      "strength": "업계 최고 수준의 프로시저럴 파이프라인과 무한한 확장성",
+      "limit": "아티스트 진입 장벽이 매우 높고 라이선스 비용 부담"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Right Click → Geometry Script 또는 PCG (Procedural Content Generation) Framework",
+      "how": "PCG 프레임워크와 그래프 노드를 사용해 런타임 또는 에디터 레벨에서 매개변수 기반 구조물과 오브젝트를 동적으로 배치·생성합니다.",
+      "strength": "엔진 내부에서 실시간으로 대규모 에셋 제어 및 최적화 가능",
+      "limit": "정교한 메시 토폴로지 직접 편집에는 한계가 있음"
+    },
+    {
+      "tool": "Cinema 4D",
+      "where": "Create → Scene Nodes, 또는 MoGraph Cloner",
+      "how": "장면 노드(Scene Nodes) 아키텍처와 코어 노드 그래프를 활용해 비파괴 프로시저럴 에셋과 복잡한 모듈러 구조를 생성합니다.",
+      "strength": "직관적인 모그래프 시스템과의 완벽한 통합",
+      "limit": "전통적인 오브젝트 매니저 워크플로와 노드 워크플로가 혼재되어 초기 혼선 발생"
+    }
+  ],
+  "pick": [
+    {
+      "case": "완벽한 파라메트릭 빌딩과 절차적 도시 인프라 구축",
+      "tool": "Houdini",
+      "why": "노드 그래프의 유연성과 에셋 재사용성이 가장 강력하기 때문입니다."
+    },
+    {
+      "case": "블렌더 내에서 빠르고 직관적인 모듈러 에셋 제작",
+      "tool": "Blender",
+      "why": "지오메트리 노드를 통해 별도의 플러그인 없이 즉시 파라미터 제어가 가능합니다."
+    },
+    {
+      "case": "게임 엔진 내에서 런타임으로 절차적 지형 및 구조물 생성",
+      "tool": "Unreal Engine",
+      "why": "PCG 프레임워크가 실시간 배치와 엔진 최적화를 동시에 지원하기 때문입니다."
+    },
+    {
+      "case": "모션 그래픽과 결합된 유연한 절차적 구조물 생성",
+      "tool": "Cinema 4D",
+      "why": "장면 노드와 모그래프의 조합으로 빠르고 감각적인 형태 조율이 가능합니다."
+    }
+  ],
+  "handoff": [
+    "내보내기 전 각 DCC의 오브젝트 스케일을 1로 적용(Apply Scale)하고 축 방향을 Z-up 또는 Y-up으로 통일합니다.",
+    "Houdini HDA를 타 DCC나 언리얼 엔진으로 넘길 때는 파라미터 이름과 그룹 명칭을 영문 표준으로 고정합니다.",
+    "모듈러 에셋 간의 피벗 포인트는 바닥면 중심이나 그리드 교차점으로 맞추어 조립 오차를 줄입니다.",
+    "애니메이션이나 인스턴스 데이터는 Alembic(.abc) 또는 USD 포맷으로 변환하여 노드 계층을 보존합니다."
+  ],
+  "apply": [
+    "반복되는 건축물 외장 패널과 파이프 라인을 지오메트리 노드로 제작해 시드 값 하나로 다양한 베리에이션을 생성합니다.",
+    "게임 배경 제작 시 모듈러 벽체와 기둥을 프로시저럴로 엮어 레벨 디자인 수정 시 즉시 연동되도록 구성합니다.",
+    "Houdini로 제작한 HDA를 언리얼 엔진에 임포트하여 레벨 내에서 슬라이더 조절만으로 건물의 크기와 높이가 변하도록 세팅합니다."
+  ],
+  "pitfalls": [
+    "{'cause': '스케일 값이 적용되지 않아 노드 연산 후 크기가 왜곡되는 현상', 'fix': 'Ctrl+A를 눌러 Scale 값을 반드시 1.0으로 초기화합니다.'}",
+    "{'cause': '노드 그래프 내에서 노멀 방향이 뒤집히거나 깨지는 문제', 'fix': 'Face Orientations를 켜서 확인하고 노드 내에서 Normal Orient 또는 Flip Faces 노드를 추가합니다.'}",
+    "{'cause': '지나치게 복잡한 프로시저럴 연산으로 인해 뷰포트가 멈추는 현상', 'fix': '세그먼트나 반복 횟수(Iterations) 파라미터의 기본값을 낮게 설정하고 프록시 모드를 활용합니다.'}"
+  ],
+  "at": "2026-12-06T08:44:01+00:00"
+}
