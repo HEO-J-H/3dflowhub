@@ -5,18 +5,18 @@
   "group": "스컬프트",
   "name": "Multiresolution modifier",
   "title": "Multires — 단계별 조각",
-  "summary": "Multiresolution 모디파이어는 클레이를 빚듯 모델의 세밀한 주름과 피부 질감을 단계별로 조각할 수 있는 도구입니다. Subsurf와 비슷하지만 조각 모드(Sculpt Mode)에서 높은 단계의 디테일을 직접 그릴 수 있습니다.",
+  "summary": "Blender의 Multiresolution Modifier는 클레이를 빚듯 모델의 세밀한 주름과 피부 질감을 단계별로 조각할 수 있는 도구이며, 캐릭터 스컬프팅과 하이폴리곤 세부 디테일을 관리할 때 쓴다.",
   "when": [
     "캐릭터의 얼굴 주름이나 피부 텍스처를 스컬프팅할 때",
     "하이폴리곤 오브젝트의 세부 디테일을 단계별로 나누어 관리하고 싶을 때",
-    "Baking을 위해 고해상도 메쉬의 디테일이 필요할 때"
+    "Baking을 위해 고해상도 메쉬의 디테일 데이터가 필요할 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Properties 탭에서 Modifier(렌치 아이콘)를 클릭합니다.",
-    "Add Modifier 메뉴에서 Generate 분류의 Multiresolution을 선택합니다.",
-    "Sculpt Mode(Tab 또는 드롭다운)로 전환합니다.",
-    "Modifier 패널에서 Subdivide 버튼을 눌러 디비전 단계를 높입니다.",
-    "다양한 브러시(Sculpt 브러시)로 세밀한 디테일을 조각합니다."
+    "오브젝트를 선택하고 Properties 패널에서 Modifier 속성 탭을 엽니다.",
+    "Add Modifier 메뉴에서 Generate 항목 아래의 Multiresolution을 선택합니다.",
+    "모드 전환 메뉴에서 Sculpt Mode로 진입합니다.",
+    "Modifier 패널에서 Subdivide 버튼을 눌러 분할 단계를 높입니다.",
+    "스컬프팅 브러시로 메쉬 표면에 세부 디테일을 조각합니다."
   ],
   "params": [
     {
@@ -46,26 +46,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 얼굴 피부 주름 표현",
+      "title": "캐릭터 얼굴 주름 표현",
       "steps": [
-        "기본 두상 모델에 Multiresolution 모디파이어를 추가합니다.",
-        "Subdivide를 3~4단계로 높여 세밀한 면을 확보합니다.",
-        "Sculpt Mode에서 Draw나 Crease 브러시로 눈가와 입가 주름을 그립니다."
+        "기본 두상 모델에 Multiresolution Modifier를 추가한다.",
+        "Subdivide를 3단계 이상 높여 메쉬 Resolution를 확보한다.",
+        "Sculpt Mode에서 Crease 브러시로 눈가와 입가 주름을 그린다."
       ]
     },
     {
-      "title": "갑옷의 디테일한 흠집과 질감",
+      "title": "갑옷 표면 흠집 작업",
       "steps": [
-        "단순한 형태의 갑옷 메쉬에 Multiresolution을 적용합니다.",
-        "Subdivide를 올려 면을 충분히 늘립니다.",
-        "Scrape이나 Clay 브러시로 금속이 찍히고 긁힌 자국을 스컬프팅합니다."
+        "갑옷 메쉬에 Multiresolution을 적용한다.",
+        "면을 충분히 늘린 뒤 Scrape 브러시를 선택한다.",
+        "금속이 찍히고 긁힌 자국을 스컬프팅한다."
+      ]
+    },
+    {
+      "title": "옷감 질감과 주름 묘사",
+      "steps": [
+        "의류 모델에 Multiresolution Modifier를 추가한다.",
+        "Levels Viewport를 적절히 낮춰 작업 속도를 유지한다.",
+        "Draw와 Inflate 브러시로 천이 접히는 볼륨감을 만든다."
       ]
     }
   ],
   "mistakes": [
-    "낮은 단계에서 과도한 디테일 조각 → Subdivide 단계를 충분히 높인 후 세부 조각을 진행하세요.",
-    "뷰포트와 렌더 단계 설정 혼동 → 컴퓨터 사양에 맞춰 Levels Viewport와 Render 단계를 다르게 조절하세요.",
-    "스케일 값 미적용 → 모디파이어 적용 전 Object 모드에서 Ctrl+A > All Transforms를 실행하세요."
+    "낮은 단계에서 과도한 디테일 조각 → Subdivide 단계를 충분히 올린 뒤 세부 조각을 진행한다.",
+    "Viewport와 렌더 단계 설정 혼동 → 컴퓨터 사양에 맞춰 Levels Viewport와 Render 값을 다르게 조절한다.",
+    "스케일 값 미적용 → Modifier 추가 전 Object 모드에서 Ctrl+A를 눌러 스케일을 적용한다."
   ],
   "related": [
     "Subdivision Surface",
@@ -95,5 +103,7 @@
     "Generate",
     "Multiresolution"
   ],
-  "at": "2026-10-31T01:59:47.810012+00:00"
+  "at": "2026-10-31T01:59:47.810012+00:00",
+  "improved_at": "2026-12-06T11:34:41.552895+00:00",
+  "improve_note": "메뉴 경로 수정, 예시 3개 및 실수 항목 정비"
 }

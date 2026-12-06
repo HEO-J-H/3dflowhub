@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Spline editing (Editable Spline)",
   "title": "Editable Spline — 점·선 편집",
-  "summary": "Editable Spline은 3ds Max에서 선(Line) 형태의 요소를 생성하고 정점과 세그먼트를 정밀하게 편집하는 기본 3D 모델링 기능입니다.",
+  "summary": "Editable Spline은 3ds Max에서 선 형태의 오브젝트를 생성하고 정점과 세그먼트를 정밀하게 편집하는 기본 3D 모델링 기능입니다. 2D 프로파일을 그려 3차원 입체로 확장할 때 씁니다.",
   "when": [
     "건축 도면을 기반으로 벽체나 몰딩 라인을 따야 할 때",
     "파이프, 케이블, 로프 등 곡선 형태의 오브젝트를 만들 때",
-    "Lathe나 Extrude 모디파이어를 적용하기 위한 2D 프로파일을 그릴 때"
+    "Lathe나 Extrude Modifier를 적용하기 위한 2D 프로파일을 그릴 때"
   ],
   "steps": [
-    "Create 패널에서 Shapes(셰이프) 탭을 선택하고 Line 버튼을 클릭합니다.",
-    "뷰포트에서 클릭하여 포인트를 생성하고 곡선을 그리며 선을 완성합니다.",
-    "오브젝트를 선택한 뒤 Modify 탭으로 이동하여 Editable Spline으로 변환하거나 마우스 우클릭 후 Convert to: Editable Spline을 선택합니다.",
-    "숫자 1, 2, 3 키를 눌러 각각 Vertex(정점), Segment(세그먼트), Spline 서브오브젝트 레벨로 진입합니다.",
-    "Modify 패널의 Geometry 롤아웃에서 Extrude나 Outline 등의 기능을 적용해 3차원 입체로 확장합니다."
+    "Create 패널에서 Shapes 탭을 선택하고 Line 버튼을 클릭한다.",
+    "Viewport에서 클릭하여 포인트를 생성하고 곡선을 그리며 선을 완성한다.",
+    "오브젝트를 선택한 뒤 Modify 패널로 이동하여 Editable Spline으로 변환하거나 Mouse 우클릭 후 Convert to: Editable Spline을 선택한다.",
+    "숫자 1, 2, 3 키를 눌러 각각 Vertex, Segment, Spline 서브오브젝트 레벨로 진입한다.",
+    "Modify 패널의 Geometry 롤아웃에서 Extrude나 Outline 등의 기능을 적용한다."
   ],
   "params": [
     {
@@ -48,23 +48,32 @@
     {
       "title": "구부러진 파이프 제작",
       "steps": [
-        "Line 툴로 파이프가 지나갈 경로 곡선을 뷰포트에 그립니다.",
-        "Modify 탭에서 Editable Spline의 Vertex 레벨(1)로 진입해 모서리에 Fillet을 적용합니다.",
-        "Modifier List에서 Lathe 또는 Sweep 모디파이어를 추가하여 입체 파이프 형태로 만듭니다."
+        "Line 툴로 파이프가 지나갈 경로 곡선을 Viewport에 그린다.",
+        "Modify 탭에서 Editable Spline의 Vertex 레벨로 진입해 모서리에 Fillet을 적용한다.",
+        "Modifier List에서 Sweep Modifier를 추가하여 입체 파이프 형태로 만든다."
       ]
     },
     {
       "title": "건축 외벽 평면도 선 정리",
       "steps": [
-        "CAD 도면을 불러와 Line으로 외곽선을 따라 그립니다.",
-        "끊어진 선들은 Vertex 레벨에서 Weld 기능을 사용해 하나의 완벽한 닫힌 선(Closed Spline)으로 만듭니다.",
-        "Extrude 모디파이어를 적용하여 건물의 기본 높이를 올립니다."
+        "CAD 도면을 불러와 Line으로 외곽선을 따라 그린다.",
+        "끊어진 선들은 Vertex 레벨에서 Weld 기능을 사용해 하나의 닫힌 선으로 만든다.",
+        "Extrude Modifier를 적용하여 건물의 기본 높이를 올린다."
+      ]
+    },
+    {
+      "title": "간판 네온사인 글자 입체화",
+      "steps": [
+        "Text 툴로 글자를 입력한 뒤 Editable Spline으로 변환한다.",
+        "서브오브젝트 레벨에서 글자 선의 교차 및 겹침 오류를 정리한다.",
+        "Extrude를 적용해 두께감 있는 글자 3D 모델을 완성한다."
       ]
     }
   ],
   "mistakes": [
-    "선이 닫히지 않아 Extrude 시 면이 깨짐 → Vertex 레벨에서 두 끝점을 선택하고 Connect 또는 Weld를 실행합니다.",
-    "스플레인이 렌더링되지 않음 → Rendering 롤아웃에서 Enable in Viewport와 Enable in Renderer를 체크합니다."
+    "선이 닫히지 않아 Extrude 시 면이 깨짐 → Vertex 레벨에서 두 끝점을 선택하고 Weld를 실행한다.",
+    "스플레인이 렌더링되지 않음 → Rendering 롤아웃에서 Enable in Viewport와 Enable in Renderer를 체크한다.",
+    "Extrude 결과물이 속이 빈 면으로 나옴 → Open Spline 상태이므로 Vertex 레벨에서 Weld나 Make First로 닫힌 선을 만든다."
   ],
   "related": [
     "Sweep",
@@ -104,5 +113,7 @@
       "시각 자료(이미지나 영상 링크)가 누락되어 초보자가 메뉴 위치를 찾기 어려울 수 있음"
     ],
     "fix_hint": "Editable Spline 가이드 작성 시 각 모디파이어 적용 단계마다 주요 툴바와 UI 아이콘 위치를 함께 안내하세요."
-  }
+  },
+  "improved_at": "2026-12-06T11:34:39.294227+00:00",
+  "improve_note": "한국어 AI 말투 패턴을 정비하고, examples 항목을 3개로 맞추었으며, 실전 오류 해결 단계를 보완했다."
 }

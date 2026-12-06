@@ -5,18 +5,18 @@
   "group": "USD Composer",
   "name": "Rigid bodies and colliders",
   "title": "강체·충돌체 설정",
-  "summary": "NVIDIA Omniverse의 Physics 기능을 활용해 3D 오브젝트에 물리 법칙(중력, 충돌, 무게 등)을 부여합니다. 서로 부딪히고 떨어지는 사실적인 시뮬레이션을 만들 수 있습니다.",
+  "summary": "NVIDIA Omniverse Physics 기능으로 3D 오브젝트에 중력과 충돌 같은 물리 법칙을 부여하는 기능입니다. 떨어지거나 부딪히는 시뮬레이션을 검증할 때 씁니다.",
   "when": [
-    "떨어지거나 굴러가는 소품(상자, 공 등)의 움직임을 자연스럽게 만들 때",
-    "복잡한 기계 장치나 구조물 사이의 상호작용을 테스트할 때",
-    "USD 기반 Pipeline 실시간으로 물리 인터랙션을 검증할 때"
+    "떨어지거나 굴러가는 소품의 움직임을 자연스럽게 만들 때",
+    "복잡한 구조물 사이의 상호작용을 테스트할 때",
+    "USD 기반 Pipeline 물리 인터랙션을 검증할 때"
   ],
   "steps": [
-    "Stage 창에서 물리 시뮬레이션을 적용할 3D 모델(Mesh)을 선택합니다.",
-    "상단 메뉴에서 Create → Physics 메뉴를 엽니다.",
-    "Rigid Body 메뉴를 선택하여 오브젝트에 강체 속성(Rigid Body API)을 추가합니다.",
-    "충돌 감지를 위해 Collider (예: Convex Hull 또는 Mesh Collider)를 추가합니다.",
-    "Timeline 패널의 Play 버튼을 눌러 시뮬레이션 결과를 확인합니다."
+    "Stage 패널에서 물리 시뮬레이션을 적용할 3D 모델을 선택합니다.",
+    "상단 메뉴에서 Create → Physics 경로로 이동합니다.",
+    "Rigid Body 항목을 선택해 오브젝트에 강체 속성을 추가합니다.",
+    "충돌 감지를 위해 Property 패널에서 Collider를 추가합니다.",
+    "Timeline 패널의 Play 버튼을 눌러 결과를 확인합니다."
   ],
   "params": [
     {
@@ -49,8 +49,8 @@
       "title": "테이블 위에 쏟아지는 주사위",
       "steps": [
         "테이블 모델에 Static Collider를 적용합니다.",
-        "여러 개의 주사위 모델에 Rigid Body와 Convex Collider를 각각 추가합니다.",
-        "주사위를 테이블 위 공중에 배치하고 Timeline Play를 눌러 자연스럽게 쌓이게 합니다."
+        "주사위 모델들에 Rigid Body와 Convex Collider를 각각 추가합니다.",
+        "주사위를 공중에 배치하고 Timeline Play를 눌러 쌓이게 합니다."
       ]
     },
     {
@@ -58,14 +58,22 @@
       "steps": [
         "바닥에 Static Collider를 설정합니다.",
         "도미노 조각들에 Dynamic Rigid Body와 Box Collider를 적용합니다.",
-        "첫 번째 도미노를 밀어내는 애니메이션이나 초기 속도를 주어 연쇄 반응을 만듭니다."
+        "첫 번째 도미노에 초기 속도를 주어 연쇄 반응을 만듭니다."
+      ]
+    },
+    {
+      "title": "공이 바구니에 들어가는 애니메이션",
+      "steps": [
+        "바구니 모델에 Mesh Collider를 적용합니다.",
+        "공 모델에 Rigid Body와 Sphere Collider를 추가합니다.",
+        "공을 바구니 위에서 떨어뜨려 충돌을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Collider를 누락한 경우 → Rigidbody만 설정하면 물리 충돌이 무시되므로 반드시 Collider를 함께 추가하세요.",
-    "오브젝트의 Scale이 1이 아닌 경우 → 물리 계산이 비정상적으로 튈 수 있으므로 Apply Scale을 먼저 실행하세요.",
-    "너무 복잡한 Mesh Collider를 사용해 렉이 걸리는 경우 → 성능 최적화를 위해 단순화된 Convex Hull이나 기본 도형 콜라이더로 변경하세요."
+    "Collider가 없는 경우 → Rigid Body만 설정하면 충돌이 무시되므로 콜라이더를 함께 추가합니다.",
+    "오브젝트 크기가 1이 아닌 경우 → 물리 계산이 튀므로 스케일을 적용합니다.",
+    "복잡한 Mesh Collider로 성능이 저하되는 경우 → Convex Hull이나 기본 도형으로 변경합니다."
   ],
   "related": [
     "PhysX",
@@ -102,5 +110,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 UI 경로와 물리 속성 용어를 정확하게 사용하여 실무자가 바로 따라 할 수 있도록 작성하세요."
-  }
+  },
+  "improved_at": "2026-12-06T11:34:46.036083+00:00",
+  "improve_note": "메뉴 경로와 단계를 구체화하고, 예시 3개를 갖추었으며 어색한 문체를 다듬었습니다."
 }
