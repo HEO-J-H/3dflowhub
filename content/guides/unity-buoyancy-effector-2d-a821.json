@@ -1,0 +1,104 @@
+{
+  "id": "unity-buoyancy-effector-2d-a821",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "물리 및 효과",
+  "name": "Buoyancy Effector 2D",
+  "title": "부력이펙터 2D — 2D 오브젝트가 물 위에 뜨거나 가라앉는 물리 효과를 내는 컴포넌트",
+  "summary": "Unity의 Buoyancy Effector 2D는 2D 물체에 물속의 부력과 유체 저항을 시뮬레이션하여 물 위에 뜨거나 가라앉는 물리 효과를 부여하는 컴포넌트입니다. 물이 채워진 영역에 진입한 스프라이트와 상호작용합니다.",
+  "when": [
+    "물웅덩이나 강가에 떨어진 아이템이 물 위에 떠오르게 만들 때",
+    "플레이어가 물속을 헤엄쳐 지나갈 때 저항력과 부력을 적용할 때",
+    "배나 상자가 수면 위에서 출렁이는 움직임을 구현할 때"
+  ],
+  "steps": [
+    "Hierarchy 패널에서 우클릭 후 2D Object → Sprite 등으로 물에 띄울 오브젝트를 생성합니다.",
+    "오브젝트에 Rigidbody 2D와 Collider 2D 컴포넌트를 추가합니다.",
+    "Hierarchy 패널에서 우클릭 후 2D Object → Sprite 등으로 물 영역이 될 게임오브젝트를 생성하고 Collider 2D를 추가합니다.",
+    "물 영역 오브젝트의 Collider 2D 컴포넌트에서 'Is Trigger' 옵션을 체크합니다.",
+    "물 영역 오브젝트에 Inspector 패널 하단의 Add Component 버튼을 누르고 Buoyancy Effector 2D를 추가합니다.",
+    "Buoyancy Effector 2D 컴포넌트의 'Surface Level'과 'Buoyancy' 값을 조정하여 부력의 세기와 수면 위치를 맞춥니다.",
+    "씬 뷰에서 오브젝트를 물 영역에 떨어뜨려 부력이 정상 작동하는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Surface Level",
+      "desc": "부력이 작용하기 시작하는 수면의 높이 위치를 지정합니다."
+    },
+    {
+      "name": "Density",
+      "desc": "유체의 밀도를 설정하여 물체가 떠오르는 속도와 잠기는 정도를 조절합니다."
+    },
+    {
+      "name": "Linear Drag",
+      "desc": "물속을 이동할 때 받는 선형 저항력을 조절합니다."
+    },
+    {
+      "name": "Angular Drag",
+      "desc": "물속에서 회전할 때 받는 저항력을 조절합니다."
+    },
+    {
+      "name": "Flow Override",
+      "desc": "유체 내부에서 오브젝트가 특정 방향으로 밀려나가는 힘의 벡터를 지정합니다."
+    },
+    {
+      "name": "Flow Angle",
+      "desc": "유체의 흐름이 작용하는 각도를 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "물 위에 떠 있는 상자",
+      "steps": [
+        "상자 오브젝트에 Rigidbody 2D와 Box Collider 2D를 부착합니다.",
+        "물 영역 오브젝트에 Is Trigger가 켜진 Box Collider 2D와 Buoyancy Effector 2D를 추가합니다.",
+        "Buoyancy Effector 2D의 Buoyancy 값을 올려 상자가 수면 위로 떠오르게 합니다.",
+        "Play 버튼을 눌러 상자가 수면에서 출렁이는지 확인합니다."
+      ]
+    },
+    {
+      "title": "강물에 떠내려가는 통나무",
+      "steps": [
+        "통나무 오브젝트에 Rigidbody 2D와 Capsule Collider 2D를 추가합니다.",
+        "강물 영역 콜라이더에 Buoyancy Effector 2D를 추가합니다.",
+        "Flow Override를 체크하고 Flow Speed와 Flow Angle 값을 설정합니다.",
+        "통나무가 강물의 흐름을 따라 이동하는지 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "부력이 전혀 작용하지 않고 가라앉아요 → 물 영역 Collider 2D의 'Is Trigger' 옵션이 켜져 있는지 확인합니다.",
+    "오브젝트가 물속에서 반응이 없어요 → 떠오를 대상에 Rigidbody 2D 컴포넌트가 부착되어 있는지 확인합니다.",
+    "부력이 너무 강해 오브젝트가 밖으로 튀어나가요 → Buoyancy Effector 2D의 Density와 Buoyancy 값을 낮추고 Linear Drag를 높여 속도를 제어합니다."
+  ],
+  "related": [
+    "Fixed Joint",
+    "Area Effector 2D",
+    "Point Effector 2D",
+    "Rigidbody 2D"
+  ],
+  "videos": [
+    {
+      "id": "G4QS4W5jm50",
+      "title": "Mastering Buoyancy Effector 2D in Unity | Complete Guide for Beginners",
+      "author": "Platinumboy GameDev"
+    },
+    {
+      "id": "XzJOYXmVmkM",
+      "title": "Unity3D - Unity Platformer Basics Buoyancy effector & particle fountain",
+      "author": "Eric Ameres (eraserMice)"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Buoyancy%20Effector%202D",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Hierarchy",
+    "D Object",
+    "Sprite",
+    "Rigidbody 2D",
+    "Collider 2D",
+    "Is Trigger"
+  ],
+  "at": "2026-12-06T00:32:25.641111+00:00"
+}

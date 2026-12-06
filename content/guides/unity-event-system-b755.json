@@ -1,0 +1,91 @@
+{
+  "id": "unity-event-system-b755",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "UI 및 인터페이스",
+  "name": "Event System",
+  "title": "이벤트 시스템 — UI 버튼 클릭이나 키보드/Mouse 입력 이벤트를 처리하는 핵심 매니저",
+  "summary": "Unity의 Event System은 Mouse, 키보드, 터치 등 사용자 입력과 UI 간의 상호작용을 관리하는 핵심 시스템입니다. Canvas를 생성할 때 자동으로 추가되며 버튼 클릭이나 Mouse 오버 이벤트를 처리합니다.",
+  "when": [
+    "UI 버튼 클릭이나 슬라이더 조작 같은 이벤트를 처리할 때",
+    "월드 공간의 3D 객체에 Mouse 클릭이나 호버 반응을 줄 때",
+    "게임패드나 키보드로 UI 메뉴 사이를 이동할 때"
+  ],
+  "steps": [
+    "Hierarchy 창 우클릭 → UI → Canvas를 선택해 캔버스를 생성합니다.",
+    "자동으로 생성된 Canvas 하위에 EventSystem 객체가 함께 생성되었는지 확인합니다.",
+    "Hierarchy 창 우클릭 → UI → Button을 선택해 버튼을 추가합니다.",
+    "Button 객체를 선택하고 Inspector 패널 하단의 Button 컴포넌트에서 On Click() 항목의 [+] 버튼을 누릅니다.",
+    "이벤트를 실행할 Script가 담긴 GameObject를 드래그하여 Runtime Only 아래 빈 칸에 넣습니다.",
+    "드롭다운 메뉴에서 실행할 함수를 선택하고 Viewport에서 Play 버튼을 눌러 동작을 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Send Navigation Events",
+      "desc": "키보드나 게임패드를 이용한 UI 포커스 이동을 허용합니다."
+    },
+    {
+      "name": "Drag Threshold",
+      "desc": "드래그로 판정하기 전 마우스나 터치가 움직여야 하는 최소 픽셀 거리입니다."
+    },
+    {
+      "name": "First Selected",
+      "desc": "게임패드나 키보드 조작 시 처음으로 포커스가 맞춰질 UI 요소를 지정합니다."
+    },
+    {
+      "name": "Pointer Input Module",
+      "desc": "Mouse, 터치, 펜 등의 포인터 입력을 감지하고 처리합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "메인 메뉴 버튼에 함수 연결하기",
+      "steps": [
+        "Hierarchy에서 Button 객체를 선택합니다.",
+        "Inspector 하단 On Click() 이벤트 목록에서 [+]를 누릅니다.",
+        "게임을 관리하는 GameManager 오브젝트를 필드에 드래그합니다.",
+        "함수 목록에서 GameController → StartGame()을 선택합니다."
+      ]
+    },
+    {
+      "title": "3D 오브젝트 클릭 감지하기",
+      "steps": [
+        "씬에 Physics Raycaster 컴포넌트를 Main Camera에 추가합니다.",
+        "클릭할 3D 오브젝트에 Collider를 부착합니다.",
+        "오브젝트에 IPointerClickHandler 인터페이스를 구현한 Script를 추가합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "버튼을 눌러도 반응이 없다면 → Scene에 EventSystem 오브젝트가 누락되었는지 확인하고 Canvas를 다시 생성합니다.",
+    "UI가 Mouse 클릭을 무시한다면 → Canvas에 Graphic Raycaster 컴포넌트가 있는지 확인합니다.",
+    "다른 UI에 가려진 버튼이 눌린다면 → EventSystem이 레이캐스트 차단을 올바르게 처리하는지 점검합니다."
+  ],
+  "related": [
+    "Canvas",
+    "Graphic Raycaster",
+    "Physics Raycaster",
+    "Input System"
+  ],
+  "videos": [
+    {
+      "id": "gx0Lt4tCDE0",
+      "title": "How To Build An Event System in Unity",
+      "author": "Game Dev Guide"
+    },
+    {
+      "id": "djW7g6Bnyrc",
+      "title": "UnityEvents Explained in 4 Minutes",
+      "author": "Contraband"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Event%20System",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Hierarchy",
+    "Canvas",
+    "EventSystem"
+  ],
+  "at": "2026-12-06T00:32:29.816340+00:00"
+}
