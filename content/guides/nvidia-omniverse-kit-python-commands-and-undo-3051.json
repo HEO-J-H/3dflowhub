@@ -5,18 +5,18 @@
   "group": "개발",
   "name": "Kit Python commands and undo",
   "title": "Kit 명령·실행 취소",
-  "summary": "NVIDIA Omniverse Kit 환경에서 Python Script로 실행한 명령어를 작업 역사(History)에 기록하고 정상적으로 되돌리기(Undo/Redo)를 구현하는 방법입니다. 자동화 Script 작성 시 실수를 방지합니다.",
+  "summary": "NVIDIA Omniverse Kit 환경에서 Python Script로 실행한 명령어를 작업 역사에 기록하고 정상적으로 되돌리기를 구현하는 방법입니다. 커스텀 툴 개발 시 실행 취소 기능을 지원할 때 씁니다.",
   "when": [
-    "Python Script로 다수의 USD 프림(Prim)을 생성하거나 수정할 때",
+    "Python Script로 다수의 USD 프림을 생성하거나 수정할 때",
     "커스텀 툴 개발 중 Undo/Redo 기능을 지원해야 할 때",
     "복잡한 일괄 처리 작업 후 작업을 안전하게 되돌리고 싶을 때"
   ],
   "steps": [
-    "Script Editor를 엽니다. (Window → Developer → Script Editor)",
+    "Window 패널에서 Developer 메뉴를 열고 Script Editor를 선택합니다.",
     "omni.kit.commands 모듈을 임포트합니다.",
     "omni.kit.commands.execute() 함수를 사용하여 명령어를 실행합니다.",
-    "실행된 명령어가 Kit의 Undo Stack에 자동으로 등록되는지 확인합니다.",
-    "Ctrl+Z 단축키를 눌러 실행 취소가 정상 동작하는지 테스트합니다."
+    "실행된 명령어가 Kit의 Undo 스택에 자동으로 등록되는지 확인합니다.",
+    "Ctrl+Z Hotkey를 눌러 실행 취소가 정상 동작하는지 테스트합니다."
   ],
   "params": [
     {
@@ -38,7 +38,7 @@
       "steps": [
         "Script Editor 창을 활성화합니다.",
         "omni.kit.commands.execute('CreatePrim', prim_type='Cube') 코드를 작성합니다.",
-        "코드를 실행하여 뷰포트에 큐브를 생성하고 Undo 스택에 등록합니다."
+        "코드를 실행하여 Viewport에 큐브를 생성하고 Undo 스택에 등록합니다."
       ]
     },
     {
@@ -48,11 +48,20 @@
         "omni.kit.commands.execute 함수로 감싸서 실행합니다.",
         "Ctrl+Z로 이전 위치로 돌아가는지 확인합니다."
       ]
+    },
+    {
+      "title": "커스텀 명령어 정의 및 등록",
+      "steps": [
+        "BaseCommand 클래스를 상속받아 커스텀 클래스를 작성합니다.",
+        "do()와 undo() 메서드를 구현하여 실행과 복원 로직을 정의합니다.",
+        "omni.kit.commands.register_command() 함수로 시스템에 등록합니다."
+      ]
     }
   ],
   "mistakes": [
     "일반 Python 내장 함수나 USD API를 직접 호출함 → Undo 스택에 등록되지 않으므로 항상 omni.kit.commands를 사용하세요.",
-    "커스텀 명령어 정의 시 undo/redo 메서드를 누락함 → BaseCommand 클래스를 상속받아 두 메서드를 모두 구현해야 합니다."
+    "커스텀 명령어 정의 시 undo/redo 메서드를 누락함 → BaseCommand 클래스를 상속받아 두 메서드를 모두 구현해야 합니다.",
+    "명령어 인자 형식이 잘못됨 → execute 함수의 인자값 타입을 확인하여 올바른 타입의 값을 전달합니다."
   ],
   "related": [
     "Script Editor",
@@ -80,5 +89,7 @@
     "Window",
     "Developer"
   ],
-  "at": "2026-11-01T10:54:52.479376+00:00"
+  "at": "2026-11-01T10:54:52.479376+00:00",
+  "improved_at": "2026-12-06T22:26:52.310417+00:00",
+  "improve_note": "메뉴 경로 표현을 매뉴얼 기준에 맞게 다듬고, 예시 항목을 3개로 확장했으며, 자주 하는 실수를 자연스러운 문장으로 정비함."
 }
