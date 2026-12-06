@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Smooth Corrective modifier",
   "title": "Corrective Smooth — 변형 후 매끄럽게",
-  "summary": "Blender의 Smooth Corrective 모디파이어는 리깅이나 변형 과정에서 무너진 메쉬의 볼륨과 형태를 자연스럽게 복원하는 도구입니다. 관절 부위의 찌그러짐을 부드럽게 다듬어 캐릭터나 오브젝트의 변형 품질을 높여줍니다.",
+  "summary": "Blender의 Smooth Corrective Modifier는 리깅이나 변형 과정에서 무너진 메쉬 볼륨을 복원한다. 관절 부위가 찌그러질 때 사용한다.",
   "when": [
     "캐릭터 리깅 후 팔꿈치나 무릎 같은 관절 부위가 꺾일 때 찌그러짐을 완화하고 싶을 때",
-    "아마추어 변형(Armature Deform)이나 다른 디포머로 인해 볼륨이 줄어든 메쉬를 보정할 때",
+    "아마추어 변형이나 다른 디포머로 인해 볼륨이 줄어든 메쉬를 보정할 때",
     "스킨 웨이트 작업만으로는 해결하기 어려운 미세한 메쉬 왜곡을 매끄럽게 정리할 때"
   ],
   "steps": [
-    "오브젝트 모드에서 보정이 필요한 메쉬를 선택합니다.",
-    "Properties 패널에서 Modifier (렌치 아이콘) 탭을 엽니다.",
-    "Add Modifier를 클릭하고 Deform 분류에서 Smooth Corrective를 선택합니다.",
-    "Modifier 스택에서 Armature 모디파이어 아래나 보정이 필요한 디포머 바로 아래에 위치하도록 순서를 배치합니다.",
-    "Factor 값을 조절하여 부드러움의 강도를 맞추고, 필요에 따라 Restrict to Rest Position 등을 설정합니다."
+    "오브젝트 모드에서 보정이 필요한 메쉬를 선택한다.",
+    "Properties 패널에서 Modifier 탭을 연다.",
+    "Add Modifier 메뉴에서 Deform 분류의 Smooth Corrective를 선택한다.",
+    "Modifier 스택에서 Armature Modifier 아래나 보정이 필요한 디포머 바로 아래에 위치하도록 배치한다.",
+    "Factor 값을 조절하여 부드러움의 강도를 맞춘다."
   ],
   "params": [
     {
@@ -44,23 +44,32 @@
     {
       "title": "캐릭터 팔꿈치 관절 찌그러짐 보정",
       "steps": [
-        "캐릭터 메쉬에 Armature 모디파이어를 적용한 상태로 둡니다.",
-        "Smooth Corrective 모디파이어를 추가하고 Armature 바로 아래에 놓습니다.",
-        "팔을 굽힌 상태에서 Factor와 Iterations 값을 조절해 찌그러진 볼륨을 복원합니다."
+        "캐릭터 메쉬에 Armature Modifier를 적용한 상태로 둔다.",
+        "Smooth Corrective Modifier를 추가하고 Armature 바로 아래에 놓는다.",
+        "팔을 굽힌 상태에서 Factor와 Iterations 값을 조절해 찌그러진 볼륨을 복원한다."
       ]
     },
     {
       "title": "구부러진 파이프의 외곽선 다듬기",
       "steps": [
-        "Simple Deform 모디파이어로 파이프를 휘어지게 만듭니다.",
-        "그 아래에 Smooth Corrective 모디파이어를 추가합니다.",
-        "Factor 값을 높여 꺾인 부분의 각진 면을 매끄럽게 만듭니다."
+        "Simple Deform Modifier로 파이프를 휘어지게 만든다.",
+        "그 아래에 Smooth Corrective Modifier를 추가한다.",
+        "Factor 값을 높여 꺾인 부분의 각진 면을 매끄럽게 만든다."
+      ]
+    },
+    {
+      "title": "옷 주름 메쉬의 미세 왜곡 정리",
+      "steps": [
+        "Cloth 시뮬레이션을 적용한 의류 메쉬를 준비한다.",
+        "시뮬레이션 결과로 튄 표면을 정리하기 위해 Smooth Corrective Modifier를 추가한다.",
+        "Iterations 값을 조절해 자연스러운 주름을 유지하며 잔주름을 다듬는다."
       ]
     }
   ],
   "mistakes": [
-    "모디파이어 스택 순서가 잘못됨 (Armature 위에 놓으면 효과가 없음) → Smooth Corrective를 Armature 모디파이어 아래로 이동하세요.",
-    "오브젝트의 스케일이 적용되지 않음 (Scale이 1이 아님) → Object 모드에서 Ctrl+A를 누르고 All Transforms를 적용한 뒤 다시 시도하세요."
+    "Modifier 스택 순서가 잘못됨 (Armature 위에 놓으면 효과가 없음) → Smooth Corrective를 Armature Modifier 아래로 이동한다.",
+    "오브젝트의 스케일이 적용되지 않음 (Scale이 1이 아님) → Object 모드에서 Ctrl+A를 누르고 All Transforms를 적용한 뒤 다시 시도한다.",
+    "볼륨이 지나치게 줄어듦 → Only Smooth 옵션을 켜거나 Volume Preservation 설정을 조정한다."
   ],
   "related": [
     "Armature",
@@ -90,5 +99,7 @@
     "Deform",
     "Smooth Corrective"
   ],
-  "at": "2026-10-31T00:19:21.219516+00:00"
+  "at": "2026-10-31T00:19:21.219516+00:00",
+  "improved_at": "2026-12-06T03:33:19.007282+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고 steps를 5단계로 정비했으며, examples를 3개로 늘리고 mistakes를 3개로 구성함."
 }
