@@ -5,19 +5,19 @@
   "group": "모디파이어",
   "name": "Displace modifier",
   "title": "Displace — 텍스처로 높낮이",
-  "summary": "텍스처나 이미지의 명암 값을 이용해 오브젝트의 표면을 입체적으로 밀어내거나 변형하는 모디파이어입니다. 마치 지형의 높낮이를 조절하듯 디테일한 요소를 쉽게 표현합니다.",
+  "summary": "Blender의 Displace Modifier로 텍스처나 이미지의 명암 값을 이용해 메쉬 표면을 입체적으로 밀어내는 방법을 다룹니다. 지형을 만들거나 벽돌 질감을 표현할 때 씁니다.",
   "when": [
     "낮은 폴리곤 모델에 바위나 벽돌 같은 거친 표면 질감을 더하고 싶을 때",
-    "흑백 이미지(Height Map)를 기반으로 지형(Terrain)이나 파도 같은 자연물을 만들 때",
-    "로그나 패턴 모양으로 메쉬 표면을 미세하게 돌출시키거나 파낼 때"
+    "흑백 이미지 기반으로 지형이나 파도 같은 자연물을 만들 때",
+    "로고나 패턴 모양으로 메쉬 표면을 미세하게 돌출시키거나 파낼 때"
   ],
   "steps": [
     "Viewport에서 변형할 메쉬 오브젝트를 선택합니다.",
-    "Properties 패널에서 Modifier (렌치 아이콘) 탭을 엽니다.",
+    "Properties 패널에서 Modifier 탭을 엽니다.",
     "Add Modifier를 클릭하고 Deform 분류에서 Displace를 선택합니다.",
-    "Modifier 패널 내에서 New 버튼을 눌러 새 텍스처를 생성합니다.",
-    "Texture 탭으로 이동하여 Type을 Image나 Noise 등으로 변경합니다.",
-    "다시 Modifier 탭으로 돌아와서 Strength와 Midlevel 값을 조절해 변형 세기를 맞춥니다."
+    "Modifier 패널에서 New 버튼을 눌러 새 텍스처를 생성합니다.",
+    "Texture 탭으로 이동해 Type을 Image나 Noise 등으로 지정합니다.",
+    "다시 Modifier 탭으로 돌아와 Strength와 Midlevel 값을 조절합니다."
   ],
   "params": [
     {
@@ -49,23 +49,32 @@
     {
       "title": "로우폴리곤 지형 만들기",
       "steps": [
-        "Plane 오브젝트를 생성하고 Edit Mode에서 우클릭 후 Subdivide를 여러 번 실행해 폴리곤을 촘촘하게 나눕니다.",
-        "Displace 모디파이어를 추가하고 New 텍스처를 연결합니다.",
-        "Texture 타입을 Clouds로 설정하고 Strength를 높여 산등성이 모양을 만듭니다."
+        "Plane 오브젝트를 생성하고 Edit Mode에서 Subdivide를 여러 번 실행해 폴리곤을 촘촘하게 나눕니다.",
+        "Displace Modifier를 추가하고 New 텍스처를 연결합니다.",
+        "Texture 타입을 Clouds로 설정하고 Strength를 높여 산등성이를 만듭니다."
       ]
     },
     {
       "title": "벽돌 벽 질감 표현하기",
       "steps": [
         "Cube 오브젝트를 생성하고 세그먼트를 충분히 나눕니다.",
-        "Displace 모디파이어를 추가하고 벽돌 패턴의 흑백 이미지를 불러와 Texture에 지정합니다.",
-        "Strength 값을 낮게 조절하여 은은한 벽돌 홈을 표현합니다."
+        "Displace Modifier를 추가하고 벽돌 패턴의 흑백 이미지를 불러와 Texture에 지정합니다.",
+        "Strength 값을 낮게 조절해 은은한 홈을 표현합니다."
+      ]
+    },
+    {
+      "title": "파도 같은 유기적 물결 만들기",
+      "steps": [
+        "Grid 오브젝트를 생성하여 충분한 Resolution를 확보합니다.",
+        "Displace Modifier를 추가하고 Noise 텍스처를 연결합니다.",
+        "Size 값을 키우고 Strength를 조절해 완만한 파도 굴곡을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "표면이 찢어지거나 각져 보임 → 메쉬의 세그먼트(폴리곤 개수)가 부족해서 생기는 현상입니다. Subsurf 모디파이어를 추가하거나 Subdivide를 더 실행하세요.",
-    "적용 후 오브젝트 크기가 찌그러짐 → 오브젝트 스케일 값이 1이 아닐 때 발생합니다. Object 모드에서 Ctrl+A를 누르고 Apply Scale을 실행하세요."
+    "표면이 각져 보임 → 메쉬의 폴리곤 개수가 부족해서 생기는 현상이며, Subdivide나 Subsurf Modifier를 추가해 해결합니다.",
+    "적용 후 오브젝트가 한쪽으로 찌그러짐 → 오브젝트 스케일 값이 1이 아닐 때 발생하며, Object 모드에서 Ctrl+A를 누른 뒤 Scale을 적용해 해결합니다.",
+    "텍스처가 찌그러져서 나옴 → UV 매핑이 올바르게 펴지지 않아서 생기는 문제이며, UV Editor에서 UV를 다시 펼쳐 해결합니다."
   ],
   "related": [
     "Subdivision Surface",
@@ -96,5 +105,7 @@
     "Deform",
     "Displace"
   ],
-  "at": "2026-10-30T02:05:29.996891+00:00"
+  "at": "2026-10-30T02:05:29.996891+00:00",
+  "improved_at": "2026-12-06T01:53:10.091476+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps와 mistakes 항목을 자연스러운 한국어 문장으로 다듬었습니다."
 }
