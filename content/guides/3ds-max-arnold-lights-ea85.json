@@ -5,18 +5,17 @@
   "group": "렌더링",
   "name": "Arnold lights",
   "title": "Arnold 조명 설정",
-  "summary": "3ds Max의 기본 렌더러인 Arnold에서 현실적인 조명과 자연스러운 빛의 감쇠를 표현하는 광원 시스템입니다. 3ds Max 2027.3 업데이트로 Viewport 내 Arnold 렌더링이 통합되어 별도의 IPR 창 없이 작업 화면에서 직접 최종 품질의 조명과 재질을 확인할 수 있게 되었습니다.",
+  "summary": "3ds Max의 Arnold에서 현실적인 조명과 빛의 감쇠를 표현하는 광원 시스템 기능이다. 실내 Interior 자연광이나 Studio 제품 조명을 세팅할 때 쓴다.",
   "when": [
-    "실내 인테리어 씬에서 창문을 통해 들어오는 자연광을 연출할 때",
-    "스튜디오 환경에서 제품 디테일을 살리는 반사광과 키 라이트를 세팅할 때",
+    "실내 Interior 씬에서 창문을 통해 들어오는 자연광을 연출할 때",
+    "Studio 환경에서 제품 디테일을 살리는 반사광과 키 Light를 세팅할 때",
     "HDRI 맵을 활용해 주변 환경광과 반사를 동시에 표현할 때"
   ],
   "steps": [
-    "메인 툴바 또는 Create 패널에서 Lights 탭으로 이동합니다.",
-    "드롭다운 메뉴에서 Arnold를 선택합니다.",
-    "원하는 광원(예: Skydome Light, Quad Light 등)을 뷰포트에 클릭하여 생성합니다.",
-    "Modify 패널에서 Intensity와 Exposure 값을 조절해 광원의 밝기를 맞춥니다.",
-    "Color 온도나 텍스처를 연결하여 빛의 성격을 디테일하게 설정하고, 3ds Max 2027.3의 통합 Viewport Arnold를 통해 외부 렌더 창 없이 실시간으로 결과를 확인합니다."
+    "Create 패널로 이동하여 Lights 탭을 선택하고 드롭다운 메뉴에서 Arnold를 고른다.",
+    "Skydome Light나 Quad Light 같은 원하는 아놀드 광원을 Viewport에 배치한다.",
+    "Modify 패널에서 Intensity와 Exposure 값을 조절해 광원의 기본 밝기를 맞춘다.",
+    "Color 온도나 텍스처를 연결하여 빛의 성격을 세부 설정하고 Viewport에서 결과를 확인한다."
   ],
   "params": [
     {
@@ -46,26 +45,34 @@
   ],
   "examples": [
     {
-      "title": "스튜디오 제품 촬영 조명",
+      "title": "Studio 제품 촬영 조명",
       "steps": [
-        "Create 패널에서 Arnold > Quad Light를 생성합니다.",
-        "제품 위쪽 전면에 배치하고 Size를 키워 부드러운 하이라이트를 만듭니다.",
-        "Exposure 값을 높여 제품 표면에 자연스러운 반사를 유도하고 Viewport Arnold로 실시간 확인합니다."
+        "Create 패널에서 Arnold > Quad Light를 생성하여 제품 전면에 배치한다.",
+        "광원의 Size를 키워 제품 표면에 부드러운 하이라이트와 반사를 만든다.",
+        "Exposure 값을 조절해 밝기를 맞추고 Viewport에서 실시간으로 확인한다."
       ]
     },
     {
       "title": "실내 창가 자연광 연출",
       "steps": [
-        "Create 패널에서 Arnold > Skydome Light를 생성합니다.",
-        "Color 슬롯에 HDRI 이미지를 연결하여 전체적인 환경광을 만듭니다.",
-        "창문 위치에 Arnold > Mesh Light나 Quad Light를 추가해 직사광선을 표현합니다."
+        "Create 패널에서 Arnold > Skydome Light를 생성한다.",
+        "Color 슬롯에 HDRI 맵을 연결하여 주변 환경광을 형성한다.",
+        "창문 안쪽에 Quad Light를 추가해 들어오는 직사광선을 표현한다."
+      ]
+    },
+    {
+      "title": "야외 풍경 조명 세팅",
+      "steps": [
+        "Skydome Light를 생성하고 태양광 역할을 할 HDRI 맵을 불러온다.",
+        "Light의 Viewport 회전 툴을 사용해 그림자 방향을 맞춘다.",
+        "Samples 값을 높여 그림자 영역의 노이즈를 정리한다."
       ]
     }
   ],
   "mistakes": [
-    "노이즈가 심하게 발생함 → Arnold Render Settings에서 Light Samples 값을 높여 해결합니다.",
-    "빛이 너무 밝거나 어둡지만 조절이 안 됨 → Intensity와 Exposure 값을 동시에 너무 높게 주지 말고 Exposure 위주로 미세 조정합니다.",
-    "그림자가 너무 날카로움 → Quad나 Disk 라이트의 Size 파라미터를 키워 그림자 경계를 부드럽게 만듭니다."
+    "노이즈가 심하게 발생함 → Arnold Render Settings에서 Light Samples 값을 높인다.",
+    "빛의 밝기 조절이 한 번에 안 됨 → Intensity와 Exposure 값을 동시에 높이지 말고 Exposure 위주로 미세 조정한다.",
+    "그림자가 너무 날카로움 → Quad나 Disk Light의 Size 파라미터를 키워 경계를 부드럽게 만든다."
   ],
   "related": [
     "Arnold Render Settings",
@@ -121,5 +128,7 @@
         "p:2026-11-22-373156f09df538c1"
       ]
     }
-  ]
+  ],
+  "improved_at": "2026-12-06T20:56:18.529343+00:00",
+  "improve_note": "불필요한 버전 명칭을 정리하고 메뉴 경로를 Create 패널 기준의 표준 절차로 다듬었으며, 예시 3개와 실수 해결 항목의 문장을 자연스럽게 고쳤음"
 }
