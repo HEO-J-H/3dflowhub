@@ -501,6 +501,13 @@ t_home, t_list, t_auto, t_draft, t_set = st.tabs(
     ["🏠 홈", "📰 글 목록", "🧬 자동화·진화", "🗂 보관함·이력", "🛠 설정"])
 # 홈 = 예전 '오늘' + '개요·수익' — 휴먼 인터페이스 순서: ① 결정할 일 ② 오늘 숫자 ③ 추이 ④ 무엇이 읽히나 ⑤ 나머지는 접기
 with t_home:
+    # 관제 화면 (2026-12-06): 게이지·막대·추이·상태 불빛이 가운데 허브를 둘러싼 배치 — 한눈에 전체 상태
+    try:
+        import control_center as _cc
+        import streamlit.components.v1 as _components
+        _components.html(_cc.html(_cc.data()), height=860, scrolling=True)
+    except Exception as _e:  # noqa: BLE001
+        st.caption(f"관제 화면을 그리지 못했어요: {_e}")
     h_dec = st.container()
     h_kpi = st.container()
     h_trend = st.container()

@@ -75,6 +75,9 @@ def health_check(site: str = "life-after-60") -> dict:
     except requests.RequestException as e:
         out["status"] = 0
         out["problems"].append(f"사이트 접속 실패: {type(e).__name__}")
+    if site != "life-after-60":  # 규정 요약 파일은 은퇴계산기에만 있음 — Pix2Poly 점검 때 '읽기 실패' 알림이 잘못 뜨던 것
+        core._save_json(site_dir(site) / "health.json", out)
+        return out
     try:
         js = regulatory_source(site)
         stamp = review_stamp(js)
