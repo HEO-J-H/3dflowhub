@@ -1,0 +1,83 @@
+{
+  "id": "substance-smart-material-texturing",
+  "title": "서스턴스 스마트 머티리얼 텍스처링",
+  "task": "Applying curvature-driven procedural masking, wear-and-tear generators, and multi-channel layer painting on complex UV layouts.",
+  "summary": "복잡한 UV 레이아웃에 곡률 기반 절차적 마스킹, 마모 생성기, 멀티채널 레이어 페인팅을 적용하는 작업입니다. 툴마다 내장 제너레이터의 정밀도와 실시간 레이어 연산 방식에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Substance Painter",
+      "where": "Texture Set Settings → Bake Mesh Maps 및 Layers 패널",
+      "how": "Bake Mesh Maps에서 Curvature과 Ambient Occlusion을 베이크한 뒤, Fill Layer에 Smart Mask를 적용해 마모와 먼지를 표현합니다.",
+      "strength": "직관적인 스마트 마스크와 실시간 멀티채널 페인팅",
+      "limit": "고밀도 메시의 경우 베이킹 시간 소요"
+    },
+    {
+      "tool": "Blender",
+      "where": "Shader Editor (Principled BSDF) 및 Geometry Nodes",
+      "how": "Pointiness 노드나 Geometry Nodes의 Curvature 어트리뷰트를 활용해 모서리에 마모 마스크를 만들고 셰이더에서 조합합니다.",
+      "strength": "추가 라이선스 없이 노드 기반 절차적 제어 가능",
+      "limit": "텍스처 베이킹 과정이 복잡하고 수동 설정 필요"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor (OSL 또는 Bitmap lookup)",
+      "how": "OSL 맵 중 Curvature 또는 Dirt 노드를 활용해 모서리 마모를 표현하고 Mix 맵으로 레이어를 합성합니다.",
+      "strength": "V-Ray 및 Arnold 렌더러와 완벽한 호환성",
+      "limit": "실시간 뷰포트 레이어 페인팅 기능 제한적"
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade (AiCurvature / Maya curvature node)",
+      "how": "AiCurvature 노드를 블렌드 셰이더의 마스크로 연결하여 메시의 오목하고 볼록한 영역에 재질을 다르게 적용합니다.",
+      "strength": "V-Ray for Maya 및 Arnold 환경에서 강력한 연산",
+      "limit": "실시간 페인팅보다 렌더 타임 셰이더 연산에 치중"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View (VOPs / COPnet 또는 AttributeWrangle)",
+      "how": "VEX를 이용해오목함과 볼록함을 계산한 후 Attribute로 저장하고, Material에서 해당 어트리뷰트를 읽어 마스크로 사용합니다.",
+      "strength": "절차적 알고리즘으로 대규모 메시 정밀 제어",
+      "limit": "아티스트 친화적 페인팅 워크플로우 부족"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Material Editor (Pixel Depth Offset / Curvature)",
+      "how": "Material Function을 활용해 런타임에 웻니스나 모서리 마모를 절차적으로 생성하거나 베이크된 마스크 텍스처를 적용합니다.",
+      "strength": "게임 엔진 실시간 성능과 동적 머티리얼 연동",
+      "limit": "복잡한 메시의 경우 텍스처 메모리 소모 증가"
+    }
+  ],
+  "pick": [
+    {
+      "case": "정교한 기판과 볼스크류가 있는 하드서페이스 제품 디자인",
+      "tool": "Substance Painter",
+      "why": "풍부한 스마트 머티리얼과 스마트 마스크로 모서리 마모를 가장 빠르고 정밀하게 표현할 수 있기 때문입니다."
+    },
+    {
+      "case": "대규모 지형이나 반복 구조물의 절차적 마모 표현",
+      "tool": "Houdini",
+      "why": "수천 개의 조각에 일일이 페인팅하지 않고 노드 네트워크로 곡률 계산을 일괄 적용할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 동적으로 먼지와 마모 효과를 조절할 때",
+      "tool": "Unreal Engine",
+      "why": "머티리얼 파라미터를 통해 실시간으로 웨어 레벨을 변경할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 USD 포맷으로 내보낼 때 UV 세트 이름과 채널 번호가 유실되지 않도록 확인합니다.",
+    "Substance Painter에서 텍스처를 익스포트할 때 Unreal Engine 또는 기본 PBR 표준에 맞는 템플릿(Roughness/Metallic 채널 패킹)을 선택합니다.",
+    "툴 간 단위(Unit) 차이로 인해 노멀 맵의 강도가 달라질 수 있으므로 임포트 시 스케일과 노멀 방향(DirectX/OpenGL)을 일치시킵니다."
+  ],
+  "apply": [
+    "공장 파이프와 캣워크 킷배시에 곡률 기반 더스트 마스크를 적용해 웨어러블한 산업 환경을 구축합니다.",
+    "하드서페이스 로봇 외골격에 페인트 까짐과 긁힘 자국을 절차적 노이즈와 결합해 리얼리티를 높입니다.",
+    "건축 외벽 콘크리트 패널에 오목한 홈을 따라 빗물 자국이 흐르는 듯한 절차적 머티리얼을 적용합니다."
+  ],
+  "pitfalls": [
+    "마스크가 깨지거나 왜곡돼요 → UV 셸이 겹쳐있거나(Overlapping) 패딩(Padding)이 부족한 경우입니다. UV를 재정렬하고 충분한 여백을 줍니다.",
+    "곡률 마스크가 너무 거칠게 나와요 → 메시의 폴리곤 밀도가 부족해서 생기는 현상입니다. 고해상도 메시를 베이크용으로 준비하거나 서브디비전을 적용합니다.",
+    "익스포트한 노멀 맵이 반대로 뒤집혀 보여요 → DirectX와 OpenGL의 그린 채널(Y+) 방향이 다를 때 발생합니다. 툴 설정에서 Flip Green Channel을 조정합니다."
+  ],
+  "at": "2026-12-06T11:44:33+00:00"
+}
