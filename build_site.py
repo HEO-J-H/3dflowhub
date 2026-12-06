@@ -888,6 +888,31 @@ h2.sec a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 @media (max-width:420px){.mnav-t{display:none}.mnav summary{min-width:44px;justify-content:center}header .top{gap:4px!important;padding-left:12px!important}.logo .word{font-size:18px!important}}
 @media (max-width:820px){.search:not(:focus-within){flex:none;width:44px}.search:not(:focus-within) input{width:44px;padding:0 0 0 30px}}
 .lt-v{color:var(--text-2)!important;background:var(--surface-2)!important}
+
+/* 정형화 개선 (2026-12-06, taste-skill·UI UX Pro Max 점검): 같은 '흰 카드 → 분홍 요약 → 영상 2개' 틀이 모든 페이지에 반복돼 질림
+   → 도구마다 고유 색 띠, 페이지 종류마다 다른 첫 화면 (가이드=큰 영상, 오류=터미널, 비교=도구 칩, 바뀐 점=버전 띠) */
+article[data-tool]{border-top:6px solid var(--tool)!important}
+article[data-tool] .crumb a,article[data-tool] h2::before{color:var(--tool)}
+article[data-tool] .lead{background:transparent!important;border-left:4px solid var(--tool);border-radius:0!important;padding:4px 0 4px 16px!important;font-size:18px;line-height:1.65}
+/* 기초 가이드: 첫 영상을 크게, 둘째는 아래로 */
+.kind-learn .tvids,.kind-learn .vids{grid-template-columns:1fr!important}
+.kind-learn h1{font-size:clamp(28px,4vw,44px)}
+/* 오류 해결: 오류 메시지를 터미널처럼 */
+.errpanel{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:18px 20px;border-radius:16px;background:#141418;color:#F3F3F5;
+  font:600 15px/1.6 var(--mono);box-shadow:inset 0 0 0 1px #2A2A30;overflow-x:auto}
+.errpanel code{background:none;color:inherit;white-space:pre-wrap;word-break:break-word}
+.errdot{flex:none;width:12px;height:12px;margin-top:6px;border-radius:50%;background:#FF453A;box-shadow:18px 0 0 #FFD60A,36px 0 0 #32D74B;margin-right:40px}
+.kind-fix .lead{border-left-color:#FF453A!important}
+/* 툴 비교: 비교하는 도구를 색 칩으로 먼저 */
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.tchip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:99px;font:700 13px/1 var(--sans);
+  background:color-mix(in srgb,var(--tool) 14%,transparent);color:var(--text)}
+.tchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tool)}
+.kind-compare .lead{background:transparent!important;border-left:4px solid var(--text);border-radius:0!important;padding:4px 0 4px 16px!important}
+.kind-compare .tvids{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+/* 버전별 바뀐 점: 버전 띠 */
+.kind-change h1::after{content:"UPDATE";display:inline-block;margin-left:10px;vertical-align:middle;padding:4px 10px;border-radius:99px;
+  font:700 12px/1 var(--mono);background:var(--tool);color:#fff}
 """
 CSS_VER = __import__("hashlib").md5(CSS.encode()).hexdigest()[:8]  # 스타일이 바뀌면 주소가 바뀌어 예전 캐시를 안 씀
 
@@ -1532,6 +1557,17 @@ def updates_html(x: dict) -> str:
     return f'<div class="updbox"><b>🆕 최근 보강</b><ul>{li}</ul></div>'
 
 
+TOOL_COLORS = {"Blender": "#E87D0D", "3ds Max": "#1E9AA8", "Maya": "#2B8FB8", "Unreal Engine": "#3A3A44",
+               "Unity": "#4C4C55", "Houdini": "#E2551F", "ZBrush": "#B8312F", "Substance 3D": "#C8452E",
+               "NVIDIA Omniverse": "#5E9B12", "DaVinci Resolve": "#3D6FB5", "V-Ray": "#2F6DB0", "Pixyz Studio": "#7A4FB5",
+               "가우시안 스플래팅": "#0F8A7E", "Photoshop": "#1F6FD1", "AI 3D": "#C2410C", "Cinema 4D": "#2457A6"}
+
+
+def tool_attr(tool: str) -> str:
+    """본문 <article> 에 붙일 도구 색 — 도구마다 머리 띠·강조색이 달라 같은 틀이라도 다르게 보임 (2026-12-06 정형화 개선)."""
+    return f' data-tool="{e(tool)}" style="--tool:{TOOL_COLORS.get(tool, "#5E5E66")}"'
+
+
 def learn_url(g: dict) -> str:
     return f"learn/{g['id']}/"
 
@@ -1642,7 +1678,7 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
                                "thumbnailUrl": f"https://i.ytimg.com/vi/{vids[0]['id']}/hqdefault.jpg",
                                "uploadDate": video_date(g.get("at", "")), "description": g.get("summary", "")}
         body = (
-            f'<article class="doc guide"><p class="crumb"><a href="{root}learn/">기초 가이드</a> › {e(g["tool"])} › {e(g["group"])}</p>'
+            f'<article class="doc guide kind-learn"{tool_attr(g["tool"])}><p class="crumb"><a href="{root}learn/">기초 가이드</a> › {e(g["tool"])} › {e(g["group"])}</p>'
             f'<h1>{e(guide_h1(g))}</h1>'
             + ('<p class="aiby">✍️ 운영자 실무 노트를 바탕으로 정리 · ' if g.get("by_operator")
                else '<p class="aiby">🤖 공식 문서·튜토리얼 영상을 바탕으로 AI 가 정리 · ')
@@ -1988,11 +2024,11 @@ def build_refs() -> tuple[list, list]:
         badge = ('<b class="ok">✔ Blender 에서 오류 재현·해결 코드 실행 확인</b>' if x.get("verified")
                  else "실행 검증 전 (일반적인 원인·해결 정리)")
         repro = x.get("repro") if x.get("verified") else None
-        body = (f'<article class="doc guide"><p class="crumb"><a href="{root}fix/">오류 해결</a> › {e(x["tool"])}</p>'
+        body = (f'<article class="doc guide kind-fix"{tool_attr(x["tool"])}><p class="crumb"><a href="{root}fix/">오류 해결</a> › {e(x["tool"])}</p>'
                 f'<h1>{e(x["title"])}</h1>'
                 f'<p class="aiby">🤖 AI 가 정리 · {badge} · 작성 {e(x.get("at", "")[:10])} · '
                 + report_button("[3dflowhub] 오류 해결 페이지 제보: " + x["title"][:40], "틀린 내용 제보") + '</p>'
-                f'<pre class="code"><code>{e(x["error"])}</code></pre>'
+                f'<div class="errpanel" role="note" aria-label="오류 메시지"><span class="errdot" aria-hidden="true"></span><code>{e(x["error"])}</code></div>'
                 f'<p class="lead">{e(x.get("summary", ""))}</p>'
                 + videos_html(x.get("videos"))
                 + f'<h2>원인</h2><ul>{ul(x.get("causes", []))}</ul>'
@@ -2026,7 +2062,7 @@ def build_refs() -> tuple[list, list]:
         root, url = "../../", f"{BASE_URL}/changes/{x['id']}/"
         rows = "".join(f'<tr><td>{e(h["area"])}</td><td>{e(h["change"])}</td><td>{e(h.get("why", ""))}</td></tr>'
                        for h in x.get("highlights", []))
-        body = (f'<article class="doc guide"><p class="crumb"><a href="{root}changes/">버전별 바뀐 점</a> › {e(x["tool"])}</p>'
+        body = (f'<article class="doc guide kind-change"{tool_attr(x["tool"])}><p class="crumb"><a href="{root}changes/">버전별 바뀐 점</a> › {e(x["tool"])}</p>'
                 f'<h1>{e(x["title"])}</h1>'
                 f'<p class="aiby">🤖 공식 릴리스 노트를 근거로 AI 가 정리 · 작성 {e(x.get("at", "")[:10])} · '
                 f'<a href="{e(x["source"])}" target="_blank" rel="noopener">공식 릴리스 노트 원문</a></p>'
@@ -2207,7 +2243,8 @@ def build_compare() -> int:
               "description": x["summary"][:300], "inLanguage": "ko-KR", "url": url, "about": tools,
               "datePublished": iso_tz(x.get("at", "")), "dateModified": iso_tz(x.get("at", "")),
               "author": {"@type": "Organization", "name": SITE_TITLE, "url": BASE_URL + "/"}}
-        body = (f'<article class="doc guide"><p class="crumb"><a href="{root}compare/">툴 비교</a></p>'
+        chips = "".join(f'<span class="tchip" style="--tool:{TOOL_COLORS.get(r["tool"], "#5E5E66")}">{e(r["tool"])}</span>' for r in x["rows"])
+        body = (f'<article class="doc guide kind-compare"><p class="crumb"><a href="{root}compare/">툴 비교</a></p><div class="tchips">{chips}</div>'
                 f'<h1>{e(x["title"])} — 툴별 비교</h1>'
                 f'<p class="aiby">🤖 AI 가 정리 · 비교 툴: {e(tools)} · 작성 {e(x.get("at", "")[:10])} · '
                 + report_button("[3dflowhub] 툴 비교 제보: " + x["title"][:40], "틀린 내용 제보") + '</p>'
