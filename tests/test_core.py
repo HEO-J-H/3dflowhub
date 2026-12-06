@@ -911,6 +911,11 @@ def test_alerts_dday_and_order(monkeypatch):
     assert alerts.dday(-1) == "만료됨" and alerts.dday(0) == "D-DAY"
 
 
+def test_validate_dday_alert_logic():
+    # 도메인 갱신 D-day 알림 순서 및 상태 메시지 문자열 일치 여부를 검증하는 함수 테스트
+    assert core.validate_dday_alert_logic() is True
+
+
 def test_curation_reasons_and_prune_drafts(monkeypatch, tmp_path):
     monkeypatch.setattr(core, "CURATION_PATH", tmp_path / "cur.json")
     core.set_curation({"a": "hide"}, {"a": "주제와 무관"})

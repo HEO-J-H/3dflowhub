@@ -156,3 +156,7 @@
 - [x] (agent) evolve.summarize_ultimate_cg_metrics(): 고단가 실무 3D 툴 및 애드온 관련 콘텐츠 성과와 도메인 분포 지표를 정밀하게 집계하여 반환하는 함수 구현 및 tests/test_core.py에 테스트 추가
 - [x] (agent) app.render_ultimate_cg_dashboard(): Streamlit 현황판에 고단가 실무 콘텐츠 집중도와 오프토픽 차단 결과를 시각화하여 렌더링하는 함수 구현 및 tests/test_core.py에 테스트 추가
 - [ ] (agent:보류) [p-f7c9ef01b4|사이트·UX] 가이드 상세 페이지 하단 관련 기초 가이드 위젯 추가: 가이드 상세 페이지 하단에 동일 툴(예: Gaussian Splatting 또는 Blender)의 연관 기초 가이드 3개를 카드 형태로 노출하는 위젯을 추가합니다. (재시도) — 같은 과제 2회 실패 — 마지막 사유: [4] tests=False security=[] — 리뷰 생략
+
+- [x] (agent) core.validate_dday_alert_logic(): 도메인 갱신 D-day 알림 순서 및 상태 메시지 문자열 일치 여부를 검증하고 오탐을 방지하는 함수 구현 및 tests/test_core.py에 테스트 추가
+- [ ] (agent) evolve.summarize_dday_alert_metrics(): 도메인 갱신 및 시스템 알림 테스트 통계 지표를 정밀하게 집계하여 반환하는 함수 구현 및 tests/test_core.py에 테스트 추가
+- [ ] (agent) app.render_alert_status_dashboard(): Streamlit 현황판에 도메인 갱신 D-day 및 긴급 알림 상태를 정확하게 시각화하여 렌더링하는 함수 구현 및 tests/test_core.py에 테스트 추가

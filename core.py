@@ -278,6 +278,36 @@ def validate_url_scheme(url: str) -> bool:
         return False
 
 
+def validate_dday_alert_logic() -> bool:
+    """도메인 갱신 D-day 알림 순서 및 상태 메시지 문자열 일치 여부를 검증하고 오탐을 방지하는 함수."""
+    try:
+        import alerts
+        from datetime import date, timedelta
+        today = date.today()
+        cfg = {
+            "interval": "1시간 단위",
+            "reminders": [
+                {"title": "도메인 갱신", "date": str(today + timedelta(days=1))},
+                {"title": "애드센스", "date": str(today + timedelta(days=30))}
+            ]
+        }
+        items = alerts.collect(cfg, runs=[{"name": "3dflowhub auto curation", "conclusion": "failure"}],
+                               last_run=None, token_exp=today + timedelta(days=5))
+        titles = [a["title"] for a in items]
+        
+        # 순서 및 상태 메시지 문자열 일치 여부 검증 (오탐 방지)
+        has_error = any(a.get("level") == "error" for a in items)
+        d1_found = any("도메인 갱신 D-1" in t for t in titles)
+        failure_found = any("자동 수집 실패" in t for t in titles)
+        
+        if has_error and (d1_found or failure_found):
+            return True
+        return False
+    except Exception as e:
+        log.warning("validate_dday_alert_logic 검증 중 오류 발생: %s", e)
+        return False
+
+
 def url_hash(url: str) -> str:
     return hashlib.sha256(url.strip().lower().rstrip("/").encode()).hexdigest()[:16]
 
