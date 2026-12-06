@@ -5,17 +5,17 @@
   "group": "USD Composer",
   "name": "Performance tips for large scenes",
   "title": "큰 장면 가볍게 다루기",
-  "summary": "NVIDIA Omniverse에서 거대한 3D 신(Scene)을 다룰 때 발생하는 병목 현상을 줄이고 실시간 성능을 최적화하는 가이드입니다. 복잡한 지오메트리와 많은 수의 Instance를 효율적으로 관리합니다.",
+  "summary": "NVIDIA Omniverse에서 거대한 3D 씬을 다룰 때 발생하는 병목을 줄이고 실시간 성능을 최적화하는 가이드입니다. 복잡한 지오메트리와 많은 수의 Instance를 효율적으로 관리합니다.",
   "when": [
     "수백만 개 이상의 폴리건과 에셋이 포함된 대규모 건축/도시 시각화 신을 작업할 때",
-    "실시간 패스 트레이싱(Path Tracing)이나 뷰포트 네비게이션 시 프레임 레이트가 급격히 떨어질 때",
+    "실시간 패스 Tracing이나 Viewport 네비게이션 시 프레임 레이트가 떨어질 때",
     "협업 중 여러 부서에서 가져온 USD 에셋이 메모리를 과도하게 점유할 때"
   ],
   "steps": [
-    "Omniverse Viewport 설정에서 Display Quality를 낮추거나 필요한 렌더 패스만 활성화합니다.",
-    "Stage 패널에서 불필요한 라이트와 숨겨진 오브젝트를 비활성화하여 드로우 콜을 줄입니다.",
-    "대량의 반복 오브젝트는 Instanceable 기능을 켜서 USD Instancing으로 변환합니다.",
-    "메모리 절약을 위해 고해상도 텍스처는 UDIM을 활용하거나 압축 포맷(TX/KTX2)으로 변환하여 로드합니다."
+    "Omniverse Viewport 설정에서 Display Quality를 낮추거나 필요한 렌더 패스만 켠다.",
+    "Stage 패널에서 불필요한 Light와 숨겨진 오브젝트를 비활성화하여 드로우 콜을 줄인다.",
+    "대량의 반복 오브젝트는 Instanceable 기능을 켜서 USD Instancing으로 바꾼다.",
+    "메모리 절약을 위해 고해상도 텍스처는 UDIM을 쓰거나 압축 포맷(TX/KTX2)으로 변환해 로드한다."
   ],
   "params": [
     {
@@ -43,23 +43,32 @@
     {
       "title": "대규모 숲 신(Forest Scene) 최적화",
       "steps": [
-        "Stage 패널에서 나무 에셋들을 선택합니다.",
-        "속성 창에서 Instanceable 체크박스를 활성화합니다.",
-        "카메라 거리별로 LOD 모델을 연결하여 원거리 나무의 폴리건 부하를 줄입니다."
+        "Stage 패널에서 나무 에셋들을 선택한다.",
+        "속성 창에서 Instanceable 체크박스를 켠다.",
+        "카메라 거리별로 LOD 모델을 연결해 원거리 나무의 폴리건 부하를 줄인다."
       ]
     },
     {
       "title": "도시 건축물 신 실시간 프레임 확보",
       "steps": [
-        "Viewport 설정에서 RTX Real-Time 모드로 전환합니다.",
-        "반사(Reflections)와 그림자(Shadows)의 최대 샘플 수를 낮춥니다.",
-        "보이지 않는 백그라운드 건물은 Visibility를 꺼서 렌더 연산에서 제외합니다."
+        "Viewport 설정에서 RTX Real-Time 모드로 바꾼다.",
+        "반사와 그림자의 최대 샘플 수를 낮춘다.",
+        "보이지 않는 백그라운드 건물은 Visibility를 꺼서 렌더 연산에서 뺀다."
+      ]
+    },
+    {
+      "title": "대형 Interior 씬 텍스처 메모리 최적화",
+      "steps": [
+        "Texture Compression 옵션을 확인한다.",
+        "원시 텍스처를 TX 또는 KTX2 포맷으로 변환한다.",
+        "Omniverse Material Editor에서 압축된 텍스처로 다시 연결한다."
       ]
     }
   ],
   "mistakes": [
     "모든 에셋을 개별 지오메트리로 로드함 → Instanceable을 켜서 USD Instance 활용하기",
-    "원인 모를 렉 발생 시 텍스처 해상도 확인 안 함 → 고해상도 원본 텍스처를 압축 포맷으로 교체하기"
+    "원인 모를 렉 발생 시 텍스처 Resolution 확인 안 함 → 고해상도 원본 텍스처를 압축 포맷으로 교체하기",
+    "숨겨진 오브젝트를 씬에 그대로 둠 → Stage 패널에서 비활성화하여 드로우 콜 줄이기"
   ],
   "related": [
     "USD Instancing",
@@ -83,5 +92,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-01T01:04:01.306253+00:00"
+  "at": "2026-11-01T01:04:01.306253+00:00",
+  "improved_at": "2026-12-06T16:07:54.144547+00:00",
+  "improve_note": "예시 항목을 3개로 맞추고 단계와 실수를 자연스러운 한국어로 다듬었으며, 불필요한 서술어를 정리했습니다."
 }

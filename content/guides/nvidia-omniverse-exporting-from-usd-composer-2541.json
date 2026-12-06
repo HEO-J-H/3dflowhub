@@ -5,19 +5,19 @@
   "group": "USD Composer",
   "name": "Exporting from USD Composer",
   "title": "결과 내보내기",
-  "summary": "NVIDIA Omniverse USD Composer에서 제작 및 편집한 3D씬과 에셋을 USD(Universal Scene Description) 포맷으로 내보내는 기능입니다. 다양한 DCC 툴과 게임 엔진 간의 협업 파이프라인을 구축합니다.",
+  "summary": "NVIDIA Omniverse USD Composer에서 제작한 3D 씬과 에셋을 USD 포맷으로 내보내는 기능이다. 작업한 최종 씬을 외부 DCC 툴로 넘기거나 팀원들과 공유할 때 쓴다.",
   "when": [
-    "Omniverse에서 작업한 최종 3D씬을 다른 DCC 툴(Blender, Maya 등)이나 Unreal Engine으로 넘길 때",
-    "USD 포맷을 활용해 팀원들과 씬 데이터 및 머티리얼을 공유할 때",
+    "Omniverse에서 작업한 최종 3D 씬을 Blender나 Unreal Engine 같은 다른 DCC 툴로 넘길 때",
+    "USD 포맷을 활용해 팀원들과 씬 데이터와 머티리얼을 공유할 때",
     "복잡한 어셈블리와 라이팅 데이터가 포함된 씬을 표준화된 파일로 아카이빙할 때"
   ],
   "steps": [
-    "USD Composer에서 내보낼 씬이나 오브젝트를 Stage 패널에서 선택합니다.",
-    "상단 메뉴에서 File → Export를 클릭합니다.",
-    "파일 저장 창에서 저장할 폴더를 지정하고 파일 이름을 입력합니다.",
-    "파일 형식(Save as type)에서 .usd, .usda, .usdc 중 원하는 USD 확장자를 선택합니다.",
-    "Export 옵션 패널에서 참조(References)와 머티리얼 포함 여부를 설정합니다.",
-    "Save 버튼을 눌러 USD 파일을 내보냅니다."
+    "USD Composer에서 내보낼 씬이나 오브젝트를 Stage 패널에서 고른다.",
+    "상단 메뉴에서 File → Export를 클릭한다.",
+    "파일 저장 창에서 저장할 폴더를 지정하고 파일 이름을 입력한다.",
+    "파일 형식에서 .usd, .usda, .usdc 중 원하는 확장자를 선택한다.",
+    "Export 옵션 패널에서 참조와 머티리얼 포함 여부를 설정한다.",
+    "Save 버튼을 눌러 USD 파일을 내보낸다."
   ],
   "params": [
     {
@@ -45,24 +45,32 @@
     {
       "title": "Unreal Engine으로 에셋 전송하기",
       "steps": [
-        "USD Composer에서 내보낼 모델과 머티리얼을 선택합니다.",
-        "File → Export를 열어 USD 포맷으로 저장합니다.",
-        "Unreal Engine의 Content Browser에서 USD Importer를 통해 파일을 불러옵니다."
+        "USD Composer에서 모델과 머티리얼을 선택한다.",
+        "File → Export로 USD 파일을 저장한다.",
+        "Unreal Engine의 Content Browser에서 USD Importer로 파일을 불러온다."
       ]
     },
     {
       "title": "외부 렌더러용 단일 USD 파일 패키징",
       "steps": [
-        "Stage 패널에서 씬 전체를 선택합니다.",
-        "Export 설정에서 Export Dependencies와 Flatten 옵션을 활성화합니다.",
-        "모든 리소스가 포함된 단일 USD 파일로 내보냅니다."
+        "Stage 패널에서 씬 전체를 선택한다.",
+        "Export 설정에서 Export Dependencies와 Flatten 옵션을 켠다.",
+        "모든 리소스가 포함된 단일 USD 파일로 내보낸다."
+      ]
+    },
+    {
+      "title": "Blender 협업을 위한 씬 아카이빙",
+      "steps": [
+        "내보낼 어셈블리 구조를 Stage 패널에서 확인한다.",
+        "Save As Relative Paths를 켜서 상대 경로를 유지한다.",
+        "Blender에서 USD 포맷으로 파일을 열어 작업을 이어간다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처 누락 → Export Dependencies 옵션을 켜지 않아 외부 텍스처 경로가 깨지는 실수 → 텍스처 포함(Dependencies) 옵션을 활성화하고 내보내기",
-    "축 방향 불일치 → 다른 툴로 가져왔을 때 오브젝트가 뉘어져 있는 실수 → Export 설정에서 Up Axis를 타겟 툴에 맞게 확인",
-    "경로 깨짐 → 절대 경로로 저장하여 다른 PC에서 열리지 않는 실수 → Save As Relative Paths 옵션을 사용하여 상대 경로로 저장"
+    "텍스처 누락 → Export Dependencies를 켜지 않아 외부 텍스처 경로가 깨지는 문제 → 텍스처 포함 옵션을 활성화하고 다시 내보낸다",
+    "축 방향 불일치 → 다른 툴로 가져왔을 때 오브젝트가 뉘어져 있는 문제 → Export 설정에서 Up Axis를 타겟 툴에 맞게 확인한다",
+    "경로 깨짐 → 절대 경로로 저장하여 다른 PC에서 열리지 않는 문제 → Save As Relative Paths 옵션을 켠다"
   ],
   "related": [
     "USD",
@@ -86,5 +94,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-01T01:13:19.175685+00:00"
+  "at": "2026-11-01T01:13:19.175685+00:00",
+  "improved_at": "2026-12-06T16:07:58.802999+00:00",
+  "improve_note": "한국어 AI 말투 패턴을 정비하고, 검색 가이드에 맞춰 서머리와 실수를 간결하게 다듬음."
 }

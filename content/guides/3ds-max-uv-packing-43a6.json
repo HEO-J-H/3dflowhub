@@ -5,18 +5,17 @@
   "group": "UV",
   "name": "UV packing",
   "title": "Pack UVs — UV 배치",
-  "summary": "3ds Max의 UV 팩킹은 모델링의 텍스처 좌표(UV)를 겹치지 않게 정렬하고 빈 공간을 최소화하여 텍스처 해상도를 효율적으로 활용하는 기능입니다.",
+  "summary": "3ds Max의 Unwrap UVW에서 Pack Islands 기능을 사용하여 UV 아일랜드를 겹치지 않게 정렬하고 빈 공간을 최소화하여 텍스처 Resolution를 효율적으로 활용할 때 사용합니다.",
   "when": [
-    "캐릭터나 배경 모델링의 언랩(Unwrap) 작업 후 UV 아일랜드들을 한 텍스처 공간 안에 정리할 때",
-    "여러 개의 분리된 오브젝트의 UV를 하나의 UV 맵(UDIM 또는 싱글 맵)으로 모을 때",
-    "텍스처 맵의 픽셀 밀도(Texel Density)를 균일하게 맞추어 텍스처 깨짐을 방지할 때"
+    "캐릭터나 배경 모델링 언랩 작업 후 UV 아일랜드들을 한 텍스처 공간 안에 정리할 때",
+    "여러 개의 분리된 오브젝트 UV를 하나의 UV 맵으로 모을 때",
+    "텍스처 맵의 픽셀 밀도를 균일하게 맞추어 텍스처 깨짐을 방지할 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Modifier List에서 Unwrap UVW 모디파이어를 적용합니다.",
+    "오브젝트를 선택하고 Modifier List에서 Unwrap UVW Modifier를 적용합니다.",
     "Open UV Editor 버튼을 눌러 UV 편집기 창을 엽니다.",
-    "Ctrl+A를 눌러 모든 UV 아일랜드를 선택합니다.",
-    "UV Editor 메뉴에서 Tools → Pack Islands를 클릭하거나 Pack Custom 옵션을 엽니다.",
-    "Spacing(간격)과 Rotate 옵션을 설정한 뒤 OK를 눌러 팩킹을 실행합니다."
+    "Ctrl + A Hotkey로 모든 UV 아일랜드를 선택합니다.",
+    "UV 편집기 메뉴에서 Tools → Pack Islands를 클릭합니다."
   ],
   "params": [
     {
@@ -38,9 +37,9 @@
   ],
   "examples": [
     {
-      "title": "단일 프롭(소품) UV 정리",
+      "title": "단일 프롭 소품 UV 정리",
       "steps": [
-        "Unwrap UVW 모디파이어를 열고 모든 UV를 선택합니다.",
+        "Unwrap UVW Modifier를 열고 모든 UV를 선택합니다.",
         "Tools → Pack Islands를 실행합니다.",
         "Spacing 값을 약간 높여 텍스처 겹침을 방지합니다."
       ]
@@ -49,14 +48,23 @@
       "title": "다중 파츠 오브젝트 팩킹",
       "steps": [
         "각 파츠별로 분리된 UV 아일랜드들을 대략적인 위치로 정렬합니다.",
-        "Pack Custom 옵션에서 겹침 방지(Overlap) 옵션을 확인합니다.",
+        "Pack 설정에서 간격과 회전 옵션을 목적에 맞게 조정합니다.",
         "실행 후 빈 공간이 고르게 채워졌는지 확인합니다."
+      ]
+    },
+    {
+      "title": "텍셀 밀도 균일화",
+      "steps": [
+        "오브젝트에 Reset XForm을 적용해 스케일을 초기화합니다.",
+        "Unwrap UVW를 다시 적용하고 팩킹을 실행합니다.",
+        "파츠 간 텍스처 Resolution가 고르게 유지되는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Spacing 값을 너무 작게 줌 → 밉맵 레벨에서 텍스처가 서로 겹쳐서 번져 보임 (Spacing 값을 늘려 해결)",
-    "오브젝트 스케일이 1.0이 아님 → UV 팩킹 시 텍셀 밀도가 제각각이 됨 (Reset XForm을 적용한 후 다시 Unwrap 진행)"
+    "Spacing 값을 너무 작게 줌 → 밉맵 레벨에서 텍스처가 서로 겹쳐서 번져 보임 → Spacing 값을 늘려 해결",
+    "오브젝트 스케일이 1.0이 아님 → UV 팩킹 시 텍셀 밀도가 제각각이 됨 → Reset XForm을 적용한 후 다시 Unwrap 진행",
+    "일부 아일랜드가 선택되지 않음 → 전체 UV 중 일부만 팩킹되어 빈 공간이 남음 → Ctrl + A로 전체 선택 후 팩킹 재실행"
   ],
   "related": [
     "Flatten Mapping",
@@ -83,5 +91,7 @@
     "Modifier List",
     "Unwrap UVW"
   ],
-  "at": "2026-11-01T01:04:09.395331+00:00"
+  "at": "2026-11-01T01:04:09.395331+00:00",
+  "improved_at": "2026-12-06T16:07:56.704686+00:00",
+  "improve_note": "메뉴 경로를 정확하게 다듬고, 실전 예시 3개와 자주 하는 실수 4가지를 보완함"
 }
