@@ -5,18 +5,18 @@
   "group": "USD Composer",
   "name": "Python Script Editor in Kit",
   "title": "Kit Script 에디터",
-  "summary": "NVIDIA Omniverse Kit 내부에서 Python Script를 작성하고 실행하여 반복 작업을 자동화하는 개발 도구입니다. UI 인터페이스 조작을 코드로 제어할 때 사용합니다.",
+  "summary": "NVIDIA Omniverse Kit의 Python Script Editor는 내부에서 파이프라인 코드를 작성하고 실행하는 도구입니다. UI 조작을 코드로 제어하여 반복 작업을 자동화할 때 사용합니다.",
   "when": [
-    "수백 개의 USD 프림(Prim) 속성을 한 번에 일괄 변경할 때",
+    "수백 개의 USD 프림 속성을 한 번에 일괄 변경할 때",
     "USD 스테이지 생성 및 애니메이션 파이프라인을 자동화할 때",
-    "Omniverse 익스텐션(Extension) 개발 및 테스트를 진행할 때"
+    "Omniverse 익스텐션 개발 및 테스트를 진행할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 앱 상단 메뉴에서 Window 선택",
-    "Developer tools 하위 메뉴에서 Python Script Editor 클릭",
-    "열린 패널의 텍스트 입력창에 실행할 Python 코드 작성",
-    "상단의 Run 버튼 또는 Ctrl+Enter 단축키를 눌러 Script 실행",
-    "하단 Output 창에서 실행 결과 및 에러 로그 확인"
+    "NVIDIA Omniverse 앱 상단 메뉴에서 Window 클릭",
+    "Developer Tools 하위 메뉴에서 Script Editor 선택",
+    "열린 패널의 입력창에 실행할 Python 코드 작성",
+    "상단의 Run 버튼 또는 Ctrl+Enter Hotkey를 눌러 코드 실행",
+    "하단 Output 창에서 실행 결과와 에러 로그 확인"
   ],
   "params": [
     {
@@ -44,25 +44,35 @@
     {
       "title": "선택된 오브젝트의 이름 일괄 출력하기",
       "steps": [
-        "Python Script Editor 패널을 엽니다.",
-        "omni.usd 에디터 모듈을 임포트합니다.",
-        "현재 스테이지에서 선택된 프림(Prim) 목록을 가져오는 코드를 작성합니다.",
-        "for 문을 사용하여 각 프림의 경로(Path)를 print 문으로 출력하고 실행합니다."
+        "Python Script Editor 패널을 연다.",
+        "omni.usd 모듈을 임포트한다.",
+        "현재 스테이지에서 선택된 프림 목록을 가져온다.",
+        "반복문을 돌며 각 프림의 경로를 출력한다."
       ]
     },
     {
-      "title": "USD 스테이지에 새로운 큐브(Cube) 생성하기",
+      "title": "USD 스테이지에 새로운 큐브 생성하기",
       "steps": [
-        "Python Script Editor 패널을 엽니다.",
-        "pxr 라이브러리의 UsdGeom과 Usd를 임포트합니다.",
-        "활성 스테이지에 UsdGeom.Cube.Define 메서드를 호출하는 코드를 작성합니다.",
-        "Run 버튼을 눌러 뷰포트에 큐브가 생성되는지 확인합니다."
+        "Python Script Editor 패널을 연다.",
+        "pxr 라이브러리의 UsdGeom과 Usd를 임포트한다.",
+        "활성 스테이지에 UsdGeom.Cube.Define 메서드를 호출한다.",
+        "Run 버튼을 눌러 Viewport에 큐브가 생성되는지 확인한다."
+      ]
+    },
+    {
+      "title": "USD 프림 속성값 일괄 변경하기",
+      "steps": [
+        "Python Script Editor 패널을 연다.",
+        "대상 프림의 경로를 지정하는 변수를 선언한다.",
+        "GetPrimAtPath 메서드로 프림을 가져온 뒤 속성을 설정한다.",
+        "코드를 실행하여 스테이지에 변경 사항이 반영되었는지 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "USD 경로(Path) 오타 발생 → Stage.GetPrimAtPath() 호출 시 경로 문자열이 정확한지 확인",
-    "Omniverse 컨텍스트 미연결 → omni.usd.get_context()를 통해 현재 스테이지를 올바르게 가져오고 있는지 확인"
+    "USD 경로 오타 발생 → Stage.GetPrimAtPath() 호출 시 경로 문자열이 정확한지 확인한다",
+    "Omniverse 컨텍스트 미연결 → omni.usd.get_context()를 통해 현재 스테이지를 올바르게 가져오고 있는지 확인한다",
+    "모듈 Import 누락 → 코드가 사용하는 pxr이나 omni 관련 라이브러리가 상단에 선언되었는지 확인한다"
   ],
   "related": [
     "USD",
@@ -91,5 +101,7 @@
     "Developer",
     "Python Script Editor"
   ],
-  "at": "2026-11-01T00:43:22.623610+00:00"
+  "at": "2026-11-01T00:43:22.623610+00:00",
+  "improved_at": "2026-12-06T14:35:28.329362+00:00",
+  "improve_note": "메뉴 경로를 Kit 표준에 맞게 다듬고, 예시 3개와 실수 해결 3개를 구체적인 문장으로 정돈함"
 }

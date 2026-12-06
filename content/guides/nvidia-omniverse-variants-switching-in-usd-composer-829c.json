@@ -5,18 +5,18 @@
   "group": "USD Composer",
   "name": "Variants switching in USD Composer",
   "title": "Variant 전환하기",
-  "summary": "NVIDIA Omniverse USD Composer에서 USD의 Variant Set 기능을 활용해 하나의 모델 데이터 안에서 다양한 디자인 옵션을 실시간으로 전환합니다. 여러 버전을 별개 파일로 저장하지 않고 효율적으로 관리할 수 있습니다.",
+  "summary": "NVIDIA Omniverse USD Composer에서 USD Variant Set 기능을 활용해 하나의 모델 데이터 안에서 다양한 디자인 옵션을 실시간으로 전환합니다. 여러 파일을 따로 관리하지 않고 효율적으로 바꿀 때 씁니다.",
   "when": [
-    "클라이언트 미팅에서 자동차 컬러나 휠 디자인을 실시간으로 바꿔가며 보여줄 때",
-    "건축 인테리어 시각화에서 마감재(우드, 대리석, 패브릭) 옵션을 빠르게 비교할 때",
-    "게임 캐릭터나 프롭의 파츠(무기, 갑옷 종류) 교체 버전을 한 파일로 묶어 관리할 때"
+    "Client 미팅에서 자동차 컬러나 휠 디자인을 실시간으로 바꿔가며 보여줄 때",
+    "건축 Interior 시각화에서 마감재 옵션을 빠르게 비교할 때",
+    "게임 캐릭터나 프롭의 파츠 교체 버전을 한 파일로 묶어 관리할 때"
   ],
   "steps": [
-    "USD Composer를 실행하고 스테이지에 Variant가 포함된 USD 파일을 불러옵니다.",
-    "Stage 패널에서 Variant Set이 설정된 프림(Prim)을 선택합니다.",
-    "Properties 패널 또는 해당 프림의 속성에서 Variant Set 목록을 확인합니다.",
-    "드롭다운 메뉴에서 원하는 Variant 옵션을 선택하여 뷰포트에 즉시 반영합니다.",
-    "필요시 애니메이션 Timeline과 연동하여 프레임별로 Variant가 바뀌도록 설정합니다."
+    "USD Composer를 실행하고 스테이지에 Variant가 포함된 USD 파일을 불러온다.",
+    "Stage 패널에서 Variant Set이 설정된 프림을 선택한다.",
+    "Properties 패널에서 Variant Sets 목록을 확인한다.",
+    "드롭다운 메뉴에서 원하는 Variant 옵션을 골라 Viewport에 즉시 반영한다.",
+    "필요시 애니메이션 Timeline과 연동해 프레임별로 Variant가 바뀌도록 설정한다."
   ],
   "params": [
     {
@@ -40,22 +40,32 @@
     {
       "title": "자동차 외장 컬러 및 휠 교체",
       "steps": [
-        "Stage 패널에서 자동차 메인 바디 프림을 선택합니다.",
-        "Properties 패널의 Variant Sets에서 'PaintColor'를 찾아 'Red'에서 'Blue'로 변경합니다.",
-        "휠 프림을 선택하고 'WheelStyle' Variant를 'Sport'로 전환합니다."
+        "Stage 패널에서 자동차 메인 바디 프림을 선택한다.",
+        "Properties 패널의 Variant Sets에서 PaintColor를 Red에서 Blue로 바꾼다.",
+        "휠 프림을 선택하고 WheelStyle Variant를 Sport로 전환한다."
       ]
     },
     {
-      "title": "인테리어 가구 마감재 변경",
+      "title": "Interior 가구 마감재 변경",
       "steps": [
-        "식탁 프림을 선택하고 Variant Sets에서 'Material' 속성을 찾습니다.",
-        "옵션을 'Oak'에서 'Walnut'으로 변경하여 목재 톤을 즉시 바꿉니다."
+        "Stage 패널에서 식탁 프림을 선택한다.",
+        "Properties 패널의 Variant Sets에서 Material 속성을 찾는다.",
+        "옵션을 Oak에서 Walnut으로 변경해 목재 톤을 바꾼다."
+      ]
+    },
+    {
+      "title": "건축물 창호 옵션 비교",
+      "steps": [
+        "Stage 패널에서 건물 외벽 프림 그룹을 선택한다.",
+        "Properties 패널의 Variant Sets에서 WindowFrame 옵션을 연다.",
+        "프레임 재질을 알루미늄에서 우드 타입으로 전환한다."
       ]
     }
   ],
   "mistakes": [
-    "잘못된 프림 선택 → Stage 패널에서 Variant Set이 정의된 상위 또는 하위 정확한 프림을 선택했는지 확인합니다.",
-    "파일 저장 시 설정 유실 → USD 파일이 올바른 레이어 구조로 저장되었는지 확인하고 참조(Reference) 경로를 점검합니다."
+    "잘못된 프림 선택 → Stage 패널에서 Variant Set이 정의된 정확한 프림을 선택했는지 확인한다.",
+    "파일 저장 시 설정 유실 → USD 파일이 올바른 레이어 구조로 저장되었는지 확인한다.",
+    "옵션이 비활성화된 경우 → 속성 잠금 상태나 읽기 전용 레이어 여부를 점검한다."
   ],
   "related": [
     "USD",
@@ -85,5 +95,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "USD Composer의 Variant 전환 가이드로서 Stage 및 Properties 패널 경로와 활용 사례가 정확하게 작성되었습니다."
-  }
+  },
+  "improved_at": "2026-12-06T14:35:26.187626+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps와 examples의 종결어미를 정돈했으며, examples를 3개로 맞추었다."
 }
