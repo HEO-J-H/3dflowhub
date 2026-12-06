@@ -913,6 +913,26 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 /* 버전별 바뀐 점: 버전 띠 */
 .kind-change h1::after{content:"UPDATE";display:inline-block;margin-left:10px;vertical-align:middle;padding:4px 10px;border-radius:99px;
   font:700 12px/1 var(--mono);background:var(--tool);color:#fff}
+
+/* 따라 만들기 (2026-12-06) — 번호 큰 단계 카드, 단계마다 가이드로 */
+.pj-meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.pj-meta span{font:700 12px/1 var(--mono);padding:7px 11px;border-radius:99px;background:color-mix(in srgb,var(--tool) 14%,transparent)}
+.pj-steps{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px;counter-reset:none}
+.pj-step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+.pj-n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 22px/1 var(--sans);color:#fff;background:var(--tool)}
+.pj-do{margin:6px 0 10px;font-size:17px;line-height:1.6}
+.pj-g{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--surface-2)}
+.pj-g img,.pj-g .gl-ph{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+.pj-g b{display:block;font-size:15px}.pj-g small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.pj-card{border-top:6px solid var(--tool)}
+@media (max-width:640px){.pj-step{grid-template-columns:40px 1fr}.pj-n{width:40px;height:40px;font-size:18px}.pj-g{grid-template-columns:88px 1fr}.pj-g img,.pj-g .gl-ph{width:88px}}
+
+.tool-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:6px 0 18px;padding:18px;border-radius:var(--r-lg);
+  background:var(--surface);box-shadow:var(--clay);border-top:6px solid var(--tool)}
+.tool-hub h3{margin:0 0 8px;font-size:15px;color:var(--tool)}
+.tool-hub ul{margin:0;padding-left:18px}.tool-hub li{margin:6px 0;font-size:14.5px;line-height:1.45}
+.tool-hub .th-more{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700}
+.tool-hub p{margin:0;font-size:14.5px}
 """
 CSS_VER = __import__("hashlib").md5(CSS.encode()).hexdigest()[:8]  # 스타일이 바뀌면 주소가 바뀌어 예전 캐시를 안 씀
 
@@ -975,6 +995,7 @@ document.addEventListener("keydown",function(ev){{if(ev.key==="Escape")dds.forEa
 
 SITE_MENU = [
     ("배우기", [("learn/", "📚", "기초 가이드", "영상·단계부터 옵션 전체·값 비교까지"),
+               ("projects/", "🪑", "따라 만들기", "가이드를 엮어 결과물 하나 완성"),
                ("compare/", "⚖️", "툴 비교", "같은 작업을 툴마다 어떻게"),
                ("guide/", "🧭", "도구별 정리", "도구별 소식·자료 한곳에")]),
     ("문제 해결", [("fix/", "🛠", "오류 해결", "오류 메시지로 원인과 해결"),
@@ -1007,6 +1028,9 @@ def section_count(u: str) -> int | None:
         if u == "compare/":
             import compare
             return len(compare.load_all())
+        if u == "projects/":
+            import projects
+            return len(projects.load_all())
         if u in ("fix/", "changes/"):
             import refs
             return len(refs.load("fix" if u == "fix/" else "change"))
@@ -1568,6 +1592,35 @@ def tool_attr(tool: str) -> str:
     return f' data-tool="{e(tool)}" style="--tool:{TOOL_COLORS.get(tool, "#5E5E66")}"'
 
 
+def tool_hub(tool: str, root: str) -> str:
+    """도구별 홈 (기초 가이드 도구 목록 첫 쪽 위): 따라 만들기 · 오류 해결 · 최신 소식 · 카페를 한곳에 — 한 도구만 쓰는 사람이
+    여기저기 찾지 않게 (2026-12-06 방향 제시 2번). 도구 색 띠."""
+    cols = []
+    try:
+        import projects
+        pj = [x for x in projects.load_all() if x.get("tool") == tool][:3]
+        if pj:
+            cols.append("<div><h3>따라 만들기</h3><ul>" + "".join(f'<li><a href="{root}projects/{e(x["id"])}/">{e(x["title"])}</a></li>' for x in pj) + "</ul></div>")
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        import refs
+        fx = sorted([x for x in refs.load("fix") if x.get("tool") == tool], key=lambda x: x.get("at", ""), reverse=True)[:4]
+        if fx:
+            cols.append("<div><h3>오류 해결</h3><ul>" + "".join(f'<li><a href="{root}fix/{e(x["id"])}/">{e(x["title"])}</a></li>' for x in fx)
+                        + f'</ul><a class="th-more" href="{root}fix/">전체 →</a></div>')
+    except Exception:  # noqa: BLE001
+        pass
+    news = [p for p in (_HUB_POSTS or []) if (p.get("category") or "") == tool or tool.lower() in (p.get("title_ko") or "").lower()][:4]
+    if news:
+        cols.append("<div><h3>최신 소식</h3><ul>" + "".join(f'<li><a href="{root}p/{e(p["id"])}.html">{e(p["title_ko"])}</a></li>' for p in news) + "</ul></div>")
+    cols.append(f'<div><h3>질문하기</h3><p>막히면 <a href="{CAFE_URL}" target="_blank" rel="noopener">3ds Max 클럽(네이버 카페)</a>에 물어보세요.</p></div>')
+    return f'<section class="tool-hub" style="--tool:{TOOL_COLORS.get(tool, "#5E5E66")}" aria-label="{e(tool)} 한곳에">' + "".join(cols) + "</section>"
+
+
+_HUB_POSTS: list = []  # build() 가 최신 소식을 넣어 둠 (도구별 홈용)
+
+
 def learn_url(g: dict) -> str:
     return f"learn/{g['id']}/"
 
@@ -1763,7 +1816,8 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
                     + (f' › {e(group)}' if group else "") + '</p>'
                     f'<h1>{e(title)}</h1>'
                     f'<p class="desc">{len(gs)}개 · 기능 하나씩 영상과 따라 하기로 정리했어요. 분류를 골라 좁혀 보세요.</p></div>'
-                    f'<nav class="tabs chips gl-chips" aria-label="분류">{chips}</nav>'
+                    + (tool_hub(tool, root) if n == 1 and not group else "")
+                    + f'<nav class="tabs chips gl-chips" aria-label="분류">{chips}</nav>'
                     f'<div class="gl-list">{"".join(row(g, root) for g in chunk)}</div>'
                     + pager_html(n, len(pages), lambda k: tbase + ("" if k == 1 else f"page/{k}/")))
             d.mkdir(parents=True, exist_ok=True)
@@ -2224,6 +2278,56 @@ def build_radar() -> int:
     return len(xs)
 
 
+def build_projects() -> int:
+    """따라 만들기 (/projects/) — 가이드 4~6개를 엮어 결과물 하나. 단계마다 그 가이드로 바로 감 (2026-12-06)."""
+    import guides as _g
+    import projects as _p
+    items = _p.load_all()
+    by = {g["id"]: g for g in _g.load_all()}
+    (OUT / "projects").mkdir(exist_ok=True)
+    for x in items:
+        d = OUT / "projects" / x["id"]
+        d.mkdir(parents=True, exist_ok=True)
+        root = "../../"
+        steps = []
+        for i, st in enumerate(x["steps"], 1):
+            g = by.get(st["guide_id"])
+            if not g:
+                continue
+            v = (g.get("videos") or [None])[0]
+            th = (f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/mqdefault.jpg" alt="" loading="lazy">' if v
+                  else '<span class="gl-ph" aria-hidden="true"></span>')
+            steps.append(f'<li class="pj-step"><span class="pj-n">{i}</span><div class="pj-b"><p class="pj-do">{e(st["do"])}</p>'
+                         f'<a class="pj-g" href="{root}{learn_url(g)}">{th}<span><b>{e(g["title"])}</b>'
+                         f'<small>가이드 보기 · {e(g.get("group", ""))}</small></span></a></div></li>')
+        finish = "".join(f"<li>{e(t)}</li>" for t in x.get("finish") or [])
+        ld = {"@context": "https://schema.org", "@type": "HowTo", "name": x["title"], "description": x["goal"], "inLanguage": "ko",
+              **({"totalTime": f"PT{x['minutes']}M"} if x.get("minutes") else {}),
+              "step": [{"@type": "HowToStep", "position": i + 1, "text": st["do"]} for i, st in enumerate(x["steps"])]}
+        body = (f'<article class="doc guide kind-project"{tool_attr(x["tool"])}><p class="crumb"><a href="{root}projects/">따라 만들기</a> › {e(x["tool"])}</p>'
+                f'<h1>{e(x["title"])}</h1>'
+                f'<p class="pj-meta"><span>{e(x["tool"])}</span><span>{e(x.get("level", "입문"))}</span>'
+                + (f'<span>약 {x["minutes"]}분</span>' if x.get("minutes") else "") + f'<span>{len(steps)}단계</span></p>'
+                f'<p class="lead">{e(x["goal"])}</p><ol class="pj-steps">{"".join(steps)}</ol>'
+                + (f'<h2>마무리</h2><ul>{finish}</ul>' if finish else "")
+                + feedback_html() + f'<p class="crumb"><a href="{root}projects/">← 따라 만들기 전체</a> · <a href="{root}{learn_tool_url(x["tool"])}">{e(x["tool"])} 기초 가이드</a></p></article>')
+        (d / "index.html").write_text(page(f"{x['title']} — {x['tool']} 따라 만들기 - {SITE_TITLE}", body, root, desc=x["goal"],
+                                           canonical=f"{BASE_URL}/projects/{x['id']}/",
+                                           extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'),
+                                      encoding="utf-8")
+    cards = "".join(
+        f'<a class="lt-tile pj-card" href="{x["id"]}/" style="--tool:{TOOL_COLORS.get(x["tool"], "#5E5E66")}"><span class="lt-b"><b>{e(x["title"])}</b>'
+        f'<span class="n">{len(x["steps"])}단계</span><span class="lt-g">{e(x["tool"])} · {e(x.get("level", ""))}'
+        + (f' · 약 {x["minutes"]}분' if x.get("minutes") else "") + f'</span><span class="lt-g">{e(x["goal"])}</span></span></a>' for x in items)
+    (OUT / "projects" / "index.html").write_text(page(
+        f"따라 만들기 — 결과물 하나 완성하는 3D 코스 - {SITE_TITLE}",
+        '<div class="doc"><h1>따라 만들기</h1><p class="desc">기능 하나씩 배운 걸 엮어서 <b>결과물 하나</b>를 완성해 보세요. '
+        '단계마다 해당 기초 가이드로 바로 이어져요. 완성작은 <a href="https://cafe.naver.com/3dmaxs" target="_blank" rel="noopener">네이버 카페</a>에 자랑해 주세요.</p></div>'
+        + (f'<div class="lt-grid">{cards}</div>' if items else "<p>첫 프로젝트를 준비 중이에요.</p>"), "../",
+        desc="3ds Max·Blender 기초 가이드를 엮어 의자·컵 같은 결과물을 완성하는 따라 만들기 코스"), encoding="utf-8")
+    return len(items)
+
+
 def build_compare() -> int:
     """주제별 툴 비교 (/compare/) — 같은 작업을 툴마다 어디서·어떻게. 만든 페이지 수 반환."""
     import compare as _cmp
@@ -2570,6 +2674,7 @@ def build() -> dict:
     # 도구별 정리 (evolve 가 주 1회 생성한 roundup)
     build_guides(posts, roundups)
     # 기초 가이드 (영상 + 단계별 사용법)
+    _HUB_POSTS[:] = posts[:400]  # 도구별 홈의 최신 소식
     build_learn(learn_guides, posts)
     # 실무 파이프라인 (AI 3D 소식 → 작업 툴 스크립트)
     import recipes as _recipes
@@ -2582,6 +2687,7 @@ def build() -> dict:
         (d / "index.html").write_text(redirect_page(f"{BASE_URL}/", SITE_TITLE), encoding="utf-8")
     ref_fixes, ref_changes = build_refs()  # 오류 해결·버전별 바뀐 점
     build_compare()  # 주제별 툴 비교
+    build_projects()  # 따라 만들기
     build_events()  # 공모전·게임 잼
     build_radar()  # AI 3D 레이더
     write_llms_txt(learn_guides)  # AI 검색용 안내
