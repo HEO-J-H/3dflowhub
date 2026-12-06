@@ -1,0 +1,91 @@
+{
+  "id": "multi-channel-texture-baking",
+  "title": "멀티 채널 텍스처 베이킹 파이프라인",
+  "task": "Bake high-poly mesh details into low-poly models, generating curvature, thickness, position, and normal maps across multiple UV tiles.",
+  "summary": "하이 폴리곤 모델의 세밀한 디테일을 로우 폴리곤 모델에 투영하여 Normal, Ambient Occlusion, Curvature 등의 맵을 추출하는 작업입니다. 각 3D DCC와 엔진 및 전용 툴은 레이캐스팅 방식과 전용 베이킹 UI 구성에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties 패널 → Render Properties → Bake 패널",
+      "how": "Render Engine을 Cycles로 설정한 뒤 Selected to Active 옵션을 켜고 Cage와 Ray Distance를 조절하여 맵을 추출합니다.",
+      "strength": "추가 비용 없이 빠른 사이클스 렌더러 기반 베이킹 가능",
+      "limit": "복잡한 멀티 맵 동시 추출 시 UI 설정이 번거로움"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Rendering 메뉴 → Render to Texture (대화상자)",
+      "how": "Projection 머신을 설정하고 Projection 수정을 통해 하이 폴리곤 모델을 참조하여 Normal 및 AO 맵을 렌더링합니다.",
+      "strength": "오래 검증된 프로젝션 케이지 조절 기능 제공",
+      "limit": "인터페이스가 직관적이지 않고 설정 단계가 복잡함"
+    },
+    {
+      "tool": "Maya",
+      "where": "Rendering 메뉴 세트 → Lighting/Shading → Transfer Maps",
+      "how": "Source와 Target 모델을 지정한 채널에서 선택하고 추출할 맵 종류를 골라 베이킹합니다.",
+      "strength": "전통적인 파이프라인에 맞춘 명확한 소스 및 타겟 분리",
+      "limit": "구형 인터페이스로 인해 대규모 에셋 작업 시 속도가 느림"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network 뷰 → Bake Texture 노드 또는 ROP Bake Texture",
+      "how": "High Poly와 Low Poly 지오메트리를 노드 네트워크로 연결하고 추출할 맵 속성을 파라미터에서 정의합니다.",
+      "strength": "절차적 파이프라인 안에서 자동화된 대량 베이킹 가능",
+      "limit": "노드 설정 초기 진입 장벽이 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Modeling Mode → Output → Bake 패널",
+      "how": "에디터 내에서 Modeling 모드로 진입한 뒤 Source Mesh와 Target Mesh를 지정하고 원하는 맵을 직접 추출합니다.",
+      "strength": "엔진 밖으로 나가지 않고 실시간 결과 확인 가능",
+      "limit": "전용 DCC에 비해 복잡한 케이지 편집 기능이 부족함"
+    },
+    {
+      "tool": "Marmoset Toolbag",
+      "where": "Bake Project → Baker 패널",
+      "how": "High Mesh와 Low Mesh를 Baker 그룹에 드래그하여 배치한 뒤 3D 뷰에서 실시간 페인트 브러시로 레이를 조절합니다.",
+      "strength": "실시간 뷰포트 피드백과 강력한 오차 보정 브러시",
+      "limit": "유료 스탠드얼론 툴 사용 필요"
+    },
+    {
+      "tool": "Substance Painter",
+      "where": "Texture Set Settings → Bake Mesh Maps",
+      "how": "저해상도 모델을 임포트한 뒤 Bake Mesh Maps 창에서 High Definition Meshes 항목에 하이 폴리곤 파일을 연결하여 일괄 추출합니다.",
+      "strength": "Curvature, Thickness 등 PBR에 최적화된 맵을 한 번에 생성",
+      "limit": "매우 복잡한 토폴로지의 경우 별칭(Match By) 설정 필수"
+    }
+  ],
+  "pick": [
+    {
+      "case": "실시간으로 케이지를 조절하며 노멀 오류를 잡고 싶을 때",
+      "tool": "Marmoset Toolbag",
+      "why": "3D 뷰포트에서 직접 레이 길이를 브러시로 수정하여 왜곡을 실시간으로 없앨 수 있습니다."
+    },
+    {
+      "case": "PBR 텍스처링을 위해 다양한 머신 맵을 한 번에 뽑아야 할 때",
+      "tool": "Substance Painter",
+      "why": "Normal뿐만 아니라 Curvature, Ambient Occlusion, Thickness 등을 동시 고품질로 추출합니다."
+    },
+    {
+      "case": "외부 툴 전환 없이 게임 엔진 안에서 바로 수정해야 할 때",
+      "tool": "Unreal Engine",
+      "why": "Modeling Mode를 통해 엔진 내에서 간편하게 베이킹을 마칠 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 OBJ로 내보낼 때 로우 폴리곤과 하이 폴리곤의 중심축(Pivot) 좌표가 정확히 일치해야 합니다.",
+    "내보내기 전 두 모델 모두 Scale 값을 1.0으로 초기화(Freeze Transform)해야 왜곡이 생기지 않습니다.",
+    "메시 이름 규칙을 통일하고 접미사(_low, _high)를 붙이면 자동 매칭 오류를 방지할 수 있습니다.",
+    "UDIM(여러 UV 타일)을 사용하는 경우 각 타일의 UV 공간이 겹치지 않게 배치되었는지 확인합니다."
+  ],
+  "apply": [
+    "하드 서페이스 하이 폴리곤의 엣지 베벨 디테일을 로우 폴리곤의 Normal 맵으로 전환하여 최적화된 게임 에셋 제작",
+    "스컬프팅된 하이 폴리곤 캐릭터의 주름과 세부 굴곡을 로우 폴리곤에 투영하여 모바일/웹용 실시간 렌더링 구현",
+    "건축 외장 모델링의 하이 폴리곤 장식 요소를 로우 폴리곤 벽면에 베이킹하여 렌더링 부하 줄이기"
+  ],
+  "pitfalls": [
+    "노멀 맵이 검게 깨지거나 투영이 안 됨 → Ray Distance 또는 Cage 값이 너무 작거나 커서 생기는 문제로, 값을 조절하거나 노멀 방향을 재확인합니다.",
+    "서로 다른 UV 공간으로 인한 전송 실패 → Low Poly와 High Poly 모델의 UV 배치 상태를 확인하고 동일한 UV 공간을 공유하도록 맞춥니다.",
+    "서브디비전 레벨 불일치로 인한 디테일 유실 → 하이 폴리곤 모델의 스디비전 레벨이 너무 낮지 않은지, 혹은 올바른 오브젝트가 선택되었는지 확인합니다."
+  ],
+  "at": "2026-12-06T02:43:12+00:00"
+}

@@ -1,0 +1,91 @@
+{
+  "id": "usd-stage-collaboration",
+  "title": "USD 기반 레이어 협업 및 스테이지 조립",
+  "task": "Assemble complex asset references, variants, and override layers into a unified USD stage for multi-department pipeline sharing.",
+  "summary": "Universal Scene Description(USD) 스테이지를 활용해 여러 부서의 에셋 참조, 베리언트, 오버라이드 레이어를 하나로 묶어 파이프라인 공유를 구성합니다. 각 DCC와 엔진은 고유의 씬 그래프 구조와 USD 코어 라이브러리 연동 방식에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "File → Export / Import → Universal Scene Description (.usdc/.usda)",
+      "how": "USD 아키텍처를 불러와 뷰포트에서 레이어 오버라이드와 컴포지션을 설정하고 내보냅니다.",
+      "strength": "가벼운 뷰포트와 노드 기반 에디터로 빠른 확인 가능",
+      "limit": "복잡한 셰이딩 네트워크와 하위 레이어 트리 제어 제한적"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "File → Export / Import → USD (.usd/.usda/.usdc)",
+      "how": "MAXtoUSD 플러그인을 통해 지오메트리, 매티리얼, 애니메이션을 USD 스테이지로 구성합니다.",
+      "strength": "맥스 맥로스크립트와 연동된 자동화 배치 처리 용이",
+      "limit": "솔라리스 급의 레이어 스택 비주얼 에디터 부재"
+    },
+    {
+      "tool": "Maya",
+      "where": "File → Export / Import → USD Export / Import 또는 USD Layer Editor",
+      "how": "USD Layer Editor를 열어 서브레이어와 오버라이드를 계층적으로 쌓아 올립니다.",
+      "strength": "업계 표준 파이프라인과의 강력한 호환성",
+      "limit": "초기 USD 스테이지 구성 시 노드 그래프 이해 필요"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → USD Stage 또는 Sublayer 노드",
+      "how": "LOPs(Solaris) 네트워크에서 USD 서브레이어와 레퍼런스를 정밀하게 조합합니다.",
+      "strength": "프로시저럴 레이어 오버라이드와 방대한 데이터 처리",
+      "limit": "가벼운 단일 모델 수정에는 다소 복잡한 워크플로우"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Import (USD 파일 선택) 또는 USD Stage 패널",
+      "how": "USD Stage 창을 통해 스테이지를 열고 나이트·루멘 환경에서 실시간으로 렌더링합니다.",
+      "strength": "실시간 엔진 내에서 레이어 실시간 토글 및 뷰어 확인",
+      "limit": "복잡한 커스텀 USD 스키마 해석 시 추가 설정 필요"
+    },
+    {
+      "tool": "Solaris",
+      "where": "Solaris Desktop 레이아웃 → Scene Graph Tree / Sublayer 노드",
+      "how": "Houdini Solaris 환경에서 USD 스테이지의 레이어 스택을 시각적으로 관리하고 렌더 뷰를 확인합니다.",
+      "strength": "전문적인 USD 스테이지 구성 및 룩데브 오버라이드",
+      "limit": "가벼운 에셋 수정에는 오버헤드가 큼"
+    },
+    {
+      "tool": "Omniverse",
+      "where": "Kit 앱 환경 → Stage 패널 → Reference / Sublayer 추가",
+      "how": "Nucleus 서버와 연동된 USD 스테이지에 실시간으로 레퍼런스와 오버라이드 레이어를 결합합니다.",
+      "strength": "부서 간 실시간 협업 및 다중 유저 동기화",
+      "limit": "로컬 파일 중심 파이프라인과 다른 서버 환경 적응 필요"
+    }
+  ],
+  "pick": [
+    {
+      "case": "대규모 환경 씬에서 부서별 에셋을 레이어로 분리해 동시 조립할 때",
+      "tool": "Houdini",
+      "why": "솔라리스 노드 네트워크를 통해 복잡한 서브레이어와 레퍼런스 관계를 체계적으로 관리할 수 있기 때문입니다."
+    },
+    {
+      "case": "실시간 엔진에서 클라이언트와 즉각적인 레이어 베리언트 확인 및 리뷰를 진행할 때",
+      "tool": "Unreal Engine",
+      "why": "USD Stage 패널로 씬을 열고 실시간 렌더 환경에서 바로 오버라이드를 적용할 수 있기 때문입니다."
+    },
+    {
+      "case": "여러 아티스트가 네트워크 상에서 동일한 USD 스테이지를 동시에 수정하고 피드백할 때",
+      "tool": "Omniverse",
+      "why": "Nucleus 기반의 실시간 스트리밍과 레이어 병합 기능을 통해 부서 간 협업 속도를 극대화하기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "내보내기 시 Z-up 축과 미터(Meter) 단위 기준을 통일해 회전이나 스케일이 틀어지지 않도록 설정합니다.",
+    "에셋 경로(Path)는 상대 경로(Relative Path)로 지정해 다른 사용자의 시스템에서도 레퍼런스가 깨지지 않게 합니다.",
+    "오버라이드 레이어와 기본 지오메트리 레이어를 분리하여 네이밍 규칙(예: _prop, _layer)을 엄격하게 유지합니다.",
+    "변환 과정에서 커스텀 머티리얼 속성이 유실되지 않도록 표준 USD Preview Surface 속성으로 매핑합니다."
+  ],
+  "apply": [
+    "캐릭터 애니메이션 레이어와 배경 레이어를 분리해 퍼포먼스를 최적화하는 파이프라인 구축",
+    "Variant Sets를 활용해 하나의 USD 에셋으로 다양한 제품 색상과 옵션을 실시간 전환",
+    "라이팅 부서와 모델링 부서의 작업 파일을 서브레이어로 병합해 동시 진행 작업 수행"
+  ],
+  "pitfalls": [
+    "절대 경로 사용으로 다른 컴퓨터에서 레퍼런스를 찾지 못함 → 상대 경로로 변환하거나 프로젝트 루트 기준 경로 지정",
+    "축 방향(Axis) 불일치로 모델이 눕거나 뒤집힘 → 내보내기 설정에서 Z-up 또는 Y-up 옵션을 툴 간에 일치시킴",
+    "레이어 오버라이드 순서가 잘못되어 수정 사항이 반영되지 않음 → USD Layer Editor에서 상위 레이어 순서 확인"
+  ],
+  "at": "2026-12-06T02:43:17+00:00"
+}
