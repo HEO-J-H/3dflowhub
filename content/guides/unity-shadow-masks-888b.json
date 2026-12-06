@@ -1,0 +1,94 @@
+{
+  "id": "unity-shadow-masks-888b",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "라이팅",
+  "name": "Shadow Masks",
+  "title": "쉐도우마스크 — 실시간 Light와 베이크드 Light의 장점을 혼합하는 최적화 기법",
+  "summary": "Unity의 Shadow Masks는 실시간 그림자와 베이크된 라이트맵을 혼합하여 넓은 야외 환경에서 성능을 유지하면서도 멀리 있는 그림자를 표현하는 기능입니다. 조명 연산 부하를 줄이고 고품질 환경을 구성할 때 씁니다.",
+  "when": [
+    "오픈월드 게임에서 먼 거리의 그림자를 가볍게 처리하고 싶을 때",
+    "실내외가 연결된 공간에서 동적 광원과 정적 그림자를 조화롭게 쓸 때",
+    "실시간 Light와 베이크된 Light의 장점을 동시에 챙기고 싶을 때"
+  ],
+  "steps": [
+    "Window 패널 → Rendering → Lighting을 열어 Lighting 창을 띄웁니다.",
+    "Scene 탭에서 Lighting Settings 에셋을 생성하거나 선택합니다.",
+    "Mixed Lighting 항목에서 Lighting Mode를 Shadowmask로 설정합니다.",
+    "Hierarchy 패널에서 대상 Light를 선택하고 Inspector에서 Mode를 Mixed로 바꿉니다.",
+    "Mesh Renderer 컴포넌트에서 Cast Shadows와 Contribute Global Illumination을 켭니다.",
+    "Lighting 창 하단의 Generate Lighting을 눌러 라이트맵과 섀도우마스크를 베이킹합니다."
+  ],
+  "params": [
+    {
+      "name": "Lighting Mode",
+      "desc": "혼합 조명이 그림자를 처리하는 방식을 Subtractive, Baked Indirect, Shadowmask 중 선택합니다."
+    },
+    {
+      "name": "Shadowmask Mode",
+      "desc": "Shadowmask가 거리에 따라 실시간 그림자와 어떻게 교체될지 결정합니다."
+    },
+    {
+      "name": "Cast Shadows",
+      "desc": "메쉬가 그림자를 생성할지 여부를 켭니다."
+    },
+    {
+      "name": "Receive Shadows",
+      "desc": "메쉬가 다른 오브젝트의 그림자를 받을지 결정합니다."
+    },
+    {
+      "name": "Contribute Global Illumination",
+      "desc": "Baking 시 오브젝트가 간접광 계산에 참여하도록 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "오픈월드 가로등 그림자 최적화",
+      "steps": [
+        "가로등 Light 컴포넌트 Mode를 Mixed로 변경합니다.",
+        "Lighting 설정에서 Shadowmask 모드를 활성화합니다.",
+        "지형과 건물 메쉬의 Contribute Global Illumination을 켭니다.",
+        "조명을 베이킹해 원거리 그림자를 텍스처로 고정합니다."
+      ]
+    },
+    {
+      "title": "실내 창가 자연광 연출",
+      "steps": []
+    }
+  ],
+  "mistakes": [
+    "그림자가 실시간으로만 나오고 베이크되지 않아요 → Light의 Mode가 Realtime으로 되어 있는지 확인하고 Mixed로 바꿉니다.",
+    "멀리 있는 오브젝트에 그림자가 사라져요 → Quality 설정에서 Shadow Distance를 늘리거나 Shadowmask 모드를 확인합니다.",
+    "Baking 후 그림자가 검게 깨져요 → UV 오버랩이 있는지 확인하고 라이트맵 텍스처 Resolution를 높입니다."
+  ],
+  "related": [
+    "Lightmapper",
+    "Light Probe",
+    "Reflection Probe",
+    "Universal Render Pipeline"
+  ],
+  "videos": [
+    {
+      "id": "d_OBjV7c1CY",
+      "title": "Sprite Shadows in Unity - Cast and receive shadows using a SpriteRenderer",
+      "author": "Tarodev"
+    },
+    {
+      "id": "-gzw_DHfoKU",
+      "title": "Realistic 2D Lights & Shadows in Unity",
+      "author": "Willy Dev"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Shadow%20Masks",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Window",
+    "Rendering",
+    "Lighting",
+    "Scene",
+    "Lighting Settings",
+    "Mixed Lighting"
+  ],
+  "at": "2026-12-06T00:22:44.027989+00:00"
+}

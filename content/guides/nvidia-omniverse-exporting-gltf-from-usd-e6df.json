@@ -5,18 +5,18 @@
   "group": "OpenUSD",
   "name": "Exporting glTF from USD",
   "title": "USD 에서 glTF 내보내기",
-  "summary": "NVIDIA Omniverse의 USD 파일을 표준 웹 및 애플리케이션 포맷인 glTF로 변환하여 내보내는 기능입니다. 다양한 3D 플랫폼과 웹 브라우저에서 USD 에셋을 가볍고 빠르게 공유할 수 있습니다.",
+  "summary": "NVIDIA Omniverse의 USD 파일을 웹과 외부 Application에서 쓰는 표준 포맷인 glTF로 변환해 내보내는 기능이다. 3D 에셋을 가볍게 공유할 때 쓴다.",
   "when": [
-    "Omniverse에서 작업한 USD 에셋을 웹 뷰어에서 실시간으로 보여주고 싶을 때",
-    "다른 DCC 툴이나 게임 엔진으로 가벼운 glTF/GLB 포맷으로 전달해야 할 때",
+    "Omniverse에서 작업한 USD 에셋을 웹 뷰어에서 실시간으로 보여줄 때",
+    "다른 DCC 툴이나 게임 엔진으로 가벼운 glTF/GLB 포맷을 전달할 때",
     "포트폴리오용 3D 모델을 웹에 임베드하거나 AR로 공유할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 앱(Create, USD Composer 등)을 실행하고 내보낼 USD 스테이지를 엽니다.",
-    "File 메뉴로 이동하여 Export를 선택합니다.",
-    "파일 형식 드롭다운에서 glTF 또는 GLB를 선택합니다.",
-    "Export 설정 창에서 텍스처 임베딩 및 애니메이션 포함 여부를 체크합니다.",
-    "저장할 경로를 지정하고 Save를 눌러 내보내기를 완료합니다."
+    "NVIDIA Omniverse 앱을 실행하고 내보낼 USD 스테이지를 연다.",
+    "File 메뉴에서 Export를 선택한다.",
+    "파일 형식 드롭다운에서 glTF 또는 GLB를 고른다.",
+    "Export 설정 창에서 텍스처 임베딩과 애니메이션 포함 여부를 확인한다.",
+    "저장할 경로를 지정하고 Save를 눌러 내보낸다."
   ],
   "params": [
     {
@@ -44,23 +44,32 @@
     {
       "title": "웹 쇼핑몰용 3D 제품 시각화",
       "steps": [
-        "Omniverse에서 제품 USD 모델의 머티리얼을 정리합니다.",
-        "File -> Export에서 GLB 포맷을 선택합니다.",
-        "Embed Textures를 체크하고 용량을 최적화하여 내보냅니다."
+        "Omniverse에서 제품 USD 모델의 머티리얼을 정리한다.",
+        "File 메뉴의 Export에서 GLB 포맷을 고른다.",
+        "Embed Textures를 켜고 용량을 최적화해 내보낸다."
       ]
     },
     {
       "title": "웹 브라우저 AR 배포",
       "steps": [
-        "모바일 AR에 적합한 로우 폴리곤 USD 에셋을 준비합니다.",
-        "glTF 내보내기 옵션에서 애니메이션과 머티리얼을 포함합니다.",
-        "생성된 GLB 파일을 웹 서버에 업로드하여 확인합니다."
+        "모바일 AR에 알맞은 로우 폴리곤 USD 에셋을 준비한다.",
+        "glTF Export 옵션에서 애니메이션과 머티리얼을 포함시킨다.",
+        "만들어진 GLB 파일을 웹 서버에 올려 확인한다."
+      ]
+    },
+    {
+      "title": "실시간 웹 3D 뷰어 연동",
+      "steps": [
+        "씬 내의 불필요한 지오메트리를 정리한다.",
+        "glTF Export 설정에서 좌표계 축을 대상 뷰어에 맞춘다.",
+        "파일을 내보내 웹 뷰어에 불러온다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처 경로 유실 → 내보내기 전 Textures 탭에서 Embed Textures 옵션이 켜져 있는지 확인합니다.",
-    "스케일 및 좌표계 오류 → 내보내기 설정에서 Up Axis(Y-Up/Z-Up) 방향을 대상 플랫폼과 일치시킵니다."
+    "텍스처 경로 유실 → Export 전 설정에서 Embed Textures 옵션이 켜져 있는지 확인한다.",
+    "스케일 및 좌표계 오류 → Export 설정에서 Up Axis 방향을 대상 플랫폼과 맞춘다.",
+    "애니메이션 누락 → Export 옵션에서 Export Animation이 선택되었는지 점검한다."
   ],
   "related": [
     "USD",
@@ -84,5 +93,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-10-30T02:05:20.532470+00:00"
+  "at": "2026-10-30T02:05:20.532470+00:00",
+  "improved_at": "2026-12-06T00:23:04.244463+00:00",
+  "improve_note": "summary 글자 수 기준 충족, 단계 간결화, 예시 3개로 확장 및 한국어 어색한 표현 정돈"
 }
