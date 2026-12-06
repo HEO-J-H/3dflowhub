@@ -5,18 +5,17 @@
   "group": "모디파이어",
   "name": "Cast modifier",
   "title": "Cast — 구·원통 모양으로",
-  "summary": "Cast modifier는 선택한 오브젝트나 정점을 구체(Sphere), 실린더(Cylinder), 또는 평면(Cuboid) 형태로 강제로 변형시키는 기능입니다. 찰흙을 특정 틀에 맞춰 꾹 눌러 형태를 잡는 것과 같습니다.",
+  "summary": "Blender의 Cast Modifier로 오브젝트나 정점을 구체, 실린더, 평면 형태로 강제 변형하는 방법. 각진 모델을 둥글게 다듬거나 형태를 통일할 때 쓴다.",
   "when": [
-    "각진 로우폴리곤 모델을 부드러운 원형이나 구체 형태로 바꿀 때",
-    "캐릭터나 소품의 디테일을 유지하면서 전체적인 실루엣을 둥글게 다듬을 때",
-    "여러 오브젝트를 일정한 기하학적 형태(구 또는 실린더)로 통일감 있게 맞출 때"
+    "각진 로우폴리곤 모델을 부드러운 구체 형태로 바꿀 때",
+    "캐릭터와 소품의 실루엣을 둥글게 다듬을 때",
+    "여러 오브젝트를 일정한 기하학적 형태로 맞출 때"
   ],
   "steps": [
-    "1. 변형할 오브젝트를 선택하고, Properties 패널에서 Modifier (렌치 아이콘) 탭을 엽니다.",
-    "2. Add Modifier 버튼을 누르고 Deform 분류에서 Cast를 선택합니다.",
-    "3. Factor 값을 조절하여 변형의 강도(0.0에서 1.0)를 설정합니다.",
-    "4. Type 드롭다운에서 Sphere, Cylinder, Cuboid 중 원하는 목표 형태를 선택합니다.",
-    "5. 필요시 Vertex Group을 지정하여 특정 영역에만 Cast 효과를 적용합니다."
+    "1. 변형할 오브젝트를 선택하고 Properties 패널에서 Modifier 탭을 연다.",
+    "2. Add Modifier 메뉴에서 Deform 분류 아래의 Cast를 선택한다.",
+    "3. Type 드롭다운에서 Sphere, Cylinder, Cuboid 중 목표 형태를 고른다.",
+    "4. Factor 값을 조절해 변형의 세기를 설정한다."
   ],
   "params": [
     {
@@ -46,25 +45,33 @@
   ],
   "examples": [
     {
-      "title": "각진 모형을 구(Sphere) 형태로 둥글게 만들기",
+      "title": "각진 모델을 구 형태로 만들기",
       "steps": [
-        "1. 서브디비전이나 세그먼트가 충분한 큐브 오브젝트를 준비합니다.",
-        "2. Cast modifier를 추가하고 Type을 Sphere로 설정합니다.",
-        "3. Factor 값을 1.0으로 올려 완벽한 구 형태로 만듭니다."
+        "1. 세그먼트가 충분한 큐브 오브젝트를 선택한다.",
+        "2. Cast Modifier를 추가하고 Type을 Sphere로 바꾼다.",
+        "3. Factor 값을 높여 구 형태를 만든다."
       ]
     },
     {
-      "title": "실린더 형태로 파이프 정렬하기",
+      "title": "파이프 단면을 원형으로 다듬기",
       "steps": [
-        "1. 울퉁불퉁한 파이프 형태의 메쉬를 선택합니다.",
-        "2. Cast modifier를 추가하고 Type을 Cylinder로 변경합니다.",
-        "3. Z축(또는 길쭉한 축) 체크를 해제하여 길이는 유지하고 단면만 원형으로 다듬습니다."
+        "1. 파이프 형태의 메쉬를 선택한다.",
+        "2. Cast Modifier를 추가하고 Type을 Cylinder로 지정한다.",
+        "3. 길쭉한 축의 체크를 해제해 길이를 유지한다."
+      ]
+    },
+    {
+      "title": "특정 영역만 부분적으로 변형하기",
+      "steps": [
+        "1. Edit Mode에서 변형할 정점을 선택해 Vertex Group을 만든다.",
+        "2. Object Mode로 돌아와 Cast Modifier를 추가한다.",
+        "3. Vertex Group 칸에 해당 그룹을 지정한다."
       ]
     }
   ],
   "mistakes": [
-    "메쉬의 세그먼트가 부족해 오브젝트가 깨져 보임 → Edit Mode로 들어가서 Loop Cut(Ctrl+R)이나 Subdivide를 이용해 면을 더 추가합니다.",
-    "오브젝트가 의도치 않은 방향으로 찌그러짐 → Object Mode에서 Apply Scale(Ctrl+A -> Scale)을 먼저 실행해 스케일을 1.0으로 초기화합니다."
+    "메쉬의 세그먼트가 부족해 모형이 깨짐 → Edit Mode에서 Loop Cut이나 Subdivide로 면을 늘린다.",
+    "오브젝트가 찌그러짐 → Object Mode에서 Ctrl+A를 누르고 Scale을 선택해 크기를 초기화한다."
   ],
   "related": [
     "Shrinkwrap",
@@ -100,5 +107,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 Cast 모디파이어 기능과 파라미터 설명을 정확하게 반영하고, 올바른 메뉴 경로와 단축키를 사용하여 실무자가 바로 따라 할 수 있도록 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-06T06:43:48.014002+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps와 examples를 한국어 AI 말투 지침에 맞춰 자연스럽게 다듬음"
 }
