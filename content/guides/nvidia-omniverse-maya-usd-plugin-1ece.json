@@ -5,18 +5,18 @@
   "group": "연결",
   "name": "Maya USD plugin",
   "title": "Maya USD 플러그인 기초",
-  "summary": "NVIDIA Omniverse Maya USD 플러그인은 Autodesk Maya와 USD(Universal Scene Description) 기반의 Omniverse 생태계를 실시간으로 연결합니다. 여러 아티스트가 동시에 Maya 씬을 수정하고 협업할 수 있도록 돕습니다.",
+  "summary": "NVIDIA Omniverse Maya USD 플러그인은 Autodesk Maya와 USD 기반의 생태계를 실시간으로 연결합니다. 여러 아티스트가 동시에 Maya 씬을 수정하고 협업할 때 유용합니다.",
   "when": [
-    "Maya에서 작업 중인 에셋과 씬을 Omniverse Nucleus 서버로 직접 내보내거나 불러올 때",
-    "여러 부서의 아티스트가 Maya, Houdini, Unreal Engine 간에 실시간 파이프라인 협업을 진행할 때",
-    "USD 기반의 복잡한 레이어 및 스테이지 구조를 Maya 내부에서 직접 관리해야 할 때"
+    "Maya에서 작업 중인 에셋을 Omniverse Nucleus 서버로 직접 내보내거나 불러올 때",
+    "여러 아티스트가 Maya와 USD 기반 Pipeline 실시간 협업을 진행할 때",
+    "USD 기반 레이어 구조를 Maya 내부에서 직접 관리해야 할 때"
   ],
   "steps": [
-    "Autodesk Maya를 실행하고 Windows 메뉴의 Settings/Preferences → Plug-in Manager를 엽니다.",
-    "목록에서 mayaUsdPlugin.mll 파일을 찾아 Loaded와 Always Loaded에 체크하여 활성화합니다.",
-    "상단 메뉴 바에 새로 생성된 USD 메뉴를 클릭하고 USD Stage를 생성합니다.",
-    "Outliner에서 USD Layer Editor를 열어 새로운 레이어를 추가하고 에셋을 구성합니다.",
-    "File → Export 선택 후 파일 형식에서 Universal Scene Description (.usd, .usda, .usdc)을 골라 저장합니다."
+    "Autodesk Maya를 실행하고 Windows 메뉴에서 Settings/Preferences → Plug-in Manager를 엽니다.",
+    "플러그인 목록에서 mayaUsdPlugin.mll을 찾아 Loaded와 Always Loaded를 체크합니다.",
+    "상단 메뉴 바의 USD 메뉴에서 USD Stage를 생성합니다.",
+    "Outliner 창에서 USD Layer Editor를 열어 레이어를 추가하고 에셋을 구성합니다.",
+    "File 메뉴에서 Export를 선택한 뒤 파일 형식을 Universal Scene Description으로 지정해 저장합니다."
   ],
   "params": [
     {
@@ -44,24 +44,32 @@
     {
       "title": "실시간 팀 프로젝트 협업",
       "steps": [
-        "Maya에서 모델링을 완료한 뒤 USD로 변환합니다.",
-        "Omniverse Nucleus 서버의 공용 프로젝트 경로에 파일을 업로드합니다.",
-        "다른 아티스트가 Omniverse View나 Unreal Engine에서 즉시 최신 씬을 확인합니다."
+        "Maya에서 작업을 마친 씬을 USD 포맷으로 변환합니다.",
+        "Omniverse Nucleus 서버에 파일을 업로드합니다.",
+        "다른 부서 아티스트가 USD 스테이지를 통해 최신 씬을 실시간으로 확인합니다."
       ]
     },
     {
       "title": "USD 레이어를 활용한 비파괴 수정",
       "steps": [
-        "USD Layer Editor에서 Sublayer를 추가합니다.",
-        "기존 원본 지오메트리를 건드리지 않고 새로운 레이어에서 배치를 수정합니다.",
-        "레이어를 병합하거나 개별적으로 수정 사항을 관리합니다."
+        "USD Layer Editor에서 새로운 Sublayer를 생성합니다.",
+        "원본 데이터를 유지한 채 서브레이어에서 배치와 소품을 수정합니다.",
+        "레이어별로 변경 사항을 독립적으로 관리합니다."
+      ]
+    },
+    {
+      "title": "Variant Sets를 이용한 에셋 옵션 관리",
+      "steps": [
+        "Maya 오브젝트에 Variant Set을 정의합니다.",
+        "USD로 내보낼 때 모델링 옵션이나 머티리얼 변형을 포함시킵니다.",
+        "Omniverse 뷰어에서 에셋의 베리에이션을 실시간으로 교체합니다."
       ]
     }
   ],
   "mistakes": [
-    "플러그인이 로드되지 않음 → Plug-in Manager에서 mayaUsdPlugin.mll이 체크되어 있는지 확인하고 Maya 버전을 맞춥니다.",
-    "텍스처 경로가 깨짐 → USD 파일 내 아웃풋 경로가 상대 경로인지 확인하고 Nucleus 서버의 자산 위치를 점검합니다.",
-    "스케일과 축 방향이 다름 → Maya의 업-축(Y-up)과 USD/Omniverse의 업-축(Z-up) 설정을 일치시킵니다."
+    "플러그인이 로드되지 않음 → Plug-in Manager에서 mayaUsdPlugin.mll의 체크 상태를 확인하고 Maya와 플러그인 버전을 맞춘다.",
+    "텍스처 경로가 깨짐 → USD 파일 내 파일 경로가 상대 경로로 설정되었는지 확인하고 Nucleus 서버의 자산 위치를 점검한다.",
+    "스케일과 축 방향이 다름 → Maya의 업-축 설정과 USD 생태계의 축 기준이 일치하는지 확인한다."
   ],
   "related": [
     "Omniverse Nucleus",
@@ -92,5 +100,7 @@
     "Plug",
     "Manager"
   ],
-  "at": "2026-11-01T01:43:35.690424+00:00"
+  "at": "2026-11-01T01:43:35.690424+00:00",
+  "improved_at": "2026-12-06T17:45:55.704852+00:00",
+  "improve_note": "summary 글자 수를 90~150자 범위로 맞추고, steps 경로와 mistakes의 해결 방법을 자연스러운 한국어 문체로 다듬었음."
 }

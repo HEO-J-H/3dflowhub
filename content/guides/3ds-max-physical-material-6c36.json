@@ -5,18 +5,17 @@
   "group": "재질",
   "name": "Physical Material",
   "title": "Physical Material — 기본 PBR 재질",
-  "summary": "Physical Material은 3ds Max의 물리 기반 표준 재질(PBR)로, 실제 빛의 반사와 굴절을 정확하게 시뮬레이션하여 현실적인 재질을 표현합니다. Arnold 렌더러와 완벽하게 호환되며 다양한 실사 표면을 만듭니다.",
+  "summary": "3ds Max Physical Material 기능으로 물리 기반 PBR 재질을 설정하고 실사 렌더링을 완성하는 방법을 다룹니다. 금속, 유리, 플라스틱 같은 실제 물질을 표현할 때 씁니다.",
   "when": [
     "금속, 유리, 플라스틱 등 실제 세계의 물질을 물리적으로 정확하게 표현할 때",
-    "PBR 텍스처(Albedo, Roughness, Metalness)를 불러와 실사 렌더링을 할 때",
-    "건축 시각화나 제품 디자인에서 유리나 거울 같은 투명·반사 재질을 설정할 때"
+    "PBR 텍스처를 불러와 실사 렌더링을 진행할 때",
+    "건축 시각화나 제품 디자인에서 투명 및 반사 재질을 설정할 때"
   ],
   "steps": [
-    "키 M을 눌러 Material Editor를 엽니다.",
-    "Slate Material Editor에서 브라우저의 Materials > Arnold > Surface 또는 Standard 밑에서 Physical Material을 드래그하여 작업 영역에 놓습니다.",
-    "오브젝트를 선택한 후 Material 슬롯을 우클릭하고 Assign Material to Selection을 누릅니다.",
-    "Physical Material 노드를 더블클릭하여 Parameter Editor에서 Basic Parameters를 조절합니다.",
-    "Base Color와 Roughness, Metalness 값을 조절하여 원하는 표면 질감을 완성합니다.",
+    "키보드 M을 눌러 Material Editor를 엽니다.",
+    "Material/Map Browser에서 Materials > General 또는 Physical Material을 드래그하여 작업 영역에 놓습니다.",
+    "오브젝트를 선택한 후 재질 슬롯을 우클릭하고 Assign Material to Selection을 누릅니다.",
+    "Physical Material 노드를 더블클릭하여 Parameter Editor에서 Base Color와 Roughness 값을 조절합니다.",
     "F9 키를 눌러 렌더링 결과를 확인합니다."
   ],
   "params": [
@@ -49,26 +48,35 @@
     {
       "title": "무광 플라스틱 케이스 제작",
       "steps": [
-        "Physical Material을 생성하고 오브젝트에 적용합니다.",
-        "Base Color를 원하는 색상으로 설정합니다.",
-        "Metalness를 0으로 유지합니다.",
-        "Roughness를 0.4~0.6 사이로 높여 은은한 무광 질감을 만듭니다."
+        "Physical Material을 생성하고 오브젝트에 적용한다.",
+        "Base Color를 원하는 색상으로 설정한다.",
+        "Metalness를 0으로 유지한다.",
+        "Roughness를 0.4에서 0.6 사이로 높여 은은한 무광 질감을 만든다."
       ]
     },
     {
       "title": "거울 재질 만들기",
       "steps": [
-        "Physical Material을 적용합니다.",
-        "Base Color를 순수한 흰색(White)으로 설정합니다.",
-        "Metalness를 1.0으로 올려 완전한 금속으로 만듭니다.",
-        "Roughness를 0으로 설정하여 완벽한 반사면을 만듭니다."
+        "Physical Material을 오브젝트에 적용한다.",
+        "Base Color를 흰색으로 설정한다.",
+        "Metalness를 1.0으로 올려 완전한 금속 성질을 부여한다.",
+        "Roughness를 0으로 낮추어 반사면을 만든다."
+      ]
+    },
+    {
+      "title": "유리 컵 표현하기",
+      "steps": [
+        "Physical Material을 생성하고 적용한다.",
+        "Transparency를 1.0으로 설정하여 투명하게 만든다.",
+        "IOR 값을 1.5로 입력한다.",
+        "Roughness를 0으로 두어 매끄러운 유리 표면을 완성한다."
       ]
     }
   ],
   "mistakes": [
-    "Metalness와 Base Color를 모두 어둡게 설정함 → Metalness가 1일 때는 Base Color가 밝은 금속 색상이어야 반사가 정상적으로 보입니다.",
-    "Roughness를 너무 낮게 설정함 → 모든 플라스틱이나 금속을 Roughness 0으로 만들면 비현실적으로 번들거립니다. 적당한 거칠기를 주어야 사실적입니다.",
-    "구형 렌더러(Scanline) 전용 맵을 연결함 → Physical Material은 PBR/아놀드 체계이므로 구형 Bitmap 노드 대신 Arnold용 맵이나 표준 텍스처 슬롯을 확인해야 합니다."
+    "Metalness와 Base Color를 모두 어둡게 설정함 → Metalness가 1일 때는 Base Color가 밝은 금속 색상이어야 반사가 정상적으로 보인다.",
+    "Roughness를 무조건 0으로 설정함 → 모든 재질을 0으로 만들면 비현실적으로 번들거린다. 적당한 거칠기를 주어야 사실적이다.",
+    "구형 맵 노드를 연결함 → Physical Material 체계에 맞는 표준 텍스처 노드를 사용해야 오류가 없다."
   ],
   "related": [
     "Slate Material Editor",
@@ -99,5 +107,7 @@
     "Surface",
     "Standard"
   ],
-  "at": "2026-11-01T01:23:27.670362+00:00"
+  "at": "2026-11-01T01:23:27.670362+00:00",
+  "improved_at": "2026-12-06T17:45:46.858588+00:00",
+  "improve_note": "Material Editor 경로 수정, 예시 3개로 확장, 실무 실수 항목 보완"
 }

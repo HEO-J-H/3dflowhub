@@ -5,19 +5,18 @@
   "group": "연결",
   "name": "Blender USD export to Omniverse",
   "title": "Blender → USD → Omniverse",
-  "summary": "NVIDIA Omniverse와 Blender 간 USD(Universal Scene Description) 포맷을 활용해 실시간 협업 및 에셋 파이프라인을 구축하는 방법입니다. 로컬 작업물을 손쉽게 USD로 변환하여 USD 기반 파이프라인에 통합할 수 있습니다.",
+  "summary": "NVIDIA Omniverse와 Blender 간 USD 포맷을 활용해 3D 에셋을 내보내고 실시간 협업 파이프라인을 구축하는 방법입니다. 로컬 작업물을 USD로 변환하여 에셋을 공유할 때 씁니다.",
   "when": [
     "Blender에서 제작한 3D 에셋을 NVIDIA Omniverse 플랫폼으로 내보내 실시간 렌더링 및 시뮬레이션을 할 때",
-    "여러 디자이너가 동시에 같은 씬을 수정하는 실시간 공동 작업(Live Sync) 파이프라인을 구축할 때",
-    "USD 포맷을 활용해 복잡한 3D 씬 데이터와 재질을 다른 DCC 툴과 원활하게 공유할 때"
+    "여러 디자이너가 동시에 같은 씬을 수정하는 실시간 공동 작업 파이프라인을 구축할 때",
+    "USD 포맷을 활용해 복잡한 3D 씬 데이터와 재질을 다른 DCC 툴과 공유할 때"
   ],
   "steps": [
-    "Blender를 실행하고 File 메뉴에서 Export 서브메뉴를 엽니다.",
-    "Universal Scene Description (.usd, .usda, .usdc) 옵션을 선택합니다.",
-    "Export USD 창에서 Export Path 및 파일 이름을 지정합니다.",
-    "Include 패널에서 UVs, Normals, Materials, Animation 등 필요한 데이터 옵션을 체크합니다.",
-    "오른쪽 상단의 Export USD 버튼을 클릭하여 USD 파일로 내보냅니다.",
-    "NVIDIA Omniverse 앱(예: Omniverse Create 또는 View)을 열고 File 메뉴의 Open 또는 Import를 통해 내보낸 USD 파일을 불러옵니다."
+    "Blender에서 File 메뉴 → Export → Universal Scene Description (.usd, .usda, .usdc) 경로를 누릅니다.",
+    "Export USD 창에서 저장할 파일 경로와 이름을 지정합니다.",
+    "Include 패널에서 UVs, Normals, Materials 옵션을 체크합니다.",
+    "오른쪽 상단의 Export USD 버튼을 클릭해 파일을 저장합니다.",
+    "NVIDIA Omniverse 앱을 실행하고 File 메뉴에서 내보낸 USD 파일을 불러옵니다."
   ],
   "params": [
     {
@@ -49,24 +48,33 @@
     {
       "title": "건축 시각화 에셋 전송",
       "steps": [
-        "Blender에서 건물 모델링 및 기본 머티리얼을 세팅합니다.",
-        "File → Export → Universal Scene Description 경로로 들어갑니다.",
-        "Materials 옵션을 켠 후 USD 파일로 내보냅니다.",
-        "NVIDIA Omniverse에서 USD 파일을 열고 실시간 패스 트레이싱 렌더링을 확인합니다."
+        "Blender에서 건물 모델링과 기본 머티리얼을 세팅합니다.",
+        "File 메뉴에서 USD Export 옵션을 실행합니다.",
+        "Materials 옵션을 켠 후 USD 파일로 저장합니다.",
+        "NVIDIA Omniverse에서 USD 파일을 열고 실시간 패스 Tracing 렌더링을 확인합니다."
       ]
     },
     {
-      "title": "실시간 라이브 싱크(Live Sync) 작업",
+      "title": "실시간 에셋 검토",
       "steps": [
-        "NVIDIA Omniverse Nucleus 서버에 연결합니다.",
-        "Blender에서 USD 코어 설정을 활용해 Nucleus 서버 경로로 파일을 직접 내보냅니다.",
-        "Omniverse 뷰어에서 동시에 에셋의 변경 사항을 확인합니다."
+        "Blender에서 소품 모델링의 스케일과 트랜스폼을 정리합니다.",
+        "USD 포맷으로 에셋을 내보냅니다.",
+        "Omniverse 뷰어에 파일을 불러와 라이팅과 표면 질감을 점검합니다."
+      ]
+    },
+    {
+      "title": "다중 DCC 파이프라인 연동",
+      "steps": [
+        "Blender 캐릭터 모델의 뼈대와 메시를 USD로 변환합니다.",
+        "Nucleus 서버 환경에 맞추어 에셋 경로를 정돈합니다.",
+        "Omniverse 기반 다른 시뮬레이션 툴과 데이터를 연동합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 스케일이 찌그러져 나옴 → 에디트 모드나 오브젝트 모드에서 Ctrl+A를 눌러 Apply Scale을 실행한 후 다시 내보냅니다.",
-    "텍스처나 머티리얼이 깨짐 → USD 내보내기 설정에서 Materials 옵션이 켜져 있는지 확인하고 상대 경로 및 텍스처 포맷을 점검합니다."
+    "오브젝트 스케일이 찌그러져 나옴 → 오브젝트 모드에서 Ctrl+A를 누른 뒤 Apply Scale을 실행하고 다시 내보낸다.",
+    "텍스처나 머티리얼이 깨짐 → USD Export 설정에서 Materials 옵션이 켜져 있는지 확인하고 텍스처 경로를 점검한다.",
+    "애니메이션이 재생되지 않음 → Export 설정의 Animation 옵션이 켜져 있는지 확인한다."
   ],
   "related": [
     "Universal Scene Description",
@@ -100,5 +108,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 영문 UI 경로와 트러블슈팅 가이드를 명확하게 유지하여 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-06T17:45:50.121319+00:00",
+  "improve_note": "summary 글자 수를 90~150자 사이로 맞추고, steps 경로를 실제 블렌더 메뉴 구조에 맞게 다듬었으며, examples를 3개로 맞추고 실수를 문제-해결 형태로 수정함"
 }
