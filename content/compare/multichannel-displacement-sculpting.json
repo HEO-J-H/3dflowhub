@@ -1,0 +1,89 @@
+{
+  "id": "multichannel-displacement-sculpting",
+  "title": "멀티레벨 디스플레이스먼트 및 알파 스컬핑",
+  "task": "High-frequency detail sculpting using alpha brushes and vector displacement maps across multi-resolution subdivision surfaces.",
+  "summary": "알파 브러시와 벡터 디스플레이스먼트 맵(VDM)을 활용해 멀티레졸루션 서피스에서 고주파수 입체 디테일을 스컬프팅하는 작업은 소프트웨어별 브러시 엔진과 서브디비전 관리 방식에 따라 차이가 납니다. 각 DCC의 네이티브 및 대체 기능 처리 방식을 이해하면 파이프라인에 맞는 최적의 툴을 선택할 수 있습니다.",
+  "rows": [
+    {
+      "tool": "ZBrush",
+      "where": "Tool → Geometry (Divide / SDiv) / Brush → Vector Displacement",
+      "how": "Geometry 팔레트에서 서브디비전을 높인 뒤 Vector Displacement 브러시나 VDM 알파를 사용해 언더컷이 포함된 입체 디테일을 스컬프팅합니다.",
+      "strength": "가장 뛰어난 멀티레졸루션 성능과 직관적인 VDM 브러시 생태계",
+      "limit": "토폴로지가 균일하지 않으면 고주파수 영역에서 왜곡 발생"
+    },
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier → Multiresolution / Sculpt Mode → Texture Mask & Brush",
+      "how": "Multiresolution 모디파이어로 레벨을 올린 뒤 Sculpt Mode에서 Brush 설정의 Texture와 Stroke 방식을 조정해 디테일을 그립니다.",
+      "strength": "오픈소스 환경에서 무료로 멀티레졸루션과 VDM 알파 브러시 지원",
+      "limit": "고폴리곤 단계에서 ZBrush만큼 부드러운 브러시 반응 속도를 내기 어려움"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Modifier List → Turbosmooth / OpenSubdiv & Paint Deform",
+      "how": "Turbosmooth나 OpenSubdiv로 메스를 세분화한 뒤 Paint Deform 도구나 V-Ray Displacement를 통해 높이맵과 벡터 디테일을 적용합니다.",
+      "strength": "건축 및 하드서페이스 모델링 파이프라인과의 매끄러운 통합",
+      "limit": "네이티브 전용 VDM 브러시 스컬프팅 기능이 부족해 외부 맵 의존도가 높음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Mesh → Smooth / Sculpting Tool / Vector Displacement Map Import",
+      "how": "Mesh Smooth로 디비전을 올리고 Sculpting Tool을 사용하거나, 외부에서 제작된 VDM 맵을 머티리얼 디스플레이스먼트에 연결합니다.",
+      "strength": "안정적인 하위 토폴로지 관리와 표준화된 맵 연동 파이프라인",
+      "limit": "전용 VDM 브러시 스컬프팅 기능이 제한적이라 주로 맵 렌더링 위주로 활용"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Tab → Subdivide / VDB Smooth / Displacement VOP",
+      "how": "Subdivide 노드로 레벨을 관리하고 VEX 및 VDB 기반 오퍼레이터나 Displacement VOP를 통해 절차적으로 고주파수 디테일을 생성합니다.",
+      "strength": "노드 기반의 정교한 프로시저럴 제어와 대규모 데이터 처리",
+      "limit": "직관적인 브러시 스트로크 기반 스컬프팅 작업에는 다소 복잡한 셋업 필요"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Modeling Mode → Sculpt / Material Graph → Vector Displacement",
+      "how": "언리얼 엔진의 Modeling Mode 내 Sculpt 툴을 사용하거나 머티리얼 에디터에서 VDM 텍스처를 적용해 실시간 표면 변형을 처리합니다.",
+      "strength": "실시간 뷰포트에서 결과물을 확인하며 직접 폴리곤 및 맵 수정 가능",
+      "limit": "오프라인 DCC에 비해 고밀도 메시 스컬프팅 세밀도가 떨어짐"
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 언더컷과 돌출부가 포함된 캐릭터 장신구 알파 스컬프팅",
+      "tool": "ZBrush",
+      "why": "수천만 폴리곤 환경에서 VDM 브러시를 이용해 실시간으로 언더컷 형태를 파내고 그릴 수 있기 때문입니다."
+    },
+    {
+      "case": "오픈소스 파이프라인에서 멀티레졸루션을 활용한 유기체 디테일 작업",
+      "tool": "Blender",
+      "why": "추가 비용 없이 Multiresolution 모디파이어와 커스텀 알파 브러시를 결합해 정교한 스컬프팅을 완성할 수 있습니다."
+    },
+    {
+      "case": "프로시저럴한 방식으로 대량의 메시에 일관된 고주파수 디테일 부여",
+      "tool": "Houdini",
+      "why": "Subdivide와 VDB 연산을 통해 수동 작업 없이 노드 네트워크로 패턴과 디테일을 일괄 적용할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 직접 실시간 모델 변형 및 맵 적용 확인",
+      "tool": "Unreal Engine",
+      "why": "외부 툴을 오가지 않고 Modeling Mode와 머티리얼 그래프에서 즉시 결과물을 검증할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "ZBrush에서 VDM을 내보낼 때는 32비트 Exr 포맷을 사용하고 RGB 채널 설정이 올바른지 확인합니다.",
+    "소프트웨어 간 이동 시 축 방향(Y-up vs Z-up) 차이로 인해 벡터 디스플레이스먼트의 뒤틀림이 발생할 수 있으므로 기본 축을 일치시킵니다.",
+    "로우폴리곤 모델의 UV가 겹치지 않아야 하며, 마진(Padding)을 충분히 주어 맵 이음새 깨짐을 방지합니다.",
+    "스케일 단위가 다르면 디스플레이스먼트 강도가 달라지므로 각 DCC의 기본 단위(센티미터 또는 미터)를 통일합니다."
+  ],
+  "apply": [
+    "ZBrush에서 제작한 고유 VDM 브러시 라이브러리를 에셋 팀과 공유하여 캐릭터 갑옷과 크리처 피부 텍스처의 스타일을 통일합니다.",
+    "Blender와 Houdini를 연동하여 베이스 메시에 절차적 패턴을 더한 뒤, 멀티레졸루션 브러시로 수작업 디테일을 얹어 하이브리드 에셋을 만듭니다.",
+    "언리얼 엔진의 실시간 뷰포트에서 VDM 머티리얼 성능을 테스트하여 게임 최적화 버전에 맞는 폴리곤 수와 맵 해상도를 조율합니다."
+  ],
+  "pitfalls": [
+    "{'q': 'VDM을 적용했는데 돌출부가 반대 방향으로 튀어나와요', 'a': '원인: RGB 채널의 축 매핑 방식이나 디스플레이스먼트 베이스라인 설정 오류 → 해결: 툴 설정에서 탄젠트 스페이스(Tangent Space) 및 채널 반전 옵션을 토글하여 맞춘다.'}",
+    "{'q': '멀티레졸루션 레벨을 올리면 뷰포트가 심하게 멈추거나 깨져요', 'a': '원인: 하위 토폴로지의 사각형 면 배분이 고르지 않거나 메모리 부족 → 해결: ZRemesh나 리토폴로지를 통해 정방향 쿼드 구조로 정돈한 뒤 디비전을 올린다.'}",
+    "{'q': '로우폴리곤 모델에 맵을 넣었더니 모서리 실루엣이 뭉개져요', 'a': '원인: 흑백 높이맵만 사용했거나 서브디비전 실루엣 정보가 누락됨 → 해결: 언더컷 표현이 필요하다면 VDM(Vector Displacement Map)을 사용하고 노멀맵을 함께 보완한다.'}"
+  ],
+  "at": "2026-12-06T14:45:23+00:00"
+}
