@@ -933,6 +933,9 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 .tool-hub ul{margin:0;padding-left:18px}.tool-hub li{margin:6px 0;font-size:14.5px;line-height:1.45}
 .tool-hub .th-more{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700}
 .tool-hub p{margin:0;font-size:14.5px}
+
+.about-me{padding:20px 22px;border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--clay);border-left:6px solid var(--accent)}
+.about-me p{margin:0 0 12px;line-height:1.75;font-size:16.5px}.about-sign{margin:4px 0 0!important;color:var(--muted);font-weight:700}
 """
 CSS_VER = __import__("hashlib").md5(CSS.encode()).hexdigest()[:8]  # 스타일이 바뀌면 주소가 바뀌어 예전 캐시를 안 씀
 
@@ -1309,6 +1312,14 @@ def build_about(posts: list[dict], by_dom: dict, by_cat: dict) -> None:
         f'<span>{e(core.DOMAIN_META.get(x, {}).get("about", ""))}</span></div>' for x in board_domains())
     body = f"""<div class="doc"><h1>3D를 함께 배우고 나누는 곳</h1>
 <p class="desc">3dflowhub는 3D·게임 엔진·VFX·AI 3D 분야의 전 세계 소식과 학습 자료를 매일 모아 한국어로 정리하는 큐레이션 아카이브입니다.</p>
+<h2 class="sec">만드는 사람</h2>
+<div class="about-me">
+<p>2003년 학원에서 3ds Max를 처음 배웠습니다. 2004년부터 지금까지 방산 분야에서 3D 실무를 하고 있고, 그동안 20~30개가 넘는 프로젝트에 참여했습니다.
+주로 3ds Max를 쓰고, 프로젝트마다 필요한 툴을 그때그때 익혀 왔습니다.</p>
+<p>같은 2004년, 공부한 것을 정리해 두려고 네이버 카페 <a href="https://cafe.naver.com/3dmaxs" target="_blank" rel="noopener">3ds Max 클럽(3dmaxs)</a>을 열었습니다.
+3dflowhub도 같은 이유로 만들었습니다. 공부하고, 정보를 나누기 위해서입니다.</p>
+<p class="about-sign">— 3dflowhub 운영자 · 3D 실무 20년차</p>
+</div>
 <h2 class="sec">왜 만들었나요</h2>
 <p>좋은 3D 자료는 대부분 영어로, 여러 사이트·커뮤니티·논문에 흩어져 있습니다. 업데이트 하나, 튜토리얼 하나를 찾느라 시간을 쓰기보다
 <b>매일 한곳에서 흐름을 따라가고</b>, 관심 도구를 깊게 공부하고, 다른 분야까지 시야를 넓힐 수 있도록 이곳을 만들었습니다.</p>
