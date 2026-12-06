@@ -5,18 +5,17 @@
   "group": "모디파이어",
   "name": "Wave modifier",
   "title": "Wave — 물결",
-  "summary": "Wave modifier는 오브젝트의 지오메트리를 물결처럼 주기적으로 출렁이게 만드는 디포머입니다. 잔잔한 수면의 파동이나 깃발이 바람에 날리는 효과를 절차적으로 생성할 수 있습니다.",
+  "summary": "Blender의 Wave Modifier는 오브젝트의 지오메트리를 주기적인 파동 형태로 변형하는 기능입니다. 잔잔한 수면의 물결이나 바람에 날리는 깃발을 절차적으로 표현할 때 씁니다.",
   "when": [
-    "잔잔한 바다나 물가의 출렁이는 지형을 표현할 때",
+    "잔잔한 바다나 수변의 출렁이는 지형을 표현할 때",
     "깃발이나 커튼이 바람에 흔들리는 모습을 만들 때",
     "SF적인 에너지 파동이나 음파 시각화 효과를 낼 때"
   ],
   "steps": [
-    "출렁임을 표현할 충분한 해상도의 Plane 또는 Grid 오브젝트를 생성합니다.",
-    "Properties 패널에서 Modifier(렌치) 탭을 엽니다.",
-    "Add Modifier를 클릭하고 Deform 분류에서 Wave를 선택합니다.",
-    "Viewport와 Render의 Level 값을 조절하여 메쉬의 디테일을 맞춥니다.",
-    "Time 파라미터를 조절하거나 애니메이션 키를 주어 물결이 움직이게 만듭니다."
+    "충분한 Resolution를 가진 Plane 또는 Grid 오브젝트를 생성합니다.",
+    "Properties 패널에서 Modifier 탭을 엽니다.",
+    "Add Modifier 메뉴에서 Deform 분류의 Wave를 선택합니다.",
+    "Time 파라미터를 조절하거나 애니메이션 키를 넣어 파동이 움직이도록 설정합니다."
   ],
   "params": [
     {
@@ -48,23 +47,32 @@
     {
       "title": "잔잔한 수면 만들기",
       "steps": [
-        "Subdivide가 충분히 된 Plane을 생성합니다.",
-        "Wave modifier를 추가하고 Height를 낮게 설정합니다.",
-        "Time 값에 #frame / 10 같은 Driver를 넣어 자동 애니메이션을 줍니다."
+        "Subdivide를 여러 번 실행해 충분히 나뉜 Plane을 준비합니다.",
+        "Wave Modifier를 추가하고 Height를 낮게 조절합니다.",
+        "Time 값에 Driver를 입력해 잔물결이 계속 흐르도록 만듭니다."
       ]
     },
     {
-      "title": "바람에 날리는 깃발",
+      "title": "바람에 흔들리는 깃발",
       "steps": [
-        "세로로 긴 깃발 메쉬를 준비합니다.",
-        "깃발의 고정될 왼쪽 변을 Vertex Group으로 지정합니다.",
-        "Wave modifier의 Vertex Group에 해당 그룹을 연결하고 X축 방향으로 설정합니다."
+        "세로 방향의 깃발 메쉬를 생성합니다.",
+        "깃대가 고정될 좌측 영역을 Vertex Group으로 지정합니다.",
+        "Wave Modifier 설정에서 해당 Vertex Group을 연결합니다."
+      ]
+    },
+    {
+      "title": "음파 및 에너지 파동 표현",
+      "steps": [
+        "중앙이 촘촘한 Grid 오브젝트를 배치합니다.",
+        "Width와 Narrowness 값을 조절해 파동의 간격을 좁게 맞춥니다.",
+        "Speed 값을 높여 빠른 전파 효과를 줍니다."
       ]
     }
   ],
   "mistakes": [
-    "메쉬 세그먼트가 너무 적어 물결이 꺾이는 현상 → Edit Mode에서 Subdivide를 실행해 폴리곤을 늘려줍니다.",
-    "스케일이 틀어져 파동이 찌그러지는 현상 → Object 모드에서 Ctrl+A를 누르고 Apply Scale을 실행합니다."
+    "메쉬가 너무 적어 물결이 꺾이는 현상 → Edit Mode로 전환해 Subdivide를 실행하거나 세그먼트를 늘립니다.",
+    "스케일 차이로 파동이 타원형으로 찌그러지는 현상 → Object 모드에서 Ctrl+A를 누르고 Scale을 적용합니다.",
+    "파동이 전체 오브젝트에 균일하게 적용되지 않는 현상 → 메쉬의 원점이 중심에 있는지 확인합니다."
   ],
   "related": [
     "Displace",
@@ -95,5 +103,7 @@
     "Add Modifier",
     "Deform"
   ],
-  "at": "2026-10-31T01:19:34.803113+00:00"
+  "at": "2026-10-31T01:19:34.803113+00:00",
+  "improved_at": "2026-12-06T08:14:12.055218+00:00",
+  "improve_note": "메뉴 경로를 표준 표기로 다듬고, 실전 예시 3개와 실수 해결 3가지를 보강함."
 }
