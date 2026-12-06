@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "OSL maps",
   "title": "OSL 맵 — 절차적 텍스처",
-  "summary": "OSL(Open Shading Language)은 프로그래밍 지식 없이도 노드나 간단한 코드를 통해 정교하고 해상도 제약 없는 절차적 텍스처와 Shader를 만드는 3ds Max의 강력한 기능입니다. 비트맵 텍스처의 한계를 넘어 무한한 디테일과 동적인 패턴을 표현합니다.",
+  "summary": "OSL 맵은 3ds Max에서 Programming 지식 없이 노드 조합으로 Resolution 제한 없는 절차적 텍스처를 만드는 기능이다. 무한한 디테일의 패턴이나 수학적 노이즈를 표현할 때 쓴다.",
   "when": [
-    "해상도 저하 없는 완벽한 타일링이 가능한 패턴이나 벽돌 텍스처를 만들 때",
-    "수학적 알고리즘 기반의 자연스러운 노이즈나 추상적인 그라데이션을 표현할 때",
-    "커스텀 셰이더나 프로시절 효과를 렌더러(Arnold 등)에 독립적으로 적용하고 싶을 때"
+    "Resolution 저하 없는 타일링 패턴이나 벽돌 텍스처를 만들 때",
+    "수학적 알고리즘 기반의 노이즈나 그라데이션을 표현할 때",
+    "커스텀 셰이더나 절차적 효과를 Arnold 등의 렌더러에 적용할 때"
   ],
   "steps": [
-    "Material Editor 단축키 M를 눌러 Windows를 엽니다.",
-    "Material/Map Browser에서 Maps 카테고리 내의 OSL을 찾습니다.",
-    "원하는 OSL 맵(예: Brick, Checker, Noise 등)을 슬롯으로 드래그 앤 드롭합니다.",
-    "생성된 OSL 맵 노드를 Standard 또는 Physical Material의 Base Color 등의 입력 슬롯에 연결합니다.",
-    "Parameter Editor에서 세부 수치를 조절하여 텍스처를 뷰포트나 렌더뷰로 확인합니다."
+    "Material Editor Hotkey M을 눌러 재질 편집기 창을 연다.",
+    "Material/Map Browser에서 Maps 카테고리의 OSL 항목을 찾는다.",
+    "원하는 OSL 맵을 슬롯으로 드래그 앤 드롭한다.",
+    "생성된 OSL 맵 노드를 재질의 Base Color 등의 입력 슬롯에 연결한다.",
+    "Parameter Editor에서 세부 수치를 조절해 텍스처를 확인한다."
   ],
   "params": [
     {
@@ -44,25 +44,35 @@
     {
       "title": "벽돌 외벽 표현하기",
       "steps": [
-        "Material/Map Browser에서 OSL Brick 맵을 생성합니다.",
-        "Brick Width와 Mortar Size를 조절해 벽돌과 줄눈의 간격을 맞춥니다.",
-        "Roughness를 살짝 주어 자연스러운 표면 불규칙성을 더합니다.",
-        "Diffuse Color 슬롯에 연결하여 벽돌 재질을 완성합니다."
+        "Material/Map Browser에서 OSL Brick 맵을 생성한다.",
+        "Brick Width와 Mortar Size를 조절해 벽돌과 줄눈 간격을 맞춘다.",
+        "Roughness를 조절해 자연스러운 표면 불규칙성을 더한다.",
+        "Base Color 슬롯에 연결해 벽돌 재질을 완성한다."
       ]
     },
     {
       "title": "절차적 그라데이션 배경 만들기",
       "steps": [
-        "OSL Gradient 맵을 뷰에 생성합니다.",
-        "Type을 Radial이나 Linear로 변경합니다.",
-        "Color 1과 Color 2에 원하는 색상을 지정합니다.",
-        "Self-Illumination 슬롯에 연결해 빛나는 패널을 만듭니다."
+        "OSL Gradient 맵을 뷰에 생성한다.",
+        "Type을 Radial이나 Linear로 변경한다.",
+        "Color 1과 Color 2에 원하는 색상을 지정한다.",
+        "Self-Illumination 슬롯에 연결해 발광 패널을 만든다."
+      ]
+    },
+    {
+      "title": "체커 패턴 바닥재 만들기",
+      "steps": [
+        "Material/Map Browser에서 OSL Checker 맵을 생성한다.",
+        "Frequency 수치를 조절해 타일 간격과 크기를 설정한다.",
+        "Color 1과 Color 2에 서로 다른 색상을 지정한다.",
+        "Base Color 슬롯에 연결해 바닥재 텍스처를 적용한다."
       ]
     }
   ],
   "mistakes": [
-    "구형 렌더러나 일부 타사 렌더러에서 OSL이 정상 표시되지 않음 → 지원하는 렌더러(Arnold 등) 및 최신 버전 사용",
-    "Scale 값이 너무 커서 텍스처가 아예 보이지 않음 → Scale 수치를 크게 낮추거나 단위 설정 확인"
+    "OSL 맵이 렌더뷰에 나타나지 않음 → 지원하는 렌더러와 최신 버전을 사용한다",
+    "Scale 값이 너무 커서 텍스처가 보이지 않음 → Scale 수치를 낮추거나 단위 설정을 확인한다",
+    "커스텀 OSL 파일이 로드되지 않음 → 파일 경로가 올바른지 확인하고 재시작한다"
   ],
   "related": [
     "Slate Material Editor",
@@ -93,5 +103,7 @@
     "Maps",
     "OSL"
   ],
-  "at": "2026-11-01T01:53:28.436667+00:00"
+  "at": "2026-11-01T01:53:28.436667+00:00",
+  "improved_at": "2026-12-06T19:25:56.830541+00:00",
+  "improve_note": "summary를 검색 가이드에 맞추고, steps 단축키 명시, examples를 3개로 늘림."
 }

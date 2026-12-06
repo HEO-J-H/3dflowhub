@@ -5,18 +5,18 @@
   "group": "연결",
   "name": "Houdini Solaris and USD",
   "title": "Houdini Solaris — USD 장면 구성",
-  "summary": "NVIDIA Omniverse와 Houdini Solaris를 연동하여 USD(Universal Scene Description) 기반의 협업과 파이프라인을 구축하는 방법입니다. 복잡한 룩데브와 레이아웃 작업을 실시간으로 동기화합니다.",
+  "summary": "NVIDIA Omniverse와 Houdini Solaris를 연동해 USD(Universal Scene Description) 기반 파이프라인을 구축하는 기능입니다. 복잡한 룩데브와 레이아웃 작업을 실시간으로 동기화할 때 씁니다.",
   "when": [
-    "Houdini에서 제작한 복잡한 시뮬레이션과 에셋을 USD 포맷으로 Omniverse에 실시간 라이브 스트리밍할 때",
+    "Houdini에서 제작한 시뮬레이션과 에셋을 USD 포맷으로 Omniverse에 실시간 스트리밍할 때",
     "여러 아티스트가 동시에 하나의 USD 스테이지에서 라이팅, Shading, 레이아웃을 수정할 때",
-    "USD 기반의 파이프라인을 구축하여 다양한 DCC 툴 간 데이터를 손실 없이 오갈 때"
+    "USD 기반 파이프라인을 구축해 여러 DCC 툴 간 데이터를 손실 없이 오갈 때"
   ],
   "steps": [
-    "Houdini를 실행하고 Solaris 데스크톱(Desktop) 레이아웃으로 전환합니다.",
-    "Scene Graph Tree에서 USD 스테이지를 구성하고 LOP(Lop Network) 노드를 생성합니다.",
-    "USD Rop 노드 또는 Omniverse USD Exporter 노드를 사용하여 스테이지를 Omniverse Nucleus 서버에 연결합니다.",
-    "Omniverse View 또는 Omniverse Create를 열고 라이브 스트리밍된 USD 스테이지를 불러옵니다.",
-    "Houdini에서 파라미터를 수정하고 Omniverse 뷰포트에서 실시간 변경 사항을 확인합니다."
+    "Houdini를 실행하고 Solaris Desktop 레이아웃으로 전환한다.",
+    "Scene Graph Tree에서 USD 스테이지를 구성하고 LOP 네트워크 노드를 생성한다.",
+    "USD Rop 노드나 Omniverse USD Exporter 노드를 이용해 스테이지를 Omniverse Nucleus 서버에 연결한다.",
+    "Omniverse View나 Omniverse Create를 열고 Live 스트리밍된 USD 스테이지를 불러온다.",
+    "Houdini에서 파라미터를 수정하고 Omniverse Viewport에서 변경 사항을 실시간으로 확인한다."
   ],
   "params": [
     {
@@ -44,24 +44,32 @@
     {
       "title": "실시간 FX 에셋 공유",
       "steps": [
-        "Houdini Solaris에서 파이로 시뮬레이션 캐시를 USD로 변환합니다.",
-        "Omniverse Connector를 통해 Nucleus 서버로 발행합니다.",
-        "Unreal Engine이나 Omniverse App에서 즉시 불러와 라이팅을 검토합니다."
+        "Houdini Solaris에서 파이로 시뮬레이션 캐시를 USD로 변환한다.",
+        "Omniverse Connector를 통해 Nucleus 서버로 발행한다.",
+        "Omniverse App에서 즉시 불러와 라이팅을 검토한다."
       ]
     },
     {
       "title": "다중 사용자 룩데브 협업",
       "steps": [
-        "USD 스테이지를 Omniverse 서버에 오픈합니다.",
-        "아티스트 A는 Solaris에서 Shader를 조정하고, 아티스트 B는 Omniverse에서 라이트를 배치합니다.",
-        "변경 사항이 USD 레이어를 통해 실시간으로 합쳐집니다."
+        "USD 스테이지를 Omniverse 서버에 연다.",
+        "한 아티스트는 Solaris에서 Shader를 조정하고, 다른 아티스트는 Omniverse에서 Light를 배치한다.",
+        "변경 사항이 USD 레이어를 거쳐 실시간으로 합쳐진다."
+      ]
+    },
+    {
+      "title": "멀티 앱 레이아웃 검토",
+      "steps": [
+        "Solaris에서 대규모 신(Scene) 레이아웃을 USD로 조립한다.",
+        "USD 스테이지를 실시간 Live 싱크로 스트리밍한다.",
+        "다른 DCC 툴에서 레이아웃 위치를 점검한다."
       ]
     }
   ],
   "mistakes": [
-    "Nucleus 서버 연결 실패 → 서버 주소(URL)와 로그인 상태 및 네트워크 방화벽을 확인합니다.",
-    "USD 경로 및 이름 충돌(Prim Path Error) → Scene Graph에서 고유한 Primitive 이름을 다시 지정합니다.",
-    "머티리얼 누락 → MaterialX 또는 Hydra 렌더러 설정에서 텍스처 경로가 상대 경로가 아닌지 확인합니다."
+    "Nucleus 서버 연결 실패 → 서버 URL과 로그인 상태 및 네트워크 방화벽을 확인한다.",
+    "USD 경로 및 이름 충돌(Prim Path Error) → Scene Graph에서 고유한 Primitive 이름을 다시 지정한다.",
+    "머티리얼 누락 → MaterialX나 Hydra 렌더러 설정에서 텍스처 경로가 올바른지 확인한다."
   ],
   "related": [
     "USD",
@@ -89,5 +97,7 @@
     "Solaris",
     "Desktop"
   ],
-  "at": "2026-11-01T02:03:16.642833+00:00"
+  "at": "2026-11-01T02:03:16.642833+00:00",
+  "improved_at": "2026-12-06T19:25:59.201661+00:00",
+  "improve_note": "summary 글자 수를 90~150자 사이로 맞추고, 불필요한 번역투 표현과 이중 피동을 정리했으며, examples를 정확히 3개로 구성했다."
 }
