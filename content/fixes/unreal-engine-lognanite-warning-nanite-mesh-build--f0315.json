@@ -1,0 +1,36 @@
+{
+  "id": "unreal-engine-lognanite-warning-nanite-mesh-build--f0315",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogNanite: Warning: Nanite mesh build failed because triangle count exceeds limits",
+  "title": "LogNanite: Warning: Nanite mesh build failed because triangle count exceeds limi",
+  "summary": "Unreal Engine에서 Nanite 메시를 빌드할 때 폴리곤 수가 허용된 한도를 초과하여 빌드에 실패할 때 발생하는 경고 메시지입니다. 과도하게 고밀도인 스태틱 메시 에셋에서 나타납니다.",
+  "causes": [
+    "지나치게 폴리곤 수가 많은 하이폴리곤 소스를 최적화 없이 임포트한 경우",
+    "스태틱 메시의 LOD 또는 Cluster 생성 설정에서 허용 한도를 넘어선 경우"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 된 Static Mesh 에셋을 더블클릭해 엽니다.",
+    "Details 패널에서 Nanite 설정을 확인하고, 필요시 폴리곤을 줄이거나 3D 툴에서 Retopology를 진행합니다.",
+    "Mesh Editor 또는 3D DCC에서 삼각형(Triangle) 개수를 줄인 뒤 다시 임포트합니다.",
+    "프로젝트 세팅이나 에셋 설정에서 Nanite 빌드 관련 제한 값을 재검토합니다."
+  ],
+  "check": [
+    "Output Log에서 해당 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 해당 스태틱 메시가 Nanite로 정상 빌드되어 깨짐 없이 표시되는지 확인합니다."
+  ],
+  "prevent": [
+    "Import 전 3D DCC(Blender, Maya 등)에서 적절한 수준으로 폴리곤 수를 줄입니다.",
+    "불필요하게 고밀도인 모델은 Decimation 작업을 거쳐 엔진 부하를 줄입니다."
+  ],
+  "keywords": [
+    "Nanite mesh build failed",
+    "triangle count exceeds limits",
+    "Unreal Nanite 오류",
+    "폴리곤 초과 경고",
+    "스태틱 메시 빌드 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-06T05:23:42+00:00"
+}

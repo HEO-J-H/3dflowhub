@@ -1,0 +1,35 @@
+{
+  "id": "houdini-error-copy-to-points-sop-source-geometry-h-beb6e",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Copy to points sop: Source geometry has no packed primitives",
+  "title": "Error: Copy to points sop: Source geometry has no packed primitives 오류 해결",
+  "summary": "Houdini에서 Copy to Points 노드를 사용할 때, 복사할 소스 지오메트리(첫 번째 입력)에 패킹된 Primitive(Packed Primitives)가 존재하지 않아 발생하는 오류 메시지입니다.",
+  "causes": [
+    "Copy to Points 노드의 첫 번째 입력(Source)에 일반 지오메트리(Polygons 등)가 연결되어 있음",
+    "Packed Primitives를 생성하는 노드(예: Packed Disk Primitive 등)의 파일 경로가 잘못 지정됨",
+    "네트워크 연결이 잘못되어 소스 입력단에 빈 노드가 전달됨"
+  ],
+  "steps": [
+    "네트워크 뷰에서 Copy to Points 노드의 첫 번째 입력(Source)에 연결된 노드를 확인합니다.",
+    "소스 지오메트리를 패킹된 Primitive로 변환하려면 Packed Primitives를 생성하는 노드를 추가하거나 Primitive 노드의 Pack 옵션을 활성화합니다.",
+    "파일을 불러오는 노드라면 Geometry 속성에서 파일 경로가 올바른지 확인하고 유효한 지오메트리가 로드되었는지 확인합니다."
+  ],
+  "check": [
+    "네트워크 뷰의 Copy to Points 노드에 더 이상 빨간색 오류 배지가 나타나지 않는지 확인합니다.",
+    "Viewport에서 대상 포인트마다 소스 지오메트리가 정상적으로 복사되어 표시되는지 확인합니다."
+  ],
+  "prevent": [
+    "Copy to Points 노드를 사용할 때 소스 입력(첫 번째)과 타겟 입력(두 번째)의 연결 순서를 항상 확인합니다.",
+    "Packed Primitives를 다룰 때는 소스 데이터가 올바르게 패킹 상태를 유지하는지 Geometry Spreadsheet에서 속성을 확인합니다."
+  ],
+  "keywords": [
+    "Houdini Copy to points 오류",
+    "Source geometry has no packed primitives",
+    "Houdini 카피투포인트 소스",
+    "Packed Primitives 에러 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-06T05:23:49+00:00"
+}

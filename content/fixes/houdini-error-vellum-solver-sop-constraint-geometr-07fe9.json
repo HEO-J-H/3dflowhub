@@ -1,0 +1,38 @@
+{
+  "id": "houdini-error-vellum-solver-sop-constraint-geometr-07fe9",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Vellum solver sop: Constraint geometry has missing point attributes",
+  "title": "Error: Vellum solver sop: Constraint geometry has missing point attributes 오류 해결",
+  "summary": "Error: Vellum solver sop: Constraint geometry has missing point attributes 오류는 Houdini에서 Vellum 시뮬레이션에 필요한 필수 포인트 어트리뷰트(rest_length 등)가 제약 조건 지오메트리에서 누락되었을 때 발생합니다.",
+  "causes": [
+    "Vellum Constraint 노드(예: Vellum Constraint Cloth, Vellum Constraint Hair 등)를 거치지 않고 직접 지오메트리를 생성하거나 병합하여 필수 어트리뷰트가 유실된 경우",
+    "Attrib Wrangle 이나 Attribute Delete 노드에서 시뮬레이션에 필요한 필수 포인트 어트리뷰트를 실수로 삭제한 경우",
+    "서로 다른 Topology의 지오메트리를 병합하는 과정에서 제약 조건의 포인트 번호와 일치하지 않게 된 경우"
+  ],
+  "steps": [
+    "Network View에서 Vellum Solver 노드 직전의 제약 조건 입력(두 번째 혹은 세 번째 인풋) 단으로 이동합니다.",
+    "Geometry Spreadsheet을 열어 포인트 어트리뷰트 탭(Point Attributes)에서 rest_length, primnum 등의 필수 Vellum 어트리뷰트가 존재하는지 확인합니다.",
+    "누락된 경우, Vellum Constraint 노드(예: Vellum Constraint Cloth)를 다시 연결하여 올바른 제약 조건 어트리뷰트를 재생성합니다.",
+    "Attrib Delete 노드나 Wrangle 노드에서 rest_ 등 Vellum 관련 어트리뷰트를 실수로 지우지 않았는지 확인하고 해당 노드를 수정하거나 제거합니다.",
+    "Attribute Wrangle 노드를 사용하는 경우 point(@rest_length = ...); 형태로 필요한 어트리뷰트를 직접 할당합니다."
+  ],
+  "check": [
+    "Geometry Spreadsheet에서 Vellum 시뮬레이션에 필요한 포인트 어트리뷰트들이 빠짐없이 표시되는지 확인합니다.",
+    "Vellum Solver 노드를 시뮬레이션했을 때 더 이상 해당 에러 메시지가 출력되지 않고 정상적으로 연산이 진행되는지 확인합니다."
+  ],
+  "prevent": [
+    "Vellum 제약 조건 지오메트리를 직접 가공할 때는 Vellum Constraint 노드가 생성하는 필수 어트리뷰트를 임의로 삭제하지 않습니다.",
+    "Attribute Delete 노드 사용 시 와일드카드(*)로 모든 어트리뷰트를 지우지 않도록 주의합니다."
+  ],
+  "keywords": [
+    "Vellum solver missing point attributes",
+    "Houdini 벨룸 에러",
+    "Constraint geometry missing point attributes",
+    "Vellum constraint error Houdini",
+    "벨룸 제약조건 어트리뷰트 누락"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-06T05:23:47+00:00"
+}

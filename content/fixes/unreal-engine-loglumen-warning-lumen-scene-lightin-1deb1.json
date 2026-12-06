@@ -1,0 +1,37 @@
+{
+  "id": "unreal-engine-loglumen-warning-lumen-scene-lightin-1deb1",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogLumen: Warning: Lumen Scene lighting capture failed because distance field is missing",
+  "title": "LogLumen: Warning: Lumen Scene lighting capture failed because distance field is",
+  "summary": "Unreal Engine에서 Lumen을 사용하는 동안 씬의 거표면(Distance Field) 데이터가 생성되지 않아 조명 캡처가 실패할 때 발생하는 경고 메시지입니다.",
+  "causes": [
+    "프로젝트 설정에서 Generate Mesh Distance Fields 옵션이 꺼져 있을 때",
+    "메시의 유효한 거표면(Distance Field) 데이터가 누락되었거나 계산되지 않았을 때",
+    "Lumen을 지원하지 않는 커스텀 메시나 특수 지오메트리를 사용할 때"
+  ],
+  "steps": [
+    "Project Settings → Rendering → Distance Fields 항목으로 이동합니다.",
+    "Generate Mesh Distance Fields 옵션을 체크하여 활성화합니다.",
+    "에디터를 재시작하여 프로젝트 전체의 거표면 데이터를 다시 빌드합니다.",
+    "거표면 데이터가 누락된 개별 Static Mesh의 상세 패널(Details)에서 Use Full Precision UVs나 Distance Field 관련 옵션을 확인합니다."
+  ],
+  "check": [
+    "Output Log에서 LogLumen 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport의 Show → Visualize → Mesh Distance Fields를 켜서 씬에 거표면이 올바르게 생성되었는지 확인합니다."
+  ],
+  "prevent": [
+    "신규 프로젝트 생성 시 기본값으로 Lumen을 사용하는 경우 거표면 생성 옵션을 항상 켜둡니다.",
+    "커스텀 Viewport 메시를 임포트할 때 거표면 빌드 설정이 누락되지 않도록 확인합니다."
+  ],
+  "keywords": [
+    "Lumen Distance Field missing",
+    "LogLumen Warning",
+    "Unreal Engine Lumen 경고",
+    "메시 디스턴스 필드 오류",
+    "Lumen 씬 조명 캡처 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-06T05:23:45+00:00"
+}
