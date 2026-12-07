@@ -35,3 +35,12 @@ def test_conference_date_must_be_quoted_from_page(tmp_path, monkeypatch):
         f.unlink()
     monkeypatch.setattr(core, "llm", lambda *a, **k: '{"start": "2999-05-01", "end": "2999-05-02", "quote": "made up dates"}')
     assert events.conferences() == []  # 본문에 없는 인용 → 버림
+
+
+def test_load_all_merges_wevity_change_tag(tmp_path, monkeypatch):
+    import events, core
+    monkeypatch.setattr(events, "DIR", tmp_path)
+    for i, t in enumerate(["AI 영상 공모전", "AI 영상 공모전 (내용변경)"]):
+        core._save_json(tmp_path / f"{i}.json", {"id": str(i), "title": t, "deadline": "2999-01-01", "seen_at": str(i)})
+    xs = events.load_all()
+    assert [x["title"] for x in xs] == ["AI 영상 공모전"]

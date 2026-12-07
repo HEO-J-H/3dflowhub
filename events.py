@@ -253,7 +253,9 @@ def load_all(include_past: bool = False) -> list[dict]:
     # 중복 제거: 제목이 같은 일정은 가장 최근에 본 것 하나만 (예전 링크 방식으로 저장된 파일도 정리)
     best: dict[str, dict] = {}
     for x in xs:
-        k = re.sub(r"\W+", "", x.get("title", "")).lower() or x.get("id", "")
+        # 위비티가 붙이는 (내용변경)·(기간연장) 같은 꼬리표는 같은 공모전으로 본다
+        x["title"] = re.sub(r"\s*\((내용\s*변경|기간\s*연장|연장|마감\s*임박|재공고|수정)\)", "", x.get("title", "")).strip()
+        k = re.sub(r"\W+", "", x["title"]).lower() or x.get("id", "")
         if k not in best or x.get("seen_at", "") > best[k].get("seen_at", ""):
             best[k] = x
     xs = list(best.values())
