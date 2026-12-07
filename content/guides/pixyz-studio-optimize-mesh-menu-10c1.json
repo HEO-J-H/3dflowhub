@@ -5,19 +5,19 @@
   "group": "최적화",
   "name": "Optimize Mesh menu",
   "title": "Optimize Mesh 메뉴 전체",
-  "summary": "Pixyz Studio의 Optimize Mesh 메뉴는 CAD 모델의 폴리곤 밀도를 줄이고 불필요한 면을 정리하여 실시간 엔진과 웹 환경에 최적화된 가벼운 메시로 변환하는 고급 최적화 도구 모음입니다.",
+  "summary": "Pixyz Studio의 Optimize Mesh 메뉴는 CAD 모델의 폴리곤 밀도를 줄이고 불필요한 면을 정리해 실시간 엔진 환경에 맞는 메시로 변환할 때 씁니다.",
   "when": [
     "복잡한 CAD 조립품을 게임 엔진이나 실시간 렌더링에 맞게 경량화할 때",
     "보이지 않는 내부 지오메트리나 구멍을 제거하여 렌더링 부하를 줄일 때",
-    "LOD(Level of Detail) 체인이나 프록시 메시를 자동 생성하여 성능을 높일 때"
+    "LOD 체인이나 프록시 메시를 자동 생성하여 성능을 높일 때"
   ],
   "steps": [
-    "Pixyz Studio를 실행하고 최적화할 CAD 모델을 불러옵니다.",
-    "왼쪽 Product Structure(Scene Tree) 패널에서 최적화할 파츠나 어셈블리를 선택합니다.",
-    "상단 메뉴 바에서 Optimize Mesh 메뉴를 클릭합니다.",
-    "원하는 최적화 알고리즘(예: Decimate To Target, Remove Holes 등)을 선택합니다.",
-    "열리는 대화 상자에서 세부 파라미터 값을 설정하고 Execute를 클릭합니다.",
-    "오른쪽 Inspector 패널에서 결과물의 폴리곤 수와 구조를 확인합니다."
+    "Pixyz Studio를 실행하고 최적화할 CAD 모델을 불러온다.",
+    "Product Structure 패널에서 최적화할 파츠나 어셈블리를 선택한다.",
+    "상단 메뉴에서 Optimize Mesh를 클릭한다.",
+    "원하는 최적화 기능을 선택한다.",
+    "대화 상자에서 파라미터 값을 설정하고 Execute를 누른다.",
+    "Inspector 패널에서 결과물의 폴리곤 수와 구조를 확인한다."
   ],
   "params": [
     {
@@ -51,7 +51,7 @@
       "steps": [
         "Product Structure 패널에서 고밀도 CAD 파츠 선택",
         "Optimize Mesh 메뉴에서 Decimate To Target 선택",
-        "목표 폴리곤 수(Polycount) 입력 후 Execute 실행"
+        "목표 폴리곤 수 입력 후 Execute 실행"
       ]
     },
     {
@@ -61,11 +61,20 @@
         "Optimize Mesh 메뉴에서 Remove Occluded Geometries 실행",
         "외부에서 보이지 않는 내부 파츠 및 폴리곤 자동 제거 확인"
       ]
+    },
+    {
+      "title": "단계별 LOD 생성",
+      "steps": [
+        "최적화 대상 3D 모델 선택",
+        "Optimize Mesh 메뉴에서 Generate LOD Chain 선택",
+        "거리별 디테일 단계 설정 후 실행"
+      ]
     }
   ],
   "mistakes": [
     "원본 CAD 품질 손상 → 데시메이션 전 Remove Holes나 Repair Mesh로 틈새를 먼저 메운 뒤 최적화 진행",
-    "지나친 폴리곤 감축으로 외곽선 깨짐 → Decimate To Target 사용 시 비율을 단계적으로 낮추며 시각적 품질 확인"
+    "지나친 폴리곤 감축으로 외곽선 깨짐 → Decimate To Target 사용 시 비율을 단계적으로 낮추며 시각적 품질 확인",
+    "내부 부품이 남는 문제 → Remove Occluded Geometries 실행 시 카메라 뷰 방향과 투명도 옵션 확인"
   ],
   "related": [
     "Decimate To Target",
@@ -101,5 +110,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": ""
-  }
+  },
+  "improved_at": "2026-12-07T21:14:43.520718+00:00",
+  "improve_note": "단계 구성을 간결한 평서문으로 다듬고, 실무 예시 3가지를 채웠으며, 검색용 요약문을 Playbook 기준에 맞게 작성함."
 }
