@@ -1,0 +1,76 @@
+{
+  "id": "automatic-skin-weight-binding",
+  "title": "자동 스킨 웨이트 바인딩 및 보정",
+  "task": "Binding character meshes to skeletons using voxelized heat diffusion or geodesic voxel binding algorithms and smoothing deformation areas.",
+  "summary": "복셀 기반 열 확산이나 지오데식 복셀 바인딩 알고리즘으로 캐릭터 메시를 스켈레톤에 연결하고 변형 영역을 부드럽게 다듬는 작업입니다. 툴마다 알고리즘 이름과 웨이트 계산 방식에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Armature / Weight Paint 모드",
+      "how": "오브젝트를 스켈레톤과 함께 선택하고 Ctrl+P → With Automatic Weights로 바인딩한 뒤 Weight Paint 모드에서 브러시로 조절합니다.",
+      "strength": "직관적인 브러시 조작과 빠른 복셀 기반 본 히트 웨이트 계산",
+      "limit": "복잡한 토폴로지나 겹친 면이 있으면 본 히트 계산 오류가 쉽게 발생함"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Modifier List → Skin / Edit Envelopes",
+      "how": "메시에 Skin 모디파이어를 추가하고 본을 등록한 뒤 Envelope 볼륨과 Weight Table로 정점 영향력을 조정합니다.",
+      "strength": "정밀한 엔벨로프 볼륨 제어와 강력한 Weight Table 수치 편집",
+      "limit": "초기 바인딩에서 자동 웨이트가 거칠게 들어와 수동 수정이 많이 필요함"
+    },
+    {
+      "tool": "Maya",
+      "where": "Rigging 메뉴 세트 → Skin → Bind Skin (Voxel Binding 옵션 지원)",
+      "how": "메시와 스켈레톤을 다중 선택하고 Bind Skin 옵션에서 Voxel 또는 Geodesic Voxel 알고리즘을 골라 바인딩한 뒤 Component Editor로 수정합니다.",
+      "strength": "복잡한 메쉬 구조에서도 안정적인 지오데식 복셀 및 Voxel 바인딩 제공",
+      "limit": "옵션 설정에 따라 연산 시간이 길어질 수 있음"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Voxel Bind 노드 또는 Capture Packed Primitives / Bone Deform 노드",
+      "how": "Voxel Bind 노드를 이용해 스켈레톤 볼륨을 기반으로 웨이트를 자동 계산하고 Point VOP이나 Attribute VOP으로 정밀 가공합니다.",
+      "strength": "절차적(Procedural) 웨이트 생성과 대규모 캐릭터 자동 처리",
+      "limit": "노드 기반 작업 방식이라 전통적인 수동 페인팅 작업은 직관성이 떨어짐"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Skeletal Mesh Editor → Details 패널 / Control Rig",
+      "how": "임포트된 스켈레탈 메시의 기본 웨이트를 확인하고 인게임 에디터 내에서 소스 웨이트 수정이나 Control Rig를 통한 포즈 테스트를 진행합니다.",
+      "strength": "게임 엔진 내에서 직접 변형 상태를 확인하고 실시간 테스트 가능",
+      "limit": "세부적인 웨이트 페인팅 기능은 외부 DCC보다 제한적임"
+    }
+  ],
+  "pick": [
+    {
+      "case": "토폴로지가 복잡하거나 파츠가 분리된 고밀도 캐릭터 바인딩",
+      "tool": "Maya",
+      "why": "지오데식 복셀 바인딩 알고리즘이 겹친 메시나 분리된 파츠 사이의 웨이트를 안정적으로 계산합니다."
+    },
+    {
+      "case": "빠른 프로토타이핑과 가벼운 인디 게임 캐릭터 리깅",
+      "tool": "Blender",
+      "why": "자동 웨이트와 페인트 브러시 전환이 빨라 짧은 시간에 기본 형태를 완성할 수 있습니다."
+    },
+    {
+      "case": "대규모 군중 캐릭터나 절차적 파이프라인 구축",
+      "tool": "Houdini",
+      "why": "Voxel Bind 노드를 통해 수백 개의 캐릭터에 일괄적으로 일관된 웨이트를 자동 적용할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "FBX로 내보내기 할 때 스켈레톤과 메시의 축(Axis) 방향과 유닛 스케일(Scale)을 통일하여 왜곡을 방지합니다.",
+    "조인트와 메시의 네이밍 규칙(Left/Right 접두사 등)을 일치시켜 타 툴 임포트 시 웨이트 유실을 막습니다.",
+    "스킨 바인딩 전 모든 오브젝트의 Scale을 Apply(Blender의 경우 Ctrl+A → All Transforms)하여 웨이트 계산 오류를 예방합니다."
+  ],
+  "apply": [
+    "블렌더에서 자동 웨이트로 1차 바인딩을 끝낸 뒤 웨이트 페인트로 관절 꺾임 부위를 다듬습니다.",
+    "마야의 지오데식 복셀 바인딩으로 복잡한 갑옷과 의상 메시의 초기 웨이트를 깔끔하게 잡습니다.",
+    "후디니의 절차적 Voxel Bind를 활용해 게임용 군중 캐릭터들의 스킨 웨이트를 자동으로 생성합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': 'Error: Bone heat weighting: failed to find solution for one or more bones (Blender)', 'fix': '메시에 겹친 면(Self-intersection)이나 중복 정점이 있는지 확인하고 Clean Up 또는 Mesh Merge를 실행한 뒤 다시 시도합니다.'}",
+    "{'mistake': '관절을 꺾을 때 메시가 찢어지거나 울퉁불퉁하게 무너짐', 'fix': '자동 웨이트 결과의 영향력 합이 1이 맞는지 확인하고, 웨이트 노멀라이즈(Normalize) 옵션을 켠 후 인접 본의 웨이트를 부드럽게 블렌딩합니다.'}",
+    "{'mistake': '# Error: Found multiple skeletons bound to the same mesh (Maya)', 'fix': '메시에 중복 바인딩된 불필요한 스킨 노드를 Unbind 한 뒤 하나의 스켈레톤 체인만 남기고 다시 Bind 합니다.'}"
+  ],
+  "at": "2026-12-07T05:48:13+00:00"
+}
