@@ -936,6 +936,14 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 
 .about-me{padding:20px 22px;border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--clay);border-left:6px solid var(--accent)}
 .about-me p{margin:0 0 12px;line-height:1.75;font-size:16.5px}.about-sign{margin:4px 0 0!important;color:var(--muted);font-weight:700}
+
+/* 독학 로드맵 (2026-12-07) */
+.rm-weeks{list-style:none;margin:18px 0;padding:0;display:grid;gap:16px}
+.rm-week{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2)}
+.rm-week h2{margin:4px 0 4px;font-size:19px}.rm-week p{margin:0 0 8px;color:var(--muted)}
+.rm-week ol{margin:0;padding-left:20px}.rm-week li{margin:6px 0}
+.rm-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--tool);color:#fff!important;font-weight:700}
+kbd{font:700 13px/1 var(--mono);padding:5px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line)}
 """
 CSS_VER = __import__("hashlib").md5(CSS.encode()).hexdigest()[:8]  # 스타일이 바뀌면 주소가 바뀌어 예전 캐시를 안 씀
 
@@ -1607,6 +1615,13 @@ def tool_hub(tool: str, root: str) -> str:
     """도구별 홈 (기초 가이드 도구 목록 첫 쪽 위): 따라 만들기 · 오류 해결 · 최신 소식 · 카페를 한곳에 — 한 도구만 쓰는 사람이
     여기저기 찾지 않게 (2026-12-06 방향 제시 2번). 도구 색 띠."""
     cols = []
+    try:
+        import roadmaps
+        if any(x.get("tool") == tool for x in roadmaps.load_all()):
+            rid = next(x["id"] for x in roadmaps.load_all() if x.get("tool") == tool)
+            cols.append(f'<div><h3>처음이라면</h3><p><a class="rm-cta" href="{root}learn/roadmap/{e(rid)}/">{e(tool)} 독학 로드맵 — 4주 순서 →</a></p></div>')
+    except Exception:  # noqa: BLE001
+        pass
     try:
         import projects
         pj = [x for x in projects.load_all() if x.get("tool") == tool][:3]
@@ -2290,6 +2305,47 @@ def build_radar() -> int:
     return len(xs)
 
 
+def build_roadmaps() -> int:
+    """도구별 독학 로드맵 (/learn/roadmap/<도구>/) — '3ds Max 독학', '블렌더 기초 순서' 같은 큰 검색어의 입구 (2026-12-07)."""
+    import guides as _g
+    import roadmaps as _r
+    import projects as _p
+    by = {g["id"]: g for g in _g.load_all()}
+    pjs = {x["id"]: x for x in _p.load_all()}
+    items = _r.load_all()
+    for x in items:
+        d = OUT / "learn" / "roadmap" / x["id"]
+        d.mkdir(parents=True, exist_ok=True)
+        root = "../../../"
+        weeks = ""
+        for i, w in enumerate(x["weeks"], 1):
+            rows = "".join(f'<li><a href="{root}{learn_url(by[gid])}">{e(by[gid]["title"])}</a></li>' for gid in w["guide_ids"] if gid in by)
+            weeks += (f'<li class="rm-week"><span class="pj-n">{i}</span><div><h2>{e(w["title"])}</h2><p>{e(w["goal"])}</p><ol>{rows}</ol></div></li>')
+        proj = "".join(f'<li><a href="{root}projects/{e(pid)}/">{e(pjs[pid]["title"])}</a> — {e(pjs[pid]["goal"])}</li>' for pid in x.get("projects") or [] if pid in pjs)
+        sc = _r.SHORTCUTS.get(x["tool"]) or []
+        sc_html = ('<h2>꼭 알아야 할 단축키</h2><div class="tblwrap"><table class="params"><thead><tr><th>단축키</th><th>하는 일</th></tr></thead><tbody>'
+                   + "".join(f'<tr><th scope="row"><kbd>{e(k)}</kbd></th><td>{e(v)}</td></tr>' for k, v in sc) + "</tbody></table></div>") if sc else ""
+        faq = "".join(f"<details><summary>{e(f['q'])}</summary><p>{e(f['a'])}</p></details>" for f in x.get("faq") or [])
+        ld = [{"@context": "https://schema.org", "@type": "Course", "name": f"{x['tool']} 독학 로드맵 (4주)", "description": x["intro"],
+               "inLanguage": "ko", "provider": {"@type": "Organization", "name": SITE_TITLE, "url": BASE_URL + "/"}}]
+        if x.get("faq"):
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in x["faq"]]})
+        body = (f'<article class="doc guide kind-roadmap"{tool_attr(x["tool"])}><p class="crumb"><a href="{root}learn/">기초 가이드</a> › '
+                f'<a href="{root}{learn_tool_url(x["tool"])}">{e(x["tool"])}</a> › 독학 로드맵</p>'
+                f'<h1>{e(x["tool"])} 독학 로드맵 — 4주 기초 순서</h1><p class="lead">{e(x["intro"])}</p>'
+                f'<ol class="rm-weeks">{weeks}</ol>'
+                + (f'<h2>배운 걸로 만들어 보기</h2><ul>{proj}</ul>' if proj else "") + sc_html
+                + (f'<h2>자주 묻는 질문</h2>{faq}' if faq else "") + feedback_html()
+                + f'<p class="crumb"><a href="{root}{learn_tool_url(x["tool"])}">← {e(x["tool"])} 기초 가이드 전체</a></p></article>')
+        (d / "index.html").write_text(page(
+            f"{x['tool']} 독학 로드맵 — 4주 기초 순서·단축키 - {SITE_TITLE}", body, root,
+            desc=f"{x['tool']} 독학 순서: 4주 동안 무엇을 배울지 주차별로. {x['intro'][:90]}",
+            canonical=f"{BASE_URL}/learn/roadmap/{x['id']}/",
+            extra_head="".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in ld)), encoding="utf-8")
+    return len(items)
+
+
 def build_projects() -> int:
     """따라 만들기 (/projects/) — 가이드 4~6개를 엮어 결과물 하나. 단계마다 그 가이드로 바로 감 (2026-12-06)."""
     import guides as _g
@@ -2700,6 +2756,7 @@ def build() -> dict:
     ref_fixes, ref_changes = build_refs()  # 오류 해결·버전별 바뀐 점
     build_compare()  # 주제별 툴 비교
     build_projects()  # 따라 만들기
+    build_roadmaps()  # 도구별 독학 로드맵
     build_events()  # 공모전·게임 잼
     build_radar()  # AI 3D 레이더
     write_llms_txt(learn_guides)  # AI 검색용 안내

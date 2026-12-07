@@ -1056,6 +1056,16 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
             log.warning("가이드 보강 실패: %s", e)
         strategy["improve_at"] = _now()
         core._save_json(core.STRATEGY_PATH, strategy)
+    if force or _due(strategy, "roadmaps_at", 20 * 3600):  # 도구별 독학 로드맵: 없는 도구부터 하루 1개 (AI 1회)
+        try:
+            import roadmaps
+            made = roadmaps.write(1)
+            if made:
+                strategy["history"] = (strategy.get("history", []) + [{"at": _now(), "roadmaps": made}])[-30:]
+        except Exception as e:
+            log.warning("독학 로드맵 생성 실패: %s", e)
+        strategy["roadmaps_at"] = _now()
+        core._save_json(core.STRATEGY_PATH, strategy)
     if force or _due(strategy, "projects_at", 12 * 3600):  # 따라 만들기: 가이드를 엮은 코스 하루 1개 (AI 1회, 2026-12-06)
         try:
             import projects

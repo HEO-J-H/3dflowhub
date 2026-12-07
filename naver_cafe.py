@@ -72,6 +72,13 @@ def draft_for(g: dict) -> dict:
     vid = (g.get("videos") or [None])[0]
     body.append(f'<p>옵션 전체 설명·응용 예제{"·영상" if vid else ""}·자주 하는 실수는 여기 정리해 두었어요.<br>'
                 f'<a href="{url}">{html.escape(head)} 가이드 전체 보기</a></p>')
+    try:  # 처음 배우는 사람을 위한 로드맵으로 — 카페(네이버 검색) → 사이트 입구 (2026-12-07)
+        import roadmaps
+        rm = next((x for x in roadmaps.load_all() if x.get("tool") == g["tool"]), None)
+        if rm:
+            body.append(f'<p>{html.escape(g["tool"])}를 처음부터 배운다면: <a href="{SITE}/learn/roadmap/{rm["id"]}/?utm_source=naver_cafe">{html.escape(g["tool"])} 독학 로드맵 (4주 순서)</a></p>')
+    except Exception:  # noqa: BLE001
+        pass
     body.append(f"<p>여러분은 {html.escape(head)} 어떤 작업에 주로 쓰세요? 막혔던 경험이나 나만의 팁을 댓글로 나눠 주세요 🙂</p>")
     body.append("<p style=\"color:#888\">3dflowhub — 3D 툴 기초부터 최신 소식까지 한국어로 정리하는 곳 (https://3dflowhub.kr)</p>")
     return {"id": g["id"], "subject": subject[:100], "content": "".join(body), "url": url}
