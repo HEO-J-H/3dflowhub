@@ -5,17 +5,18 @@
   "group": "렌더링",
   "name": "Cycles samples and denoising",
   "title": "Cycles 샘플·디노이즈",
-  "summary": "Cycles 렌더링 시 이미지 품질을 결정하는 샘플 수와 노이즈를 제거하는 Denoising 기능을 설정합니다.",
+  "summary": "Blender Cycles 렌더링에서 샘플 수와 Denoising 기능을 설정해 노이즈를 줄이고 작업 시간을 최적화합니다. 저샘플 렌더링 결과물을 개선하거나 Viewport 실시간 피드백이 필요할 때 사용합니다.",
   "when": [
-    "노이즈가 많이 보이는 저샘플 렌더링 결과를 개선하고 싶을 때",
-    "렌더 타임을 최소화하면서도 깔끔한 결과물을 얻고 싶을 때",
-    "뷰포트 실시간 렌더링에서도 빠른 피드백이 필요할 때"
+    "노이즈가 많이 발생하는 저샘플 Cycles 렌더링 결과물을 깔끔하게 개선하고 싶을 때",
+    "렌더 타임을 최소화하면서도 완성도 높은 이미지를 얻고 싶을 때",
+    "Viewport 실시간 렌더링에서 빠르게 결과물을 확인하고 싶을 때"
   ],
   "steps": [
-    "Properties → Render Properties (카메라 아이콘) → Sampling 패널에서 Render → Samples 값을 원하는 수치(예: 128)로 설정",
-    "Properties → Render Properties → Sampling 패널에서 Viewport → Samples 값을 낮게(예: 32) 설정",
-    "Properties → Render Properties → Denoising 섹션에서 'Render' 체크 후 'OptiX' 또는 'OpenImageDenoise' 선택",
-    "Viewport 상단 Shading 메뉴 → Rendered 모드 → 'Denoising' 체크 (옵션이 보이면)"
+    "Properties 패널 → Render Properties → Sampling 패널에서 Render → Samples 값을 지정한다",
+    "Sampling 패널에서 Viewport → Samples 값을 지정해 실시간 Viewport 노이즈를 제어한다",
+    "Render Properties → Denoising 항목을 켠 뒤 Render와 Viewport에서 각각 디노이저를 선택한다",
+    "Denoising Device에서 OptiX 또는 OpenImageDenoise를 지정한다",
+    "Viewport 상단 Shading 메뉴에서 Denoising 옵션을 켠다"
   ],
   "params": [
     {
@@ -45,27 +46,32 @@
   ],
   "examples": [
     {
-      "title": "간단한 조명 테스트 씬",
+      "title": "빠른 조명 테스트 렌더링",
       "steps": [
-        "Render Samples를 64로 설정",
-        "Denoising을 OptiX로 활성화",
-        "클램프 값을 0으로 두고 렌더",
-        "노이즈가 거의 없는 깨끗한 결과 확인"
+        "Render Samples 값을 낮게 설정한다",
+        "OptiX 디노이저를 켠다",
+        "렌더 시간을 줄이면서 거친 노이즈를 제거한다"
       ]
     },
     {
-      "title": "뷰포트에서 빠른 머티리얼 확인",
+      "title": "Viewport 실시간 작업",
       "steps": [
-        "Viewport Samples를 16으로 낮게 설정",
-        "Denoising을 OpenImageDenoise 활성화",
-        "렌더드 뷰에서 머티리얼 색상과 반사 확인"
+        "Viewport Samples 값을 16에서 32 사이로 지정한다",
+        "OpenImageDenoise를 활성화해 즉각적인 피드백을 얻는다"
+      ]
+    },
+    {
+      "title": "최종 고품질 출력",
+      "steps": [
+        "Render Samples 값을 높여 세부 디테일을 확보한다",
+        "디노이저를 활성화해 미세한 잡음을 정리한다"
       ]
     }
   ],
   "mistakes": [
-    "샘플 수를 너무 낮게 설정 → 노이즈가 남아있음 → Render Samples를 2~3배 올리기",
-    "Denoising을 GPU가 아닌 CPU로 강제 → 속도 저하 → 'Denoising Device'를 OptiX 또는 CUDA로 변경",
-    "Clamp 값을 과도하게 낮게 설정 → 디테일 손실 → 기본값(0) 또는 필요 시만 조정"
+    "샘플 수가 너무 낮음 → 노이즈가 사라지지 않음 → Render Samples 값을 올린다",
+    "디노이즈 장치가 CPU로 고정됨 → 처리 속도 저하 → Denoising Device를 지원되는 GPU 기반 OptiX로 변경한다",
+    "Clamp 값을 과도하게 낮춤 → 디테일과 하이라이트 손실 → 기본값 0을 유지하거나 필요한 경우에만 조절한다"
   ],
   "related": [
     "Light Paths",
@@ -95,5 +101,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 문서의 UI 경로와 설정 값을 정확하게 반영하여 실무자가 바로 따라 할 수 있도록 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-07T14:32:47.887882+00:00",
+  "improve_note": "메뉴 경로를 정확한 블렌더 UI 구조에 맞추고, 검색 최적화 요건에 맞게 서머리와 본문을 자연스러운 한국어로 다듬음."
 }

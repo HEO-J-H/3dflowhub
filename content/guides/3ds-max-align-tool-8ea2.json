@@ -5,17 +5,18 @@
   "group": "메뉴·패널",
   "name": "Align tool",
   "title": "Align — 오브젝트 정렬",
-  "summary": "Align tool은 선택한 객체들을 기준 객체의 위치·회전·스케일에 맞춰 정렬해 줍니다.",
+  "summary": "Align 도구는 선택한 오브젝트의 위치·회전·스케일을 기준 객체에 맞춰 정렬합니다. 건축물에 문을 배치하거나 여러 Light의 높이를 맞출 때 사용합니다.",
   "when": [
-    "여러 개의 오브젝트를 같은 높이·위치에 배치하고 싶을 때",
-    "문·창 등 반복적인 요소를 정확히 맞출 때",
-    "카메라나 라이트를 특정 오브젝트와 동일한 축에 맞출 때"
+    "여러 개의 오브젝트를 동일한 위치나 높이에 배치할 때",
+    "문이나 창문 같은 요소를 건축 구조물에 정확히 맞출 때",
+    "라이트나 카메라를 특정 오브젝트의 축과 동일하게 정렬할 때"
   ],
   "steps": [
-    "Tools 메뉴 → Align... 선택 (Hotkey Alt+A)",
-    "정렬 기준이 될 오브젝트를 먼저 클릭하여 Reference 로 지정",
-    "다음에 정렬할 오브젝트들을 차례로 클릭 (또는 Shift 로 다중 선택)",
-    "Align 창에서 Align Position, Align Rotation, Align Scale 중 필요한 항목 체크 후 Apply 클릭"
+    "정렬할 오브젝트를 선택",
+    "Main Toolbar → Align 클릭 (또는 Hotkey Alt + A)",
+    "기준이 될 Reference 오브젝트를 클릭하여 지정",
+    "Align Selection 대화상자에서 Position, Orientation, Scale 중 필요한 축을 선택",
+    "옵션 설정 후 Apply 또는 OK 클릭"
   ],
   "params": [
     {
@@ -47,22 +48,32 @@
     {
       "title": "문틀에 문을 정확히 맞추기",
       "steps": [
-        "문틀을 먼저 선택 → Alt+A → Align Position X/Y/Z 체크 → Apply",
-        "문을 선택 후 동일 절차 실행 → 문이 문틀 중심에 정렬"
+        "문을 선택한 상태에서 Alt + A를 누르고 문틀 클릭",
+        "Align Selection 창에서 Position의 X, Y, Z 축을 체크",
+        "Apply를 눌러 문틀의 위치에 문을 맞춤"
       ]
     },
     {
-      "title": "같은 높이의 조명 배열",
+      "title": "여러 조명을 동일한 높이에 배치하기",
       "steps": [
-        "첫 번째 라이트를 Reference 로 지정 → Alt+A → Align Position Z 체크 → Apply",
-        "다른 라이트들을 선택 후 같은 절차 반복 → 모든 라이트가 동일 높이 유지"
+        "높이를 맞출 대상 라이트들을 선택",
+        "Alt + A를 누르고 기준이 되는 첫 번째 Light 클릭",
+        "Align Selection 창에서 Position Z축만 체크하고 Apply 클릭"
+      ]
+    },
+    {
+      "title": "오브젝트 회전 각도를 기준 객체와 일치시키기",
+      "steps": [
+        "회전할 오브젝트를 선택하고 Alt + A로 기준 객체 클릭",
+        "Align Selection 창에서 Orientation(회전) 항목 체크",
+        "축 방향을 확인하고 Apply를 눌러 회전값 적용"
       ]
     }
   ],
   "mistakes": [
-    "Reference 객체를 먼저 선택하지 않음 → 먼저 기준 오브젝트를 클릭하고 그 다음 정렬 대상 선택",
-    "Pivot 위치가 객체 중심이 아니어서 정렬이 어긋남 → Hierarchy > Affect Pivot Only 로 Pivot을 중앙으로 이동 후 Align 수행",
-    "다른 로컬 축을 가진 객체를 회전 정렬했을 때 방향이 뒤틀림 → Align 창에서 'World' 옵션을 사용하거나 객체의 로컬 축을 동일하게 맞춘 후 정렬"
+    "Reference 객체를 지정하지 않고 Align 창을 띄움 → 정렬 대상을 먼저 선택하고 Alt + A를 누른 뒤 기준 객체를 클릭한다.",
+    "Pivot 위치가 어긋나서 정렬 위치가 빗나감 → Hierarchy 탭의 Affect Pivot Only로 피벗 위치를 정렬 기준에 맞춘다.",
+    "스케일이나 회전 방향이 뒤틀림 → Align Selection 창에서 로컬 축과 월드 축 설정을 확인하고 필요한 축만 선택한다."
   ],
   "related": [
     "Snap",
@@ -90,5 +101,7 @@
     "Align",
     "Hotkey Alt"
   ],
-  "at": "2026-11-02T03:48:19.926699+00:00"
+  "at": "2026-11-02T03:48:19.926699+00:00",
+  "improved_at": "2026-12-07T14:33:15.584133+00:00",
+  "improve_note": "Align 도구의 실제 UI 명칭과 순서에 맞게 절차를 수정하고, 예시 3개와 실수 해결법을 구체적인 작업 내용으로 보완함"
 }

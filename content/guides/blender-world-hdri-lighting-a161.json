@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "World HDRI lighting",
   "title": "HDRI 월드 조명",
-  "summary": "World HDRI lighting은 환경 텍스처를 사용해 씬 전체에 자연광과 배경을 제공하는 기능입니다.",
+  "summary": "World HDRI lighting은 환경 텍스처를 사용해 씬 전체에 자연스러운 빛과 배경을 제공하는 Blender 기능이다. 실외 자연광을 구현하거나 사실적인 반사 효과를 빠르게 얻으려 할 때 쓴다.",
   "when": [
-    "실제 조명과 반사 효과가 필요한 실내·실외 씬",
-    "렌더링에 배경 이미지가 필요할 때",
-    "리얼리즘을 높이기 위해 전역 조명을 간단히 적용하고 싶을 때"
+    "실제 환경과 자연스러운 반사 효과가 필요한 실내외 씬",
+    "렌더링 배경에 360도 파노라마 이미지를 표시할 때",
+    "복잡한 조명 설치 없이 전역 조명을 구현하고 싶을 때"
   ],
   "steps": [
-    "Properties → World 탭 클릭",
-    "Color 옆 점 아이콘 → Environment Texture 선택",
-    "Open 버튼을 눌러 HDRI 파일을 불러오기",
-    "Viewport Shading을 Rendered 모드로 전환 (Z, 8)",
-    "Strength 값을 조정해 조명 강도 맞추기"
+    "Properties 패널에서 World 탭 클릭",
+    "Surface 항목의 Color 옆 노란색 점 아이콘을 눌러 Environment Texture 선택",
+    "Open 버튼을 눌러 준비된 HDRI 이미지 파일 불러오기",
+    "Viewport Shading을 Rendered 모드로 전환해 조명 결과 확인",
+    "Strength 값을 조정해 씬 전체의 조명 밝기 맞추기"
   ],
   "params": [
     {
@@ -48,24 +48,33 @@
     {
       "title": "실외 풍경에 일몰 조명 적용",
       "steps": [
-        "HDRI 파일 'sunset.hdr' 로드",
-        "Strength 1.5 로 증가",
-        "Rotation 45° 로 회전"
+        "Environment Texture에 노을 HDRI 파일 불러오기",
+        "Strength 값을 1.5로 높여 태양광 밝기 강조",
+        "Rotation Z축 값을 돌려 그림자 방향 조절"
       ]
     },
     {
-      "title": "실내 스튜디오 배경 설정",
+      "title": "실내 Studio 제품 렌더링 설정",
       "steps": [
-        "HDRI 'studio.hdr' 로드",
-        "Strength 0.8 로 낮춤",
-        "Color에 약간의 파란색 곱하기"
+        "Studio 조명용 HDRI 텍스처 로드",
+        "Strength 값을 0.8로 낮춰 과도한 노출 방지",
+        "Background 노드의 Strength와 Color 미세 조정"
+      ]
+    },
+    {
+      "title": "반사광 전용으로 배경 숨기기",
+      "steps": [
+        "World Shader 노드에서 Background 노드를 Light Path 노드의 Is Camera Ray와 Mix Shader로 연결",
+        "Camera Ray가 아닐 때만 HDRI가 보이도록 설정",
+        "렌더링 배경을 단색이나 투명하게 유지하면서 반사광만 확보"
       ]
     }
   ],
   "mistakes": [
-    "HDRI가 회색으로 보임 → Strength 값을 올리거나 Viewport Shading을 Rendered 로 전환",
-    "배경이 보이지 않음 → World → Use Nodes 체크 후 Background 노드에 연결",
-    "렌더링 시 노이즈 증가 → Strength 대신 Exposure 조정 후 노이즈 감소"
+    "배경이 회색 단색으로 나옴 → Viewport Shading을 Rendered 모드로 전환",
+    "배경 이미지가 보이지 않음 → World 탭에서 Use Nodes가 켜져 있는지 확인",
+    "HDRI가 너무 어둡게 보임 → Strength 값을 올리거나 Exposure 조절",
+    "빛의 방향이 어색함 → Mapping 노드를 추가해 Rotation 조절"
   ],
   "related": [
     "Environment Texture",
@@ -92,5 +101,7 @@
     "Properties",
     "World"
   ],
-  "at": "2026-11-02T03:48:23.486507+00:00"
+  "at": "2026-11-02T03:48:23.486507+00:00",
+  "improved_at": "2026-12-07T14:33:21.915307+00:00",
+  "improve_note": "단축키 표현을 다듬고 실무에서 자주 쓰는 노드 설정과 오류 해결법을 보완함"
 }
