@@ -5,19 +5,19 @@
   "group": "UV·재질",
   "name": "Generate UV By Projection",
   "title": "투영으로 UV 만들기",
-  "summary": "Pixyz Studio의 Generate UV By Projection(Map UV On AABB)은 선택한 부품의 축 정렬 경계 상자(AABB)를 기반으로 텍스처 좌표(UV)를 빠르고 간편하게 생성하는 기능입니다.",
+  "summary": "Pixyz Studio의 Generate UV By Projection(Map UV On AABB)은 선택한 부품의 축 정렬 경계 상자 기반으로 텍스처 좌표를 생성할 때 쓰는 기능이다.",
   "when": [
-    "CAD 모델에 기본 텍스처나 라이트맵을 입히기 위해 빠르게 UV를 생성해야 할 때",
-    "복잡한 전개 과정 없이 기하학적 투영 방식으로 UV 좌표를 일괄 부여할 때",
-    "기존에 잘못 생성된 UV를 새로운 투영 방식으로 덮어씌워 정리할 채널을 준비할 때"
+    "CAD 모델에 기본 텍스처나 라이트맵을 입히기 위해 UV를 생성할 때",
+    "복잡한 전개 과정 없이 기하학적 투영 방식으로 좌표를 부여할 때",
+    "잘못 생성된 UV를 새로운 투영 방식으로 덮어씌울 때"
   ],
   "steps": [
-    "Pixyz Studio를 실행하고 CAD 모델이 포함된 3D 씬을 엽니다.",
-    "왼쪽 Product Structure 패널에서 UV를 생성할 대상 파츠나 메시를 선택합니다.",
-    "상단 메뉴 바에서 UVs 관련 메뉴를 엽니다.",
-    "Generate UV By Projection(Map UV On AABB) 옵션을 클릭하여 실행합니다.",
-    "대화 상자에서 3D Size, Channel, Use Local AABB 등의 파라미터를 설정하고 확인을 누릅니다.",
-    "오른쪽 Inspector 패널에서 생성된 UV 결과를 확인합니다."
+    "Pixyz Studio를 실행하고 CAD 모델이 포함된 씬을 연다.",
+    "Product Structure 패널에서 UV를 생성할 대상 파츠나 메시를 선택한다.",
+    "상단 메뉴에서 UVs 메뉴를 연다.",
+    "Generate UV By Projection을 클릭해 실행한다.",
+    "대화 상자에서 3D Size, Channel, Use Local AABB 파라미터를 설정한다.",
+    "오른쪽 Inspector 패널에서 생성된 UV 결과를 확인한다."
   ],
   "params": [
     {
@@ -45,24 +45,32 @@
     {
       "title": "기계 부품에 텍스처 맵핑용 UV 생성하기",
       "steps": [
-        "Product Structure에서 단일 기계 부품을 선택합니다.",
-        "UVs 메뉴에서 Generate UV By Projection을 실행합니다.",
-        "Use Local AABB를 활성화하여 부품 형태에 맞게 투영을 최적화합니다.",
-        "Inspector 패널에서 UV가 올바르게 입혀졌는지 확인합니다."
+        "Product Structure에서 단일 기계 부품을 선택한다.",
+        "UVs 메뉴에서 Generate UV By Projection을 실행한다.",
+        "Use Local AABB를 켜서 부품 형태에 맞게 투영을 맞춘다."
       ]
     },
     {
-      "title": "기존 UV를 덮어쓰고 새 채널에 투영하기",
+      "title": "기존 UV를 새 채널에 덮어쓰기",
       "steps": [
-        "수정이 필요한 파츠를 Product Structure에서 선택합니다.",
-        "Generate UV By Projection 창을 엽니다.",
-        "Channel 값을 변경하고 Override Existing UVs를 켜서 기존 데이터를 교체합니다."
+        "수정이 필요한 파츠를 Product Structure에서 선택한다.",
+        "Generate UV By Projection 창을 연다.",
+        "Channel 값을 바꾸고 Override Existing UVs를 켜서 데이터를 교체한다."
+      ]
+    },
+    {
+      "title": "여러 파츠 동시 투영 정렬",
+      "steps": [
+        "유사한 크기의 복수 파츠를 함께 선택한다.",
+        "투영 기능을 실행해 동일한 기준 상자로 UV를 일괄 생성한다.",
+        "Inspector 패널에서 채널 매핑 상태를 검토한다."
       ]
     }
   ],
   "mistakes": [
-    "잘못된 채널 선택으로 기존 라이트맵 UV가 지워짐 → Channel 번호를 확인하고 작업 전 백업 또는 다른 채널 지정",
-    "전체 씬 기준으로 박스가 잡혀 UV가 크게 늘어남 → Use Local AABB 옵션을 켜서 개별 부품 크기에 맞춤"
+    "잘못된 채널 선택으로 기존 라이트맵 UV가 지워짐 → Channel 번호를 확인하고 작업 전 다른 채널을 지정한다.",
+    "전체 씬 기준으로 박스가 잡혀 UV가 늘어남 → Use Local AABB 옵션을 켜서 개별 부품 크기에 맞춘다.",
+    "투영 크기가 맞지 않아 텍스처가 깨짐 → UV 3D Size 값을 모델 스케일에 맞게 조절한다."
   ],
   "related": [
     "UVs in Pixyz",
@@ -99,5 +107,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 파라미터와 기능을 정확히 반영하여 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-07T22:51:46.476139+00:00",
+  "improve_note": "요약문을 검색 최적화 기준에 맞추고 예시 항목을 3개로 확장했으며, 한국어 표현을 매끄럽게 다듬었습니다."
 }

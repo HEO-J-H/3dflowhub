@@ -5,18 +5,18 @@
   "group": "최적화",
   "name": "Face and vertex normals",
   "title": "면·Vertex 노멀 바로잡기",
-  "summary": "Pixyz Studio의 Face Normal과 Vertex Normal은 폴리곤 면의 방향과 Vertex 단위의 빛 반사(Shading)를 제어하여 시각적 품질을 결정하는 핵심 속성입니다.",
+  "summary": "Pixyz Studio의 Face Normal과 Vertex Normal 기능으로 메쉬 면 방향과 빛 반사를 정돈합니다. CAD 테셀레이션 후 음영이 깨지거나 노멀이 뒤집힐 때 씁니다.",
   "when": [
     "CAD 데이터를 테셀레이션(Tessellation)하여 생성된 메쉬의 빛 반사 오류를 수정할 때",
-    "로우 폴리곤 최적화나 데시메이션(Decimation) 후 깨진 표면 음영을 다듬을 때",
-    "임포트한 3D 모델의 법선(Normal) 방향이 뒤집혀 어둡게 보일 때"
+    "로우 폴리곤 최적화나 데시메이션 후 깨진 표면 음영을 다듬을 때",
+    "임포트한 3D 모델의 법선 방향이 뒤집혀 어둡게 보일 때"
   ],
   "steps": [
-    "왼쪽 Product Structure 패널에서 수정할 메쉬 파트를 선택합니다.",
+    "Product Structure 패널에서 수정할 메쉬 파트를 선택합니다.",
     "상단 메뉴 바에서 Mesh를 클릭합니다.",
-    "하위 메뉴에서 노멀 관련 기능(예: Repair Mesh 또는 Reverse Normals)을 선택합니다.",
-    "오른쪽 Inspector 패널에서 세부 속성을 확인하고 값을 조정합니다.",
-    "대화 상자에서 Execute를 눌러 실행하고 뷰포트에서 면의 방향과 음영을 확인합니다."
+    "하위 메뉴에서 Repair Mesh나 Reverse Normals를 고릅니다.",
+    "Inspector 패널에서 세부 속성을 설정합니다.",
+    "Execute를 눌러 실행한 뒤 Viewport에서 음영을 확인합니다."
   ],
   "params": [
     {
@@ -44,24 +44,32 @@
     {
       "title": "뒤집힌 면의 노멀 방향 통일하기",
       "steps": [
-        "Product Structure에서 어둡게 나오는 CAD 파트를 선택합니다.",
-        "메뉴 바에서 Mesh를 클릭하고 Reverse Normals 또는 Repair Mesh를 실행합니다.",
-        "Inspector 패널에서 결과를 확인합니다."
+        "Product Structure에서 어둡게 나오는 CAD 파트를 선택한다.",
+        "Mesh 메뉴에서 Reverse Normals를 실행한다.",
+        "Inspector 패널에서 노멀 방향을 확인한다."
       ]
     },
     {
       "title": "CAD 테셀레이션 후 음영 부드럽게 만들기",
       "steps": [
-        "CAD 데이터를 불러와 Tessellation을 수행합니다.",
-        "Mesh 메뉴에서 노멀 정렬 및 복구 기능을 실행합니다.",
-        "뷰포트에서 표면 음영이 매끄럽게 처리되었는지 확인합니다."
+        "CAD 데이터를 불러와 Tessellation을 수행한다.",
+        "Mesh 메뉴에서 Repair Mesh를 실행한다.",
+        "Viewport에서 표면 음영이 매끄럽게 처리되었는지 본다."
+      ]
+    },
+    {
+      "title": "데시메이션 후 깨진 노멀 정돈하기",
+      "steps": [
+        "폴리곤 최적화 작업을 거친 메쉬를 선택한다.",
+        "Mesh 하위 기능으로 노멀을 재정렬한다.",
+        " Inspector 패널에서 결과 값을 조정한다."
       ]
     }
   ],
   "mistakes": [
-    "노멀이 뒤집혀 검게 보이는 현상 → Reverse Normals를 실행하여 면의 방향을 바로잡습니다.",
-    "테셀레이션 후 표면이 각져 보이는 현상 → Mesh Repair 또는 적절한 노멀 스무딩 옵션을 적용합니다.",
-    "잘못된 파트 선택으로 인한 오류 → Product Structure 트리를 확인하여 올바른 메쉬가 선택되었는지 확인합니다."
+    "노멀이 뒤집혀 검게 보이는 현상 → Reverse Normals를 실행하여 면의 방향을 바로잡는다.",
+    "테셀레이션 후 표면이 각져 보이는 현상 → Mesh Repair를 적용한다.",
+    "잘못된 파트 선택으로 인한 오류 → Product Structure 트리를 확인하여 올바른 메쉬가 선택되었는지 본다."
   ],
   "related": [
     "Tessellation",
@@ -85,5 +93,7 @@
   "grounded": true,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-03T09:53:41.108105+00:00"
+  "at": "2026-11-03T09:53:41.108105+00:00",
+  "improved_at": "2026-12-07T22:51:41.338125+00:00",
+  "improve_note": "summary 글자 수를 맞추고 불필요한 번역투 표현을 다듬었으며, steps를 5단계로 조정하고 examples를 3개로 맞췄습니다."
 }
