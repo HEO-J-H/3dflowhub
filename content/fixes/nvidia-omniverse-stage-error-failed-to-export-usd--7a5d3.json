@@ -1,0 +1,38 @@
+{
+  "id": "nvidia-omniverse-stage-error-failed-to-export-usd--7a5d3",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Stage Error: Failed to export USD file because layer contains relative texture paths",
+  "title": "Stage Error: Failed to export USD file because layer contains relative texture p",
+  "summary": "NVIDIA Omniverse에서 USD 파일을 내보낼 때 텍스처 경로가 상대 경로(Relative Path)로 설정되어 있어 Export가 차단되는 오류입니다. 주로 프로젝트 폴더 구조 외부의 파일을 참조하거나 절대 경로 기준이 깨질 때 발생합니다.",
+  "causes": [
+    "프로젝트 폴더 외부에 있는 텍스처 파일을 상대 경로로 참조한 경우",
+    "다른 드라이브나 네트워크 경로의 텍스처를 불러와 USD 레이어에 포함된 경우",
+    "파일 이동 후 상대 경로 계산이 올바르게 갱신되지 않은 경우"
+  ],
+  "steps": [
+    "Stage 패널에서 문제가 되는 레이어나 프림(Prim)을 선택합니다.",
+    "Property 패널에서 텍스처 경로(Texture Path) 속성을 확인합니다.",
+    "상대 경로로 지정된 텍스처 경로를 절대 경로(Absolute Path)로 수정하거나 프로젝트 내부 경로로 이동합니다.",
+    "Omniverse Nucleus나 로컬 프로젝트 구조에 맞게 에셋을 다시 바인딩합니다.",
+    "File 메뉴에서 Export를 다시 실행합니다."
+  ],
+  "check": [
+    "Export 과정에서 경로 관련 오류 메시지가 더 이상 나타나지 않고 USD 파일이 정상적으로 저장되는지 확인합니다.",
+    "Viewport에서 텍스처가 깨지지 않고 올바르게 표시되는지 확인합니다."
+  ],
+  "prevent": [
+    "텍스처와 3D 에셋은 항상 프로젝트 루트 폴더 내부에 정리합니다.",
+    "USD 파일을 Export 전에 외부 참조 파일의 경로가 올바른지 점검합니다."
+  ],
+  "keywords": [
+    "Omniverse 텍스처 경로 오류",
+    "USD export 상대 경로",
+    "Failed to export USD file",
+    "relative texture paths",
+    "NVIDIA Omniverse 오류 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-07T02:37:01+00:00"
+}

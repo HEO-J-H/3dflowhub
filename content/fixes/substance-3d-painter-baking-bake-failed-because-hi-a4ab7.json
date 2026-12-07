@@ -1,0 +1,37 @@
+{
+  "id": "substance-3d-painter-baking-bake-failed-because-hi-a4ab7",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Painter: [Baking] Bake failed because high-poly mesh normal map format is incompatible",
+  "title": "Painter: [Baking] Bake failed because high-poly mesh normal map format is incomp",
+  "summary": "Substance 3D Painter에서 Baking을 실행할 때 하이 폴리곤 모델에 적용된 노멀맵 포맷이 호환되지 않아 계산이 멈추는 오류입니다.",
+  "causes": [
+    "하이 폴리곤 모델에 포함된 노멀맵이 Painter가 지원하지 않는 압축 방식이나 포맷으로 저장되어 있습니다.",
+    "OpenGL 방식과 DirectX 방식의 노멀맵 좌표계(Green 채널 방향)가 일치하지 않습니다.",
+    "하이 폴리곤 오브젝트에 잘못된 노멀 데이터나 비정상적인 텍스처 채널이 연결되어 있습니다."
+  ],
+  "steps": [
+    "3D DCC 툴이나 외부에서 가져온 하이 폴리곤 모델의 노멀맵 설정을 확인합니다.",
+    "하이 폴리곤 모델의 노멀맵을 표준 포맷(예: PNG 또는 TIFF, 8비트/16비트)으로 다시 저장합니다.",
+    "노멀맵의 DirectX와 OpenGL 좌표계 형식이 일치하는지 확인하고 필요시 반전합니다.",
+    "Substance 3D Painter의 Bake Mesh Maps 창을 다시 열고 하이 폴리곤 모델을 교체하거나 재임포트합니다."
+  ],
+  "check": [
+    "Bake Mesh Maps 창에서 오류 메시지가 사라지고 정상적으로 Baking 진행률 바가 움직이는지 확인합니다.",
+    "텍스처 Viewport에서 노멀맵과 곡률 맵이 깨짐 없이 정확하게 투영되었는지 확인합니다."
+  ],
+  "prevent": [
+    "하이 폴리곤 모델을 내보낼 때 노멀맵 포맷은 표준 방식을 유지합니다.",
+    "프로젝트를 시작할 때 로우 폴리곤과 하이 폴리곤의 노멀맵 좌표계 설정 방향을 통일합니다."
+  ],
+  "keywords": [
+    "Painter Baking 오류",
+    "high-poly mesh normal map format is incompatible",
+    "Substance Painter 노멀맵 호환성",
+    "하이 폴리곤 Baking 실패",
+    "Painter 텍스처 Bake 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-07T02:36:55+00:00"
+}
