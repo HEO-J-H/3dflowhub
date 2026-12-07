@@ -5,19 +5,18 @@
   "group": "렌더링",
   "name": "Environment and HDRI",
   "title": "HDRI 환경 조명",
-  "summary": "Environment and HDRI 기능을 사용하면 3차원 공간 전체에 고해상도 구면 이미지를 적용해 자연스러운 조명과 반사를 만들 수 있습니다. 실제 사진 같은 리얼한 라이팅의 핵심입니다.",
+  "summary": "Environment and HDRI 기능을 사용하면 3차원 공간 전체에 고해상도 구면 이미지를 적용해 자연스러운 조명과 반사를 만듭니다. 실내 Interior와 제품 디자인 렌더링에서 실제 사진 같은 라이팅을 구현할 때 씁니다.",
   "when": [
-    "실내 인테리어 렌더링에 창밖 자연광과 주변 환경 반사를 넣고 싶을 때",
-    "제품 디자인 렌더링 시 금속이나 유리 재질에 매끄러운 스튜디오 반사를 만들고 싶을 때",
+    "실내 Interior 렌더링에 창밖 자연광과 주변 환경 반사를 넣고 싶을 때",
+    "제품 디자인 렌더링 시 금속이나 유리 재질에 매끄러운 Studio 반사를 만들고 싶을 때",
     "야외 배경과 3D 오브젝트의 라이팅 및 색감을 일치시키고 싶을 때"
   ],
   "steps": [
-    "상단 메뉴바에서 Rendering → Environment (Hotkey 8)를 엽니다.",
-    "Environment and Effects 창에서 Environment 탭의 Background 항목에 있는 None 버튼을 클릭합니다.",
-    "Material/Map Browser에서 Bitmap을 선택한 뒤 준비된 HDRI 이미지를 불러옵니다.",
-    "Material Editor (Hotkey M)를 열고 Slate Material Editor 기준으로 맵 노드를 배치합니다.",
-    "Bitmap 노드 설정을 Environment로 변경하고 Mapping 타입을 Spherical Environment로 설정합니다.",
-    "Environment and Effects 창의 Environment Map 슬롯으로 방금 만든 Bitmap 노드를 Instance로 드래그 앤 드롭합니다."
+    "Rendering 메뉴에서 Environment (Hotkey 8)를 엽니다.",
+    "Environment and Effects 창에서 Environment Map 항목의 None 버튼을 클릭합니다.",
+    "Material/Map Browser에서 Bitmap을 선택하고 준비한 HDRI 이미지를 불러옵니다.",
+    "Bitmap 노드 설정에서 Mapping 방식을 Spherical Environment로 변경합니다.",
+    "Material Editor에서 방금 만든 맵 노드를 Environment and Effects 창의 Environment Map 슬롯으로 Instance 복사합니다."
   ],
   "params": [
     {
@@ -47,25 +46,34 @@
   ],
   "examples": [
     {
-      "title": "스튜디오 라이팅 제품 렌더링",
+      "title": "Studio 라이팅 제품 렌더링",
       "steps": [
-        "Rendering → Environment (8)를 엽니다.",
-        "그라데이션이나 스튜디오 조명이 담긴 HDRI를 Environment Map에 적용합니다.",
-        "V-Ray 또는 Arnold 렌더러 설정을 켜고 결과물을 확인합니다."
+        "Rendering 패널에서 Environment (8)를 엽니다.",
+        "Studio 조명이 담긴 HDRI를 Environment Map에 적용합니다.",
+        "렌더러를 켜고 결과물을 확인합니다."
       ]
     },
     {
       "title": "야외 풍경 반사 맞추기",
       "steps": [
         "야외 태양광이 포함된 HDRI를 배경에 불러옵니다.",
-        "Rotate 파라미터를 조절하여 HDRI의 태양 위치와 실제 3D 조명 위치를 맞춥니다.",
-        "반사 표면에 주변 건물이나 나무가 자연스럽게 맺히는지 확인합니다."
+        "Rotate 파라미터를 조절해 HDRI의 태양 위치와 실제 3D 조명 위치를 맞춥니다.",
+        "반사 표면에 주변 건물이나 나무가 맺히는지 확인합니다."
+      ]
+    },
+    {
+      "title": "실내 창밖 자연광 연출",
+      "steps": [
+        "창가 뷰에 어울리는 주간 실외 HDRI를 배치합니다.",
+        "Multiplier 값을 높여 실내로 들어오는 채광 양을 늘립니다.",
+        "바닥과 벽면에 떨어지는 간접광과 그림자를 확인합니다."
       ]
     }
   ],
   "mistakes": [
     "배경 이미지가 찌그러져 보임 → Mapping 타입을 Spherical Environment로 변경하지 않아서 발생합니다. 맵 설정에서 방식을 확인하세요.",
-    "반사가 너무 어둡거나 밝음 → Multiplier 값이 낮거나 높아서 발생합니다. Bitmap 또는 렌더러의 환경 라이트 밝기 값을 조절하세요."
+    "반사가 너무 어둡거나 밝음 → Multiplier 값이 낮거나 높아서 발생합니다. Bitmap 또는 렌더러의 환경 Light 밝기 값을 조절하세요.",
+    "HDRI 방향이 맞지 않음 → Rotate 파라미터가 0으로 설정되어 발생합니다. 좌표 회전 값을 조정해 광원 방향을 맞추세요."
   ],
   "related": [
     "Material Editor",
@@ -93,5 +101,7 @@
     "Environment",
     "Hotkey 8"
   ],
-  "at": "2026-11-02T00:47:54.682539+00:00"
+  "at": "2026-11-02T00:47:54.682539+00:00",
+  "improved_at": "2026-12-07T04:47:48.651825+00:00",
+  "improve_note": "summary 글자 수를 검색 최적화 기준에 맞추고, steps 경로 간소화, examples 3개 구성, 실수 사례 3개로 보완"
 }
