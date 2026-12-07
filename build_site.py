@@ -1849,12 +1849,13 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
         top = sorted({g["group"] for g in gs}, key=lambda x: -sum(1 for g in gs if g["group"] == x))[:3]
         return (f'<a class="lt-tile" href="{learn_tool_url(t)[len("learn/"):]}">{img}<span class="lt-b"><b>{e(t)}</b>'
                 f'<span class="n">{len(gs)}개</span><span class="lt-g">{" · ".join(e(x) for x in top)}</span></span></a>')
-    body = ('<div class="doc"><h1>기초 가이드</h1><p class="desc">모디파이어·메뉴·패널·노드 같은 기본 기능을 '
+    body = ('<div class="doc"><h1>3D 그래픽 툴 기초 가이드</h1><p class="desc">모디파이어·메뉴·패널·노드 같은 기본 기능을 '
             '<b>영상</b>과 <b>따라 하기 단계</b>로 정리했어요. 먼저 <b>쓰는 도구</b>를 고르세요. · <a href="../resources/">추천 자료 모음 →</a></p></div>'
             + (f'<div class="lt-grid">{"".join(tile(t, gs) for t, gs in tools.items())}</div>'
                if guides_ else "<p>준비 중입니다 — 매일 몇 개씩 추가됩니다.</p>"))
-    (root_dir / "index.html").write_text(page(f"기초 가이드 - {SITE_TITLE}", body, "../",
-                                              desc="3ds Max·Blender·Houdini·Unreal 기본 기능을 영상과 단계별 사용법으로"),
+    # 검색어 그대로 제목에: '3D 그래픽 툴 기초 가이드'로 찾는 사람이 이 페이지를 알아보게 (2026-12-07)
+    (root_dir / "index.html").write_text(page(f"3D 그래픽 툴 기초 가이드 — 3ds Max·Blender·Maya·Houdini·언리얼 {len(guides_):,}개 - {SITE_TITLE}", body, "../",
+                                              desc=f"3D 그래픽 툴 기초 가이드 {len(guides_):,}개. 3ds Max·Blender·Maya·Houdini·언리얼·ZBrush 기본 기능을 영상과 따라 하기 단계로 한국어 정리."),
                                          encoding="utf-8")
 
 
