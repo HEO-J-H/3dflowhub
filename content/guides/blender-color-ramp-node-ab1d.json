@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "Color Ramp node",
   "title": "Color Ramp — 값을 색으로",
-  "summary": "Color Ramp 노드는 입력된 Factor 값을 기반으로 색상을 구간별로 매핑해 색상 그라데이션을 만들 수 있는 노드입니다.",
+  "summary": "Color Ramp 노드는 입력된 Factor 값을 기반으로 색상을 구간별 매핑해 그라데이션을 만드는 기능입니다. 흑백 텍스처를 컬러로 바꾸거나 지형 높이별 색상을 지정할 때 씁니다.",
   "when": [
     "텍스처의 높이값을 색상으로 변환하고 싶을 때",
     "다양한 색상 변화를 단계별로 제어하고 싶을 때",
     "머티리얼에 맞춤형 색상 그라데이션을 적용하고 싶을 때"
   ],
   "steps": [
-    "Shader Editor에서 Shift+A → Converter → Color Ramp 선택",
-    "Factor 입력에 텍스처 좌표·Noise 등 0‑1 범위 노드를 연결",
-    "Color Ramp 패널에서 Color 스톱을 클릭·드래그해 색상과 위치 조정",
-    "Interpolation 옵션을 필요에 따라 Linear·Constant·Ease 등으로 설정",
-    "Color 출력(또는 Alpha 출력)을 Principled BSDF·Emission 등 원하는 쉐이더에 연결"
+    "Shader Editor에서 Shift+A → Converter → Color Ramp를 선택해 추가한다.",
+    "Factor 입력 소켓에 0-1 범위의 텍스처나 노드 출력을 연결한다.",
+    "Color Ramp 패널에서 색상 스톱을 추가하고 위치와 색을 조정한다.",
+    "Interpolation 방식을 Linear, Constant, Ease 중에서 고른다.",
+    "Color 출력을 Principled BSDF 등의 Base Color에 연결한다."
   ],
   "params": [
     {
@@ -40,24 +40,32 @@
     {
       "title": "지형 높이에 따라 색상 매핑",
       "steps": [
-        "Noise Texture → Color Ramp Factor에 연결",
-        "Color Ramp에 저지대·중지대·고지대 색 스톱 추가",
-        "Color 출력 → Principled BSDF Base Color에 연결"
+        "Noise Texture의 Fac 출력을 Color Ramp의 Factor에 연결한다.",
+        "Color Ramp 패널에서 저지대와 고지대에 맞게 색상 스톱을 배치한다.",
+        "Color 출력을 Principled BSDF의 Base Color에 연결한다."
       ]
     },
     {
-      "title": "헤어 색상 그라데이션",
+      "title": "흑백 Mask의 대비 높이기",
       "steps": [
-        "Hair Particle → Attribute 노드(‘color’) → Color Ramp Factor에 연결",
-        "Color Ramp에 밝은 색→어두운 색 스톱 배치",
-        "Color 출력 → Hair BSDF Color에 연결"
+        "Image Texture나 Noise Texture를 Color Ramp에 연결한다.",
+        "검은색과 흰색 스톱을 서로 가깝게 모아 경계를 선명하게 만든다.",
+        "Color 출력을 Roughness나 Bump 노드에 연결해 질감을 강조한다."
+      ]
+    },
+    {
+      "title": "Mask 영역 색상 입히기",
+      "steps": [
+        "Musgrave Texture 노드를 Color Ramp의 Factor에 연결한다.",
+        "스톱 두 개를 추가해 영역별로 서로 다른 두 가지 색상을 지정한다.",
+        "Color 출력을 Emission 소켓에 연결해 발광 효과를 준다."
       ]
     }
   ],
   "mistakes": [
-    "스톱이 너무 적어 색 변화가 거칠어짐 → 스톱을 추가하고 위치를 미세 조정",
-    "Interpolation을 Constant으로 남겨 부드러운 그라데이션이 안 됨 → Linear·Ease 등 부드러운 옵션으로 변경",
-    "Factor 입력이 0‑1 범위를 벗어남 → Map Range 노드로 정규화 후 연결"
+    "스톱이 너무 적어 색 변화가 거칠어짐 → 스톱을 추가하고 위치를 미세 조정한다.",
+    "Interpolation이 Constant로 설정되어 그라데이션이 끊김 → Linear나 Ease로 변경한다.",
+    "Factor 입력이 0-1 범위를 벗어남 → Map Range 노드로 값을 정규화한 뒤 연결한다."
   ],
   "related": [
     "MixRGB",
@@ -85,5 +93,7 @@
     "Converter",
     "Color Ramp"
   ],
-  "at": "2026-11-02T02:38:19.305377+00:00"
+  "at": "2026-11-02T02:38:19.305377+00:00",
+  "improved_at": "2026-12-07T11:09:54.709353+00:00",
+  "improve_note": "요약 분량과 문체를 다듬고, 실전 예시 3개를 구체적인 단계로 재구성했습니다."
 }

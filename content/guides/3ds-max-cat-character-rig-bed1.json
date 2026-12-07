@@ -5,19 +5,19 @@
   "group": "애니메이션",
   "name": "CAT character rig",
   "title": "CAT — 캐릭터 리그",
-  "summary": "CAT (Character Animation Toolkit)은 3ds Max에서 캐릭터를 위한 뼈대와 스킨을 빠르게 만들고 애니메이션을 적용할 수 있는 리깅 시스템입니다.",
+  "summary": "CAT (Character Animation Toolkit)은 3ds Max에서 캐릭터 뼈대를 생성하고 스키닝과 애니메이션을 적용하는 리깅 시스템입니다. 인간과 동물 등 복잡한 형태의 캐릭터를 직접 구성할 때 사용합니다.",
   "when": [
-    "다양한 형태의 인간·동물 캐릭터를 직접 리깅하고 싶을 때",
+    "인간이나 동물 형태의 캐릭터 뼈대를 직접 리깅할 때",
     "스키닝과 물리 시뮬레이션을 동시에 제어해야 할 때",
-    "기존 Biped 로는 복잡한 구조를 만들기 어려운 경우"
+    "기존 Biped로 구조를 만들기 어려운 캐릭터를 다룰 때"
   ],
   "steps": [
-    "Create 패널 → Geometry → CAT → CATObject 클릭",
-    "Modify 패널 → CATObject 선택 → Create CAT Root 버튼 클릭",
-    "Create CAT Bone 버튼을 눌러 필요한 뼈대(예: Spine, Arm, Leg) 추가",
-    "뼈대들을 원하는 위치에 배치하고, Connect 버튼으로 계층 연결",
-    "리깅할 메쉬 선택 → Modifier List에서 Skin 추가 → Add Bones 로 뼈대 지정",
-    "CAT Motion 패널에서 키프레임을 설정해 애니메이션 제작"
+    "Create 패널 → Systems → CATControl → CATParent 클릭",
+    "Viewport에 CAT 릭 드래그하여 생성",
+    "Modify 패널 → Setup Mode 활성화 후 뼈대 위치와 길이 조정",
+    "메쉬 선택 → Modifier List → Skin 추가",
+    "Skin 파라미터 → Add 노드 클릭 후 CAT 뼈대 선택",
+    "Motion 패널 → CATRig Mode에서 애니메이션 작업 진행"
   ],
   "params": [
     {
@@ -49,25 +49,35 @@
     {
       "title": "인간 캐릭터 팔 리깅",
       "steps": [
-        "CATObject 생성 → Create CAT Bone 로 UpperArm, LowerArm, Hand 추가",
-        "뼈대 위치를 팔 길이에 맞게 배치 후 Connect 로 계층 연결",
-        "메쉬에 Skin 적용 → UpperArm, LowerArm, Hand을 Influence 로 지정",
-        "CAT Motion에서 팔 휘두르기 키프레임 설정"
+        "CATParent 생성 후 Setup Mode에서 팔 뼈대 길이 조정",
+        "캐릭터 메쉬를 선택하고 Modifier List에서 Skin 추가",
+        "Add를 눌러 상완과 하완, 손 뼈대를 지정",
+        "Envelope를 조정해 팔꿈치 관절 가중치 정리"
       ]
     },
     {
       "title": "동물 꼬리 애니메이션",
       "steps": [
-        "CATObject 생성 → Create CAT Bone 로 TailRoot, TailMid, TailTip 추가",
-        "뼈대들을 꼬리 형태로 배치하고 Connect 로 연결",
-        "Skin에 꼬리 메쉬를 추가하고 세 뼈대 모두 Influence 지정",
-        "CAT Motion에서 TailMid와 TailTip에 회전 키프레임을 넣어 흔들림 구현"
+        "CAT 릭의 척추나 골반에서 꼬리 뼈대 추가",
+        "Setup Mode에서 꼬리 형태에 맞춰 뼈대 위치 정렬",
+        "꼬리 메쉬에 Skin Modifier를 적용하고 뼈대 등록",
+        "CATMotion 레이어에서 회전 Keyframe을 주어 흔들림 구현"
+      ]
+    },
+    {
+      "title": "사족보행 동물 리깅",
+      "steps": [
+        "Create 패널에서 Quadruped Preset 선택 후 생성",
+        "Setup Mode에서 앞다리와 뒷다리 관절 위치 일치시키기",
+        "몸체 메쉬와 뼈대를 Skin으로 연결",
+        "Footstep 모드로 전환하여 보행 애니메이션 생성"
       ]
     }
   ],
   "mistakes": [
-    "뼈대가 올바르게 연결되지 않음 → Connect 버튼 대신 Parent 로 연결하면 계층이 깨집니다. 다시 Connect 로 재연결하세요",
-    "Skin 가중치가 0%로 남음 → Add Bones 후 Skin 파라미터의 'Bone List'에 뼈대를 추가하고 'Weight Tool'으로 가중치를 할당합니다"
+    "뼈대가 움직이지 않음 → Setup Mode가 켜져 있는지 확인하고 애니메이션을 위해 릭 모드로 전환한다",
+    "메쉬가 뼈대를 따라오지 않음 → Skin Modifier의 Add Bones로 CAT 뼈대가 올바르게 추가되었는지 확인한다",
+    "관절 부근 메쉬가 찌그러짐 → Weight Tool을 열어 해당 Vertex의 가중치를 다시 할당한다"
   ],
   "related": [
     "Biped",
@@ -96,5 +106,7 @@
     "CAT",
     "CATObject"
   ],
-  "at": "2026-11-02T02:38:15.312076+00:00"
+  "at": "2026-11-02T02:38:15.312076+00:00",
+  "improved_at": "2026-12-07T11:09:51.966929+00:00",
+  "improve_note": "CAT 생성 경로를 Systems 카테고리에 맞게 수정하고 스텝과 예시를 3ds Max 실제 작업 흐름에 맞게 정돈함"
 }

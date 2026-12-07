@@ -5,20 +5,19 @@
   "group": "애니메이션",
   "name": "Motion paths (Trajectories)",
   "title": "궤적 보기(Trajectories)",
-  "summary": "Motion Paths( Trajectories )는 객체가 지정한 스플라인을 시간에 따라 따라 움직이게 하는 애니메이션 도구입니다.",
+  "summary": "3ds Max Trajectories와 Path Constraint 기능으로 객체가 스플라인 경로를 따라 움직이게 만드는 방법을 설명합니다. 카메라 이동이나 차량 주행 애니메이션을 제작할 때 유용합니다.",
   "when": [
     "카메라를 복잡한 트랙을 따라 이동시켜야 할 때",
-    "차량·캐릭터가 도로·리그를 따라 자연스럽게 움직이게 할 때",
-    "키프레임 없이 경로를 시각화해 물체의 이동 궤적을 확인하고 싶을 때"
+    "차량이나 캐릭터가 도로 리그를 따라 자연스럽게 움직이게 할 때",
+    "경로를 따라 물체의 이동 궤적을 확인하고 애니메이션을 설정할 때"
   ],
   "steps": [
-    "Create → Shapes → Line (또는 원하는 스플라인) 로 경로를 만든다.",
-    "움직일 객체를 선택한다.",
-    "Animation 메뉴 → Constraints → Path Constraint 를 선택한다.",
-    "팝업된 Path Constraint 파라미터 창에서 ‘Pick Path’ 버튼을 눌러 만든 스플라인을 클릭한다.",
-    "Percent 값을 0~100 으로 조정해 객체가 경로를 따라 이동하도록 한다.",
-    "Follow, Bank 옵션을 켜서 객체가 경로 방향을 바라보게 한다.",
-    "필요하면 Up Node 로 회전 축을 지정하고, Twist 로 회전량을 미세 조정한다."
+    "Create 패널 → Shapes → Line으로 이동 경로가 될 스플라인을 만든다.",
+    "경로를 따라 움직일 객체를 선택한다.",
+    "Animation 메뉴 → Constraints → Path Constraint를 선택한다.",
+    "Mouse 커서가 바뀐 상태에서 Viewport의 스플라인을 클릭해 연결한다.",
+    "Motion 패널 → Path Parameters에서 Percent 값을 조절해 객체를 이동시킨다.",
+    "Follow 옵션을 켜서 객체가 경로의 접선 방향을 바라보게 정렬한다."
   ],
   "params": [
     {
@@ -51,31 +50,31 @@
       "title": "카메라가 복도 전체를 스캔",
       "steps": [
         "스플라인을 복도 중앙에 그린다.",
-        "Camera 객체를 선택하고 Path Constraint 를 할당한다.",
-        "Percent 를 0→100 로 키프레임을 넣어 카메라가 전체 복도를 이동하도록 한다."
+        "Camera 객체를 선택하고 Path Constraint를 할당한다.",
+        "Percent에 Keyframe을 넣어 카메라가 전체 복도를 이동하도록 한다."
       ]
     },
     {
       "title": "자동차가 도로를 따라 주행",
       "steps": [
         "도로 형태의 스플라인을 만든다.",
-        "자동차 모델에 Path Constraint 를 적용하고 Follow 를 켠다.",
-        "Percent 에 0~100 키프레임을 넣어 속도 변화를 그래프 에디터에서 조절한다."
+        "자동차 모델에 Path Constraint를 적용하고 Follow를 켠다.",
+        "Percent에 Keyframe을 넣어 속도 변화를 조절한다."
       ]
     },
     {
-      "title": "Particle 방출기가 곡선을 따라 움직이며 연출",
+      "title": "오브젝트가 곡선을 따라 이동",
       "steps": [
         "스플라인을 원하는 궤적으로 만든다.",
-        "Particle System 객체를 선택 후 Path Constraint 로 연결한다.",
-        "Follow 를 켜고 Percent 를 애니메이션하면 Particle이 곡선을 따라 방출된다."
+        "오브젝트를 선택한 뒤 Path Constraint로 연결한다.",
+        "Follow를 켜고 Percent를 애니메이션한다."
       ]
     }
   ],
   "mistakes": [
-    "Follow 를 켜지 않음 → 객체가 경로를 따라 움직이지만 방향이 고정돼 어색해진다 → Follow 옵션을 활성화한다.",
-    "스플라인 방향이 반대 → 객체가 역방향으로 이동한다 → 스플라인을 선택하고 ‘Reverse’ 버튼을 눌러 방향을 바꾼다.",
-    "객체의 스케일이 적용되지 않음 → 경로 따라 이동 시 비율이 왜곡된다 → 객체에 ‘Reset XForm’ 후 ‘Collapse To’ 로 변환한다."
+    "Follow를 켜지 않음 → 객체가 경로를 따라 움직이지만 방향이 고정돼 어색해진다 → Follow 옵션을 활성화한다.",
+    "스플라인 방향이 반대 → 객체가 역방향으로 이동한다 → 스플라인을 선택하고 Reverse 버튼을 눌러 방향을 바꾼다.",
+    "객체 변형이 이상함 → 경로를 따라 이동할 때 비율이 왜곡된다 → 객체에 Reset XForm을 적용한다."
   ],
   "related": [
     "Path Constraint",
@@ -99,5 +98,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-02T02:58:57.379091+00:00"
+  "at": "2026-11-02T02:58:57.379091+00:00",
+  "improved_at": "2026-12-07T11:10:00.191389+00:00",
+  "improve_note": "Path Constraint 적용 과정의 메뉴 경로를 최신 3ds Max 인터페이스에 맞게 다듬고, 요약문을 검색 최적화 기준에 맞게 보완함."
 }
