@@ -5,19 +5,17 @@
   "group": "OpenUSD",
   "name": "USD collections and light linking",
   "title": "컬렉션·라이트 링크",
-  "summary": "NVIDIA Omniverse에서 USD Collections와 Light Linking을 활용하면 특정 오브젝트 그룹에만 원하는 라이트를 정확히 비추어 효율적으로 레이아웃을 제어할 수 있습니다. 복잡한 씬에서 불필요한 라이트 간섭을 막아 고품질 렌더링을 완성합니다.",
+  "summary": "NVIDIA Omniverse에서 USD Collections와 Light Linking 기능을 활용해 특정 오브젝트에만 조명을 정확히 비추고 레이아웃을 제어합니다. 복잡한 씬에서 불필요한 Light 간섭을 막아 고품질 렌더링을 완성할 때 씁니다.",
   "when": [
-    "특정 캐릭터나 프랍(Prop)에만 강조 라이트를 국부적으로 적용하고 싶을 때",
-    "복잡한 실내 건축 씬에서 방마다 독립된 라이트 세팅을 구성할 때",
+    "특정 캐릭터나 프랍(Prop)에만 강조 Light를 국부적으로 적용하고 싶을 때",
+    "복잡한 실내 건축 씬에서 방마다 독립된 Light 세팅을 구성할 때",
     "대규모 USD 협업 Pipeline 라이팅 아티스트가 씬 구조를 오염시키지 않고 조명을 제어할 때"
   ],
   "steps": [
     "Viewport 또는 Stage 탭에서 USD Collections 창을 엽니다.",
-    "Create → Collection을 선택하여 새로운 컬렉션을 생성하고 이름을 지정합니다.",
+    "Create 메뉴에서 Collection을 선택해 새로운 컬렉션을 만들고 이름을 지정합니다.",
     "원하는 오브젝트들을 드래그하여 해당 Collection에 포함시킵니다.",
-    "Light 아티스트 창에서 조정할 Light를 선택합니다.",
-    "Property 패널의 Light Linking 섹션에서 생성한 Collection을 연결(Include/Exclude)합니다.",
-    "Raytraced 렌더러 뷰포트에서 라이트가 지정된 오브젝트에만 영향을 주는지 확인합니다."
+    "Property 패널의 Light Linking 섹션에서 생성한 Collection을 연결합니다."
   ],
   "params": [
     {
@@ -43,26 +41,34 @@
   ],
   "examples": [
     {
-      "title": "자동차 스튜디오 쇼룸 라이팅",
+      "title": "자동차 Studio 쇼룸 라이팅",
       "steps": [
-        "차량 바디만 포함하는 Car_Collection USD 생성",
-        "키라이트(Key Light)의 Light Linking에 Car_Collection 연결",
-        "주변 배경은 키라이트 영향에서 제외하여 차량 강조"
+        "차량 바디만 포함하는 Car_Collection USD를 생성합니다.",
+        "키라이트의 Light Linking에 Car_Collection을 연결합니다.",
+        "주변 배경은 키라이트 영향에서 제외해 차량을 강조합니다."
       ]
     },
     {
       "title": "건축 실내 무드등 연출",
       "steps": [
-        "거실 스탠드 조명 주변의 소품들을 Props_Collection으로 묶기",
-        "스탠드 라이트의 Include에 해당 Collection 지정",
-        "천장 메인 라이트의 Exclude에 소품들을 추가하여 간섭 방지"
+        "거실 스탠드 조명 주변의 소품들을 Props_Collection으로 묶습니다.",
+        "스탠드 Light의 Include에 해당 Collection을 지정합니다.",
+        "천장 메인 Light의 Exclude에 소품들을 추가해 간섭을 막습니다."
+      ]
+    },
+    {
+      "title": "캐릭터 헤드 림라이트 설정",
+      "steps": [
+        "캐릭터 머리카락과 얼굴 부위만 포함하는 Character_Head 컬렉션을 만듭니다.",
+        "림라이트의 Light Linking에서 해당 컬렉션을 Include 대상으로 설정합니다.",
+        "배경 지오메트리가 림라이트의 영향을 받지 않도록 분리합니다."
       ]
     }
   ],
   "mistakes": [
     "경로 지정 오류로 라이팅이 적용되지 않음 → Stage 탭에서 USD Prim 경로가 올바른지 확인합니다.",
-    "Include와 Exclude를 동시에 잘못 설정하여 빛이 아예 사라짐 → 링크 모드(Include/Exclude)를 명확히 단일화합니다.",
-    "서브 프리프(Sub-prim)가 누락됨 → 부모 그룹 전체가 아닌 개별 메시(Mesh) 레벨이 포함되었는지 확인합니다."
+    "Include와 Exclude를 동시에 잘못 설정하여 빛이 사라짐 → 링크 모드를 명확히 단일화합니다.",
+    "서브 프리프가 누락됨 → 부모 그룹 전체가 아니라 개별 메시 레벨이 포함되었는지 확인합니다."
   ],
   "related": [
     "Universal Scene Description (USD)",
@@ -96,5 +102,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 영문 UI 명칭과 작업 절차를 명확히 유지하고 구체적인 활용 예시를 포함하여 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-07T06:28:58.770433+00:00",
+  "improve_note": "summary 글자 수를 90~150자 사이로 맞추고, examples를 정확히 3개로 구성했으며, AI 투와 반복 표현을 정리했습니다."
 }

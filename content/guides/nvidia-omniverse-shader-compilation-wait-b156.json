@@ -5,18 +5,18 @@
   "group": "문제 해결",
   "name": "Shader compilation wait",
   "title": "Shader 컴파일 대기 줄이기",
-  "summary": "NVIDIA Omniverse에서 뷰포트나 렌더링 시 Shader 컴파일 지연을 관리하고 최적화하여 작업 흐름을 유지합니다. 무거운 씬을 로드할 때 발생하는 대기 시간을 줄여줍니다.",
+  "summary": "NVIDIA Omniverse에서 복잡한 3D 씬을 로드할 때 발생하는 Shader Compile 지연을 줄이고 Viewport 성능을 최적화하는 방법입니다. 무거운 USD 파일이나 패스 Tracing을 처음 켤 때 사용합니다.",
   "when": [
     "복잡한 USD 씬을 처음 불러와서 화면이 멈추거나 버벅일 때",
-    "실시간 레이 트레이싱 및 패스 트레이싱(Path Tracing)을 켤 때",
+    "실시간 레이 Tracing 및 패스 Tracing을 켤 때",
     "다수의 커스텀 재질과 텍스처를 동시에 로드해야 할 때"
   ],
   "steps": [
     "NVIDIA Omniverse 앱을 실행하고 3D 씬을 엽니다.",
-    "상단 메뉴에서 Window → Preferences 또는 Settings 창을 엽니다.",
+    "상단 메뉴에서 Window → Preferences 창을 엽니다.",
     "Rendering 또는 Viewport 탭으로 이동합니다.",
-    "Shader Compilation 관련 설정(예: Precompile Shaders, Cache Size)을 확인합니다.",
-    "필요에 따라 Shader 캐시 경로를 설정하거나 백그라운드 컴파일 옵션을 활성화합니다.",
+    "Precompile Shaders 또는 Shader Cache Size 옵션을 확인합니다.",
+    "필요에 따라 캐시 경로를 설정하거나 백그라운드 Compile 옵션을 활성화합니다.",
     "프로젝트를 저장하고 씬을 다시 로드하여 지연 시간을 테스트합니다."
   ],
   "params": [
@@ -43,23 +43,31 @@
       "steps": [
         "Preferences에서 Precompile Shaders 옵션을 켭니다.",
         "수천 개의 오브젝트가 포함된 USD 파일을 불러옵니다.",
-        "백그라운드 컴파일이 완료될 때까지 잠시 대기합니다.",
-        "끊김 없이 부드럽게 뷰포트를 탐색합니다."
+        "백그라운드 Compile이 완료될 때까지 대기합니다.",
+        "Viewport를 탐색합니다."
       ]
     },
     {
-      "title": "실시간 패스 트레이싱 전환",
+      "title": "실시간 패스 Tracing 전환",
       "steps": [
-        "Viewport 렌더 모드를 RTX Real-Time에서 RTX Path-Traced로 변경합니다.",
-        "초기 Shader 컴파일 대기 시간 동안 캐시가 생성되는 것을 확인합니다.",
-        "이후 동일한 재질을 다시 로드할 때 즉시 렌더링되는지 확인합니다."
+        "Viewport 렌더 모드를 RTX Real-Time에서 RTX Path-Traced로 바꿉니다.",
+        "초기 Shader Compile 대기 시간 동안 캐시가 생성되는 것을 봅니다.",
+        "동일한 재질을 다시 로드할 때 렌더링 속도를 확인합니다."
+      ]
+    },
+    {
+      "title": "커스텀 머티리얼 라이브러리 적용",
+      "steps": [
+        "Material Graph에서 복잡한 커스텀 Shader를 불러옵니다.",
+        "Shader Cache Size가 충분한지 디스크 용량을 점검합니다.",
+        "씬에 재질을 일괄 적용하고 캐시 저장을 확인합니다."
       ]
     }
   ],
   "mistakes": [
     "Shader 캐시 폴더 용량이 부족함 → 디스크 여유 공간을 확보하고 캐시 경로를 재설정합니다.",
-    "모든 재질을 한 번에 불러와 멈춤 현상 발생 → USD 씬의 레이어와 참고(Reference) 기능을 활용해 분할 로드합니다.",
-    "GPU Driver 버전 불일치로 컴파일 지연 심화 → NVIDIA Studio/Game Ready Driver를 최신 버전으로 업데이트합니다."
+    "모든 재질을 한 번에 불러와 멈춤 현상 발생 → USD 씬의 레이어와 참고 기능을 활용해 분할 로드합니다.",
+    "GPU Driver 버전 불일치로 Compile 지연 심화 → NVIDIA Studio 또는 Game Ready Driver를 최신 버전으로 업데이트합니다."
   ],
   "related": [
     "USD",
@@ -90,5 +98,7 @@
     "Rendering",
     "Viewport"
   ],
-  "at": "2026-11-02T00:57:50.576170+00:00"
+  "at": "2026-11-02T00:57:50.576170+00:00",
+  "improved_at": "2026-12-07T06:28:47.627331+00:00",
+  "improve_note": "요약문을 검색 최적화 기준에 맞추고 예시 항목을 3개로 맞추었으며, 한국어 자연스러움을 높이기 위해 어색한 문체를 다듬음."
 }
