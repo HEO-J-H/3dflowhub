@@ -5,19 +5,18 @@
   "group": "문제 해결",
   "name": "Black or slow viewport fixes",
   "title": "뷰포트가 검거나 느릴 때",
-  "summary": "NVIDIA Omniverse 뷰포트가 검게 변하거나 렌더링 속도가 극도로 느려질 때, 실시간 성능을 복구하고 원활한 작업을 돕는 문제 해결 가이드입니다. 그래픽 Driver와 렌더 설정의 충돌을 빠르게 정리합니다.",
+  "summary": "NVIDIA Omniverse Viewport가 검게 변하거나 렌더링 속도가 떨어질 때 문제를 해결하는 가이드입니다. RTX 실시간 렌더링 환경에서 그래픽 Driver와 렌더 설정을 점검하여 작업 속도를 회복합니다.",
   "when": [
-    "Omniverse Kit 앱이나 뷰포트를 실행했는데 화면이 완전히 검게 표시될 때",
-    "대규모 USD씬을 로드한 후 뷰포트 내비게이션이 심하게 끊기거나 멈출 때",
-    "RTX 실시간 레이 트레이싱 켜기/끄기 전환 중 에디터가 응답하지 않을 때"
+    "Omniverse Kit 앱이나 Viewport를 실행했는데 화면이 완전히 검게 표시될 때",
+    "대규모 USD 씬을 로드한 후 Viewport 내비게이션이 끊기거나 멈출 때",
+    "RTX 실시간 레이 Tracing 옵션을 전환하는 동안 에디터가 멈출 때"
   ],
   "steps": [
-    "NVIDIA GeForce Experience 또는 공식 웹사이트에서 그래픽 Driver를 최신 Studio 버전으로 업데이트합니다.",
-    "Omniverse Launcher를 실행하고 사용하는 앱(Create, View 등)의 업데이트 상태를 확인합니다.",
-    "뷰포트 상단의 Render Settings 패널을 엽니다.",
-    "Ray Tracing 옵션을 일시적으로 끄거나 Path Tracing에서 Real-Time (RTX Real-Time) 모드로 전환합니다.",
-    "스태틱 및 다이나믹 캐시(Cache)를 지우거나 디스크 공간을 확보합니다.",
-    "앱을 재시작하고 새로운 빈 USD 스테이지에서 뷰포트 반응 속도를 테스트합니다."
+    "NVIDIA 공식 웹사이트나 GeForce Experience에서 그래픽 Driver를 최신 Studio 버전으로 업데이트합니다.",
+    "Omniverse Launcher를 실행하고 사용하는 Create 또는 View 앱의 업데이트 상태를 확인합니다.",
+    "Viewport 상단의 Render Settings 패널을 열어 Ray Tracing 옵션을 일시적으로 끕니다.",
+    "스태틱 및 다이나믹 캐시 파일을 지우거나 디스크 공간을 확보합니다.",
+    "앱을 재시작하고 새로운 빈 USD 스테이지에서 Viewport 반응 속도를 테스트합니다."
   ],
   "params": [
     {
@@ -43,25 +42,34 @@
   ],
   "examples": [
     {
-      "title": "무거운 USD 씬 로드 후 뷰포트 멈춤 현상 해결",
+      "title": "무거운 USD 씬 로드 후 Viewport 멈춤 현상 해결",
       "steps": [
         "Render Settings 패널을 엽니다.",
         "Ray Tracing 체크를 해제하여 기본 광원 모드로 전환합니다.",
-        "필요 없는 복잡한 메시는 임시로 Visibility를 끕니다."
+        "복잡한 메시는 임시로 Visibility를 끕니다."
       ]
     },
     {
-      "title": "검은 화면(Black Screen) 출력 시 그래픽 리셋",
+      "title": "검은 화면 출력 시 그래픽 리셋",
       "steps": [
         "Viewport 상단의 Draw Mode를 Wireframe 또는 Shaded로 변경합니다.",
         "Preferences 설정에서 GPU 디바이스가 올바르게 선택되었는지 확인합니다.",
         "앱을 완전히 종료 후 Omniverse Launcher를 통해 재실행합니다."
       ]
+    },
+    {
+      "title": "VRAM 부족으로 인한 프레임 저하 대응",
+      "steps": [
+        "Render Settings에서 Resolution Scale을 낮춥니다.",
+        "텍스처 레이어 중 사용하지 않는 고해상도 에셋을 숨깁니다.",
+        "오브젝트 인스턴싱을 적용하여 메모리 점유율을 줄입니다."
+      ]
     }
   ],
   "mistakes": [
-    "구형 게임용(Game Ready) Driver 사용 → 최신 NVIDIA Studio Driver로 클린 설치합니다.",
-    "VRAM 용량 초과로 인한 멈춤 → 텍스처 Resolution를 낮추거나 불필요한 레이어를 숨깁니다."
+    "구형 게임용 Driver 사용 → 최신 NVIDIA Studio Driver로 클린 설치합니다.",
+    "VRAM 용량 초과로 인한 멈춤 → 텍스처 Resolution을 낮추거나 불필요한 레이어를 숨깁니다.",
+    "캐시 파일 손상으로 인한 로딩 지연 → 로컬 캐시 폴더를 비우고 앱을 다시 켭니다."
   ],
   "related": [
     "Render Settings",
@@ -94,5 +102,7 @@
       "USD Composer 등의 프로그램이 언급되나 구체적인 실행 경로가 다소 생략됨"
     ],
     "fix_hint": "UI 메뉴와 툴 이름은 영문 공식을 엄격히 유지하고, 문제 해결 단계는 번호 매기기나 마크다운 리스트로 명확하게 구조화하세요."
-  }
+  },
+  "improved_at": "2026-12-07T03:17:32.172679+00:00",
+  "improve_note": "요약문을 검색 최적화 기준(90~150자)에 맞춰 다듬고, examples 항목을 3개로 맞추었으며, 실무 검증이 가능한 내용으로 정돈했습니다."
 }
