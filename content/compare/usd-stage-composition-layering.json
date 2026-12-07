@@ -1,0 +1,82 @@
+{
+  "id": "usd-stage-composition-layering",
+  "title": "USD 스테이지 구성 및 레이어링 파이프라인",
+  "task": "Assembling complex set environments using Universal Scene Description (USD) layers, variant sets, and non-destructive referencing.",
+  "summary": "Universal Scene Description 레이어와 레퍼런스, Variant Sets를 활용해 대규모 세트 환경을 계층적으로 조립하고 비파괴적으로 관리하는 방법입니다. 각 DCC와 게임 엔진은 고유한 씬 그래프 구조와 USD 코어 라이브러리 연동 방식의 차이로 인해 컴포지션 아크 처리 경로와 오버라이드 관리 방법에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "File → Export / Import → Universal Scene Description (.usdc, .usda)",
+      "how": "Outliner에서 USD Stage를 생성하거나 USD 파일럿 뷰를 통해 레퍼런스를 불러오고, Properties 패널에서 Variant Set을 전환합니다.",
+      "strength": "가벼운 뷰포트 성능과 직관적인 USD 스테이지 트리를 제공합니다.",
+      "limit": "고도화된 컴포지션 아크나 복잡한 서브레이어 오버라이드 편집은 전용 파이프라인 툴에 비해 제한적입니다.",
+      "category": "3D DCC"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "File → Import / Export → USD Export / Import",
+      "how": "Scene Explorer와 USD Stage 노드를 연동하여 외부 USD 에셋을 레퍼런스로 불러오고 프로퍼티를 조작합니다.",
+      "strength": "맥스 고유의 modifier 스택 및 씬 구조와 USD 프로퍼티를 원활하게 매핑합니다.",
+      "limit": "USD 컴포지션 아크의 세부 제어나 다중 레이어 오버라이드 병합 작업에는 한계가 있습니다.",
+      "category": "3D DCC"
+    },
+    {
+      "tool": "Maya",
+      "where": "File → USD Export / Import, Universal Scene Description 메뉴셋",
+      "how": "USD Layer Editor와 Outliner를 통해 스테이지를 구성하고, 레퍼런스와 Variant를 비파괴적으로 오버라이드합니다.",
+      "strength": "USD Stage 노드와 Layer Editor가 강력하게 연동되어 파이프라인 구축에 유리합니다.",
+      "limit": "초기 USD 노드 그래프 설정과 레이어 권한 관리에 학습 곡선이 존재합니다.",
+      "category": "3D DCC"
+    },
+    {
+      "tool": "Houdini",
+      "where": "LOPs (USD 네트워크) → Sublayer, Reference, Variant LOP 노드",
+      "how": "Solaris 레벨에서 LOP 노드를 연결하여 대규모 세트의 레이어와 Variant를 노드 기반으로 정교하게 조립합니다.",
+      "strength": "절차적 방식과 강력한 컴포지션 아크 제어로 대규모 환경 세트를 완벽히 제어할 수 있습니다.",
+      "limit": "USD 개념과 Solaris 네트워크에 대한 깊은 이해가 필요합니다.",
+      "category": "3D DCC"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Import / USD Stage 패널",
+      "how": "USD Stage 창을 열어 외부 .usda/.usdc 파일을 직접 불러오고, 레벨 내에서 Variant Set과 레이어 오버라이드를 실시간으로 적용합니다.",
+      "strength": "실시간 렌더링 환경에서 대규모 USD 스테이지를 직접 시각화하고 에디터 상에서 오버라이드를 저장할 수 있습니다.",
+      "limit": "실시간 엔진 특성상 복잡한 커스텀 셰이더나 세부 머티리얼 바인딩 변환에서 제약이 발생할 수 있습니다.",
+      "category": "Game Engine"
+    }
+  ],
+  "pick": [
+    {
+      "case": "방대한 절차적 대규모 세트 환경을 노드 기반으로 정교하게 조립하고 레이어를 관리할 때",
+      "tool": "Houdini",
+      "why": "Solaris LOPs를 통해 수만 개의 에셋과 레이어 오버라이드를 노드 그래프로 안전하게 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "아티스트들이 직관적인 레이어 에디터와 노드 트리를 통해 에셋을 조합하고 오버라이드할 때",
+      "tool": "Maya",
+      "why": "USD Layer Editor와 Stage 노드가 유기적으로 연결되어 부서 간 협업 및 스테이지 조립이 편리하기 때문입니다."
+    },
+    {
+      "case": "조립된 USD 스테이지를 실시간 엔진 환경에서 곧바로 확인하고 레이블과 Variant를 테스트할 때",
+      "tool": "Unreal Engine",
+      "why": "USD Stage 패널을 통해 별도의 변환 없이 원본 구조를 유지하며 실시간 렌더링으로 검증할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "서로 다른 툴 간에 USD 파일을 교환할 때는 축 시스템(Y-Up 대 Z-Up)과 미터법 단위 설정을 동일하게 맞춥니다.",
+    "파일 경로 깨짐을 방지하기 위해 절대 경로 대신 상대 경로 기반의 레퍼런스 구조를 유지합니다.",
+    "메시 이름과 프리미티브 경로(Prim Path) 명명 규칙을 파이프라인 전체에서 일관되게 통일합니다.",
+    "텍스처와 머티리얼 경로가 USD 파일 위치를 기준으로 올바르게 찾아갈 수 있도록 서브레이어를 분리합니다."
+  ],
+  "apply": [
+    "Houdini Solaris에서 대규모 지형과 건축물 세트를 USD 레이어로 조립한 뒤 언리얼 엔진으로 내보내기",
+    "Maya USD Layer Editor를 활용해 부서별 에셋 오버라이드 레이어를 독립적으로 관리하고 협업하기",
+    "Blender와 3ds Max 간에 에셋을 USD 레퍼런스로 공유하며 베리언트 세트를 활용해 다양한 옵션 테스트하기"
+  ],
+  "pitfalls": [
+    "{'mistake': 'USD 레퍼런스 에셋의 축(Axis) 설정이 달라 가져올 때 90도 회전되어 나타나는 현상', 'fix': '내보내기 및 가져오기 옵션에서 Y-Up과 Z-Up 축 변환 설정을 툴 간에 일치시킵니다.'}",
+    "{'mistake': '레이어 오버라이드 편집 내용이 서브레이어에 반영되지 않고 유실되는 현상', 'fix': 'USD Layer Editor에서 현재 활성화된(Edit Target) 레이어 지정 상태를 확인하고 저장합니다.'}",
+    "{'mistake': '텍스처 경로가 깨져서 엔진이나 DCC에서 핑크색 혹은 검은색 머티리얼로 표시되는 현상', 'fix': '텍스처 경로를 상대 경로로 변환하거나 USD 파일과 동일한 디렉토리 구조를 유지합니다.'}"
+  ],
+  "at": "2026-12-07T08:48:40+00:00"
+}

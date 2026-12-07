@@ -1,0 +1,84 @@
+{
+  "id": "vdb-volumetric-cache-rendering",
+  "title": "VDB 볼륨 캐시 및 연기 렌더링",
+  "task": "Importing and rendering OpenVDB simulation caches for smoke, fire, and clouds with accurate shading and scattering parameters.",
+  "summary": "불과 연기, 구름 같은 볼륨 데이터를 OpenVDB 캐시 파일로 불러와 시각화하고 셰이딩하는 작업입니다. 각 DCC 툴과 엔진은 내장된 볼륨 프리미티브와 렌더러의 산란 알고리즘 차이로 인해 설정 방식과 렌더링 속도에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Physics (물리학) 탭 → Fluid (유체) 또는 Add → Volume",
+      "how": "Add 팝업에서 Volume 오브젝트를 생성하거나 유체 도메인에서 OpenVDB 캐시 시퀀스를 불러온 뒤, Principled Volume 노드로 셰이딩을 설정합니다.",
+      "strength": "Cycles 렌더러를 통한 물리적으로 정확한 볼륨 산란 표현",
+      "limit": "대규모 고해상도 캐시 처리 시 뷰포트 상호작용 속도가 저하됨"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Geometry → V-Ray 카테고리 → VRayVolumeGrid",
+      "how": "VRayVolumeGrid 생성 후 파일 경로에 OpenVDB 캐시를 지정하고, V-Ray 렌더러의 볼륨 셰이더를 연결하여 렌더링합니다.",
+      "strength": "V-Ray와 연동된 안정적인 대용량 볼륨 렌더링 파이프라인",
+      "limit": "타사 렌더러 사용 시 추가 플러그인 설정이나 변환 과정이 필요함"
+    },
+    {
+      "tool": "Maya",
+      "where": "Create → Volume 또는 Arnold StandIn / Bifrost 볼륨",
+      "how": "Arnold StandIn 노드를 생성해 OpenVDB 파일을 불러오거나 Bifrost Graph를 통해 볼륨 데이터를 로드하고 Arnold 셰이더를 적용합니다.",
+      "strength": "Arnold 렌더러와의 깊은 통합으로 뛰어난 불과 연기 표현",
+      "limit": "그래프 노드 구조가 복잡해 초보자가 다루기 다소 까다로움"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → File / Volume 노드",
+      "how": "File 노드로 .vdb 캐시를 읽어온 뒤 VDB Volume 노드로 볼륨을 구성하고 Mantra나 Karma 렌더러로 셰이딩합니다.",
+      "strength": "업계 표준 솔버 기반으로 볼륨 데이터 가공과 제어가 가장 강력함",
+      "limit": "학습 곡선이 가파르고 파이프라인 구축에 시간이 소요됨"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Import (.vdb) 또는 Volumetric Cloud 컴포넌트",
+      "how": "OpenVDB 파일을 엔진에 임포트하여 Volumetric Fog나 Media Framework 구조로 배치하고 재질 편집기에서 볼륨 매개변수를 조정합니다.",
+      "strength": "실시간 뷰포트에서 볼륨 효과를 확인하며 게임 엔진에 바로 적용 가능",
+      "limit": "대규모 VDB 시퀀스 재생 시 메모리 및 그래픽카드 부하가 큼"
+    },
+    {
+      "tool": "Cinema 4D",
+      "where": "Create → Volume → Volume Grid",
+      "how": "Volume Grid 오브젝트를 생성하고 속성 패널에서 OpenVDB 파일 경로를 입력한 뒤 Redshift나 Octane 셰이더를 연결합니다.",
+      "strength": "직관적인 UI와 Redshift 렌더러 간의 빠른 연동",
+      "limit": "볼륨 캐시 용량이 클 경우 캐싱 및 로딩 대기 시간이 발생함"
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 파티클 및 유체 시뮬레이션을 정밀하게 가공해야 할 때",
+      "tool": "Houdini",
+      "why": "VDB 데이터 조작과 노드 기반 가공 기능이 가장 강력하기 때문입니다."
+    },
+    {
+      "case": "실시간 게임 엔진 환경에서 볼륨 안개와 구름을 구현할 때",
+      "tool": "Unreal Engine",
+      "why": "나나이트와 루멘 환경에서 볼륨 데이터를 실시간으로 렌더링할 수 있기 때문입니다."
+    },
+    {
+      "case": "일반적인 3D 프로덕션에서 빠르고 안정적인 V-Ray 렌더링을 원할 때",
+      "tool": "3ds Max",
+      "why": "VRayVolumeGrid가 대용량 캐시를 빠르고 안정적으로 처리하기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 이동 시 미터(Meter) 단위와 Z-Up 축 기준을 통과시켜야 스케일 왜곡을 막을 수 있습니다.",
+    "OpenVDB 캐시 시퀀스 이름은 프레임 번호 규칙을 일치시켜야 원활하게 로드됩니다.",
+    "밀도(Density)와 온도(Temperature) 채널 이름이 툴마다 다르지 않은지 확인합니다.",
+    "대용량 캐시는 압축 옵션을 유지하여 파일 전송 용량을 줄입니다."
+  ],
+  "apply": [
+    "Houdini에서 시뮬레이션한 화염 캐시를 Unreal Engine으로 가져와 실시간 시네마틱 배경에 배치합니다.",
+    "Blender에서 제작한 연기 볼륨을 3ds Max로 넘겨 V-Ray 환경의 폭발 씬에 합성합니다.",
+    "Cinema 4D의 볼륨 그리드를 활용해 건축 시각화 씬에 은은한 안개 효과를 더합니다."
+  ],
+  "pitfalls": [
+    "VDB 파일 경로가 잘못됨 → 파일 이름에 포함된 프레임 번호와 확장자(.vdb)를 재확인합니다.",
+    "볼륨이 너무 투명하거나 보이지 않음 → 밀도(Density) 멀티플라이어 값을 높이고 셰이더 단의 산란 파라미터를 조정합니다.",
+    "뷰포트가 심하게 느려짐 → 볼륨 디스플레이 단의 보셀(Voxel) 해상도를 낮추거나 바운딩 박스 모드로 변경합니다."
+  ],
+  "at": "2026-12-07T08:48:35+00:00"
+}

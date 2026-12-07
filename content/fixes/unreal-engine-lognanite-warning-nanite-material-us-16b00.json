@@ -1,0 +1,36 @@
+{
+  "id": "unreal-engine-lognanite-warning-nanite-material-us-16b00",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogNanite: Warning: Nanite material uses unsupported blend mode",
+  "title": "LogNanite: Warning: Nanite material uses unsupported blend mode 오류 해결 방법",
+  "summary": "Unreal Engine에서 Nanite가 지원하지 않는 블렌드 모드가 설정된 머티리얼을 사용할 때 발생하는 경고 메시지입니다. Nanite 메시에는 Masked나 Translucent 대신 Opaque 또는 Default Lit 기반의 불투명 설정이 필요합니다.",
+  "causes": [
+    "Nanite가 켜진 스태틱 메시의 머티리얼 블렌드 모드가 Masked 또는 Translucent로 설정되어 있음",
+    "임포트된 에셋의 기본 머티리얼이 투명도를 사용하도록 구성되어 있음"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 되는 Material 에셋을 더블클릭하여 Material Editor를 엽니다.",
+    "Graph 패널 빈 곳을 클릭하거나 Details 패널 상단에서 Material을 선택합니다.",
+    "Details 패널의 Material 카테고리에서 Blend Mode 항목을 찾습니다.",
+    "Blend Mode를 Opaque로 변경합니다.",
+    "상단의 Apply 버튼을 눌러 머티리얼을 저장하고 컴파일합니다."
+  ],
+  "check": [
+    "Output Log 패널에서 해당 Nanite 머티리얼 관련 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 해당 스태틱 메시가 정상적으로 렌더링되는지 확인합니다."
+  ],
+  "prevent": [
+    "Nanite를 활성화할 스태틱 메시에 할당된 머티리얼은 항상 Opaque 블렌드 모드를 사용하도록 설계합니다."
+  ],
+  "keywords": [
+    "Nanite unsupported blend mode",
+    "LogNanite Warning",
+    "Unreal Nanite 머티리얼 오류",
+    "Nanite 투명 재질",
+    "Blend Mode Opaque"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-07T08:48:25+00:00"
+}

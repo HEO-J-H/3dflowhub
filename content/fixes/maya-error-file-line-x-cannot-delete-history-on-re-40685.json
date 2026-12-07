@@ -1,0 +1,37 @@
+{
+  "id": "maya-error-file-line-x-cannot-delete-history-on-re-40685",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: Cannot delete history on referenced geometry",
+  "title": "# Error: file: line X: Cannot delete history on referenced geometry 오류 해결 방법",
+  "summary": "Maya에서 레퍼런스로 불러온 지오메트리의 히스토리를 삭제하려 할 때 발생하는 오류입니다. 원본 파일이 잠겨 있거나 레퍼런스 권한 문제로 히스토리 수정이 차단될 때 나타납니다.",
+  "causes": [
+    "외부 파일에서 Reference로 가져온 지오메트리의 Construction History를 직접 지우려고 할 때",
+    "레퍼런스 에셋의 노드가 락(Lock) 상태이거나 상위 어셈블리 설정에 의해 보호되고 있을 때",
+    "히스토리를 포함한 상태로 레퍼런스를 로드하여 수정 권한이 없을 때"
+  ],
+  "steps": [
+    "메인 메뉴에서 File → Reference Editor를 엽니다.",
+    "문제가 되는 레퍼런스 파일을 선택하고 Mouse 우클릭 후 해당 에셋을 Unload 합니다.",
+    "원본 파일(.mb, .ma)을 직접 열어 히스토리를 정리한 후 저장합니다.",
+    "다시 Reference Editor에서 해당 파일을 Reload 합니다.",
+    "필요한 경우 Reference Editor에서 Lock Reference 옵션을 해제합니다."
+  ],
+  "check": [
+    "Reference Editor에서 파일을 로드한 상태로 Edit → Delete by Type → History를 실행했을 때 에러 메시지가 뜨지 않는지 확인합니다.",
+    "Script Editor에 빨간색 오류 출력 없이 히스토리가 정상적으로 삭제되는지 확인합니다."
+  ],
+  "prevent": [
+    "레퍼런스 파일을 가져오기 전에 원본 파일에서 미리 불필요한 히스토리를 정리합니다.",
+    "씬 파일 간의 레퍼런스 구조를 설계할 때 수정이 필요한 파트는 Import를 통해 로컬 데이터로 전환합니다."
+  ],
+  "keywords": [
+    "Maya referenced geometry 히스토리 삭제 오류",
+    "Cannot delete history on referenced geometry",
+    "Maya 레퍼런스 히스토리 삭제 안됨",
+    "Maya reference error"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-07T08:48:23+00:00"
+}
