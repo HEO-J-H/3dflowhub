@@ -5,18 +5,17 @@
   "group": "재질",
   "name": "Principled BSDF",
   "title": "Principled BSDF — 기본 PBR 재질",
-  "summary": "Blender의 표준 머티리얼 Shader로, 금속·유리·플라스틱·가죽 등 현실 세계의 거의 모든 재질을 하나의 노드로 표현합니다. 복잡한 노드 조합 없이 물리 기반 렌더링(PBR)을 구현하며, Blender 5.3부터는 Dispersion 슬라이더가 추가되어 유리나 보석의 무지개 빛 분산 효과를 직접 렌더링할 수 있습니다.",
+  "summary": "Blender Principled BSDF 노드로 금속과 유리 같은 PBR 재질을 만드는 방법을 알아본다. 현실적인 머티리얼을 손쉽게 표현할 때 쓴다.",
   "when": [
     "오브젝트에 기본적인 색상과 질감(금속, 플라스틱 등)을 부여할 때",
     "유리나 물처럼 투명하고 굴절되는 재질을 만들 때",
     "피부나 천 같은 복잡한 표면의 서브서스턴스 스캐터링(SSS)을 표현할 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Properties 패널에서 Material Properties 탭(공 모양 아이콘)을 엽니다.",
-    "New 버튼을 클릭하여 새 머티리얼을 생성합니다.",
-    "Shading 워크스페이스로 이동하거나 Shader Editor 창을 엽니다.",
-    "기본으로 생성된 Principled BSDF 노드가 Material Output 노드의 Surface에 연결되어 있는지 확인합니다.",
-    "Base Color, Roughness, Metallic 등의 파라미터를 조절하여 원하는 질감을 만듭니다."
+    "오브젝트를 선택하고 Properties 패널에서 Material Properties 탭(공 모양 아이콘)을 연다.",
+    "New 버튼을 클릭해 새 머티리얼을 생성하고 Principled BSDF 노드가 있는지 확인한다.",
+    "Shader Editor 창에서 Base Color, Roughness, Metallic 등의 파라미터를 조절한다.",
+    "필요에 따라 Transmission이나 IOR 값을 조정하여 투명 재질을 완성한다."
   ],
   "params": [
     {
@@ -52,24 +51,32 @@
     {
       "title": "플라스틱 장난감 재질",
       "steps": [
-        "Base Color에서 원하는 색상을 선택합니다.",
-        "Metallic 값을 0으로 설정합니다.",
-        "Roughness 값을 0.1~0.2 정도로 낮추어 매끄러운 광택을 줍니다."
+        "Base Color에서 원하는 색상을 선택한다.",
+        "Metallic 값을 0으로 설정한다.",
+        "Roughness 값을 0.1~0.2로 낮추어 매끄러운 광택을 낸다."
       ]
     },
     {
       "title": "금속 파이프",
       "steps": [
-        "Base Color에서 어두운 회색 계열을 선택합니다.",
-        "Metallic 값을 1.0으로 올려 완전한 금속으로 만듭니다.",
-        "Roughness 값을 0.3으로 설정해 은은한 반사광을 표현합니다."
+        "Base Color에서 밝은 회색 계열을 선택한다.",
+        "Metallic 값을 1.0으로 올려 완전한 금속으로 만든다.",
+        "Roughness 값을 0.3으로 설정해 은은한 반사광을 표현한다."
+      ]
+    },
+    {
+      "title": "유리 컵",
+      "steps": [
+        "Base Color를 흰색으로 둔다.",
+        "Transmission 값을 1.0으로 올려 투명하게 만든다.",
+        "Roughness 값을 0에 가깝게 내려 투명한 유리 질감을 낸다."
       ]
     }
   ],
   "mistakes": [
-    "금속 재질인데 Base Color를 어둡게 설정함 → Metallic을 1로 올릴 때 Base Color는 밝고 선명한 색상이어야 정확한 금속 반사가 일어납니다.",
-    "유리 재질에서 투명도가 적용되지 않음 → Blend Mode를 Alpha Blended로 변경하거나 Transmission 값을 1.0으로 올려야 투명해집니다.",
-    "스케일이 틀어져 Roughness나 Normal 맵이 어색해짐 → Object 모드에서 Ctrl + A를 눌러 Scale을 꼭 Apply(적용)하세요."
+    "금속 재질인데 Base Color를 어둡게 설정함 → Metallic을 1로 올릴 때 Base Color는 밝고 선명한 색상이어야 정확한 금속 반사가 일어난다.",
+    "유리 재질에서 투명도가 적용되지 않음 → Transmission 값을 1.0으로 올리고 투명 굴절을 확인한다.",
+    "스케일이 틀어져 Roughness나 Normal 맵이 어색해짐 → Object 모드에서 Ctrl + A를 눌러 Scale을 적용한다."
   ],
   "related": [
     "Material Output",
@@ -115,5 +122,7 @@
         "p:2026-12-05-83c619287f71e5e1"
       ]
     }
-  ]
+  ],
+  "improved_at": "2026-12-07T08:08:19.729992+00:00",
+  "improve_note": "단계와 예시의 문체를 자연스러운 단정문으로 다듬고, 분량 기준을 맞췄다."
 }
