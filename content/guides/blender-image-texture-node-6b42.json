@@ -5,17 +5,17 @@
   "group": "재질",
   "name": "Image Texture node",
   "title": "Image Texture — 이미지 텍스처 연결",
-  "summary": "Image Texture 노드는 이미지 파일을 텍스처로 불러와 쉐이더에 연결해 색상·디스플레이스먼트 등을 적용합니다.",
+  "summary": "Blender Image Texture 노드는 이미지 파일을 텍스처로 불러와 머티리얼의 색상과 디스플레이스먼트를 적용할 때 씁니다. 사진이나 맵 소스를 쉐이더에 연결하는 핵심 기능입니다.",
   "when": [
-    "UV가 펼쳐진 메쉬에 사진을 입히고 싶을 때",
-    "디스플레이스먼트·노멀맵 등 이미지 기반 효과를 적용할 때",
-    "프로시저 텍스처와 혼합해 디테일을 추가하고 싶을 때"
+    "UV가 펼쳐진 메쉬에 사진이나 그림을 입히고 싶을 때",
+    "노멀 맵이나 높이 맵을 사용해 표면 질감을 세밀하게 표현할 때",
+    "프로시저 텍스처와 사진 파일을 섞어 사실적인 재질을 만들 때"
   ],
   "steps": [
-    "Shift+A → Texture → Image Texture (Shader Editor)",
-    "Image Texture 노드 선택 후 Open 클릭, 이미지 파일 선택",
-    "UV Map(또는 Texture Coordinate) 노드와 Color 입력에 연결",
-    "Mapping 노드로 스케일·오프셋을 조정"
+    "Shader Editor에서 Shift+A 키를 누른다",
+    "Texture 메뉴에서 Image Texture 노드를 추가한다",
+    "Open 단추를 눌러 이미지 파일을 불러온다",
+    "Image Texture 노드의 Color 출력을 쉐이더의 입력 소켓에 연결한다"
   ],
   "params": [
     {
@@ -45,29 +45,34 @@
   ],
   "examples": [
     {
-      "title": "벽면에 사진 텍스처 입히기",
+      "title": "벽면 모델에 목재 질감 입히기",
       "steps": [
-        "Smart UV Project로 UV 펼치기",
-        "Image Texture 노드에 사진 열기",
-        "Base Color에 연결",
-        "렌더링에서 확인"
+        "Unwrap 명령으로 UV를 펼친다",
+        "Image Texture 노드에 목재 사진 파일을 연다",
+        "Color 출력을 Principled BSDF의 Base Color에 연결한다"
       ]
     },
     {
-      "title": "디스플레이스먼트로 지형 디테일 추가",
+      "title": "노멀 맵으로 표면 요철 표현하기",
       "steps": [
-        "흑백 높이맵 이미지 준비",
-        "Image Texture 노드에 연결",
-        "Displacement 노드에 연결",
-        "Material Output → Displacement에 연결",
-        "Mapping 노드에서 Scale 조정"
+        "Image Texture 노드에 노멀 맵 이미지를 불러온다",
+        "Color Space를 Non-Color로 바꾼다",
+        "Normal Map 노드를 거쳐 Principled BSDF의 Normal 소켓에 연결한다"
+      ]
+    },
+    {
+      "title": "Mapping 노드로 텍스처 크기 조절하기",
+      "steps": [
+        "Texture Coordinate 노드의 UV 출력을 Mapping 노드의 Vector에 연결한다",
+        "Mapping 노드의 Vector 출력을 Image Texture 노드의 Vector에 연결한다",
+        "Mapping 노드의 Scale 값을 수정해 반복 횟수를 바꾼다"
       ]
     }
   ],
   "mistakes": [
-    "이미지가 회색조로 보인다 → Color Space를 'Non-Color'로 변경",
-    "텍스처가 메쉬에 맞지 않는다 → UV가 올바르게 언랩되지 않음, UV 재언랩 또는 UV Map 노드 사용",
-    "스케일이 과도하게 커 보인다 → Mapping 노드에서 Scale 값을 조정"
+    "이미지가 회색조로 보이고 색감이 이상하다 → Color Space 설정을 Non-Color에서 sRGB로 바꾼다",
+    "텍스처가 메쉬 한쪽에만 쏠린다 → UV가 올바르게 펼쳐지지 않은 상태이므로 UV 에디터에서 다시 언랩한다",
+    "텍스처 경계가 반복되지 않고 끊긴다 → Image Texture 노드의 Extension 설정을 Clip에서 Repeat으로 변경한다"
   ],
   "related": [
     "UV Map",
@@ -95,5 +100,7 @@
     "Image Texture",
     "Shader Editor"
   ],
-  "at": "2026-11-02T01:58:29.016708+00:00"
+  "at": "2026-11-02T01:58:29.016708+00:00",
+  "improved_at": "2026-12-07T09:38:25.035180+00:00",
+  "improve_note": "메뉴 경로와 단축키를 다듬고, 자주 하는 실수와 활용 예시를 구체적인 절차로 보완함"
 }

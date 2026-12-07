@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "Normal Map node",
   "title": "Normal Map — 노멀 맵 연결",
-  "summary": "Normal Map 노드는 텍스처의 법선 정보를 이용해 표면 디테일을 시뮬레이션합니다.",
+  "summary": "Blender의 Normal Map 노드는 텍스처의 법선 정보를 이용해 폴리곤 추가 없이 표면 디테일을 시뮬레이션할 때 씁니다. 저폴리 모델에 입체감을 더하거나 게임 엔진용 텍스처를 연결할 때 유용합니다.",
   "when": [
-    "실제 모델에 고해상도 디테일을 추가하고 싶을 때",
-    "게임 엔진용 저폴리 메시에 베이크된 법선을 적용할 때",
-    "렌더링 시 빛 반사를 미세하게 조정하고 싶을 때"
+    "폴리곤 수를 늘리지 않고 표면의 미세한 굴곡과 질감을 표현하고 싶을 때",
+    "고해상도 모델에서 추출한 법선 텍스처를 저폴리곤 게임용 모델에 적용할 때",
+    "렌더링 과정에서 빛 반사와 입체감을 세밀하게 제어하고 싶을 때"
   ],
   "steps": [
-    "Shader Editor 열기 (Shift+F3)",
-    "Add → Vector → Normal Map 노드 추가",
+    "Shader Editor 열기",
+    "Shift+A 키를 눌러 Add 메뉴 열기",
+    "Vector 메뉴에서 Normal Map 노드 추가",
     "법선 텍스처 이미지 노드의 Color 출력을 Normal Map 노드의 Color 입력에 연결",
-    "Normal Map 노드의 출력을 Principled BSDF의 Normal 입력에 연결",
-    "Strength 값을 필요에 따라 조정 후 Material Preview에서 확인"
+    "Normal Map 노드의 Normal 출력을 Principled BSDF의 Normal 입력에 연결"
   ],
   "params": [
     {
@@ -34,16 +34,36 @@
   ],
   "examples": [
     {
-      "title": "저폴리 캐릭터에 디테일 추가",
+      "title": "저폴리 캐릭터에 의복 주름 표현하기",
       "steps": [
-        "UV unwrap 수행",
-        "베이크된 법선 텍스처 이미지 노드 추가",
-        "Normal Map 노드에 연결 후 Strength 1.0 적용",
-        "결과를 Material Preview에서 확인"
+        "UV 맵이 올바르게 펴진 캐릭터 모델 준비",
+        "베이크된 노멀 맵 이미지 노드를 Shader Editor에 추가",
+        "Normal Map 노드를 거쳐 Principled BSDF의 Normal에 연결",
+        "Material Preview Viewport에서 주름의 깊이감 확인"
+      ]
+    },
+    {
+      "title": "무기 표면에 스크래치 디테일 넣기",
+      "steps": [
+        "금속 재질의 무기 모델 선택",
+        "스크래치 노멀 맵 이미지 노드 불러오기",
+        "Normal Map 노드의 Strength 값을 조절해 흠집의 깊이감 맞추기"
+      ]
+    },
+    {
+      "title": "건물 외벽 벽돌 질감 살리기",
+      "steps": [
+        "벽돌 형태의 텍스처와 함께 노멀 맵 이미지 배치",
+        "Normal Map 노드의 Space 설정을 Tangent로 유지한 채 연결",
+        "빛의 각도에 따라 벽돌 홈이 파여 보이는지 렌더 뷰로 확인"
       ]
     }
   ],
-  "mistakes": [],
+  "mistakes": [
+    "노멀 맵 이미지를 sRGB 색상 공간으로 읽어와서 색이 이상하게 깨져요 → 이미지 노드의 Color Space 설정을 Non-Color로 변경한다.",
+    "노멀 맵 연결 후 모델 표면이 어색하게 뒤틀려 보여요 → 노멀 맵 노드의 Space 설정이 대상 모델의 UV 및 탄젠트 데이터와 일치하는지 확인한다.",
+    "노멀 효과가 너무 강해서 거칠어 보여요 → Normal Map 노드의 Strength 값을 낮춘다."
+  ],
   "related": [],
   "videos": [
     {
@@ -72,5 +92,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 문서의 단계별 절차와 영문 UI 명칭을 정확히 반영하여 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-07T09:38:30.499085+00:00",
+  "improve_note": "summary 글자 수와 검색 가이드라인에 맞추어 다듬고, mistakes와 examples를 실제 작업 환경에 맞게 보완함"
 }

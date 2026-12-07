@@ -5,19 +5,18 @@
   "group": "애니메이션",
   "name": "Pivot (Affect Pivot Only)",
   "title": "피벗 옮기기(Affect Pivot Only)",
-  "summary": "Pivot (Affect Pivot Only) 옵션은 오브젝트의 피벗 위치만 이동시키고, 기존 스케일·회전 변형에는 영향을 주지 않습니다.",
+  "summary": "3ds Max의 Affect Pivot Only 기능으로 오브젝트의 회전축과 피벗 위치만 이동하는 방법입니다. 캐릭터 관절이나 기계 부품 회전 중심을 정밀하게 맞출 때 사용합니다.",
   "when": [
-    "오브젝트 회전축을 정확히 맞춰야 할 때",
-    "복잡한 애니메이션에서 회전 중심을 재설정하고 싶을 때",
-    "다른 변형을 유지한 채 피벗만 옮겨야 할 때"
+    "오브젝트 회전축을 정확한 위치로 옮겨야 할 때",
+    "애니메이션 작업 중 회전 중심을 재설정하고 싶을 때",
+    "오브젝트의 크기와 형태를 유지한 채 피벗만 조정할 때"
   ],
   "steps": [
-    "오브젝트 선택",
-    "Command Panel → Hierarchy 탭 → Adjust Pivot 롤아웃 열기",
-    "Affect Pivot Only 토글 버튼 클릭 (Hotkey: 없음)",
-    "Move 툴(Ctrl+Move) 또는 gizmo 로 피벗을 원하는 위치로 이동",
-    "필요 시 Align Pivot → Center to Object 클릭",
-    "Affect Pivot Only 버튼을 다시 끄고 일반 편집으로 전환"
+    "피벗을 옮길 오브젝트를 선택한다.",
+    "Command Panel에서 Hierarchy 탭을 연다.",
+    "Adjust Pivot 롤아웃을 열고 Affect Pivot Only 버튼을 누른다.",
+    "Move 툴로 피벗을 원하는 위치로 이동한다.",
+    "작업을 마친 뒤 Affect Pivot Only 버튼을 다시 꺼 일반 편집 모드로 돌아간다."
   ],
   "params": [
     {
@@ -39,25 +38,35 @@
   ],
   "examples": [
     {
-      "title": "파이프 끝 회전",
+      "title": "문 열림 축 설정",
       "steps": [
-        "파이프 메쉬 선택",
-        "Affect Pivot Only 켜고 파이프 끝으로 피벗 이동",
-        "Affect Pivot Only 끄고 Rotate 툴로 원하는 각도 회전"
+        "문 오브젝트를 선택한다.",
+        "Affect Pivot Only를 켠다.",
+        "피벗을 문 경첩 위치로 이동한다.",
+        "Affect Pivot Only를 끄고 문을 회전한다."
       ]
     },
     {
-      "title": "캐릭터 팔 회전축 조정",
+      "title": "바퀴 회전 중심 맞추기",
       "steps": [
-        "팔 메쉬 선택",
-        "Affect Pivot Only 켜고 어깨 관절 위치로 피벗 이동",
-        "Affect Pivot Only 끄고 Pose 툴로 팔 움직임 설정"
+        "차량 바퀴 메쉬를 선택한다.",
+        "Affect Pivot Only를 켠 뒤 Center to Object를 누른다.",
+        "Affect Pivot Only를 끈다."
+      ]
+    },
+    {
+      "title": "시계 바늘 회전축 정렬",
+      "steps": [
+        "시계 바늘 오브젝트를 선택한다.",
+        "Affect Pivot Only를 켜고 바늘의 회전 중심부로 피벗을 옮긴다.",
+        "Affect Pivot Only를 끄고 회전 테스트를 진행한다."
       ]
     }
   ],
   "mistakes": [
-    "피벗 이동 후 스케일이 변함 → Affect Pivot Only 상태에서 이동했는지 확인하고, 필요 시 Reset XForm 사용",
-    "피벗을 원점에 맞추지 않아 회전 시 어긋남 → Align Pivot → Center to Object 로 피벗을 재정렬"
+    "피벗을 이동했는데 오브젝트 전체가 움직여요 → Affect Pivot Only 버튼이 켜져 있는지 확인한다.",
+    "피벗 이동 후 회전이 어긋나요 → Align Pivot에서 Center to Object를 실행해 중심을 맞춘다.",
+    "스케일 변형이 꼬였어요 → Utilities 탭에서 Reset XForm을 적용해 변형을 정리한다."
   ],
   "related": [
     "Hierarchy → Adjust Pivot",
@@ -91,5 +100,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 영문 UI 경로와 핵심 기능이 정확하게 기술되어 있으므로 이 형식을 유지합니다."
-  }
+  },
+  "improved_at": "2026-12-07T09:38:27.859831+00:00",
+  "improve_note": "실제 3ds Max 조작 경로에 맞게 단계를 다듬고, 예시와 실수를 명확하게 보완함"
 }
