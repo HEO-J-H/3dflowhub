@@ -5,19 +5,18 @@
   "group": "재질",
   "name": "Node Wrangler add-on",
   "title": "Node Wrangler — 노드 작업 빠르게",
-  "summary": "Node Wrangler는 Blender의 Shader Editor와 Compositor에서 노드 연결·프리뷰·텍스처 로드를 Hotkey 하나로 빠르게 할 수 있게 해 주는 공식 애드온입니다.",
+  "summary": "Node Wrangler는 Blender의 Shader Editor와 Compositor에서 노드 연결과 텍스처 로드를 Hotkey 하나로 빠르게 처리하는 공식 애드온입니다. 복잡한 Shader를 만들거나 텍스처를 바로 확인할 때 씁니다.",
   "when": [
     "복잡한 머티리얼을 만들 때",
     "텍스처를 즉시 미리볼 때",
     "노드 연결 작업을 반복할 때"
   ],
   "steps": [
-    "Edit Mode → Shader Editor 열기",
-    "Edit → Preferences → Add‑ons → ‘Node Wrangler’ 검색 후 체크하여 활성화",
-    "Shift + A 로 Image Texture 노드 추가 후 Ctrl + Shift + Click 으로 원하는 입력에 바로 연결",
-    "Ctrl + P 로 프리뷰(Preview) 노드 자동 생성",
-    "Ctrl + Alt + Shift + S 로 Viewer Node에 현재 노드 결과를 실시간 표시",
-    "Ctrl + Shift + L 로 선택 노드의 모든 이미지 텍스처를 한 번에 로드"
+    "Edit → Preferences → Add-ons에서 ‘Node Wrangler’ 검색 후 체크하여 활성화",
+    "Shader Editor에서 Shift + A로 Image Texture 노드 추가",
+    "Ctrl + Shift + Click으로 원하는 입력 소켓에 노드 즉시 연결",
+    "Shift + Ctrl + T로 PBR 텍스처 여러 장을 한 번에 불러오기",
+    "Ctrl + Shift + Click으로 선택한 노드의 결과를 뷰어에 실시간 미리보기"
   ],
   "params": [
     {
@@ -47,28 +46,33 @@
   ],
   "examples": [
     {
-      "title": "PBR 머티리얼에 베이스 컬러와 Roughness 연결",
+      "title": "PBR 텍스처 세트 한 번에 불러오기",
       "steps": [
-        "Shift + A → Image Texture 노드 추가",
-        "Ctrl + Shift + Click 으로 베이스 컬러 입력에 연결",
-        "Shift + A → Image Texture 노드 추가 후 같은 방법으로 Roughness 입력에 연결",
-        "Ctrl + P 로 프리뷰 노드 자동 생성 후 실시간 확인"
+        "Principled BSDF 노드를 선택",
+        "Shift + Ctrl + T를 눌러 파일 탐색기 열기",
+        "Base 컬러와 노멀 등 텍스처 파일들을 다중 선택한 뒤 셰이드 노드 설정 완료"
       ]
     },
     {
-      "title": "Compositor에서 Render Layers와 Blur 연결",
+      "title": "노드 결과 미리보기 확인",
       "steps": [
-        "Shift + A → Render Layers 노드 추가",
-        "Shift + A → Blur 노드 추가",
-        "Ctrl + Shift + Click 으로 Render Layers 출력을 Blur 입력에 연결",
-        "Ctrl + Alt + Shift + S 로 Viewer Node에 결과를 바로 표시"
+        "Shader Editor에서 중간 결과가 궁금한 노드를 선택",
+        "Ctrl + Shift + Click을 입력해 Emissive 출력으로 자동 연결",
+        "Viewport에서 머티리얼 결과 확인"
+      ]
+    },
+    {
+      "title": "두 노드의 연결 교환하기",
+      "steps": [
+        "연결을 바꿀 두 개의 노드를 함께 선택",
+        "Ctrl + Shift + M을 눌러 두 노드 간의 출력 포트 교환"
       ]
     }
   ],
   "mistakes": [
-    "Ctrl + Shift + Click 으로 연결이 안 됨 → Node Wrangler가 활성화돼 있는지 Add‑ons 창에서 확인",
-    "Viewer Node가 자동 생성되지 않음 → Ctrl + P 로 강제로 프리뷰 노드 생성 후 다시 시도",
-    "이미지 텍스처가 로드되지 않음 → Shift + Ctrl + T 대신 Shift + A 로 직접 Image Texture 노드를 만든 뒤 Lazy Connect 사용"
+    "Ctrl + Shift + Click으로 연결이 안 된다면 → Add-ons 메뉴에서 Node Wrangler 애드온이 켜져 있는지 확인",
+    "텍스처 일괄 로드가 안 된다면 → 파일 이름에 정해진 접미사 규칙이 있는지 확인",
+    "뷰어 노드가 생성되지 않는다면 → Shader Editor 내부에서 Hotkey를 눌렀는지 확인"
   ],
   "related": [
     "Shader Editor",
@@ -99,5 +103,7 @@
     "Preferences",
     "Add"
   ],
-  "at": "2026-11-02T03:18:26.137044+00:00"
+  "at": "2026-11-02T03:18:26.137044+00:00",
+  "improved_at": "2026-12-07T12:50:33.421946+00:00",
+  "improve_note": "실제 블렌더 동작에 맞게 단축키와 메뉴 경로를 바로잡고, 자연스러운 한국어 표현으로 다듬었습니다."
 }

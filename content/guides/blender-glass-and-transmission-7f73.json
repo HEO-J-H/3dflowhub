@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "Glass and Transmission",
   "title": "유리 재질",
-  "summary": "Principled BSDF의 Transmission과 IOR을 활용해 실제와 같은 유리 재질을 만들 수 있습니다.",
+  "summary": "Blender Principled BSDF의 Transmission과 IOR을 활용해 투명하고 사실적인 유리 재질을 만드는 방법을 알아봅니다. 컵, 병, 창문 등 투명한 물체를 제작할 때 유용합니다.",
   "when": [
-    "투명한 물체(컵·병·창) 제작 시",
-    "빛이 굴절·반사되는 효과가 필요할 때",
-    "색이 섞인 유리·오팔 같은 재질을 표현하고 싶을 때"
+    "컵이나 병, 창문처럼 투명한 물체를 제작할 때",
+    "빛이 굴절하고 반사되는 효과를 구현할 때",
+    "색이 섞인 유리나 오팔 같은 재질을 표현하고 싶을 때"
   ],
   "steps": [
-    "Shift+A → Shader → Principled BSDF 추가",
-    "Material Properties → Surface 섹션에서 Principled BSDF 선택",
-    "Transmission 값을 1.0으로, IOR을 1.45~1.50 정도로 설정",
-    "Roughness를 0~0.05로 낮추고 필요 시 Volume → Volume Absorption 추가",
-    "렌더 엔진을 Cycles 또는 Eevee 로 설정하고, Eevee일 경우 Screen Space Reflections와 Refraction Depth를 활성화"
+    "오브젝트를 선택하고 Material Properties 패널에서 새 머티리얼을 생성한 뒤 Principled BSDF Shader를 연결합니다.",
+    "Principled BSDF 노드의 Transmission 값을 1.0으로 높여 완전한 투명 상태를 만듭니다.",
+    "유리의 굴절률에 맞춰 IOR 값을 1.45에서 1.50 사이로 설정합니다.",
+    "Roughness 값을 0에서 0.05 사이로 낮추어 매끄러운 표면을 표현하고, 필요하면 Volume Absorption을 더합니다.",
+    "렌더 엔진을 Cycles 또는 Eevee로 설정하고, Eevee를 사용할 때는 Screen Space Reflections와 Refraction 옵션을 활성화합니다."
   ],
   "params": [
     {
@@ -48,24 +48,32 @@
     {
       "title": "투명한 물병 만들기",
       "steps": [
-        "Sphere를 추가하고 스케일 조정",
-        "Material에 Principled BSDF 적용 → Transmission=1, IOR=1.48",
-        "Roughness=0.02, Volume Absorption 색상을 물색(파란색)으로 설정"
+        "UV Sphere를 추가하고 물병 형태에 맞춰 스케일을 조정합니다.",
+        "머티리얼을 추가하고 Principled BSDF의 Transmission을 1, IOR을 1.48로 설정합니다.",
+        "Roughness를 0.02로 낮추고 Volume Absorption 색상을 파란색으로 지정합니다."
       ]
     },
     {
       "title": "색이 섞인 유리창 제작",
       "steps": [
-        "Plane을 추가하고 얇게 스케일",
-        "Transmission=1, IOR=1.50, Roughness=0.01 설정",
-        "Volume Absorption 색상을 연한 녹색, Density=0.1 로 조절"
+        "Plane을 추가하고 창문 두께에 맞게 얇게 스케일을 조절합니다.",
+        "Principled BSDF에서 Transmission을 1, IOR을 1.50, Roughness를 0.01로 설정합니다.",
+        "Volume Absorption 색상을 연한 녹색으로 맞추고 밀도를 조절합니다."
+      ]
+    },
+    {
+      "title": "음료수가 담긴 유리컵 표현",
+      "steps": [
+        "컵 모델링의 내부와 외부 면을 확인하고 Solidify Modifier로 두께를 부여합니다.",
+        "컵 유리 부분에 Transmission 1과 IOR 1.45를 적용합니다.",
+        "내부 액체 영역에는 별도의 머티리얼을 할당해 색상과 투명도를 다르게 설정합니다."
       ]
     }
   ],
   "mistakes": [
-    "Roughness를 0으로 두면 노이즈가 심해짐 → 0.01~0.05 정도로 올려 잡음 감소",
-    "Eevee에서 Refraction이 보이지 않음 → Render Properties → Screen Space Reflections → Refraction 활성화 후 Refraction Depth 값을 늘림",
-    "두 물체가 겹쳐 있을 때 Z‑fight 발생 → 객체의 Thickness 값을 적절히 조정하거나 Backface Culling을 끔"
+    "Roughness를 완전히 0으로 두면 렌더링 노이즈가 심해짐 → Roughness를 0.01에서 0.05 사이로 살짝 올려 노이즈를 줄인다.",
+    "Eevee 렌더러에서 유리가 투명하게 보이지 않음 → Render Properties에서 Screen Space Reflections를 켜고 Refraction 옵션을 활성화한다.",
+    "투명한 물체 내부가 어둡게 렌더링됨 → Transmission 투과 깊이가 부족하므로 Light Paths 설정에서 Max Bounces 항목의 Transmission 값을 높인다."
   ],
   "related": [
     "Principled BSDF",
@@ -98,5 +106,7 @@
       "단계별 실행 절차가 텍스트로 이어져 있어 모바일에서 가독성이 다소 떨어집니다."
     ],
     "fix_hint": "원문 추출 시 불필요한 웹사이트 시스템 메시지를 걸러내고 단계별 실행 순서를 명확한 목록 형태로 정리해야 합니다."
-  }
+  },
+  "improved_at": "2026-12-07T12:49:55.615446+00:00",
+  "improve_note": "Shift+A 단축키 대신 패널 조작 중심으로 단계를 수정하고, 예시 3개를 확보했으며, Eevee 굴절 관련 실수 원인을 정확한 메뉴 경로로 보완함."
 }

@@ -5,18 +5,17 @@
   "group": "렌더링",
   "name": "Cycles vs EEVEE",
   "title": "Cycles와 EEVEE 차이",
-  "summary": "Cycles와 EEVEE는 Blender의 두 렌더 엔진으로, 각각 물리 기반 경로 추적과 실시간 레이 트레이싱을 제공하며, 최신 블렌더 5.3 버전에서는 Cycles의 분산(dispersion) 및 이방성 거칠기 추가, EEVEE의 Material Lighting Nodes 도입 등 기능이 대폭 강화되었습니다.",
+  "summary": "Blender의 두 렌더 엔진인 Cycles와 EEVEE의 특징과 차이점을 살펴보고, 물리 기반 경로 추적과 실시간 렌더링 중 작업 목적에 맞는 엔진을 선택할 때 참고하는 가이드입니다.",
   "when": [
-    "고품질 포토리얼리즘 및 보석/유리 재질 표현이 필요할 때 (Cycles)",
-    "실시간 피드백이 중요한 씬이나 게임 Prototype 제작 시 (EEVEE)",
-    "GPU 메모리·시간 제약이 있을 때 두 엔진 중 적절히 선택하고 싶을 때"
+    "고품질 포토리얼리즘 및 유리 재질을 표현할 때",
+    "실시간 피드백이 중요한 씬이나 게임 Prototype을 만들 때",
+    "프로젝트 사양에 맞추어 적절한 렌더 엔진을 고를 때"
   ],
   "steps": [
-    "Properties → Render 탭 → Render Engine 드롭다운에서 Cycles 또는 EEVEE 선택",
-    "Cycles: Sampling → Samples 섹션에서 Render와 Viewport 값을 설정 (예: 128)",
-    "EEVEE: Sampling → Render → Samples 값을 설정 (예: 64)",
-    "필요 시 Light → Light Settings 에서 Shadow Mode 및 Light Linking 등을 엔진에 맞게 조정",
-    "Render → Render Image (F12) 로 최종 이미지 출력"
+    "Properties 패널 → Render 탭 → Render Engine 드롭다운에서 Cycles 또는 EEVEE를 선택",
+    "Cycles: Sampling → Render와 Viewport 값을 입력",
+    "EEVEE: Sampling → Render 값을 설정",
+    "Render → Render Image 메뉴를 실행해 이미지를 출력"
   ],
   "params": [
     {
@@ -58,36 +57,36 @@
   ],
   "examples": [
     {
-      "title": "제품 렌더링 (Cycles)",
+      "title": "제품 렌더링",
       "steps": [
-        "Cycles 선택",
-        "Samples를 256으로 설정",
-        "Light → Area Light 추가 후 강도 조정",
-        "Render → Render Image (F12)"
+        "Render Engine을 Cycles로 설정",
+        "Sampling의 Samples 값을 256으로 입력",
+        "Area Light를 추가하고 강도를 조절",
+        "Render Image를 실행해 결과물 확인"
       ]
     },
     {
-      "title": "게임 레벨 프리뷰 (EEVEE)",
+      "title": "게임 레벨 프리뷰",
       "steps": [
-        "EEVEE 선택",
-        "Screen Space Reflections 활성화",
-        "Bloom과 Ambient Occlusion 켜기",
-        "Viewport에서 실시간 확인"
+        "Render Engine을 EEVEE로 설정",
+        "Screen Space Reflections를 활성화",
+        "Bloom과 Ambient Occlusion을 켜기",
+        "Viewport에서 실시간으로 씬 확인"
       ]
     },
     {
-      "title": "선글라스 제품 시각화 RND (Cycles)",
+      "title": "유리 재질 시각화",
       "steps": [
-        "Cycles 렌더러 선택 및 유리/금속 재질 세팅",
-        "정확한 물리적 굴절률과 반사광 설정",
-        "Samples 값을 높여 고품질 렌더링 진행",
-        "Photoshop을 통한 후가공 색감 및 대비 보정"
+        "Cycles 렌더러를 선택하고 유리 재질 적용",
+        "물리적 굴절률과 반사광을 세팅",
+        "Samples 값을 높여 고품질로 렌더링"
       ]
     }
   ],
   "mistakes": [
-    "노이즈가 많이 보일 때 → Samples 값을 올리거나 Denoising 사용",
-    "반사와 그림자가 사라짐 → EEVEE에서 Shadow Mode를 'Opaque' 로, Screen Space Reflections 활성화"
+    "노이즈가 많이 보일 때 → Samples 값을 올리거나 Denoising을 사용",
+    "반사가 어색할 때 → EEVEE에서 Screen Space Reflections를 활성화",
+    "그림자가 깨질 때 → Shadow Mode 설정을 확인하고 조정"
   ],
   "related": [
     "Light Paths",
@@ -163,5 +162,7 @@
         "p:2026-11-11-48afc17db24ec577"
       ]
     }
-  ]
+  ],
+  "improved_at": "2026-12-07T12:50:35.919161+00:00",
+  "improve_note": "블렌더 버전에 대한 미확인 정보 제거 및 메뉴 경로 정돈"
 }
