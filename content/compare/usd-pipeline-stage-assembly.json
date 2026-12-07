@@ -1,0 +1,77 @@
+{
+  "id": "usd-pipeline-stage-assembly",
+  "title": "USD 파이프라인 스테이지 어셈블리 및 변형",
+  "task": "Assembling complex set environments and managing hierarchical overrides using Universal Scene Description layers and compositions.",
+  "summary": "Universal Scene Description(USD) 레이어와 컴포지션 아크를 활용해 대규모 세트 환경을 계층적으로 조립하고 오버라이드를 관리하는 방법을 툴별로 비교합니다. 각 DCC와 엔진은 USD 코어 라이브러리 연동 방식과 씬 그래프 표현 구조의 차이로 인해 참조와 오버라이드 처리 경로가 다릅니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "File → Export / Import → Universal Scene Description (.usdc, .usda) 및 Outliner",
+      "how": "Outliner에서 USD 계층 구조를 확인하고, USD Import/Export 설정에서 Subsets 및 Material Variants를 지정합니다.",
+      "strength": "가벼운 뷰포트에서 빠른 구조 검토가 가능합니다.",
+      "limit": "복잡한 컴포지션 아크(Sublayers, References) 직접 편집은 제한적입니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "File → Import / Export → USD Export / Import 및 Scene Explorer",
+      "how": "Scene Explorer에서 USD 프라미티브 구조를 파악하고, Max to USD 플러그인 설정을 통해 Material Assignment와 Primvar 매핑을 처리합니다.",
+      "strength": "Max 토폴로지와 머티리얼을 USD 표준으로 직관적으로 변환합니다.",
+      "limit": "고급 USD 컴포지션 아크 구성은 외부 에디터나 툴 병행이 필요합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "File → Export / Import to USD 및 USD Layer Editor",
+      "how": "USD Layer Editor를 열어 서브레이어를 쌓고, Maya LOPs나 USD Outliner를 통해 Prim 변형 및 Variant Sets를 관리합니다.",
+      "strength": "USD Layer Editor를 통한 실시간 레이어 오버라이드 관리가 강력합니다.",
+      "limit": "대규모 셋 조립 시 대량의 프라미티브 캐싱에 메모리가 소모됩니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Solaris (LOPs) 노드 네트워크 (Sublayer, Reference, Payload)",
+      "how": "Solaris 데스크톱 레이아웃에서 LOP 네트워크를 구성하고 Scene Graph Tree를 통해 스테이지의 컴포지션 아크와 오버라이드를 정밀 제어합니다.",
+      "strength": "절차적 규칙 기반의 강력한 USD 스테이지 조립과 락업 제어가 가능합니다.",
+      "limit": "초보자가 노드 기반 USD 파이프라인을 익히기까지 학습 곡선이 높습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → USD Stage 패널 / Level Editor",
+      "how": "USD Stage 창을 통해 USD 파일을 직접 로드하고, 레벨 내에서 Variant 선택 및 실시간 레이어 오버라이드를 적용합니다.",
+      "strength": "실시간 렌더러 환경에서 대규모 USD 셋을 즉시 시각화하고 협업할 수 있습니다.",
+      "limit": "에디터 내에서 USD 구조 자체를 영구적으로 수정하는 데는 제약이 있습니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 레이어 구조와 서브레이어 오버라이드를 절차적으로 조립할 때",
+      "tool": "Houdini",
+      "why": "Solaris LOPs 노드를 통해 수천 개의 에셋과 레이어 오버라이드를 노드 그래프로 안전하게 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "아티스트 간 레이어 분할 작업과 실시간 룩데브 확인이 필요할 때",
+      "tool": "Maya",
+      "why": "USD Layer Editor를 제공하여 레이어 병합, 잠금, 오버라이드 과정을 직관적으로 관리할 수 있기 때문입니다."
+    },
+    {
+      "case": "최종 게임 엔진 환경에서 USD 셋을 불러와 실시간으로 시각화할 때",
+      "tool": "Unreal Engine",
+      "why": "USD Stage 패널을 통해 대규모 세트 환경을 원활하게 읽어들이고 Nanite와 Lumen 환경에서 곧바로 구동할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "서브레이어와 참조 경로가 깨지지 않도록 절대 경로 대신 상대 경로 규칙을 통일합니다.",
+    "DCC 간 Y-Up과 Z-Up 축 변환 및 센티미터/미터 단위 스케일 설정을 일치시킵니다.",
+    "Prim 이름과 Variant Set 명명 규칙을 사전 정의하여 오버라이드 충돌을 방지합니다.",
+    "머티리얼 바인딩 경로가 툴 간 내보내기 시 누락되지 않는지 확인합니다."
+  ],
+  "apply": [
+    "Houdini Solaris에서 대규모 지형과 프랍 레이어를 USD로 조립하고 파이프라인 상류에 배포합니다.",
+    "Maya USD Layer Editor를 이용해 레이아웃 부서와 룩데브 부서의 변경 사항을 비파괴적으로 오버라이드합니다.",
+    "Unreal Engine USD Stage 패널로 최종 셋을 불러와 실시간 시네마틱 라이팅과 머티리얼 조정을 수행합니다."
+  ],
+  "pitfalls": [
+    "절대 경로로 USD를 참조하여 다른 작업자의 PC에서 에셋이 로드되지 않음 → 프로젝트 루트 기준 상대 경로로 수정",
+    "DCC 간 축 방향이 달라 셋 조립 시 오브젝트가 눕혀짐 → 내보내기 설정에서 축 변환(Axis Conversion) 옵션을 통일",
+    "오버라이어 레이어 순서가 잘못되어 수정 사항이 반영되지 않음 → USD Layer Editor나 Scene Graph Tree에서 레이어 스택 순서 재조정"
+  ],
+  "at": "2026-12-07T02:47:40+00:00"
+}
