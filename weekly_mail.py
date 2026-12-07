@@ -99,7 +99,9 @@ def compose(now: datetime | None = None) -> dict | None:
 def due(now: datetime, strategy: dict) -> bool:
     k = now.astimezone(KST)
     _, _, week = last_week(now)
-    return k.weekday() == 0 and k.hour >= SEND_HOUR_KST and strategy.get("weekly_mail_week") != week
+    # 보낸 주차는 목록으로 — 글자 값은 실행끼리 기록을 합칠 때 '원격 우선'이라 옛 값으로 되돌아가 월요일에 4~6번 발송됐음 (2026-12-07)
+    sent = set(strategy.get("weekly_mail_sent") or []) | {strategy.get("weekly_mail_week")}
+    return k.weekday() == 0 and k.hour >= SEND_HOUR_KST and week not in sent
 
 
 def run(now: datetime | None = None, dry: bool = False) -> str:
@@ -129,6 +131,7 @@ def run(now: datetime | None = None, dry: bool = False) -> str:
         msg = f"발송 완료: {mail['subject']}"
     strategy = core.load_strategy()
     strategy["weekly_mail_week"] = last_week(now)[2]
+    strategy["weekly_mail_sent"] = (strategy.get("weekly_mail_sent") or []) + [last_week(now)[2]]  # 목록은 합칠 때 사라지지 않음
     strategy["weekly_mail_note"] = msg
     core._save_json(core.STRATEGY_PATH, strategy)
     return msg

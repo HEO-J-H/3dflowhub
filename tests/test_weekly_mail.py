@@ -36,3 +36,11 @@ def test_send_records_week_and_failure_retries(monkeypatch, tmp_path):
     assert "완료" in wm.run(MON_9KST)
     assert core.load_strategy()["weekly_mail_week"] == "2026-W46"
     assert wm.run(MON_9KST) == "발송 시각 아님" and len(sent) == 2
+
+
+def test_sent_week_survives_memory_merge():
+    # 다른 실행의 옛 기록(원격)과 합쳐도 보낸 주차가 남아야 함 — 글자 값만 쓰면 되돌아가 여러 번 발송됐음
+    remote = {"weekly_mail_week": "2026-W45", "weekly_mail_sent": ["2026-W45"]}
+    local = {"weekly_mail_week": "2026-W46", "weekly_mail_sent": ["2026-W45", "2026-W46"]}
+    merged = core.merge_memory("memory/strategy.json", remote, local)
+    assert not wm.due(MON_9KST, merged)
