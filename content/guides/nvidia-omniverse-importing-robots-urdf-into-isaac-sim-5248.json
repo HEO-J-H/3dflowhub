@@ -5,7 +5,7 @@
   "group": "로보틱스",
   "name": "Importing robots (URDF) into Isaac Sim",
   "title": "URDF 로봇 불러오기",
-  "summary": "NVIDIA Isaac Sim에서 URDF(Unified Robot Description Format) 파일을 불러와 물리 시뮬레이션이 가능한 로봇 자산으로 변환합니다. CAD나 ROS 환경의 로봇 모델을 가상 공간에 그대로 가져올 때 사용합니다.",
+  "summary": "NVIDIA Isaac Sim의 URDF Importer로 URDF 파일을 불러와 물리 시뮬레이션이 가능한 로봇 자산으로 변환합니다. CAD나 ROS 환경의 로봇 모델을 가상 공간에 가져올 때 사용합니다.",
   "when": [
     "ROS 및 ROS 2 기반의 로봇 알고리즘을 Isaac Sim에서 테스트할 때",
     "사용자 정의 로봇 3D 모델과 조인트 구조를 시뮬레이션 환경에 구축할 때",
@@ -13,11 +13,10 @@
   ],
   "steps": [
     "NVIDIA Isaac Sim을 실행하고 새로운 Stage를 엽니다.",
-    "상단 메뉴에서 Isaac Utils 또는 Create 메뉴를 선택합니다.",
-    "URDF Importer 도구를 실행하여 파일 브라우저를 엽니다.",
-    "변환할 .urdf 파일을 선택하고 Import 설정 창을 엽니다.",
-    "Fix Base Link, Drive Mode 등 기본 물리 설정을 목적에 맞게 조정합니다.",
-    "Import 버튼을 눌러 스테이지에 로봇을 생성하고 재생(Play) 버튼으로 물리 작동을 확인합니다."
+    "상단 메뉴에서 Isaac Utils → URDF Importer 순으로 선택합니다.",
+    "파일 브라우저에서 불러올 .urdf 파일을 선택하고 Import 설정 창을 엽니다.",
+    "Fix Base Link와 Drive Mode를 목적에 맞게 조정합니다.",
+    "Import 버튼을 눌러 스테이지에 로봇을 생성한 뒤 재생 버튼으로 물리 작동을 확인합니다."
   ],
   "params": [
     {
@@ -52,21 +51,30 @@
         "바퀴와 본체가 분리된 URDF 파일을 준비합니다.",
         "URDF Importer로 파일을 불러옵니다.",
         "Fix Base Link를 해제하고 바퀴 조인트를 Velocity 드라이브로 설정합니다.",
-        "Play 버튼을 누르고 키보드나 ROS 토픽으로 로봇을 이동시킵니다."
+        "재생 버튼을 누르고 로봇을 이동시킵니다."
       ]
     },
     {
       "title": "매니퓰레이터(로봇 팔) 피킹 테스트",
       "steps": [
         "그리퍼가 포함된 다관절 로봇 팔 URDF를 임포트합니다.",
-        "Fix Base Link를 체크하여 로봇 베이스를 고정합니다.",
+        "Fix Base Link를 체크하여 로봇 Base를 고정합니다.",
         "Position 드라이브를 활성화하여 각 조인트의 위치를 제어합니다."
+      ]
+    },
+    {
+      "title": "다중 로봇 디지털 트윈 환경 구성",
+      "steps": [
+        "공장 자동화에 사용할 로봇 URDF 모델을 불러옵니다.",
+        "Scale Factor를 조정해 실제 크기와 일치시킵니다.",
+        "Merge Fixed Joints를 활성화해 시뮬레이션 성능을 최적화합니다."
       ]
     }
   ],
   "mistakes": [
     "메시 파일 경로 오류로 로봇 형태가 깨지거나 보이지 않음 → URDF 파일 내부의 mesh 파일 상대 경로와 실제 폴더 구조가 일치하는지 확인합니다.",
-    "로봇이 시작하자마자 사방으로 튕겨 나감 → Fix Base Link 설정이 누락되었거나 콜라이더(Collider)가 서로 겹쳐 발생하는 충돌이므로 설정을 확인합니다."
+    "로봇이 시작하자마자 사방으로 튕겨 나감 → Fix Base Link 설정이 누락되었거나 콜라이더가 서로 겹쳐 발생하는 충돌이므로 설정을 확인합니다.",
+    "조인트가 제멋대로 꺾임 → Drive Mode와 Joint Limits 설정 값을 다시 확인합니다."
   ],
   "related": [
     "USD",
@@ -98,5 +106,7 @@
       "메뉴 경로(Isaac Utils 또는 Create)가 버전별 UI 변화에 따라 약간 다를 수 있으므로 구체적 경로를 보완하면 좋습니다."
     ],
     "fix_hint": "소프트웨어 UI 메뉴 경로와 옵션 이름을 공식 문서 기준으로 더욱 명확하게 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-07T00:07:11.179362+00:00",
+  "improve_note": "메뉴 경로를 Isaac Utils → URDF Importer로 명확히 수정하고, 예시 3개와 실수 3가지를 조건에 맞게 보완함."
 }

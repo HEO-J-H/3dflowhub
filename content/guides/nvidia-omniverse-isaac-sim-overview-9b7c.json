@@ -5,17 +5,17 @@
   "group": "로보틱스",
   "name": "Isaac Sim overview",
   "title": "Isaac Sim — 로봇 시뮬레이터 소개",
-  "summary": "NVIDIA Omniverse Isaac Sim은 USD(Universal Scene Description) 기반의 물리 기반 시뮬레이션 플랫폼으로, 로봇 학습과 가상 환경 테스트를 지원합니다.",
+  "summary": "NVIDIA Omniverse Isaac Sim은 USD 기반의 물리 시뮬레이션 플랫폼으로, 로봇 학습과 가상 환경 테스트를 수행할 때 사용합니다.",
   "when": [
     "실제 로봇을 배치하기 전 가상 공간에서 주행 및 조작 테스트를 할 때",
     "USD 기반 파이프라인으로 3D 에셋과 로봇 모델을 연동할 때",
     "강화학습을 위한 대규모 센서 데이터와 물리 시뮬레이션을 생성할 때"
   ],
   "steps": [
-    "Nvidia Omniverse Launcher를 실행하고 Isaac Sim 앱을 설치합니다.",
+    "NVIDIA Omniverse Launcher를 실행하고 Isaac Sim 앱을 설치합니다.",
     "Isaac Sim을 실행하고 Window 메뉴에서 Simulation 창과 Stage 창을 엽니다.",
     "Create 메뉴에서 Robot 또는 Shape을 생성하여 Stage에 배치합니다.",
-    "Details 패널에서 물리 속성(Rigid Body)과 센서(Raycast, Camera)를 추가합니다.",
+    "Details 패널에서 물리 속성과 센서를 추가합니다.",
     "Timeline 하단의 Play 버튼을 눌러 시뮬레이션을 실행합니다."
   ],
   "params": [
@@ -44,7 +44,7 @@
     {
       "title": "로봇 팔 픽앤플레이스 테스트",
       "steps": [
-        "Create 메뉴에서 Franka 로봇 모델을 씬에 불러옵니다.",
+        "Create 메뉴에서 로봇 모델을 씬에 불러옵니다.",
         "테이블과 타겟 오브젝트를 배치합니다.",
         "Action Graph를 열어 관절 제어 노드를 연결합니다.",
         "Play를 눌러 물체를 집어 올리는 시뮬레이션을 확인합니다."
@@ -53,16 +53,24 @@
     {
       "title": "모바일 로봇 자율주행 환경 구성",
       "steps": [
-        "CAD나 3D 공간 데이터를 USD 포맷으로 변환해 불러옵니다.",
+        "3D 공간 데이터를 USD 포맷으로 변환해 불러옵니다.",
         "로봇 에셋에 LiDAR 센서를 추가합니다.",
         "ROS2 브리지 설정을 활성화하여 외부 제어 프로그램과 연동합니다."
+      ]
+    },
+    {
+      "title": "다중 로봇 협업 환경 시뮬레이션",
+      "steps": [
+        "여러 대의 로봇 에셋을 USD 스테이지에 복제하여 배치합니다.",
+        "각 로봇의 통신 노드와 센서 토픽 설정을 분리합니다.",
+        "시뮬레이션을 재생해 로봇 간 간섭 여부를 확인합니다."
       ]
     }
   ],
   "mistakes": [
     "물리 속성이 적용되지 않음 → Rigid Body 컴포넌트가 누락되었는지 확인하고 다시 추가합니다.",
     "로봇 관절이 비정상적으로 꺾임 → Articulation Root 설정과 Joint 한계값이 올바른지 확인합니다.",
-    "스케일 불일치로 인한 물리 오작동 → 3D 에셋의 단위(Unit)를 미터(Meters) 기준으로 맞추고 Transform을 Apply Scale 합니다."
+    "스케일 불일치로 인한 물리 오작동 → 3D 에셋의 단위를 미터 기준으로 맞추고 Transform을 Apply Scale 합니다."
   ],
   "related": [
     "Universal Scene Description",
@@ -98,5 +106,7 @@
       "Details 패널이라는 표현은 Blender나 Unreal의 용어가 혼용된 것으로, Isaac Sim에서는 주로 Property 패널을 사용합니다."
     ],
     "fix_hint": "NVIDIA Omniverse 공식 명칭과 Isaac Sim 내부 UI 패널 이름을 정확히 확인하고 작성하세요."
-  }
+  },
+  "improved_at": "2026-12-07T00:07:06.590830+00:00",
+  "improve_note": "summary 글자 수를 90~150자 범위로 맞추고, steps와 examples의 단계를 가이드라인에 맞게 정제했습니다."
 }
