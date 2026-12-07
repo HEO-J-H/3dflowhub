@@ -5,19 +5,17 @@
   "group": "불러오기",
   "name": "Guided Import parameters",
   "title": "Guided Import 옵션 정리",
-  "summary": "Pixyz Studio의 Guided Import 파라미터를 설정하여 CAD 데이터를 최적의 상태로 변환하고 크기, 위치, 방향을 정렬합니다.",
+  "summary": "Pixyz Studio의 Guided Import 기능으로 CAD 파일을 불러올 때 크기, 위치, 방향을 정렬하고 폴리곤 메시로 변환하는 방법을 설명합니다. 대용량 CAD 데이터를 올바른 좌표계와 단위로 임포트할 때 유용합니다.",
   "when": [
-    "대용량 CAD 파일(STEP 등)을 3D 뷰포트로 임포트할 때",
-    "모델의 단위(Unit)나 방향(Up-axis)이 잘못 정렬되어 뉘어져 있거나 크기가 다를 때",
-    "여러 개의 분할된 CAD 파일 부품을 동시에 불러와 병합할 때"
+    "STEP 같은 대용량 CAD 파일을 3D Viewport로 처음 불러올 때",
+    "모델 단위나 방향이 달라 Viewport에서 눕혀 있거나 크기가 맞지 않을 때",
+    "여러 부품으로 나뉜 CAD 파일을 한 번에 가져와 병합할 때"
   ],
   "steps": [
     "Pixyz Studio를 실행하고 File 메뉴에서 Guided Import를 선택합니다.",
-    "File(s) 파라미터에서 불러올 CAD 파일(단일 또는 다중)을 선택합니다.",
-    "Position and Scale 탭에서 Model Orientation을 설정하여 Y-up 축과 일치시킵니다.",
-    "Model scale (units)에서 단위를 확인하고 필요시 자동 또는 수동 스케일을 적용합니다.",
-    "Snap to ground 또는 Center to origin 옵션을 체크하여 모델의 초기 위치를 정렬합니다.",
-    "Tessellation quality를 설정한 후 Import 버튼을 눌러 작업을 완료합니다."
+    "File(s) 항목에서 불러올 단일 또는 복수의 CAD 파일을 선택합니다.",
+    "Position and Scale 탭에서 Model Orientation과 단위를 설정하여 방향과 크기를 맞춥니다.",
+    "Tessellation quality를 조절한 뒤 Import 버튼을 눌러 작업을 완료합니다."
   ],
   "params": [
     {
@@ -50,21 +48,29 @@
       "title": "엔지니어링 CAD(STEP) 모델 가져오기",
       "steps": [
         "Guided Import 창을 엽니다.",
-        "File(s)에서 복수의 STEP 파일을 선택합니다.",
-        "Model Orientation을 Automatic orientation으로 두고 불러옵니다."
+        "File(s) 항목에서 복수의 STEP 파일을 선택합니다.",
+        "Model Orientation을 Y-up 기준으로 맞추고 임포트합니다."
       ]
     },
     {
       "title": "단위 불일치로 크기가 작아진 모델 수정하기",
       "steps": [
-        "Model scale (units)를 Manual scale로 전환합니다.",
-        "Scale 값을 조정하여 실제 미터(m) 또는 센티미터(cm) 단위를 밀리미터(mm)로 맞춥니다."
+        "Model scale 옵션을 Manual scale로 전환합니다.",
+        "Scale 값을 수정해 실제 단위를 밀리미터에 맞춥니다."
+      ]
+    },
+    {
+      "title": "조립품 원점 정렬하기",
+      "steps": [
+        "Center to origin 옵션을 켭니다.",
+        "모델 중심점을 씬의 원점에 맞춘 뒤 불러옵니다."
       ]
     }
   ],
   "mistakes": [
-    "서로 무관한 여러 파일을 한 번에 임포트함 → 단일 모델 구성 부품이 아닐 경우 개별 파일로 각각 임포트해야 합니다.",
-    "원래의 절대 위치를 유지해야 하는데 Center를 켬 → 절대 좌표가 중요한 경우 Center to origin과 Snap to ground 옵션을 끕니다."
+    "서로 무관한 여러 파일을 한 번에 임포트함 → 단일 조립품 구성 부품이 아닐 경우 개별 파일로 각각 임포트한다.",
+    "절대 위치를 유지해야 하는데 Center를 켬 → 절대 좌표가 중요한 경우 Center to origin과 Snap to ground 옵션을 끈다.",
+    "단위가 맞지 않아 모델이 거대하게 나옴 → Model scale에서 CAD 파일의 원래 단위를 확인하고 수동으로 스케일을 조정한다."
   ],
   "related": [
     "Raw import",
@@ -92,5 +98,7 @@
     "File",
     "Guided Import"
   ],
-  "at": "2026-11-02T15:03:37.203814+00:00"
+  "at": "2026-11-02T15:03:37.203814+00:00",
+  "improved_at": "2026-12-07T18:02:41.516558+00:00",
+  "improve_note": "AI 말투와 어색한 접속사를 정제하고, 요약문을 90~150자 규정에 맞추어 수정함."
 }
