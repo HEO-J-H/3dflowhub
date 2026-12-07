@@ -1,0 +1,39 @@
+{
+  "id": "blender-error-boolean-operation-failed-intersectin-5b833",
+  "kind": "fix",
+  "tool": "Blender",
+  "error": "Error: Boolean operation failed: intersecting or overlapping geometry",
+  "title": "Error: Boolean operation failed: intersecting or overlapping geometry 오류 해결 방법",
+  "summary": "Blender에서 Boolean 연산을 수행할 때 메시의 면이 서로 겹치거나 교차하여 연산 계산에 실패할 때 발생하는 오류입니다.",
+  "causes": [
+    "오브젝트의 면이나 모서리가 서로 겹쳐 있거나 자체 교차(Self-intersection)하는 경우",
+    "오브젝트에 구멍이 뚫려 있거나 열린 모서리(Open Edges)가 존재하여 닫힌 볼륨을 형성하지 못한 경우",
+    "스케일 값이 균등하게 적용되지 않아(Unapplied Scale) 연산 오차가 발생한 경우"
+  ],
+  "steps": [
+    "오브젝트를 선택하고 Object Mode에서 Ctrl + A를 누른 후 All Transforms를 선택해 스케일과 회전값을 적용합니다.",
+    "Tab 키를 눌러 Edit Mode로 진입한 후 A를 눌러 모든 Vertex를 선택합니다.",
+    "메뉴 바에서 Mesh → Clean Up → Degenerate를 실행하여 손상된 요소를 정리합니다.",
+    "메뉴 바에서 Mesh → Clean Up → Merge by Distance를 실행하여 겹치거나 가까운 Vertex를 병합합니다.",
+    "메뉴 바에서 Mesh → Clean Up → Non-Manifold를 실행하여 열린 모서리나 잘못된 구조를 찾아 수정합니다.",
+    "오브젝트에 Solidify Modifier가 있다면 두께 값이 0이 아닌지 확인하고 수정합니다."
+  ],
+  "check": [
+    "Modifier 패널에서 Boolean 연산이 정상적으로 적용되어 결과물에 구멍이나 깨진 면이 사라졌는지 확인합니다.",
+    "Overlays 메뉴에서 Face Orientation을 켜고 모든 면의 방향이 파란색으로 올바르게 정렬되었는지 확인합니다."
+  ],
+  "prevent": [
+    "Boolean 연산을 수행하기 전에 항상 Ctrl + A로 스케일을 먼저 적용합니다.",
+    "연산에 사용할 오브젝트들이 서로 완전히 겹치지 않고 명확하게 교차하도록 배치합니다."
+  ],
+  "keywords": [
+    "Blender 불린 오류",
+    "Boolean operation failed intersecting or overlapping geometry",
+    "Blender Boolean 실패",
+    "논리연산 오류 해결",
+    "Non-manifold 수정"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-07T05:37:46+00:00"
+}

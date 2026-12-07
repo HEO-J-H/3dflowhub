@@ -1,0 +1,38 @@
+{
+  "id": "maya-error-file-line-x-the-skincluster-deformer-ha-e7e4d",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The skinCluster deformer has no weights assigned",
+  "title": "# Error: file: line X: The skinCluster deformer has no weights assigned 오류 해결 방법",
+  "summary": "Maya에서 스킨이 적용된 오브젝트를 변형하거나 애니메이션을 재생할 때 발생하는 오류로, skinCluster에 정점 웨이트(Vertex Weights)가 전혀 할당되지 않아 계산을 수행할 수 없을 때 나타납니다.",
+  "causes": [
+    "스킨 바인딩(Bind Skin) 과정에서 웨이트가 올바르게 생성되지 않았거나 누락되었습니다.",
+    "컴포넌트 에디터(Component Editor)나 페인트 웨이트(Paint Weights) 작업 중 실수로 모든 웨이트 값이 0으로 초기화되었습니다.",
+    "메쉬의 Topology가 크게 변경되면서 기존 스킨 Cluster의 연결이 끊어졌습니다."
+  ],
+  "steps": [
+    "문제가 발생하는 메쉬와 연결된 본(Bone)을 함께 선택합니다.",
+    "메뉴 바에서 Skin → Bind Skin 옵션을 열어 바인딩 방식을 재설정합니다.",
+    "Window → General Editors → Component Editor를 열어 Weights 탭을 확인합니다.",
+    "정점을 선택하고 웨이트 값을 수동으로 입력하거나, Skin → Paint Skin Weights Tool을 사용해 웨이트를 다시 칠해줍니다.",
+    "필요한 경우 Edit Deformers → Delete History를 실행해 불필요한 노드를 정리합니다."
+  ],
+  "check": [
+    "애니메이션 Timeline을 재생하거나 본을 회전시켰을 때 메쉬가 본을 따라 정상적으로 변형되는지 확인합니다.",
+    "Component Editor에서 정점마다 본에 대한 웨이트 값이 0이 아닌 숫자로 할당되어 있는지 확인합니다."
+  ],
+  "prevent": [
+    "스킨 바인딩 직후 반드시 컴포넌트 에디터나 웨이트 툴을 열어 웨이트가 정상 분배되었는지 확인하는 습관을 들입니다.",
+    "불필요한 히스토리를 삭제할 때는 스킨 Cluster 노드가 유지되도록 주의합니다."
+  ],
+  "keywords": [
+    "Maya 스킨 웨이트 오류",
+    "skinCluster has no weights assigned",
+    "Maya 스킨 에러",
+    "웨이트 초기화 해결",
+    "Maya Bind Skin 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-07T05:38:00+00:00"
+}
