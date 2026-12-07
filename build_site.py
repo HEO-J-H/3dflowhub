@@ -2325,6 +2325,22 @@ def build_roadmaps() -> int:
         sc = _r.SHORTCUTS.get(x["tool"]) or []
         sc_html = ('<h2>꼭 알아야 할 단축키</h2><div class="tblwrap"><table class="params"><thead><tr><th>단축키</th><th>하는 일</th></tr></thead><tbody>'
                    + "".join(f'<tr><th scope="row"><kbd>{e(k)}</kbd></th><td>{e(v)}</td></tr>' for k, v in sc) + "</tbody></table></div>") if sc else ""
+        if sc:  # 한 장짜리 단축키 표: 브라우저 인쇄로 PDF 저장 (카페 공지·책상 옆에 붙이기용)
+            sd = d / "shortcuts"
+            sd.mkdir(exist_ok=True)
+            rows2 = "".join(f"<tr><td><kbd>{e(k)}</kbd></td><td>{e(v)}</td></tr>" for k, v in sc)
+            (sd / "index.html").write_text(f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(x['tool'])} 기본 단축키 한 장 정리 (PDF 저장) - {SITE_TITLE}</title><link rel="canonical" href="{BASE_URL}/learn/roadmap/{x['id']}/shortcuts/">
+<meta name="description" content="{e(x['tool'])} 처음 배울 때 꼭 쓰는 기본 단축키 {len(sc)}개를 한 장으로. 인쇄하거나 PDF로 저장하세요.">
+<style>body{{font-family:'Pretendard','Malgun Gothic',sans-serif;max-width:720px;margin:32px auto;padding:0 20px;color:#111}}h1{{font-size:26px;margin:0 0 4px}}p{{color:#555;margin:0 0 18px}}
+table{{width:100%;border-collapse:collapse;font-size:16px}}td{{padding:10px 12px;border-bottom:1px solid #ddd}}td:first-child{{width:38%}}
+kbd{{font:700 15px/1 Consolas,monospace;padding:5px 8px;border:1px solid #bbb;border-radius:6px;background:#f4f4f4}}
+.bar{{display:flex;gap:10px;margin:0 0 20px}}.bar a,.bar button{{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #111;background:#111;color:#fff;font:700 15px sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}}
+.bar a{{background:#fff;color:#111}}footer{{margin-top:18px;font-size:13px;color:#777}}@media print{{.bar{{display:none}}body{{margin:0}}}}</style></head><body>
+<div class="bar"><button onclick="print()">인쇄 / PDF로 저장</button><a href="../">← {e(x['tool'])} 독학 로드맵</a></div>
+<h1>{e(x['tool'])} 기본 단축키</h1><p>처음 4주 동안 손에 익혀야 할 {len(sc)}개 (기본 설정 기준)</p>
+<table>{rows2}</table><footer>3dflowhub.kr/learn/roadmap/{x['id']}/ — 무료 기초 가이드·독학 로드맵</footer></body></html>""", encoding="utf-8")
+            sc_html += f'<p><a class="rm-cta" href="shortcuts/">단축키 한 장으로 받기 (인쇄·PDF) →</a></p>'
         faq = "".join(f"<details><summary>{e(f['q'])}</summary><p>{e(f['a'])}</p></details>" for f in x.get("faq") or [])
         ld = [{"@context": "https://schema.org", "@type": "Course", "name": f"{x['tool']} 독학 로드맵 (4주)", "description": x["intro"],
                "inLanguage": "ko", "provider": {"@type": "Organization", "name": SITE_TITLE, "url": BASE_URL + "/"}}]
