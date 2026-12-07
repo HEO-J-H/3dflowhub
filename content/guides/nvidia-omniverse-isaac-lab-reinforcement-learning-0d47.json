@@ -5,18 +5,18 @@
   "group": "로보틱스",
   "name": "Isaac Lab reinforcement learning",
   "title": "Isaac Lab — 강화학습 기초",
-  "summary": "NVIDIA Omniverse Isaac Lab은 로봇 학습과 강화학습(Reinforcement Learning)을 물리 기반 시뮬레이션 환경에서 빠르고 안전하게 수행할 수 있는 모듈형 프레임워크입니다.",
+  "summary": "NVIDIA Omniverse Isaac Lab은 물리 기반 시뮬레이션 환경에서 로봇 강화학습을 수행하는 프레임워크입니다. 로봇의 보행과 조작 제어를 학습시킬 때 활용합니다.",
   "when": [
-    "휴머노이드나 로봇팔 등의 인공지능(AI) 보행 및 조작 제어를 학습시킬 때",
-    "실제 로봇을 배치하기 전 가상 환경에서 다양한 센서 데이터와 물리 법칙을 검증할 때",
+    "휴머노이드나 로봇팔 등의 인공지능 보행 및 조작 제어를 학습시킬 때",
+    "실제 로봇을 배치하기 전 가상 환경에서 센서 데이터와 물리 법칙을 검증할 때",
     "대규모 병렬 시뮬레이션을 통해 강화학습 소요 시간을 단축하고자 할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Launcher를 실행하고 Isaac Sim 앱을 설치합니다.",
-    "Isaac Lab 공식 GitHub 저장소를 클론(Clone)하여 로컬 환경에 세팅합니다.",
-    "터미널 또는 IDE에서 Python 환경(Conda)을 활성화하고 필수 라이브러리를 설치합니다.",
-    "Provided environments 중 하나를 선택하여 VS Code 또는 터미널에서 학습 Script를 실행합니다.",
-    "Omniverse Viewport를 통해 에이전트의 강화학습 진행 상황과 물리 시뮬레이션을 실시간으로 모니터링합니다."
+    "NVIDIA Omniverse Launcher를 열고 Isaac Sim 앱을 설치한다.",
+    "Isaac Lab 공식 GitHub 저장소를 클론하여 로컬 환경에 세팅한다.",
+    "Conda 환경을 활성화하고 필수 라이브러리를 설치한다.",
+    "제공되는 환경 중 하나를 선택해 학습 Script를 실행한다.",
+    "Omniverse Viewport에서 에이전트의 학습 상황과 시뮬레이션을 모니터링한다."
   ],
   "params": [
     {
@@ -40,24 +40,32 @@
     {
       "title": "로봇팔 픽앤플레이스(Pick and Place) 학습",
       "steps": [
-        "Isaac Lab 작업 공간에서 봇팔 에셋과 타겟 오브젝트를 불러옵니다.",
-        "Observation(관측값)과 Action(행동) 공간을 정의하는 설정 파일을 수정합니다.",
-        "학습 Script를 실행하여 로봇팔이 물체를 집어 올리는 정책을 학습합니다."
+        "Isaac Lab 작업 공간에서 로봇팔 에셋과 타겟 오브젝트를 불러온다.",
+        "관측값과 행동 공간을 정의하는 설정 파일을 수정한다.",
+        "학습 Script를 실행해 물체를 집어 올리는 정책을 학습한다."
       ]
     },
     {
       "title": "사족 보행 로봇(Quadruped) 지형 적응 학습",
       "steps": [
-        "다양한 장애물과 경사가 포함된 3D 지형(Terrain)을 생성합니다.",
-        "로봇의 관절 토크와 IMU 센서 노이즈 설정을 적용합니다.",
-        "불규칙한 지형에서 넘어지지 않고 이동하는 보행 정책을 학습시킵니다."
+        "장애물과 경사가 포함된 3D 지형을 생성한다.",
+        "로봇 관절 토크와 센서 노이즈 설정을 적용한다.",
+        "불규칙한 지형에서 이동하는 보행 정책을 학습한다."
+      ]
+    },
+    {
+      "title": "휴머노이드 균형 유지 제어",
+      "steps": [
+        "이족 보행 휴머노이드 에셋을 로드한다.",
+        "외력에 대응하는 보상 함수를 설정한다.",
+        "안정적인 직립 보행 제어 모델을 학습한다."
       ]
     }
   ],
   "mistakes": [
-    "Omniverse 버전과 Isaac Lab 버전 불일치 → 공식 호환성 매트릭스를 확인하고 버전을 일치시킵니다.",
-    "GPU VRAM 부족으로 인한 OOM(Out of Memory) 오류 발생 → num_envs 값을 낮추거나 더 높은 사양의 GPU를 사용합니다.",
-    "USD 에셋의 물리 속성(RigidBody, Collision) 누락으로 인한 로봇 추락 → Articulation Root 및 충돌 설정을 다시 확인합니다."
+    "Omniverse와 Isaac Lab 버전 불일치 → 공식 호환성 매트릭스를 확인하고 버전을 일치시킨다.",
+    "GPU VRAM 부족으로 인한 OOM 오류 발생 → num_envs 값을 낮춘다.",
+    "USD 에셋의 물리 속성 누락으로 로봇이 추락함 → Articulation Root 및 충돌 설정을 다시 확인한다."
   ],
   "related": [
     "Omniverse Isaac Sim",
@@ -90,5 +98,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 기술 가이드는 핵심 파라미터와 주요 오류 해결법을 명확하게 유지합니다."
-  }
+  },
+  "improved_at": "2026-12-07T01:46:57.064406+00:00",
+  "improve_note": "한국어 표현을 다듬고 예시 항목을 3개로 맞추었으며 단계 구성을 자연스럽게 수정함."
 }
