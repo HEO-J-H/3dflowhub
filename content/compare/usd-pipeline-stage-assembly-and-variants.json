@@ -1,0 +1,77 @@
+{
+  "id": "usd-pipeline-stage-assembly-and-variants",
+  "title": "USD 파이프라인 스테이지 어셈블리 및 변형",
+  "task": "Assembling complex pipeline stages and managing asset variants using Universal Scene Description.",
+  "summary": "Universal Scene Description(USD)을 활용해 대규모 씬을 계층적으로 조립하고 Variant Sets를 비파괴적으로 관리하는 방법입니다. 각 DCC와 엔진은 고유한 씬 그래프 구조와 USD 코어 라이브러리 연동 방식의 차이로 인해 컴포지션 아크 처리 경로와 오버라이드 관리 방법에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "File → Export / Import → Universal Scene Description 및 Properties → USD Export",
+      "how": "USD 스테이지를 가져오거나 내보내며, 지오메트리 및 머티리얼 속성을 USD 레이어로 변환합니다.",
+      "strength": "가벼운 뷰포트와 빠른 USD I/O 처리",
+      "limit": "복잡한 컴포지션 아크의 다중 레이어 편집 제한"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "File → Export / Import → USD Export / Import 및 USD Stage 개체 생성",
+      "how": "USD Stage 노드를 생성하여 외부 USD 파일을 참조하고, Max 노드와 USD 프라이미티브 간의 매핑을 관리합니다.",
+      "strength": "직관적인 맥스 오브젝트 매핑과 씬 구성",
+      "limit": "고급 레이어 컴포지션 아크 편집 기능 부족"
+    },
+    {
+      "tool": "Maya",
+      "where": "File → Export / Import → USD Export 및 Universal Scene Description (USD) 플러그인",
+      "how": "Maya USD 플러그인을 통해 USD 레이어 에디터에서 직접 컴포지션 아크와 Variant를 편집합니다.",
+      "strength": "업계 표준의 강력한 USD 레이어 및 Variant 에디터 제공",
+      "limit": "대규모 조립 시 씬 그래프 복잡성 관리 필요"
+    },
+    {
+      "tool": "Houdini",
+      "where": "LOPs 네트워크 탭에서 Tab → USD 관련 노드 (Sublayer, Reference, Variant 등)",
+      "how": "Solaris LOPs 노드 네트워크를 통해 강력한 비파괴 USD 스테이지 구성과 변형 관리를 수행합니다.",
+      "strength": "노드 기반의 압도적인 대규모 씬 조립 및 변형 제어",
+      "limit": "가파른 학습 곡선"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Import USD Stage 또는 USD Stage 패널",
+      "how": "USD 파일을 실시간 스테이지로 임포트하거나 레퍼런스로 불러와 런타임 및 시네마틱 씬을 구성합니다.",
+      "strength": "실시간 렌더링 환경에서의 즉각적인 USD 에셋 확인",
+      "limit": "에디터 내 복잡한 레이어 구조 직접 수정 제한"
+    }
+  ],
+  "pick": [
+    {
+      "case": "절차적 노드 기반으로 대규모 세트와 수천 개의 변형 에셋을 한 번에 조립할 때",
+      "tool": "Houdini",
+      "why": "LOPs 네트워크를 통해 복잡한 컴포지션 아크와 Variant Sets를 가장 유연하게 제어할 수 있습니다."
+    },
+    {
+      "case": "에셋 제작 후 Maya USD 레이어 에디터에서 정밀한 오버라이드와 변형을 설정할 때",
+      "tool": "Maya",
+      "why": "업계 표준 USD 플러그인을 제공하여 레이어 구조와 Variant를 시각적으로 직관적 편집할 수 있습니다."
+    },
+    {
+      "case": "조립된 USD 씬을 언리얼 엔진으로 가져와 실시간 환경에서 최종 렌더링을 걸 때",
+      "tool": "Unreal Engine",
+      "why": "USD Stage 패널을 통해 대규모 씬 데이터를 실시간으로 로드하고 고품질 비주얼로 확인할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 이동 시 Z-up 축과 미터 단위(Meters) 스케일을 통일해오프셋 오류를 방지합니다.",
+    "에셋 내보내기 시 메쉬와 머티리얼 경로를 상대 경로(Relative Path)로 지정해 링크 유실을 막습니다.",
+    "Variant Sets와 기본 프리미티브 이름 규칙을 파이프라인 전체에 동일하게 적용합니다.",
+    "오버라이드가 포함된 레이어는 소스 지오메트리와 분리해 서브레이어(Sublayer)로 내보냅니다."
+  ],
+  "apply": [
+    "{'title': '대규모 아파트 단지 환경 조립', 'description': 'Houdini LOPs를 활용해 반복되는 건물 에셋을 USD 레퍼런스로 배치하고 Variant Sets로 외관 타입을 변경합니다.'}",
+    "{'title': 'VFX 파이프라인 멀티 DCC 협업', 'description': 'Maya에서 제작한 캐릭터와 배경 에셋을 USD 레이어로 분리해 렌더링 단계에서 통합 관리합니다.'}",
+    "{'title': '실시간 게임 시네마틱 씬 구축', 'description': 'DCC에서 조립 완료된 USD 스테이지를 Unreal Engine의 USD Stage로 불러와 실시간 라이팅과 컷신을 작업합니다.'}"
+  ],
+  "pitfalls": [
+    "{'error': 'USD Stage를 불러왔는데 지오메트리가 보이지 않아요', 'fix': '루트 프리미티브 경로(Prim Path)가 올바르게 지정되었는지 확인하고 가시성(Visibility) 속성을 체크합니다.'}",
+    "{'error': 'Variant Sets가 드롭다운에서 선택되지 않아요', 'fix': 'USD 파일 내부에 Variant 정의가 올바른 스키마로 작성되었는지, 씬 그래프 계층이 유효한지 검사합니다.'}",
+    "{'error': '다른 툴로 넘길 때 스케일과 축 방향이 뒤틀려요', 'fix': '익스포트 옵션에서 Up Axis를 일관되게 Z-up 또는 Y-up으로 맞추고 Unit Scale을 미터 기준으로 통일합니다.'}"
+  ],
+  "at": "2026-12-07T14:51:18+00:00"
+}
