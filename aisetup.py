@@ -122,6 +122,8 @@ def license_risk(x: dict, fetch=None) -> str:
     if "SOUTH KOREA" in t or "REPUBLIC OF KOREA" in t:
         return "라이선스가 한국을 사용 지역에서 제외 — 한국에서는 사용 권리가 보장되지 않음"
     if "NON-COMMERCIAL" in t or "NONCOMMERCIAL" in t:
+        if "COMMERCIAL USE OF GENERATED" in t or "GENERATED ASSETS" in t:  # 프로그램은 비상업, 만든 결과물은 따로 허용하는 경우
+            return "프로그램은 비상업용, 만든 결과물은 상업 사용 허용으로 적혀 있음 — 원문 확인"
         return "비상업용 라이선스 — 돈 버는 작업에는 쓸 수 없음"
     return "표준이 아닌 라이선스 — 사용 전 원문 확인"
 

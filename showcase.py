@@ -242,6 +242,10 @@ def collect_auto() -> int:
     ex = getattr(_notes, "extra", {"ai_made": set(), "ideas": {}})
     new = [{**i, "note": notes[i["id"]], "at": now, "ai_made": i["id"] in ex["ai_made"], "idea": _idea(i, ex["ideas"].get(i["id"], ""))}
            for i in new if i["id"] in notes and i["artist"]]
+    import aisetup  # 웹·툴은 라이선스 원문으로 한국 제외·비상업 주의 표시 (2026-12-08)
+    for i in new:
+        if i.get("kind") == "web":
+            i["risk"] = aisetup.license_risk({"license": i.get("license", "none").upper(), "repo": i["repo"].split("github.com/")[-1]})
     core._save_json(AUTO_PATH, {"note": "작가가 임베드·퍼가기를 허용한 작품만 자동 소개 (Sketchfab·YouTube)",
                                 "items": (new + have)[:AUTO_KEEP]})
     return len(new)

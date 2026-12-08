@@ -1541,7 +1541,8 @@ def build_showcase() -> None:
                 + f'<span class="pl">▶ 데모 열기</span></a><figcaption><b>{e(i["title"])}</b>'
                 f'<span class="k"><a href="{e(i["artist_url"])}" target="_blank" rel="noopener">{e(i["artist"])}</a> · ★ {i.get("stars", 0)} · '
                 f'<a href="{e(i["repo"])}" target="_blank" rel="noopener">코드 보기</a></span>'
-                f'<span class="n">{"🤖 AI로 제작 · " if i.get("ai_made") else ""}👀 볼 포인트: {e(i["note"])}</span>{how}</figcaption></figure>')
+                f'<span class="n">{"🤖 AI로 제작 · " if i.get("ai_made") else ""}👀 볼 포인트: {e(i["note"])}</span>'
+                + (f'<span class="as-warn">⚠️ {e(i["risk"])}</span>' if i.get("risk") else "") + f'{how}</figcaption></figure>')
 
     wcards = "".join(web_card(i) for i in auto if i["kind"] == "web")
     auto = [i for i in auto if i["kind"] != "web"]
@@ -1888,7 +1889,10 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
             (d / "index.html").write_text(page(
                 title + (f" {n}쪽" if n > 1 else "") + f" - {SITE_TITLE}", body, root,
                 desc=f"{tool} {group or ''} 기본 기능 {len(gs)}개를 영상과 단계별 사용법으로",
-                canonical=f"{BASE_URL}/{learn_tool_url(tool, group)}" + ("" if n == 1 else f"page/{n}/")), encoding="utf-8")
+                canonical=f"{BASE_URL}/{learn_tool_url(tool, group)}" + ("" if n == 1 else f"page/{n}/"),
+                # 2쪽 이후·가이드 5개 미만 분류는 얇은 목록 → 검색 제외(링크는 따라감). 애드센스 '가치 낮은 콘텐츠' 대응 (2026-12-08)
+                extra_head='<meta name="robots" content="noindex,follow">' if n > 1 or (group and len(gs) < 5) else ""),
+                encoding="utf-8")
 
     for t, gs in tools.items():
         listing(t, gs, None)
@@ -2306,13 +2310,14 @@ def build_events() -> int:
 def radar_card(x: dict) -> str:
     stat = " · ".join(v for v in [f'★ {x["stars"]:,}' if x.get("stars") else "", f'♥ {x["likes"]:,}' if x.get("likes") else "",
                                   f'⬇ {x["downloads"]:,}' if x.get("downloads") else ""] if v)
-    lic = {"가능": "상업 사용 가능", "불가": "상업 사용 불가", "확인 필요": "라이선스 확인 필요"}.get(x.get("commercial"), "")
+    lic = {"가능": "상업 사용 가능", "불가": "상업 사용 불가", "확인 필요": "라이선스 확인 필요",
+           "한국 제외": "⚠️ 한국은 라이선스 사용 지역에서 제외"}.get(x.get("commercial"), "")
     img = (f'<div class="img"><img src="{e(x["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer" '
            f'onerror="this.parentNode.classList.add(\'evph\');this.remove()"></div>' if x.get("image")
            else f'<div class="img evph">{e(x.get("emoji") or "🧊")}</div>')
     return (f'<a class="card evcard" href="{e(x["url"])}" target="_blank" rel="noopener">{img}<div class="body">'
             f'<div class="evmeta"><span class="pill">{e(x["source"])}</span>'
-            + (f'<span class="dd{" hot" if x.get("commercial") == "불가" else ""}">{e(lic)}</span>' if lic else "")
+            + (f'<span class="dd{" hot" if x.get("commercial") in ("불가", "한국 제외") else ""}">{e(lic)}</span>' if lic else "")
             + f'</div><h3 class="t">{e(x["name"])}</h3><div class="s">{e(x.get("desc") or x.get("desc_en", ""))}</div>'
             f'<div class="k">{e(x.get("owner", ""))}{" · " + e(stat) if stat else ""}{" · " + e(x["updated"]) if x.get("updated") else ""}</div></div></a>')
 

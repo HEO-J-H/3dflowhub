@@ -167,6 +167,41 @@ def _korean(items: list[dict], old: dict) -> None:
             x["desc"] = core.fix_terms(v)[:80]
 
 
+def _license_text(x: dict) -> str:
+    """라이선스 원문 (GitHub 는 API, 허깅페이스는 저장소의 LICENSE 파일). 못 읽으면 ''."""
+    import base64
+    try:
+        if x["source"] == "GitHub":
+            r = requests.get(f"https://api.github.com/repos/{x['owner']}/{x['name']}/license", timeout=15)
+            return base64.b64decode(r.json().get("content", "")).decode("utf-8", "ignore") if r.ok else ""
+        if x["source"].startswith("Hugging Face"):
+            kind = "spaces/" if "Spaces" in x["source"] else ""
+            for f in ("LICENSE", "LICENSE.txt", "LICENSE.md"):
+                r = requests.get(f"https://huggingface.co/{kind}{x['owner']}/{x['name']}/resolve/main/{f}", timeout=15)
+                if r.ok and len(r.text) > 200:
+                    return r.text
+    except (requests.RequestException, ValueError, KeyError):
+        pass
+    return ""
+
+
+def check_terms(items: list[dict], old: dict, text=_license_text) -> None:
+    """'확인 필요' 항목은 라이선스 원문을 읽어 한국 제외·비상업 조항을 찾는다 (2026-12-08). 한 번 본 것은 다시 안 읽음."""
+    for x in items:
+        prev = old.get(x["id"]) or {}
+        if prev.get("terms_checked") and prev.get("license") == x["license"]:
+            x["commercial"], x["terms_checked"] = prev["commercial"], True
+            continue
+        if x.get("commercial") != "확인 필요":
+            continue
+        t = text(x).upper()
+        if "SOUTH KOREA" in t or "REPUBLIC OF KOREA" in t:
+            x["commercial"] = "한국 제외"
+        elif "NON-COMMERCIAL" in t or "NONCOMMERCIAL" in t:
+            x["commercial"] = "불가"
+        x["terms_checked"] = True
+
+
 def refresh() -> dict:
     old = {x["id"]: x for x in core._load_json(PATH, [])}
     got, errors = [], []
@@ -178,6 +213,7 @@ def refresh() -> dict:
     if not got:
         return {"items": len(old), "errors": errors}
     _korean(got, old)
+    check_terms(got, old)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for x in got:
         x["seen_at"] = now
