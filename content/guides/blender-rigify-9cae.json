@@ -9,7 +9,8 @@
   "when": [
     "사람이나 크리처 모델을 빠르게 리깅하고 싶을 때",
     "스킨 웨이트 작업 후 애니메이션 테스트를 바로 시작하고 싶을 때",
-    "복잡한 관절 구조와 페이셜 Controller를 표준화된 방식으로 구축할 때"
+    "복잡한 관절 구조와 페이셜 Controller를 표준화된 방식으로 구축할 때",
+    "팔꿈치나 무릎이 꺾일 때 발생하는 관절 부피 손실을 보정하고 싶을 때"
   ],
   "steps": [
     "Edit 패널의 Preferences → Add-ons에서 Rigify를 검색해 활성화한다.",
@@ -30,6 +31,10 @@
     {
       "name": "IK/FK Switch",
       "desc": "팔다리의 움직임을 역기 kinematics(IK)와 순기 kinematics(FK) 사이로 전환합니다."
+    },
+    {
+      "name": "Corrective Bones",
+      "desc": "Rigify 메타 릭에 통합하여 관절 꺾임 시 부피 손실을 방지하고 재사용할 수 있는 보정 뼈대입니다."
     }
   ],
   "examples": [
@@ -55,12 +60,21 @@
         "동물의 해부학적 구조에 맞춰 메타 릭의 본 위치를 조정한다.",
         "Generate Rig를 거쳐 웨이트를 연결하고 움직임을 확인한다."
       ]
+    },
+    {
+      "title": "Corrective Bones로 관절 부피 유지하기",
+      "steps": [
+        "관절 부위에 보정용 뼈대를 추가하고 Rigify 메타 릭 내부의 basic_super_copy 형태로 빌드한다.",
+        "Copy Transform 또는 Copy Rotation 제약 조건의 값을 0.5로 설정하여 다음 뼈대 움직임의 절반을 추적하게 만든다.",
+        "Transformation 제약 조건으로 회전 값을 스케일 변화로 변환하여 꺾임 시 발생하는 부피 손실을 막는다."
+      ]
     }
   ],
   "mistakes": [
     "본의 위치가 대칭이 아님 → 메타 릭 수정 전 X-Axis Mirror 옵션을 켜고 대칭 편집을 수행한다.",
     "스킨 웨이트가 찌그러짐 → Automatic Weights 적용 후 Weight Paint 모드에서 비정상적인 Vertex 영향을 수동으로 수정한다.",
-    "Controller가 보이지 않음 → Bone Layers 설정이나 Viewport 오버레이 옵션에서 본 표시가 켜져 있는지 확인한다."
+    "Controller가 보이지 않음 → Bone Layers 설정이나 Viewport 오버레이 옵션에서 본 표시가 켜져 있는지 확인한다.",
+    "관절 꺾임 시 형태가 찌그러짐 → Corrective Bones를 뼈대 구조에 직접 통합하여 다른 캐릭터에도 재사용할 수 있는 보정 설정을 적용한다."
   ],
   "related": [
     "Weight Paint",
@@ -91,5 +105,20 @@
   ],
   "at": "2026-11-04T13:39:22.262374+00:00",
   "improved_at": "2026-12-08T11:44:07.339272+00:00",
-  "improve_note": "메뉴 경로와 단축키 표현을 정돈하고, 검색 가이드 기준에 맞춰 요약문과 예시를 보완함."
+  "improve_note": "메뉴 경로와 단축키 표현을 정돈하고, 검색 가이드 기준에 맞춰 요약문과 예시를 보완함.",
+  "updates": [
+    {
+      "at": "2026-12-08T12:25:38+00:00",
+      "what": "Rigify 메타 릭에 Corrective Bones를 연동해 관절 꺾임 시 부피 손실을 방지하고 재사용하는 설정법을 추가했습니다.",
+      "sources": [
+        {
+          "title": "Blender Rigify 관절 변형 해결하는 Corrective Bones 설정",
+          "url": "https://www.blendernation.com/2026/12/05/fixing-ugly-deformations-with-corrective-bones-in-blender-and-rigify/"
+        }
+      ],
+      "source_keys": [
+        "p:2026-12-06-41f50dcabee98809"
+      ]
+    }
+  ]
 }

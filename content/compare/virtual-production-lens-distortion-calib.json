@@ -1,0 +1,77 @@
+{
+  "id": "virtual-production-lens-distortion-calib",
+  "title": "버추얼 프로덕션 카메라 렌즈 디스토션 캘리브레이션",
+  "task": "Calibrate physical camera distortion grids and apply custom lens data profiles inside real-time engines for in-camera VFX.",
+  "summary": "실제 카메라 렌즈의 왜곡과 수차 프로파일을 3D 및 실시간 엔진에 적용하여 인카메라 VFX(ICVFX)의 합성 정합성을 맞추는 작업입니다. 툴마다 네이티브 렌즈 왜곡 노드와 외부 프로파일(.lens, .stmap) 지원 방식에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Movie Clip Editor → Solve Panel → Lens 혹은 Compositing → Lens Distortion 노드",
+      "how": "체스보드 격자 영상을 촬영해 Focal Length와 Distortion 계수를 추정하거나, .stmap 파일을 불러와 왜곡을 반영합니다.",
+      "strength": "오픈소스 환경에서 노드 기반 왜곡 보정이 유연함",
+      "limit": "고급 실시간 렌즈 프로파일(.lens) 직접 호환에 제약이 있음"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Create Panel → Cameras → Physical Camera → V-Ray/Standard Camera 설정창",
+      "how": "카메라 속성 패널에서 VRayLensFile(.lens) 경로를 지정하거나 렌더 설정의 Lens Effect를 통해 물리적 왜곡을 적용합니다.",
+      "strength": "V-Ray 등 상용 렌더러와 연동된 정밀한 물리 렌즈 시뮬레이션",
+      "limit": "실시간 뷰포트 내 완벽한 왜곡 라이브 프리뷰는 플러그인 의존성이 높음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Attribute Editor → Camera Shape → Film Back / Arnold Lens 혹은 Undistort 노드",
+      "how": "카메라 셰이프 노드에서 왜곡 계수(Cubic Distortion)를 직접 입력하거나 전용 렌즈 왜곡 맵을 연결합니다.",
+      "strength": "VFX 파이프라인 표준에 맞춘 정밀한 카메라 매치무브 연동",
+      "limit": "기본 카메라만으로는 복잡한 비대칭 수차 표현이 번거로움"
+    },
+    {
+      "tool": "Houdini",
+      "where": "COP(Compositing Network) 혹은 Camera Object → Lens Distortion 노드",
+      "how": "Houdini의 컴포지팅 네트워크나 카메라 속성에서 격자 패턴 기반의 왜곡 맵을 계산하고 USD 파이프라인으로 넘깁니다.",
+      "strength": "절차적 데이터 처리를 통한 대규모 렌즈 왜곡 파이프라인 구축",
+      "limit": "아티스틱한 즉각적 조정보다 노드 구성 난도가 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Project Settings → Cinematics → Lens Distortion 혹은 Camera Calibration 플러그인",
+      "how": "Camera Calibration 패널을 열고 격자판 캘리브레이션 데이터나 렌즈 파일(.json/.lens)을 임포트하여 디스토션과 누락된 수차를 실시간 적용합니다.",
+      "strength": "ICVFX 환경에 최적화된 실시간 렌즈 왜곡 및 nDisplay 연동",
+      "limit": "사전 캘리브레이션 장비와 정밀한 측정 과정이 선행되어야 함"
+    }
+  ],
+  "pick": [
+    {
+      "case": "LED 월을 활용한 실시간 인카메라 VFX(ICVFX) 촬영",
+      "tool": "Unreal Engine",
+      "why": "Camera Calibration 플러그인을 통해 실제 영화용 렌즈의 왜곡 값을 LED 배경과 가상 카메라에 실시간으로 일치시킬 수 있기 때문입니다."
+    },
+    {
+      "case": "오프라인 고품질 렌더링 및 V-Ray 파이프라인 활용",
+      "tool": "3ds Max",
+      "why": "실제 카메라 렌즈 데이터(.lens)를 그대로 로드하여 물리적으로 정확한 비네팅과 왜곡을 렌더 결과물에 반영할 수 있기 때문입니다."
+    },
+    {
+      "case": "VFX 합성 전 영상 소스의 렌즈 왜곡 제거 및 복원(Undistort/Distort)",
+      "tool": "Blender",
+      "why": "Movie Clip Editor의 강력한 트래킹 및 왜곡 솔버를 통해 별도의 고가 툴 없이도 격자 캘리브레이션을 빠르게 수행할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "렌즈 캘리브레이션 데이터 교환 시 센서 크기(Sensor Size)와 종횡비(Aspect Ratio) 설정이 모든 DCC에서 일치하는지 확인합니다.",
+    "언리얼 엔진으로 렌즈 프로파일을 내보낼 때는 JSON 기반의 표준 캘리브레이션 포맷이나 정밀한 ST맵(ST-Map) 이미지를 사용합니다.",
+    "축 체계 변환 시 Z-up(Blender/3ds Max)과 Y-up(Maya/Houdini) 간 왜곡 오프셋이 틀어지지 않도록 카메라 트랜스폼을 베이크합니다.",
+    "익스포트 전 렌즈 디스토션이 적용된 상태인지, 왜곡이 제거된(Undistorted) 소스인지 파이프라인 팀원 간 명칭을 통일합니다."
+  ],
+  "apply": [
+    "실제 촬영 현장에서 격자판(Grid Chart)을 촬영한 뒤 각 DCC에서 디스토션 맵을 추출해 가상 카메라 프로파일로 등록합니다.",
+    "Unreal Engine의 nDisplay 환경에서 LED 월 왜곡과 물리 카메라의 왜곡 값을 동기화하여 시점 일치 오류를 방지합니다.",
+    "V-Ray 및 Arnold 렌더러에서 실제 렌즈의 비네팅과 색수차를 재현하여 합성 소스와의 이질감을 없앱니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '센서 크기(Sensor Back) 설정이 다른 상태에서 렌즈 왜곡 값을 불러와 화면 주변부가 어긋남', 'fix': '실제 촬영 카메라의 센서 물리 규격(Width/Height)을 각 DCC 카메라 설정에 정확히 입력한 후 캘리브레이션을 진행합니다.'}",
+    "{'mistake': '언리얼 엔진에서 렌즈 캘리브레이션 파일(.json) 적용 시 초점 거리(Focal Length) 범위가 맞지 않아 왜곡이 반대로 걸림', 'fix': '렌즈의 최소/최대 초점 거리 구간과 인코더 값이 캘리브레이션 데이터와 일치하는지 확인합니다.'}",
+    "{'mistake': '격자판 촬영 영상의 원근 왜곡(Perspective)이 심해 솔버가 렌즈 왜곡을 오인식함', 'fix': '격자판이 카메라 센서 평면과 최대한 평행을 이룬 상태에서 촬영된 프레임을 캘리브레이션에 사용합니다.'}"
+  ],
+  "at": "2026-12-08T12:30:33+00:00"
+}
