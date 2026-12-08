@@ -5,7 +5,7 @@
   "group": "자동화",
   "name": "Filter expressions",
   "title": "Filter expression — 조건으로 골라내기",
-  "summary": "Pixyz Studio의 필터 표현식(Filter Expressions)은 복잡한 CAD 데이터 구조에서 Python 코드를 반복 실행하지 않고 한 번의 호출로 조건에 맞는 요소를 빠르게 검색하고 제어하는 고급 검색 기능입니다.",
+  "summary": "Pixyz Studio의 필터 표현식(Filter Expressions)은 복잡한 CAD 데이터에서 반복문 없이 조건에 맞는 요소를 빠르게 검색하고 제어할 때 사용합니다.",
   "when": [
     "수만 개의 CAD 파츠 중 특정 이름이나 속성을 가진 오브젝트를 일괄 선택할 때",
     "선택되지 않은 불필요한 파츠들의 가시성을 한 번에 숨길 때",
@@ -13,10 +13,9 @@
   ],
   "steps": [
     "Pixyz Studio를 실행하고 CAD 데이터를 불러옵니다.",
-    "메뉴 바에서 Script 실행 또는 필터식을 적용할 Python 콘솔이나 관련 함수 영역을 엽니다.",
-    "씬 트리(Scene Tree) 구조를 대상으로 `scene.getFilteredOccurrences(filter)` 함수에 원하는 필터 표현식 문자열을 작성합니다.",
-    "예: `Property('Name').Matches('.*Hello.*')` 형태로 이름에 특정 텍스트가 포함된 오커런스를 검색합니다.",
-    "반환된 오커런스 리스트를 `scene.select(occs)` 등을 통해 뷰포트에서 선택 및 확인합니다."
+    "Python 콘솔이나 Script 에디터를 엽니다.",
+    "scene.getFilteredOccurrences(filter) 함수에 필터 표현식 문자열을 작성합니다.",
+    "반환된 오커런스 리스트를 scene.select(occs)로 Viewport에서 선택합니다."
   ],
   "params": [
     {
@@ -48,24 +47,32 @@
     {
       "title": "이름에 특정 텍스트가 포함된 파츠 선택",
       "steps": [
-        "필터 문자열에 `Property('Name').Matches('.*Bolt.*')`를 작성합니다.",
-        "`scene.getFilteredOccurrences(filter)`를 호출하여 조건에 맞는 볼트 파츠들을 검색합니다.",
-        "`scene.select(occs)`로 검색된 파츠들을 뷰포트에서 일괄 선택합니다."
+        "필터 문자열에 Property('Name').Matches('.*Bolt.*')를 작성합니다.",
+        "scene.getFilteredOccurrences(filter)를 호출해 볼트 파츠를 검색합니다.",
+        "scene.select(occs)로 검색된 파츠를 선택합니다."
       ]
     },
     {
       "title": "부모 재질 이름을 기준으로 하위 파츠 검색",
       "steps": [
-        "부모의 재질 조건과 일치하는 필터식 `Parent().Property('Material').Property('Name').Matches('.*8.*')`을 정의합니다.",
-        "`scene.getFilteredOccurrences(filter)` 함수에 필터를 전달합니다.",
-        "조건에 부합하는 하위 오커런스들을 씬에서 선택하여 재질 최적화 작업을 수행합니다."
+        "필터식 Parent().Property('Material').Property('Name').Matches('.*Steel.*')을 정의합니다.",
+        "scene.getFilteredOccurrences(filter) 함수에 필터를 전달합니다.",
+        "조건에 부합하는 하위 오커런스를 씬에서 선택합니다."
+      ]
+    },
+    {
+      "title": "특정 속성 값을 가진 오커런스 일괄 변경",
+      "steps": [
+        "필터식 Property('Category').Matches('.*Bracket.*')을 입력합니다.",
+        "검색된 오커런스에 SetProperty 함수를 적용합니다.",
+        "속성 값이 변경되었는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "정규 표현식 문법 오류(예: 점(.)과 별표(*) 누락) → 검색 결과가 비어있을 경우 `.*` 패턴과 대소문자를 정확히 확인합니다.",
-    "잘못된 속성 이름 지정(예: 'Name' 대신 'name' 사용) → CAD 메타데이터의 대소문자와 속성 키 이름을 정확히 일치시켜야 합니다.",
-    "오커런스가 아닌 컴포넌트 레벨에 오커런스 전용 함수 적용 → 함수가 적용되는 대상 엔티티 타입(Occurrence, Component 등)을 확인합니다."
+    "정규 표현식 문법 오류 → 검색 결과가 비어있을 경우 .* 패턴과 대소문자를 확인합니다.",
+    "잘못된 속성 이름 지정 → CAD 메타데이터의 대소문자와 속성 키 이름을 정확히 일치시킵니다.",
+    "오커런스가 아닌 컴포넌트 레벨에 오커런스 전용 함수 적용 → 함수가 적용되는 대상 엔티티 타입을 확인합니다."
   ],
   "related": [
     "Scene Tree",
@@ -96,5 +103,7 @@
     "Scene Tree",
     "FilteredOccurrences"
   ],
-  "at": "2026-11-03T12:04:32.836101+00:00"
+  "at": "2026-11-03T12:04:32.836101+00:00",
+  "improved_at": "2026-12-08T00:24:30.546735+00:00",
+  "improve_note": "summary 글자 수와 steps 개수를 맞추고, examples를 3개로 확장했습니다."
 }
