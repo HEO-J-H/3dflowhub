@@ -4,25 +4,26 @@
   "tool": "3ds Max",
   "error": "-- Unknown property: \"xxx\" in undefined",
   "title": "MAXScript Unknown property in undefined — 대상이 없을 때",
-  "summary": "MAXScript 실행 중 존재하지 않거나 현재 메모리에 로드되지 않은 undefined 상태의 객체 속성에 접근하려고 할 때 발생하는 오류입니다.",
+  "summary": "MAXScript 실행 중 삭제되었거나 로드되지 않은 undefined 객체의 속성에 접근할 때 발생하는 오류입니다. 변수 유효성 검사 누락이 주원인이며, if 문으로 노드 존재 여부를 확인해 해결합니다.",
   "causes": [
-    "변수에 할당된 3ds Max 노드가 삭제되었거나 유효하지 않은 경우",
-    "존재하지 않는 프로퍼티(Property)나 커스텀 어트리뷰트를 호출한 경우",
-    "Script 실행 시점이 노드가 생성되기 전인 경우"
+    "변수에 할당된 3ds Max 노드가 씬에서 삭제된 경우 — Listener 창의 스택 레이스나 변수 값을 확인합니다.",
+    "존재하지 않는 프로퍼티나 커스텀 어트리뷰트를 호출한 경우 — 객체 클래스 레퍼런스에서 사용 가능한 속성인지 대조합니다.",
+    "Script 실행 시점이 대상 노드가 생성되기 전인 경우 — Timeline이나 생성 순서를 점검합니다."
   ],
   "steps": [
-    "MAXScript Listener(F11)를 열어 오류가 발생한 줄의 코드를 확인합니다.",
-    "속성을 호출하기 전에 해당 노드가 존재하는지 if (isValidNode obj) 문으로 확인합니다.",
-    "변수 선언부에서 객체가 올바르게 지정되었는지 확인하고,필요시 다시 선택(SelectionSet)합니다.",
-    "오타로 인해 잘못된 프로퍼티 이름을 입력하지 않았는지 영문 철자를 검토합니다."
+    "MAXScript Listener(F11)를 열어 빨간색으로 출력된 오류 메시지와 줄 번호를 확인합니다.",
+    "오류가 난 코드 줄에서 문제가 된 변수 이름을 복사합니다.",
+    "Listener 창 하단 입력란에 변수 이름을 치고 Enter 를 눌러 현재 값이 undefined 로 나오는지 검토합니다.",
+    "코드에서 속성을 호출하기 전 if (isValidNode 변수명) 조건문을 추가해 객체가 있을 때만 실행되도록 수정합니다.",
+    "Script를 저장(Ctrl+S)하고 다시 실행(Ctrl+E)해 오류가 사라졌는지 검토합니다."
   ],
   "check": [
-    "MAXScript 코드를 재실행했을 때 Listener 창에 오류 메시지가 더 이상 나타나지 않는지 확인합니다.",
-    "뷰포트에서 대상 객체가 의도한 대로 정상 작동하는지 확인합니다."
+    "MAXScript Listener 창에 더 이상 Unknown property 오류가 나타나지 않는지 확인합니다.",
+    "Viewport에서 Script가 적용된 객체가 에러 없이 정상적으로 움직이는지 확인합니다."
   ],
   "prevent": [
-    "Script 작성 시 항상 유효성 검사(Validity Check) 구문을 포함합니다.",
-    "씬 객체를 참조하는 변수는 사용 직전에 다시 한번 갱신합니다."
+    "노드를 다루는 Script 작성 시 항상 유효성 검사 구문을 기본으로 포함합니다.",
+    "장면(Scene)이 바뀔 때 전역 변수에 남은 오래된 객체 참조를 초기화합니다."
   ],
   "keywords": [
     "MAXScript 오류",
@@ -46,5 +47,20 @@
       "author": "Amir Bilalov"
     }
   ],
-  "visuals_at": "2026-11-02T14:26:38+00:00"
+  "visuals_at": "2026-11-02T14:26:38+00:00",
+  "improved_at": "2026-12-08T20:08:56+00:00",
+  "variants": [
+    "MAXScript No such interface in undefined — 인터페이스가 없는 객체에 함수를 실행할 때, 클래스 형식을 확인하고 캐스팅합니다.",
+    "MAXScript Viewport에서 노드가 선택되지 않았을 때 — selection.count > 0 조건을 먼저 검사합니다."
+  ],
+  "faq": [
+    {
+      "q": "변수가 왜 갑자기 undefined 가 되나요?",
+      "a": "코드가 실행되기 전에 해당 객체가 삭제되었거나, 변수에 올바른 노드가 담기지 않았을 때 발생합니다."
+    },
+    {
+      "q": "isValidNode 외에 다른 확인 방법이 있나요?",
+      "a": "상태를 확인하는 엄격한 비교문인 isValidNode obj and not (isDeleted obj) 구문을 함께 쓰면 더 안전합니다."
+    }
+  ]
 }

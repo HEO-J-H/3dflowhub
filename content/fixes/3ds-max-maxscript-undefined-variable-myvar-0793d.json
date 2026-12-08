@@ -4,28 +4,29 @@
   "tool": "3ds Max",
   "error": "MAXScript: Undefined variable: myVar",
   "title": "MAXScript: Undefined variable: myVar – 3ds Max Script 변수 미정의 해결",
-  "summary": "MAXScript에서 myVar 변수가 정의되지 않아 Script가 실행되지 않는 오류입니다.",
+  "summary": "MAXScript 실행 중 myVar 변수가 정의되지 않아 멈추는 오류입니다. 변수 선언 누락이나 오타, 스코프 범위가 원인이며, 상단에 변수를 선언하거나 global 키워드를 지정해 해결합니다.",
   "causes": [
-    "변수 선언을 누락했음",
-    "변수 이름에 오타가 있음",
-    "스코프 외부에서 변수를 사용함",
-    "필요한 외부 .ms 파일이 로드되지 않음"
+    "변수 선언 누락 — Script 실행 전 변수명에 초기값을 할당하지 않았을 때 Listener에 Undefined variable 오류가 뜹니다",
+    "변수명 오타 — 코드 작성 중 대소문자나 스펠링이 달라져 3ds Max가 해당 변수를 인식하지 못합니다",
+    "스코프 범위 문제 — 함수나 rollout 내부에서 선언된 지역 변수를 외부에서 호출하거나 전역으로 쓰지 않았을 때 발생합니다",
+    "외부 .ms 파일 미로드 — 다른 Script에 있는 변수나 함수를 fileIn이나 include 없이 호출했을 때 나타납니다"
   ],
   "steps": [
-    "Script 상단에 myVar = <초기값> 형태로 변수를 선언한다",
-    "변수명을 정확히 입력했는지 스펠링을 확인한다",
-    "변수가 필요한 위치와 동일한 스코프에 선언했는지 확인한다(예: rollout 내부에서 사용한다면 rollout 외부에 선언하거나 global 키워드 사용)",
-    "필요한 경우, 외부 .ms 파일을 Include 또는 fileIn 명령으로 로드한다",
-    "MAXScript Listener 또는 Scripting → New Script 에서 Script를 다시 실행한다"
+    "MAXScript Listener 창(F11) 또는 Scripting 메뉴 → New Script 에서 문제가 발생한 .ms 파일을 엽니다.",
+    "오류 메시지에 언급된 myVar 변수가 처음 사용되기 전에 myVar = undefined 또는 초기값 형태로 선언되어 있는지 확인합니다.",
+    "변수명에 오타가 없는지 스펠링과 대소문자를 대조합니다.",
+    "함수나 rollout 내부에서 선언한 변수를 전역으로 쓰려면 변수 앞에 global myVar를 추가합니다.",
+    "외부 파일의 변수를 참조해야 한다면 fileIn \"path/to/script.ms\" 명령을 Script 상단에 추가해 파일을 먼저 불러옵니다.",
+    "Ctrl + E 를 눌러 Script를 재실행하고 Listener 창에 오류가 사라졌는지 확인합니다."
   ],
   "check": [
-    "MAXScript Listener 창에 오류 메시지가 사라지고 Script가 정상 실행되는지 확인한다",
-    "예상 출력이나 객체가 생성된 것을 뷰포트에서 확인한다"
+    "MAXScript Listener 하단에 Undefined variable 오류 문구가 더 이상 나타나지 않는지 확인합니다.",
+    "Viewport에서 Script가 정상적으로 실행되어 원하는 객체가 생성되거나 속성이 변경되었는지 확인합니다."
   ],
   "prevent": [
-    "변수를 사용할 때 항상 선언 후 사용한다",
-    "global 키워드를 사용해 스코프 문제를 방지한다",
-    "Script 저장 전 Ctrl+E 로 Syntax Check 를 수행한다"
+    "변수를 사용하기 전에 항상 상단에서 초기값과 함께 선언하는 습관을 들입니다.",
+    "함수나 롤아웃 외부에서도 접근해야 하는 변수는 global 키워드를 붙여 스코프 충돌을 방지합니다.",
+    "Script를 저장하고 실행하기 전 Ctrl + E Hotkey로 문법 오류가 없는지 미리 점검합니다."
   ],
   "keywords": [
     "MAXScript Undefined variable 오류",
@@ -49,5 +50,20 @@
       "author": "dentankuong"
     }
   ],
-  "visuals_at": "2026-11-07T02:49:50+00:00"
+  "visuals_at": "2026-11-07T02:49:50+00:00",
+  "improved_at": "2026-12-08T20:08:42+00:00",
+  "variants": [
+    "Type error: Call to undefined function – 함수 이름 오타나 Script가 로드되지 않았을 때 발생하며, 함수 정의부와 fileIn 경로를 점검합니다.",
+    "No '+ ' function for undefined – 변수가 정의되지 않은 상태(undefined)에서 연산을 수행할 때 발생하며, 변수 초기화 여부를 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "global 키워드는 어디에 써야 하나요?",
+      "a": "Script 최상단이나 함수 외부에서 global myVar = 10 형태로 선언하면 3ds Max 세션 전역에서 해당 변수를 공유할 수 있습니다."
+    },
+    {
+      "q": "Scripting 메뉴는 어디에 있나요?",
+      "a": "3ds Max 상단 메인 메뉴 바에서 Rendering 오른쪽의 Scripting 메뉴를 누르면 New Script와 MAXScript Listener를 실행할 수 있습니다."
+    }
+  ]
 }
