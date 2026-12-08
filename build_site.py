@@ -2354,6 +2354,12 @@ def build_aisetup() -> int:
     d = OUT / "ai-setup"
     d.mkdir(exist_ok=True)
     lv = {"쉬움": "🟢 쉬움", "보통": "🟡 보통", "어려움": "🔴 어려움"}
+    import guides as _gd
+    howto = {g["doc"].rstrip("/").lower(): g for g in _gd.load_all() if str(g.get("doc", "")).startswith("http")}
+
+    def how(x: dict) -> str:
+        g = howto.get(x["url"].rstrip("/").lower())
+        return f'<p><a class="rm-cta" href="../{learn_url(g)}">📘 한국어 설치·사용법</a></p>' if g else ""
     secs = ""
     for area in aisetup.AREAS:
         xs = [x for x in items if x["area"] == area]
@@ -2361,7 +2367,7 @@ def build_aisetup() -> int:
             continue
         rows = "".join(f'<li class="as-item"><a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["repo"].split("/")[1])}</b></a>'
                        f' <span class="k">{e(x["repo"].split("/")[0])} · ★ {x["stars"]:,} · {e(x["license"])} · {lv.get(x.get("level", ""), e(x.get("level", "")))}</span>'
-                       f'<p>{e(x["what"])}</p><p class="k">필요한 것: {e(x.get("need", ""))}</p></li>' for x in xs)
+                       f'<p>{e(x["what"])}</p><p class="k">필요한 것: {e(x.get("need", ""))}</p>{how(x)}</li>' for x in xs)
         secs += f'<h2>{e(area)}</h2><ul class="as-list">{rows}</ul>'
     body = ('<article class="doc"><h1>AI로 3D 작업 환경 만들기 — MCP·스킬·로컬 AI 자료 모음</h1>'
             '<p class="lead">AI가 블렌더·언리얼을 직접 조작하게 하는 MCP, AI에게 3D 작업법을 알려 주는 스킬, 내 PC에서 이미지로 3D를 만드는 '
