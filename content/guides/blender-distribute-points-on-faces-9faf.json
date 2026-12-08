@@ -5,18 +5,18 @@
   "group": "지오메트리 노드",
   "name": "Distribute Points on Faces",
   "title": "Distribute Points — 표면에 점 뿌리기",
-  "summary": "Distribute Points on Faces 노드는 Geometry Nodes 환경에서 메쉬 표면 위에 수많은 포인트를 무작위로 분산시키는 기능입니다. 풀밭, 자갈, 숲속의 나무처럼 반복되는 에셋을 효율적으로 배치할 때 필수적입니다.",
+  "summary": "Distribute Points on Faces 노드는 Geometry Nodes 환경에서 메쉬 표면 위에 포인트를 무작위로 분산시키는 기능입니다. 지형 위에 풀이나 나무 같은 오브젝트를 대량으로 배치할 때 씁니다.",
   "when": [
     "지형 메쉬 위에 풀이나 꽃, 바위 등의 Instance를 무작위로 심을 때",
-    "캐릭터 의복 표면이나 몬스터의 몸에 돌기, 털 등의 Particle 포인트를 생성할 때",
+    "캐릭터 의복 표면이나 몬스터의 몸에 털이나 돌기 포인트를 생성할 때",
     "도시 블록 위에 건물이나 가로등 배치를 위한 기준 포인트를 잡을 때"
   ],
   "steps": [
-    "대상 오브젝트를 선택하고 Modifier(렌치) 탭에서 Add Modifier를 누른 뒤 Geometry Nodes를 추가합니다.",
-    "Geometry Nodes 에디터 창을 열고, Group Input 노드와 Group Output 노드 사이에 Tab 키를 눌러 검색창을 엽니다.",
-    "검색창에 Distribute Points on Faces를 입력하고 노드를 생성하여 연결합니다.",
-    "포인트가 생성된 것을 확인하고, Instance on Points 노드를 추가하여 다른 오브젝트를 연결할 준비를 합니다.",
-    "뷰포트에서 표면 위에 포인트들이 고르게 분포된 것을 확인하면 성공입니다."
+    "대상 오브젝트를 선택하고 Modifier 탭에서 Add Modifier를 누른 뒤 Geometry Nodes를 추가합니다.",
+    "Geometry Nodes 에디터에서 Shift+A를 눌러 검색창을 엽니다.",
+    "검색창에 Distribute Points on Faces를 입력하고 노드를 생성하여 Group Input과 Group Output 사이에 연결합니다.",
+    "Instance on Points 노드를 추가하여 다른 오브젝트를 연결할 준비를 합니다.",
+    "Viewport에서 표면 위에 포인트들이 고르게 분포된 것을 확인합니다."
   ],
   "params": [
     {
@@ -52,16 +52,24 @@
     {
       "title": "바닥에 자갈 돌 무작위 배치",
       "steps": [
-        "평면(Plane) 오브젝트를 준비하고 Geometry Nodes를 적용합니다.",
+        "평면 오브젝트를 준비하고 Geometry Nodes를 적용합니다.",
         "Distribute Points on Faces 노드의 Distribution을 Poisson Disk로 변경합니다.",
-        "Distance Min 값을 조절해 돌끼리 겹치지 않도록 간격을 조절합니다."
+        "Distance Min 값을 조절해 돌끼리 겹치지 않도록 간격을 맞춥니다."
+      ]
+    },
+    {
+      "title": "숲속 나무 군락 만들기",
+      "steps": [
+        "지형 메쉬에 노드 트리를 연결하고 Distribute Points on Faces를 배치합니다.",
+        "Density 값을 낮추어 나무가 드문드문 생성되도록 설정합니다.",
+        "나무 모델을 Instance on Points에 연결해 숲을 완성합니다."
       ]
     }
   ],
   "mistakes": [
-    "포인트가 너무 작거나 보이지 않음 → Instance on Points 노드에 연결된 Instance 오브젝트의 스케일이 0이거나 너무 작지 않은지 확인합니다.",
+    "포인트가 보이지 않음 → Instance on Points 노드에 연결된 Instance 오브젝트의 스케일이 0이 아닌지 확인합니다.",
     "오브젝트 표면에 크기 왜곡이 생김 → Object 모드에서 Ctrl+A를 누르고 Apply Scale을 실행해 스케일을 1로 맞춥니다.",
-    "포인트 밀도를 높였는데 컴퓨터가 멈춤 → Density 값이 너무 높아서 발생하므로 값을 낮추거나 점 개수를 줄입니다."
+    "포인트 밀도를 높였는데 작동이 멈춤 → Density 값이 너무 높아서 발생하므로 값을 낮춥니다."
   ],
   "related": [
     "Instance on Points",
@@ -98,5 +106,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 노드 및 메뉴 영문 표기와 절차를 정확히 반영하여 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-08T13:27:06.304554+00:00",
+  "improve_note": "단축키 오류를 Tab에서 Shift+A로 수정하고 예시 3개를 확보했으며, 문체를 자연스럽게 다듬었습니다."
 }

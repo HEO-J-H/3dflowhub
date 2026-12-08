@@ -5,19 +5,18 @@
   "group": "지오메트리 노드",
   "name": "Instance on Points",
   "title": "Instance on Points — 점마다 복제",
-  "summary": "Blender의 Instance on Points 노드는 Geometry Nodes 환경에서 포인트 위치마다 지정한 3D 에셋을 Instance 형태로 가볍게 복제하여 배치하는 강력한 기능입니다.",
+  "summary": "Blender Geometry Nodes의 Instance on Points 노드로 포인트 위치마다 3D 에셋을 가볍게 복제하는 방법을 설명한다. 대규모 지형에 나무나 풀을 배치할 때 쓴다.",
   "when": [
-    "넓은 지형 위에 수많은 나무, 풀, 바위 등을 퍼포먼스 저하 없이 대량으로 배치할 때",
-    "건물의 창문이나 벽돌 패턴처럼 규칙적인 포인트 Grid에 반복 요소를 채울 때",
-    "Particle이나 산란(Scatter) 시뮬레이션 결과물에 실제 3D 모델을 연결할 때"
+    "지형 위에 나무나 바위 같은 3D 에셋을 성능 저하 없이 대량으로 배치할 때",
+    "규칙적인 Grid 위에 반복 요소를 채울 때",
+    "산란 시뮬레이션 결과물에 실제 3D 모델을 연결할 때"
   ],
   "steps": [
-    "대상 오브젝트를 선택하고 Modifier Properties 탭에서 Add Modifier → Geometry Nodes를 클릭하여 새로운 노드 네트워크를 생성합니다.",
-    "Geometry Nodes 수정자 패널 또는 상단 탭에서 Geometry Node 에디터로 진입합니다.",
-    "네트워크 뷰(Network View)에서 Shift+A 키를 누릅니다.",
-    "검색창에 Instance on Points를 입력하고 노드를 생성하여 Group Input과 Group Output 사이에 연결합니다.",
-    "Instance on Points 노드의 Instance 입력에 복제할 3D 소스 에셋(Mesh)을 드래그하여 Object Info 노드로 연결합니다.",
-    "Points 입력에 Distribute Points on Faces 노드를 연결하여 기준이 될 면 위에 무작위 포인트를 생성합니다."
+    "대상 오브젝트를 선택하고 Modifier Properties 패널에서 Add Modifier → Geometry Nodes를 클릭해 새로운 노드 네트워크를 만든다.",
+    "Geometry Node 에디터로 진입해 Viewport에서 Shift+A 키를 누른다.",
+    "검색창에 Instance on Points를 입력하고 노드를 생성해 Group Input과 Group Output 사이에 배치한다.",
+    "Instance on Points 노드의 Instance 입력에 복제할 3D 오브젝트나 Object Info 노드를 연결한다.",
+    "Points 입력에 Distribute Points on Faces 노드를 연결해 기준이 될 면 위에 포인트를 생성한다."
   ],
   "params": [
     {
@@ -47,27 +46,32 @@
   ],
   "examples": [
     {
-      "title": "지형 위에 무작위 풀밭 심기",
+      "title": "지형 위에 풀밭 심기",
       "steps": [
-        "바닥 지형 오브젝트에 Geometry Nodes를 추가합니다.",
-        "Distribute Points on Faces 노드로 지형 표면에 포인트를 뿌립니다.",
-        "Instance on Points 노드에 풀 모델의 Object Info를 연결합니다.",
-        "Random Value 노드를 Scale에 연결해 풀들의 크기를 다채롭게 만듭니다."
+        "바닥 지형에 Geometry Nodes 수정자를 추가한다.",
+        "Distribute Points on Faces 노드로 지형 표면에 포인트를 뿌린다.",
+        "Instance on Points 노드에 풀 모델의 Object Info를 연결한다."
       ]
     },
     {
-      "title": "격자 Grid에 건물 조명 배치",
+      "title": "격자 구조물에 조명 배치",
       "steps": [
-        "Mesh Grid 노드를 생성하여 Points 입력에 연결합니다.",
-        "Instance on Points 노드를 거쳐 가로세로 정렬된 조명 에셋을 배치합니다.",
-        "Transform 노드로 전체 Grid의 위치와 간격을 조절합니다."
+        "Mesh Grid 노드를 생성해 Points 입력에 연결한다.",
+        "Instance on Points 노드를 거쳐 정렬된 조명 에셋을 배치한다."
+      ]
+    },
+    {
+      "title": "컬렉션 에셋 무작위 배치",
+      "steps": [
+        "여러 개체로 구성된 Collection Info 노드를 준비한다.",
+        "Instance on Points 노드의 Instance에 연결하고 Pick Instance를 체크한다."
       ]
     }
   ],
   "mistakes": [
-    "소스 오브젝트의 Origin(중심점)이 엉뚱한 곳에 있음 → 오브젝트 모드에서 Object 메뉴 → Set Origin을 사용하여 중심점을 하단이나 정중앙으로 재설정합니다.",
-    "Instance가 너무 무거워 뷰포트가 느려짐 → 컬렉션을 인스턴스화하거나 뷰포트 디스플레이를 포인트 클라우드 모드로 전환하여 해결합니다.",
-    "스케일 값이 0으로 나와 보이지 않음 → Scale 파라미터의 기본값이 0으로 설정되어 있는지 확인하고 1로 수정합니다."
+    "소스 오브젝트의 중심점이 엉뚱한 곳에 있어 엉뚱하게 배치됨 → Object 모드에서 Set Origin을 사용해 중심점을 재설정한다.",
+    "Instance가 너무 많아 Viewport가 느려짐 → 컬렉션 단위를 인스턴스화하거나 표시 방식을 바꾼다.",
+    "스케일 값이 0으로 나와 보이지 않음 → Scale 파라미터가 0인지 확인하고 1로 수정한다."
   ],
   "related": [
     "Distribute Points on Faces",
@@ -98,5 +102,7 @@
     "Network View",
     "Instance"
   ],
-  "at": "2026-11-04T14:39:27.551665+00:00"
+  "at": "2026-11-04T14:39:27.551665+00:00",
+  "improved_at": "2026-12-08T13:27:14.156909+00:00",
+  "improve_note": "한국어 AI 말투를 정제하고, 불필요한 외래어와 괄호 병기를 정리해 자연스러운 가이드 톤으로 수정함"
 }
