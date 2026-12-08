@@ -21,10 +21,11 @@ def _alive(url: str) -> bool:
 
 
 def urls() -> list[str]:
+    import aisetup
     import assets
     import radar
     res = core._load_json(core.ROOT / "content" / "resources.json", {}).get("items") or []
-    return list(dict.fromkeys(x["url"] for x in assets.load() + radar.load() + res if str(x.get("url", "")).startswith("http")))
+    return list(dict.fromkeys(x["url"] for x in assets.load() + radar.load() + res + aisetup.load() if str(x.get("url", "")).startswith("http")))
 
 
 def run(max_n: int = MAX_PER_DAY, check=_alive) -> dict:

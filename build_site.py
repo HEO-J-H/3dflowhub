@@ -937,6 +937,9 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 .about-me{padding:20px 22px;border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--clay);border-left:6px solid var(--accent)}
 .about-me p{margin:0 0 12px;line-height:1.75;font-size:16.5px}.about-sign{margin:4px 0 0!important;color:var(--muted);font-weight:700}
 
+/* AI로 3D 작업 환경 (2026-12-08) */
+.as-list{list-style:none;padding:0;display:grid;gap:12px}.as-item{padding:14px 16px;border-radius:var(--r-lg);background:var(--surface-2)}
+.as-item p{margin:6px 0 0}.as-item .k{color:var(--muted);font-size:13px}.callout{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);margin:16px 0}
 /* 독학 로드맵 (2026-12-07) */
 .rm-weeks{list-style:none;margin:18px 0;padding:0;display:grid;gap:16px}
 .rm-week{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2)}
@@ -996,7 +999,7 @@ def page(title: str, body: str, root: str, domain_on: str = "", desc: str = SITE
 <footer><div class="wrap"><div class="cols"><a href="{root}about/">소개</a><a href="{root}showcase/">이번 주 작품</a><a href="{root}resources/">추천 자료</a><a href="{root}weekly/">주간 요약</a>
 <a href="{root}feed.xml">RSS 구독</a><a href="{CAFE_URL}" target="_blank" rel="noopener">네이버 카페</a><a href="{root}contact/">문의</a><a href="{root}privacy/">개인정보처리방침</a></div>
 © {datetime.now():%Y} {SITE_TITLE} · 3D를 배우고 나누는 사람들을 위한 큐레이션 · 원문 저작권은 각 출처에 있습니다 · {mail_link()}</div></footer>
-<script>const ROOT="{root}";(function(){{var SECS=["learn","manual","compare","guide","fix","changes","assets","recipes","resources","weekly","showcase","ai-made","radar"];var sec=location.pathname.split("/").filter(function(x){{return SECS.indexOf(x)>-1}})[0]||"";
+<script>const ROOT="{root}";(function(){{var SECS=["learn","manual","compare","guide","fix","changes","assets","recipes","resources","weekly","showcase","ai-made","ai-setup","radar"];var sec=location.pathname.split("/").filter(function(x){{return SECS.indexOf(x)>-1}})[0]||"";
 document.querySelectorAll("[data-sec]").forEach(function(a){{if(a.dataset.sec===sec)a.classList.add("on")}});
 document.querySelectorAll("[data-secs]").forEach(function(s){{if(s.dataset.secs.split(" ").indexOf(sec)>-1)s.classList.add("on")}});
 var dds=document.querySelectorAll("details.dd,details.mnav");dds.forEach(function(d){{d.addEventListener("toggle",function(){{if(d.open)dds.forEach(function(o){{if(o!==d)o.open=false}})}})}});
@@ -1011,7 +1014,8 @@ SITE_MENU = [
                ("guide/", "🧭", "도구별 정리", "도구별 소식·자료 한곳에")]),
     ("문제 해결", [("fix/", "🛠", "오류 해결", "오류 메시지로 원인과 해결"),
                  ("changes/", "🆕", "버전별 바뀐 점", "새 버전에서 달라진 것")]),
-    ("AI 3D", [("ai-made/", "🤖", "AI로 만든 3D 웹·툴", "AI와 혼자 만든 3D 웹·게임·애드온, 매일 업데이트"),
+    ("AI 3D", [("ai-setup/", "🧩", "AI로 3D 작업 환경 만들기", "블렌더·언리얼 MCP·스킬·로컬 AI 3D 생성"),
+               ("ai-made/", "🤖", "AI로 만든 3D 웹·툴", "AI와 혼자 만든 3D 웹·게임·애드온, 매일 업데이트"),
                ("radar/", "🛰️", "AI 3D 레이더", "지금 뜨는 3D AI 모델·데모·오픈소스")]),
     ("자료", [("assets/", "🎁", "무료 에셋", "텍스처·재질·HDRI"),
              ("resources/", "📎", "추천 자료", "강의·도구·커뮤니티")]),
@@ -1031,6 +1035,9 @@ def section_count(u: str) -> int | None:
         if u == "manual/":
             import manual
             return len(manual.load_all())
+        if u == "ai-setup/":
+            import aisetup
+            return len(aisetup.load())
         if u == "ai-made/":
             import showcase
             return sum(1 for i in showcase.auto_items() if i.get("kind") == "web")
@@ -2337,6 +2344,41 @@ def build_radar() -> int:
     return len(xs)
 
 
+def build_aisetup() -> int:
+    """AI로 3D 작업 환경 만들기 (/ai-setup/) — MCP·스킬·로컬 AI 3D·ComfyUI·에이전트 자료를 분야별로 (2026-12-08)."""
+    import aisetup
+    import linkcheck
+    items = linkcheck.keep(aisetup.load())
+    if not items:
+        return 0
+    d = OUT / "ai-setup"
+    d.mkdir(exist_ok=True)
+    lv = {"쉬움": "🟢 쉬움", "보통": "🟡 보통", "어려움": "🔴 어려움"}
+    secs = ""
+    for area in aisetup.AREAS:
+        xs = [x for x in items if x["area"] == area]
+        if not xs:
+            continue
+        rows = "".join(f'<li class="as-item"><a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["repo"].split("/")[1])}</b></a>'
+                       f' <span class="k">{e(x["repo"].split("/")[0])} · ★ {x["stars"]:,} · {e(x["license"])} · {lv.get(x.get("level", ""), e(x.get("level", "")))}</span>'
+                       f'<p>{e(x["what"])}</p><p class="k">필요한 것: {e(x.get("need", ""))}</p></li>' for x in xs)
+        secs += f'<h2>{e(area)}</h2><ul class="as-list">{rows}</ul>'
+    body = ('<article class="doc"><h1>AI로 3D 작업 환경 만들기 — MCP·스킬·로컬 AI 자료 모음</h1>'
+            '<p class="lead">AI가 블렌더·언리얼을 직접 조작하게 하는 MCP, AI에게 3D 작업법을 알려 주는 스킬, 내 PC에서 이미지로 3D를 만드는 '
+            '로컬 AI까지 — 3D 작업에 쓰는 것만 골라 분야별로 모았습니다. 매주 두 번 새로 찾고, 링크는 매일 확인합니다.</p>'
+            '<div class="callout"><b>처음이라면 이 순서로</b><ol>'
+            '<li><b>MCP 연결</b> — 지금 쓰는 3D 툴에 맞는 MCP를 골라 AI 앱(Claude 등)과 연결하면, 말로 "의자 하나 만들어 줘"처럼 시킬 수 있어요.</li>'
+            '<li><b>스킬</b> — AI가 3D 작업을 더 정확히 하도록 작업 요령을 넣어 주는 파일 묶음이에요. MCP와 함께 쓰면 결과가 좋아져요.</li>'
+            '<li><b>로컬 AI 3D 생성·ComfyUI</b> — 이미지 한 장으로 3D 모델을 만들어요. 대부분 NVIDIA 그래픽카드가 필요하니 “필요한 것”을 먼저 확인하세요.</li>'
+            '</ol><p class="k">설치하는 프로그램은 모두 각 저장소의 안내와 라이선스를 직접 확인하세요. 🟢🟡🔴는 프로그래머가 아닌 3D 작업자 기준 난이도입니다.</p></div>'
+            + secs + feedback_html() + '</article>')
+    (d / "index.html").write_text(page(
+        f"AI로 3D 작업 환경 만들기 — 블렌더 MCP·스킬·로컬 AI 3D 생성 - {SITE_TITLE}", body, "../",
+        desc="블렌더·언리얼 MCP 연결, Claude 스킬, 로컬 AI 3D 생성(TRELLIS·Hunyuan3D), ComfyUI 3D 워크플로를 분야별·난이도별로 정리.",
+        canonical=f"{BASE_URL}/ai-setup/"), encoding="utf-8")
+    return len(items)
+
+
 def build_roadmaps() -> int:
     """도구별 독학 로드맵 (/learn/roadmap/<도구>/) — '3ds Max 독학', '블렌더 기초 순서' 같은 큰 검색어의 입구 (2026-12-07)."""
     import guides as _g
@@ -2806,6 +2848,7 @@ def build() -> dict:
     build_compare()  # 주제별 툴 비교
     build_projects()  # 따라 만들기
     build_roadmaps()  # 도구별 독학 로드맵
+    build_aisetup()  # AI로 3D 작업 환경 만들기
     build_events()  # 공모전·게임 잼
     build_radar()  # AI 3D 레이더
     write_llms_txt(learn_guides)  # AI 검색용 안내
