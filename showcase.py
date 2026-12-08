@@ -130,6 +130,17 @@ def _youtube(week: int) -> list[dict]:
 WEB_TOPICS = ["threejs", "react-three-fiber", "webgl", "webgpu", "gaussian-splatting", "blender-addon"]
 
 
+# 데모 주소가 영상·SNS·저장소면 '직접 열어 보는 작품'이 아님 (사장님 2026-12-08: 데모 열기 → 유튜브만 나옴)
+NOT_DEMO = ("youtube.com", "youtu.be", "bilibili.com", "tiktok.com", "instagram.com", "x.com", "twitter.com",
+            "facebook.com", "vimeo.com", "github.com", "npmjs.com", "pypi.org", "discord.gg", "linktr.ee")
+
+
+def _not_demo(url: str) -> bool:
+    from urllib.parse import urlparse
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    return any(host == d or host.endswith("." + d) for d in NOT_DEMO)
+
+
 def _github_web(n: int = 3, days: int = 21) -> list[dict]:
     """개인이 만든 3D 웹·툴 — 최근 만든 공개 저장소 중 데모 주소(homepage)가 있고 별이 붙기 시작한 것.
     홍보가 부족한 개인 작업을 소개 (사장님 2026-12-08: AI 관리자가 찾아서 게시, 개입 최소)."""
@@ -148,7 +159,7 @@ def _github_web(n: int = 3, days: int = 21) -> list[dict]:
             continue
         for x in r.json().get("items", []):
             home = (x.get("homepage") or "").strip()
-            if x["full_name"] in have or x.get("fork") or x.get("archived") or not home.startswith("https://"):
+            if x["full_name"] in have or x.get("fork") or x.get("archived") or not home.startswith("https://") or _not_demo(home):
                 continue
             have.add(x["full_name"])
             out.append({"id": "gh-" + x["full_name"].replace("/", "-").lower(), "kind": "web", "title": x["name"][:80],
@@ -213,7 +224,7 @@ def _idea(i: dict, idea: str) -> str:
 
 def collect_auto() -> int:
     """매일 호출(evolve), 하루 3~5개. 새 작품 추가 수를 돌려준다."""
-    have = check_alive(auto_items())
+    have = [i for i in check_alive(auto_items()) if not (i.get("kind") == "web" and _not_demo(i["url"]))]
     seen = {i["id"] for i in have}
     week = int(datetime.now(timezone.utc).strftime("%V"))
     new = []

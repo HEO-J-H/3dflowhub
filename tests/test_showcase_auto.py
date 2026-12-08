@@ -48,3 +48,10 @@ def test_idea_marks_license():
     assert showcase._idea({"license": "mit"}, "x").startswith("[코드 적용 가능")
     assert showcase._idea({"license": "noassertion"}, "x").startswith("[글감·링크만")
     assert showcase._idea({"license": "mit"}, "") == ""
+
+
+def test_not_demo_filters_video_and_social():
+    assert showcase._not_demo("https://www.youtube.com/watch?v=1")
+    assert showcase._not_demo("https://m.youtube.com/@x")
+    assert not showcase._not_demo("https://koerye.github.io/foliage/")  # github.io 데모는 통과
+    assert not showcase._not_demo("https://notyoutube.com/")

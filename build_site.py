@@ -1523,13 +1523,18 @@ def build_showcase() -> None:
                 f'<span class="k">{artist} · {src} · <a href="{e(i["url"])}" target="_blank" rel="noopener">원본 보기</a></span>'
                 f'<span class="n">👀 볼 포인트: {e(i["note"])}</span></figcaption></figure>')
 
+    import guides as _gd
+    howto = {g["doc"]: g for g in _gd.load_all() if str(g.get("doc", "")).startswith("http")}  # 이 작품의 한국어 사용법 가이드
+
     def web_card(i: dict) -> str:
+        g = howto.get(i["url"])
+        how = f'<a class="rm-cta" href="../{learn_url(g)}">📘 한국어 사용법 보기</a>' if g else ""
         return (f'<figure class="acard"><a class="aplay" href="{e(i["url"])}" target="_blank" rel="noopener" aria-label="{e(i["title"])} 데모 열기">'
                 + (f'<img src="{e(i["thumb"])}" alt="" loading="lazy">' if i.get("thumb") else "")
                 + f'<span class="pl">▶ 데모 열기</span></a><figcaption><b>{e(i["title"])}</b>'
                 f'<span class="k"><a href="{e(i["artist_url"])}" target="_blank" rel="noopener">{e(i["artist"])}</a> · ★ {i.get("stars", 0)} · '
                 f'<a href="{e(i["repo"])}" target="_blank" rel="noopener">코드 보기</a></span>'
-                f'<span class="n">{"🤖 AI로 제작 · " if i.get("ai_made") else ""}👀 볼 포인트: {e(i["note"])}</span></figcaption></figure>')
+                f'<span class="n">{"🤖 AI로 제작 · " if i.get("ai_made") else ""}👀 볼 포인트: {e(i["note"])}</span>{how}</figcaption></figure>')
 
     wcards = "".join(web_card(i) for i in auto if i["kind"] == "web")
     auto = [i for i in auto if i["kind"] != "web"]
