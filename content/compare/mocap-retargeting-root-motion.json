@@ -1,0 +1,84 @@
+{
+  "id": "mocap-retargeting-root-motion",
+  "title": "모션캡처 데이터 루트 모션 정화 및 리타겟팅",
+  "task": "Clean up raw motion capture skeleton data, fix foot sliding, and bake root motion curves for gameplay locomotion systems.",
+  "summary": "모션캡처 로우 데이터를 정리하고 발 미끄러짐을 보정하며 게임플레이 이동을 위한 루트 모션 베이크를 수행하는 비교 가이드입니다. 각 DCC와 엔진은 고유한 스켈레톤 구조와 베이크 솔루션을 가집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Graph Editor 및 Dope Sheet → NLA Editor / Action Editor",
+      "how": "N-Panel 또는 Add-on을 통해 루트 본의 키프레임을 추출하고, Graph Editor에서 발 미끄러짐 구간을 찾아 필터를 적용합니다.",
+      "strength": "무료 환경에서 Add-on과 강력한 NLA 블렌딩 조합 가능",
+      "limit": "네이티브 루트 모션 추출 기능이 다소 수동적임"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Motion Panel → Trajectories 및 Workbench / Motion Mixer",
+      "how": "Biped 또는 CAT 릭을 활용해 Trajectory에서 루트 모션을 고정하고, Workbench 필터로 발 미끄러짐을 보정합니다.",
+      "strength": "Biped 기반의 직관적인 키프레임 보정과 궤적 편집",
+      "limit": "커스텀 스켈레톤 처리 시 복잡한 수동 작업 필요"
+    },
+    {
+      "tool": "Maya",
+      "where": "Trax Editor 및 Graph Editor → Motion Trail",
+      "how": "HumanIK 릭을 설정한 뒤 Trax Editor에서 루트 모션을 별도 채널로 베이크하고, Graph Editor의 Euler Filter로 노이즈를 정리합니다.",
+      "strength": "산업 표준 HumanIK 시스템과 정교한 그래프 편집",
+      "limit": "초기 릭 설정과 파이프라인 연동이 복잡함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "KineFX 네트워크 → Retarget Motion / Blend Motion 노드",
+      "how": "KineFX 노드 기반 파이프라인에서 VEX나 프로시저럴 노드로 발 접지(Foot Planting)와 루트 모션을 수학적으로 계산하여 베이크합니다.",
+      "strength": "프로시저럴한 대량 모션 데이터 일괄 처리 및 노드 제어",
+      "limit": "애니메이션 아티스트에게 진입 장벽이 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Animation Sequence Editor → Retargeter 및 Root Motion 매개변수",
+      "how": "에디터 내에서 IK Retargeter를 통해 캐릭터 간 모션을 이식하고, Sequence 설정에서 Enable Root Motion을 체크하여 베이크합니다.",
+      "strength": "게임 엔진 내에서 즉시 루트 모션과 발 미끄러짐 확인 가능",
+      "limit": "정밀한 키프레임 미세 조정은 외부 DCC가 유리함"
+    },
+    {
+      "tool": "MotionBuilder",
+      "where": "Navigator → Character Settings 및 Plot Animation",
+      "how": "Characterize 완료 후 Plot Animation 메뉴에서 Root Translation과 Rotation을 베이스 본으로 베이크하고 Stride Warp를 조정합니다.",
+      "strength": "모션캡처 데이터 클렌징 및 리타게팅의 업계 표준 속도",
+      "limit": "구형 인터페이스와 단독 라이선스 비용 부담"
+    }
+  ],
+  "pick": [
+    {
+      "case": "프로젝트 파이프라인에서 대량의 모션 캡처 데이터를 자동 정제해야 할 때",
+      "tool": "Houdini",
+      "why": "KineFX 노드를 통해 발 접지와 루트 모션 추출을 스크립트와 노드로 일괄 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내부에서 빠르게 모션을 이식하고 루트 모션을 테스트할 때",
+      "tool": "Unreal Engine",
+      "why": "IK Retargeter와 에디터 내 루트 모션 옵션으로 별도의 외부 툴 왕복 없이 즉시 검증이 가능하기 때문입니다."
+    },
+    {
+      "case": "고급 관성 필터와 빠르고 직관적인 모션 클렌징이 필요할 때",
+      "tool": "MotionBuilder",
+      "why": "오랫동안 모션캡처 정제 표준으로 쓰인 만큼 Plot과 Trajectory 편집 기능이 가장 직관적이기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "FBX 파일 포맷으로 익스포트할 때 Axis Conversion 설정에서 Up Axis를 Z-Up 또는 Y-Up으로 일치시킵니다.",
+    "루트 본(Root Bone)과 캐릭터 힙 본의 명명 규칙(Naming Convention)을 원본과 타겟 간에 통일합니다.",
+    "스케일 단위(Unit Scale)를 미터법 기준으로 일치시켜 엔진 내에서 크기가 어긋나는 현상을 방지합니다.",
+    "애니메이션 익스포트 시 불필요한 콘스트레인트나 제어용 릭 본을 제외하고 실제 게임 뼈대만 베이크합니다."
+  ],
+  "apply": [
+    "공포 게임에서 좀비 캐릭터의 엉키는 무브먼트 데이터를 정제해 자연스러운 추적 이동 구현하기",
+    "RPG 게임의 캐릭터 이동 루프 애니메이션에서 루트 모션을 추출해 완벽한 이동 속도 일치시키기",
+    "서로 다른 체형의 몬스터 간에 Mocap 데이터를 리타게팅한 뒤 발 미끄러짐을 일괄 보정하기"
+  ],
+  "pitfalls": [
+    "발 미끄러짐이 남는 현상 → Graph Editor에서 발이 지면에 닿는 구간의 Z축 키프레임을 고정하거나 접지 필터 적용",
+    "루트 모션 베이크 후 캐릭터가 제자리에서 미끄러지는 현상 → Root 본과 Pelvis 본의 애니메이션 분리 및 락 설정 확인",
+    "FBX 익스포트 시 축 방향이 뒤틀리는 현상 → DCC의 Up Axis 설정을 언리얼/유니티 엔진 표준에 맞게 재지정"
+  ],
+  "at": "2026-12-08T15:35:03+00:00"
+}

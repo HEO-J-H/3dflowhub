@@ -1,0 +1,77 @@
+{
+  "id": "subsurface-scattering-skin-shader",
+  "title": "서브서페이스 스캐터링(SSS) 캐릭터 피부 셰이더 설정",
+  "task": "Configure multi-layered subsurface scattering parameters, specular maps, and scatter radius for realistic digital human skin.",
+  "summary": "디지털 휴먼의 피부나 반투명 재질을 사실적으로 표현하려면 다층 서브서피스 산란과 산란 반경을 정밀하게 제어해야 합니다. 툴마다 셰이더 아키텍처와 맵 채널 처리 방식이 달라 세팅 경로와 최적화 접근법에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Material → Principled BSDF 노드의 Subsurface Weight 및 Radius",
+      "how": "Principled BSDF 노드에서 Subsurface Weight를 높이고, RGB별 산란 반경(Radius)과 SSS 맵을 연결합니다. Eevee Next나 Cycles에서 실시간으로 산란 깊이를 확인할 수 있습니다.",
+      "strength": "직관적인 노드 기반 설정과 Cycles의 정확한 물리 기반 산란",
+      "limit": "실시간 뷰포트와 최종 패스 간의 산란 강도 차이 조정 필요"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Material Editor → Arnold Standard Surface 또는 V-RayMtl의 SSS 파라미터",
+      "how": "Arnold 셰이더의 Subsurface Weight와 Radius 값을 조정하거나 V-Ray Skin 전용 셰이더를 할당합니다. 맵 슬롯에 스캐터링 컬러와 반경 텍스처를 연결하여 세밀한 제어가 가능합니다.",
+      "strength": "V-Ray 및 Arnold와의 강력한 연동을 통한 하이엔드 렌더링",
+      "limit": "설정 메뉴가 복잡하고 툴별 셰이더 호환성 확인 필요"
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade → AiStandardSurface 또는 V-Ray Mtl의 Subsurface 설정",
+      "how": "Hypershade에서 AiStandardSurface 노드를 생성하고 Subsurface 채널에 텍스처를 연결합니다. Scatter Radius를 통해 빛이 피부 속으로 침투하는 거리를 채널별로 조절합니다.",
+      "strength": "VFX 파이프라인에 최적화된 표준화된 셰이더 구조",
+      "limit": "뷰포트 상호작용성보다 렌더 뷰 확인 위주의 작업"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Principled Shader VOP 또는 Karma Material Builder",
+      "how": "Material Builder 내부에서 Subsurface VOP 노드를 추가하고 전용 Scatter 맵과 Radius 파라미터를 연결합니다. Karma XPU나 Mantra를 통해 대규모 군중의 피부 렌더링을 처리합니다.",
+      "strength": "프로시저럴 맵 제어 및 대규모 씬에서의 일관성",
+      "limit": "피부 셰이딩 세팅의 러닝커브가 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Material Editor → Shading Model을 Subsurface로 변경",
+      "how": "머티리얼 세부 정보에서 Shading Model을 Subsurface로 설정하고, Base Color, Roughness와 함께 Subsurface 컬러 노드를 연결합니다. 스칼라 파라미터로 산란 강도를 실시간 제어합니다.",
+      "strength": "실시간 환경에서 고품질 디지털 휴먼 렌더링 구현",
+      "limit": "모바일 및 구형 플랫폼에서의 성능 부하"
+    }
+  ],
+  "pick": [
+    {
+      "case": "실시간 게임 엔진에서 고품질 디지털 휴먼 제작",
+      "tool": "Unreal Engine",
+      "why": "Subsurface 프로파일과 실시간 렌더링 최적화 기능이 강력해 게임 컷씬과 실시간 애플리케이션에 적합합니다."
+    },
+    {
+      "case": "영화 및 시네마틱 파이프라인의 극사실주의 렌더링",
+      "tool": "Maya",
+      "why": "V-Ray 또는 Arnold와의 완벽한 호환성으로 복잡한 파이프라인에서도 일관된 피부 톤과 산란을 유지합니다."
+    },
+    {
+      "case": "독립 아티스트의 빠른 프로토타이핑 및 렌더링",
+      "tool": "Blender",
+      "why": "Principled BSDF 하나로 복잡한 피부 산란을 직관적으로 세팅하고 Cycles로 빠르게 결과물을 확인할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 이동 시 미터법과 센티미터 등 씬 단위를 통일해야 산란 반경(Scatter Radius) 값이 왜곡되지 않습니다.",
+    "텍스처 내보내기 시 RGB 채널별 산란 반경 맵의 감마(Gamma) 설정이 변하지 않도록 주의합니다.",
+    "FBX 또는 USD 내보내기 시 머티리얼 슬롯 이름과 UV 세트를 일치시켜 텍스처 연결 오류를 방지합니다.",
+    "노멀 맵과 디스플레이스먼트의 세기가 툴마다 다르게 해석될 수 있으므로 접선(Tangent) 방향 설정을 확인합니다."
+  ],
+  "apply": [
+    "영화 시네마틱 캐릭터의 얼굴 피부와 귀 주변의 투광 효과 구현에 활용합니다.",
+    "게임 내 NPC 및 플레이어 캐릭터의 실시간 피부 질감 최적화에 적용합니다.",
+    "식물 잎이나 대리석 조각상처럼 빛이 투과하는 자연물 렌더링에 응용합니다."
+  ],
+  "pitfalls": [
+    "산란 반경 값이 너무 클 때 → 피부가 플라스틱처럼 투명해지므로 실제 스케일에 맞춰 반경 값을 낮춥니다.",
+    "텍스처 맵의 감마 값이 잘못되었을 때 → 선형 공간(Linear Space) 설정을 확인하고 맵의 색상 공간을 올바르게 지정합니다.",
+    "노멀 맵 세기가 과도할 때 → 피부 표면의 산란 효과가 깨지므로 노멀 강도를 낮추거나 디테일을 수정합니다."
+  ],
+  "at": "2026-12-08T15:34:53+00:00"
+}
