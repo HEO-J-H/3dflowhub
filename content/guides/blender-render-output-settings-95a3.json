@@ -5,19 +5,19 @@
   "group": "렌더링",
   "name": "Render output settings",
   "title": "렌더 출력 설정(Resolution·포맷)",
-  "summary": "Blender Render Output Settings는 뷰포트에서 작업한 3D 씬을 이미지나 애니메이션 영상 파일로 저장하기 위해 Resolution, 파일 형식, 코덱 등을 설정하는 제어판입니다.",
+  "summary": "Blender Output Properties에서 3D 씬을 이미지나 영상 파일로 저장하기 위해 Resolution와 파일 형식을 설정합니다. 최종 렌더링 결과를 저장할 때 사용합니다.",
   "when": [
     "모델링이나 애니메이션 작업이 끝나고 최종 결과물을 이미지 파일로 저장할 때",
     "시퀀스 애니메이션을 동영상 파일이나 연속된 이미지로 렌더링할 때",
     "배경이 투명한 PNG 이미지나 알파 채널이 포함된 영상을 출력할 때"
   ],
   "steps": [
-    "Properties 패널에서 Output Properties(인쇄기 아이콘) 탭을 클릭합니다.",
-    "Resolution 패널에서 Resolution X와 Resolution Y 값을 입력하여 렌더링 Resolution를 설정합니다.",
-    "Frame Range 패널에서 시작 프레임과 끝 프레임을 지정하여 애니메이션 출력 범위를 설정합니다.",
-    "Output 항목의 폴더 아이콘을 클릭하여 저장할 경로를 지정합니다.",
-    "File Format을 PNG 또는 FFmpeg Video 등으로 변경합니다.",
-    "상단 메뉴 바에서 Render → Render Image(Hotkey F12) 또는 Render Animation을 실행해 렌더링을 시작합니다."
+    "Properties 패널에서 Output Properties 탭을 엽니다.",
+    "Resolution 패널에서 Resolution X와 Resolution Y 값을 입력해 Resolution를 설정합니다.",
+    "Frame Range 패널에서 시작 프레임과 끝 프레임을 지정합니다.",
+    "Output 항목의 폴더 아이콘을 눌러 저장할 경로를 지정합니다.",
+    "File Format을 PNG 또는 FFmpeg Video로 변경합니다.",
+    "상단 메뉴 바에서 Render → Render Image(Hotkey F12) 또는 Render Animation을 실행합니다."
   ],
   "params": [
     {
@@ -49,23 +49,32 @@
     {
       "title": "투명 배경의 제품 홍보용 PNG 이미지 저장",
       "steps": [
-        "Output Properties 탭에서 Film 항목의 Transparent를 체크합니다.",
-        "File Format을 PNG로 설정하고 Color는 RGBA로 선택합니다.",
-        "Hotkey F12를 눌러 렌더링 후 Image → Save As로 저장합니다."
+        "Render Properties 탭에서 Film 항목의 Transparent를 체크합니다.",
+        "Output Properties에서 File Format을 PNG로 고르고 Color를 RGBA로 선택합니다.",
+        "Hotkey F12를 눌러 렌더링한 뒤 Image → Save As로 저장합니다."
       ]
     },
     {
       "title": "턴테이블 애니메이션을 MP4 동영상으로 출력",
       "steps": [
-        "Frame Range에서 Start와 End 프레임을 전체 애니메이션 구간으로 설정합니다.",
+        "Frame Range에서 Start와 End 프레임을 전체 애니메이션 구간으로 지정합니다.",
         "File Format을 FFmpeg Video로 변경합니다.",
         "Encoding 메뉴에서 Container를 MPEG-4로 선택한 뒤 Render Animation을 실행합니다."
+      ]
+    },
+    {
+      "title": "고해상도 이미지 시퀀스 추출",
+      "steps": [
+        "Resolution X와 Y에 3840×2160 등 원하는 Resolution를 입력합니다.",
+        "File Format을 PNG로 설정하여 프레임별로 이미지가 끊겨 저장되도록 합니다.",
+        "Render Animation을 실행해 이미지 시퀀스 파일들을 생성합니다."
       ]
     }
   ],
   "mistakes": [
-    "애니메이션을 렌더링했는데 한 장의 이미지만 덮어써짐 → File Format이 이미지 포맷으로 되어 있는지 또는 Render Animation 대신 Render Image를 눌렀는지 확인하고 FFmpeg Video로 변경하세요.",
-    "배경이 투명해야 하는데 검은색으로 나옴 → Film 설정에서 Transparent가 체크되어 있고 Color 모드가 RGBA인지 확인하세요."
+    "애니메이션을 렌더링했는데 한 장의 이미지만 덮어써짐 → File Format이 이미지로 설정되어 있거나 Render Image를 실행했는지 확인하고, FFmpeg Video 또는 이미지 시퀀스로 변경 후 Render Animation을 실행하세요.",
+    "배경이 투명해야 하는데 검은색으로 나옴 → Film 설정에서 Transparent가 체크되어 있고 Color 모드가 RGBA인지 확인하세요.",
+    "동영상 파일이 재생되지 않음 → FFmpeg Video 설정에서 Container가 올바른 코덱으로 지정되었는지 확인하세요."
   ],
   "related": [
     "Render Properties",
@@ -96,5 +105,7 @@
     "Resolution Y",
     "Frame Range"
   ],
-  "at": "2026-11-04T11:19:20.037888+00:00"
+  "at": "2026-11-04T11:19:20.037888+00:00",
+  "improved_at": "2026-12-08T03:34:23.428932+00:00",
+  "improve_note": "출력 설정 단계를 표준 UI 경로에 맞추고 실무 예시와 오류 해결 항목을 보완함"
 }
