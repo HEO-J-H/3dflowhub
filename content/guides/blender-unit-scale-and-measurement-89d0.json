@@ -5,18 +5,17 @@
   "group": "기본 조작",
   "name": "Unit scale and measurement",
   "title": "단위·치수 재기(Measure)",
-  "summary": "Blender의 Units 설정은 씬 전체의 길이·각도·질량 단위를 정의해 모델링·수출 시 스케일 일관성을 유지합니다.",
+  "summary": "Blender의 Units 설정과 Measure 도구로 씬의 길이 단위를 지정하고 실제 거리를 측정해 모델링 스케일의 일관성을 유지합니다.",
   "when": [
-    "건축·제품 모델링처럼 실제 크기가 중요한 프로젝트를 시작할 때",
-    "다른 DCC 툴·엔진과 에셋을 교환해 스케일 오류를 방지하고 싶을 때",
-    "측정 도구(Measure)로 정확한 거리·각도를 표시해 협업·리뷰를 할 때"
+    "건축이나 제품 모델링처럼 실제 크기가 중요한 프로젝트를 시작할 때",
+    "다른 DCC 툴과 에셋을 교환해 스케일 오류를 방지하고 싶을 때",
+    "측정 도구로 정확한 거리와 각도를 표시해 검토할 때"
   ],
   "steps": [
-    "Properties → Scene 탭 → Units 섹션 열기 (Hotkey: N → View → Sidebar → Scene)",
-    "Unit System 드롭다운에서 Metric 또는 Imperial 선택",
-    "Unit Scale 입력란에 1.0(미터)·0.01(센티미터) 등 프로젝트에 맞는 값 입력",
-    "Length, Mass, Time 등 필요한 단위 옵션을 필요에 따라 켜기 (Separate Units 등)",
-    "툴바(T) → Measure 툴 선택 후 3D 뷰에서 클릭·드래그해 거리·각도 측정"
+    "Properties 패널에서 Scene 탭으로 이동",
+    "Units 섹션을 열고 Unit System에서 Metric 또는 Imperial 선택",
+    "Unit Scale 값을 입력해 실제 단위와 비율 맞추기",
+    "툴바에서 Measure 도구를 선택해 3D Viewport에서 드래그하여 거리 측정"
   ],
   "params": [
     {
@@ -48,26 +47,32 @@
     {
       "title": "건축 모델을 미터 단위로 설정",
       "steps": [
-        "Scene → Units 열고 Unit System을 Metric으로",
-        "Unit Scale을 1.0으로 설정 (1 Blender Unit = 1 m)",
-        "Length를 Meter로 확인",
-        "Measure 툴로 문 폭 3 m 측정"
+        "Scene 속성에서 Unit System을 Metric으로 지정",
+        "Unit Scale을 1.0으로 설정해 1유니트를 1m로 맞추기",
+        "Measure 도구로 문 폭 측정"
       ]
     },
     {
-      "title": "게임 에셋을 센티미터 단위로 Export",
+      "title": "게임 에셋을 센티미터 단위로 맞추기",
       "steps": [
-        "Unit System을 Metric 유지",
-        "Unit Scale을 0.01로 설정 (1 Blender Unit = 1 cm)",
-        "Separate Units 켜서 100 cm → 1 m 로 표시 확인",
-        "Export 시 Scale 적용 옵션 비활성화"
+        "Unit System을 Metric으로 유지",
+        "Unit Scale을 0.01로 설정",
+        "Separate Units를 켜서 센티미터 단위 확인"
+      ]
+    },
+    {
+      "title": "제품 디자인 치수 확인",
+      "steps": [
+        "Units 설정에서 Length를 Millimeters로 변경",
+        "Measure 도구를 활성화해 부품 간격 측정",
+        "Viewport에서 수치 확인"
       ]
     }
   ],
   "mistakes": [
-    "스케일을 적용하지 않은 채 Unit Scale만 바꾸면 기존 오브젝트가 100배·0.01배로 변함 → Ctrl+A → Apply Scale 로 스케일 적용 후 단위 설정",
-    "Separate Units를 끄면 큰 값이 10000처럼 표시돼 읽기 어려움 → Separate Units 체크",
-    "Metric을 선택했는데 Length를 Inch로 남겨두면 단위 혼동 → Length 옵션을 Unit System에 맞게 일치"
+    "오브젝트 스케일을 적용하지 않은 채 Unit Scale을 바꾸면 크기가 틀어짐 → Ctrl+A 키를 눌러 Apply Scale 실행",
+    "Separate Units를 끄면 큰 값이 소수점으로 길게 표시되어 읽기 어려움 → Separate Units 옵션 켜기",
+    "Metric을 골랐는데 Length가 Inch로 유지되면 혼동 발생 → Length 옵션을 시스템에 맞게 일치"
   ],
   "related": [
     "Scene Properties",
@@ -98,5 +103,7 @@
     "View",
     "Sidebar"
   ],
-  "at": "2026-11-05T00:12:36.154127+00:00"
+  "at": "2026-11-05T00:12:36.154127+00:00",
+  "improved_at": "2026-12-08T18:29:00.964390+00:00",
+  "improve_note": "단축키 경로 오류를 수정하고 예시 항목을 3개로 맞추었으며, 어색한 한국어 표현을 다듬었습니다."
 }

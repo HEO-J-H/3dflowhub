@@ -5,18 +5,18 @@
   "group": "UV",
   "name": "Smart UV Project",
   "title": "Smart UV Project — 자동 UV",
-  "summary": "Blender의 Smart UV Project는 별도의 심(Seam) 작업 없이 모델의 각도를 계산하여 UV를 자동으로 빠르고 간편하게 펼쳐주는 기능입니다. 규칙적인 패턴 텍스처를 입힐 때 유용합니다.",
+  "summary": "Blender의 Smart UV Project는 별도의 심 작업 없이 모델의 각도를 계산하여 UV를 자동으로 빠르고 간편하게 펼쳐주는 기능입니다. 복잡한 하드서페이스 모델의 UV를 빠르게 대략적으로 펼치고 싶을 때 유용합니다.",
   "when": [
-    "복잡한 하드서페이스 모델의 UV를 빠르게 대략적으로 펼치고 싶을 때",
+    "복잡한 하드서페이스 모델의 UV를 대략적으로 빠르게 펼치고 싶을 때",
     "수동으로 심을 자를 시간이 부족하거나 Prototype 텍스처를 입혀야 할 때",
     "규칙적인 패턴 텍스처를 오브젝트에 빠르게 적용하고자 할 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
-    "A 키를 눌러 모든 면(Mesh)을 선택합니다.",
-    "상단 메뉴에서 UV > Smart UV Project를 클릭합니다.",
-    "팝업 창에서 Angle Limit(각도 제한)과 Island Margin(조각 간격) 값을 설정한 뒤 OK를 누릅니다.",
-    "UV Editing 탭으로 이동하여 뷰포트에서 자동으로 펼쳐진 UV 조각들을 확인합니다."
+    "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 전환합니다.",
+    "A 키를 눌러 모든 메쉬를 선택합니다.",
+    "Viewport 상단 메뉴에서 UV → Smart UV Project를 선택합니다.",
+    "팝업 창에서 Angle Limit과 Island Margin 값을 조절한 뒤 OK를 클릭합니다.",
+    "UV Editing 탭에서 전개된 UV 조각들을 확인합니다."
   ],
   "params": [
     {
@@ -38,25 +38,34 @@
   ],
   "examples": [
     {
-      "title": "단순한 기하학적 형태(건축물, 박스 등) 빠르게 텍스처링하기",
+      "title": "건축물과 박스 형태의 기하학적 오브젝트 빠르게 텍스처링하기",
       "steps": [
-        "건물이나 상자 형태의 오브젝트를 Edit Mode에서 전체 선택(A)합니다.",
-        "UV > Smart UV Project를 실행합니다.",
-        "기본 설정값으로 OK를 누른 뒤 Material을 적용해 텍스처 흐름을 확인합니다."
+        "건물이나 상자 모델을 Edit Mode에서 전체 선택합니다.",
+        "UV 메뉴에서 Smart UV Project를 실행합니다.",
+        "기본 설정값으로 확인을 누른 뒤 재질을 적용해 텍스처 흐름을 확인합니다."
       ]
     },
     {
-      "title": "하드서페이스 기계 부품 초안 UV 전개",
+      "title": "하드서페이스 기계 부품 초안 UV 전개하기",
       "steps": [
         "복잡한 하드서페이스 모델을 Edit Mode에서 전체 선택합니다.",
-        "Angle Limit을 적절히 조절하여 불필요하게 쪼개지는 조각을 줄입니다.",
-        "Island Margin을 약간 주어 텍스처 굽기(Bake) 오류를 예방합니다."
+        "Angle Limit 값을 조절해 불필요하게 쪼개지는 조각을 줄입니다.",
+        "Island Margin을 설정해 텍스처 굽기 오류를 예방합니다."
+      ]
+    },
+    {
+      "title": "Prototype 모델에 반복 패턴 텍스처 입히기",
+      "steps": [
+        "패턴을 입힐 오브젝트를 Edit Mode에서 전체 선택합니다.",
+        "Smart UV Project를 실행하여 UV를 빠르게 펼칩니다.",
+        "타일링되는 텍스처를 적용해 간격을 점검합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트의 스케일이 적용되지 않음 (Scale 값이 1이 아님) → Object Mode에서 Ctrl+A > All Transforms를 실행하여 스케일을 초기화한 뒤 다시 UV를 폅니다.",
-    "조각이 너무 잘게 쪼개짐 → Smart UV Project 팝업 창의 Angle Limit 값을 높여서 면이 덜 쪼개지도록 조절합니다."
+    "오브젝트 스케일이 1이 아님 → Object Mode에서 Ctrl+A를 누른 뒤 All Transforms를 실행해 스케일을 초기화한다.",
+    "조각이 너무 잘게 쪼개짐 → Smart UV Project 팝업 창에서 Angle Limit 값을 높인다.",
+    "텍스처가 겹쳐서 깨짐 → Island Margin 값을 늘려 조각 사이의 여백을 확보한다."
   ],
   "related": [
     "Unwrap",
@@ -100,5 +109,7 @@
         "p:2026-11-04-65ef35f2d89a22b9"
       ]
     }
-  ]
+  ],
+  "improved_at": "2026-12-08T18:29:42.322349+00:00",
+  "improve_note": "메뉴 경로를 화살표 표기로 수정하고, 실수를 명확한 문제-해결 구조로 다듬었으며, 예시를 3개로 맞추었다."
 }
