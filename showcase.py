@@ -155,6 +155,7 @@ def _github_web(n: int = 3, days: int = 21) -> list[dict]:
                         "artist": x["owner"]["login"][:60], "artist_url": x["owner"]["html_url"], "url": home,
                         "repo": x["html_url"], "embed": "", "stars": x["stargazers_count"],
                         "thumb": f"https://opengraph.githubassets.com/1/{x['full_name']}",
+                        "license": ((x.get("license") or {}).get("spdx_id") or "NONE").lower(),
                         "info": f"{t} · {(x.get('description') or '')[:300]}"})
     return sorted(out, key=lambda i: -i["stars"])[:n]
 
@@ -200,6 +201,16 @@ def check_alive(items: list[dict], check=_alive) -> list[dict]:
     return out
 
 
+OK_LICENSES = {"mit", "apache-2.0", "bsd-2-clause", "bsd-3-clause", "isc", "mpl-2.0", "unlicense", "cc0-1.0"}
+
+
+def _idea(i: dict, idea: str) -> str:
+    """코드를 가져다 쓸 수 있는 건 허용 라이선스일 때만 — 나머지는 '링크 소개·가이드 글감'으로만 (2026-12-08 사장님 검토)."""
+    if not idea:
+        return ""
+    return f"[코드 적용 가능 · {i['license'].upper()}] {idea}" if i.get("license") in OK_LICENSES else f"[글감·링크만 · 라이선스 {i.get('license', '?').upper()}] {idea}"
+
+
 def collect_auto() -> int:
     """매일 호출(evolve), 하루 3~5개. 새 작품 추가 수를 돌려준다."""
     have = check_alive(auto_items())
@@ -218,7 +229,7 @@ def collect_auto() -> int:
         return 0
     now = _now()
     ex = getattr(_notes, "extra", {"ai_made": set(), "ideas": {}})
-    new = [{**i, "note": notes[i["id"]], "at": now, "ai_made": i["id"] in ex["ai_made"], "idea": ex["ideas"].get(i["id"], "")}
+    new = [{**i, "note": notes[i["id"]], "at": now, "ai_made": i["id"] in ex["ai_made"], "idea": _idea(i, ex["ideas"].get(i["id"], ""))}
            for i in new if i["id"] in notes and i["artist"]]
     core._save_json(AUTO_PATH, {"note": "작가가 임베드·퍼가기를 허용한 작품만 자동 소개 (Sketchfab·YouTube)",
                                 "items": (new + have)[:AUTO_KEEP]})

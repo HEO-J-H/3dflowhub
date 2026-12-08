@@ -42,3 +42,9 @@ def test_check_alive_drops_after_two_fails():
     once = showcase.check_alive([a, b], chk)
     assert [i["id"] for i in once] == ["a", "b"] and once[0]["fails"] == 1  # 하루 실패는 유지
     assert [i["id"] for i in showcase.check_alive(once, chk)] == ["b"]  # 이틀 연속 실패면 내림
+
+
+def test_idea_marks_license():
+    assert showcase._idea({"license": "mit"}, "x").startswith("[코드 적용 가능")
+    assert showcase._idea({"license": "noassertion"}, "x").startswith("[글감·링크만")
+    assert showcase._idea({"license": "mit"}, "") == ""
