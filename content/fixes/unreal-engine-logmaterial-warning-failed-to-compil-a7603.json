@@ -1,0 +1,38 @@
+{
+  "id": "unreal-engine-logmaterial-warning-failed-to-compil-a7603",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogMaterial: Warning: Failed to compile material because texture sampler limit exceeded",
+  "title": "LogMaterial: Warning: Failed to compile material because texture sampler limit e",
+  "summary": "Unreal Engine에서 머티리얼을 컴파일할 때 허용된 텍스처 샘플러 개수를 초과하면 발생하는 경고입니다. 주로 하나의 머티리얼 내부에 너무 많은 Texture Sample 노드가 연결되어 있을 때 발생합니다.",
+  "causes": [
+    "하나의 머티리얼 Graph에 너무 많은 Texture Sample 노드가 직접 연결되어 있음",
+    "믹스(Blend)나 레이어(Layer) 머티리얼 구조에서 과도한 텍스처를 동시에 샘플링함",
+    "루프나 복잡한 커스텀 머티리얼 노드 내부에서 샘플러 제한을 초과함"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 발생한 머티리얼을 더블 클릭해 Material Editor를 엽니다.",
+    "Graph 패널에서 사용하지 않는 Texture Sample 노드를 찾아 삭제합니다.",
+    "여러 장의 텍스처를 하나로 묶는 Texture Atlas 방식을 사용하거나 Channel Packing(RGB 채널에 각각 다른 맵 배치)을 적용합니다.",
+    "불필요한 텍스처 노드가 많다면 머티리얼 Instance(Material Instance) 구조로 분리합니다.",
+    "메뉴 바에서 Apply 버튼을 눌러 에러가 사라졌는지 확인합니다."
+  ],
+  "check": [
+    "Material Editor에서 Apply 후 출력 로그에 해당 경고 메시지가 더 이상 나타나지 않습니다.",
+    "Viewport에서 머티리얼이 정상적으로 컴파일되어 적용되는지 확인합니다."
+  ],
+  "prevent": [
+    "한 머티리얼에 들어가는 Texture Sample 노드 개수를 플랫폼 허용 한도 이내로 유지합니다.",
+    "Channel Packing을 적극 활용해 텍스처 파일과 샘플러 사용량을 줄입니다."
+  ],
+  "keywords": [
+    "텍스처 샘플러 초과",
+    "Texture sampler limit exceeded",
+    "머티리얼 Compile 오류",
+    "Unreal Engine 텍스처 제한",
+    "LogMaterial Warning"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-08T00:01:45+00:00"
+}

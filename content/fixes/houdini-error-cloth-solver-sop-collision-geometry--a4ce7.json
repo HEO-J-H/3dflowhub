@@ -1,0 +1,37 @@
+{
+  "id": "houdini-error-cloth-solver-sop-collision-geometry--a4ce7",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Cloth solver sop: Collision geometry has no point normals",
+  "title": "Error: Cloth solver sop: Collision geometry has no point normals 오류 해결 방법",
+  "summary": "Houdini에서 Cloth Solver SOP 노드가 충돌(Collision) 지오메트리를 계산할 때 필수적인 포인트 법선(Point Normals) 데이터가 없어 발생하는 오류입니다. 충돌 오브젝트에 법선 속성이 누락되었거나 계산되지 않았을 때 나타납니다.",
+  "causes": [
+    "충돌체로 연결된 지오메트리(Collision Geometry)에 Normal 어트리뷰트가 존재하지 않음",
+    "Polyped나 Import된 CAD 파일에서 법선 정보가 유실되었거나 읽히지 않음",
+    "이전 노드에서 지오메트리를 변형(Transform)하거나 재구성하는 과정에서 포인트 어트리뷰트가 삭제됨"
+  ],
+  "steps": [
+    "네트워크 뷰에서 충돌 지오메트리 스트림의 끝에 Normal SOP 노드를 추가합니다.",
+    "Normal SOP 노드의 파라미터 패널에서 Compute Normals 옵션이 Point 속성으로 켜져 있는지 확인합니다.",
+    "Mesh나 Polygon의 법선 방향이 뒤집혀 있다면 Reverse SOP 노드를 함께 추가하거나 Normal SOP 내에서 방향을 바로잡습니다.",
+    "Vellum Object 노드 내부의 Collision 탭에서 올바른 충돌 지오메트리 경로가 지정되었는지 확인합니다."
+  ],
+  "check": [
+    "Geometry Spreadsheet의 Point 탭에서 N 어트리뷰트(Nx, Ny, Nz) 값이 정상적으로 생성되었는지 확인합니다.",
+    "Viewport에서 충돌 오브젝트에 시각적 법선 벡터가 올바른 방향을 향하는지 점검하고 에러가 사라졌는지 확인합니다."
+  ],
+  "prevent": [
+    "외부에서 모델링 파일을 불러올 때 Import 단계에서 법선 데이터가 함께 로드되도록 설정합니다.",
+    "시뮬레이션 입력 직전에 Normal SOP를 배치하는 습관을 들여 충돌체 데이터 무결성을 유지합니다."
+  ],
+  "keywords": [
+    "Cloth solver sop 충돌 오류",
+    "Collision geometry has no point normals",
+    "Houdini vellum 충돌 법선 없음",
+    "Houdini cloth 에러 해결",
+    "Normal SOP 노드 추가"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-08T00:01:48+00:00"
+}
