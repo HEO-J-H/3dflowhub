@@ -1599,7 +1599,7 @@ with h_promo:
     # 네이버 카페(3dmaxs) 자동 게시 — 승인 모드에선 여기서 승인한 초안만 정해진 요일(월·수·금 20시)에 올라감
     import naver_cafe as _nc
     _cq = _nc.state()["queue"]
-    _cw = [x for x in _cq if x["status"] in ("draft", "approved", "failed")]
+    _cw = [x for x in _cq if x["status"] in ("draft", "approved", "failed", "held")]
     _cp = [x for x in _cq if x["status"] == "posted"]
     st.subheader(f"☕ 네이버 카페 3dmaxs ({len(_cw)} 대기 · {len(_cp)} 게시)")
     _cc = _nc._cfg()
@@ -1608,7 +1608,7 @@ with h_promo:
                + "·".join("월화수목금토일"[d] for d in _cc["days"]) + f" {_cc['hour']}시 · 게시판 '초보 3DS MAX'")
     for x in _cw[:4]:
         with st.container(border=True):
-            st.markdown(f"**{x['subject']}** — `{ {'draft': '승인 대기', 'approved': '승인됨 · 다음 게시 차례', 'failed': '실패'}[x['status']] }`")
+            st.markdown(f"**{x['subject']}** — `{ {'draft': '승인 대기', 'approved': '승인됨 · 다음 게시 차례', 'failed': '실패', 'held': '보류 · 카페에서 안 보이는 글자 있음'}[x['status']] }`")
             if x.get("error"):
                 st.caption(f"실패 이유: {x['error'][:160]}")
             with st.expander("본문 미리보기"):

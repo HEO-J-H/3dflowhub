@@ -56,3 +56,9 @@ def test_weekly_special_on_tuesday(monkeypatch, tmp_path):
     tue_21 = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
     assert "게시 완료" in nc.run(tue_21) and sent[0]["kind"] == "news"
     assert nc.run(tue_21).startswith("게시 시각 아님")
+
+
+def test_lost_chars_detects_simplified_chinese_only():
+    import naver_cafe
+    assert naver_cafe.lost_chars("树种预设 나무") != ""
+    assert naver_cafe.lost_chars("나무 🙂 漢字") == ""  # 이모지·번체 한자는 문제없음

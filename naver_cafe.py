@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import html
+import json
 import os
 import secrets
 import sys
@@ -91,6 +92,7 @@ def refill_drafts() -> int:
     used = {x["id"] for x in s["queue"]}
     waiting = [x for x in s["queue"] if x["status"] in ("draft", "approved")]
     cands = [g for g in guides.load_all() if g.get("tool") == c["tool"] and g["id"] not in used
+             and not lost_chars(json.dumps(g, ensure_ascii=False))  # 간체가 섞인 가이드는 카페 글로 만들지 않음
              and len(g.get("steps") or []) >= 3 and g.get("summary")]
     cands.sort(key=lambda g: (not g.get("videos"), not g.get("reviewed"), g.get("at", "")))
     added = 0
@@ -170,6 +172,11 @@ def _ms949(t: str) -> str:
     return "".join(ch for ch in t if _cp949_ok(ch))
 
 
+def lost_chars(t: str) -> str:
+    """카페(MS949)에서 사라질 한자 — 중국어 간체 등. 이모지는 빠져도 뜻이 안 깨지므로 셈하지 않음 (2026-12-08)."""
+    return "".join(ch for ch in t if "㐀" <= ch <= "鿿" and not _cp949_ok(ch))
+
+
 def _cp949_ok(ch: str) -> bool:
     try:
         ch.encode("cp949")
@@ -246,6 +253,10 @@ def run(now: datetime | None = None) -> str:
         if item["status"] != "approved":
             return "특집 글 이미 처리됨"
     else:
+        for x in s["queue"]:  # 간체 등이 섞여 글자가 빠질 초안은 보류하고 알림 (사람이 손본 뒤 다시 승인)
+            if x["status"] == "approved" and not x.get("kind") and lost_chars(x["subject"] + x["content"]):
+                x["status"] = "held"
+                core.send_mail(f"카페 글 보류: {x['subject'][:40]}", f"카페에서 표시되지 않는 글자({lost_chars(x['subject'] + x['content'])[:20]})가 있어 보류했습니다.\n현황판 홍보 탭에서 고친 뒤 승인해 주세요.")
         item = next((x for x in s["queue"] if x["status"] == "approved" and not x.get("kind")), None)
     if not item:
         return "승인된 초안 없음 — 현황판 홍보 탭에서 승인"
