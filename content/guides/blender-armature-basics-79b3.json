@@ -5,19 +5,19 @@
   "group": "리깅",
   "name": "Armature basics",
   "title": "Armature — 뼈대 만들기",
-  "summary": "Blender Armature는 3D 모델에 뼈대(Skeleton)를 심고 메쉬를 연결하여 캐릭터나 오브젝트를 자유롭게 움직일 수 있게 만드는 핵심 리깅 시스템입니다.",
+  "summary": "Blender Armature는 3D 모델에 뼈대(Skeleton)를 심고 메쉬를 연결하여 캐릭터나 오브젝트를 움직이게 만드는 리깅 시스템입니다. 유기적인 캐릭터나 기계 관절을 제어할 때 씁니다.",
   "when": [
     "캐릭터, 동물, 몬스터 등 유기적인 형태를 움직이게 만들 때",
-    "기계 관절이나 문짝 등 회전 축이 필요한 하드서페이스 오브젝트를 제어할 때",
+    "기계 관절이나 문짝 등 회전 축이 필요한 오브젝트를 제어할 때",
     "의류나 천 같은 요소를 뼈대의 움직임에 따라 변형시키고 싶을 때"
   ],
   "steps": [
-    "3D 뷰포트에서 Shift + A 키를 누르고 Armature → Single Bone을 선택하여 첫 뼈대를 생성합니다.",
-    "Tab 키를 눌러 Edit Mode로 진입한 후, E 키를 눌러 뼈대를 돌출(Extrude)시키며 전체 구조를 만듭니다.",
+    "3D Viewport에서 Shift + A 키를 누르고 Armature → Single Bone을 선택하여 첫 뼈대를 생성합니다.",
+    "Tab 키를 누르고 Edit Mode로 진입한 후, E 키를 눌러 뼈대를 돌출(Extrude)시키며 전체 구조를 만듭니다.",
     "Alt + P 키를 눌러 뼈대 간의 상하 관계(Parenting)를 설정하거나 해제합니다.",
-    "Object Mode로 돌아와(Tab) 메쉬를 먼저 선택하고, Shift를 누른 채 Armature를 나중에 선택합니다.",
-    "Ctrl + P 키를 누르고 With Automatic Weights를 선택하여 뼈대와 메쉬를 자동 웨이트로 연결합니다.",
-    "Pose Mode(Ctrl + Tab)로 진입하여 R 키 등으로 뼈를 회전하며 움직임을 테스트합니다."
+    "Object Mode로 돌아와 메쉬를 먼저 선택하고, Shift를 누른 채 Armature를 선택합니다.",
+    "Ctrl + P 키를 누르고 With Automatic Weights를 선택하여 뼈대와 메쉬를 연결합니다.",
+    "Pose Mode로 진입하여 R 키로 뼈를 회전하며 움직임을 테스트합니다."
   ],
   "params": [
     {
@@ -42,22 +42,31 @@
       "title": "이족 보행 캐릭터 팔 움직이기",
       "steps": [
         "어깨, 팔꿈치, 손목 순으로 뼈대를 Extrude(E)하여 배치합니다.",
-        "Mesh와 Armature를 선택하고 Ctrl + P로 자동 웨이트를 적용합니다.",
-        "Pose Mode에서 팔마디 뼈대를 선택하고 R 키를 눌러 자연스럽게 굽혀지는지 확인합니다."
+        "메쉬와 뼈대를 선택하고 Ctrl + P로 자동 웨이트를 적용합니다.",
+        "Pose Mode에서 팔마디 뼈대를 선택하고 R 키를 눌러 굽혀지는지 확인합니다."
       ]
     },
     {
       "title": "문 개폐 애니메이션 만들기",
       "steps": [
-        "문 힌지(경첩) 위치에 뼈대의 루트를 맞춥니다.",
+        "문 경첩 위치에 뼈대의 루트를 맞춥니다.",
         "문을 구성하는 메쉬를 뼈대에 Parent(Ctrl + P) 시킵니다.",
-        "Pose Mode에서 뼈대를 Z축 기준으로 회전하여 문이 열리는 애니메이션을 테스트합니다."
+        "Pose Mode에서 뼈대를 회전하여 문이 열리는 애니메이션을 테스트합니다."
+      ]
+    },
+    {
+      "title": "단단한 하드서페이스 오브젝트 리깅",
+      "steps": [
+        "움직일 파츠별로 뼈대를 나누어 배치합니다.",
+        "메쉬의 각 파츠를 개별 본에 Bone 방식으로 Parent 시킵니다.",
+        "Pose Mode에서 뼈대를 움직여 파츠가 정확히 따라오는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "스케일 값이 틀어진 경우 → Object Mode에서 Ctrl + A를 누르고 All Transforms를 적용하여 스케일을 1.0으로 맞춘 뒤 웨이트를 다시 입힙니다.",
-    "웨이트가 엉뚱하게 칠해진 경우 → Weight Paint 모드로 전환하여 브러시(Weight Brush)로 해당 정점의 영향력을 직접 수정합니다."
+    "스케일 값이 틀어진 경우 → Object Mode에서 Ctrl + A를 누르고 All Transforms를 적용해 스케일을 맞춘 뒤 웨이트를 다시 입힙니다.",
+    "웨이트가 엉뚱하게 칠해진 경우 → Weight Paint 모드로 전환하여 브러시로 해당 정점의 영향력을 직접 수정합니다.",
+    "뼈대가 메쉬에 가려져 보이지 않는 경우 → Armature 데이터 속성에서 Viewport Display의 In Front를 켭니다."
   ],
   "related": [
     "Weight Paint",
@@ -90,5 +99,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "블렌더의 리깅 및 웨이트페인팅 절차가 정확한 단축키와 함께 잘 서술되어 있습니다."
-  }
+  },
+  "improved_at": "2026-12-08T10:03:44.662336+00:00",
+  "improve_note": "summary 길이(90~150자)를 맞추고 examples를 3개로 정리했으며, 오탈자와 어색한 번역투를 자연스럽게 수정했습니다."
 }
