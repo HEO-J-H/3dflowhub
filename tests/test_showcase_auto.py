@@ -10,7 +10,8 @@ def test_collect_auto_keeps_only_noted_items(tmp_path, monkeypatch):
          "embed": "https://sketchfab.com/models/1/embed", "thumb": "", "info": "hard surface"}
     b = {**a, "id": "yt-2", "kind": "youtube", "artist": ""}  # 작가 이름 없으면 제외
     c = {**a, "id": "sf-3"}  # 해설 없으면 제외
-    monkeypatch.setattr(showcase, "_sketchfab", lambda: [a, c])
+    monkeypatch.setattr(showcase, "_sketchfab", lambda n=6: [a, c])
+    monkeypatch.setattr(showcase, "_github_web", lambda: [])
     monkeypatch.setattr(showcase, "_youtube", lambda week: [b])
     monkeypatch.setattr(core, "llm", lambda *x, **k: json.dumps({"notes": {"sf-1": "베벨 처리를 보세요", "yt-2": "x"}}))
     assert showcase.collect_auto() == 1

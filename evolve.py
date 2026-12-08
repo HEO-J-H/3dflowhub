@@ -973,7 +973,7 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
             log.info("네이버 카페: %s", r)
     except Exception as e:
         log.warning("네이버 카페 실패: %s", e)
-    if force or _due(strategy, "showcase_at", 6 * 86400):  # 이번 주 작품 자동 소개 (주 1회, AI 1회)
+    if force or _due(strategy, "showcase_at", 20 * 3600):  # 작품 자동 소개 (매일, AI 1회, 하루 3~5개)
         try:
             import showcase
             n_sc = showcase.collect_auto()

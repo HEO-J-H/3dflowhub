@@ -83,7 +83,7 @@ def request_message(item: dict, lang: str = "ko") -> str:
 # Sketchfab 스태프 픽(임베드 공개) · 유튜브 브레이크다운(퍼가기 허용, oEmbed 로 확인). 작가 이름·원본 링크 필수,
 # 한국어 '볼 포인트' 해설을 붙여 공부 자료로. 그림을 내려받아 저장하지 않고 원래 서비스의 임베드·썸네일 주소만 씀.
 AUTO_PATH = core.ROOT / "content" / "showcase_auto.json"
-AUTO_KEEP = 30
+AUTO_KEEP = 60  # 매일 수집(2026-12-08)이라 늘림
 INDEX_MIN = 6  # 이만큼 쌓이기 전에는 검색 제외 (빈·얇은 페이지 방지)
 YT_QUERIES = ["3d environment breakdown", "character sculpt breakdown zbrush", "houdini fx breakdown",
               "unreal engine environment breakdown", "blender animation breakdown", "substance painter texturing breakdown"]
@@ -130,7 +130,7 @@ def _youtube(week: int) -> list[dict]:
 WEB_TOPICS = ["threejs", "react-three-fiber", "webgl", "webgpu", "gaussian-splatting", "blender-addon"]
 
 
-def _github_web(n: int = 6, days: int = 45) -> list[dict]:
+def _github_web(n: int = 3, days: int = 21) -> list[dict]:
     """개인이 만든 3D 웹·툴 — 최근 만든 공개 저장소 중 데모 주소(homepage)가 있고 별이 붙기 시작한 것.
     홍보가 부족한 개인 작업을 소개 (사장님 2026-12-08: AI 관리자가 찾아서 게시, 개입 최소)."""
     import os
@@ -143,7 +143,7 @@ def _github_web(n: int = 6, days: int = 45) -> list[dict]:
     out, have = [], set()
     for t in WEB_TOPICS:
         r = requests.get("https://api.github.com/search/repositories", headers=hdr, timeout=20,
-                         params={"q": f"topic:{t} created:>{since} stars:>15", "sort": "stars", "per_page": 5})
+                         params={"q": f"topic:{t} created:>{since} stars:>3", "sort": "updated", "per_page": 8})
         if not r.ok:
             continue
         for x in r.json().get("items", []):
@@ -173,12 +173,12 @@ def _notes(items: list[dict]) -> dict:
 
 
 def collect_auto() -> int:
-    """주 1회 호출(evolve). 새 작품 추가 수를 돌려준다."""
+    """매일 호출(evolve), 하루 3~5개. 새 작품 추가 수를 돌려준다."""
     have = auto_items()
     seen = {i["id"] for i in have}
     week = int(datetime.now(timezone.utc).strftime("%V"))
     new = []
-    for fn in (lambda: _sketchfab(), lambda: _youtube(week), lambda: _github_web()):
+    for fn in (lambda: _sketchfab(2), lambda: _youtube(week), lambda: _github_web()):
         try:
             new += [i for i in fn() if i["id"] not in seen]
         except Exception as e:
