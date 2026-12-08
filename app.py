@@ -1076,6 +1076,12 @@ with t_auto:
                         + f"  \n{_p.get('why') or _p.get('desc', '')}")
     else:
         st.caption("다음 자동 실행 때 첫 추천이 만들어집니다 (주 1회).")
+    import showcase as _show
+    _ideas = [i for i in _show.auto_items() if i.get("idea")]
+    if _ideas:  # 'AI로 만든 3D 웹·툴' 수집 중 AI 관리자가 찾은 우리 사이트 적용 아이디어 — 적용 판단은 '직접 작업' 때
+        st.markdown("**💡 다른 사람 작업에서 찾은 적용 아이디어**")
+        for _i in _ideas[:8]:
+            st.markdown(f"- [{_i['title']}]({_i.get('repo') or _i['url']}) — {_i['idea']}")
 
     st.subheader("🧬 자율 진화 현황 (strategy.json)")
     try:

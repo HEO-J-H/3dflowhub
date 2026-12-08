@@ -166,9 +166,14 @@ def _notes(items: list[dict]) -> dict:
     lst = "\n".join(f'- {i["id"]} | {i["title"]} | {i["info"][:200]}' for i in items)
     prompt = ("For each 3D artwork or web/tool project below (skip anything not related to 3D, or spam/ads/crypto — just omit its id), write 1-2 Korean sentences telling a learner what to look at to learn from it "
               "(technique, workflow, topology, lighting, etc.). Only say what is plausible from the title/description; "
-              "do not invent facts or praise. Return JSON {\"notes\": {\"<id>\": \"한국어 문장\"}}.\n" + lst)
+              "do not invent facts or praise. For web/tool projects (ids starting gh-) also: list in ai_made the ids whose "
+              "description says they were built with AI (Claude, GPT, Cursor, vibe coding...), and in ideas give 1 Korean sentence "
+              "only when a feature/idea could clearly improve 3dflowhub (a Korean 3D-tool learning site: guides, news, free assets, "
+              "contests, static site) — otherwise omit. Return JSON {\"notes\": {\"<id>\": \"한국어 문장\"}, "
+              "\"ai_made\": [\"<id>\"], \"ideas\": {\"<id>\": \"3dflowhub 에 이렇게 쓸 수 있음\"}}.\n" + lst)
     out = core._parse_json(core.llm(prompt, system="You are a senior 3D instructor. Output JSON only.",
                                     max_tokens=1200, json_mode=True)) or {}
+    _notes.extra = {"ai_made": set(out.get("ai_made") or []), "ideas": {k: str(v)[:200] for k, v in (out.get("ideas") or {}).items() if str(v).strip()}}
     return {k: str(v).strip()[:220] for k, v in (out.get("notes") or {}).items() if str(v).strip()}
 
 
@@ -212,7 +217,9 @@ def collect_auto() -> int:
         core.log.info("작품 해설 생성 실패: %s", e)
         return 0
     now = _now()
-    new = [{**i, "note": notes[i["id"]], "at": now} for i in new if i["id"] in notes and i["artist"]]
+    ex = getattr(_notes, "extra", {"ai_made": set(), "ideas": {}})
+    new = [{**i, "note": notes[i["id"]], "at": now, "ai_made": i["id"] in ex["ai_made"], "idea": ex["ideas"].get(i["id"], "")}
+           for i in new if i["id"] in notes and i["artist"]]
     core._save_json(AUTO_PATH, {"note": "작가가 임베드·퍼가기를 허용한 작품만 자동 소개 (Sketchfab·YouTube)",
                                 "items": (new + have)[:AUTO_KEEP]})
     return len(new)

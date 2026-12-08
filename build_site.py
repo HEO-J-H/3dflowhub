@@ -996,7 +996,7 @@ def page(title: str, body: str, root: str, domain_on: str = "", desc: str = SITE
 <footer><div class="wrap"><div class="cols"><a href="{root}about/">소개</a><a href="{root}showcase/">이번 주 작품</a><a href="{root}resources/">추천 자료</a><a href="{root}weekly/">주간 요약</a>
 <a href="{root}feed.xml">RSS 구독</a><a href="{CAFE_URL}" target="_blank" rel="noopener">네이버 카페</a><a href="{root}contact/">문의</a><a href="{root}privacy/">개인정보처리방침</a></div>
 © {datetime.now():%Y} {SITE_TITLE} · 3D를 배우고 나누는 사람들을 위한 큐레이션 · 원문 저작권은 각 출처에 있습니다 · {mail_link()}</div></footer>
-<script>const ROOT="{root}";(function(){{var SECS=["learn","manual","compare","guide","fix","changes","assets","recipes","resources","weekly","showcase"];var sec=location.pathname.split("/").filter(function(x){{return SECS.indexOf(x)>-1}})[0]||"";
+<script>const ROOT="{root}";(function(){{var SECS=["learn","manual","compare","guide","fix","changes","assets","recipes","resources","weekly","showcase","ai-made","radar"];var sec=location.pathname.split("/").filter(function(x){{return SECS.indexOf(x)>-1}})[0]||"";
 document.querySelectorAll("[data-sec]").forEach(function(a){{if(a.dataset.sec===sec)a.classList.add("on")}});
 document.querySelectorAll("[data-secs]").forEach(function(s){{if(s.dataset.secs.split(" ").indexOf(sec)>-1)s.classList.add("on")}});
 var dds=document.querySelectorAll("details.dd,details.mnav");dds.forEach(function(d){{d.addEventListener("toggle",function(){{if(d.open)dds.forEach(function(o){{if(o!==d)o.open=false}})}})}});
@@ -1011,8 +1011,9 @@ SITE_MENU = [
                ("guide/", "🧭", "도구별 정리", "도구별 소식·자료 한곳에")]),
     ("문제 해결", [("fix/", "🛠", "오류 해결", "오류 메시지로 원인과 해결"),
                  ("changes/", "🆕", "버전별 바뀐 점", "새 버전에서 달라진 것")]),
+    ("AI 3D", [("ai-made/", "🤖", "AI로 만든 3D 웹·툴", "AI와 혼자 만든 3D 웹·게임·애드온, 매일 업데이트"),
+               ("radar/", "🛰️", "AI 3D 레이더", "지금 뜨는 3D AI 모델·데모·오픈소스")]),
     ("자료", [("assets/", "🎁", "무료 에셋", "텍스처·재질·HDRI"),
-             ("radar/", "🛰️", "AI 3D 레이더", "지금 뜨는 3D AI 모델·데모·오픈소스"),
              ("resources/", "📎", "추천 자료", "강의·도구·커뮤니티")]),
     ("소식", [("events/", "🏆", "공모전·게임 잼", "공모전·게임 잼·3D 챌린지·행사 일정"),
              ("weekly/", "🗓️", "주간 요약", "한 주의 핵심만"),
@@ -1030,6 +1031,9 @@ def section_count(u: str) -> int | None:
         if u == "manual/":
             import manual
             return len(manual.load_all())
+        if u == "ai-made/":
+            import showcase
+            return sum(1 for i in showcase.auto_items() if i.get("kind") == "web")
         if u == "radar/":
             import radar
             return len(radar.load())
@@ -1525,7 +1529,7 @@ def build_showcase() -> None:
                 + f'<span class="pl">▶ 데모 열기</span></a><figcaption><b>{e(i["title"])}</b>'
                 f'<span class="k"><a href="{e(i["artist_url"])}" target="_blank" rel="noopener">{e(i["artist"])}</a> · ★ {i.get("stars", 0)} · '
                 f'<a href="{e(i["repo"])}" target="_blank" rel="noopener">코드 보기</a></span>'
-                f'<span class="n">👀 볼 포인트: {e(i["note"])}</span></figcaption></figure>')
+                f'<span class="n">{"🤖 AI로 제작 · " if i.get("ai_made") else ""}👀 볼 포인트: {e(i["note"])}</span></figcaption></figure>')
 
     wcards = "".join(web_card(i) for i in auto if i["kind"] == "web")
     auto = [i for i in auto if i["kind"] != "web"]
@@ -1540,9 +1544,19 @@ def build_showcase() -> None:
             + mail_link("[3dflowhub] 이번 주 작품 문의", "알려 주세요") + '.</p></div>'
             + (f'<h2 class="sec">작가 허락을 받은 작품</h2><div class="sgrid">{cards}</div>' if cards else "")
             + (f'<h2 class="sec">3D·영상으로 보는 이번 주 작품</h2><div class="agrid">{acards}</div>{js}' if acards else "")
-            + (f'<h2 class="sec">개인이 만든 3D 웹·툴</h2><p class="desc">혼자 만든 좋은 작업이 묻히지 않도록, 최근 공개된 3D 웹·애드온 중 데모가 있는 것을 골라 소개합니다.</p><div class="agrid">{wcards}</div>' if wcards else "")
-            + ("" if cards or acards or wcards else '<p>첫 소개 작품을 준비하고 있습니다.</p>')
+            + ("" if cards or acards else '<p>첫 소개 작품을 준비하고 있습니다.</p>')
             + newsletter_box("../"))
+    if wcards:  # AI로 만든 3D 웹·툴 — 따로 페이지 (메뉴 'AI 3D' 묶음, 2026-12-08)
+        (OUT / "ai-made").mkdir(exist_ok=True)
+        (OUT / "ai-made" / "index.html").write_text(page(
+            f"AI로 만든 3D 웹·툴 — 개인 개발자 작업 모음 - {SITE_TITLE}",
+            '<div class="doc"><h1>AI로 만든 3D 웹·툴</h1><p class="desc">AI와 함께 혼자 만든 3D 웹사이트·게임·애드온 중 '
+            '직접 열어 볼 수 있는 것만 매일 골라 소개합니다. 🤖 표시는 만든 사람이 AI로 제작했다고 밝힌 작업입니다. '
+            '링크는 매일 확인해 열리지 않는 것은 내립니다. 소개를 원하시거나 내리기를 원하시면 '
+            + mail_link("[3dflowhub] AI로 만든 3D 웹·툴 문의", "알려 주세요") + '.</p></div>'
+            f'<div class="agrid">{wcards}</div>' + newsletter_box("../"), "../",
+            desc="AI로 만든 3D 웹사이트·게임·블렌더 애드온을 매일 골라 데모·코드 링크와 함께 소개합니다.",
+            canonical=f"{BASE_URL}/ai-made/"), encoding="utf-8")
     head = "" if showcase_indexable() else '<meta name="robots" content="noindex,follow">'
     (folder / "index.html").write_text(page(f"이번 주 작품 - {SITE_TITLE}", body, "../", desc="작가 이름·원본 링크와 함께 소개하는 이번 주 3D 작품과 볼 포인트",
                                             canonical=f"{BASE_URL}/showcase/", extra_head=head), encoding="utf-8")
