@@ -5,19 +5,18 @@
   "group": "지오메트리 노드",
   "name": "Realize Instances",
   "title": "Realize Instances — 실제 메시로",
-  "summary": "Blender의 Realize Instances 노드는 Geometry Nodes 안에서 생성된 Instance 데이터를 실제 편집 가능한 개별 메시(Mesh) 데이터로 변환합니다. Instance 상태에서는 불가능했던 개별 편집이나 물리 시뮬레이션 적용이 가능해집니다.",
+  "summary": "Blender의 Realize Instances 노드는 Geometry Nodes에서 생성된 Instance 데이터를 실제 편집 가능한 개별 메시로 변환합니다. Instance에 개별 변형이나 물리 시뮬레이션을 적용할 때 사용합니다.",
   "when": [
-    "인스턴스화된 오브젝트마다 각각 다른 형태의 변형이나 스컬프팅을 주고 싶을 때",
-    "게임 엔진이나 외부 렌더러로 Export 위해 Instance를 실제 메시로 구워야(Bake) 할 때",
-    "인스턴스된 오브젝트들에 물리 시뮬레이션이나 개별 머티리얼 ID를 적용해야 할 때"
+    "인스턴스화된 오브젝트마다 각각 다른 형태의 스컬프팅이나 변형을 주고 싶을 때",
+    "외부 렌더러나 게임 엔진으로 Export 위해 Instance를 실제 메시로 구워야 할 때",
+    "Instance 오브젝트에 강체 물리 시뮬레이션이나 개별 머티리얼을 적용해야 할 때"
   ],
   "steps": [
-    "상단 탭에서 Geometry Nodes 워크스페이스를 엽니다.",
-    "Modifier 탭에서 New 버튼을 눌러 새로운 Geometry Nodes 트리를 생성합니다.",
-    "Shift+A 키를 누르고 Search 창에 Instance on Points 노드를 추가해 오브젝트를 복제합니다.",
-    "Shift+A 키를 누르고 Realize Instances 노드를 검색하여 생성합니다.",
-    "Instance on Points 노드의 Output과 기존 지오메트리 출력 사이에 Realize Instances 노드를 연결합니다.",
-    "Spreadsheet 패널이나 뷰포트에서 Instance가 실제 메시 데이터로 변환되었는지 확인합니다."
+    "상단 탭에서 Geometry Nodes 워크스페이스를 연다.",
+    "Modifier Properties 패널에서 New 버튼을 눌러 Geometry Nodes 트리를 만든다.",
+    "Shift+A를 누르고 검색창에서 Realize Instances 노드를 찾는다.",
+    "Instance 데이터를 생성하는 노드와 Group Output 노드 사이에 Realize Instances 노드를 연결한다.",
+    "스프레드시트 패널이나 Viewport에서 Instance가 실제 메시 데이터로 바뀌었는지 확인한다."
   ],
   "params": [
     {
@@ -31,25 +30,34 @@
   ],
   "examples": [
     {
-      "title": "숲속 나무들에 개별 바람 흔들림 및 변형 주기",
+      "title": "숲속 나무에 개별 바람 흔들림 주기",
       "steps": [
-        "Point Distribute와 Instance on Points 노드로 지형 위에 나무 Instance를 배치합니다.",
-        "Instance on Points 뒤에 Realize Instances 노드를 연결하여 Instance를 실제 메시로 바꿉니다.",
-        "Set Position 노드와 노이즈 텍스처를 연결해 나무마다 각기 다른 무작위 움직임을 줍니다."
+        "지형 위에 Instance on Points 노드로 나무 Instance를 배치한다.",
+        "Instance 노드 뒤에 Realize Instances 노드를 연결해 메시로 바꾼다.",
+        "Set Position 노드와 노이즈 텍스처를 연결해 나무마다 다른 움직임을 준다."
       ]
     },
     {
       "title": "벽돌 Instance를 무너뜨리는 강체 시뮬레이션",
       "steps": [
-        "Grid 노드와 Instance on Points 노드를 조합해 벽돌 Instance 벽을 만듭니다.",
-        "Realize Instances 노드를 추가해 Instance 벽을 실제 개별 벽돌 메시로 변환합니다.",
-        "Rigid Body 시뮬레이션을 적용하여 물리적 충돌에 의해 벽돌이 무너지도록 설정합니다."
+        "Grid와 Instance 노드를 조합해 벽돌 벽을 만든다.",
+        "Realize Instances 노드를 추가해 Instance 벽을 개별 메시 벽돌로 바꾼다.",
+        "강체 시뮬레이션을 적용해 물리적 충돌로 벽돌이 무너지도록 설정한다."
+      ]
+    },
+    {
+      "title": "흩어진 파편에 개별 머티리얼 무작위 지정",
+      "steps": [
+        "포인트 위에 다양한 파편 Instance를 뿌린다.",
+        "Realize Instances 노드로 Instance를 실제 메시 데이터로 변환한다.",
+        "Material Selection 노드를 연결해 파편마다 다른 재질을 입힌다."
       ]
     }
   ],
   "mistakes": [
-    "Instance가 많은 상태에서 Realize Instances를 바로 사용함 → 뷰포트가 심하게 느려지거나 멈추므로 Instance 개수를 확인한 뒤 적용하세요.",
-    "머티리얼이나 UV가 유지되지 않음 → Instance 생성 전 원본 오브젝트에 올바른 UV와 머티리얼이 지정되어 있는지 확인하세요."
+    "Instance가 많은 상태에서 Realize Instances를 바로 사용함 → Viewport가 느려지므로 Instance 개수를 줄이거나 Viewport 디스플레이를 가린다.",
+    "머티리얼이나 UV가 유지되지 않음 → Instance를 만들기 전 원본 오브젝트에 올바른 UV와 머티리얼이 있는지 확인한다.",
+    "변환 후 애니메이션이 어긋남 → 애니메이션 데이터가 메시로 구워졌는지 확인하고 시뮬레이션 캐시를 초기화한다."
   ],
   "related": [
     "Instance on Points",
@@ -80,5 +88,7 @@
     "Instance",
     "Points"
   ],
-  "at": "2026-11-04T14:49:42.663786+00:00"
+  "at": "2026-11-04T14:49:42.663786+00:00",
+  "improved_at": "2026-12-08T15:05:58.224338+00:00",
+  "improve_note": "단계와 예시 개수를 맞추고, 검색용 요약문을 가이드라인에 맞게 정돈함."
 }

@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Extrude Volume SOP",
   "title": "Extrude Volume — 두께 주기",
-  "summary": "Extrude Volume SOP 노드는 볼륨(Volume) 데이터를 기반으로 두께를 생성하거나 표면을 밀어내어 입체적인 3D 구조를 만듭니다. 복잡한 볼륨 형태를 유지하면서 입체감을 더할 때 유용합니다.",
+  "summary": "Houdini Extrude Volume SOP 노드는 볼륨 데이터를 기반으로 두께를 생성하거나 표면을 밀어내어 3D 구조를 만듭니다. 복잡한 볼륨 형태를 유지하며 입체감을 더할 때 씁니다.",
   "when": [
-    "볼륨(VDB) 데이터에 두께를 주고 싶을 때",
-    "스컬프팅된 볼륨 형태를 기반으로 단단한 셸(Shell) 구조를 만들 때",
-    "추상적인 볼륨 결과물에 일정한 두께의 면을 생성할 때"
+    "VDB 볼륨 데이터에 일정한 두께를 주고 싶을 때",
+    "스컬프팅된 볼륨 형태를 바탕으로 셸 구조를 만들 때",
+    "추상적인 볼륨 결과물에 입체적인 면을 생성할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "검색창에 'Extrude Volume'을 입력하고 Extrude Volume SOP 노드를 선택하여 배치합니다.",
-    "첫 번째 입력(First Input)에 대상 볼륨 또는 VDB 지오메트리를 연결합니다.",
-    "파라미터 창(Parameter Pane)에서 Distance 값을 조절하여 돌출 두께를 설정합니다.",
-    "뷰포트(Viewport)에서 볼륨 표면이 올바르게 밀려났는지 결과물을 확인합니다."
+    "네트워크 뷰에서 Tab 키를 누릅니다.",
+    "검색창에 'Extrude Volume'을 입력하고 Extrude Volume SOP 노드를 배치합니다.",
+    "첫 번째 입력에 대상 VDB 볼륨 지오메트리를 연결합니다.",
+    "파라미터 창에서 Distance 값을 조절해 돌출 두께를 설정합니다.",
+    "Viewport에서 볼륨 표면이 올바르게 밀려났는지 확인합니다."
   ],
   "params": [
     {
@@ -40,24 +40,32 @@
     {
       "title": "VDB 볼륨에 두께 주기",
       "steps": [
-        "VDB From Polygons 노드로 모델을 볼륨으로 변환합니다.",
+        "VDB From Polygons 노드로 폴리곤 모델을 볼륨으로 바꿉니다.",
         "Extrude Volume SOP 노드를 연결합니다.",
-        "Distance 값을 높여 두꺼운 셸 구조를 완성합니다."
+        "Distance 값을 높여 셸 구조를 만듭니다."
       ]
     },
     {
       "title": "추상적 볼륨 입체화",
       "steps": [
-        "Noise가 적용된 볼륨 데이터를 준비합니다.",
-        "Extrude Volume SOP 노드를 추가하여 표면에 입체감을 부여합니다.",
-        "Convert VDB 노드로 다시 폴리곤으로 변환합니다."
+        "노이즈가 적용된 볼륨 데이터를 준비합니다.",
+        "Extrude Volume SOP 노드를 추가해 표면에 입체감을 줍니다.",
+        "Convert VDB 노드를 뒤에 연결해 폴리곤으로 바꿉니다."
+      ]
+    },
+    {
+      "title": "외곽선 두께 조정",
+      "steps": [
+        "볼륨 데이터를 Extrude Volume SOP 노드에 입력합니다.",
+        "Offset 값을 조절해 시작 위치를 바꿉니다.",
+        "Divisions 값을 높여 세부 분할 단계를 조절합니다."
       ]
     }
   ],
   "mistakes": [
-    "볼륨 데이터가 비어 있거나 올바르지 않은 경우 → VDB From Polygons나 VDB 검증 노드를 먼저 거쳐 볼륨을 채운 뒤 적용합니다.",
-    "Distance 값이 너무 큰 경우 → 면이 서로 겹치거나 깨질 수 있으므로 적정한 값으로 줄여줍니다.",
-    "폴리곤 출력이 깨지는 경우 → Convert VDB 노드를 뒤에 연결해 폴리곤 메시로 깔끔하게 변환합니다."
+    "볼륨 데이터가 비어 있는 경우 → VDB From Polygons 노드로 볼륨을 채운 뒤 적용합니다.",
+    "Distance 값이 지나치게 큰 경우 → 면이 서로 겹치므로 적정한 값으로 줄입니다.",
+    "폴리곤 출력이 깨지는 경우 → Convert VDB 노드를 뒤에 연결해 메시로 변환합니다."
   ],
   "related": [
     "PolyExtrude",
@@ -85,5 +93,7 @@
     "Extrude Volume",
     "Extrude Volume SOP"
   ],
-  "at": "2026-11-04T14:59:22.617217+00:00"
+  "at": "2026-11-04T14:59:22.617217+00:00",
+  "improved_at": "2026-12-08T15:06:18.687702+00:00",
+  "improve_note": "summary 글자 수를 맞추고 단계와 실수를 자연스러운 한국어 문장으로 다듬었습니다."
 }

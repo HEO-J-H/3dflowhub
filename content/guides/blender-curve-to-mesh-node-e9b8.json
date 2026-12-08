@@ -5,19 +5,19 @@
   "group": "지오메트리 노드",
   "name": "Curve to Mesh node",
   "title": "Curve to Mesh — 커브에 단면",
-  "summary": "Blender의 Geometry Nodes 환경에서 곡선(Curve) 데이터를 두께와 단면을 가진 폴리곤 메쉬(Mesh)로 변환하는 노드입니다. 코드나 프로시절 방식으로 케이블, 파이프, 넝쿨 등을 생성할 때 필수적입니다.",
+  "summary": "Blender의 Geometry Nodes 환경에서 Curve 데이터를 두께와 단면을 가진 폴리곤 메쉬로 변환하는 Curve to Mesh 노드 기능입니다. 케이블이나 파이프를 만들 때 사용합니다.",
   "when": [
-    "Curve로 그린 경로를 두께가 있는 3D 파이프나 케이블로 변환하고 싶을 때",
-    "Geometry Nodes 안에서 커브를 메쉬 구조로 바꿔 추가적인 모델링 작업을 이어갈 때",
-    "프로시절 방식으로 커브 형태에 따라 실시간으로 굵기가 변하는 튜브를 만들 때"
+    "Curve로 그린 경로를 두께가 있는 3D 파이프나 케이블로 바꿀 때",
+    "Geometry Nodes 안에서 커브를 메쉬 구조로 바꿔 추가 모델링을 이어갈 때",
+    "Procedural 방식으로 커브 형태에 따라 실시간으로 굵기가 변하는 튜브를 만들 때"
   ],
   "steps": [
-    "1. 메쉬로 변환할 Curve 오브젝트를 선택하고, Geometry Nodes 워크스페이스로 이동합니다.",
-    "2. Modifier 패널에서 New 버튼을 눌러 새로운 Geometry Nodes Modifier를 생성합니다.",
-    "3. 노드 편집기(Node Editor) 창에서 Shift+A 키를 누릅니다.",
-    "4. 검색창에 curve to mesh를 입력하고 Curve to Mesh 노드를 선택하여 Group Input과 Group Output 사이에 연결합니다.",
-    "5. Curve to Mesh 노드의 Mesh Profile 입력단자에 Curve Circle 등의 단면 셰이프 노드를 연결하여 두께를 부여합니다.",
-    "6. 뷰포트에서 커브가 둥근 단면을 가진 입체 메쉬로 변환된 것을 확인합니다."
+    "1. 메쉬로 바꿀 곡선 오브젝트를 선택하고 Geometry Nodes 작업 공간을 엽니다.",
+    "2. Modifier Properties 패널에서 New 버튼을 눌러 노드 Modifier를 추가합니다.",
+    "3. 노드 편집기에서 Shift+A 키를 누르고 검색창에 curve to mesh를 입력해 Curve to Mesh 노드를 꺼냅니다.",
+    "4. Curve to Mesh 노드를 Group Input과 Group Output 사이에 배치하여 연결합니다.",
+    "5. Curve to Mesh 노드의 Profile Curve 입력에 Curve Circle 노드를 연결해 단면 두께를 부여합니다.",
+    "6. Viewport에서 곡선이 입체 메쉬로 바뀌었는지 확인합니다."
   ],
   "params": [
     {
@@ -37,23 +37,32 @@
     {
       "title": "네온사인 전구 케이블 만들기",
       "steps": [
-        "1. Bezier Curve로 자유로운 곡선 경로를 그립니다.",
-        "2. Geometry Nodes를 추가하고 Curve to Mesh 노드를 연결합니다.",
-        "3. Profile Curve에 소형 Curve Circle 노드를 연결해 얇은 전선 두께를 만듭니다."
+        "1. Bezier 커브로 자유로운 형태의 전선 경로를 그립니다.",
+        "2. Geometry Nodes Modifier를 달고 Curve to Mesh 노드를 연결합니다.",
+        "3. Profile Curve 소켓에 Curve Circle 노드를 연결해 얇은 전선 두께를 만듭니다."
       ]
     },
     {
       "title": "건축 외관 파이프 라인 생성",
       "steps": [
-        "1. Path 형태의 Curve를 배치합니다.",
-        "2. Curve to Mesh 노드로 두께를 주고 Fill Caps를 켭니다.",
-        "3. Material Selection을 연결해 금속 재질을 적용합니다."
+        "1. 건물 외벽을 따라 지나는 Path 형태의 커브를 배치합니다.",
+        "2. Curve to Mesh 노드로 두께를 부여하고 Fill Caps를 켭니다.",
+        "3. Set Material 노드를 연결해 금속 질감을 입힙니다."
+      ]
+    },
+    {
+      "title": "식물의 넝쿨과 줄기 표현",
+      "steps": [
+        "1. Noise 소스로 흔들리는 곡선을 준비합니다.",
+        "2. Curve to Mesh 노드로 단면을 생성하고 프로파일 크기를 조절합니다.",
+        "3. 굵기가 자연스럽게 가늘어지도록 세부 노드를 다듬습니다."
       ]
     }
   ],
   "mistakes": [
-    "단면이 보이지 않고 선만 유지됨 → Curve to Mesh 노드의 Profile Curve 입력에 Curve Circle 등 단면 셰이프가 연결되어 있는지 확인합니다.",
-    "파이프 표면이 꺾여 보임 → 원본 Curve의 Resolution 값을 높이거나 Resample Curve 노드를 앞에 추가합니다."
+    "단면이 보이지 않고 선만 유지됨 → Curve to Mesh 노드의 Profile Curve 입력에 Curve Circle 등의 단면 셰이프가 연결되어 있는지 확인합니다.",
+    "파이프 표면이 각져 보임 → 원본 Curve의 Resolution 값을 높이거나 Resample Curve 노드를 앞에 추가합니다.",
+    "튜브 양 끝이 뚫려 있음 → Curve to Mesh 노드의 Fill Caps 옵션을 체크합니다."
   ],
   "related": [
     "Curve Circle",
@@ -80,5 +89,7 @@
     "Curve",
     "Geometry Nodes"
   ],
-  "at": "2026-11-04T15:10:56.279535+00:00"
+  "at": "2026-11-04T15:10:56.279535+00:00",
+  "improved_at": "2026-12-08T15:06:29.735155+00:00",
+  "improve_note": "단계 번호 정렬 및 맞춤법 교정, 검색용 요약 글자수 기준 준수, 실수를 원인과 해결 형태로 다듬음"
 }
