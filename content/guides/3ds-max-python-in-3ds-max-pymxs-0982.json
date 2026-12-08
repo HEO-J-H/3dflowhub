@@ -5,18 +5,18 @@
   "group": "스크립트",
   "name": "Python in 3ds Max (pymxs)",
   "title": "pymxs — Python으로 Max 제어",
-  "summary": "pymxs를 이용해 Python Script로 3ds Max 씬의 객체와 모디파이어를 직접 제어합니다.",
+  "summary": "pymxs 모듈을 활용해 Python Script로 3ds Max 씬 객체와 Modifier를 제어하는 기능입니다. 반복 작업을 자동화하고 외부 라이브러리를 연동할 때 씁니다.",
   "when": [
-    "다수 오브젝트에 동일한 모디파이어를 일괄 적용해야 할 때",
-    "반복 작업을 자동화해 작업 시간을 절감하고 싶을 때",
-    "MAXScript 대신 Python 생태계(NumPy, pandas 등)를 활용하고 싶을 때"
+    "다수 오브젝트에 동일한 Modifier를 일괄 적용할 때",
+    "반복 작업을 자동화해 작업 시간을 단축할 때",
+    "MAXScript 대신 Python 생태계를 활용할 때"
   ],
   "steps": [
-    "Scripting → New Script (Hotkey Ctrl+E) 를 열고 언어를 Python 으로 선택합니다",
-    "Script 상단에 \"import pymxs\" 와 \"rt = pymxs.runtime\" 를 입력합니다",
-    "rt.select(<오브젝트 리스트>) 로 대상 오브젝트를 선택합니다",
-    "rt.addModifier(rt.selection[0], rt.Bend()) 로 원하는 모디파이어를 추가합니다 (필요 시 루프를 사용해 전체 선택에 적용)",
-    "rt.refresh() 로 뷰포트를 갱신하고, 파일 → Save Script 로 저장합니다"
+    "Scripting 패널에서 New Script를 열고 언어를 Python으로 지정합니다.",
+    "Script 상단에 import pymxs와 rt = pymxs.runtime을 입력합니다.",
+    "rt.select()를 사용해 제어할 대상 오브젝트를 지정합니다.",
+    "rt.addModifier()로 필요한 Modifier를 추가하고 파라미터를 설정합니다.",
+    "rt.refresh()로 Viewport를 갱신한 뒤 Script를 저장합니다."
   ],
   "params": [
     {
@@ -48,7 +48,7 @@
     {
       "title": "파이프에 Bend Modifier 일괄 적용",
       "steps": [
-        "pipeObjs = rt.getNodeByName(\"Pipe*\")  # 이름이 Pipe 로 시작하는 오브젝트 배열",
+        "pipeObjs = rt.getNodeByName(\"Pipe*\")",
         "for obj in pipeObjs: rt.addModifier(obj, rt.Bend())",
         "rt.refresh()"
       ]
@@ -61,12 +61,20 @@
         "for o in objs: o.scale = [random.random() for _ in range(3)]",
         "rt.refresh()"
       ]
+    },
+    {
+      "title": "선택된 오브젝트 이름 일괄 변경",
+      "steps": [
+        "for i, obj in enumerate(rt.selection):",
+        "    obj.name = f\"Object_{i:03d}\"",
+        "rt.refresh()"
+      ]
     }
   ],
   "mistakes": [
-    "pymxs.runtime 을 선언하지 않음 → \"rt = pymxs.runtime\" 를 반드시 추가",
-    "모디파이어를 addModifier 로 추가한 뒤 파라미터를 바로 설정하지 않음 → addModifier 반환 객체에 setProperty 로 바로 적용",
-    "Script 실행 후 뷰포트가 업데이트되지 않음 → rt.refresh() 로 강제 갱신"
+    "pymxs.runtime을 선언하지 않음 → rt = pymxs.runtime 코드를 상단에 추가한다",
+    "Modifier 추가 후 화면이 갱신되지 않음 → rt.refresh()를 호출해 Viewport를 강제로 갱신한다",
+    "오브젝트 이름 검색이 안 됨 → getNodeByName 사용 시 와일드카드 문자를 올바르게 입력한다"
   ],
   "related": [
     "MAXScript",
@@ -95,5 +103,7 @@
     "Hotkey Ctrl",
     "Python"
   ],
-  "at": "2026-11-03T15:15:23.513497+00:00"
+  "at": "2026-11-03T15:15:23.513497+00:00",
+  "improved_at": "2026-12-08T02:01:58.121816+00:00",
+  "improve_note": "summary 글자 수 기준 충족, 예시 3개 및 일반적인 실수 항목 정비 완료"
 }
