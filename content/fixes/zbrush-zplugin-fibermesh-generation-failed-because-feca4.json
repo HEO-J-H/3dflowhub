@@ -4,22 +4,26 @@
   "tool": "ZBrush",
   "error": "Zplugin: FiberMesh generation failed because mask density is zero",
   "title": "Zplugin: FiberMesh generation failed because mask density is zero 해결 방법",
-  "summary": "ZBrush에서 FiberMesh를 생성할 때 Mask 밀도가 0으로 설정되어 있어 털이나 섬유를 생성할 위치를 찾지 못할 때 발생하는 오류입니다.",
+  "summary": "ZBrush에서 FiberMesh를 생성할 때 Mask 밀도가 0으로 설정되어 섬유를 만들 위치를 찾지 못하는 오류입니다. Mask 칠 상태를 확인하거나 툴 Palette의 밀도 값을 높여서 해결합니다.",
   "causes": [
-    "메쉬에 Mask가 전혀 칠해지지 않았거나 Mask 밀도(Density) 슬라이더가 0으로 설정된 경우",
-    "이전 작업에서 사용한 Mask가 남아 있거나 잘못된 Mask 채널이 적용된 경우"
+    "Mask 밀도 부족 — Tool > FiberMesh 하위 메뉴의 Density 슬라이더가 0으로 고정된 경우",
+    "Mask 미적용 — 메쉬에 Mask가 칠해지지 않은 상태에서 Mask 영역 생성 옵션이 켜진 경우",
+    "이전 작업 잔여 — 다른 서브툴에서 사용하던 마스크나 잘못된 채널이 남아 있는 경우"
   ],
   "steps": [
-    "Tool 팔레트에서 FiberMesh 메뉴를 엽니다.",
-    "FiberMesh 하위 메뉴에서 Density 슬라이더 값을 확인합니다.",
-    "Density 값이 0으로 되어 있다면 원하는 밀도 값(예: 1 이상)으로 높여줍니다.",
-    "Mask 영역을 기준으로 Fiber를 생성하려면, 메쉬에 Mask를 먼저 칠한 뒤 Density와 Mask 관련 옵션을 조절합니다."
+    "오른쪽 Palette에서 Tool 메뉴를 누르고 FiberMesh 하위 메뉴를 엽니다.",
+    "FiberMesh 하위 메뉴에서 Density 슬라이더가 0으로 되어 있는지 확인합니다.",
+    "Density 값을 1 이상 원하는 밀도로 높여줍니다.",
+    "Mask 영역을 기준으로 털을 심으려면, Viewport에서 Mask(Ctrl + 드래그)를 먼저 칠합니다.",
+    "Tool > FiberMesh > Density 및 Mask 관련 옵션을 조절한 뒤 Preview 버튼을 눌러 확인합니다."
   ],
   "check": [
-    "Density 값을 올린 후 Preview 버튼을 눌러 Viewport에 FiberMesh 미리보기가 정상적으로 나타나는지 확인합니다."
+    "Density 값을 1 이상으로 올린 뒤 Preview 버튼을 눌러 Viewport에 FiberMesh 미리보기가 정상적으로 나타나는지 확인합니다.",
+    "Mask를 칠한 영역에만 섬유가 생성되는지 Viewport에서 Mask 상태를 점검합니다."
   ],
   "prevent": [
-    "FiberMesh를 생성하기 전에 항상 Tool > FiberMesh 팔레트의 기본 밀도(Density) 설정값을 확인합니다."
+    "FiberMesh를 실행하기 전에 Tool > FiberMesh Palette의 기본 Density 설정값을 먼저 확인합니다.",
+    "Mask를 활용한 작업 전에는 항상 메쉬의 Mask 상태(Ctrl + Shift 클릭)를 점검합니다."
   ],
   "keywords": [
     "ZBrush FiberMesh 오류",
@@ -43,5 +47,20 @@
       "author": "Leal_Art"
     }
   ],
-  "visuals_at": "2026-11-26T02:28:22+00:00"
+  "visuals_at": "2026-11-26T02:28:22+00:00",
+  "improved_at": "2026-12-08T16:56:24+00:00",
+  "variants": [
+    "FiberMesh 미리보기가 보이지 않음 — Preview 버튼이 꺼져 있거나 투명도 옵션이 켜진 경우 Preview를 다시 누릅니다.",
+    "섬유가 너무 길거나 짧게 생성됨 — Length 슬라이더 값이 과도하게 크거나 0으로 설정된 경우 Length 값을 조절합니다."
+  ],
+  "faq": [
+    {
+      "q": "Density 값을 올렸는데도 FiberMesh가 아예 안 만들어져요.",
+      "a": "메쉬의 폴리곤 수가 너무 적거나 스케일이 비정상적일 수 있습니다. Tool > Geometry에서 서브디비전 단계를 높이거나 Tool > Deformation에서 Unify를 실행한 뒤 다시 시도해 보세요."
+    },
+    {
+      "q": "마스크를 칠했는데 마스크 영역이 반대로 적용됩니다.",
+      "a": "Mask가 반전된 상태입니다. Viewport 빈 곳을 Ctrl + 클릭하여 Mask를 반전(Inverse)시킨 후 FiberMesh를 생성하세요."
+    }
+  ]
 }
