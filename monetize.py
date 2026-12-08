@@ -128,6 +128,8 @@ def fetch_pages_stats(days: int = 30) -> dict | None:
     rows = [r for r in rows if not str(r.get("path", "")).lstrip("/").startswith(("report/", "fb/"))]
     learn: dict[str, dict] = {}
     by_kind = {"news": 0, "guides": 0, "roundups": 0, "other": 0}  # 콘텐츠 종류별 조회수 (자동 모드 배분 판단용)
+    by_section: dict[str, int] = {}
+    other_top: list[dict] = []
     for row in rows:
         path, n = row.get("path", ""), int(row.get("count", 0))
         m = re.search(r"/p/([^/]+)\.html$", path)
@@ -142,10 +144,16 @@ def fetch_pages_stats(days: int = 30) -> dict | None:
             by_kind["roundups"] += n
         else:
             by_kind["other"] += n
+        sec = path.strip("/").split("/")[0] or "(홈)"  # 구역별(learn·fix·ai-setup·showcase …) — '기타'가 무엇인지 보이게 (2026-12-08)
+        by_section[sec] = by_section.get(sec, 0) + n
+        if not (m or g):
+            other_top.append({"path": path, "title": row.get("title", ""), "views": n})
     daily = {str(d.get("day", ""))[:10]: int(d.get("daily", 0)) for d in total.get("stats") or [] if d.get("day")}
     return {"at": datetime.now().isoformat(timespec="seconds"), "pv_30d": int(total.get("total", 0)),
             "daily": daily,  # 날짜별 조회수 (현황판 수집 추이 차트에 함께 표시)
             "posts": posts, "learn": learn, "by_kind": by_kind,
+            "by_section": dict(sorted(by_section.items(), key=lambda kv: -kv[1])),
+            "other_top": sorted(other_top, key=lambda x: -x["views"])[:20],
             "refs": [(r.get("name") or "(직접)", r.get("count", 0)) for r in refs.get("stats", [])]}
 
 
