@@ -5,19 +5,18 @@
   "group": "노드",
   "name": "Delete SOP",
   "title": "Delete — 조건으로 지우기",
-  "summary": "Delete SOP 노드는 지오메트리 네트워크에서 지정한 포인트, 프시미티브, 에지를 영구적으로 삭제하는 연산을 수행합니다. 마치 모델의 특정 부분을 완전히 도려내는 역할을 합니다.",
+  "summary": "Houdini Delete SOP 노드로 지오메트리 네트워크에서 지정한 포인트나 Primitive를 삭제합니다. 불필요한 모델 요소를 영구적으로 정리할 때 사용합니다.",
   "when": [
-    "불필요한 지오메트리 요소를 모델에서 완전히 제거할 때",
-    "그룹(Group)이나 표현식(Expression)을 이용해 조건별로 메시를 정리할 때",
-    "시뮬레이션 전 특정 영역의 오브젝트를 숨기거나 지울 때"
+    "불필요한 지오메트리 요소를 모델에서 제거할 때",
+    "그룹이나 표현식을 이용해 조건별로 메시를 정리할 때",
+    "시뮬레이션 전 특정 영역의 오브젝트를 지울 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "Delete를 검색하여 Delete SOP 노드를 생성하고 선택합니다.",
-    "상위 노드의 출력 포트를 Delete SOP 노드의 첫 번째 입력(Input 1)에 연결합니다.",
-    "파라미터 패널(Parameter Pane)에서 Delete 상자를 Group 및 Operation 설정으로 지정합니다.",
-    "뷰포트에서 지우고 싶은 요소를 선택하거나 표현식을 입력해 대상을 지정합니다.",
-    "뷰포트에서 해당 폴리곤이나 포인트가 완전히 사라졌는지 확인합니다."
+    "네트워크 뷰에서 Tab 키를 누른다.",
+    "Delete를 입력해 Delete SOP 노드를 생성한다.",
+    "상위 노드의 출력 포트를 Delete SOP 노드의 입력에 연결한다.",
+    "파라미터 패널에서 Entities와 Operation을 설정한다.",
+    "Group 필드나 Viewport에서 삭제할 대상을 지정한다."
   ],
   "params": [
     {
@@ -41,26 +40,32 @@
     {
       "title": "박스 상단 면 삭제하기",
       "steps": [
-        "Box SOP 노드를 생성하고 Delete SOP 노드와 연결합니다.",
-        "Delete SOP의 Entities를 Primitives로 설정합니다.",
-        "Group 필드에 상단 면에 해당하는 Primitive 번호를 입력하거나 뷰포트에서 직접 선택합니다.",
-        "상단 면이 열려 있는 오픈 박스 형태가 되었는지 뷰포트에서 확인합니다."
+        "Box SOP 노드 하단에 Delete SOP 노드를 연결한다.",
+        "Entities를 Primitives로 설정한다.",
+        "Group 필드에 상단 면 Primitive 번호를 입력한다."
       ]
     },
     {
-      "title": "특정 높이 이상의 포인트 지우기",
+      "title": "특정 그룹의 포인트 지우기",
       "steps": [
-        "Grid SOP 노드를 생성하고 Delete SOP 노드와 연결합니다.",
-        "Entities를 Points로 변경합니다.",
-        "Operation을 Delete Selected로 두고 Express Evaluation 또는 바운딩 박스 옵션을 활성화합니다.",
-        "기준값 이상의 포인트가 제거되어 지형 형태가 변경된 것을 확인합니다."
+        "그룹이 지정된 지오메트리에 Delete SOP 노드를 연결한다.",
+        "Entities를 Points로 변경한다.",
+        "Group 필드에 대상 그룹 이름을 입력한다."
+      ]
+    },
+    {
+      "title": "선택 영역 반대로 남기기",
+      "steps": [
+        "Delete SOP 노드의 Entities를 Primitives로 둔다.",
+        "Operation을 Delete Non-Selected로 바꾼다.",
+        "선택한 면만 남고 나머지가 지워졌는지 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "Blast SOP 대신 Delete SOP를 사용하여 그룹 선택이 번거로워짐 → 뷰포트에서 대상을 직관적으로 지우려면 Blast SOP 사용을 고려하세요.",
-    "Entities 설정을 잘못 지정하여 포인트 대신 Primitive가 지워짐 → 파라미터 창의 Entities가 Points인지 Primitives인지 꼭 확인하세요.",
-    "삭제된 줄 알았으나 포인트 데이터가 찌투리로 남아 있음 → Delete Non-Selected 설정이나 Remove Unused Points 옵션을 확인하세요."
+    "Blast SOP와 혼동하여 그룹 지정이 번거로워짐 → Viewport에서 대상을 직관적으로 편집하려면 Blast SOP 사용을 고려한다.",
+    "Entities 설정을 잘못 지정하여 포인트 대신 Primitive가 지워짐 → 파라미터 창의 Entities가 올바른지 확인한다.",
+    "삭제 후 포인트 데이터가 남음 → Remove Unused Points 옵션을 확인한다."
   ],
   "related": [
     "Blast SOP",
@@ -87,5 +92,7 @@
     "Network View",
     "Delete SOP"
   ],
-  "at": "2026-11-04T11:58:53.370270+00:00"
+  "at": "2026-11-04T11:58:53.370270+00:00",
+  "improved_at": "2026-12-08T05:14:21.499521+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps와 examples의 문체를 단정형으로 다듬었으며, 불필요한 번역투 표현을 정제함"
 }
