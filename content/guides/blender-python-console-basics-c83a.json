@@ -5,18 +5,18 @@
   "group": "스크립트",
   "name": "Python Console basics",
   "title": "Python 콘솔 — 첫 Script",
-  "summary": "Blender Python Console은 뷰포트 조작, 오브젝트 생성, 속성 변경 등의 작업을 Python 코드로 즉시 실행하고 결과를 확인할 수 있는 대화형 인터프리터 환경입니다.",
+  "summary": "Blender Python Console은 Viewport 조작, 오브젝트 생성, 속성 변경을 코드로 즉시 실행하는 인터프리터다. 반복 배치나 API 테스트를 할 때 쓴다.",
   "when": [
     "반복적인 오브젝트 생성이나 배치 작업을 코드로 자동화하고 싶을 때",
     "UI 메뉴를 여러 번 거치지 않고 단축키처럼 코드로 빠르게 속성을 제어할 때",
     "Blender 내부 API 구조를 파악하고 간단한 Script 테스트를 바로 수행할 때"
   ],
   "steps": [
-    "Blender 상단 에디터 타입 전환 아이콘을 클릭하거나 Shift+F4 Hotkey를 눌러 Python Console을 엽니다.",
-    "콘솔 창 하단 Prompt(>>>)에 'import bpy'를 입력하여 Blender Python API 모듈을 불러옵니다.",
-    "오브젝트 위치를 변경하려면 'bpy.context.active_object.location.z = 5.0'과 같이 코드를 입력하고 Enter를 누릅니다.",
-    "코드 자동 완성 기능을 사용하려면 코드를 일부 입력한 후 Tab 키를 눌러 사용 가능한 속성과 함수 목록을 확인합니다.",
-    "뷰포트에서 오브젝트의 변화를 확인하며 Python 명령어가 정상 적용되었는지 검증합니다."
+    "Blender 상단 에디터 타입 전환 아이콘을 누르거나 Shift+F4 Hotkey를 눌러 Python Console을 엽니다.",
+    "콘솔 창 하단 Prompt(>>>)에 'import bpy'를 입력해 Blender Python API 모듈을 불러옵니다.",
+    "오브젝트 위치를 바꾸려면 'bpy.context.active_object.location.z = 5.0'과 같은 코드를 입력하고 Enter를 누릅니다.",
+    "코드 자동 완성 기능을 쓰려면 코드를 일부 입력한 뒤 Tab 키를 눌러 사용 가능한 속성과 함수 목록을 확인합니다.",
+    "Viewport에서 오브젝트의 변화를 살피며 Python 명령어가 정상 적용되었는지 검증합니다."
   ],
   "params": [
     {
@@ -45,23 +45,31 @@
       "title": "선택한 오브젝트 이름 일괄 변경하기",
       "steps": [
         "Python Console을 엽니다.",
-        "반복문을 이용해 선택된 오브젝트들의 이름을 일괄 변경하는 코드를 입력합니다.",
+        "반복문을 활용해 선택된 오브젝트들의 이름을 한 번에 바꾸는 코드를 입력합니다.",
         "for obj in bpy.context.selected_objects: obj.name = 'NewName'"
       ]
     },
     {
-      "title": "Python으로 원추형(Cone) 오브젝트 생성하기",
+      "title": "Python으로 콘(Cone) 오브젝트 생성하기",
       "steps": [
         "Python Console을 엽니다.",
         "bpy.ops.mesh.primitive_cone_add(radius1=1.0, depth=2.0) 명령어를 입력합니다.",
-        "뷰포트에 생성된 콘 오브젝트를 확인합니다."
+        "Viewport에 생성된 콘 오브젝트를 확인합니다."
+      ]
+    },
+    {
+      "title": "현재 씬의 모든 오브젝트 목록 출력하기",
+      "steps": [
+        "Python Console을 엽니다.",
+        "print([obj.name for obj in bpy.data.objects]) 코드를 입력합니다.",
+        "콘솔에 출력된 씬 내 오브젝트 이름 목록을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "bpy 모듈을 임포트하지 않고 함수를 호출했을 때 NameError 발생 → 첫 줄에 'import bpy'를 입력 후 실행합니다.",
-    "선택된 오브젝트가 없는 상태에서 bpy.context.active_object를 조작할 때 AttributeError 발생 → 뷰포트에서 대상 오브젝트를 먼저 선택(Active)합니다.",
-    "대소문자를 잘못 입력하거나 들여쓰기가 어긋났을 때 SyntaxError 발생 → Python Console의 에러 메시지를 확인하고 정확한 구문으로 다시 입력합니다."
+    "bpy 모듈을 불러오지 않고 함수를 호출해 NameError가 발생한다 → 첫 줄에 'import bpy'를 입력하고 실행한다.",
+    "선택된 오브젝트가 없는 상태에서 bpy.context.active_object를 조작해 AttributeError가 발생한다 → Viewport에서 대상 오브젝트를 먼저 활성화(Active)한다.",
+    "대소문자를 잘못 입력하거나 들여쓰기가 어긋나 SyntaxError가 발생한다 → Python Console의 에러 메시지를 확인하고 정확한 구문으로 다시 입력한다."
   ],
   "related": [
     "Blender Scripting",
@@ -99,5 +107,7 @@
       ],
       "skipped": true
     }
-  ]
+  ],
+  "improved_at": "2026-12-08T21:46:34.782420+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 조정하고, 반복 표현과 수식어를 다듬어 자연스러운 한국어 가이드로 수정함"
 }

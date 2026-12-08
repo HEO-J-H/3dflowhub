@@ -5,19 +5,19 @@
   "group": "노드",
   "name": "Attribute Promote SOP",
   "title": "Attribute Promote — 속성 단계 옮기기",
-  "summary": "Attribute Promote SOP는 지오메트리의 어트리뷰트 레벨(Point, Primitive, Vertex, Detail)을 다른 레벨로 변환하거나 모아주는 강력한 노드입니다.",
+  "summary": "Houdini의 Attribute Promote SOP로 지오메트리 어트리뷰트 레벨을 변환합니다. 포인트와 Primitive 간 데이터를 모을 때 씁니다.",
   "when": [
-    "포인트에 있는 컬러나 크기 속성을 Primitive 단위로 평균 내어 전달할 때",
-    "베이크된 포인트 데이터를 Vertex 단위로 변환해 서브디비전 호환성을 맞출 때",
+    "포인트에 있는 속성을 Primitive 단위로 평균 내어 전달할 때",
+    "베이크된 데이터를 Vertex 단위로 변환해 호환성을 맞출 때",
     "전체 지오메트리의 Detail 속성을 개별 포인트로 뿌려줄 때"
   ],
   "steps": [
     "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "Attribute Promote를 검색하여 선택하고 Enter를 눌러 노드를 생성합니다.",
-    "변환할 Geometry 노드의 출력 단자를 Attribute Promote 노드의 입력 단자에 연결합니다.",
-    "파라미터 창에서 In Name 에 변환할 속성 이름을 입력합니다.",
-    "Original Class와 New Class를 각각 원하는 레벨(Point, Primitive 등)로 설정합니다.",
-    "Method 파라미터에서 평균(Average), 합계(Sum), 최소/최대(Min/Max) 등 집계 방식을 선택합니다."
+    "Attribute Promote를 입력해 노드를 생성하고 엔터를 누릅니다.",
+    "변환할 지오메트리를 노드 입력 단자에 연결합니다.",
+    "파라미터 창에서 In Name에 속성 이름을 적습니다.",
+    "Original Class와 New Class를 각각 원하는 레벨로 지정합니다.",
+    "Method 파라미터에서 평균이나 합계 같은 집계 방식을 고릅니다."
   ],
   "params": [
     {
@@ -47,21 +47,30 @@
       "steps": [
         "Attribute Promote 노드를 생성합니다.",
         "Original Class를 Point, New Class를 Primitive로 설정합니다.",
-        "Method를 Average로 설정하여 면 단위의 평균 색상이나 값을 얻습니다."
+        "Method를 Average로 지정해 면 단위의 평균 값을 구합니다."
       ]
     },
     {
-      "title": "디테일 값을 모든 포인트에 복제하기",
+      "title": "디테일 값을 포인트에 복제하기",
       "steps": [
         "Attribute Promote 노드를 연결합니다.",
         "Original Class를 Detail, New Class를 Point로 설정합니다.",
-        "전역 변수 값을 모든 포인트가 개별적으로 참조할 수 있게 만듭니다."
+        "전역 변수 값을 모든 포인트가 참조하도록 바꿉니다."
+      ]
+    },
+    {
+      "title": "Vertex 속성을 포인트로 모으기",
+      "steps": [
+        "Attribute Promote 노드를 배치합니다.",
+        "Original Class를 Vertex, New Class를 Point로 설정합니다.",
+        "Method를 Min이나 Max로 두어 속성을 병합합니다."
       ]
     }
   ],
   "mistakes": [
-    "존재하지 않는 속성 이름 입력 → In Name에 대소문자와 스펠링이 정확한지 확인합니다.",
-    "지원하지 않는 변환 레벨 선택 → Original Class와 New Class가 올바르게 지정되었는지 확인합니다."
+    "존재하지 않는 속성 이름 입력 → In Name에 대소문자와 철자가 정확한지 확인한다.",
+    "지원하지 않는 변환 레벨 선택 → Original Class와 New Class 설정이 올바른지 점검한다.",
+    "잘못된 집계 방식 지정 → Method에서 데이터 성격에 맞는 연산 방식을 고른다."
   ],
   "related": [
     "Attribute Wrangle",
@@ -94,5 +103,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 노드 및 파라미터 이름을 정확히 반영하고 실무적인 활용법을 명확하게 유지합니다."
-  }
+  },
+  "improved_at": "2026-12-08T21:46:46.154681+00:00",
+  "improve_note": "summary 글자 수를 맞추고 단계와 실수를 자연스러운 한국어로 다듬었으며 3개의 구체적인 예시를 구성함."
 }
