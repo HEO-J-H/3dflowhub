@@ -97,6 +97,22 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
     except ValueError:
         pass
 
+    # 1.65) 재신청 8일 전부터 최종 점검 현황 + 보강된 오류 글 표본 점검 (2026-12-08)
+    try:
+        import refs
+        fx = refs.load("fix")
+        thin = sum(1 for x in fx if not x.get("improved_at") and refs._fix_len(x) < 1400)
+        improved = sum(1 for x in fx if x.get("improved_at"))
+        if 0 < d <= 8:
+            out.append(_alert("warning" if thin > 20 else "info", f"애드센스 재신청 전 최종 점검 {dday(d)}",
+                              f"남은 짧은 오류 글 {thin}개 · 최근 30일 방문 {pv}회 — Claude 에게 '재신청 전 점검'이라고 하면 "
+                              "얇은 페이지·깨진 링크·검색 제외 비율을 확인합니다", d, "adsense"))
+        if improved >= 20 and not cfg.get("fix_sample_checked"):
+            out.append(_alert("info", "보강된 오류 글 표본 점검", f"AI가 보강한 오류 글 {improved}개 — Claude 에게 '보강 표본 점검'이라고 하면 "
+                              "5개를 골라 틀린 메뉴가 있는지 확인합니다 (끝나면 설정 fix_sample_checked 를 true 로)", 0, "fix"))
+    except Exception:  # noqa: BLE001
+        pass
+
     # 1.7) 유지 모드 사이트 접속 점검 (AI 없이 하루 한 번 — staff.watch_paused)
     try:
         import sites
