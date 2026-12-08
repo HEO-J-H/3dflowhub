@@ -945,7 +945,7 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 .rm-week{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2)}
 .rm-week h2{margin:4px 0 4px;font-size:19px}.rm-week p{margin:0 0 8px;color:var(--muted)}
 .rm-week ol{margin:0;padding-left:20px}.rm-week li{margin:6px 0}
-.rm-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--tool);color:#fff!important;font-weight:700}
+.rm-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--tool,var(--accent,#C8260F));color:#fff!important;font-weight:700}
 kbd{font:700 13px/1 var(--mono);padding:5px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line)}
 """
 CSS_VER = __import__("hashlib").md5(CSS.encode()).hexdigest()[:8]  # 스타일이 바뀌면 주소가 바뀌어 예전 캐시를 안 씀

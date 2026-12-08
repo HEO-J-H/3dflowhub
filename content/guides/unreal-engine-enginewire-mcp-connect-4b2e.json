@@ -1,0 +1,96 @@
+{
+  "id": "unreal-engine-enginewire-mcp-connect-4b2e",
+  "tool": "Unreal Engine",
+  "domain": "3D DCC",
+  "group": "에디터",
+  "name": "EngineWire MCP (Unreal MCP)",
+  "title": "언리얼 MCP 연결하기 — Claude가 언리얼 에디터를 조작하게 (EngineWire)",
+  "summary": "EngineWire(옛 Unreal_mcp, MIT 라이선스)는 언리얼 에디터 안에서 도는 플러그인으로, Claude·Cursor 같은 AI 앱이 레벨 배치·블루프린트·머티리얼·조명을 직접 만들게 해 줍니다. Fab에서 받는 가장 쉬운 방법 기준으로 정리했습니다.",
+  "when": [
+    "'플랫폼 게임 레벨 초안을 깔아 줘'처럼 반복 배치를 AI에게 맡기고 싶을 때",
+    "블루프린트 변수·컴포넌트·이벤트 그래프의 뼈대를 빠르게 만들고 싶을 때",
+    "바닥에 파묻힌 액터 찾기, 대량 배치 같은 귀찮은 정리를 시키고 싶을 때"
+  ],
+  "steps": [
+    "준비물: Unreal Engine 5.0~5.8, Claude Code(또는 Cursor·VS Code 등 MCP 지원 앱)",
+    "Epic Games 런처 → Unreal Engine → 라이브러리 → Fab 라이브러리에서 EngineWire를 찾아 '엔진에 설치'",
+    "프로젝트를 열고 Edit → Plugins에서 EngineWire를 켠 뒤 에디터 재시작",
+    "오른쪽 아래 상태 표시가 'MCP off'면 Edit → Project Settings → Plugins → EngineWire → Native MCP에서 Enable Native MCP Server를 켜고 한 번 더 재시작 → 'MCP :3000 (0)'이 보이면 준비 끝",
+    "프로젝트 폴더의 Saved/MCP/capability-token 파일을 열어 토큰을 복사 (비밀번호처럼 다루기)",
+    "Claude Code에서 연결: claude mcp add --transport http unreal-engine http://127.0.0.1:3000/mcp --header \"X-MCP-Capability-Token: 복사한토큰\"",
+    "상태 표시 숫자가 (1)로 올라가면 연결됨 → '바닥 위에 큐브 10개를 원형으로 배치해 줘'처럼 시켜 본다"
+  ],
+  "params": [
+    {
+      "name": "Route A · Native HTTP",
+      "desc": "Node.js 없이 플러그인에 바로 연결. Claude Code·Cursor·VS Code에 권장. 에디터를 다시 켜면 앱에서 다시 연결해야 함"
+    },
+    {
+      "name": "Route B · stdio",
+      "desc": "Node.js 20.19 이상 필요. Claude Desktop처럼 로컬 명령만 실행하는 앱용. 에디터를 껐다 켜도 연결이 유지됨 (설정은 저장소 Connecting Clients 안내 참고)"
+    },
+    {
+      "name": "Capability token",
+      "desc": "아무 프로그램이나 에디터를 조작하지 못하게 막는 열쇠. 남에게 공유 금지"
+    },
+    {
+      "name": "MCP :3000 (n)",
+      "desc": "상태 표시줄 표시. 3000번 포트로 서버가 켜져 있고 n개 앱이 연결됨"
+    },
+    {
+      "name": "127.0.0.1",
+      "desc": "내 PC 안에서만 접속 가능 (기본값). 바꾸지 않는 것이 안전"
+    }
+  ],
+  "examples": [
+    {
+      "title": "플랫폼 게임 레벨 초안",
+      "steps": [
+        "'점프로 건너는 발판 20개와 끝에 깃발이 있는 플랫폼 레벨을 만들어 줘'",
+        "Play로 직접 뛰어 보고 '3번째 발판 간격이 너무 멀어'처럼 고칠 점 전달",
+        "마음에 들면 직접 다듬기"
+      ]
+    },
+    {
+      "title": "블루프린트 뼈대 만들기",
+      "steps": [
+        "'체력 변수와 데미지를 받으면 줄어드는 이벤트가 있는 적 블루프린트를 만들어 줘'",
+        "만들어진 그래프를 열어 흐름을 직접 확인",
+        "필요한 부분만 손으로 수정"
+      ]
+    },
+    {
+      "title": "정리 작업 맡기기",
+      "steps": [
+        "'바닥에 파묻힌 액터를 찾아서 목록으로 보여 줘'",
+        "목록을 확인한 뒤 '바닥 위로 올려 줘'",
+        "Ctrl + S로 레벨 저장"
+      ]
+    }
+  ],
+  "mistakes": [
+    "상태 표시가 'MCP off' → Fab 0.6.0 판은 서버가 꺼진 채 설치됨. Project Settings에서 Enable Native MCP Server를 켜고 재시작한다.",
+    "'Engine modules cannot be compiled at runtime' 오류 → 저장소에서 받은 소스판을 블루프린트 전용 프로젝트에 넣은 경우. Fab 판을 쓰거나 Visual Studio로 프로젝트를 한 번 빌드한다.",
+    "연결은 됐는데 명령이 거부됨 → 토큰을 헤더에 안 넣었거나 잘못 복사한 것. Saved/MCP/capability-token 내용을 다시 복사한다.",
+    "에디터를 다시 켰더니 AI가 응답 없음 → Route A는 에디터 재시작 후 AI 앱에서 다시 연결해야 한다. 자주 껐다 켜면 Route B를 쓴다.",
+    "AI가 레벨을 크게 바꿔 되돌리기 어려움 → 시키기 전에 레벨을 저장하고, 실무 프로젝트는 복사본이나 버전 관리(Git·Perforce)에서 시험한다."
+  ],
+  "related": [
+    "Plugins",
+    "Blueprint",
+    "Fab",
+    "Project Settings"
+  ],
+  "videos": [],
+  "doc": "https://github.com/ChiR24/Unreal_mcp",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "Edit",
+    "Plugins",
+    "EngineWire"
+  ],
+  "source_note": "2026-12-08 공식 저장소 README(0.6.0) 기준 (직접 설치해 보지는 않음). MIT 라이선스, Epic이 만든 것이 아닌 제3자 플러그인.",
+  "reviewed": true,
+  "at": "2026-12-08T13:14:48.782670+00:00"
+}

@@ -1,0 +1,102 @@
+{
+  "id": "ai-3d-local-image-to-3d-gpu-guide-5d3f",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "AI 3D 파이프라인",
+  "name": "Local image-to-3D by GPU",
+  "title": "내 PC에서 이미지로 3D 만들기 — 그래픽카드별로 고르는 로컬 AI 3D 입문",
+  "summary": "사진 한 장으로 3D 모델을 만드는 AI를 내 PC에서 돌리려면 그래픽카드 메모리(VRAM)가 가장 중요합니다. 대표 도구 Modly·Hunyuan3D 2·TRELLIS.2의 요구 사양과, 한국에서 쓸 때 꼭 알아야 할 라이선스 제한을 정리했습니다.",
+  "when": [
+    "게임·영상 소품 초안을 사진 한 장으로 빠르게 만들어 보고 싶을 때",
+    "온라인 AI 3D 서비스의 월 구독료나 업로드 제한이 부담될 때",
+    "회사 자료처럼 외부 서버에 올리기 싫은 이미지로 3D를 만들어야 할 때"
+  ],
+  "steps": [
+    "내 그래픽카드 확인: 작업 관리자 → 성능 → GPU에서 이름과 '전용 GPU 메모리' 확인 (NVIDIA 권장, 메모리가 핵심)",
+    "가장 쉬운 시작은 Modly(MIT): Windows 설치 파일을 받아 설치 → Models 페이지에서 쓸 모델을 내려받기 (설치 명령어 없이 데스크톱 앱으로 사용)",
+    "VRAM 6GB 이상이면 Hunyuan3D 2의 형태(shape) 생성, 16GB 이상이면 텍스처까지 가능 — 단 한국은 라이선스 적용 지역에서 빠져 있으니 아래 '자주 하는 실수'를 먼저 확인",
+    "TRELLIS.2는 NVIDIA 24GB 이상·리눅스에서만 검증됨 — 일반 PC보다는 클라우드 GPU용",
+    "만든 GLB를 블렌더 File → Import → glTF 2.0으로 불러와 면 정리·리토폴로지·UV를 손본다",
+    "결과물을 상업적으로 쓰기 전에 사용한 '모델'의 라이선스를 다시 확인한다 (앱 라이선스와 모델 라이선스는 다름)"
+  ],
+  "params": [
+    {
+      "name": "VRAM (그래픽카드 메모리)",
+      "desc": "AI 3D 생성에서 가장 중요한 사양. 부족하면 실행이 안 되거나 매우 느림"
+    },
+    {
+      "name": "Modly",
+      "desc": "MIT 라이선스 데스크톱 앱. 여러 오픈소스 3D 생성 모델을 골라 설치해 씀. Windows·Linux·Apple Silicon Mac, AMD는 ROCm 지원"
+    },
+    {
+      "name": "Hunyuan3D 2 (텐센트)",
+      "desc": "형태 생성 6GB, 형태+텍스처 16GB VRAM. Windows·Mac·Linux. 라이선스가 EU·영국·한국을 적용 지역에서 제외"
+    },
+    {
+      "name": "TRELLIS.2 (마이크로소프트)",
+      "desc": "MIT 라이선스. NVIDIA 24GB 이상, 리눅스에서만 검증. 품질은 높지만 일반 PC용은 아님"
+    },
+    {
+      "name": "--low_vram_mode",
+      "desc": "Hunyuan3D 2 실행 옵션. 메모리가 적은 그래픽카드에서 돌리기 위한 설정"
+    }
+  ],
+  "examples": [
+    {
+      "title": "소품 초안 만들기 (RTX 8~12GB)",
+      "steps": [
+        "배경 없는 정면 사진이나 AI 이미지를 준비",
+        "Modly에서 가벼운 모델로 3D 생성",
+        "블렌더로 가져와 Decimate로 면 줄이기"
+      ]
+    },
+    {
+      "title": "텍스처까지 한 번에 (16GB 이상)",
+      "steps": [
+        "라이선스 확인 후 사용할 모델 결정",
+        "형태+텍스처 생성",
+        "블렌더에서 재질 확인 후 GLB로 다시 내보내기"
+      ]
+    },
+    {
+      "title": "그래픽카드가 부족할 때",
+      "steps": [
+        "허깅페이스 Spaces의 공개 데모로 먼저 품질을 시험",
+        "쓸 만하면 시간 단위 클라우드 GPU 대여 검토",
+        "업로드하는 이미지가 외부에 저장될 수 있음을 감안"
+      ]
+    }
+  ],
+  "mistakes": [
+    "한국에서 Hunyuan3D 2를 그냥 씀 → 라이선스 원문에 '이 계약은 EU·영국·한국에는 적용되지 않는다'고 되어 있다. 한국에서는 사용 권리가 보장되지 않으니, 특히 상업용이면 MIT 등 다른 모델을 고른다.",
+    "앱이 MIT라서 결과물도 자유롭게 써도 된다고 생각 → Modly 같은 앱과 그 안에서 받는 AI 모델은 라이선스가 따로다. 모델마다 확인한다.",
+    "VRAM이 부족한데 억지로 실행해 멈춤 → 작업 관리자로 전용 GPU 메모리를 먼저 확인하고 요구 사양에 맞는 모델을 고른다.",
+    "결과물을 그대로 게임에 넣어 무거움 → AI 3D는 면이 많고 지저분하다. 블렌더에서 면 줄이기·리토폴로지를 거친다.",
+    "TRELLIS.2를 윈도우 노트북에 설치하려다 실패 → 공식적으로 리눅스·24GB 이상만 검증됐다."
+  ],
+  "related": [
+    "glTF",
+    "Decimate",
+    "Retopology",
+    "Hugging Face"
+  ],
+  "videos": [
+    {
+      "id": "fsUvgAdQ0Mw",
+      "title": "Modly: Turn Any Photo Into a 3D Model, Locally (No Cloud)",
+      "author": "Kevinator"
+    },
+    {
+      "id": "UEWy5wcmcvU",
+      "title": "Modly Explained: Is It Right for You? (Local Image to 3D, Fit Check)",
+      "author": "Tech On Cue"
+    }
+  ],
+  "doc": "https://github.com/lightningpixel/modly",
+  "grounded": true,
+  "images": [],
+  "menu_path": [],
+  "source_note": "2026-12-08 각 공식 저장소 README·LICENSE 기준 (직접 실행해 보지는 않음). Hunyuan3D 2 지역 제한은 LICENSE 원문 확인.",
+  "reviewed": true,
+  "at": "2026-12-08T13:15:40.137841+00:00"
+}
