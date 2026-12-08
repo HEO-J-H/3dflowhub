@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Subdivide SOP",
   "title": "Subdivide — 부드럽게 나누기",
-  "summary": "Subdivide SOP는 폴리곤 메쉬의 면을 세분화하여 부드러운 곡면과 고해상도 디테일을 만드는 노드입니다. 찰흙을 빚듯 각진 형태를 매끄럽게 다듬을 때 사용합니다.",
+  "summary": "Subdivide SOP는 폴리곤 메쉬의 면을 세분화하여 부드러운 곡면과 고해상도 디테일을 만드는 노드입니다. 각진 로우폴리곤 모델을 부드러운 곡면으로 바꿀 때 씁니다.",
   "when": [
     "각진 로우폴리곤 모델을 부드러운 하이폴리곤 곡면으로 변환할 때",
-    "디스플레이스먼트 맵(Displacement Map)이나 세밀한 노이즈를 적용하기 전 충분한 면을 확보할 때",
-    "시뮬레이션 전 지오메트리의 Resolution를 높여 디테일을 살릴고 싶을 때"
+    "디스플레이스먼트 맵(Displacement Map)이나 세밀한 노이즈를 적용하기 전 면을 확보할 때",
+    "시뮬레이션 전 지오메트리 Resolution를 높여 디테일을 살릴 때"
   ],
   "steps": [
     "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "Subdivide를 검색하여 Subdivide SOP 노드를 생성하고 연결합니다.",
-    "파라미터 창(Parameter Pane)에서 Depth 값을 조절하여 세분화 단계를 높입니다.",
-    "Method 옵션을 선택해 Catmull-Clark 또는 Bilinear 알고리즘을 지정합니다.",
-    "뷰포트에서 면이 부드럽게 쪼개진 결과물을 확인합니다."
+    "Subdivide를 검색해 Subdivide SOP 노드를 생성하고 대상 지오메트리에 연결합니다.",
+    "파라미터 창에서 Depth 값을 조절해 세분화 단계를 높입니다.",
+    "Method 옵션에서 Catmull-Clark 또는 Bilinear 알고리즘을 지정합니다.",
+    "Viewport에서 면이 쪼개진 결과물을 확인합니다."
   ],
   "params": [
     {
@@ -52,11 +52,20 @@
         "Crease SOP 노드를 추가해 특정 모서리에 크리스 값을 부여합니다.",
         "Subdivide SOP 노드를 연결하고 모서리가 각지게 유지되는지 확인합니다."
       ]
+    },
+    {
+      "title": "디스플레이스먼트 맵 적용 전 면 늘리기",
+      "steps": [
+        "Test Geometry: Torus 노드를 생성합니다.",
+        "Subdivide SOP 노드를 연결해 메쉬 Resolution를 높입니다.",
+        "Subdivide 뒤에 Displace 노드를 연결해 세밀한 요철을 표현합니다."
+      ]
     }
   ],
   "mistakes": [
-    "Depth 값을 너무 높게 설정해 폴리곤 수가 폭증하여 뷰포트가 느려짐 → Depth 값을 1~2로 낮추어 적정 폴리곤 수 유지",
-    "열린 면(Open Edge)이 있는 모델에 적용하여 예상치 못한 구멍이나 왜곡 발생 → PolyExtrude나 Fuse SOP로 메쉬 상태를 먼저 정리"
+    "Depth 값을 너무 높게 설정해 폴리곤 수가 폭증하여 Viewport가 느려짐 → Depth 값을 1~2로 낮추어 적정 폴리곤 수 유지",
+    "열린 면이 있는 모델에 적용하여 예상치 못한 구멍이나 왜곡 발생 → PolyExtrude나 Fuse SOP로 메쉬 상태를 먼저 정리",
+    "크리스 값이 적용되지 않고 모서리가 뭉개짐 → Crease SOP에서 올바른 그룹과 가중치 값이 들어갔는지 확인"
   ],
   "related": [
     "PolyReduce",
@@ -84,5 +93,7 @@
     "Subdivide",
     "Subdivide SOP"
   ],
-  "at": "2026-11-04T12:49:17.613199+00:00"
+  "at": "2026-11-04T12:49:17.613199+00:00",
+  "improved_at": "2026-12-08T08:25:23.753354+00:00",
+  "improve_note": "summary 글자 수를 검색 최적화 기준에 맞추고 예시를 3개로 보강했으며, 자연스러운 한국어 문체로 다듬었습니다."
 }

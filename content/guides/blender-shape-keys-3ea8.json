@@ -5,19 +5,19 @@
   "group": "애니메이션",
   "name": "Shape Keys",
   "title": "Shape Keys — 모양 변형 애니메이션",
-  "summary": "Blender의 Shape Keys는 오브젝트의 지오메트리 형태를 변형하여 저장하고, 슬라이더로 부드럽게 전환(Morphing)할 수 있는 기능입니다.",
+  "summary": "Blender의 Shape Keys 기능은 오브젝트의 지오메트리 형태를 변형해 저장하고 슬라이더로 부드럽게 전환할 때 씁니다. 캐릭터 표정이나 옷 매김새를 수정합니다.",
   "when": [
-    "캐릭터의 눈감기, 입 벌리기 등 표정(Facial Expression) 애니메이션을 만들 때",
+    "캐릭터의 눈감기나 입 벌리기 같은 표정 애니메이션을 만들 때",
     "웃거나 찡그릴 때 얼굴 근육의 미세한 움직임을 표현할 때",
-    "옷이나 갑옷이 특정 포즈에서 겹치는 충돌(Collision)을 보정할 때"
+    "옷이나 갑옷이 특정 포즈에서 겹치는 충돌을 보정할 때"
   ],
   "steps": [
-    "1. 뷰포트에서 변형할 메쉬 오브젝트를 선택합니다.",
-    "2. Properties 패널에서 Object Data Properties(초록색 삼각형 아이콘) 탭을 클릭합니다.",
-    "3. Shape Keys 항목으로 이동하여 '+' 버튼을 두 번 클릭해 Basis(기본 형태)와 Key 1을 생성합니다.",
+    "1. Viewport에서 변형할 메쉬 오브젝트를 선택합니다.",
+    "2. Properties 패널에서 Object Data Properties 탭을 클릭합니다.",
+    "3. Shape Keys 항목으로 이동하여 '+' 버튼을 두 번 눌러 Basis와 Key 1을 생성합니다.",
     "4. Key 1을 선택한 상태에서 Tab 키를 눌러 Edit Mode로 진입합니다.",
-    "5. 뷰포트에서 Vertex를 이동하거나 스컬프팅하여 원하는 최종 변형 형태를 만듭니다.",
-    "6. Tab 키를 눌러 Object Mode로 돌아온 뒤, Shape Keys 패널에서 Value 값을 0에서 1 사이로 조절하여 변형을 확인합니다."
+    "5. Viewport에서 Vertex를 이동하거나 스컬프팅하여 원하는 최종 변형 형태를 만듭니다.",
+    "6. Tab 키를 눌러 Object Mode로 돌아온 뒤, Shape Keys 패널에서 Value 값을 조절하여 변형을 확인합니다."
   ],
   "params": [
     {
@@ -39,25 +39,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 눈 깜빡임 (Blink)",
+      "title": "캐릭터 눈 깜빡임",
       "steps": [
-        "1. Basis 외에 'Blink' 이름의 Shape Key를 새로 생성합니다.",
-        "2. Edit Mode에서 위아래 눈꺼풀 Vertex를 아래로 내려 눈을 감은 상태를 만듭니다.",
+        "1. Basis 외에 Blink 이름의 Shape Key를 새로 생성합니다.",
+        "2. Edit Mode에서 위아래 눈꺼풀 Vertex를 내려 눈을 감은 상태를 만듭니다.",
         "3. Object Mode에서 Value를 올려 자연스럽게 눈이 감기는지 확인합니다."
       ]
     },
     {
-      "title": "웃는 표정 (Smile)",
+      "title": "웃는 표정",
       "steps": [
-        "1. 'Smile' Shape Key를 추가하고 Edit Mode로 들어갑니다.",
-        "2. 입꼬리를 위로 당기고 광대 부근 Vertex를 살짝 들어 올립니다.",
+        "1. Smile Shape Key를 추가하고 Edit Mode로 진입합니다.",
+        "2. 입꼬리를 위로 당기고 광대 부근 Vertex를 들어 올립니다.",
         "3. Value 슬라이더로 미소의 강도를 조절합니다."
+      ]
+    },
+    {
+      "title": "옷 충돌 보정",
+      "steps": [
+        "1. 의상 오브젝트에 Collision 쉐이프 키를 추가합니다.",
+        "2. 팔이 겹치는 부위의 Vertex를 바깥쪽으로 살짝 이동합니다.",
+        "3. 애니메이션 포즈에 맞춰 슬라이더 값을 켜서 뚫고 나오는 현상을 가립니다."
       ]
     }
   ],
   "mistakes": [
-    "Edit Mode에서 Vertex를 추가하거나 삭제함 → 쉐이프 키가 있는 메쉬는 토폴로지(Vertex 개수·순서)를 변경하면 에러가 나므로, 수정 전에는 모든 Shape Key를 지우거나 초기화해야 합니다.",
-    "Modifier가 적용된 상태에서 쉐이프 키가 어색하게 작동함 → Subdivision Surface 등의 모디파이어 스택 순서에 따라 변형 결과가 달라지므로 모디파이어 순서를 확인하거나 Apply 후 적용합니다."
+    "Edit Mode에서 Vertex를 추가하거나 삭제함 → Topology가 바뀌면 에러가 나므로, 수정 전에는 모든 쉐이프 키를 지우거나 초기화합니다.",
+    "Modifier가 적용된 상태에서 쉐이프 키가 어색하게 작동함 → Subdivision Surface 등의 스택 순서에 따라 결과가 달라지므로 Modifier 순서를 조정합니다.",
+    "Value 값이 0인데 형태가 틀어져 있음 → Basis 키가 선택된 상태에서 Vertex를 수정했을 가능성이 있으므로 Basis를 선택한 뒤 Mesh → Blend from Shape로 초기화합니다."
   ],
   "related": [
     "Armature",
@@ -87,5 +96,7 @@
     "Basis",
     "Key 1"
   ],
-  "at": "2026-11-04T12:49:13.082335+00:00"
+  "at": "2026-11-04T12:49:13.082335+00:00",
+  "improved_at": "2026-12-08T08:25:21.336784+00:00",
+  "improve_note": "단계와 실수를 정비하고, 예시 3가지를 채워 넣었습니다."
 }

@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Clean SOP",
   "title": "Clean — 메시 정리",
-  "summary": "Clean SOP는 폴리곤 지오메트리에서 중복된 포인트, 사용하지 않는 그룹, 제로 면적 Primitive 등의 불필요한 요소를 정리하여 메시 오류를 방지하는 필수 정화 노드입니다.",
+  "summary": "Clean SOP는 지오메트리에서 중복 포인트와 깨진 면을 제거하여 메시 오류를 방지하는 정화 노드입니다. 외부 CAD 모델을 불러오거나 VDB 변환을 수행하기 전에 사용합니다.",
   "when": [
     "CAD 데이터나 외부에서 임포트한 모델에 겹친 포인트나 깨진 폴리곤이 있을 때",
-    "다른 Software(Maya, Blender 등)에서 가져온 메시의 토폴로지를 정리하고 싶을 때",
+    "다른 Software에서 가져온 메시의 Topology를 정리하고 싶을 때",
     "시뮬레이션이나 VDB 변환 전 메시의 무결성을 확보하여 오류를 방지하고 싶을 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "clean 을 입력하고 엔터를 쳐서 Clean SOP 노드를 생성합니다.",
-    "정리할 폴리곤 Geometry Nodes를 Clean SOP의 첫 번째 입력(Input 1)에 연결합니다.",
-    "파라미터 창(Parameter Pane)에서 제거하고 싶은 요소(Remove Degenerate Primitives, Remove Unused Points 등)의 옵션을 체크합니다.",
-    "지오메트리 스프레드시트(Geometry Spreadsheet)나 뷰포트에서 깨진 면과 불필요한 포인트가 정리되었는지 확인합니다."
+    "네트워크 뷰에서 Tab 키를 누릅니다.",
+    "clean을 입력하고 엔터를 눌러 Clean SOP 노드를 생성합니다.",
+    "정리할 지오메트리를 Clean SOP의 첫 번째 입력에 연결합니다.",
+    "파라미터 창에서 제거할 요소와 옵션을 체크합니다.",
+    "지오메트리 스프레드시트나 Viewport에서 면과 포인트가 정리되었는지 확인합니다."
   ],
   "params": [
     {
@@ -46,11 +46,11 @@
   ],
   "examples": [
     {
-      "title": "외부 캐드(CAD) Import 메시 정화하기",
+      "title": "외부 캐드 Import 메시 정화하기",
       "steps": [
         "File SOP로 불러온 CAD 모델을 Clean SOP에 연결합니다.",
-        "파라미터에서 Remove Degenerate Primitives 와 Remove Unused Points를 활성화합니다.",
-        "Tolerance 값을 미세하게 조절하여 미세하게 찢어진 면을 붙입니다."
+        "파라미터에서 Remove Degenerate Primitives와 Remove Unused Points를 활성화합니다.",
+        "Tolerance 값을 미세하게 조절하여 찢어진 면을 정돈합니다."
       ]
     },
     {
@@ -58,13 +58,22 @@
       "steps": [
         "복잡한 스캔 데이터를 Clean SOP에 통과시켜 잡음 포인트를 제거합니다.",
         "Remove Non-Manifold 옵션을 켜서 볼륨 변환 시 구멍이 생기는 것을 방지합니다.",
-        "VDB from Polygons 노드에 연결하여 깨끗한 볼륨을 생성합니다."
+        "VDB from Polygons 노드에 연결하여 볼륨을 생성합니다."
+      ]
+    },
+    {
+      "title": "애니메이션 모델 Topology 단순화",
+      "steps": [
+        "지오메트리 네트워크에 Clean SOP를 배치합니다.",
+        "Remove Inline Points를 활성화하여 직선 구간의 불필요한 포인트를 줄입니다.",
+        "결과물이 애니메이션 흐름에 지장을 주지 않는지 Viewport에서 확인합니다."
       ]
     }
   ],
   "mistakes": [
     "Tolerance 값을 너무 높게 설정함 → 의도하지 않은 형태의 모델이 찌그러지거나 구멍이 생깁니다. 값을 낮추고 프리뷰를 확인하세요.",
-    "애니메이션이 있는 메시에 잘못된 옵션 적용함 → 토폴로지 구조가 바뀌면서 포인트 번호(Point Number)가 달라져 리깅이나 애니메이션이 깨질 수 있습니다."
+    "애니메이션이 있는 메시에 잘못된 옵션 적용함 → Topology 구조가 바뀌면서 포인트 번호가 달라져 리깅이나 애니메이션이 깨질 수 있습니다.",
+    "비다양체 구조 확인 없이 VDB 변환을 진행함 → 볼륨에 빈 공간이나 깨진 면이 발생합니다. Repair Non-Manifold를 켜서 해결하세요."
   ],
   "related": [
     "VDB from Polygons",
@@ -97,5 +106,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": ""
-  }
+  },
+  "improved_at": "2026-12-08T08:25:07.811764+00:00",
+  "improve_note": "summary 길이 요건(90~150자) 준수, examples 3개로 확장 및 단계 구체화, mistakes 3개로 보완"
 }

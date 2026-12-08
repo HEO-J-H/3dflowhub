@@ -5,18 +5,17 @@
   "group": "애니메이션",
   "name": "Drivers",
   "title": "Drivers — 값 연결",
-  "summary": "Blender Drivers(Driver)는 다른 객체의 속성이나 커스텀 프로퍼티를 수식이나 표현식으로 연결하여 수동 애니메이션 없이 자동으로 제어하는 기능입니다.",
+  "summary": "Blender Drivers 기능으로 다른 객체의 속성이나 커스텀 프로퍼티를 수식으로 연결해 수동 애니메이션 없이 제어한다. 문이 열리거나 기어가 맞물려 돌 때 쓴다.",
   "when": [
     "문이 열릴 때 손잡이나 경첩이 각도에 맞춰 자동으로 회전하게 만들 때",
     "하나의 마스터 Controller로 여러 객체의 크기나 위치를 동시에 제어할 때",
     "바퀴가 굴러갈 때 차체의 이동 거리에 맞춰 바퀴가 회전하도록 연동할 때"
   ],
   "steps": [
-    "Driver로 제어할 대상 속성(예: Rotation Z)에 Mouse 우클릭을 합니다.",
-    "컨텍스트 메뉴에서 Add Driver 를 선택합니다.",
-    "변화 값을 적용할 Driver 다이얼로그 창이 뜨면 Target 객체와 속성을 지정합니다.",
-    "Expression 입력란에 수식(예: var * 2)을 입력하여 연산 관계를 설정합니다.",
-    "뷰포트에서 제어 객체를 움직여 Driver가 올바르게 작동하는지 확인합니다."
+    "Driver로 제어할 대상 속성에 Mouse 우클릭을 한다.",
+    "컨텍스트 메뉴에서 Add Driver를 선택한다.",
+    "Driver 다이얼로그 창에서 Target 객체와 참조할 속성을 지정한다.",
+    "Expression 입력란에 수식을 입력하여 연산 관계를 설정한다."
   ],
   "params": [
     {
@@ -40,26 +39,32 @@
     {
       "title": "기어 회전 연동",
       "steps": [
-        "두 개의 실린더 기어를 배치하고 주 기어에 회전 애니메이션을 넣습니다.",
-        "종속될 기어의 Rotation Z 에 우클릭 후 Add Driver 를 선택합니다.",
-        "Driver 다이얼로그에서 주 기어의 회전 값을 Target 으로 지정합니다.",
-        "Expression 에 -var 를 입력하여 반대 방향으로 맞물려 돌게 합니다."
+        "두 개의 실린더 기어를 배치하고 주 기어에 회전 애니메이션을 넣는다.",
+        "종속될 기어의 Rotation Z에 우클릭 후 Add Driver를 선택한다.",
+        "Expression에 -var를 입력해 반대 방향으로 맞물려 돌게 한다."
       ]
     },
     {
       "title": "마스터 슬라이더 컨트롤",
       "steps": [
-        "Empty 객체를 생성하고 커스텀 프로퍼티(예: open_amount)를 추가합니다.",
-        "오브젝트의 Scale Z 에 우클릭하여 Add Driver 를 선택합니다.",
-        "Target 에 방금 만든 Empty 객체와 커스텀 프로퍼티를 연결합니다.",
-        "Empty 슬라이더를 조절해 오브젝트의 크기가 비례해서 커지도록 만듭니다."
+        "Empty 객체를 생성하고 커스텀 프로퍼티를 추가한다.",
+        "오브젝트의 Scale Z에 우클릭하여 Add Driver를 선택한다.",
+        "Target에 빈 객체와 커스텀 프로퍼티를 연결해 크기를 조절한다."
+      ]
+    },
+    {
+      "title": "문 열림 각도 연동",
+      "steps": [
+        "문의 Z축 회전 속성에 Add Driver를 실행한다.",
+        "경첩 객체를 Target으로 지정해 회전 값을 가져온다.",
+        "수식을 입력해 경첩 회전각에 맞춰 문이 열리도록 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "Python 표현식 보안 경고로 Driver가 작동 안 함 → Blender Preferences의 Save & Load에서 Auto Run Python Scripts를 체크합니다.",
-    "변수 이름 불일치로 연산 오류 발생 → Expression에 지정한 변수명(기본 var)이 올바른지 확인합니다.",
-    "회전 값 연동 시 짐벌락(Gimbal Lock) 발생 → 변환 방식을 Rotation Difference나 Quaternion 값으로 변경합니다."
+    "Python 표현식 보안 경고로 Driver가 작동 안 함 → Blender Preferences의 Save & Load에서 Auto Run Python Scripts를 체크한다.",
+    "변수 이름 불일치로 연산 오류 발생 → Expression에 지정한 변수명이 올바른지 확인한다.",
+    "회전 값 연동 시 짐벌락 발생 → 변환 방식을 Rotation Difference나 Quaternion 값으로 변경한다."
   ],
   "related": [
     "Animation",
@@ -89,5 +94,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 드라이버 설정 절차와 예시가 정확히 반영되어 있으며 공식 영문 UI와 메뉴 경로가 올바릅니다."
-  }
+  },
+  "improved_at": "2026-12-08T08:25:35.542212+00:00",
+  "improve_note": "단계와 예시 항목을 블렌더 실제 작업 흐름에 맞게 다듬고, 요약문을 검색 최적화 기준에 맞추어 수정함."
 }
