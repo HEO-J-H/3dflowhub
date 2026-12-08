@@ -127,12 +127,44 @@ def _youtube(week: int) -> list[dict]:
     return out
 
 
+WEB_TOPICS = ["threejs", "react-three-fiber", "webgl", "webgpu", "gaussian-splatting", "blender-addon"]
+
+
+def _github_web(n: int = 6, days: int = 45) -> list[dict]:
+    """개인이 만든 3D 웹·툴 — 최근 만든 공개 저장소 중 데모 주소(homepage)가 있고 별이 붙기 시작한 것.
+    홍보가 부족한 개인 작업을 소개 (사장님 2026-12-08: AI 관리자가 찾아서 게시, 개입 최소)."""
+    import os
+    import requests
+    from datetime import timedelta
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+    hdr = {"Accept": "application/vnd.github+json"}
+    if os.getenv("GITHUB_TOKEN"):
+        hdr["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    out, have = [], set()
+    for t in WEB_TOPICS:
+        r = requests.get("https://api.github.com/search/repositories", headers=hdr, timeout=20,
+                         params={"q": f"topic:{t} created:>{since} stars:>15", "sort": "stars", "per_page": 5})
+        if not r.ok:
+            continue
+        for x in r.json().get("items", []):
+            home = (x.get("homepage") or "").strip()
+            if x["full_name"] in have or x.get("fork") or x.get("archived") or not home.startswith("https://"):
+                continue
+            have.add(x["full_name"])
+            out.append({"id": "gh-" + x["full_name"].replace("/", "-").lower(), "kind": "web", "title": x["name"][:80],
+                        "artist": x["owner"]["login"][:60], "artist_url": x["owner"]["html_url"], "url": home,
+                        "repo": x["html_url"], "embed": "", "stars": x["stargazers_count"],
+                        "thumb": f"https://opengraph.githubassets.com/1/{x['full_name']}",
+                        "info": f"{t} · {(x.get('description') or '')[:300]}"})
+    return sorted(out, key=lambda i: -i["stars"])[:n]
+
+
 def _notes(items: list[dict]) -> dict:
     """작품마다 '무엇을 눈여겨보면 배울 게 있나' 한국어 1~2문장 (AI 1회 호출)."""
     if not items:
         return {}
     lst = "\n".join(f'- {i["id"]} | {i["title"]} | {i["info"][:200]}' for i in items)
-    prompt = ("For each 3D artwork below, write 1-2 Korean sentences telling a learner what to look at to learn from it "
+    prompt = ("For each 3D artwork or web/tool project below (skip anything not related to 3D, or spam/ads/crypto — just omit its id), write 1-2 Korean sentences telling a learner what to look at to learn from it "
               "(technique, workflow, topology, lighting, etc.). Only say what is plausible from the title/description; "
               "do not invent facts or praise. Return JSON {\"notes\": {\"<id>\": \"한국어 문장\"}}.\n" + lst)
     out = core._parse_json(core.llm(prompt, system="You are a senior 3D instructor. Output JSON only.",
@@ -146,7 +178,7 @@ def collect_auto() -> int:
     seen = {i["id"] for i in have}
     week = int(datetime.now(timezone.utc).strftime("%V"))
     new = []
-    for fn in (lambda: _sketchfab(), lambda: _youtube(week)):
+    for fn in (lambda: _sketchfab(), lambda: _youtube(week), lambda: _github_web()):
         try:
             new += [i for i in fn() if i["id"] not in seen]
         except Exception as e:

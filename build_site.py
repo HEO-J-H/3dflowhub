@@ -1519,6 +1519,16 @@ def build_showcase() -> None:
                 f'<span class="k">{artist} · {src} · <a href="{e(i["url"])}" target="_blank" rel="noopener">원본 보기</a></span>'
                 f'<span class="n">👀 볼 포인트: {e(i["note"])}</span></figcaption></figure>')
 
+    def web_card(i: dict) -> str:
+        return (f'<figure class="acard"><a class="aplay" href="{e(i["url"])}" target="_blank" rel="noopener" aria-label="{e(i["title"])} 데모 열기">'
+                + (f'<img src="{e(i["thumb"])}" alt="" loading="lazy">' if i.get("thumb") else "")
+                + f'<span class="pl">▶ 데모 열기</span></a><figcaption><b>{e(i["title"])}</b>'
+                f'<span class="k"><a href="{e(i["artist_url"])}" target="_blank" rel="noopener">{e(i["artist"])}</a> · ★ {i.get("stars", 0)} · '
+                f'<a href="{e(i["repo"])}" target="_blank" rel="noopener">코드 보기</a></span>'
+                f'<span class="n">👀 볼 포인트: {e(i["note"])}</span></figcaption></figure>')
+
+    wcards = "".join(web_card(i) for i in auto if i["kind"] == "web")
+    auto = [i for i in auto if i["kind"] != "web"]
     acards = "".join(auto_card(i) for i in auto)
     js = ('<script>document.querySelectorAll(".aplay").forEach(function(b){b.addEventListener("click",function(){'
           'var f=document.createElement("iframe");f.src=b.dataset.embed+(b.dataset.embed.indexOf("?")>-1?"&":"?")+"autostart=1&autoplay=1";'
@@ -1530,7 +1540,8 @@ def build_showcase() -> None:
             + mail_link("[3dflowhub] 이번 주 작품 문의", "알려 주세요") + '.</p></div>'
             + (f'<h2 class="sec">작가 허락을 받은 작품</h2><div class="sgrid">{cards}</div>' if cards else "")
             + (f'<h2 class="sec">3D·영상으로 보는 이번 주 작품</h2><div class="agrid">{acards}</div>{js}' if acards else "")
-            + ("" if cards or acards else '<p>첫 소개 작품을 준비하고 있습니다.</p>')
+            + (f'<h2 class="sec">개인이 만든 3D 웹·툴</h2><p class="desc">혼자 만든 좋은 작업이 묻히지 않도록, 최근 공개된 3D 웹·애드온 중 데모가 있는 것을 골라 소개합니다.</p><div class="agrid">{wcards}</div>' if wcards else "")
+            + ("" if cards or acards or wcards else '<p>첫 소개 작품을 준비하고 있습니다.</p>')
             + newsletter_box("../"))
     head = "" if showcase_indexable() else '<meta name="robots" content="noindex,follow">'
     (folder / "index.html").write_text(page(f"이번 주 작품 - {SITE_TITLE}", body, "../", desc="작가 이름·원본 링크와 함께 소개하는 이번 주 3D 작품과 볼 포인트",
