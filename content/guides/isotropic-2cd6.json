@@ -1,0 +1,87 @@
+{
+  "id": "isotropic-2cd6",
+  "tool": "가우시안 스플래팅",
+  "domain": "AI 3D",
+  "group": "학습 및 최적화",
+  "name": "isotropic",
+  "title": "isotropic — Gaussian 입자를 구형(Sphere) 형태로 강제하여 최적화하는 옵션",
+  "summary": "Isotropic 설정은 3D Gaussian Splatting 학습 시 모든 방향으로 동일한 크기를 가진 구형 Gaussian을 사용하여 연산량을 줄이고 메모리를 최적화합니다.",
+  "when": [
+    "VRAM 용량이 부족하여 학습 속도를 높이고 메모리 사용량을 줄여야 할 때",
+    "복잡한 형태보다 매끄럽고 균일한 표면을 가진 오브젝트를 재구성할 때",
+    "이방성(Anisotropic) Splatting으로 인해 불필요한 타원형 Artifact가 발생할 때"
+  ],
+  "steps": [
+    "Gaussian Splatting 학습 Software(예: Nerfstudio, SIBR)를 실행합니다.",
+    "Project Settings 또는 Training Configuration 패널을 엽니다.",
+    "Gaussian Type 옵션을 찾아 Isotropic(또는 Spherical) 항목을 선택합니다.",
+    "Covariance Matrix 설정을 고정하여 모든 축의 스케일을 동일하게 맞춥니다.",
+    "Viewport에서 결과물을 확인하고 학습(Train) 버튼을 누릅니다."
+  ],
+  "params": [
+    {
+      "name": "Isotropic",
+      "desc": "Gaussian의 모든 축 스케일을 동일하게 고정하여 구형태로 만듭니다."
+    },
+    {
+      "name": "Covariance Matrix",
+      "desc": "Gaussian의 분포와 크기를 결정하는 공분산 행렬을 제어합니다."
+    },
+    {
+      "name": "Scale",
+      "desc": "씬 전체에 배치되는 Gaussian 포인트의 기본 크기를 조절합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "대규모 건축 스캔 데이터 최적화",
+      "steps": [
+        "포인트 클라우드 데이터를 불러옵니다.",
+        "학습 설정에서 Isotropic 옵션을 활성화합니다.",
+        "VRAM 사용량을 모니터링하며 학습을 진행합니다."
+      ]
+    },
+    {
+      "title": "저사양 환경에서의 빠른 Prototyping",
+      "steps": [
+        "기본 훈련 파라미터 창을 엽니다.",
+        "Anisotropic 설정을 끄고 Isotropic 모드로 전환합니다.",
+        "가볍고 빠른 속도로 렌더링 결과를 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "디테일한 털이나 머리카락 표현이 뭉개져요 → Isotropic 대신 Anisotropic 모드로 전환하여 방향성 있는 표현력을 높입니다.",
+    "결과물이 너무 블록처럼 거칠어 보여요 → Scale 값을 낮추고 포인트 밀도를 높여줍니다."
+  ],
+  "related": [
+    "Anisotropic",
+    "Covariance Matrix",
+    "Point Cloud",
+    "Memory Management"
+  ],
+  "videos": [
+    {
+      "id": "VkIJbpdTujE",
+      "title": "3D Gaussian Splatting! - Computerphile",
+      "author": "Computerphile"
+    },
+    {
+      "id": "ERuRMOVO58Q",
+      "title": "It's Time For Gaussian Splatting // Tutorial",
+      "author": "Default Cube"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=%EA%B0%80%EC%9A%B0%EC%8B%9C%EC%95%88%20%EC%8A%A4%ED%94%8C%EB%9E%98%ED%8C%85%20isotropic",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Gaussian Splatting",
+    "Software",
+    "Nerfstudio",
+    "SIBR",
+    "Project Settings",
+    "Training Configuration"
+  ],
+  "at": "2026-12-08T00:11:31.966815+00:00"
+}
