@@ -33,3 +33,12 @@ def test_showcase_page_noindex_until_enough(tmp_path, monkeypatch):
     build_site.build_showcase()
     html = (tmp_path / "showcase" / "index.html").read_text(encoding="utf-8")
     assert "noindex" not in html and "data-embed=" in html and "<iframe" not in html.split("<script>")[0]
+
+
+def test_check_alive_drops_after_two_fails():
+    a = {"id": "a", "url": "dead"}
+    b = {"id": "b", "url": "ok"}
+    chk = lambda u: u == "ok"
+    once = showcase.check_alive([a, b], chk)
+    assert [i["id"] for i in once] == ["a", "b"] and once[0]["fails"] == 1  # 하루 실패는 유지
+    assert [i["id"] for i in showcase.check_alive(once, chk)] == ["b"]  # 이틀 연속 실패면 내림

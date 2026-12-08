@@ -172,9 +172,32 @@ def _notes(items: list[dict]) -> dict:
     return {k: str(v).strip()[:220] for k, v in (out.get("notes") or {}).items() if str(v).strip()}
 
 
+def _alive(url: str) -> bool:
+    import requests
+    try:
+        r = requests.get(url, timeout=12, allow_redirects=True, headers={"User-Agent": "Mozilla/5.0 3dflowhub-linkcheck"}, stream=True)
+        r.close()
+        return r.status_code < 400 or r.status_code in (401, 403, 429)  # 봇 차단·요청 제한은 살아 있는 것으로 봄
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def check_alive(items: list[dict], check=_alive) -> list[dict]:
+    """매일 소개 중인 작품 주소를 검사 — 2일 연속 안 열리면 내림 (일시 장애로 멀쩡한 작품을 내리지 않게) (2026-12-08)."""
+    out = []
+    for i in items:
+        ok = check(i["url"]) and (not i.get("repo") or check(i["repo"]))
+        i = {**i, "fails": 0 if ok else i.get("fails", 0) + 1, "checked_at": _now()}
+        if i["fails"] < 2:
+            out.append(i)
+        else:
+            core.log.info("작품 링크가 죽어 내림: %s", i["url"])
+    return out
+
+
 def collect_auto() -> int:
     """매일 호출(evolve), 하루 3~5개. 새 작품 추가 수를 돌려준다."""
-    have = auto_items()
+    have = check_alive(auto_items())
     seen = {i["id"] for i in have}
     week = int(datetime.now(timezone.utc).strftime("%V"))
     new = []
