@@ -5,19 +5,19 @@
   "group": "애니메이션",
   "name": "Follow Path constraint",
   "title": "Follow Path — 경로 따라 이동",
-  "summary": "Blender의 Follow Path constraint는 오브젝트나 카메라를 지정된 곡선 경로(Curve)를 따라 자동으로 이동시키고 회전시키는 애니메이션 제약 조건입니다.",
+  "summary": "Blender의 Follow Path constraint는 오브젝트나 카메라를 지정된 곡선 경로를 따라 자동으로 이동시키고 회전시키는 애니메이션 제약 조건이다. 카메라 워크나 주행 애니메이션을 만들 때 쓴다.",
   "when": [
-    "카메라가 특정 곡선 경로를 따라 부드럽게 이동하는 시네마틱 컷씬을 만들 때",
-    "기차나 자동차가 구불구불한 선로와 도로를 따라 주행하는 애니메이션을 만들 때",
-    "벌레나 나비가 정해진 궤적을 따라 유기적으로 날아가는 움직임을 연출할 때"
+    "카메라가 곡선 경로를 따라 부드럽게 이동하는 Cinematic 컷씬을 만들 때",
+    "기차나 자동차가 선로와 도로를 따라 주행하는 애니메이션을 만들 때",
+    "오브젝트가 정해진 궤적을 따라 유기적으로 이동하는 움직임을 연출할 때"
   ],
   "steps": [
-    "1. Shift+A를 눌러 Curve → Path(또는 Bezier)를 생성하고 뷰포트에서 원하는 이동 경로를 만듭니다.",
-    "2. 경로를 따라 움직일 대상 오브젝트(예: Sphere 또는 Camera)를 선택합니다.",
-    "3. Properties 패널에서 Object Constraint(사슬 아이콘) 탭을 엽니다.",
-    "4. Add Object Constraint 메뉴에서 Follow Path를 선택합니다.",
-    "5. Target 항목에서 1번에서 만든 Path 커브 오브젝트를 스포이트나 드롭다운으로 지정합니다.",
-    "6. 애니메이션을 위해 Offset 값에 키프레임을 입력하고 Timeline을 재생하여 확인합니다."
+    "Shift+A를 눌러 Curve → Path를 생성하고 Viewport에서 이동 경로를 그린다.",
+    "경로를 따라 움직일 대상 오브젝트를 선택한다.",
+    "Properties 패널에서 Object Constraint 탭을 연다.",
+    "Add Object Constraint 메뉴에서 Follow Path를 선택한다.",
+    "Target 항목에서 생성한 Path 커브를 지정한다.",
+    "Offset 값에 Keyframe을 입력하고 Timeline을 재생해 확인한다."
   ],
   "params": [
     {
@@ -43,25 +43,33 @@
   ],
   "examples": [
     {
-      "title": "카메라 궤적 애니메이션",
+      "title": "Cinematic 카메라 워크",
       "steps": [
-        "Path 커브를 대상 오브젝트 주위에 배치합니다.",
-        "카메라에 Follow Path를 적용하고 Target에 Path를 연결합니다.",
-        "Offset 값에 시작점(0)과 끝점(100) 키프레임을 주어 턴 시네마틱을 완성합니다."
+        "씬 주변에 Path 커브를 배치한다.",
+        "카메라에 Follow Path 제약 조건을 적용하고 Target에 Path를 연결한다.",
+        "Offset 값에 Keyframe을 주어 카메라가 경로를 따라 이동하게 만든다."
       ]
     },
     {
-      "title": "레일 위를 달리는 열차",
+      "title": "선로를 주행하는 열차",
       "steps": [
-        "선로 모양의 Curve를 만들고 열차 모델을 준비합니다.",
-        "열차에 Follow Path를 적용하고 Follow Curve를 활성화합니다.",
-        "Forward Axis를 열차의 전진 방향 축으로 맞추어 탈선 없이 주행하게 합니다."
+        "선로 모양의 Curve를 만들고 열차 모델을 배치한다.",
+        "열차에 Follow Path를 적용하고 Follow Curve 옵션을 켠다.",
+        "Forward Axis를 전진 방향 축으로 맞추어 주행 경로를 정렬한다."
+      ]
+    },
+    {
+      "title": "비행 궤적 연출",
+      "steps": [
+        "비행할 곡선 경로를 Bezier나 Path로 생성한다.",
+        "비행체 오브젝트에 Follow Path를 적용한다.",
+        "Up Axis와 Forward Axis를 조정해 비행체가 기울어지며 비행하도록 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트가 경로에서 엉뚱한 방향으로 이동함 → Forward Axis 설정을 변경하거나 오브젝트의 회전값(Alt+R)을 초기화하세요.",
-    "애니메이션 재생 시 움직이지 않음 → Curve 데이터 속성에서 Path Animation의 Frames 값이 0이 아닌지 확인하고 프레임 수를 입력하세요."
+    "오브젝트가 엉뚱한 방향으로 이동함 → Forward Axis 설정을 바꾸거나 오브젝트의 회전값을 초기화한다.",
+    "재생해도 움직이지 않음 → Curve 데이터 속성에서 Path Animation의 Frames 값이 올바르게 입력되었는지 확인한다."
   ],
   "related": [
     "Curve",
@@ -98,5 +106,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 Follow Path 제약 조건 설정 단계와 주요 파라미터 설명을 명확하게 전달하여 실무자가 바로 따라 할 수 있도록 작성하세요."
-  }
+  },
+  "improved_at": "2026-12-08T06:54:46.174894+00:00",
+  "improve_note": "summary 글자 수를 90~150자 사이로 맞추고, steps와 examples의 한국어 표현을 자연스럽게 다듬었다."
 }
