@@ -1,0 +1,36 @@
+{
+  "id": "blender-error-cannot-apply-modifier-for-object-wit-0f23f",
+  "kind": "fix",
+  "tool": "Blender",
+  "error": "Error: Cannot apply modifier for object with shape keys",
+  "title": "Error: Cannot apply modifier for object with shape keys — 셰이프 키가 있는 오브젝트 Modifier 적",
+  "summary": "Error: Cannot apply modifier for object with shape keys 메시지는 Blender에서 Shape Keys가 설정된 오브젝트에 Modifier를 직접 적용하려고 할 때 발생합니다. 셰이프 키 데이터와 지오메트리 구조의 충돌을 막기 위해 락이 걸리는 현상입니다.",
+  "causes": [
+    "Shape Keys가 존재하는 메쉬나 커브 오브젝트에서 Modifier Stack의 Apply 버튼을 직접 누른 경우",
+    "오브젝트에 애니메이션 키나 Base 폼 이외의 변형 데이터가 활성화된 상태인 경우"
+  ],
+  "steps": [
+    "Properties 패널의 Object Data Properties (초록색 삼각형 아이콘)로 이동합니다.",
+    "Shape Keys 목록에서 생성된 셰이프 키들의 값을 모두 0으로 초기화하거나 Basis 상태로 돌립니다.",
+    "Modifier 패널에서 적용하려는 Modifier의 드롭다운 메뉴를 엽니다.",
+    "Apply 대신 임시로 Duplicate를 하거나 셰이프 키를 일시적으로 제거해야 하는지 검토합니다.",
+    "필요한 경우 Shape Keys를 모두 삭제(우측 하단의 마이너스 버튼)한 후 Modifier를 적용합니다."
+  ],
+  "check": [
+    "Modifier가 에러 없이 정상적으로 적용되어 메쉬 데이터에 병합되는지 확인합니다.",
+    "Viewport에서 오브젝트의 형태가 의도대로 고정되는지 확인합니다."
+  ],
+  "prevent": [
+    "Shape Keys를 유지해야 하는 작업인 경우 가급적 Modifier를 최종 단계까지 적용하지 않고 스택으로 둡니다.",
+    "형태를 고정해야 할 때는 오브젝트를 복제한 후 셰이프 키를 지우고 적용합니다."
+  ],
+  "keywords": [
+    "Blender shape keys modifier 오류",
+    "Cannot apply modifier for object with shape keys",
+    "Blender 셰이프키 Modifier 적용 안됨",
+    "shape key 적용 에러 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-08T03:13:23+00:00"
+}

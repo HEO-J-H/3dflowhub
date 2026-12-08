@@ -1,0 +1,37 @@
+{
+  "id": "nvidia-omniverse-kit-error-omni-kit-window-stage-f-a2dd3",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Kit: [Error] [omni.kit.window.stage] Failed to add reference because USD file is locked",
+  "title": "Kit: [Error] [omni.kit.window.stage] Failed to add reference because USD file is",
+  "summary": "NVIDIA Omniverse Kit 앱에서 USD 스테이지에 다른 USD 파일을 레퍼런스로 추가할 때, 해당 파일이 다른 프로세스나 사용자에 의해 잠겨 있어 읽어오지 못하는 오류입니다.",
+  "causes": [
+    "다른 DCC 툴(Maya, Blender 등)이나 텍스트 에디터에서 해당 USD 파일을 열어 수정을 진행 중인 경우",
+    "운영체제(OS)나 파일 탐색기에서 파일 핸들이 유지되고 있는 경우",
+    "네트워크 공유 드라이브에서 다른 사용자가 해당 파일을 사용 중이거나 쓰기 잠금이 걸린 경우"
+  ],
+  "steps": [
+    "현재 USD 파일을 열고 있는 3ds Max, Maya, Blender 등 외부 DCC 프로그램을 종료하거나 파일을 닫습니다.",
+    "Windows 작업 관리자(Ctrl+Shift+Esc)를 열어 백그라운드에서 실행 중인 Omniverse 관련 프로세스나 충돌 중인 프로세스를 강제 종료합니다.",
+    "네트워크 드라이브 환경이라면 해당 파일의 권한을 확인하고 다른 사용자의 접속을 해제합니다.",
+    "Omniverse Kit 앱을 재시작한 뒤 Stage 패널에서 레퍼런스를 다시 추가합니다."
+  ],
+  "check": [
+    "Stage 패널에서 레퍼런스로 추가한 USD 파일이 에러 없이 정상적으로 로드되는지 확인합니다.",
+    "Console 창에 [omni.kit.window.stage] 관련 에러 메시지가 더 이상 출력되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "외부 DCC 툴에서 작업 중인 USD 파일은 저장을 완료한 후 Omniverse로 가져옵니다.",
+    "공용 네트워크 드라이브를 사용할 때는 파일 편집 권한과 동시 접속 여부를 확인합니다."
+  ],
+  "keywords": [
+    "Omniverse Failed to add reference",
+    "USD file is locked 오류",
+    "omni.kit.window.stage 에러",
+    "USD 파일 잠김 해결",
+    "NVIDIA Omniverse 레퍼런스 추가 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-08T03:12:36+00:00"
+}
