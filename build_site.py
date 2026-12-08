@@ -1551,7 +1551,8 @@ def build_showcase() -> None:
 def build_resources() -> None:
     """추천 자료: 운영자가 실무에서 참고해 온 외부 자료 링크 모음 (내용 복사 없이 제목·출처·링크만)."""
     d = core._load_json(core.ROOT / "content" / "resources.json", {})
-    items = d.get("items") or []
+    import linkcheck
+    items = linkcheck.keep(d.get("items") or [])
     if not items:
         return
     folder = OUT / "resources"
@@ -2293,7 +2294,8 @@ def radar_card(x: dict) -> str:
 def build_radar() -> int:
     """🛰️ AI 3D 레이더 (/radar/) — 허깅페이스·GitHub·Civitai·Kaggle 에서 지금 뜨는 3D 관련 것."""
     import radar as _radar
-    xs = _radar.load()
+    import linkcheck
+    xs = linkcheck.keep(_radar.load())  # 2번 연속 안 열린 원본은 뺌
     (OUT / "radar").mkdir(exist_ok=True)
     order = [("🧪 브라우저에서 바로 써 보기 (Hugging Face Spaces)", "바로 써 보기"),
              ("🤖 3D 생성 AI 모델 (Hugging Face)", "AI 모델"),
@@ -2478,7 +2480,8 @@ def build_compare() -> int:
 def build_assets() -> int:
     """무료 에셋 모음 (/assets/) — 새 무료 텍스처·재질·HDRI·3D 모델을 종류별 카드로. 받기는 원래 사이트에서."""
     import assets as _assets
-    items = _assets.load()
+    import linkcheck
+    items = linkcheck.keep(_assets.load())
     d = OUT / "assets"
     d.mkdir(exist_ok=True)
     if not items:
