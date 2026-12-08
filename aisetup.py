@@ -88,12 +88,42 @@ def refresh() -> int:
             core.log.info("AI 3D 환경 설명 실패 (%s): %s", area, e)
     items = [{**c, **{k: str(v)[:200] for k, v in info[c["id"]].items() if k in ("what", "need", "level")}}
              for c in cands if c["id"] in info and info[c["id"]].get("what") and "참고" not in str(info[c["id"]]["what"])]
+    for x in items:
+        x["risk"] = license_risk(x)
     res = []
     for area in AREAS:
         res += sorted([x for x in items if x["area"] == area], key=lambda x: -x["stars"])[:PER_AREA]
     if res:
         core._save_json(PATH, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": res})
     return len(res)
+
+
+OPEN = {"MIT", "APACHE-2.0", "BSD-2-CLAUSE", "BSD-3-CLAUSE", "ISC", "MPL-2.0", "UNLICENSE", "CC0-1.0", "GPL-2.0", "GPL-3.0",
+        "LGPL-2.1", "LGPL-3.0", "AGPL-3.0", "ZLIB"}
+
+
+def license_risk(x: dict, fetch=None) -> str:
+    """방문자에게 보여 줄 라이선스 주의 문구 ('' = 표준 오픈소스). 표준이 아니면 LICENSE 원문에서 한국 제외·비상업 조항을 찾는다 (2026-12-08)."""
+    lic = x.get("license", "NONE")
+    if lic in OPEN:
+        return ""
+    if lic == "NONE":
+        return "라이선스 표시 없음 — 원칙적으로 사용 권리가 없으니 만든 사람에게 확인"
+    if fetch is None:
+        def fetch(repo: str) -> str:
+            import base64
+            try:  # 파일 이름(LICENSE.txt·LICENSE.md 등)과 상관없이 GitHub가 찾아 준 라이선스 원문
+                r = requests.get(f"https://api.github.com/repos/{repo}/license", timeout=15,
+                                 headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.getenv("GITHUB_TOKEN") else {})
+                return base64.b64decode(r.json().get("content", "")).decode("utf-8", "ignore") if r.ok else ""
+            except (requests.RequestException, ValueError):
+                return ""
+    t = fetch(x["repo"]).upper()
+    if "SOUTH KOREA" in t or "REPUBLIC OF KOREA" in t:
+        return "라이선스가 한국을 사용 지역에서 제외 — 한국에서는 사용 권리가 보장되지 않음"
+    if "NON-COMMERCIAL" in t or "NONCOMMERCIAL" in t:
+        return "비상업용 라이선스 — 돈 버는 작업에는 쓸 수 없음"
+    return "표준이 아닌 라이선스 — 사용 전 원문 확인"
 
 
 def load() -> list[dict]:

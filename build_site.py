@@ -939,7 +939,7 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 
 /* AI로 3D 작업 환경 (2026-12-08) */
 .as-list{list-style:none;padding:0;display:grid;gap:12px}.as-item{padding:14px 16px;border-radius:var(--r-lg);background:var(--surface-2)}
-.as-item p{margin:6px 0 0}.as-item .k{color:var(--muted);font-size:13px}.callout{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);margin:16px 0}
+.as-item p{margin:6px 0 0}.as-warn{padding:6px 10px;border-radius:8px;background:color-mix(in srgb,#E8A400 16%,transparent);font-size:14px;font-weight:600}.as-item .k{color:var(--muted);font-size:13px}.callout{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);margin:16px 0}
 /* 독학 로드맵 (2026-12-07) */
 .rm-weeks{list-style:none;margin:18px 0;padding:0;display:grid;gap:16px}
 .rm-week{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2)}
@@ -2367,7 +2367,8 @@ def build_aisetup() -> int:
             continue
         rows = "".join(f'<li class="as-item"><a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["repo"].split("/")[1])}</b></a>'
                        f' <span class="k">{e(x["repo"].split("/")[0])} · ★ {x["stars"]:,} · {e(x["license"])} · {lv.get(x.get("level", ""), e(x.get("level", "")))}</span>'
-                       f'<p>{e(x["what"])}</p><p class="k">필요한 것: {e(x.get("need", ""))}</p>{how(x)}</li>' for x in xs)
+                       f'<p>{e(x["what"])}</p><p class="k">필요한 것: {e(x.get("need", ""))}</p>'
+                       + (f'<p class="as-warn">⚠️ {e(x["risk"])}</p>' if x.get("risk") else "") + f'{how(x)}</li>' for x in xs)
         secs += f'<h2>{e(area)}</h2><ul class="as-list">{rows}</ul>'
     body = ('<article class="doc"><h1>AI로 3D 작업 환경 만들기 — MCP·스킬·로컬 AI 자료 모음</h1>'
             '<p class="lead">AI가 블렌더·언리얼을 직접 조작하게 하는 MCP, AI에게 3D 작업법을 알려 주는 스킬, 내 PC에서 이미지로 3D를 만드는 '
@@ -2376,7 +2377,7 @@ def build_aisetup() -> int:
             '<li><b>MCP 연결</b> — 지금 쓰는 3D 툴에 맞는 MCP를 골라 AI 앱(Claude 등)과 연결하면, 말로 "의자 하나 만들어 줘"처럼 시킬 수 있어요.</li>'
             '<li><b>스킬</b> — AI가 3D 작업을 더 정확히 하도록 작업 요령을 넣어 주는 파일 묶음이에요. MCP와 함께 쓰면 결과가 좋아져요.</li>'
             '<li><b>로컬 AI 3D 생성·ComfyUI</b> — 이미지 한 장으로 3D 모델을 만들어요. 대부분 NVIDIA 그래픽카드가 필요하니 “필요한 것”을 먼저 확인하세요.</li>'
-            '</ol><p class="k">설치하는 프로그램은 모두 각 저장소의 안내와 라이선스를 직접 확인하세요. 🟢🟡🔴는 프로그래머가 아닌 3D 작업자 기준 난이도입니다.</p></div>'
+            '</ol><p class="k">설치하는 프로그램은 모두 각 저장소의 안내와 라이선스를 직접 확인하세요. 🟢🟡🔴는 프로그래머가 아닌 3D 작업자 기준 난이도입니다. ⚠️는 라이선스 원문을 자동으로 읽어 찾은 주의 사항입니다 (한국 제외·비상업용·표시 없음).</p></div>'
             + secs + feedback_html() + '</article>')
     (d / "index.html").write_text(page(
         f"AI로 3D 작업 환경 만들기 — 블렌더 MCP·스킬·로컬 AI 3D 생성 - {SITE_TITLE}", body, "../",

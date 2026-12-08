@@ -11,3 +11,11 @@ def test_refresh_keeps_only_described_3d_items(tmp_path, monkeypatch):
     monkeypatch.setattr(aisetup, "describe", lambda p: {"a": {"what": "블렌더 조작", "need": "x", "level": "쉬움"},
                                                        "c": {"what": "저장소 안내 참고"}})  # b 는 AI가 거름, c 는 설명 없음
     assert aisetup.refresh() == 1 and [x["id"] for x in aisetup.load()] == ["a"]
+
+
+def test_license_risk():
+    assert aisetup.license_risk({"license": "MIT"}) == ""
+    assert "표시 없음" in aisetup.license_risk({"license": "NONE"})
+    kr = lambda r: "THIS AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA"
+    assert "한국" in aisetup.license_risk({"license": "NOASSERTION", "repo": "x/y"}, kr)
+    assert "비상업" in aisetup.license_risk({"license": "OTHER", "repo": "x/y"}, lambda r: "Non-Commercial use only")
