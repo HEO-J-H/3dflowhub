@@ -1064,6 +1064,14 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
             log.warning("AI 3D 작업 환경 자료 실패: %s", e)
         strategy["aisetup_at"] = _now()
         core._save_json(core.STRATEGY_PATH, strategy)
+    if force or _due(strategy, "fix_improve_at", 3 * 3600):  # 짧은 오류 해결 글 보강 (3시간마다 2개 → 하루 ~16개, AI 2회)
+        try:
+            import refs
+            log.info("오류 해결 글 보강: %s", refs.improve_fixes(2))
+        except Exception as e:
+            log.warning("오류 해결 글 보강 실패: %s", e)
+        strategy["fix_improve_at"] = _now()
+        core._save_json(core.STRATEGY_PATH, strategy)
     if force or _due(strategy, "linkcheck_at", 20 * 3600):  # 바깥 링크 생존 검사 (하루 120개, AI 안 씀)
         try:
             import linkcheck

@@ -295,6 +295,44 @@ def write(max_fixes: int = 2, max_changes: int = 1) -> list[str]:
 
 
 # ─────────────────────────── Blender 재현 검증 ───────────────────────────
+def _fix_len(x: dict) -> int:
+    return sum(len(str(x.get(k) or "")) for k in ("summary", "causes", "steps", "check", "prevent", "variants", "faq"))
+
+
+def improve_fixes(max_n: int = 8, min_len: int = 1400) -> list[str]:
+    """짧은(얇은) 오류 해결 글부터 보강 — 원인 구별법·자세한 순서·비슷한 다른 경우·FAQ (애드센스 '가치 낮은 콘텐츠' 대응, 2026-12-08).
+    한 번 보강한 글은 다시 안 함. 형식이 모자라면 저장하지 않고 improved_at 만 남김."""
+    if not core.background_ok(max_n + 2):
+        return []
+    todo = sorted((x for x in load("fix") if not x.get("improved_at") and _fix_len(x) < min_len), key=_fix_len)[:max_n]
+    done = []
+    for x in todo:
+        out = _ask(
+            f"Improve this Korean troubleshooting page for {x['tool']} error: {x['error']}. Keep facts conservative and "
+            "only well-established; keep English UI names and exact menu paths. Current JSON:\n"
+            + json.dumps({k: x.get(k) for k in ("title", "summary", "causes", "steps", "check", "prevent")}, ensure_ascii=False)
+            + "\nReturn JSON with keys: summary (100-160 Korean chars: symptom + main cause + fix), "
+              'causes (3-4 strings, each "원인 — 어떻게 알아보는지"), steps (4-7 detailed steps with menu paths/shortcuts), '
+              "check (2-3), prevent (2-3), variants (2-3 strings: similar symptom with a different cause → what to do), "
+              'faq (2 items {"q","a"} beginners search)', tokens=2200)
+        fx = core.fix_terms
+        lst = lambda k, lo: [fx(str(v)) for v in (out.get(k) or []) if str(v).strip()] if len(out.get(k) or []) >= lo else None
+        new = dict(x, improved_at=_now())
+        parts = {"causes": lst("causes", 3), "steps": lst("steps", 4), "check": lst("check", 2), "prevent": lst("prevent", 2),
+                 "variants": lst("variants", 2)}
+        if parts["causes"] and parts["steps"]:  # 핵심 두 칸이 제대로 와야 저장
+            new.update({k: v for k, v in parts.items() if v})
+            if 60 <= len(str(out.get("summary", ""))) <= 200:
+                new["summary"] = fx(str(out["summary"]))
+            faq = [{"q": str(f.get("q", ""))[:80], "a": fx(str(f.get("a", "")))[:240]} for f in out.get("faq") or []
+                   if isinstance(f, dict) and f.get("q") and f.get("a")][:2]
+            if faq:
+                new["faq"] = faq
+            done.append(x["id"])
+        core._save_json(FIX_DIR / f"{x['id']}.json", new)
+    return done
+
+
 def run_repro(code: str, timeout: int = 120) -> tuple[bool, str]:
     """화면 없는 Blender 에서 코드를 실행 → (오류 없이 끝났나, 오류 메시지)."""
     import recipes

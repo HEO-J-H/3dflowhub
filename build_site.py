@@ -2160,6 +2160,8 @@ def build_refs() -> tuple[list, list]:
                    f'<p>고친 코드:</p><pre class="code"><code>{e(repro["good"])}</code></pre>' if repro else "")
                 + (f'<h2>해결됐는지 확인</h2><ul>{ul(x["check"])}</ul>' if x.get("check") else "")
                 + (f'<h2>다시 안 생기게</h2><ul class="warn">{ul(x["prevent"])}</ul>' if x.get("prevent") else "")
+                + (f'<h2>증상은 같은데 원인이 다를 때</h2><ul>{ul(x["variants"])}</ul>' if x.get("variants") else "")
+                + (f'<h2>자주 묻는 질문</h2>' + "".join(f"<details><summary>{e(f['q'])}</summary><p>{e(f['a'])}</p></details>" for f in x["faq"]) if x.get("faq") else "")
                 + feedback_html()
                 + f'<p class="crumb"><a href="{root}fix/">← 오류 해결 전체</a> · <a href="{root}learn/">기초 가이드</a></p></article>')
         (d / "index.html").write_text(page(f"{x['title']} | {x['tool']} 오류 해결 - {SITE_TITLE}", body, root,
