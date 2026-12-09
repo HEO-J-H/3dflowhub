@@ -4,25 +4,27 @@
   "tool": "Blender",
   "error": "TypeError: bpy_struct: item.attr = val: enum \"BADMODE\" not found in",
   "title": "bpy_struct enum not found — 속성에 없는 값을 넣었을 때",
-  "summary": "Blender Python API에서 존재하지 않는 렌더 엔진 이름을 속성에 할당할 때 발생하는 에러입니다. 올바른 엔진 문자열로 변경하여 해결할 수 있습니다.",
+  "summary": "Blender Python API에서 존재하지 않는 렌더 엔진이나 열거형 값을 속성에 할당할 때 발생하는 에러입니다. 잘못 지정된 문자열을 올바른 식별자로 수정하여 해결합니다.",
   "causes": [
-    "존재하지 않는 렌더 엔진 문자열(예: 'BADMODE')을 Script에서 직접 지정한 경우",
-    "오타나 대소문자 오류로 인해 올바르지 않은 렌더 엔진 식별자를 입력한 경우",
-    "이전 버전의 Blender API 코드를 최신 버전에서 실행하여 엔진 이름이 변경되었거나 지원이 중단된 경우"
+    "존재하지 않는 렌더 엔진 문자열을 Script에서 직접 지정한 경우 — 콘솔이나 에러 로그에서 잘못 입력된 문자열을 확인합니다.",
+    "오타나 대소문자 오류로 인해 올바르지 않은 식별자를 입력한 경우 — 코드 내 할당된 값의 스펠링을 검토합니다.",
+    "이전 버전의 API 코드를 최신 버전에서 실행하여 엔진 이름이 변경된 경우 — Blender 공식 문서의 최신 API 레퍼런스를 대조합니다."
   ],
   "steps": [
-    "에러가 발생하는 Script 코드를 엽니다.",
-    "문제가 되는 코드 줄인 'bpy.context.scene.render.engine = 'BADMODE''를 찾습니다.",
-    "해당 코드를 올바른 렌더 엔진 이름인 'bpy.context.scene.render.engine = 'CYCLES'' (또는 'BLENDER_EEVEE_NEXT')로 수정합니다.",
-    "Script를 다시 실행하여 에러가 발생하지 않는지 확인합니다."
+    "Scripting 워크스페이스로 이동하거나 텍스트 에디터에서 에러가 발생한 Script를 엽니다.",
+    "콘솔 창에 나타난 에러 메시지와 문제가 되는 코드 라인을 찾습니다.",
+    "잘못된 값이 입력된 속성 대입문(예: bpy.context.scene.render.engine)을 확인합니다.",
+    "올바른 렌더 엔진 식별자(예: 'CYCLES' 또는 'BLENDER_EEVEE_NEXT')로 값을 수정합니다.",
+    "텍스트 에디터 하단의 Run Script 버튼을 누르거나 Text 메뉴에서 Run Script를 실행합니다.",
+    "Viewport와 콘솔에 에러가 사라졌는지 확인합니다."
   ],
   "check": [
-    "Script 실행 시 'TypeError'가 더 이상 발생하지 않습니다.",
-    "Blender 콘솔에서 렌더 엔진이 정상적으로 변경되었는지 확인합니다."
+    "Script 실행 시 TypeError가 더 이상 발생하지 않습니다.",
+    "Blender 하단 상태바나 콘솔에서 설정된 값이 정상적으로 반영되었는지 확인합니다."
   ],
   "prevent": [
-    "Blender Python API 문서에서 지원하는 렌더 엔진 목록과 정확한 문자열을 확인합니다.",
-    "자동 완성 기능을 활용해 오타를 방지합니다."
+    "Blender Python API 레퍼런스에서 허용하는 열거형 문자열 목록을 미리 확인합니다.",
+    "코드 작성 시 자동 완성 기능을 활용하여 오타를 방지합니다."
   ],
   "keywords": [
     "Blender Python 에러",
@@ -49,5 +51,20 @@
       "author": "CODE MENTAL"
     }
   ],
-  "visuals_at": "2026-11-02T14:27:13+00:00"
+  "visuals_at": "2026-11-02T14:27:13+00:00",
+  "improved_at": "2026-12-09T20:40:51+00:00",
+  "variants": [
+    "지정한 Modifier 타입 이름이 틀렸을 때 — modifier_type 매개변수의 문자열 오타를 수정합니다.",
+    "존재하지 않는 Shader 노드 유형을 생성하려 할 때 — nodetype 문자열을 올바른 노드 명칭으로 교체합니다."
+  ],
+  "faq": [
+    {
+      "q": "EEVEE Next 엔진을 파이프라인에서 지정하려면 어떤 문자열을 써야 하나요?",
+      "a": "최신 버전에서는 'BLENDER_EEVEE_NEXT' 문자열을 사용해야 합니다."
+    },
+    {
+      "q": "사용 가능한 렌더 엔진 문자열 목록은 어디서 확인하나요?",
+      "a": "Python 콘솔에서 bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items.keys()를 입력하여 직접 조회할 수 있습니다."
+    }
+  ]
 }
