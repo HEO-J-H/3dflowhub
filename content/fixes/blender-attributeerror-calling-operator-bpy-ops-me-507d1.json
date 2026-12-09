@@ -4,25 +4,27 @@
   "tool": "Blender",
   "error": "AttributeError: Calling operator \"bpy.ops.mesh.primitive_cube_ad\" error, could not be found",
   "title": "operator could not be found — 오퍼레이터 이름 오타·애드온 미활성",
-  "summary": "Blender Python API에서 존재하지 않는 연산자를 호출할 때 발생하는 에러입니다. 함수 이름의 오타가 원인입니다.",
+  "summary": "Blender Python API 실행 중 존재하지 않는 함수를 호출해 AttributeError가 발생하는 증상입니다. Script 작성 시 연산자 이름의 오타가 주된 원인이며, 올바른 API 이름으로 수정해 해결합니다.",
   "causes": [
-    "Python Script 작성 중 함수 이름에 오타가 입력된 경우 (예: primitive_cube_ad)",
-    "사용 중인 Blender 버전과 호환되지 않아 제거되거나 변경된 API를 호출한 경우",
-    "존재하지 않는 커스텀 연산자를 호출한 경우"
+    "Python Script 작성 중 함수 이름에 오타가 입력된 경우 — 에러 메시지 하단의 코드 줄 번호와 연산자 이름을 확인합니다.",
+    "Blender 버전 업데이트로 API가 변경되거나 제거된 경우 — 현재 사용 중인 버전의 공식 Python API 레퍼런스를 대조합니다.",
+    "필요한 애드온이 활성화되지 않아 커스텀 연산자를 찾지 못한 경우 — Preferences 애드온 목록에서 해당 기능이 켜져 있는지 확인합니다."
   ],
   "steps": [
-    "에러 메시지에서 문제가 된 코드 줄을 확인합니다.",
-    "호출 중인 연산자 이름이 올바른지 확인합니다. (예: bpy.ops.mesh.primitive_cube_ad)",
-    "오타를 수정하여 올바른 연산자 이름으로 변경합니다. (예: bpy.ops.mesh.primitive_cube_add)",
-    "Blender Python 콘솔이나 Script 에디터에서 코드를 다시 실행합니다."
+    "상단 Windows 메뉴에서 Scripting 워크스페이스를 엽니다.",
+    "Text Editor나 Python 콘솔에서 에러가 발생한 코드 줄을 확인합니다.",
+    "오타가 난 연산자 이름(예: bpy.ops.mesh.primitive_cube_ad)을 찾습니다.",
+    "공식 API 규격에 맞는 올바른 이름(예: bpy.ops.mesh.primitive_cube_add)으로 수정합니다.",
+    "텍스트 에디터 상단의 Run Script 버튼을 누르거나 Alt+P Hotkey로 Script를 다시 실행합니다.",
+    "3D Viewport에서 오브젝트가 정상적으로 생성되는지 결과 화면을 확인합니다."
   ],
   "check": [
-    "Python Script 실행 시 AttributeError가 발생하지 않고 정상적으로 실행되는지 확인합니다.",
-    "3D 뷰포트에 원하는 오브젝트가 정상적으로 생성되는지 확인합니다."
+    "Python Script 실행 시 콘솔에 AttributeError가 더 이상 출력되지 않는지 확인합니다.",
+    "목표한 메시 오퍼레이터가 Viewport에 에러 없이 반영되는지 확인합니다."
   ],
   "prevent": [
-    "코드 작성 시 Blender Python API 레퍼런스를 참고하거나 자동 완성 기능을 활용합니다.",
-    "연산자 호출 전 Blender 공식 문서에서 정확한 API 이름을 확인합니다."
+    "코드 작성 시 Text Editor의 자동 완성 기능을 활용해 오타를 방지합니다.",
+    "외부 Script를 가져다 쓸 때는 대상 Blender 버전을 먼저 확인합니다."
   ],
   "keywords": [
     "Blender Python 에러",
@@ -60,5 +62,20 @@
     "score": 9,
     "defects": [],
     "fix_hint": "오류 해결 가이드는 정확한 에러 코드와 올바른 코드 예시를 대조하여 독자가 한눈에 원인을 파악할 수 있도록 유지합니다."
-  }
+  },
+  "improved_at": "2026-12-09T05:27:14+00:00",
+  "variants": [
+    "bpy.ops 모듈 경로 오타 — 모듈 이름이나 하위 Package 경로를 잘못 적었을 때 발생하므로 API 레퍼런스의 경로 구조를 재확인합니다.",
+    "Context 불일치로 인한 오퍼레이터 실패 — 올바른 오퍼레이터 이름이나 3D Viewport 등 실행 환경 컨텍스트가 맞지 않을 때 발생하므로 영역 전환 후 실행합니다."
+  ],
+  "faq": [
+    {
+      "q": "에러 메시지에 나온 primitive_cube_ad가 왜 틀렸다는 건가요?",
+      "a": "마지막 글자 add에서 d가 빠진 ad로 입력되어 Blender가 해당 Python 함수를 찾지 못했기 때문입니다."
+    },
+    {
+      "q": "올바른 API 함수 이름은 어디서 찾을 수 있나요?",
+      "a": "Blender 내부의 Info 에디터 창에서 직접 동작을 수행하고 기록된 Python 코드를 복사하거나 공식 Python API 문서를 참고하면 됩니다."
+    }
+  ]
 }
