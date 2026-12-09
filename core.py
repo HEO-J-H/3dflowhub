@@ -153,10 +153,14 @@ DOMAINS: dict[str, dict] = {
                   "https://www.befores-and-afters.com/feed/", "https://www.reddit.com/r/vfx/.rss"],
     },
     "AI 3D": {
-        "seeds": ["Gaussian Splatting", "NeRF", "text-to-3D", "3D generative AI"],
+        "seeds": ["Gaussian Splatting", "NeRF", "text-to-3D", "3D generative AI", "Blender MCP", "Unreal Engine MCP", "ComfyUI 3D"],
         "feeds": ["https://80.lv/feed", "https://www.cgchannel.com/category/news/ai/feed/",
                   "https://blogs.nvidia.com/blog/category/generative-ai/feed/",
                   "https://www.reddit.com/r/GaussianSplatting/.rss",
+                  # AI로 3D 작업 환경 만들기 (2026-12-09): 블렌더·언리얼 MCP, 로컬 이미지→3D 앱 새 버전 — 소식 끝에 /ai-setup/·가이드 연결
+                  "https://github.com/ahujasid/mcp-for-blender/releases.atom",
+                  "https://github.com/ChiR24/Unreal_mcp/releases.atom",
+                  "https://github.com/lightningpixel/modly/releases.atom",
                   # arXiv 최신 논문 (가우시안 스플래팅 / NeRF / text-to-3D)
                   "https://export.arxiv.org/api/query?search_query=abs:%22gaussian+splatting%22+OR+abs:%22text-to-3D%22"
                   "+OR+abs:%22neural+radiance+field%22&sortBy=submittedDate&sortOrder=descending&max_results=15"],
@@ -170,7 +174,7 @@ SEED_CATEGORIES: dict[str, list[str]] = {  # 2단계: 도구·제품 (분류 축
                "V-Ray·Corona", "Marvelous Designer", "NVIDIA Omniverse", "Pixyz Studio", "기타 DCC"],
     "Game Engine": ["Unreal Engine", "Unity", "Godot", "UEFN·Fortnite", "게임 업계", "기타 엔진"],
     "VFX": ["After Effects", "Nuke", "Houdini FX", "DaVinci Resolve", "Unreal 가상 프로덕션", "스튜디오·작품"],
-    "AI 3D": ["가우시안 스플래팅", "NeRF", "3D 생성 AI", "AI 텍스처·렌더링", "로보틱스·월드모델", "기타 AI 3D"],
+    "AI 3D": ["가우시안 스플래팅", "NeRF", "3D 생성 AI", "AI 텍스처·렌더링", "AI 작업 환경 (MCP·에이전트)", "로보틱스·월드모델", "기타 AI 3D"],
 }
 # 3단계: 콘텐츠 유형 (고정) — 사이트에서 도구 게시판 안의 필터로 표시
 TOPICS = ["업데이트·출시", "튜토리얼·팁", "플러그인·스크립트", "작품·제작 사례", "업계 소식", "연구·논문", "리뷰·비교"]
@@ -1764,6 +1768,16 @@ def enrich_thin_posts(max_n: int = 3) -> int:
     return n
 
 
+# AI로 3D 작업 환경 소식 (MCP·에이전트·스킬·ComfyUI) — 하루 10개 중 이만큼만 (3D 사이트 정체성·애드센스, 2026-12-09)
+AI_SETUP_RE = re.compile(r"\bMCP\b|model context protocol|\bagent(ic|s)?\b|에이전트|copilot|comfyui|claude|codex|\bskills?\b", re.I)
+AI_SETUP_DAILY = 2
+
+
+def ai_setup_today() -> int:
+    today = datetime.now(timezone.utc).date().isoformat()
+    return sum(1 for f in POSTS_DIR.glob(f"{today}-*.json") if AI_SETUP_RE.search(_load_json(f, {}).get("title_ko", "") + " " + _load_json(f, {}).get("title", "")))
+
+
 def save_post_json(item: dict) -> Path:
     """노션과 같은 내용을 content/posts/<날짜>-<해시>.json 으로 저장 (커밋되어 Pages 로 배포)."""
     POSTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -2557,7 +2571,13 @@ def run_pipeline(max_items: int = 10, domains: list[str] | None = None, publish:
              "candidates": LAST_COLLECT.get("raw", 0), "candidates_passed": LAST_COLLECT.get("passed", 0)}
 
     budget = int(_load_json(CONFIG_PATH, {}).get("llm_daily_budget", 500))
+    ai_setup_n = ai_setup_today()
     for idx, raw in enumerate(items):
+        if AI_SETUP_RE.search(raw.get("title", "")):
+            if ai_setup_n >= AI_SETUP_DAILY:  # 요약(AI) 전에 거름 — 한도 낭비 없음
+                RUN_ERRORS.append("ai-setup cap")
+                continue
+            ai_setup_n += 1
         if llm_budget_left() <= 0:
             RUN_ERRORS.append(f"LLM 일일 한도({budget}회) 도달 — 남은 {len(items) - idx}건은 다음 날")
             break

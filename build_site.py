@@ -2093,6 +2093,11 @@ def post_html(p: dict, root: str, related: list[dict]) -> str:
                      f'<a class="btn ghost" href="{e(p["url"])}" target="_blank" rel="noopener nofollow">원문 전체 보기 →</a></section>')
     if p.get("insight"):
         parts.append(f'<h2>💡 3dflowhub 해설</h2><blockquote>{e(p["insight"])}</blockquote>')
+    if core.AI_SETUP_RE.search(f'{p.get("title", "")} {p.get("title_ko", "")}'):  # AI 작업 환경 소식 → 직접 해 보기 입구
+        low = f'{p.get("title", "")} {p.get("title_ko", "")} {p.get("summary", "")}'.lower()
+        how = ([("블렌더 MCP 연결하기", "learn/blender-mcp-for-blender-connect-claude-7c1a/")] if "blender" in low or "블렌더" in low else [])             + ([("언리얼 MCP 연결하기", "learn/unreal-engine-enginewire-mcp-connect-4b2e/")] if "unreal" in low or "언리얼" in low else [])             + ([("내 PC에서 이미지로 3D 만들기", "learn/ai-3d-local-image-to-3d-gpu-guide-5d3f/")] if re.search(r"image.to.3d|이미지.{0,4}3d|modly|trellis|hunyuan", low) else [])
+        parts.append('<aside class="callout"><b>🧩 직접 해 보려면</b><p>3D 작업에 AI를 붙이는 방법을 분야별·난이도별로 모아 두었어요.</p><p>'
+                     + " · ".join(f'<a href="{root}{u}">{e(t)}</a>' for t, u in how + [("AI로 3D 작업 환경 만들기 전체", "ai-setup/")]) + "</p></aside>")
     for x in own_secs:  # 커뮤니티 토론·자료를 근거로 우리가 종합한 섹션 (출처 번호 포함)
         parts.append(f'<h2>{e(x.get("heading", ""))}</h2><p>{e(x.get("body", ""))}</p>')
     tries = [t for t in (p.get("try_it") or []) if isinstance(t, str) and t.strip()]
