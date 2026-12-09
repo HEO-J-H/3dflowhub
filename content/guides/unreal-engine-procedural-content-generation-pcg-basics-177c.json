@@ -5,19 +5,19 @@
   "group": "에디터",
   "name": "Procedural Content Generation (PCG) basics",
   "title": "PCG — 절차적 배치",
-  "summary": "Unreal Engine의 Procedural Content Generation(PCG)은 룰(Rule)과 노드 기반 시스템을 통해 대규모 3D 환경을 자동으로 배치하고 생성하는 강력한 툴입니다.",
+  "summary": "Unreal Engine의 Procedural Content Generation(PCG)은 룰과 노드 기반 시스템을 통해 대규모 3D 환경을 자동으로 배치하고 생성하는 툴입니다. 광활한 숲이나 지형 맞춤 오브젝트를 수동 작업 없이 배치할 때 씁니다.",
   "when": [
     "광활한 숲이나 들판에 수만 그루의 나무와 풀을 수동 작업 없이 배치할 때",
-    "지형의 높낮이나 경사도에 따라 바위, 잔해, 건물 등을 자동으로 분산시킬 때",
+    "지형의 높낮이나 경사도에 따라 바위나 잔해를 자동으로 분산시킬 때",
     "레벨 디자인 변경 시 오브젝트를 처음부터 다시 배치하지 않고 자동으로 갱신하고 싶을 때"
   ],
   "steps": [
-    "Content Browser에서 우클릭 후 Miscellaneous -> PCG -> PCG Graph를 생성합니다.",
+    "Content Browser에서 우클릭 후 Miscellaneous → PCG → PCG Graph를 생성합니다.",
     "레벨에 PCG Volume을 배치하고, Details 패널의 PCG Component에 방금 만든 PCG Graph를 할당합니다.",
-    "Content Browser에서 PCG Graph를 더블 클릭하여 PCG Editor(노드 네트워크 뷰)를 엽니다.",
+    "Content Browser에서 PCG Graph를 더블 클릭하여 PCG Editor를 엽니다.",
     "노드 뷰 빈 곳에서 우클릭 후 Surface Sampler 노드를 검색하여 추가합니다.",
-    "Surface Sampler 노드 뒤에 Spawn Actor 노드를 연결하고, Actor 디폴트에 배치할 Static Mesh(예: 나무)를 지정합니다.",
-    "뷰포트에서 PCG Volume의 크기를 조절하거나 파라미터를 변경하여 에셋이 실시간으로 생성되는 것을 확인합니다."
+    "Surface Sampler 노드 뒤에 Spawn Actor 노드를 연결하고, Actor 디폴트에 배치할 Static Mesh를 지정합니다.",
+    "Viewport에서 PCG Volume의 크기를 조절하거나 파라미터를 변경하여 에셋이 생성되는 것을 확인합니다."
   ],
   "params": [
     {
@@ -60,7 +60,15 @@
       "steps": [
         "Spline 데이터를 활용하는 PCG Graph를 생성합니다.",
         "Spline Sampler 노드를 사용해 도로선을 따라 일정한 간격으로 포인트를 추출합니다.",
-        "Spawn Actor 노드에 가로등 블루프린트를 연결하여 도로변에 세웁니다."
+        "Spawn Actor 노드에 가로등 Blueprint를 연결하여 도로변에 세웁니다."
+      ]
+    },
+    {
+      "title": "클리프 및 바위 군락 배치",
+      "steps": [
+        "Get Landscape Data 노드로 지형 정보를 가져옵니다.",
+        "Density Filter 노드를 추가해 가파른 경사도 구간만 필터링합니다.",
+        "Spawn Actor 노드로 바위 에셋을 배치합니다."
       ]
     }
   ],
@@ -97,5 +105,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 영문 UI 경로와 절차적 배치 가이드의 핵심 노드 연결 순서를 명확하게 유지합니다."
-  }
+  },
+  "improved_at": "2026-12-09T04:27:23.698458+00:00",
+  "improve_note": "summary 글자 수를 90~150자 범위로 맞추고 examples를 3개로 구성했습니다."
 }

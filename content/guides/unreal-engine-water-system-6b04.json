@@ -5,19 +5,18 @@
   "group": "에디터",
   "name": "Water system",
   "title": "Water — 물 시스템",
-  "summary": "Unreal Engine의 Water System은 강, 호수, 바다, 폭포 등의 자연스러운 물 환경을 구축하고 랜드스케이프와 실시간으로 상호작용하는 통합 시스템입니다.",
+  "summary": "Unreal Engine의 Water System은 강, 호수, 바다 등의 자연스러운 물 환경을 구축하고 랜드스케이프와 실시간으로 상호작용하는 통합 시스템입니다. 오픈월드에 수 릴리프와 파도를 구현할 때 씁니다.",
   "when": [
-    "오픈월드 맵에 거대한 바다나 호수를 구현할 때",
+    "오픈월드 맵에 바다나 호수를 구현할 때",
     "지형을 따라 흐르는 강과 계곡을 만들 때",
     "플레이어가 물에 들어갔을 때 수면 높낮이와 물리 효과를 적용할 때"
   ],
   "steps": [
-    "Plugins 창(Edit → Plugins)에서 Water 플러그인을 검색하여 활성화한 뒤 에디터를 재시작합니다.",
-    "Project Settings에서 Support global distance field 옵션이 켜져 있는지 확인합니다.",
-    "Place Actors 패널에서 Water 또는 Water Zone 관련 액터를 뷰포트로 드래그하여 배치합니다.",
-    "Landscape 모드에서 Water Mesh와 지형이 자연스럽게 블렌딩되도록 Spline 포인트를 수정합니다.",
-    "Details 패널에서 Water Body의 Material, Wave, Physics 속성을 조정하여 원하는 물결을 만듭니다.",
-    "플레이어 캐릭터를 배치하고 수면에 진입하여 물 속 시야와 파형 변화를 확인합니다."
+    "Edit 패널의 Plugins 창에서 Water 플러그인을 검색해 활성화한 뒤 에디터를 재시작합니다.",
+    "프로젝트 세팅에서 Support global distance field 옵션이 켜져 있는지 확인합니다.",
+    "Place Actors 패널에서 Water Body 관련 액터를 Viewport로 드래그해 배치합니다.",
+    "Landscape 모드와 Spline 포인트를 수정해 지형과 물 Mesh를 자연스럽게 맞춥니다.",
+    "Details 패널에서 Material, Wave, Physics 속성을 조정해 원하는 물결을 완성합니다."
   ],
   "params": [
     {
@@ -49,23 +48,31 @@
     {
       "title": "계곡을 따라 흐르는 강 만들기",
       "steps": [
-        "Water Body River 액터를 뷰포트의 계곡 지형 위에 배치합니다.",
-        "Spline 포인트를 추가하며 계곡의 굴곡을 따라 위치를 맞춥니다.",
-        "Details 패널에서 Current Velocity 값을 높여 물살이 빠르게 흐르게 합니다."
+        "Water Body River 액터를 계곡 지형 위에 배치합니다.",
+        "Spline 포인트를 추가해 계곡의 굴곡을 따라 위치를 맞춥니다.",
+        "Details 패널에서 Current Velocity를 높여 물살이 빠르게 흐르게 합니다."
       ]
     },
     {
       "title": "섬 주변의 해안선 제작",
       "steps": [
-        "Water Body Ocean 액터를 생성하여 섬 맵 전체를 감싸도록 배치합니다.",
-        "Wave Amplitude를 조절해 해안가에 밀려오는 파도의 세기를 조정합니다.",
-        "Landscape 패널과 연동하여 해수면 근처의 모래 지형을 부드럽게 다듬습니다."
+        "Water Body Ocean 액터를 생성해 맵 전체를 감싸도록 배치합니다.",
+        "Wave Amplitude를 조절해 해안가 파도의 세기를 맞춥니다.",
+        "해수면 근처의 모래 지형을 부드럽게 다듬습니다."
+      ]
+    },
+    {
+      "title": "잔잔한 호수 환경 구성",
+      "steps": [
+        "Water Body Lake 액터를 분지 지형에 맞게 배치합니다.",
+        "Water Color 속성을 바꿔 수심에 따른 물의 색상을 조절합니다."
       ]
     }
   ],
   "mistakes": [
-    "수면과 랜드스케이프 경계가 어색하게 끊어짐 → Water Body의 Landscape Layer Blending 옵션을 켜고 지형 레이어를 맞추세요.",
-    "물 속으로 들어갔는데 시야 효과가 적용되지 않음 → Post Process Volume이 수면 아래 영역을 포함하고 있는지 확인하세요."
+    "수면과 랜드스케이프 경계가 어색하게 끊어짐 → Water Body의 Landscape Layer Blending 옵션을 켜고 지형 레이어를 맞춘다.",
+    "물 속으로 들어갔는데 시야 효과가 적용되지 않음 → Post Process Volume이 수면 아래 영역을 포함하는지 확인한다.",
+    "물이 지형을 뚫고 올라옴 → Spline 포인트를 선택한 뒤 지형 높이에 맞춰 Z축 위치를 조정한다."
   ],
   "related": [
     "Landscape",
@@ -93,5 +100,7 @@
     "Edit",
     "Water"
   ],
-  "at": "2026-11-05T13:23:45.052383+00:00"
+  "at": "2026-11-05T13:23:45.052383+00:00",
+  "improved_at": "2026-12-09T04:27:28.866978+00:00",
+  "improve_note": "단계와 예시, 실수를 자연스러운 한국어로 다듬고 검색 가이드라인에 맞추어 분량을 조정함."
 }
