@@ -4,25 +4,25 @@
   "tool": "Maya",
   "error": "# Error: RuntimeError: No object matches name",
   "title": "Maya No object matches name — 이름 불일치",
-  "summary": "Maya에서 지정한 이름을 가진 오브젝트를 찾지 못할 때 발생하는 런타임 에러입니다. 주로 MEL이나 Python Script 실행 중 잘못된 노드 이름을 참조할 때 나타납니다.",
+  "summary": "Maya에서 지정한 이름을 찾지 못해 RuntimeError가 발생하는 문제로, 주로 MEL이나 Python Script가 존재하지 않거나 변경된 노드 이름을 참조할 때 나타납니다. Outliner와 Script Editor로 대상 이름을 확인하고 Script에 조건문을 추가해 해결합니다.",
   "causes": [
-    "Script에서 참조하려는 노드 이름이나 경로가 실제로 존재하지 않음",
-    "오브젝트의 이름이 변경되었거나 씬에서 삭제됨",
-    "네임스페이스(Namespace)가 포함되어 있으나 Script에서 이를 누락함",
-    "DAG 경로 불일치 또는 히스토리 삭제로 인한 노드 소실"
+    "Script가 참조하려는 노드나 경로가 씬에 없음 — Outliner에서 해당 이름으로 검색해 존재 여부를 확인합니다.",
+    "오브젝트 이름이 바뀌었거나 삭제됨 — History 삭제나 씬 수정 과정에서 노드명이 변경되었는지 점검합니다.",
+    "네임스페이스가 누락됨 — Reference된 파일의 경우 네임스페이스 경로가 코드에 정확히 포함되었는지 확인합니다."
   ],
   "steps": [
-    "에러 발생 시 출력된 정확한 오브젝트 이름을 Script Editor에서 확인합니다.",
-    "Outliner에서 해당 이름의 오브젝트가 실제로 존재하는지 검색합니다.",
-    "네임스페이스가 있는 경우, Script 내 경로에 네임스페이스가 올바르게 포함되었는지 확인합니다.",
-    "MEL 또는 Python 코드에서 노드 존재 여부를 확인하는 조건문(예: cmds.objExists())을 추가합니다."
+    "Script Editor(Windows > General Editors > Script Editor)를 열어 에러 메시지에 나온 정확한 노드 이름을 확인합니다.",
+    "Outliner(Windows > Outliner) 창 상단의 검색창에 해당 노드 이름을 입력하여 실제 존재 여부를 파악합니다.",
+    "네임스페이스가 포함된 경우 네임스페이스를 포함한 전체 경로(예: namespace:objectName)로 코드가 작성되었는지 검토합니다.",
+    "MEL이나 Python 코드에서 노드 존재 여부를 확인하는 검증 구문(예: Python의 cmds.objExists())을 추가합니다."
   ],
   "check": [
-    "오류를 일으키던 Script를 다시 실행했을 때 Script Editor에 RuntimeError가 발생하지 않는지 확인합니다."
+    "수정된 Script를 다시 실행했을 때 Script Editor에 RuntimeError가 더 이상 출력되지 않는지 확인합니다.",
+    "Outliner에서 대상 오브젝트가 올바르게 선택되거나 조작되는지 검증합니다."
   ],
   "prevent": [
-    "하드코딩된 이름 대신 변수나 선택된 오브젝트(ls(selection=True))를 활용해 Script를 작성합니다.",
-    "참조하는 노드의 이름이 변경될 가능성을 고려하여 예외 처리(Try-except) 코드를 구현합니다."
+    "하드코딩된 이름 대신 선택된 오브젝트를 동적으로 받는 방식(예: cmds.ls(selection=True))을 활용해 Script를 작성합니다.",
+    "참조하는 노드가 없을 때를 대비한 예외 처리(Python의 try-except 구문)를 코드에 구현합니다."
   ],
   "keywords": [
     "Maya 에러",
@@ -46,5 +46,20 @@
       "author": "WorldofLevelDesign"
     }
   ],
-  "visuals_at": "2026-11-02T14:27:24+00:00"
+  "visuals_at": "2026-11-02T14:27:24+00:00",
+  "improved_at": "2026-12-09T23:41:26+00:00",
+  "variants": [
+    "오브젝트를 참조할 때 DAG 경로가 모호한 경우 — 절대 경로를 지정하거나 특정 부모 노드를 포함해 재작성합니다.",
+    "참조(Reference)된 파일의 노드를 수정하려 할 때 — Reference Editor에서 해당 파일을 연 후 수정하거나 관련 권한을 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "스크립트에서 왜 갑자기 이 에러가 나나요?",
+      "a": "오브젝트의 이름이 바뀌었거나 삭제되었는데 Script는 예전 이름을 그대로 참조하고 있기 때문입니다."
+    },
+    {
+      "q": "네임스페이스가 있는 파일은 어떻게 지정하나요?",
+      "a": "오브젝트 이름 앞에 '네임스페이스이름:'을 붙여서 경로를 완성해야 합니다."
+    }
+  ]
 }
