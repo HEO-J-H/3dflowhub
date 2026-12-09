@@ -1,0 +1,87 @@
+{
+  "id": "ai-3d-ai-curvature-map-generation-8425",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "AI 3D 텍스처 및 룩스개발",
+  "name": "ai curvature map generation",
+  "title": "AI 커베이처맵 생성 — 모델의 모서리와 홈을 감지하여 웨어 앤 티어 효과를 주기 위한 곡률 맵을 자동 생성",
+  "summary": "AI 기반 3D 툴에서 모델의 볼록하고 오목한 곡률 정보를 분석해 엣지 마모와 웨더링 맵을 자동으로 생성하는 기능입니다. UV 작업 없이도 빠르게 텍스처를 입힐 수 있습니다.",
+  "when": [
+    "UV 펼치기 없이 빠르게 모델 모서리에 철판 까짐이나 마모 효과를 넣을 때",
+    "기계 부품이나 하드서페이스 모델의 틈새에 먼지나 오일 누출 표현을 더할 때",
+    "복잡한 파츠가 많은 고도 폴리곤 모델의 Baking 시간을 단축하고 싶을 때"
+  ],
+  "steps": [
+    "AI 3D 텍스처링 툴을 열고 OBJ 또는 FBX 형식의 3D 모델을 불러옵니다.",
+    "Mesh Maps 또는 Baking 패널로 이동하여 Curvature 맵 생성 옵션을 선택합니다.",
+    "AI 분석 버튼을 눌러 모델의 곡률과 틈새 정보를 실시간으로 추출합니다.",
+    "생성된 Curvature 맵을 Mask에 연결하여 엣지 마모나 먼지 효과의 강도를 조절합니다."
+  ],
+  "params": [
+    {
+      "name": "Curvature",
+      "desc": "모델 표면의 볼록함과 오목함을 감지하여 흑백 Mask로 변환합니다."
+    },
+    {
+      "name": "Radius",
+      "desc": "곡률을 감지할 영역의 범위를 넓히거나 좁힙니다."
+    },
+    {
+      "name": "Contrast",
+      "desc": "마모된 모서리와 일반 표면 사이의 경계 선명도를 조절합니다."
+    },
+    {
+      "name": "Samples",
+      "desc": "AI가 곡률을 계산할 때의 정밀도와 품질을 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "철제 상자 모서리 까짐 표현",
+      "steps": [
+        "AI 텍스처링 툴에 메탈 재질의 상자 모델을 올립니다.",
+        "Curvature 맵을 베이크하여 모서리 영역을 추출합니다.",
+        "Generator Mask에 연결해 철판이 벗겨진 듯한 엣지 마모를 입힙니다."
+      ]
+    },
+    {
+      "title": "기계 부품 틈새 오일 때 끼우기",
+      "steps": [
+        "엔진 부품 모델에 AI 곡률 분석을 실행합니다.",
+        "오목한 틈새(Concave) 영역만 선택되도록 Mask 반전 설정을 바꿉니다.",
+        "어두운 색상의 더스트 레이어를 더해 기름때가 낀 효과를 줍니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "마모 효과가 너무 넓거나 좁게 나와요 → Radius 값을 조절해 감지 범위를 맞춥니다.",
+    "모서리에 자글자글한 노이즈가 생겨요 → AI Baking 옵션의 Samples 나 Resolution를 높입니다.",
+    "Mask가 뒤집혀서 안쪽이 아니라 바깥쪽이 더러워져요 → Curvature 옵션의 Invert(반전) 체크박스를 켭니다."
+  ],
+  "related": [
+    "ai ambient occlusion map generation",
+    "V-Ray Curvature Tex",
+    "Metal edge wear workflow"
+  ],
+  "videos": [
+    {
+      "id": "smZlt47ORpM",
+      "title": "Create Perfect Curvature Maps in Blender",
+      "author": "Vasanthrajark"
+    },
+    {
+      "id": "EuLEENnN-R8",
+      "title": "Using multiple curvature maps in 3DCoat",
+      "author": "BlenCoat"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=AI%203D%20ai%20curvature%20map%20generation",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "AI 3D",
+    "OBJ",
+    "FBX"
+  ],
+  "at": "2026-12-09T00:27:54.481638+00:00"
+}
