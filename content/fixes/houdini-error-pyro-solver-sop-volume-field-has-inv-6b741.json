@@ -1,0 +1,37 @@
+{
+  "id": "houdini-error-pyro-solver-sop-volume-field-has-inv-6b741",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Pyro solver sop: Volume field has invalid dimensions",
+  "title": "Error: Pyro solver sop: Volume field has invalid dimensions — 파이로 솔버 볼륨 Resolution 오류 해",
+  "summary": "Houdini에서 Pyro 시뮬레이션을 실행할 때 볼륨 필드의 해상도나 크기 설정이 잘못되어 계산을 진행할 수 없을 때 발생하는 오류입니다.",
+  "causes": [
+    "시뮬레이션 구역(Domain) 크기가 0이거나 유효하지 않은 축 비율을 가질 때",
+    "Voxel Size 값이 너무 작거나 커서 필드 배열 크기가 비정상적으로 만들어질 때",
+    "입력된 소스(Source) 지오메트리의 볼륨 변환 단계에서 데이터가 누락되었을 때"
+  ],
+  "steps": [
+    "Pyro Solver SOP 또는 Smoke Solver 노드 내부의 파라미터 창을 엽니다.",
+    "Size 탭에서 Domain Size와 Center 값이 올바르게 입력되었는지 확인하고 0인 축이 있는지 점검합니다.",
+    "Voxel Size 값이 너무 정밀하게(0에 가깝게) 설정되지 않았는지 확인하고 단위를 조정합니다.",
+    "Source 노드에서 Density나 Temperature 등의 볼륨 필드가 올바른 이름으로 생성되는지 Volume Rasterize SOP 설정에서 확인합니다."
+  ],
+  "check": [
+    "네트워크 뷰에서 노드 하단의 경고 아이콘이 사라지는지 확인합니다.",
+    "Viewport에서 Pyro 시뮬레이션의 볼륨 와이어프레임과 연기 형태가 정상적으로 표시되는지 확인합니다."
+  ],
+  "prevent": [
+    "시뮬레이션 영역을 설정할 때 크기 값이 0이 되지 않도록 주의합니다.",
+    "Voxel Size를 변경할 때는 씬의 전체 스케일과 단위를 고려하여 적정 값을 유지합니다."
+  ],
+  "keywords": [
+    "Pyro solver volume field has invalid dimensions",
+    "Houdini 파이로 오류",
+    "Volume field invalid dimensions",
+    "Houdini Pyro solver sop 오류",
+    "볼륨 필드 크기 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-09T03:37:27+00:00"
+}

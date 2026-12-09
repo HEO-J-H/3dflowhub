@@ -1,0 +1,38 @@
+{
+  "id": "substance-3d-painter-baking-bake-failed-because-me-e535e",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Painter: [Baking] Bake failed because mesh has overlapping UV shells",
+  "title": "Painter: [Baking] Bake failed because mesh has overlapping UV shells — 섭스턴스 페인터 ",
+  "summary": "Substance 3D Painter에서 텍스처를 구울 때(Baking) 로우 폴리곤 모델의 UV 셸이 서로 겹쳐 있어 텍스처 데이터가 충돌하는 오류입니다.",
+  "causes": [
+    "로우 폴리곤 모델의 UV 펼치기 작업 중 일부 UV 셸이 같은 공간에 겹쳐 있음",
+    "대칭(Symmetry)이나 미러링 작업 후 UV를 분리하지 않고 그대로 내보냄",
+    "자동 UV unwrap 과정에서 섬들이 서로 겹치도록 배치됨"
+  ],
+  "steps": [
+    "사용하는 3D DCC 프로그램(Blender, 3ds Max, Maya 등)에서 로우 폴리곤 모델을 엽니다.",
+    "UV Editor를 열고 전체 UV 셸을 선택합니다.",
+    "UV 셸들이 겹치지 않도록 재배치하거나 패킹(Pack UVs) 기능을 실행합니다.",
+    "겹친 UV가 없는 상태로 모델을 다시 FBX 또는 OBJ 파일로 내보냅니다.",
+    "Substance 3D Painter에서 프로젝트를 열고 Edit 메뉴 또는 Bake Mesh Maps 창에서 수정된 모델을 다시 불러옵니다."
+  ],
+  "check": [
+    "Substance 3D Painter에서 Bake Mesh Maps를 다시 실행했을 때 오류 없이 굽기가 완료되는지 확인합니다.",
+    "Texture Set List와 Viewport에서 노멀맵과 오클루전 맵이 겹침 없이 깨끗하게 생성되었는지 확인합니다."
+  ],
+  "prevent": [
+    "3D 모델링 과정에서 텍스처 Baking 전 반드시 UV 겹침 여부(Overlap Check)를 확인합니다.",
+    "미러(Mirror) Modifier를 적용하거나 대칭 작업을 할 때는 UV가 겹치지 않게 공간을 분리합니다."
+  ],
+  "keywords": [
+    "Substance Painter 굽기 오류",
+    "UV 겹침 해결",
+    "Bake failed overlapping UV",
+    "Painter UV overlap",
+    "Substance 3D Baking 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-09T03:37:34+00:00"
+}
