@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Points from Volume SOP",
   "title": "Points from Volume — 부피 안 점",
-  "summary": "Points from Volume SOP는 3D 볼륨(VDB) 내부와 표면에 무작위로 포인트를 채워 넣는 노드입니다. 복잡한 형태의 오브젝트 안쪽까지 Particle이나 Instance 지오메트리를 자연스럽게 배치할 때 사용합니다.",
+  "summary": "Points from Volume SOP는 3D 볼륨 내부와 표면에 포인트를 채우는 Houdini 노드입니다. 복잡한 형태의 오브젝트 안쪽까지 Particle이나 Instance 지오메트리를 배치할 때 사용합니다.",
   "when": [
     "구름이나 연기 시뮬레이션을 위해 볼륨 내부에 Particle을 채울 때",
-    "복잡한 3D 모델 내부를 곤충이나 먼지 같은 Particle로 가득 채우고 싶을 때",
+    "복잡한 3D 모델 내부를 곤충이나 먼지 같은 Particle로 채울 때",
     "Volume VOP이나 Copy to Points와 연계하여 내부 Instance를 배치할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "points from volume 을 입력하고 엔터를 쳐서 Points from Volume SOP 노드를 생성합니다.",
-    "포인트를 생성할 대상 지오메트리(예: VDB Volume)를 Points from Volume SOP 노드의 첫 번째 입력(Input)에 연결합니다.",
-    "Scene View에서 노드를 선택하여 볼륨 내부에 생성된 포인트(Points)의 분포를 확인합니다.",
-    "파라미터 창에서 Point Spacing이나 Density Scale 값을 조절하여 포인트의 밀도와 개수를 맞춥니다."
+    "지오메트리 네트워크에서 Tab 키를 누릅니다.",
+    "points from volume을 입력하고 엔터를 눌러 Points from Volume SOP 노드를 생성합니다.",
+    "포인트를 생성할 대상 VDB 볼륨을 Points from Volume SOP 노드의 첫 번째 입력에 연결합니다.",
+    "Scene View에서 노드를 선택하여 볼륨 내부에 생성된 포인트 분포를 확인합니다.",
+    "파라미터 창에서 Point Spacing이나 Density Scale 값을 조절하여 포인트 밀도와 개수를 맞춥니다."
   ],
   "params": [
     {
@@ -44,23 +44,32 @@
     {
       "title": "운석 내부 Particle 채우기",
       "steps": [
-        "VDB từ SOP로 암석 지오메트리를 VDB 볼륨으로 변환합니다.",
-        "Points from Volume SOP를 연결하여 볼륨 내부를 포인트로 가득 채웁니다.",
-        "Scatter나 Copy to Points를 연결해 작은 암석 조각들을 내부에 배치합니다."
+        "VDB from Polygons 노드로 암석 지오메트리를 VDB 볼륨으로 변환합니다.",
+        "Points from Volume SOP를 연결하여 볼륨 내부를 포인트로 채웁니다.",
+        "Copy to Points 노드를 연결해 작은 암석 조각들을 내부에 배치합니다."
       ]
     },
     {
       "title": "구름 볼륨에 Particle 분포시키기",
       "steps": [
-        "Cloud SOP나 VDB로 만든 구름 볼륨을 Points from Volume SOP에 입력합니다.",
-        "Point Spacing을 좁혀 구름 안쪽까지 촘촘한 포인트를 생성합니다.",
-        "Attribute Randomize 등으로 포인트 크기와 투명도에 변화를 줍니다."
+        "Cloud SOP나 VDB 노드로 만든 구름 볼륨을 Points from Volume SOP에 입력합니다.",
+        "Point Spacing 값을 조절해 구름 안쪽까지 촘촘한 포인트를 생성합니다.",
+        "Attribute Randomize 노드로 포인트 크기와 투명도에 변화를 줍니다."
+      ]
+    },
+    {
+      "title": "볼륨 기반 볼륨 라이팅 소스 배치",
+      "steps": [
+        "불길이나 폭발 시뮬레이션의 VDB 볼륨을 준비합니다.",
+        "Points from Volume SOP로 볼륨 내부에 포인트를 생성합니다.",
+        "포인트 위치에 작은 조명이나 스파크 지오메트리를 인스턴스화합니다."
       ]
     }
   ],
   "mistakes": [
-    "포인트가 하나도 보이지 않음 → 입력된 지오메트리가 VDB 볼륨 형태인지 확인하고, VDB From Polygons 등으로 먼저 변환하세요.",
-    "포인트 개수가 너무 많아 뷰포트가 멈춤 → Point Spacing 값을 크게 높여 포인트 간격을 넓히세요."
+    "포인트가 하나도 보이지 않음 → 입력된 지오메트리가 VDB 볼륨 형태인지 확인하고, VDB from Polygons 등으로 먼저 변환하세요.",
+    "포인트 개수가 너무 많아 Viewport가 멈춤 → Point Spacing 값을 크게 높여 포인트 간격을 넓히세요.",
+    "포인트가 볼륨 바깥에 튀어나옴 → 파라미터에서 Keep Inside 옵션을 켜서 볼륨 내부에만 포인트가 생성되도록 제한하세요."
   ],
   "related": [
     "VDB From Polygons SOP",
@@ -88,5 +97,7 @@
     "Points",
     "Volume SOP"
   ],
-  "at": "2026-11-06T09:47:44.262197+00:00"
+  "at": "2026-11-06T09:47:44.262197+00:00",
+  "improved_at": "2026-12-09T12:39:05.024124+00:00",
+  "improve_note": "요약문 글자 수를 검색 최적화 기준에 맞추고 예시 항목을 세 개로 확장했습니다. 실습 단계와 오류 해결 문장의 표현을 자연스러운 한국어로 다듬었습니다."
 }

@@ -5,19 +5,18 @@
   "group": "조명",
   "name": "Sky Light",
   "title": "Sky Light — 주변광",
-  "summary": "Unreal Engine의 Sky Light는 레벨의 모든 표면에 멀리 있는 대기나 배경(HDRI 등)의 빛을 간접광으로 반영해주는 환경 조명 시스템입니다. Directional Light만으로는 어두운 음영 부위에 부드러운 주변광을 더해 자연스러운 실외 야외 룩을 완성합니다.",
+  "summary": "Unreal Engine의 Sky Light는 대기나 배경 HDRI의 빛을 레벨 전체에 간접광으로 반영하는 환경 조명 시스템이다. 야외 그늘이나 어두운 실내를 부드럽게 채울 때 쓴다.",
   "when": [
-    "야외 씬에서 태양빛이 닿지 않는 그늘이나 건물 밑이 너무 까맣고 어둡게 보일 때",
-    "HDRI 텍스처나 Sky Atmosphere의 대기 색상을 전체 레벨의 환경광으로 가져오고 싶을 때",
-    "실시간 또는 Bake 방식으로 부드러운 글로벌 일루미네이션(GI) 반사광을 채워 넣고 싶을 때"
+    "야외 씬에서 태양광이 닿지 않는 그늘과 건물 밑이 너무 어둡게 보일 때",
+    "Sky Atmosphere나 HDRI 텍스처의 색상을 레벨 전체의 환경광으로 가져오고 싶을 때",
+    "실시간 또는 Bake 방식으로 부드러운 글로벌 일루미네이션 반사광을 채울 때"
   ],
   "steps": [
-    "메인 툴바의 Quick Add (+) 버튼 또는 Modes 패널을 엽니다.",
-    "Light 서브메뉴에서 Sky Light를 선택하여 씬에 배치합니다.",
-    "Details 패널에서 Source Type을 선택합니다 (Atmosphere or Captured Scene, HDRI 등).",
-    "Mobility를 Stationary 또는 Movable로 설정하여 실시간 라이팅 반영 여부를 결정합니다.",
-    "Intensity Scale 값을 조절하여 환경광의 밝기를 맞춥니다.",
-    "뷰포트에서 음영 부위의 밝기가 자연스럽게 채워지는지 확인합니다."
+    "메인 툴바의 Quick Add (+) 버튼을 누른다.",
+    "Lights 카테고리에서 Sky Light를 선택해 씬에 배치한다.",
+    "Details 패널의 Source Type에서 Atmosphere or Captured Scene 또는 HDRI를 고른다.",
+    "Mobility를 Stationary나 Movable로 설정해 실시간 라이팅 반영 여부를 정한다.",
+    "Intensity Scale 값을 조절해 환경광의 밝기를 맞춘다."
   ],
   "params": [
     {
@@ -45,24 +44,32 @@
     {
       "title": "야외 대기광 연동",
       "steps": [
-        "Sky Atmosphere와 Directional Light가 있는 씬에 Sky Light를 배치합니다.",
-        "Details 패널에서 Source Type을 Atmosphere로 설정합니다.",
-        "Intensity Scale을 조절하여 대기에서 오는 푸른빛의 간접광 세기를 맞춥니다."
+        "Sky Atmosphere와 Directional Light가 있는 씬에 Sky Light를 배치한다.",
+        "Details 패널에서 Source Type을 Atmosphere로 설정한다.",
+        "Intensity Scale을 조절해 대기에서 오는 간접광의 세기를 맞춘다."
       ]
     },
     {
-      "title": "스튜디오 HDRI 배경 조명",
+      "title": "Studio HDRI 배경 조명",
       "steps": [
-        "실내 또는 제품 전시 씬에 Sky Light를 배치합니다.",
-        "Source Type을 HDRI로 변경합니다.",
-        "Cubemap 슬롯에 원하는 HDRI 텍스처를 넣고 밝기와 회전을 조절합니다."
+        "실내 또는 제품 전시 씬에 Sky Light를 배치한다.",
+        "Source Type을 HDRI로 변경한다.",
+        "Cubemap 슬롯에 HDRI 텍스처를 넣고 밝기와 회전을 조절한다."
+      ]
+    },
+    {
+      "title": "실내 공간 간접광 보정",
+      "steps": [
+        "실내 건축 씬에 Sky Light를 배치한다.",
+        "Source Type을 Captured Scene으로 설정해 주변 지오메트리의 반사광을 잡는다.",
+        "Lower Hemisphere Is Black 옵션을 켜서 바닥에서 올라오는 의도치 않은 빛을 차단한다."
       ]
     }
   ],
   "mistakes": [
-    "그늘이 너무 까맣게 나옴 → Sky Light가 없거나 Intensity Scale이 너무 낮기 때문입니다. Sky Light를 추가하고 밝기를 올리세요.",
-    "실내인데 하늘빛이 들어와 천장이 밝아짐 → Lower Hemisphere Is Black 옵션을 켜거나 실내 구조물을 지오메트리로 완전히 차단하세요.",
-    "실시간 변경이 반영되지 않음 → Mobility가 Static으로 설정되어 있습니다. Movable이나 Stationary로 변경하세요."
+    "그늘이 너무 까맣게 나옴 → Sky Light가 없거나 Intensity Scale이 낮다. 조라이트를 추가하고 밝기를 올린다.",
+    "실내인데 하늘빛이 들어와 천장이 밝아짐 → Lower Hemisphere Is Black 옵션을 켠다.",
+    "실시간 변경이 반영되지 않음 → Mobility가 Static이다. Movable이나 Stationary로 변경한다."
   ],
   "related": [
     "Directional Light",
@@ -91,5 +98,7 @@
     "Light",
     "Sky Light"
   ],
-  "at": "2026-11-06T09:57:21.378153+00:00"
+  "at": "2026-11-06T09:57:21.378153+00:00",
+  "improved_at": "2026-12-09T12:39:12.422990+00:00",
+  "improve_note": "메뉴 경로를 최신 언리얼 엔진 UI 기준으로 다듬고, 예시 3개를 확보했으며, 요약문과 문체를 자연스러운 한국어로 교정함."
 }
