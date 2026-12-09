@@ -1,0 +1,83 @@
+{
+  "id": "real-time-volumetric-fog-cloud-setup",
+  "title": "실시간 볼륨트릭 포그 및 구름 셋업",
+  "task": "Setting up real-time volumetric clouds, fog, and local atmospheric scattering volumes using custom raymarching materials.",
+  "summary": "커스텀 레이마칭(Raymarching) 머티리얼을 활용해 실시간 볼륨 구름과 안개, 대기 산란 볼륨을 각 DCC 및 엔진에서 구현하는 작업입니다. DCC마다 볼륨 렌더링을 처리하는 노드 구조와 셰이더 아키텍처 방식에 차이가 있어 구현 접근 방식이 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor > Principled Volume 노드 또는 Volume Info 노드 조합",
+      "how": "Material Properties에서 Surface 대신 Volume 슬롯에 볼륨 셰이더를 연결하고, Custom Attribute나 Texture 좌표를 활용해 레이마칭 밀도를 제어합니다.",
+      "strength": "Eevee와 Cycles 간에 동일한 볼륨 머티리얼 노드 네트워크를 공유할 수 있습니다.",
+      "limit": "실시간 뷰포트 레이마칭 성능이 무거운 볼륨 데이터에서 다소 저하됩니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Environment and Effects 창 > Atmospheric Apparatus > Fire/Fog 또는 V-Ray Environment Fog",
+      "how": "환경 효과 패널이나 V-Ray Volume Grid를 통해 커스텀 텍스처 맵을 할당하고 밀도와 산란 파라미터를 조절합니다.",
+      "strength": "V-Ray 및 Arnold 등 외부 프로덕션 렌더러와 강력하게 연동됩니다.",
+      "limit": "실시간 뷰포트에서 레이마칭 결과물을 곧바로 확인하기 어렵습니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade > aiVolume 셰이더 또는 Bifrost Shape 노드",
+      "how": "Arnold aiVolume 셰이더에 3D 노이스 텍스처를 연결하여 커스텀 대기 산란 효과를 구성하거나 Bifrost 볼륨 속성을 조정합니다.",
+      "strength": "VFX 파이프라인에서 정밀한 볼륨 속성 제어와 렌더링이 가능합니다.",
+      "limit": "실시간 엔진 레벨의 즉각적인 볼륨 피드백을 얻기 번거롭습니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "VOP 네트워크 > Volume VOP 또는 Shop 볼륨 머티리얼",
+      "how": "Volume VOP 내부에서 포지션과 P(Position) 변수를 활용해 커스텀 레이마칭 로직과 노이스를 작성하고 Karma나 Mantra로 렌더링합니다.",
+      "strength": "프로시저럴 노이스 기반의 정교한 볼륨 셰이딩과 대기 효과를 구현할 수 있습니다.",
+      "limit": "게임 엔진용 실시간 레이마칭 머티리얼로 그대로 이관하기에는 노드 구조 변환이 필요합니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser > Material 생성 후 Material Domain을 Volume으로 설정",
+      "how": "머티리얼 도메인을 Volume으로 바꾼 뒤 Volumetric Advanced 노드와 레이마칭용 커스텀 파이프라인(Distance Field, Noise)을 조합해 실시간 구름과 안개를 빌드합니다.",
+      "strength": "Nanite 및 Lumen과 완벽하게 통합되어 압도적인 실시간 대기 표현이 가능합니다.",
+      "limit": "볼륨 머티리얼 셰이더 ALU 연산이 복잡해지면 성능 비용이 급증합니다."
+    },
+    {
+      "tool": "Unity",
+      "where": "URP/HDRP Volume 컴포넌트 > Volumetric Fog 또는 Custom Shader Graph",
+      "how": "Shader Graph에서 Custom Function 노드를 이용해 레이마칭 루프를 작성하거나, HDRP Fog Volume에 커스텀 3D 텍스처를 주입합니다.",
+      "strength": "다양한 플랫폼에 맞춰 볼륨 퀄리티와 퍼포먼스 타겟을 유연하게 조절할 수 있습니다.",
+      "limit": "URP와 HDRP 간의 볼륨 API와 셰이더 그래프 노드 지원 범위가 다릅니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "오픈월드 게임에서 실시간으로 변화하는 입체 구름과 대기 안개 구축",
+      "tool": "Unreal Engine",
+      "why": "Volume Material Domain과 Volumetric Cloud 시스템을 이용해 별도의 플러그인 없이 고품질 실시간 대기를 구현할 수 있기 때문입니다."
+    },
+    {
+      "case": "시네마틱 및 VFX 숏에서 정교하고 사실적인 대기 산란 볼륨 제작",
+      "tool": "Houdini",
+      "why": "Volume VOP를 통해 커스텀 산란 및 밀도 방정식을 마음대로 제어하고 고품질 프로덕션 렌더러로 출력할 수 있기 때문입니다."
+    },
+    {
+      "case": "모바일 및 PC 환경을 모두 지원하는 최적화된 볼륨 안개 구현",
+      "tool": "Unity",
+      "why": "URP와 HDRP의 Volume 시스템을 활용해 타겟 플랫폼에 맞는 레이마칭 품질을 세밀하게 타협할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 볼륨 텍스처나 VDB 데이터를 내보낼 때는 축 방향(Y-Up vs Z-Up)과 미터법 단위를 통일해야 밀도 왜곡을 막을 수 있습니다.",
+    "Unreal Engine이나 Unity로 커스텀 레이마칭 머티리얼을 이관할 때는 셰이더 ALU 연산 비용과 텍스처 샘플러 개수를 반드시 최적화하세요.",
+    "볼륨 이름과 커스텀 속성(Density, Scattering) 채널명을 DCC와 엔진 사이에서 일관되게 유지해야 오류를 줄일 수 있습니다."
+  ],
+  "apply": [
+    "판타지 게임 씬에서 지면을 따라 흐르는 로컬 마법 안개 볼륨을 커스텀 노이스 머티리얼로 구현합니다.",
+    "오픈월드 야외 환경에서 고산지대의 옅은 안개와 저지대의 진한 운해를 하나의 대기 볼륨 시스템으로 연결합니다.",
+    "시네마틱 배경에서 빛줄기(God Rays)가 극대화되는 신비로운 숲속 대기 산란 효과를 실시간 머티리얼로 연출합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '볼륨 머티리얼에서 단차나 계단 현상(Bandting)이 심하게 발생해요', 'fix': '레이마칭 스텝 수(Step Count)를 늘리거나 블루 노이즈(Blue Noise) 디더링을 추가해 샘플링 품질을 보정합니다.'}",
+    "{'mistake': '볼륨 렌더링을 켰더니 프레임 레이트가 급격히 떨어져요', 'fix': '볼륨 머티리얼 내부의 복잡한 3D 노이스 연산과 과도한 텍스처 샘플링 횟수를 낮추고 렌더링 해상도를 줄입니다.'}",
+    "{'mistake': '엔진으로 가져온 볼륨의 밀도가 너무 옅거나 까맣게 깨져요', 'fix': '머티리얼의 Extinction Coefficient와 Scattering 계수 배율을 조정하고 라이팅과의 상호작용 옵션을 확인합니다.'}"
+  ],
+  "at": "2026-12-09T07:09:17+00:00"
+}
