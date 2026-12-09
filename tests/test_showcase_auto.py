@@ -55,3 +55,15 @@ def test_not_demo_filters_video_and_social():
     assert showcase._not_demo("https://m.youtube.com/@x")
     assert not showcase._not_demo("https://koerye.github.io/foliage/")  # github.io 데모는 통과
     assert not showcase._not_demo("https://notyoutube.com/")
+
+
+def test_preview_image_skips_repo_card_and_badges(monkeypatch):
+    import requests
+
+    class R:
+        def __init__(self, text, ok=True):
+            self.text, self.ok = text, ok
+    pages = {"https://demo": '<meta property="og:image" content="https://opengraph.githubassets.com/1/a/b">',
+             "https://api.github.com/repos/a/b/readme": "![b](https://img.shields.io/x.svg) ![shot](docs/shot.png)"}
+    monkeypatch.setattr(requests, "get", lambda u, **k: R(pages.get(u, "")))
+    assert showcase._preview_image("https://demo", "a/b") == "https://raw.githubusercontent.com/a/b/HEAD/docs/shot.png"

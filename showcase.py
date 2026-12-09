@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from datetime import datetime, timezone
 
 import core
@@ -141,6 +142,34 @@ def _not_demo(url: str) -> bool:
     return any(host == d or host.endswith("." + d) for d in NOT_DEMO)
 
 
+def _preview_image(home: str, full_name: str) -> str:
+    """작품 자체의 그림 — ① 데모 페이지의 대표 이미지(og:image) ② README 첫 그림(배지 제외). 없으면 ''.
+    GitHub 저장소 소개 카드(글자 그림)는 작품과 안 맞아서 쓰지 않음 (사장님 2026-12-09)."""
+    import requests
+    from urllib.parse import urljoin
+    ua = {"User-Agent": "Mozilla/5.0 3dflowhub"}
+    bad = ("opengraph.githubassets", "avatars.githubusercontent", "?size=", "shields.io", "badge", ".svg", "favicon", "logo")
+    try:
+        h = requests.get(home, headers=ua, timeout=12).text[:200000]
+        m = (re.search(r"""<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)""", h)
+             or re.search(r"""<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)""", h))
+        if m and not any(x in m.group(1).lower() for x in bad):
+            return urljoin(home, m.group(1))
+    except requests.RequestException:
+        pass
+    try:
+        r = requests.get(f"https://api.github.com/repos/{full_name}/readme", timeout=12,
+                         headers={**ua, "Accept": "application/vnd.github.raw"})
+        for u in re.findall(r"""!\[[^\]]*\]\(([^)\s]+)|<img[^>]+src=["']([^"']+)""", r.text if r.ok else ""):
+            u = u[0] or u[1]
+            if any(x in u.lower() for x in bad):
+                continue
+            return u if u.startswith("http") else f"https://raw.githubusercontent.com/{full_name}/HEAD/{u.lstrip('./')}"
+    except requests.RequestException:
+        pass
+    return ""
+
+
 def _github_web(n: int = 3, days: int = 21) -> list[dict]:
     """개인이 만든 3D 웹·툴 — 최근 만든 공개 저장소 중 데모 주소(homepage)가 있고 별이 붙기 시작한 것.
     홍보가 부족한 개인 작업을 소개 (사장님 2026-12-08: AI 관리자가 찾아서 게시, 개입 최소)."""
@@ -165,7 +194,7 @@ def _github_web(n: int = 3, days: int = 21) -> list[dict]:
             out.append({"id": "gh-" + x["full_name"].replace("/", "-").lower(), "kind": "web", "title": x["name"][:80],
                         "artist": x["owner"]["login"][:60], "artist_url": x["owner"]["html_url"], "url": home,
                         "repo": x["html_url"], "embed": "", "stars": x["stargazers_count"],
-                        "thumb": f"https://opengraph.githubassets.com/1/{x['full_name']}",
+                        "thumb": _preview_image(home, x["full_name"]),
                         "license": ((x.get("license") or {}).get("spdx_id") or "NONE").lower(),
                         "info": f"{t} · {(x.get('description') or '')[:300]}"})
     return sorted(out, key=lambda i: -i["stars"])[:n]

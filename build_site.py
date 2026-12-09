@@ -937,6 +937,8 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 .about-me{padding:20px 22px;border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--clay);border-left:6px solid var(--accent)}
 .about-me p{margin:0 0 12px;line-height:1.75;font-size:16.5px}.about-sign{margin:4px 0 0!important;color:var(--muted);font-weight:700}
 
+/* 작품 그림이 없을 때 (2026-12-09) */
+.wph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;padding:16px;text-align:center;font:800 clamp(18px,2.4vw,26px)/1.2 var(--sans,sans-serif);color:var(--text);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,transparent),color-mix(in srgb,var(--accent) 4%,transparent));word-break:break-all}
 /* AI로 3D 작업 환경 (2026-12-08) */
 .as-list{list-style:none;padding:0;display:grid;gap:12px}.as-item{padding:14px 16px;border-radius:var(--r-lg);background:var(--surface-2)}
 .as-item p{margin:6px 0 0}.as-warn{padding:6px 10px;border-radius:8px;background:color-mix(in srgb,#E8A400 16%,transparent);font-size:14px;font-weight:600}.as-item .k{color:var(--muted);font-size:13px}.callout{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);margin:16px 0}
@@ -1537,7 +1539,8 @@ def build_showcase() -> None:
         g = howto.get(i["url"])
         how = f'<a class="rm-cta" href="../{learn_url(g)}">📘 한국어 사용법 보기</a>' if g else ""
         return (f'<figure class="acard"><a class="aplay" href="{e(i["url"])}" target="_blank" rel="noopener" aria-label="{e(i["title"])} 데모 열기">'
-                + (f'<img src="{e(i["thumb"])}" alt="" loading="lazy">' if i.get("thumb") else "")
+                + (f'<img src="{e(i["thumb"])}" alt="" loading="lazy">' if i.get("thumb") and "opengraph.githubassets" not in i["thumb"]
+                   else f'<span class="wph" aria-hidden="true">{e(i["title"])}</span>')  # 작품 그림이 없으면 이름만 크게 (저장소 소개 그림은 작품과 안 맞음)
                 + f'<span class="pl">▶ 데모 열기</span></a><figcaption><b>{e(i["title"])}</b>'
                 f'<span class="k"><a href="{e(i["artist_url"])}" target="_blank" rel="noopener">{e(i["artist"])}</a> · ★ {i.get("stars", 0)} · '
                 f'<a href="{e(i["repo"])}" target="_blank" rel="noopener">코드 보기</a></span>'
