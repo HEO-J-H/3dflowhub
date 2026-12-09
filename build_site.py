@@ -38,7 +38,8 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
 SITE_TITLE = "3dflowhub"
 SITE_DESC = ("3ds Max·Blender·Houdini·언리얼의 기본 기능을 영상과 따라 하기로 익히고, "
-             "전 세계 3D·VFX·AI 3D 소식은 매일 한국어로 정리합니다.")
+             "전 세계 3D·VFX·AI 3D 소식은 매일 한국어로 정리합니다. 블렌더·언리얼 MCP 같은 AI 3D 작업 환경 만들기와 "
+             "AI로 만든 3D 웹·툴도 매일 모읍니다.")
 BASE_URL = "https://3dflowhub.kr"  # 커스텀 도메인 연결 시 변경
 PAGE_SIZE = 30
 TOPIC_SLUG = {"업데이트·출시": "update", "튜토리얼·팁": "tutorial", "플러그인·스크립트": "plugin",
@@ -772,6 +773,7 @@ footer{background:#09090B;color:#A1A1AA;border-radius:32px 32px 0 0;margin-top:6
 .b-lab::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
 .b-stat b{font:700 clamp(34px,4vw,52px)/1 var(--sans);letter-spacing:-.04em}.b-stat span{color:var(--muted);font-size:14px;margin-top:6px}
 .b-tile b{font-size:19px;margin-top:8px}
+.b-tile small{display:block;margin-top:6px;font-size:13px;line-height:1.45;opacity:.75}
 .bento i{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;
   background:var(--bg);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
 .bento a:hover{transform:translateY(-3px)}.bento a:hover i{transform:rotate(45deg);background:var(--accent);color:#fff}
@@ -2902,19 +2904,21 @@ def build() -> dict:
     home_head = (
         f'<section class="bento" aria-label="3dflowhub 한눈에">'
         f'<div class="b-intro"><span class="b-lab">3D 학습 아카이브 · 매일 갱신</span><h1>3D 툴, 기초부터<br>최신 소식까지</h1>'
-        f'<p>3ds Max·Blender·Houdini·언리얼 기본 기능을 영상과 따라 하기로, 3D·VFX·AI 3D 소식은 매일 한국어로.</p>'
+        f'<p>3ds Max·Blender·Houdini·언리얼 기본 기능을 영상과 따라 하기로, 3D·VFX 소식은 매일 한국어로. AI로 3D 작업 환경을 만드는 법과 AI로 만든 3D 작품도 매일 모아요.</p>'
         f'<a class="btn primary" href="{{ROOT}}learn/">기초 가이드 시작 <span class="arr" aria-hidden="true">↗</span></a></div>'
         f'<a class="b-stat" href="{{ROOT}}learn/"><b data-count="{len(learn_guides)}">{len(learn_guides)}</b><span>기초 가이드</span><i aria-hidden="true">↗</i></a>'
         f'<a class="b-stat" href="{{ROOT}}weekly/"><b data-count="{len(posts)}">{len(posts)}</b><span>정리된 소식</span><i aria-hidden="true">↗</i></a>'
         f'<a class="b-tile" href="{{ROOT}}fix/"><span class="b-lab">문제 해결</span><b>오류 해결</b><i aria-hidden="true">↗</i></a>'
         f'<a class="b-tile" href="{{ROOT}}changes/"><span class="b-lab">업데이트</span><b>버전별 바뀐 점</b><i aria-hidden="true">↗</i></a>'
-        f'<a class="b-tile" href="{{ROOT}}compare/"><span class="b-lab">비교</span><b>작업별 툴 비교</b><i aria-hidden="true">↗</i></a>'
-        f'<a class="b-tile dark" href="{{ROOT}}assets/"><span class="b-lab">무료</span><b>텍스처·HDRI</b><i aria-hidden="true">↗</i></a>'
+        f'<a class="b-tile dark" href="{{ROOT}}ai-setup/"><span class="b-lab">AI 3D · 매일 갱신</span><b>AI로 3D 작업 환경 만들기</b>'
+        f'<small>블렌더·언리얼 MCP · 로컬 AI 3D 생성 · AI로 만든 작품</small><i aria-hidden="true">↗</i></a>'
+        f'<a class="b-tile" href="{{ROOT}}assets/"><span class="b-lab">무료</span><b>텍스처·HDRI</b><i aria-hidden="true">↗</i></a>'
         f'<a class="b-tile" href="{{ROOT}}events/"><span class="b-lab">일정</span><b>공모전·게임 잼</b><i aria-hidden="true">↗</i></a>'
         f'</section>'
         + (f'<div class="ticker" aria-label="최신 글"><div class="tk-track">'
            + ("".join(f'<a href="{{ROOT}}p/{e(p["id"])}.html">{e(p["title_ko"])}</a><span aria-hidden="true">✦</span>' for p in posts[:12]) * 2)
            + '</div></div>')
+        + f'<h2 class="sec">지금 3D 소식 <a href="#all">전체 글 ↓</a></h2><div class="cards lead-grid">{latest}</div>'
         + feat_html
         + split_html
         + (f'<h2 class="sec">도구별 기초 배우기 <a href="{{ROOT}}learn/">전체 보기 →</a></h2><div class="grid">{learn_tiles}</div>'
@@ -2923,14 +2927,14 @@ def build() -> dict:
         + f'<h2 class="sec">분야별 소식 게시판</h2><div class="grid">{"".join(tiles)}</div>'
         + guide_sec
         + f'<h2 class="sec">많이 본 글</h2><div class="rank">{rank}</div>'
-        f'<h2 class="sec">최신 글</h2><div class="cards lead-grid">{latest}</div>'
         f'<h2 class="sec">사이트 안내</h2><div class="links">'
         f'<a href="{{ROOT}}about/"><b>소개 · 큐레이션 기준</b><span>무엇을 어떻게 고르고 정리하는지</span></a>'
         f'<a href="{{ROOT}}weekly/"><b>주간 요약</b><span>매주 월요일 갱신</span></a>'
         f'<a href="{{ROOT}}guide/"><b>도구별 정리</b><span>도구마다 한 달 흐름과 핵심</span></a>'
+        f'<a href="{{ROOT}}compare/"><b>작업별 툴 비교</b><span>같은 작업, 툴마다 어떻게 다른지</span></a>'
         f'<a href="{{ROOT}}feed.xml"><b>RSS 구독</b><span>새 글이 올라오면 바로</span></a>'
         f'<a href="{{ROOT}}contact/"><b>문의·제보</b><span>자료 제보·의견·저작권 요청</span></a></div>'
-        f'<h2 class="sec">전체 글</h2>')
+        f'<h2 class="sec" id="all">전체 글</h2>')
     board_pages(posts, OUT, "", "전체 글", home_head, "", header_more='<h1>전체 글</h1>')
 
     # 도메인 게시판 + 세부 카테고리 게시판
