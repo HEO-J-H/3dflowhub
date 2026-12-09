@@ -5,19 +5,18 @@
   "group": "노드",
   "name": "Color SOP",
   "title": "Color — 색 지정",
-  "summary": "Color SOP 노드는 지오메트리의 포인트나 프시미티브에 색상(Cd) 및 알파(Alpha) 속성을 추가하거나 수정하는 노드입니다. 마치 모델 위에 직접 물감을 칠하듯 데이터를 부여하여 후속 연산이나 렌더링에 활용할 수 있습니다.",
+  "summary": "Color SOP 노드는 지오메트리의 포인트나 Primitive에 색상(Cd) 및 알파 속성을 부여하는 기능입니다. Viewport에서 모델에 직접 색상을 칠하거나 Particle에 무작위 색상을 지정할 때 씁니다.",
   "when": [
-    "포인트 클라우드나 Particle에 무작위 색상을 부여하고 싶을 때",
-    "특정 조건이나 그룹에 따라 모델의 색상을 다르게 지정하고 싶을 때",
-    "Material(재질) 없이 뷰포트에서 기본 색상이나 마스크 데이터를 확인하고 싶을 때"
+    "포인트 클라우드나 Particle에 무작위 색상을 부여할 때",
+    "특정 조건이나 그룹에 따라 지오메트리 색상을 다르게 지정할 때",
+    "별도의 머티리얼 없이 Viewport에서 기본 색상이나 Mask 데이터를 확인할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "Color를 검색하여 Color SOP 노드를 생성하고 선택합니다.",
-    "색상을 변경할 Geometry Nodes를 Color SOP 노드의 첫 번째 입력 포트에 연결합니다.",
-    "파라미터 패널(Parameter Pane)의 Class 속성을 Point 또는 Primitive로 설정합니다.",
-    "Color Type을 Constant, Random 등 원하는 방식으로 변경합니다.",
-    "Color 파라미터에서 원하는 색상을 선택하거나 무작위 옵션을 조정하여 뷰포트에서 결과를 확인합니다."
+    "네트워크 뷰에서 Tab 키를 누릅니다.",
+    "color를 입력하고 Color SOP 노드를 선택하여 생성합니다.",
+    "색상을 지정할 지오메트리를 Color SOP 노드의 입력 포트에 연결합니다.",
+    "파라미터 패널에서 Class를 Point 또는 Primitive로 설정합니다.",
+    "Color Type을 Constant, Random 등으로 변경하여 색상을 지정합니다."
   ],
   "params": [
     {
@@ -49,23 +48,32 @@
     {
       "title": "Particle에 무작위 색상 부여하기",
       "steps": [
-        "Scatter SOP 노드 뒤에 Color SOP 노드를 연결합니다.",
-        "Color Type을 Random으로 설정합니다.",
-        "Seed 값을 조절하여 파티클마다 다양한 색상이 무작위로 섞이도록 만듭니다."
+        "Scatter SOP 노드 하단에 Color SOP 노드를 연결합니다.",
+        "Color Type 파라미터를 Random으로 지정합니다.",
+        "Seed 값을 조절해 파티클마다 다른 색상을 만듭니다."
       ]
     },
     {
-      "title": "그룹별로 다른 색상 지정하기",
+      "title": "특정 그룹 영역만 색상 다르게 지정하기",
       "steps": [
-        "Group SOP 노드로 모델의 특정 부분을 그룹화합니다.",
-        "Color SOP 노드를 연결하고 Group 파라미터에 해당 그룹 이름을 입력합니다.",
-        "Color Type을 Constant로 두고 원하는 색상을 지정하여 특정 영역만 색칠합니다."
+        "Group SOP 노드로 모델의 특정 부분을 그룹으로 묶습니다.",
+        "뒤에 Color SOP 노드를 연결하고 Group 항목에 해당 그룹 이름을 적습니다.",
+        "Color Type을 Constant로 설정한 뒤 원하는 색상을 고릅니다."
+      ]
+    },
+    {
+      "title": "Ramp로 그라데이션 색상 넣기",
+      "steps": [
+        "Color SOP 노드를 지오메트리에 연결합니다.",
+        "Color Type을 Ramp로 변경합니다.",
+        "Ramp 파라미터에서 위치별 색상을 추가하여 부드러운 그라데이션을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "색상이 보이지 않음 → 뷰포트 디스플레이 옵션에서 Display 조명 또는 Color 속성(Cd) 표시가 꺼져 있는지 확인하고 켭니다.",
-    "포인트에 칠했는데 면 색상이 안 바뀜 → Class 파라미터가 Point로 되어 있는지, 혹은 Primitive 단위로 칠해야 하는지 확인합니다."
+    "Viewport에서 색상이 보이지 않음 → Viewport 디스플레이 옵션에서 Cd 속성 표시가 꺼져 있는지 확인하고 켭니다.",
+    "포인트를 칠했는데 면 색상이 안 바뀜 → Class 파라미터를 Primitive로 변경합니다.",
+    "색상이 기존 데이터와 섞여서 나옴 → Operation 파라미터가 Add나 Multiply로 설정되어 있는지 확인하고 Set으로 바꿉니다."
   ],
   "related": [
     "Attribute Wrangle",
@@ -93,5 +101,7 @@
     "Color",
     "Color SOP"
   ],
-  "at": "2026-11-05T10:12:07.821397+00:00"
+  "at": "2026-11-05T10:12:07.821397+00:00",
+  "improved_at": "2026-12-09T01:07:29.050203+00:00",
+  "improve_note": "summary 글자 수를 90~150자 사이로 맞추고, steps 경로를 간결하게 다듬었으며, mistakes 항목을 질문-해결 구조로 통일했습니다."
 }

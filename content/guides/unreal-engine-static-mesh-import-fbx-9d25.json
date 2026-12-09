@@ -5,19 +5,17 @@
   "group": "에디터",
   "name": "Static Mesh import (FBX)",
   "title": "Static Mesh 가져오기(FBX)",
-  "summary": "FBX 포맷의 3D 모델을 Unreal Engine의 콘텐츠 브라우저로 가져와 실시간 렌더링에 적합한 Static Mesh로 변환하는 기초 작업입니다. 좌표계, 스케일, 머티리얼, 충돌(Collision) 설정을 한 번에 처리합니다.",
+  "summary": "FBX 포맷의 3D 모델을 Unreal Engine 콘텐츠 브라우저로 가져와 실시간 렌더링에 쓸 수 있는 Static Mesh로 변환합니다. 외부 DCC에서 제작한 에셋의 좌표계, 스케일, 충돌 설정을 정리할 때 씁니다.",
   "when": [
-    "외부 3D DCC(Blender, 3ds Max, Maya 등)에서 제작한 배경이나 소품 에셋을 Unreal Engine으로 가져올 때",
-    "Import 과정에서 미터법 단위(Scale)나 회전 축(Z-up)을 올바르게 맞추고 싶을 때",
-    "모델의 노멀 방향이나 라이트맵 UV를 검증하고 자동 생성해야 할 때"
+    "외부 3D DCC에서 만든 배경이나 프랍 에셋을 Unreal Engine으로 가져올 때",
+    "Import 과정에서 미터법 단위나 회전 축을 올바르게 맞추고 싶을 때",
+    "모델의 표면 법선이나 라이트맵 UV를 검증하고 생성해야 할 때"
   ],
   "steps": [
-    "Content Browser 에서 에셋을 가져올 폴더를 열고, 우측 상단 Import 버튼을 클릭하거나 FBX 파일을 드래그 앤 드롭합니다.",
-    "파일 탐색기에서 대상 FBX 파일을 선택하면 Import 옵션 대화 상자가 나타납니다.",
-    "Mesh 섹션에서 Skeletal Mesh 대신 Static Mesh 옵션이 선택되어 있는지 확인합니다.",
-    "Transform 섹션에서 Import Uniform Scale(예: 1.0 또는 100)과 회전 값을 조정하여 크기와 방향을 맞춥니다.",
-    "Normal & Tangents 설정에서 Normals Import Method 를 Import Normals 또는 Import Normals and Tangents 로 설정합니다.",
-    "하단의 Import 또는 Import All 버튼을 클릭하여 에셋 생성을 완료합니다."
+    "Content Browser에서 에셋을 둘러볼 폴더를 열고 Import 버튼을 누르거나 FBX 파일을 드래그합니다.",
+    "파일 탐색기에서 대상 FBX 파일을 선택해 FBX Import 옵션 창을 엽니다.",
+    "Mesh 섹션에서 Static Mesh 설정을 확인하고 Transform 항목에서 스케일과 회전 값을 조정합니다.",
+    "Normal & Tangents 설정에서 법선 계산 방식을 지정한 뒤 Import를 누릅니다."
   ],
   "params": [
     {
@@ -47,27 +45,35 @@
   ],
   "examples": [
     {
-      "title": "건축물 외부 소품(벤치) Import",
+      "title": "건축물 외부 벤치 소품 Import",
       "steps": [
         "Blender에서 제작한 벤치 모델을 FBX로 내보냅니다.",
         "Content Browser로 드래그하여 Import 창을 엽니다.",
         "Combine Meshes를 켜서 하나의 메쉬로 합치고 Auto Generate Collision을 체크합니다.",
-        "Import를 눌러 씬에 배치 가능한 프랍으로 완성합니다."
+        "Import를 눌러 씬에 배치할 프랍을 완성합니다."
       ]
     },
     {
-      "title": "정밀한 충돌이 필요한 문(Door) 오브젝트",
+      "title": "정밀한 충돌 판정이 필요한 문 오브젝트",
       "steps": [
         "문 모델을 FBX로 가져올 때 Auto Generate Collision을 끕니다.",
-        "정교한 충돌 판정을 위해 3D DCC에서 별도의 Collision 메쉬(UBX_)를 함께 제작하여 가져옵니다.",
-        "Materials 옵션에서 원본 머티리얼을 유지하도록 설정합니다."
+        "정교한 충돌 처리를 위해 3D DCC에서 별도의 충돌용 메쉬를 함께 제작합니다.",
+        "Materials 옵션에서 원본 재질 설정을 유지한 채 에셋을 불러옵니다."
+      ]
+    },
+    {
+      "title": "반복 배치되는 모듈형 벽체 에셋",
+      "steps": [
+        "벽체 FBX 파일을 선택해 Import 창을 엽니다.",
+        "피벗 위치와 스케일을 확인하고 Transform 값을 조정합니다.",
+        "Generate Lightmap UVs 옵션을 켜서 라이트맵 오류를 방지합니다."
       ]
     }
   ],
   "mistakes": [
-    "크기가 너무 작거나 크게 나옴 → Import Uniform Scale 값을 0.01 또는 100 등으로 변경하여 다시 임포트합니다.",
-    "모델이 누워 있거나 방향이 잘못됨 → Source Axis Conversion 또는 DCC Export 시 Z-up 축 설정을 확인합니다.",
-    "표면이 검게 깨지거나 빛이 이상하게 맺힘 → Normal Import Method를 'Import Normals and Tangents'로 변경하거나 DCC에서 Normal을 재계산합니다."
+    "크기가 너무 작거나 크게 나옴 → Import Uniform Scale 값을 변경하여 다시 임포트합니다.",
+    "모델이 누워 있거나 방향이 잘못됨 → DCC Export 시 Z-up 축 설정을 확인합니다.",
+    "표면이 검게 깨지거나 빛이 이상하게 맺힘 → Normals Import Method를 수정하거나 DCC에서 노멀을 재계산합니다."
   ],
   "related": [
     "Static Mesh Editor",
@@ -98,5 +104,7 @@
     "Skeletal Mesh",
     "Static Mesh"
   ],
-  "at": "2026-11-05T10:15:05.599191+00:00"
+  "at": "2026-11-05T10:15:05.599191+00:00",
+  "improved_at": "2026-12-09T01:07:37.616185+00:00",
+  "improve_note": "summary 글자 수를 검색 최적화 기준에 맞추고, examples를 정확히 3개로 구성했으며, steps를 자연스러운 순서로 정돈함."
 }
