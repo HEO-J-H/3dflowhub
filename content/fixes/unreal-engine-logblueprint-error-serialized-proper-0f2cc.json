@@ -1,0 +1,37 @@
+{
+  "id": "unreal-engine-logblueprint-error-serialized-proper-0f2cc",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogBlueprint: Error: Serialized property mismatch in Blueprint",
+  "title": "LogBlueprint: Error: Serialized property mismatch in Blueprint — Blueprint 속성 불일치 오류",
+  "summary": "Unreal Engine에서 Blueprint를 컴파일하거나 로드할 때, 저장된 변수의 타입이나 구조가 현재 Blueprint의 정의와 일치하지 않아 발생하는 직렬화 불일치 오류입니다.",
+  "causes": [
+    "C++ 코드나 부모 Blueprint에서 변수 타입, 이름, 구조체가 변경된 상태에서 자식 Blueprint가 업데이트되지 않았을 때",
+    "이전 엔진 버전에서 생성된 Blueprint 자산을 최신 버전으로 마이그레이션하는 과정에서 데이터 구조가 깨졌을 때",
+    "구조체(Struct)나 열거형(Enum)의 멤버가 변경되었으나 이를 참조하는 Blueprint가 갱신되지 않았을 때"
+  ],
+  "steps": [
+    "Content Browser에서 오류가 발생한 Blueprint 에셋을 우클릭하고 Reload를 실행합니다.",
+    "Blueprint 에디터를 열고 상단 메뉴의 File → Compile을 다시 시도합니다.",
+    "Compile 오류가 지속되면 문제가 되는 변수를 삭제하고 올바른 타입으로 다시 생성합니다.",
+    "C++ 기반 프로젝트인 경우 Visual Studio에서 솔루션을 다시 빌드(Rebuild)한 후 에디터를 재시작합니다."
+  ],
+  "check": [
+    "Blueprint 에디터 Compile 버튼을 눌렀을 때 더 이상 에러 로그가 출력되지 않고 Compile이 성공합니다.",
+    "Output Log에서 해당 에셋과 관련된 Serialized property mismatch 경고나 에러가 사라졌는지 확인합니다."
+  ],
+  "prevent": [
+    "공유 구조체나 C++ 변수 타입을 변경한 후에는 연관된 Blueprint를 모두 열어 컴파일하고 저장합니다.",
+    "버전 제어 시스템(Git, Perforce 등)을 사용할 때 에셋 파일(.uasset)과 소스 코드(.cpp/.h)의 동기화를 유지합니다."
+  ],
+  "keywords": [
+    "Serialized property mismatch",
+    "Blueprint 직렬화 오류",
+    "Unreal Engine Compile 에러",
+    "변수 타입 불일치",
+    "Blueprint serialization error"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-09T00:36:23+00:00"
+}

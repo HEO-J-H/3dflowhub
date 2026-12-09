@@ -1,0 +1,37 @@
+{
+  "id": "houdini-error-topobuild-sop-input-geometry-has-no--3ff4f",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: TopoBuild sop: Input geometry has no primitive normals",
+  "title": "Error: TopoBuild sop: Input geometry has no primitive normals — 토포빌드 노드 노멀 누락 오류",
+  "summary": "Houdini에서 TopoBuild SOP 노드를 사용할 때 입력된 지오메트리에 폴리곤 면 법선(Primitive Normals) 데이터가 없어 Retopology 작업을 진행할 수 없을 때 발생하는 오류입니다.",
+  "causes": [
+    "입력 지오메트리가 법선(N) 속성이 없는 순수 점(Point) 데이터이거나 라인/커브 형태일 때",
+    "이전 노드 과정에서 애트리뷰트가 삭제되었거나 초기화되어 법선 정보가 손실되었을 때",
+    "폴리곤 면(Primitive)이 제대로 구성되지 않아 법선을 계산할 수 없는 상태일 때"
+  ],
+  "steps": [
+    "네트워크 뷰에서 Tab 키를 누르고 Normal 노드를 생성합니다.",
+    "TopoBuild SOP 노드 바로 앞에 Normal 노드를 연결합니다.",
+    "Normal 노드의 파라미터 패널에서 Compute From을 Primitive로 설정하거나 기본값으로 둡니다.",
+    "또는 TopoBuild SOP 노드 입력 전에 Facet SOP 노드를 연결하고 Post-compute Normals 옵션을 켭니다."
+  ],
+  "check": [
+    "지오메트리 Spreadsheet에서 primitive 속성에 N(Normal) 벡터 데이터가 생성되었는지 확인합니다.",
+    "Viewport에서 TopoBuild 노드를 선택했을 때 오류 메시지가 사라지고 Retopology 인터페이스가 정상적으로 활성화되는지 확인합니다."
+  ],
+  "prevent": [
+    "절차적 모델링 과정에서 커브나 포인트 데이터를 폴리곤 면으로 변환할 때는 항상 법선 생성 단계를 거칩니다.",
+    "불필요한 Delete나 Clean 노드에서 Normal 속성이 실수로 삭제되지 않도록 주의합니다."
+  ],
+  "keywords": [
+    "TopoBuild 오류",
+    "Input geometry has no primitive normals",
+    "Houdini 토포빌드 에러",
+    "Houdini Normal 속성",
+    "Primitive 법선 없음"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-09T00:36:28+00:00"
+}
