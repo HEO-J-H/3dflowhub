@@ -1,0 +1,125 @@
+{
+  "id": "blender-join-ctrl-j-4bb1",
+  "guide_id": "blender-join-ctrl-j-4bb1",
+  "tool": "Blender",
+  "name": "Join (Ctrl+J)",
+  "title": "Join — 오브젝트 합치기(어태치)",
+  "overview": "Blender의 Join 기능은 Object Mode에서 선택한 여러 오브젝트를 마지막에 선택한 하나의 활성 오브젝트로 병합합니다. 모든 데이터가 활성 오브젝트의 데이터 블록으로 연결되며, 씬의 오브젝트 개수를 줄여 관리와 편집을 단순하게 만듭니다.",
+  "access": "Object Mode에서 대상들을 다중 선택한 뒤 3D Viewport 상단 메뉴의 Object > Join을 실행하거나, Hotkey Ctrl + J를 누릅니다.",
+  "options": [
+    {
+      "name": "Active Object",
+      "value": "마지막 선택된 오브젝트",
+      "effect": "병합된 메쉬가 귀속될 기준 오브젝트를 결정합니다.",
+      "tip": "기준 오브젝트의 Origin 위치와 이름이 최종 결과물에 그대로 유지됩니다."
+    },
+    {
+      "name": "Object Type",
+      "value": "Mesh, Curve, Surface, Armature",
+      "effect": "동일한 데이터 타입을 가진 오브젝트끼리만 병합이 이루어집니다.",
+      "tip": "메쉬와 커브를 함께 선택하고 누르면 에러가 발생하므로 사전에 타입을 확인해야 합니다."
+    },
+    {
+      "name": "Materials",
+      "value": "슬롯 통합",
+      "effect": "병합되는 오브젝트들의 모든 머티리얼 슬롯이 활성 오브젝트로 합쳐집니다.",
+      "tip": "서로 다른 머티리얼 구조를 가진 경우 슬롯 개수가 늘어나며, 필요한 경우 Material 설정을 미리 정리하는 것이 좋습니다."
+    },
+    {
+      "name": "Vertex Groups",
+      "value": "그룹 병합",
+      "effect": "각 오브젝트에 존재하던 Vertex 그룹들이 활성 오브젝트로 함께 취합됩니다.",
+      "tip": "이름이 같은 그룹은 데이터가 합쳐질 수 있으므로 리깅 전 그룹 명칭을 확인합니다."
+    },
+    {
+      "name": "UV and Vertex Layers",
+      "value": "레이어 유지",
+      "effect": "지오메트리가 합쳐질 때 기존 UV 맵과 Vertex 컬러 레이어 데이터가 함께 보존됩니다.",
+      "tip": "서로 다른 UV 채널 구조를 가진 메쉬를 합치면 텍스처 좌표가 어긋날 수 있습니다."
+    },
+    {
+      "name": "Modifiers",
+      "value": "무시됨",
+      "effect": "합쳐질 대상 오브젝트들에 걸려 있던 Modifier는 병합 과정에서 적용되지 않고 사라집니다.",
+      "tip": "Modifier 효과를 유지하고 싶다면 Join 전에 각각 Apply를 실행해야 합니다."
+    },
+    {
+      "name": "Constraints",
+      "value": "제외됨",
+      "effect": "오브젝트에 적용된 컨스트레인트는 병합 시 유지되지 않고 무시됩니다.",
+      "tip": "필요한 경우 제약을 Bake한 후 병합을 진행합니다."
+    },
+    {
+      "name": "Parent Relationships",
+      "value": "해제 및 무시",
+      "effect": "기존에 설정되어 있던 부모-자식 관계는 Join 과정에 영향을 주지 않으며 무시됩니다.",
+      "tip": "계층 구조가 복잡한 상태라면 Alt + P로 관계를 정리한 뒤 병합합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Mesh Join",
+      "desc": "폴리곤 메쉬 오브젝트들을 하나로 합쳐 Edit Mode에서 하나의 연속된 Topology로 편집할 수 있게 만듭니다."
+    },
+    {
+      "name": "Curve Join",
+      "desc": "여러 개의 커브를 하나로 묶으며, NURBS나 Bézier 같은 각 커브의 하위 타입이 그대로 유지됩니다."
+    },
+    {
+      "name": "Armature Join",
+      "desc": "뼈대 구조를 하나로 통합하여 리깅과 애니메이션 관리를 단일 본 데이터로 다룰 수 있게 합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "건축물 외벽 메쉬 병합하기",
+      "steps": [
+        "Object Mode에서 분리되어 있던 외벽 메쉬들을 다중 선택합니다.",
+        "기준이 될 메트로 원점(Origin)이 위치한 벽체를 마지막으로 Shift + 좌클릭하여 활성화합니다.",
+        "Ctrl + J를 눌러 하나의 메쉬 오브젝트로 병합합니다.",
+        "Tab 키를 눌러 Edit Mode로 진입한 뒤 필요시 Vertex Merge를 실행해 Vertex를 정리합니다."
+      ]
+    },
+    {
+      "title": "복잡한 곡선 경로 하나로 묶기",
+      "steps": [
+        "베지어 커브 조각들을 순서대로 선택합니다.",
+        "마지막으로 중심이 될 커브를 Shift + 클릭하여 활성 상태로 만듭니다.",
+        "Ctrl + J를 눌러 하나의 커브 데이터로 합칩니다.",
+        "Edit Mode에서 Spline 메뉴를 이용해 끊어진 커브 점들을 연결합니다."
+      ]
+    },
+    {
+      "title": "Low-Poly 소품 정리하기",
+      "steps": [
+        "흩어져 있는 작은 나사나 부품 오브젝트들을 모두 드래그하여 선택합니다.",
+        "가장 큰 본체 부품을 마지막에 선택해 활성 오브젝트로 지정합니다.",
+        "Ctrl + J를 입력해 Outliner 상의 항목 수를 줄이고 씬을 정리합니다.",
+        "필요시 Shade Smooth를 적용하여 전체적인 면 노멀을 정돈합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "수천 개의 오브젝트를 한 번에 Join하면 일시적으로 화면이 멈추거나 연산 부하가 발생할 수 있습니다.",
+    "메쉬가 너무 무겁다면 Join 전에 불필요한 Modifier를 Apply하거나 Decimate를 거치는 것이 좋습니다.",
+    "병합 후 Edit Mode에서 Vertex가 과도하게 많아지면 Viewport 조작 프레임이 떨어질 수 있습니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Ctrl + J를 눌렀는데 'Active object is not a mesh' 에러가 뜹니다.",
+      "fix": "선택된 오브젝트들 중에 타입이 다른 항목(예: Mesh와 Curve)이 섞여 있는지 확인하고 같은 타입끼리만 선택합니다."
+    },
+    {
+      "symptom": "합친 후에 Modifier 효과가 사라졌습니다.",
+      "fix": "Join은 Modifier를 무시하므로, 병합 전에 각 오브젝트의 Modifier 패널에서 Apply를 미리 실행해야 합니다."
+    },
+    {
+      "symptom": "오브젝트를 합쳤는데 머티리얼이 뒤섞이거나 잘못 적용됩니다.",
+      "fix": "서로 다른 머티리얼 슬롯 순서로 인해 발생하는 현상이므로, Join 전에 각 오브젝트의 Material 슬롯 구조를 통일합니다."
+    }
+  ],
+  "versions": "Blender 3.x 및 4.x 대 버전에서 오브젝트 타입별 병합 규칙과 데이터 블록 연결 방식은 동일하게 유지되고 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/scene_layout/object/editing/join.html",
+  "grounded": true,
+  "at": "2026-12-09T20:10:41+00:00"
+}
