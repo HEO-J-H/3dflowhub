@@ -5,19 +5,19 @@
   "group": "에디터",
   "name": "LOD settings",
   "title": "LOD — 거리별 단순화",
-  "summary": "Unreal Engine의 LOD(Level of Detail) Settings는 카메라 거리와 화면 차지 비율에 따라 폴리곤 수가 다른 메시 단계를 자동 또는 수동으로 전환하여 렌더링 부하를 줄여주는 최적화 기능입니다.",
+  "summary": "Unreal Engine의 LOD Settings는 카메라 거리와 화면 비율에 따라 폴리곤 수를 단계별로 전환해 렌더링 부하를 줄이는 최적화 기능입니다. 대규모 오픈월드나 모바일 환경에서 프레임 레이트를 안정적으로 유지할 때 씁니다.",
   "when": [
     "오픈월드나 대규모 씬에서 멀리 있는 오브젝트의 렌더링 부하를 줄이고 싶을 때",
     "모바일 플랫폼이나 저사양 기기에서 프레임 레이트를 안정적으로 유지해야 할 때",
     "클로즈업과 원거리 뷰 모두에서 시각적 품질과 퍼포먼스의 균형을 맞추고 싶을 때"
   ],
   "steps": [
-    "Content Browser에서 편집할 Static Mesh 에셋을 더블 클릭하여 Static Mesh Editor를 엽니다.",
+    "Content Browser에서 편집할 Static Mesh 에셋을 더블 클릭해 Static Mesh Editor를 엽니다.",
     "Details 패널에서 LOD Settings 카테고리를 찾습니다.",
-    "LOD Group을 드롭다운에서 선택하여 엔진이 제공하는 사전 설정(예: LargeProp, SmallProp, Background 등)을 적용합니다.",
-    "Number of LODs 값을 원하는 단계(예: 3 또는 4)로 설정하고 Apply Changes 버튼을 누릅니다.",
-    "Auto Compute LOD Distances 체크박스를 해제하여 각 LOD 단계별 전환 거리를 직접 세밀하게 조정합니다.",
-    "Viewport 패널 상단의 LOD 메뉴(예: LOD 0, LOD 1)를 직접 선택해가며 멀리서 보는 것처럼 외형 변화를 확인합니다."
+    "LOD Group 드롭다운에서 오브젝트 성격에 맞는 Preset을 선택합니다.",
+    "Number of LODs 값을 지정한 뒤 Apply Changes를 누릅니다.",
+    "Auto Compute LOD Distances를 해제해 단계별 전환 거리를 직접 조정합니다.",
+    "Viewport 상단 메뉴에서 각 LOD 단계를 선택해 외형 변화를 확인합니다."
   ],
   "params": [
     {
@@ -47,26 +47,34 @@
   ],
   "examples": [
     {
-      "title": "건물 외벽 장식(Prop) 최적화",
+      "title": "건물 외벽 장식 최적화",
       "steps": [
-        "Content Browser에서 프랍 에셋을 더블 클릭해 Static Mesh Editor를 엽니다.",
-        "Details 패널의 LOD Settings에서 Number of LODs를 3으로 설정합니다.",
-        "LOD Group을 SmallProp으로 선택해 폴리곤이 점진적으로 줄어들도록 만듭니다.",
-        "Viewport에서 멀리서 볼 때 실루엣이 유지되는지 확인하고 Apply Changes를 누릅니다."
+        "Static Mesh Editor에서 프랍 에셋을 엽니다.",
+        "LOD Settings의 Number of LODs를 3으로 설정합니다.",
+        "LOD Group을 SmallProp으로 지정합니다."
       ]
     },
     {
       "title": "배경 지형 오브젝트 수동 LOD 지정",
       "steps": [
-        "Static Mesh Editor의 LOD Settings에서 Auto Compute LOD Distances를 해제합니다.",
-        "LOD 1의 Screen Size 값을 낮춰 더 가까운 거리에서도 빠르게 저글리곤으로 전환되게 합니다.",
-        "Viewport 상단 메뉴에서 LOD 1로 전환해 시각적 깨짐이 심하지 않은지 검토합니다."
+        "Auto Compute LOD Distances 체크박스를 해제합니다.",
+        "Screen Size 값을 조정해 전환 시점을 바꿉니다.",
+        "Viewport에서 LOD 1 상태의 시각적 깨짐을 검토합니다."
+      ]
+    },
+    {
+      "title": "커스텀 메시 불러오기",
+      "steps": [
+        "특정 LOD 단계의 Source Model 항목을 확장합니다.",
+        "외부에서 제작한 저폴리곤 모델을 지정합니다.",
+        "Apply Changes를 눌러 적용 상태를 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "LOD 0 원본 메시에 UV Seam이나 노멀 경계가 깨져 있는 경우 → LOD 단계로 넘어갈 때 극심한 왜곡이 발생하므로 원본 3D DCC에서 UV와 엣지 스무딩을 먼저 정리합니다.",
-    "모든 오브젝트에 불필요하게 많은 LOD 단계를 넣는 경우 → 오히려 메모리 오버헤드가 발생할 수 있으므로 화면에 많이 배치되는 반복 오브젝트 위주로만 적용합니다."
+    "LOD 0 원본 메시에 UV나 노멀 경계가 깨져 있는 경우 → LOD 단계로 넘어갈 때 왜곡이 발생하므로 3D DCC에서 UV와 엣지 스무딩을 먼저 정리합니다.",
+    "모든 오브젝트에 불필요하게 많은 단계를 넣는 경우 → 메모리 오버헤드가 발생할 수 있으므로 화면에 많이 배치되는 반복 오브젝트 위주로만 적용합니다.",
+    "전환 거리를 너무 가깝게 잡는 경우 → 모델이 수시로 바뀌며 깜빡이는 현상이 생기므로 적절한 Screen Size 값을 유지합니다."
   ],
   "related": [
     "Static Mesh Editor",
@@ -105,5 +113,7 @@
       "LOD 화면 크기(Screen Size) 값의 구체적인 권장 범위나 예시가 부족합니다."
     ],
     "fix_hint": "UI 메뉴 경로와 파라미터 조작 단계를 번호 매기기 목록으로 분리하고 구체적인 수치 예시를 제공하세요."
-  }
+  },
+  "improved_at": "2026-12-09T02:48:51.864156+00:00",
+  "improve_note": "단계 구성을 간결하게 다듬고 세 번째 실무 예시와 세 번째 실수를 추가해 가이드 완성도를 높였습니다."
 }

@@ -5,17 +5,17 @@
   "group": "에디터",
   "name": "Level Instances",
   "title": "Level Instance — 묶음 재사용",
-  "summary": "Unreal Engine의 Level Instances는 여러 Actor의 조합을 하나의 독립된 레벨 파일(.umap)로 묶어 관리하고, 여러 곳에 재사용할 수 있는 모듈식 레벨 제작 기능입니다.",
+  "summary": "Unreal Engine의 Level Instances는 여러 Actor를 하나의 독립된 .umap 레벨 파일로 묶어 여러 곳에 재사용하는 모듈식 레벨 제작 기능입니다. 반복되는 건물 배치와 대규모 환경 협업 작업에 씁니다.",
   "when": [
-    "반복되는 건물이나 아파트 단지의 동일한 층 구조를 여러 번 배치할 때",
+    "반복되는 건물이나 아파트 단지의 동일한 구조를 여러 번 배치할 때",
     "대규모 환경에서 팀원과 파트를 나누어 서브 레벨 단위로 협업할 때",
     "오픈월드 씬에서 특정 구역을 통째로 로드하거나 언로드하여 최적화할 때"
   ],
   "steps": [
-    "Viewport에서 Level Instance로 묶을 여러 Actor들을 다중 선택합니다.",
-    "선택한 Actor들 위에서 우클릭하여 Level Instance → Create Level Instance를 선택합니다.",
-    "대화 상자에서 새로 생성될 레벨 파일(.umap)의 저장 경로와 이름을 지정합니다.",
-    "Instance Packaging 옵션을 Packed 또는 Level Instance로 설정하고 Create를 누릅니다.",
+    "Viewport에서 Level Instance로 묶을 여러 Actor를 다중 선택합니다.",
+    "선택한 Actor를 우클릭하고 Level Instance → Create Level Instance를 누릅니다.",
+    "대화 상자에서 생성할 .umap 레벨 파일의 저장 경로와 이름을 지정합니다.",
+    "Instance Packaging 옵션을 Packed 또는 Level Instance로 고르고 Create를 누릅니다.",
     "Viewport에서 묶인 에셋이 하나의 Level Instance Actor로 합쳐져 선택되는지 확인합니다."
   ],
   "params": [
@@ -37,21 +37,29 @@
       "title": "모듈식 빌딩 반복 배치",
       "steps": [
         "벽, 바닥, 기둥 조합을 Level Instance로 묶습니다.",
-        "복제(Alt+드래그)하여 건물 전체 층을 빠르게 구성합니다.",
-        "원본 Level Instance 에셋을 수정하여 모든 배치본을 한 번에 업데이트합니다."
+        "Alt+드래그로 복제하여 건물 전체 층을 구성합니다.",
+        "원본 Level Instance 에셋을 수정해 모든 배치본을 한 번에 업데이트합니다."
       ]
     },
     {
-      "title": "파괴 가능한 건물 조립",
+      "title": "서브 레벨 협업 분할",
       "steps": [
-        "건물 한 채를 Level Instance로 만들어 씬에 배치합니다.",
-        "필요시 우클릭하여 Edit Level Instance를 통해 내부 구조를 수정합니다."
+        "대규모 환경에서 팀원과 파트를 나누어 서브 레벨 단위로 작업합니다.",
+        "완성된 구역을 Level Instance로 변환해 메인 씬에 불러옵니다."
+      ]
+    },
+    {
+      "title": "오픈월드 구역 최적화",
+      "steps": [
+        "특정 구역의 구조물을 Level Instance로 묶어 관리합니다.",
+        "스트리밍 설정과 연계해 필요할 때만 통째로 로드하거나 언로드합니다."
       ]
     }
   ],
   "mistakes": [
-    "Level Instance 편집 중 원본 레벨에 저장하지 않음 → Edit Level Instance 모드에서 수정 후 반드시 해당 레벨을 저장해야 반영됩니다.",
-    "스케일(Scale)을 비균등하게 조절함 → 찌그러진 형태가 발생하므로 가급적 1:1 비율을 유지하거나 부모/자식 트랜스폼을 확인하세요."
+    "Level Instance 편집 후 저장하지 않음 → Edit Level Instance 모드에서 수정한 뒤 반드시 해당 레벨을 저장해야 반영됩니다.",
+    "비균등 스케일 조절 → 찌그러진 형태가 발생하므로 가급적 1:1 비율을 유지하거나 트랜스폼을 확인합니다.",
+    "중첩 구조에서 편집 권한을 잃음 → 에디터 상단 아웃라이너에서 올바른 서브 레벨을 선택했는지 확인합니다."
   ],
   "related": [
     "Packed Level Actor",
@@ -79,5 +87,7 @@
     "Level Instance",
     "Actor"
   ],
-  "at": "2026-11-05T12:03:39.015271+00:00"
+  "at": "2026-11-05T12:03:39.015271+00:00",
+  "improved_at": "2026-12-09T02:49:02.137469+00:00",
+  "improve_note": "summary 글자 수와 검색 문구를 다듬고, steps의 메뉴 경로를 자연스럽게 정리했으며, examples와 mistakes 항목을 보강함."
 }
