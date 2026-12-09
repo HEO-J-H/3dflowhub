@@ -5,19 +5,19 @@
   "group": "노드",
   "name": "Heightfield SOP",
   "title": "Heightfield — 지형 시작",
-  "summary": "HeightField SOP는 2D 텍스처나 노이즈를 기반으로 대규모 지형(Terrain)을 절차적으로 생성하고 편집하는 툴세트입니다. 실제 산맥, 협곡, 강줄기 같은 자연 지형을 효율적으로 시뮬레이션할 수 있습니다.",
+  "summary": "HeightField SOP는 2D 텍스처와 노이즈를 기반으로 대규모 지형을 절차적으로 생성하고 편집하는 툴세트입니다. 산맥과 협곡 같은 자연 지형을 효율적으로 시뮬레이션할 때 씁니다.",
   "when": [
-    "오픈월드 게임이나 영화 배경을 위한 대규모 산악 지형을 만들 때",
-    "지형 위에 자연스럽게 흐르는 강(River)이나 침식(Erosion) 효과를 주고 싶을 때",
-    "노이즈와 마스크를 결합해 리얼한 바위와 평야를 구성할 때"
+    "오픈월드 게임이나 영화 배경용 대규모 산악 지형을 만들 때",
+    "지형 위에 자연스럽게 흐르는 강이나 침식 효과를 줄 때",
+    "노이즈와 Mask를 결합해 바위와 평야를 구성할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "heightfield를 검색하고 HeightField 노드를 선택해 생성합니다. (기본 평면 지형 생성)",
-    "Tab 키를 눌러 HeightField Noise 노드를 추가하고, 이전 HeightField 노드와 연결합니다.",
-    "HeightField Noise 노드의 파라미터 창에서 Element Scale과 Height Scale을 조절하여 산세를 만듭니다.",
-    "Tab 키를 눌러 HeightField Erosion 노드를 연결하여 비와 바람에 깎인 듯한 자연스러운 침식 효과를 더합니다.",
-    "뷰포트에서 기하학적 지형의 높낮이 변화를 확인합니다."
+    "네트워크 뷰에서 Tab 키를 누릅니다.",
+    "heightfield를 검색해 HeightField 노드를 생성합니다.",
+    "Tab 키를 눌러 HeightField Noise 노드를 추가하고 이전 노드와 연결합니다.",
+    "HeightField Noise 노드의 파라미터에서 Element Scale과 Height Scale을 조절합니다.",
+    "HeightField Erosion 노드를 연결해 침식 효과를 더합니다.",
+    "Viewport에서 지형의 높낮이 변화를 확인합니다."
   ],
   "params": [
     {
@@ -45,23 +45,32 @@
     {
       "title": "리얼한 산맥 지형 만들기",
       "steps": [
-        "HeightField 노드로 기본 평면을 만듭니다.",
-        "HeightField Noise 노드를 연결해 큰 산맥 형태를 잡습니다.",
-        "두 번째 HeightField Noise 노드를 믹스하여 잔잔한 바위 표면 디테일을 더합니다."
+        "HeightField 노드로 기본 평면을 만든다.",
+        "HeightField Noise 노드를 연결해 큰 산맥 형태를 잡는다.",
+        "두 번째 HeightField Noise 노드를 더해 잔잔한 표면 디테일을 살린다."
       ]
     },
     {
-      "title": "침식(Erosion)을 통한 계곡 표현",
+      "title": "침식을 통한 계곡 표현",
       "steps": [
-        "기본 HeightField 지형에 Mountain 노드나 Noise를 적용합니다.",
-        "HeightField Erosion 노드를 연결합니다.",
-        "Simulation 탭에서 Settle 버튼을 눌러 비가 흐른 자국과 계곡을 생성합니다."
+        "기본 HeightField 지형에 노이즈를 적용한다.",
+        "HeightField Erosion 노드를 연결한다.",
+        "시뮬레이션 탭에서 Settle을 눌러 물길 자국과 계곡을 만든다."
+      ]
+    },
+    {
+      "title": "Mask로 모래사구와 평야 분리",
+      "steps": [
+        "HeightField Mask By Feature 노드로 경사가 급한 지역을 선택한다.",
+        "Mask 영역에만 노이즈를 주어 질감을 다르게 만든다.",
+        "Blur 노드로 Mask 경계를 부드럽게 정리한다."
       ]
     }
   ],
   "mistakes": [
-    "Resolution(Divisions)를 너무 높게 설정해 뷰포트와 시뮬레이션이 느려짐 → 작업 중에는 낮게 유지하고 최종 출력 시에만 높입니다.",
-    "침식 시뮬레이션 후 결과가 변하지 않음 → Erosion 노드 안에서 Sim 버튼(Step/Settle)을 눌러 시뮬레이션을 실행해야 합니다."
+    "Resolution을 너무 높게 설정해 Viewport가 느려짐 → 작업 중에는 낮게 유지하고 최종 출력 단계에서만 높인다.",
+    "침식 시뮬레이션 후 결과가 변하지 않음 → Erosion 노드 안에서 Settle 버튼을 눌러 시뮬레이션을 직접 실행한다.",
+    "노이즈 경계가 부자연스러움 → HeightField Blur 노드로 Mask를 먼저 부드럽게 다듬는다."
   ],
   "related": [
     "HeightField Noise",
@@ -83,5 +92,7 @@
     "Network View",
     "HeightField"
   ],
-  "at": "2026-11-06T11:05:54.318713+00:00"
+  "at": "2026-11-06T11:05:54.318713+00:00",
+  "improved_at": "2026-12-09T14:10:02.882747+00:00",
+  "improve_note": "요약문 글자 수를 90~150자 사이로 맞추고, 예시 개수를 3개로 늘렸으며, 한국어 자연스러움을 높이기 위해 번역투 문체를 정돈함."
 }

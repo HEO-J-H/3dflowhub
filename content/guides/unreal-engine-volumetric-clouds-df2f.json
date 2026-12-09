@@ -5,19 +5,19 @@
   "group": "조명",
   "name": "Volumetric Clouds",
   "title": "Volumetric Cloud — 구름",
-  "summary": "Unreal Engine의 Volumetric Clouds는 물리 기반의 입체적인 구름과 대기 효과를 실시간으로 생성하여 사실적인 야외 환경을 구축합니다.",
+  "summary": "Unreal Engine의 Volumetric Cloud 기능으로 사실적인 입체 구름과 대기 효과를 실시간 생성해 야외 환경을 구축하는 방법을 다룹니다.",
   "when": [
     "오픈월드 게임이나 실외 시각화에서 역동적인 하늘과 구름을 표현할 때",
     "일몰, 일출 등 시간에 따라 변화하는 극적인 대기 조명을 연출할 때",
     "드론 샷이나 비행 시뮬레이션에서 구름 속을 통과하는 입체감을 줄 때"
   ],
   "steps": [
-    "Place Actors 패널(Ctrl+1)에서 Volumetric Cloud를 검색하여 뷰포트에 드래그 앤 드롭합니다.",
-    "Place Actors 패널에서 Directional Light와 Sky Atmosphere를 각각 배치하여 기본 태양광과 대기 레이어를 설정합니다.",
-    "Directional Light의 Details 패널에서 Atmosphere Sun Light 옵션을 체크하여 구름과 대기에 빛이 반영되도록 연결합니다.",
-    "Content Browser에서 우클릭 후 Miscellaneous → Volumetric Cloud Material을 생성하고 구름 재질 노드를 구성합니다.",
+    "Place Actors 패널에서 Volumetric Cloud를 검색해 Viewport에 배치합니다.",
+    "Place Actors 패널에서 Directional Light와 Sky Atmosphere를 각각 배치해 태양광과 대기 레이어를 설정합니다.",
+    "Directional Light의 Details 패널에서 Atmosphere Sun Light 옵션을 켜서 구름과 대기에 빛이 반영되도록 연결합니다.",
+    "Content Browser에서 Volumetric Cloud 머티리얼을 생성하고 구름 재질 노드를 구성합니다.",
     "배치된 Volumetric Cloud 액터의 Details 패널에서 Material 슬롯에 방금 만든 머티리얼을 할당합니다.",
-    "Details 패널의 Layer Bottom Altitude와 Height 같은 수치를 조절하여 구름의 높이와 두께를 최종 확인합니다."
+    "Details 패널의 Layer Bottom Altitude와 Layer Height 수치를 조절해 구름의 높이와 두께를 맞춥니다."
   ],
   "params": [
     {
@@ -45,24 +45,32 @@
     {
       "title": "노을이 지는 판타지 하늘 연출",
       "steps": [
-        "Directional Light의 회전 값을 조절하여 태양을 지평선 낮게 배치합니다.",
-        "Sky Atmosphere의 Multi Scattering 페이즈를 높여 붉고 노란 대기 산란을 강조합니다.",
-        "Volumetric Cloud 머티리얼의 노이즈 스케일을 키워 거대하고 웅장한 적운을 만듭니다."
+        "Directional Light를 회전해 태양을 지평선 낮게 배치합니다.",
+        "Sky Atmosphere의 Multi Scattering 값을 높여 붉고 노란 대기 산란을 강조합니다.",
+        "Volumetric Cloud 머티리얼의 노이즈 스케일을 키워 웅장한 적운을 만듭니다."
       ]
     },
     {
       "title": "폭풍우가 치는 어두운 날씨",
       "steps": [
         "Directional Light의 빛 색상을 어두운 회색빛으로 낮추고 강도를 줄입니다.",
-        "Volumetric Cloud 머티리얼의 익스텐션 밀도를 높여 구름을 무겁고 짙게 만듭니다.",
+        "Volumetric Cloud 머티리얼의 익스텐션 밀도를 높여 구름을 짙게 만듭니다.",
         "Exponential Height Fog를 추가해 지상과 구름 사이의 안개감을 연결합니다."
+      ]
+    },
+    {
+      "title": "맑고 높은 고산 지대 하늘",
+      "steps": [
+        "Volumetric Cloud의 Layer Bottom Altitude 값을 높여 구름 위치를 상층부로 올립니다.",
+        "Layer Height를 줄여 얇고 가벼운 권운 형태를 유도합니다.",
+        "Directional Light의 태양 광원 강도를 높여 선명한 낮 대기 조명을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "Directional Light와 Atmosphere Sun Light 연동 누락 → 해결: Directional Light의 Details 패널에서 Atmosphere Sun Light 옵션을 켜세요.",
-    "구름이 너무 투명하거나 보이지 않음 → 해결: Volumetric Cloud 머티리얼 내부의 Extinction Coefficient나 Density 멀티플라이어 값을 높이세요.",
-    "시점 이동 시 구름 경계가 깨지거나 노이즈가 심함 → 해결: 프로젝트 설정에서 Temporal Super Resolution(TSR)이나 Ray Marching 샘플링 품질 설정을 확인하세요."
+    "Directional Light와 Atmosphere Sun Light 연동 누락 → 해결: Directional Light의 Details 패널에서 Atmosphere Sun Light 옵션을 켭니다.",
+    "구름이 너무 투명하거나 보이지 않음 → 해결: Volumetric Cloud 머티리얼 내부의 Extinction Coefficient나 Density 멀티플라이어 값을 높입니다.",
+    "시점 이동 시 구름 경계가 깨지거나 노이즈가 심함 → 해결: 프로젝트 설정에서 Temporal Super Resolution(TSR)이나 Ray Marching 샘플링 품질을 확인합니다."
   ],
   "related": [
     "Sky Atmosphere",
@@ -89,5 +97,7 @@
     "Place Actors",
     "Volumetric Cloud"
   ],
-  "at": "2026-11-06T11:05:58.852008+00:00"
+  "at": "2026-11-06T11:05:58.852008+00:00",
+  "improved_at": "2026-12-09T14:11:26.236675+00:00",
+  "improve_note": "summary를 검색 최적화 기준에 맞추어 90~150자로 보완하고, examples를 3개로 맞추었으며, 불필요한 단축키 표기를 정돈했습니다."
 }
