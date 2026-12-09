@@ -5,19 +5,19 @@
   "group": "노드",
   "name": "File Cache SOP",
   "title": "File Cache — 캐시 저장",
-  "summary": "File Cache SOP는 Houdini에서 무거운 시뮬레이션이나 지오메트리 애니메이션을 디스크에 캐시(Bake)하여 재생 속도를 높이고 파이프라인 협업을 원활하게 만드는 노드입니다.",
+  "summary": "Houdini의 File Cache SOP는 무거운 시뮬레이션과 지오메트리 애니메이션을 디스크에 캐시하여 재생 속도를 높이고 협업을 원활하게 만드는 노드입니다.",
   "when": [
-    "Particle, RBD(강체), FLIP 유체 등 무거운 시뮬레이션 연산 결과를 고정(Cach)할 때",
-    "네트워크가 느려져 Timeline 재생이 끊길 때 실시간 재생 속도를 확보하기 위해",
-    "시뮬레이션 캐시를 Alembic이나 BGEOM 형식으로 디스크에 저장하여 다른 아티스트나 렌더러로 넘길 때"
+    "Particle, RBD, FLIP 유체 같은 무거운 시뮬레이션 연산 결과를 디스크에 고정할 때",
+    "네트워크 연산 부하로 Timeline 재생이 끊길 때 실시간 재생 속도를 확보하기 위해",
+    "시뮬레이션 캐시를 Alembic이나 BGEOM 형식으로 저장하여 다른 아티스트에게 전달할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "'File Cache'를 입력하고 File Cache SOP를 선택하여 생성합니다.",
+    "네트워크 뷰에서 Tab 키를 누릅니다.",
+    "File Cache를 입력하고 File Cache SOP를 선택하여 생성합니다.",
     "File Cache SOP의 입력 포트에 캐시할 지오메트리나 시뮬레이션 노드를 연결합니다.",
-    "파라미터 창(Parameter Pane)의 File 필드에서 저장될 캐시 파일 경로($HIP/geo/$OS/$OS.$F.bgeo.sc 등)를 지정합니다.",
-    "Save to Disk 버튼을 눌러 시뮬레이션을 디스크에 굽습니다.",
-    "뷰포트에서 캐시가 정상적으로 재생되는지 Timeline을 실행하여 확인합니다."
+    "파라미터 창의 File 필드에서 저장 경로와 파일 이름 패턴을 지정합니다.",
+    "Save to Disk 버튼을 눌러 시뮬레이션을 디스크에 저장합니다.",
+    "Timeline을 실행하여 Viewport에서 캐시가 올바르게 재생되는지 확인합니다."
   ],
   "params": [
     {
@@ -48,7 +48,7 @@
         "POP Network 하단에 File Cache SOP를 연결합니다.",
         "File 경로에 $HIP/cache/particles/part.$F.bgeo.sc 를 입력합니다.",
         "Save to Disk를 클릭하여 Particle 모션을 베이크합니다.",
-        "노드 디스플레이 플래그를 File Cache SOP로 옮겨 가볍게 재생합니다."
+        "디스플레이 플래그를 File Cache SOP로 옮겨 가볍게 재생합니다."
       ]
     },
     {
@@ -58,10 +58,18 @@
         "Frame Range를 애니메이션 구간에 맞게 설정합니다.",
         "Save to Disk를 실행하여 충돌 및 낙하 애니메이션을 고정합니다."
       ]
+    },
+    {
+      "title": "Alembic 파일 Export",
+      "steps": [
+        "캐시할 Geometry Nodes 하단에 File Cache SOP를 연결합니다.",
+        "File 파라미터 확장자를 .abc로 설정하여 Alembic 형식으로 지정합니다.",
+        "Save to Disk를 눌러 지오메트리 시퀀스를 디스크에 저장합니다."
+      ]
     }
   ],
   "mistakes": [
-    "경로에 변수($HIP 등)를 사용하지 않아 다른 작업자 PC에서 캐시를 못 찾는 경우 → 경로에 상대 경로 변수($HIP)를 사용하세요.",
+    "경로에 변수를 사용하지 않아 다른 작업자 PC에서 캐시를 못 찾는 경우 → 경로에 상대 경로 변수 $HIP를 사용하세요.",
     "소스 지오메트리가 변경되었는데 Save to Disk를 다시 누르지 않은 경우 → 소스가 수정되면 반드시 Save to Disk를 다시 눌러 캐시를 갱신하세요.",
     "Load from Disk가 꺼져 있어서 시뮬레이션이 매번 다시 계산되는 경우 → 파라미터에서 Load from Disk가 켜져 있는지 확인하세요."
   ],
@@ -97,5 +105,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 문서의 노드 및 파라미터 이름을 정확히 반영하고, 실무에 유용한 오류 해결 팁을 포함하여 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-09T07:38:36.572398+00:00",
+  "improve_note": "한국어 윤문 규칙을 적용하고 검색 결과용 summary 분량을 맞추었으며 예시 3개를 구성함"
 }
