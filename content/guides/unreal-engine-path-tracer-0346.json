@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Path Tracer",
   "title": "Path Tracer — 사실적 렌더",
-  "summary": "Unreal Engine Path Tracer는 물리 기반 광선 추적(Ray Tracing)을 사용하여 실제 카메라로 촬영한 것 같은 극사실적 빛의 반사,굴절,그림자를 구현하는 프로그레시브 렌더러입니다.",
+  "summary": "Unreal Engine Path Tracer는 물리 기반 광선 추적을 사용해 실제 사진 같은 빛의 반사, 굴절, 그림자를 구현하는 프로그레시브 렌더러입니다. 건축 시각화나 제품 디자인에서 고품질 최종 렌더링이 필요할 때 씁니다.",
   "when": [
     "건축 시각화 및 제품 디자인에서 사진 같은 고품질 최종 렌더링이 필요할 때",
-    "유리, 거울, 물 등 복잡한 반사와 굴절(Refraction)을 정확하게 표현해야 할 때",
-    "실시간 Lumen만으로는 표현하기 어려운 미세한 간접 조명과 영역 광원의 그림자를 구현할 때"
+    "유리, 거울, 물 등 복잡한 반사와 굴절을 정확하게 표현해야 할 때",
+    "실시간 Viewport만으로는 표현하기 어려운 미세한 간접 조명과 영역 광원의 그림자를 구현할 때"
   ],
   "steps": [
-    "Viewport 상단의 보기 모드 메뉴(Lit)를 클릭합니다.",
-    "Show Flags 또는 View Mode에서 Path Tracing을 선택하여 활성화합니다.",
+    "Viewport 상단의 뷰 모드 메뉴를 클릭합니다.",
+    "Path Tracing을 선택해 프로그레시브 렌더러를 활성화합니다.",
     "Level Viewport에 Post Process Volume을 배치하거나 기존 볼륨을 선택합니다.",
-    "Details 패널에서 Path Tracer 항목을 찾아 Samples per Pixel과 Max Bounces 값을 조정합니다.",
-    "Movie Render Queue를 열고 렌더 세팅에 Path Tracer를 추가하여 최종 고화질 시퀀스를 출력합니다."
+    "Details 패널에서 Path Tracer 설정을 찾아 Samples per Pixel과 Max Bounces 값을 조정합니다.",
+    "Movie Render Queue를 열고 렌더 세팅에 Path Tracer를 추가해 최종 시퀀스를 출력합니다."
   ],
   "params": [
     {
@@ -38,26 +38,34 @@
   ],
   "examples": [
     {
-      "title": "실내 인테리어 건축 렌더링",
+      "title": "실내 Interior 건축 렌더링",
       "steps": [
-        "Post Process Volume을 인테리어 공간 중앙에 배치합니다.",
-        "Path Tracing 뷰 모드로 전환하여 유리창을 통과하는 자연광과 그림자의 부드러움을 확인합니다.",
-        "Movie Render Queue에서 안티에이징과 샘플 수를 높여 최종 이미지를 렌더링합니다."
+        "Post Process Volume을 공간 중앙에 배치한다.",
+        "Path Tracing 뷰 모드로 전환하여 유리창을 통과하는 자연광을 확인한다.",
+        "Movie Render Queue에서 샘플 수를 높여 최종 이미지를 렌더링한다."
       ]
     },
     {
       "title": "자동차 제품 시각화",
       "steps": [
-        "차량 도장면 머티리얼의 Clear Coat와 메탈릭 반사 값을 점검합니다.",
-        "HDRI 스카이 라이트를 배치하여 차체에 맺히는 주변 반사광을 극대화합니다.",
-        "Path Tracer를 켜고 차 유리와 헤드라이트의 정확한 굴절 효과를 검수합니다."
+        "차량 도장면 머티리얼의 Clear Coat와 메탈릭 반사 값을 점검한다.",
+        "HDRI 스카이 Light를 배치하여 차체에 맺히는 주변 반사광을 극대화한다.",
+        "Path Tracer를 켜고 차 유리와 헤드라이트의 정확한 굴절 효과를 검수한다."
+      ]
+    },
+    {
+      "title": "주얼리 제품 컷 제작",
+      "steps": [
+        "보석 머티리얼의 굴절과 분산 세팅을 세밀하게 조정한다.",
+        "Studio 조명 세팅에서 Area Light의 크기를 조절해 부드러운 그림자를 만든다.",
+        "Path Tracer 설정에서 Max Bounces를 높여 보석 내부의 다중 반사를 선명하게 표현한다."
       ]
     }
   ],
   "mistakes": [
-    "화면이 심하게 지글거리거나 노이즈가 가득함 → Post Process Volume에서 Samples per Pixel 값이 너무 낮기 때문입니다. 값을 높여주세요.",
-    "유리나 거울 내부가 까맣게 나옴 → Max Bounces 값이 너무 낮아 빛의 반사 횟수가 부족한 원인입니다. 반사 횟수를 늘려주세요.",
-    "실시간 뷰포트가 너무 느리거나 멈춤 → Path Tracer는 고성능 GPU 연산이 필요하므로 작업 중에는 실시간(Lit) 모드로 작업하고 최종 확인 시에만 켜야 합니다."
+    "화면이 심하게 지글거리고 노이즈가 가득함 → Post Process Volume에서 Samples per Pixel 값이 낮기 때문이므로 값을 높인다.",
+    "유리나 거울 내부가 까맣게 나옴 → Max Bounces 값이 부족해 빛의 반사 횟수가 모자란 원인이므로 반사 횟수를 늘린다.",
+    "실시간 Viewport가 너무 느리거나 멈춤 → 고성능 GPU 연산이 필요하므로 작업 중에는 일반 모드로 작업하고 최종 확인 시에만 켠다."
   ],
   "related": [
     "Lumen",
@@ -87,5 +95,7 @@
     "View Mode",
     "Path Tracing"
   ],
-  "at": "2026-11-06T12:55:52.907247+00:00"
+  "at": "2026-11-06T12:55:52.907247+00:00",
+  "improved_at": "2026-12-09T19:11:57.052206+00:00",
+  "improve_note": "실행 단계의 메뉴 경로를 최신 언리얼 엔진 UI에 맞춰 간결하게 다듬고, 예시 3개를 채워 넣었습니다."
 }

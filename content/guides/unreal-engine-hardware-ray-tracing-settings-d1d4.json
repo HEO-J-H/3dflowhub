@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Hardware Ray Tracing settings",
   "title": "하드웨어 레이 트레이싱",
-  "summary": "Unreal Engine의 하드웨어 레이 트레이싱(Hardware Ray Tracing) 설정을 통해 물리적으로 정확한 빛의 반사, 그림자, 글로벌 일루미네이션(GI)을 구현하여 시각적 사실감을 극대화합니다.",
+  "summary": "Unreal Engine의 하드웨어 레이 Tracing(Hardware Ray Tracing) 기능으로 물리적으로 정확한 빛의 반사와 그림자를 구현하는 방법을 설명한다. 건축 시각화와 고품질 Cinematic 제작에서 사실감을 높일 때 쓴다.",
   "when": [
-    "건축 시각화나 고품질 시네마틱 영상 제작 시 실사와 같은 빛과 그림자를 표현할 때",
+    "건축 시각화나 고품질 Cinematic 영상 제작 시 실사와 같은 빛과 그림자를 표현할 때",
     "금속 표면이나 거울 등 복잡한 반사 및 굴절 표현이 정밀하게 요구될 때",
     "실시간 게임 플레이에서 Lumen과 Nanite를 활용해 뛰어난 비주얼과 성능의 균형을 맞출 때"
   ],
   "steps": [
-    "Unreal Engine 프로젝트를 열고 상단 메뉴에서 Edit → Project Settings를 엽니다.",
-    "좌측 메뉴에서 Engine → Rendering 섹션을 선택합니다.",
-    "Ray Tracing 카테고리에서 Ray Tracing 옵션을 체크하여 활성화합니다.",
-    "하위 옵션인 Support Hardware Ray Tracing 및 Ray Tracing Shadows 설정을 체크합니다.",
-    "프로젝트를 재시작한 후, 뷰포트에서 Lit 모드와 Lumen 글로벌 일루미네이션이 정상 작동하는지 확인합니다."
+    "Unreal Engine 프로젝트를 열고 Edit 메뉴에서 Project Settings를 선택한다.",
+    "Project Settings 창 좌측에서 Engine의 Rendering 섹션을 연다.",
+    "Rendering 항목 안의 Ray Tracing 카테고리에서 Ray Tracing 옵션을 켠다.",
+    "Support Hardware Ray Tracing 및 Ray Tracing Shadows 설정을 체크한다.",
+    "프로젝트를 재시작한 뒤 Viewport에서 Lit 모드와 Lumen 글로벌 일루미네이션 작동 상태를 확인한다."
   ],
   "params": [
     {
@@ -44,23 +44,32 @@
     {
       "title": "실내 건축 시각화 반사 표현",
       "steps": [
-        "Project Settings에서 Ray Tracing 및 Reflections를 활성화합니다.",
-        "유리창이나 대리석 바닥 머티리얼의 Roughness를 낮추고 Metallic을 조절합니다.",
-        "Viewport에서 실시간으로 맺히는 정교한 반사광을 확인합니다."
+        "Project Settings에서 Ray Tracing과 Reflections를 활성화한다.",
+        "유리창이나 대리석 바닥 머티리얼의 Roughness를 낮추고 Metallic을 조절한다.",
+        "Viewport에서 실시간으로 맺히는 반사광을 확인한다."
       ]
     },
     {
       "title": "야외 자연광 그림자 디테일 강화",
       "steps": [
-        "Directional Light를 배치하고 Cast Ray Tracing Shadows 옵션을 켭니다.",
-        "Shadow Resolution과 Ray Tracing 샘플 값을 조정합니다.",
-        "나뭇잎이나 세밀한 구조물 사이의 부드러운 그림자(Contact Shadows)를 확인합니다."
+        "Directional Light를 배치하고 Cast Ray Tracing Shadows 옵션을 켠다.",
+        "Shadow Resolution과 Ray Tracing 샘플 값을 알맞게 바꾼다.",
+        "나뭇잎이나 세밀한 구조물 사이의 그림자를 확인한다."
+      ]
+    },
+    {
+      "title": "금속 제품 클로즈업 렌더링",
+      "steps": [
+        "Reflections 패널에서 Max Bounces와 Samples 값을 높인다.",
+        "Post Process Volume을 배치해 주변광 차이와 반사 디테일을 정돈한다.",
+        "금속 표면에 맺히는 다중 반사 결과물을 관찰한다."
       ]
     }
   ],
   "mistakes": [
-    "레이 트레이싱을 켰는데 프레임이 극단적으로 떨어짐 → GPU 성능 한계를 고려하여 Reflections 샘플 수나 Max Bounces 값을 낮춥니다.",
-    "거울이나 유리 표면이 까맣게 나옴 → Post Process Volume을 배치하고 Global Illumination 및 Reflection 설정을 확인합니다."
+    "레이 Tracing을 켰는데 프레임이 극단적으로 떨어짐 → GPU 성능 한계를 고려하여 Reflections 샘플 수나 Max Bounces 값을 낮춘다.",
+    "거울이나 유리 표면이 까맣게 나옴 → Post Process Volume을 배치하고 Global Illumination 및 Reflection 설정을 확인한다.",
+    "그림자가 계단 현상처럼 깨져 보임 → Ray Tracing Shadows 샘플 수를 늘리거나 Light Source의 Source Radius를 조절한다."
   ],
   "related": [
     "Lumen",
@@ -91,5 +100,7 @@
     "Rendering",
     "Ray Tracing"
   ],
-  "at": "2026-11-06T13:05:40.170154+00:00"
+  "at": "2026-11-06T13:05:40.170154+00:00",
+  "improved_at": "2026-12-09T19:12:11.897406+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps와 mistakes를 자연스러운 한국어 문단과 구체적인 해결 방식으로 다듬었으며, examples를 정확히 3개로 구성함."
 }
