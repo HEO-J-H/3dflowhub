@@ -5,19 +5,18 @@
   "group": "노드",
   "name": "Heightfield Erode",
   "title": "Heightfield Erode — 침식",
-  "summary": "HeightField Erode SOP는 비, 바람, 중력 등의 자연 현상을 시뮬레이션하여 지형 표면을 깎고 퇴적시켜 실제 산맥과 계곡 같은 사실적인 침식 결과를 만드는 노드입니다.",
+  "summary": "HeightField Erode 노드로 지형에 비와 바람, 중력 같은 자연 현상을 시뮬레이션해 산맥과 계곡 같은 사실적인 침식 지형을 만들 때 사용합니다.",
   "when": [
-    "급경사면에 자연스러운 물길이나 계곡(Gullying)을 표현하고 싶을 때",
-    "봉우리와 능선에 비바람에 깎인 듯한 거친 디테일을 추가할 때",
+    "급경사면에 자연스러운 물길과 계곡을 표현하고 싶을 때",
+    "봉우리와 능선에 비바람에 깎인 거친 디테일을 추가할 때",
     "침식된 토사가 골짜기와 평지에 자연스럽게 쌓이게 만들 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "heightfield erode를 입력하고 HeightField Erode 노드를 선택해 생성합니다.",
-    "이전 단계의 HeightField 노드 출력과 HeightField Erode 노드의 첫 번째 입력(Heightfield)을 연결합니다.",
-    "파라미터 창에서 Simulation 탭을 확인합니다.",
-    "Rainfall과 Thermal 침식 관련 값을 조절한 후 시뮬레이션을 실행합니다.",
-    "뷰포트에서 지형의 흙이 깎이고 계곡이 파이는 모습을 확인합니다."
+    "네트워크 뷰에서 Tab 키를 누릅니다.",
+    "heightfield erode를 입력하고 HeightField Erode 노드를 선택합니다.",
+    "이전 HeightField 노드의 출력을 HeightField Erode 노드의 첫 번째 입력에 연결합니다.",
+    "파라미터 창의 Simulation 탭에서 Rainfall과 Thermal 값을 조절합니다.",
+    "Viewport에서 지형이 깎이고 계곡이 파이는 과정을 확인합니다."
   ],
   "params": [
     {
@@ -59,13 +58,21 @@
       "steps": [
         "HeightField Noise로 거친 산맥을 준비합니다.",
         "Thermal Weathering 값을 높여 가파른 능선이 무너져 내리게 합니다.",
-        "Iterations를 낮게 유지하여 부드러운 토사 산이 아닌 바위산 느낌을 냅니다."
+        "Iterations를 낮게 유지하여 바위산 느낌을 냅니다."
+      ]
+    },
+    {
+      "title": "퇴적물 쌓기",
+      "steps": [
+        "HeightField Erode 노드 파라미터에서 Sediment 관련 값을 조정합니다.",
+        "계곡 하부와 평지에 토사가 쌓이는 형태를 관찰합니다."
       ]
     }
   ],
   "mistakes": [
-    "시뮬레이션 시간이 너무 오래 걸립니다 → Iterations 값을 낮추거나 Grid Resolution를 줄여서 테스트합니다.",
-    "계곡이 파이지 않고 지형이 평평해집니다 → Rainfall이나 Hardness 값이 잘못 설정되었는지 확인하고 지형의 높이 스케일을 높입니다."
+    "시뮬레이션 시간이 너무 오래 걸립니다 → Iterations 값을 낮추거나 Grid Resolution을 줄입니다.",
+    "계곡이 파이지 않고 지형이 평평해집니다 → Rainfall이나 Hardness 값을 확인하고 지형의 높이 스케일을 높입니다.",
+    "침식 결과가 튀거나 깨집니다 → Sub-steps나 timestep 설정을 조정합니다."
   ],
   "related": [
     "HeightField",
@@ -92,5 +99,7 @@
     "Network View",
     "HeightField Erode"
   ],
-  "at": "2026-11-06T11:35:04.535049+00:00"
+  "at": "2026-11-06T11:35:04.535049+00:00",
+  "improved_at": "2026-12-09T15:56:34.915997+00:00",
+  "improve_note": "summary 글자 수 범위 충족, steps 단계 정비, examples 3개로 확장, mistakes 3개로 보완"
 }

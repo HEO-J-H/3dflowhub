@@ -1,0 +1,100 @@
+{
+  "id": "blender-instance-on-points-5df5",
+  "guide_id": "blender-instance-on-points-5df5",
+  "tool": "Blender",
+  "name": "Instance on Points",
+  "title": "Instance on Points — 점마다 복제",
+  "overview": "Blender Geometry Nodes의 Instance on Points 노드는 입력된 포인트 데이터의 위치마다 3D 지오메트리를 가볍게 복제하는 핵심 노드입니다. 실제 메시 데이터를 직접 복사하는 것이 아니라 메모리 부하가 적은 Instance 방식으로 처리하므로 대규모 숲이나 군집 오브젝트를 효율적으로 제작합니다.",
+  "access": "Geometry Nodes 에디터(Shift+F3 또는 레이아웃 탭 전환)에서 Shift+A 키를 누른 뒤 검색창에 Instance on Points를 입력하여 생성합니다.",
+  "options": [
+    {
+      "name": "Points",
+      "value": "Geometry",
+      "effect": "Instance가 생성될 기준이 되는 포인트(Point) 데이터 입력 슬롯입니다.",
+      "tip": "Distribute Points on Faces 노드를 연결하여 지형 표면에 무작위 포인트를 생성합니다."
+    },
+    {
+      "name": "Instance",
+      "value": "Geometry",
+      "effect": "포인트마다 복제하여 배치할 원본 3D 오브젝트나 지오메트리 데이터입니다.",
+      "tip": "Object Info 노드를 활용해 씬 내의 다른 메시를 Instance 원본으로 불러올 수 있습니다."
+    },
+    {
+      "name": "Selection",
+      "value": "Boolean",
+      "effect": "특정 포인트에만 Instance를 생성하도록 불리언 조건으로 필터링합니다.",
+      "tip": "Noise Texture를 연결하면 특정 구역에만 Instance가 생성되도록 마스킹할 수 있습니다."
+    },
+    {
+      "name": "Rotation",
+      "value": "Vector",
+      "effect": "복제된 Instance의 회전 값을 제어합니다.",
+      "tip": "Align Euler to Vector 노드를 연결해 지형의 노멀(Normal) 방향에 맞춰 나무를 수직으로 세웁니다."
+    },
+    {
+      "name": "Scale",
+      "value": "Vector",
+      "effect": "복제된 Instance의 크기를 X, Y, Z 축별로 조절합니다.",
+      "tip": "Random Value 노드를 연결하면 크기가 불규칙한 자연스러운 풀밭을 만들 수 있습니다."
+    },
+    {
+      "name": "Pick Instance",
+      "value": "Checkbox",
+      "effect": "컬렉션 내 여러 오브젝트를 포인트마다 무작위로 선택하여 인스턴스화합니다.",
+      "tip": "다양한 종류의 바위나 나무를 섞어 배치할 때 필수적으로 켭니다."
+    }
+  ],
+  "modes": [],
+  "recipes": [
+    {
+      "title": "대규모 지형에 나무 숲 배치하기",
+      "steps": [
+        "지형(Terrain) 오브젝트를 선택하고 Modifier Properties 패널에서 Geometry Nodes Modifier를 추가합니다.",
+        "Shift+A를 눌러 Distribute Points on Faces 노드를 생성하고 Mesh 입력 사이에 배치합니다.",
+        "Instance on Points 노드를 추가하고 Points 입력에 Distribute 노드의 Points를 연결합니다.",
+        "Shift+A로 Object Info 노드를 꺼내고 숲에 쓸 나무 모델을 지정한 뒤 Instance on Points의 Instance에 연결합니다."
+      ]
+    },
+    {
+      "title": "Random Value를 이용한 자연스러운 크기 변형",
+      "steps": [
+        "Shift+A를 눌러 Random Value 노드를 생성하고 Vector 또는 Float 타입으로 설정합니다.",
+        "Random Value의 Value 출력을 Instance on Points 노드의 Scale 입력에 연결합니다.",
+        "Min과 Max 값을 조절하여 복제된 오브젝트의 최소 및 최대 크기 범위를 설정합니다.",
+        "Viewport에서 오브젝트 크기가 무작위로 섞이는지 확인합니다."
+      ]
+    },
+    {
+      "title": "Pick Instance로 여러 종류의 풀 심기",
+      "steps": [
+        "풀 종류별 에셋들을 하나의 Collection으로 묶습니다.",
+        "Geometry Nodes 네트워크에 Collection Info 노드를 추가하고 해당 컬렉션을 지정합니다.",
+        "Instance on Points 노드에서 Pick Instance 옵션을 체크합니다.",
+        "Collection Info의 Instance 출력을 Instance on Points의 Instance 입력에 연결합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "실제 메시 복사(Realize Instances) 노드를 불필요하게 연결하면 메모리 소모가 급증하므로 렌더링 직전까지 Instance 상태를 유지합니다.",
+    "Distribute Points on Faces 노드의 Density 값이 너무 높으면 Viewport가 느려지므로 작업 중에는 값을 낮게 유지합니다.",
+    "카메라 시야각 외부에 있는 Instance를 컬링(Culling) 처리하면 대규모 씬의 성능을 크게 높일 수 있습니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "인스턴스된 오브젝트가 Viewport에 보이지 않아요.",
+      "fix": "Instance on Points 노드의 Instance 입력에 유효한 지오메트리나 Object Info 노드가 연결되어 있는지, 원본 오브젝트가 비활성화 상태는 아닌지 확인합니다."
+    },
+    {
+      "symptom": "나무가 지형 표면을 뚫고 엉뚱한 방향으로 누워 있어요.",
+      "fix": "Distribute Points on Faces의 Normal 출력을 Align Euler to Vector 노드를 거쳐 Instance on Points의 Rotation에 연결합니다."
+    },
+    {
+      "symptom": "Instance 오브젝트의 피벗(Pivot) 위치가 어긋나서 공중에 떠 있어요.",
+      "fix": "원본 3D 오브젝트의 Origin(중심점)이 오브젝트의 바닥 중앙에 위치하도록 에디트 모드에서 정렬 후 Apply 합니다."
+    }
+  ],
+  "versions": "Blender 3.0 이상에서 Geometry Nodes 정식 도입 이후 현재까지 표준으로 사용되는 인스턴싱 방식입니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Instance%20on%20Points",
+  "grounded": true,
+  "at": "2026-12-09T15:55:07+00:00"
+}
