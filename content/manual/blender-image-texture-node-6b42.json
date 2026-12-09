@@ -1,0 +1,113 @@
+{
+  "id": "blender-image-texture-node-6b42",
+  "guide_id": "blender-image-texture-node-6b42",
+  "tool": "Blender",
+  "name": "Image Texture node",
+  "title": "Image Texture — 이미지 텍스처 연결",
+  "overview": "Blender의 Image Texture 노드는 외부 이미지 파일을 쉐이더 Graph로 불러와 모델 표면의 컬러, 거칠기, 노멀 등의 세부 속성을 결정할 때 사용합니다. 2D 픽셀 데이터를 3D 공간의 UV 좌표계와 매핑하여 렌더링 엔진이 인식할 수 있는 텍스처 신호로 변환합니다.",
+  "access": "Shader Editor 창을 연 뒤 Shift+A 키를 누르고, 검색창에 Image Texture를 입력하거나 Texture 메뉴에서 선택합니다.",
+  "options": [
+    {
+      "name": "Color Space",
+      "value": "sRGB / Non-Color",
+      "effect": "이미지 데이터의 색상 공간을 정의합니다.",
+      "tip": "컬러 맵에는 sRGB를, Normal이나 Roughness 같은 수치 데이터에는 Non-Color를 선택해야 색상 왜곡이 없습니다."
+    },
+    {
+      "name": "Interpolation",
+      "value": "Linear / Closest / Cubic / Smart",
+      "effect": "픽셀이 확대되거나 축소될 때 보간하는 방식을 결정합니다.",
+      "tip": "픽셀 아트나 도트 그래픽은 Closest를 선택해야 선명하며, 일반적인 사진 텍스처는 Linear나 Cubic을 사용합니다."
+    },
+    {
+      "name": "Projection",
+      "value": "Flat / Box / Sphere / Tube",
+      "effect": "UV 좌표가 없을 때 이미지를 투영하는 방식을 바꿉니다.",
+      "tip": "UV를 펴지 않은 단순한 배경 오브젝트에 Box 투영을 쓰면 이음새를 줄일 수 있습니다."
+    },
+    {
+      "name": "Extension",
+      "value": "Repeat / Extend / Clip",
+      "effect": "텍스처 영역 밖의 공간을 어떻게 처리할지 정합니다.",
+      "tip": "타일링 텍스처는 Repeat를 사용하고, 데칼이나 로고처럼 반복되지 않아야 하는 이미지는 Clip을 씁니다."
+    },
+    {
+      "name": "Source",
+      "value": "Single Image / Sequence / Movie",
+      "effect": "불러온 미디어의 소스 형식을 지정합니다.",
+      "tip": "영상 파일이나 연속된 이미지 시퀀스를 애니메이션 텍스처로 재생할 때 사용합니다."
+    },
+    {
+      "name": "Alpha",
+      "value": "Straight / Preapplied",
+      "effect": "이미지의 투명도 알파 채널 계산 방식을 조정합니다.",
+      "tip": "나뭇잎이나 유리 등의 투명 Mask가 어둡거나 깨져 보일 때 이 설정을 변경합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Single Image",
+      "desc": "단일 이미지 파일을 불러와 고정된 텍스처로 출력합니다."
+    },
+    {
+      "name": "Image Sequence",
+      "desc": "연속된 프레임 번호를 가진 이미지 여러 장을 프레임별로 재생합니다."
+    },
+    {
+      "name": "Movie",
+      "desc": "동영상 파일을 불러와 텍스처 애니메이션으로 활용합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "PBR 금속 재질 기본 연결",
+      "steps": [
+        "Shader Editor에서 Principled BSDF 쉐이더를 준비합니다.",
+        "Shift+A 키를 눌러 Image Texture 노드를 3개 추가합니다.",
+        "각각의 노드에 Albedo, Roughness, Normal 이미지 파일을 불러옵니다.",
+        "Color Space를 Normal 맵은 Non-Color로 설정합니다.",
+        "Normal 맵과 Shader 사이에 Normal Map 노드를 추가하여 연결합니다."
+      ]
+    },
+    {
+      "title": "투명도가 있는 나뭇잎 머티리얼",
+      "steps": [
+        "Image Texture 노드에 투명 채널이 포함된 나뭇잎 이미지를 불러옵니다.",
+        "Image Texture 노드의 Color 출력을 Principled BSDF의 Base Color에 연결합니다.",
+        "Image Texture 노드의 Alpha 출력을 Principled BSDF의 Alpha 입력에 연결합니다.",
+        "Material 속성에서 Blend Mode를 Alpha Blend 또는 Alpha Clip으로 변경합니다."
+      ]
+    },
+    {
+      "title": "타일링 바닥 텍스처 배치",
+      "steps": [
+        "Shader Editor에서 Shift+A 키를 눌러 Texture Coordinate 노드와 Mapping 노드를 추가합니다.",
+        "Texture Coordinate의 UV 출력을 Mapping 노드의 Vector에 연결합니다.",
+        "Mapping 노드의 Vector 출력을 Image Texture 노드의 Vector에 연결합니다.",
+        "Mapping 노드의 Scale 값을 조절하여 바닥 텍스처의 반복 횟수를 늘립니다."
+      ]
+    }
+  ],
+  "performance": [
+    "{'name': '고해상도 텍스처 메모리 관리', 'desc': '4K나 8K 이상의 이미지를 다수 사용하면 GPU VRAM이 부족해질 수 있으므로, 실시간 작업 시 2K 이하로 낮추거나 압축 포맷(EXR, TIFF 등)을 최적화합니다.'}",
+    "{'name': '텍스처 캐싱', 'desc': '애니메이션 시퀀스를 사용할 때는 RAM 캐시를 소모하므로 성능 저하가 발생할 수 있습니다.'}"
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "이미지를 불러왔는데 뷰포트나 렌더에서 오브젝트가 분홍색으로 표시됩니다.",
+      "fix": "파일 경로가 변경되었거나 삭제된 경우입니다. Image Texture 노드의 재배치(Reload) 단추를 눌러 올바른 경로의 파일을 다시 지정합니다."
+    },
+    {
+      "symptom": "Normal 맵이나 Roughness 맵을 연결했는데 표면이 이상하게 깨지거나 번들거립니다.",
+      "fix": "Color Space가 sRGB로 설정되어 발생한 문제이므로, 해당 노드의 Color Space를 Non-Color로 변경합니다."
+    },
+    {
+      "symptom": "텍스처가 오브젝트에 늘어나거나 찌그러져서 나타납니다.",
+      "fix": "오브젝트에 UV 맵이 올바르게 펴지지 않았거나 Texture Coordinate 노드가 연결되지 않은 상태입니다. UV Unwrapping을 다시 수행하거나 UV를 확인합니다."
+    }
+  ],
+  "versions": "Blender 4.0 이후 Principled BSDF 쉐이더의 소켓 구조가 개편되었으나 Image Texture 노드 자체의 속성과 연결 방식은 동일하게 유지되고 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Image%20Texture%20node",
+  "grounded": true,
+  "at": "2026-12-09T11:48:50+00:00"
+}
