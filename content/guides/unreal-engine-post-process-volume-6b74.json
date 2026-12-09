@@ -5,19 +5,18 @@
   "group": "렌더링",
   "name": "Post Process Volume",
   "title": "Post Process Volume — 화면 효과",
-  "summary": "Unreal Engine Post Process Volume은 씬 전체 또는 특정 구역에 색감, 노출, 블룸, 안개 등의 시각적 후가공 효과를 적용하는 볼륨 컴포넌트입니다. 카메라 렌즈 효과와 컬러 그레이딩을 실시간으로 제어합니다.",
+  "summary": "Unreal Engine Post Process Volume은 씬 전체 또는 특정 구역에 색감, 노출, 블룸, 안개 등의 시각적 후가공 효과를 적용하는 볼륨 컴포넌트입니다. 카메라 렌즈 효과와 컬러 그레이딩을 제어할 때 쓴다.",
   "when": [
-    "시네마틱한 분위기를 위해 영화 같은 색감(Color Grading)과 콘트라스트를 줄 때",
-    "빛이 번지는 효과(Bloom)나 카메라 렌즈의 피사계 심도(Depth of Field)를 조절할 때",
-    "게임이나 레벨의 특정 구역에 진입할 때만 다른 시각적 분위기를 연출하고 싶을 때"
+    "영화 같은 색감과 콘트라스트를 줄 때",
+    "빛 번짐이나 카메라 렌즈의 피사계 심도를 조절할 때",
+    "레벨의 특정 구역에 진입할 때 다른 시각적 분위기를 연출하고 싶을 때"
   ],
   "steps": [
-    "메인 툴바의 Quick Add (+) 버튼 또는 Modes 패널에서 Visual Effects 카테고리를 엽니다.",
-    "Post Process Volume을 뷰포트로 드래그하여 원하는 위치에 배치합니다.",
-    "Details 패널에서 Post Process Volume Settings 항목을 찾습니다.",
-    "Unbound 옵션을 체크하여 씬 전체에 효과가 적용되도록 설정합니다.",
-    "Lens 또는 Color Grading 세부 항목에서 원하는 파라미터 값을 조정합니다.",
-    "뷰포트에서 실시간으로 변화하는 렌더링 결과와 후가공 효과를 확인합니다."
+    "메인 툴바의 Quick Add (+) 버튼 또는 Modes 패널에서 Visual Effects를 연다.",
+    "Post Process Volume을 드래그하여 Viewport에 배치한다.",
+    "Details 패널에서 Post Process Volume Settings를 찾는다.",
+    "Unbound를 체크하여 씬 전체에 효과가 적용되도록 한다.",
+    "Lens 또는 Color Grading 항목에서 원하는 파라미터 값을 조정한다."
   ],
   "params": [
     {
@@ -47,25 +46,34 @@
   ],
   "examples": [
     {
-      "title": "영화 같은 시네마틱 톤앤매너 적용하기",
+      "title": "영화 같은 Cinematic 톤앤매너 적용하기",
       "steps": [
-        "Post Process Volume을 생성하고 Unbound를 체크합니다.",
-        "Color Grading 탭의 Misc 항목에서 Saturation을 낮춰 채도를 조절합니다.",
-        "Gamma 또는 Lift/Gain/Offset을 조정하여 어두운 곳은 푸르게, 밝은 곳은 따뜻하게 연출합니다."
+        "Post Process Volume을 생성하고 Unbound를 체크한다.",
+        "Color Grading 탭에서 Saturation을 낮춰 채도를 조절한다.",
+        "Lift, Gamma, Gain을 조정하여 어두운 곳과 밝은 곳의 톤을 맞춘다."
       ]
     },
     {
-      "title": "실내 진입 시 밝기 급변(Eye Adaptation) 방지하기",
+      "title": "실내 진입 시 밝기 급변 방지하기",
       "steps": [
-        "Post Process Volume을 실내 공간에 배치합니다.",
-        "Lens 탭의 Exposure 항목을 찾습니다.",
-        "Auto Exposure의 Min Brightness와 Max Brightness 값을 동일하게 설정하여 급격한 밝기 변화를 막습니다."
+        "Post Process Volume을 실내 공간에 배치한다.",
+        "Lens 탭의 Exposure 항목을 연다.",
+        "Auto Exposure의 Min Brightness와 Max Brightness 값을 동일하게 설정한다."
+      ]
+    },
+    {
+      "title": "특정 구역에만 안개와 비현실적 색감 주기",
+      "steps": [
+        "Post Process Volume의 Unbound를 끄고 볼륨 크기를 조절한다.",
+        "레벨의 특정 구역 내부에 볼륨이 오도록 배치한다.",
+        "Scene Color나 Film 탭에서 구역 내부 전용 색감을 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "Unbound를 켜지 않아 볼륨 박스 바깥으로 나가면 효과가 사라짐 → Details 패널에서 Unbound 옵션을 체크합니다.",
-    "효과가 적용되지 않음 → Post Process Volume의 Priority 값이 낮거나 다른 볼륨과 충돌하는지 확인하고 우선순위를 높입니다."
+    "Unbound를 켜지 않아 볼륨 박스 바깥으로 나가면 효과가 사라진다 → Details 패널에서 Unbound를 체크한다.",
+    "효과가 적용되지 않는다 → Post Process Volume의 Priority 값을 높여 다른 볼륨과의 충돌을 해결한다.",
+    "실내에서 카메라 밝기가 갑자기 변한다 → Exposure 설정에서 Min Brightness와 Max Brightness 값을 동일하게 맞춘다."
   ],
   "related": [
     "Lumen",
@@ -94,5 +102,7 @@
     "Visual Effects",
     "Post Process Volume"
   ],
-  "at": "2026-11-06T12:11:09.914670+00:00"
+  "at": "2026-11-06T12:11:09.914670+00:00",
+  "improved_at": "2026-12-09T17:32:30.945083+00:00",
+  "improve_note": "요약문 글자 수를 90~150자로 맞추고, 단계 수를 5단계로 조정하며, 실습 예시 3개를 구성했습니다."
 }

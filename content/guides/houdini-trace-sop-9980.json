@@ -5,19 +5,19 @@
   "group": "노드",
   "name": "Trace SOP",
   "title": "Trace — 이미지 윤곽 따기",
-  "summary": "Houdini의 Trace SOP는 흑백 이미지를 기반으로 2D 벡터 곡선(Polygon Curve)을 자동 생성해 주는 노드입니다. 로고나 손글씨, 실루엣 그래픽을 3D 모델링의 기초 형태로 변환할 때 사용합니다.",
+  "summary": "Houdini의 Trace SOP는 흑백 이미지를 바탕으로 2D 벡터 곡선을 자동 생성하는 노드다. 로고나 손글씨, 실루엣 그래픽을 3D 모델링의 기초 형태로 바꿀 때 쓴다.",
   "when": [
-    "2D 브랜드 로고나 일러스트를 3D 입체 모델로 변환할 때",
-    "이미지 텍스처에서 특정 형태의 윤곽선을 추출해 절차적 구조물로 만들 때",
-    "손글씨나 드로잉 소스를 Houdini 안에서 커브 지오메트리로 활용할 때"
+    "2D 브랜드 로고나 일러스트를 3D 입체 모델로 바꿀 때",
+    "이미지 텍스처에서 윤곽선을 뽑아 절차적 구조물로 만들 때",
+    "손글씨나 드로잉 소스를 Houdini 커브 지오메트리로 쓸 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "trace 를 입력하고 엔터를 쳐서 Trace SOP 노드를 생성합니다.",
-    "Trace 노드를 선택하고 파라미터 패널(Parameter Pane)을 엽니다.",
-    "File 파라미터 옆의 폴더 아이콘을 클릭해 불러올 흑백 이미지(.png, .jpg 등)를 선택합니다.",
-    "Threshold 값을 조절하여 이미지의 밝기 기준선을 맞춥니다.",
-    "뷰포트에서 커브가 올바르게 추출되었는지 확인한 뒤 Extrude SOP 등을 연결해 입체화합니다."
+    "Network View에서 Tab 키를 누른다.",
+    "trace를 입력하고 엔터를 눌러 Trace SOP 노드를 만든다.",
+    "Trace 노드를 선택하고 Parameter Pane을 연다.",
+    "File 파라미터의 폴더 아이콘을 눌러 흑백 이미지 파일을 고른다.",
+    "Threshold 값을 조절해 이미지 밝기 기준선을 맞춘다.",
+    "Viewport에서 커브가 잘 나왔는지 확인하고 Extrude SOP를 연결한다."
   ],
   "params": [
     {
@@ -43,24 +43,33 @@
   ],
   "examples": [
     {
-      "title": "2D 로고를 3D 입체간판으로 만들기",
+      "title": "2D 로고를 3D 입체 간판으로 만들기",
       "steps": [
-        "Trace SOP로 고대비 로고 이미지를 불러옵니다.",
-        "Extrude SOP를 연결해 두께를 부여합니다.",
-        "PolyExtrude SOP로 전면 베벨(Bevel)을 추가합니다."
+        "Trace SOP로 고대비 로고 이미지를 불러온다.",
+        "Extrude SOP를 연결해 두께를 준다.",
+        "PolyExtrude SOP로 전면 베벨을 더한다."
       ]
     },
     {
-      "title": "이미지 기반 Motion Graphics 커브 생성",
+      "title": "이미지 기반 모션 Graphics 커브 만들기",
       "steps": [
-        "Trace SOP로 추출한 곡선에 Resample SOP를 적용해 포인트를 고르게 재배치합니다.",
-        "Copy to Points SOP로 Particle이나 도형을 커브 위에 배치합니다."
+        "Trace SOP로 추출한 곡선에 Resample SOP를 적용해 포인트를 고르게 재배치한다.",
+        "Copy to Points SOP로 Particle이나 도형을 커브 위에 배치한다."
+      ]
+    },
+    {
+      "title": "손글씨 일러스트를 지오메트리로 변환하기",
+      "steps": [
+        "스캔한 손글씨 이미지를 흑백으로 단순화해 불러온다.",
+        "Trace SOP의 Threshold 값을 조절해 선 끊김을 정리한다.",
+        "Carve SOP나 Resample SOP로 커브 길이를 다듬는다."
       ]
     }
   ],
   "mistakes": [
-    "컬러나 회색조가 많은 이미지를 사용함 → Photoshop 등에서 대비가 강한 흑백(Black & White) 이미지로 변환 후 불러옵니다.",
-    "Trace 결과가 너무 꺾이거나 지저분함 → Resample SOP나 Tolerance 옵션을 조절하여 불필요한 포인트를 정리합니다."
+    "컬러나 회색조가 많은 이미지를 그대로 사용함 → 이미지 편집 프로그램에서 대비가 강한 흑백 이미지로 바꿔서 불러온다.",
+    "Trace 결과가 너무 꺾이거나 지저분함 → Resample SOP를 연결하거나 Tolerance 값을 조절해 불필요한 포인트를 정리한다.",
+    "커브가 비어 있거나 선이 다 깨져서 나옴 → Threshold 값이 너무 높거나 낮기 때문이므로 수치를 다시 맞춘다."
   ],
   "related": [
     "Extrude SOP",
@@ -87,5 +96,7 @@
     "Network View",
     "Trace SOP"
   ],
-  "at": "2026-11-06T12:25:42.498604+00:00"
+  "at": "2026-11-06T12:25:42.498604+00:00",
+  "improved_at": "2026-12-09T17:32:33.619878+00:00",
+  "improve_note": "단계 구성을 간결하게 다듬고, 예시를 3개로 늘렸으며, 자주 하는 실수 항목을 보완함."
 }
