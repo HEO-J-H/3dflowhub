@@ -1,0 +1,84 @@
+{
+  "id": "gpu-skinned-mesh-collision-setup",
+  "title": "GPU 스킨 메시 충돌 및 인터랙션 설정",
+  "task": "GPU-accelerated skinned mesh collision and interactive character physics setup",
+  "summary": "캐릭터 메쉬의 충돌 영역과 실시간 물리 반응을 설정하는 작업입니다. 각 툴마다 내장된 물리 엔진과 컴포넌트 구조의 차이로 인해 연산 방식과 세팅 절차가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Physics 탭 → Cloth 및 Collision",
+      "how": "스킨드 메쉬에 Cloth 모디파이어를 적용하고 내부 콜리전 오브젝트와 충돌하도록 설정합니다.",
+      "strength": "추가 라이선스 없이 빠른 테스트 가능",
+      "limit": "대규모 복잡한 충돌 시 성능 저하"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Modify 탭 → Cloth 및 Flex",
+      "how": "스킨 부착된 오브젝트에 Cloth 모디파이어를 넣고 Object Collision 속성에서 충돌체를 지정합니다.",
+      "strength": "익숙한 모디파이어 스택 구조",
+      "limit": "실시간 게임 엔진 연동 전 베이킹 필요"
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴세트 → nCloth → Create nCloth",
+      "how": "스킨드 메쉬를 nCloth로 변환하고 캐릭터 체형 콜라이더와 nCollider 상호작용을 연결합니다.",
+      "strength": "정밀한 다단 충돌 제어",
+      "limit": "세팅 항목이 많아 초기 학습 곡선 가파름"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Vellum Network → vellumconstraints 노드",
+      "how": "Vellum 소스 노드와 패브릭 제약 조건을 연결하고 콜라이더 지오메트리를 입력해 시뮬레이션을 수행합니다.",
+      "strength": "노드 기반의 압도적인 물리 연산 제어",
+      "limit": "실시간 게임 적용 시 USD/ABC 캐시 변환 필수"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Physics Asset Editor 및 Chaos Cloth",
+      "how": "스켈레탈 메쉬에 피직스 애셋을 생성하여 캡슐 콜리전을 배치하고 클로스 데이터로 시뮬레이션을 구동합니다.",
+      "strength": "게임 내 실시간 하드웨어 가속 구동",
+      "limit": "엔진 내부 파라미터 튜닝이 까다로움"
+    },
+    {
+      "tool": "Unity",
+      "where": "Skinned Mesh Renderer 및 Cloth 컴포넌트",
+      "how": "스킨드 메쉬 오브젝트에 Cloth 컴포넌트를 추가하고 인스펙터에서 콜라이더 배열과 피벗 설정을 지정합니다.",
+      "strength": "컴포넌트 방식의 직관적인 제어",
+      "limit": "복잡한 충돌에서 뚫림 현상 발생 가능"
+    }
+  ],
+  "pick": [
+    {
+      "case": "빠른 프로토타이핑과 가벼운 의상 시뮬레이션",
+      "tool": "Blender",
+      "why": "별도의 복잡한 노드 구성 없이 Properties 탭에서 바로 적용해 결과를 확인할 수 있습니다."
+    },
+    {
+      "case": "VFX 영화 수준의 정밀한 천 충돌 및 주름 표현",
+      "tool": "Houdini",
+      "why": "Vellum 솔버를 통해 수많은 폴리곤과 복잡한 충돌 상황을 정확하게 계산할 수 있습니다."
+    },
+    {
+      "case": "게임 엔진 내에서 캐릭터 장비와 의상의 실시간 반응 구현",
+      "tool": "Unreal Engine",
+      "why": "Chaos Cloth와 피직스 애셋을 활용해 게임플레이 환경에서 최적화된 성능으로 작동합니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 이동 시 Y-Up과 Z-Up 축 방향 차이를 확인하여 임포트/엑스포트 시 회전 값을 맞춥니다.",
+    "단위 스케일이 일치하지 않으면 물리 연산의 중력과 거리 감각이 달라지므로 미터(Meter) 기준으로 통일합니다.",
+    "FBX 또는 USD 포맷으로 내보낼 때 스킨 웨이트와 뼈대 구조가 유실되지 않았는지 확인합니다.",
+    "메쉬 이름과 뼈대 계층 구조를 유지해야 엔진 내에서 콜리전 매핑이 틀어지지 않습니다."
+  ],
+  "apply": [
+    "DCC에서 제작한 의상 캐시를 USD 포맷으로 변환해 파이프라인 전반에 공유합니다.",
+    "언리얼 엔진의 Chaos Cloth 에디터에서 마스크 텍스처를 활용해 의상 부위별 고정 영역을 세밀하게 나눕니다.",
+    "후디니에서 시뮬레이션한 결과물을 베이킹하여 게임 엔진용 경량 애니메이션 에셋으로 활용합니다."
+  ],
+  "pitfalls": [
+    "콜리전 뚫림 현상 → 서브스텝(Substeps) 수치를 높여 충돌 감지 정밀도를 올립니다.",
+    "천이 과도하게 찢어지거나 늘어남 → 스트레치 저항(Stretch Resistance) 값을 조정합니다.",
+    "스케일 불일치로 인한 물리 오작동 → DCC에서 Apply Scale을 실행해 크기를 1.0으로 맞춘 뒤 내보냅니다."
+  ],
+  "at": "2026-12-09T16:20:18+00:00"
+}
