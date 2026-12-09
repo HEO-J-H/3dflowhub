@@ -5,18 +5,17 @@
   "group": "노드",
   "name": "Pack SOP and packed primitives",
   "title": "Pack — 가볍게 묶기",
-  "summary": "Houdini의 Pack SOP는 수많은 지오메트리 조각을 하나의 가벼운 Packed Primitive로 묶어 메모리를 절약하고 시뮬레이션 속도를 획기적으로 높여주는 핵심 노드입니다.",
+  "summary": "Houdini Pack SOP는 수많은 지오메트리 조각을 하나의 가벼운 Packed Primitive로 묶어 메모리를 아끼고 Viewport와 시뮬레이션 속도를 높일 때 씁니다.",
   "when": [
-    "수천 개의 파편(Debris)이나 돌멩이 등 무거운 에셋을 시뮬레이션할 때",
-    "숲이나 건물 군락 등 동일한 3D 오브젝트를 대량으로 복제(Instancing)할 때",
-    "Houdini 씬의 메모리 사용량을 줄이고 뷰포트 속도를 최적화하고 싶을 때"
+    "수천 개의 파편이나 돌멩이 등 무거운 에셋을 시뮬레이션할 때",
+    "숲이나 건물 군락 등 동일한 오브젝트를 대량으로 배치할 때",
+    "씬의 메모리 사용량을 줄이고 Viewport 성능을 최적화할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "pack 을 입력하고 엔터를 쳐서 Pack SOP 노드를 생성합니다.",
-    "포장할 Geometry Nodes를 Pack SOP의 첫 번째 입력 단자에 연결합니다.",
-    "파라미터 창에서 Pack Type을 확인하고 뷰포트에서 결과물을 확인합니다.",
-    "필요시 Copy to Points SOP 등과 연동하여 Packed Primitives를 대량 배치합니다."
+    "네트워크 뷰에서 Tab 키를 누른다.",
+    "pack을 입력하고 엔터를 눌러 Pack SOP 노드를 생성한다.",
+    "지오메트리를 Pack SOP의 첫 번째 입력 단자에 연결한다.",
+    "파라미터 창에서 Pack Type과 Pivot 옵션을 설정한다."
   ],
   "params": [
     {
@@ -34,25 +33,34 @@
   ],
   "examples": [
     {
-      "title": "건물 파괴 파편(Debris) 최적화",
+      "title": "건물 파괴 파편 최적화",
       "steps": [
-        "Voronoi Fracture SOP로 건물을 조각냅니다.",
-        "각 조각 하단에 Pack SOP를 연결하여 개별 조각을 1개의 Primitive로 만듭니다.",
-        "Rigid Body Dynamics(RBD) 시뮬레이션을 가볍게 실행합니다."
+        "Voronoi Fracture SOP로 건물을 조각낸다.",
+        "각 조각 하단에 Pack SOP를 연결해 개별 조각을 팩토리오브젝트로 만든다.",
+        "RBD 시뮬레이션을 가볍게 실행한다."
       ]
     },
     {
-      "title": "숲 환경 에셋(Trees) 인스턴싱",
+      "title": "숲 환경 에셋 인스턴싱",
       "steps": [
-        "나무 모델을 Pack SOP로 묶어 가벼운 Packed Primitive로 변환합니다.",
-        "Scatter SOP로 생성한 포인트 위에 Copy to Points SOP를 연결합니다.",
-        "수만 그루의 나무를 메모리 부하 없이 뷰포트에 렌더링합니다."
+        "나무 모델을 Pack SOP로 묶어 Packed Primitive로 변환한다.",
+        "Scatter SOP로 생성한 포인트 위에 Copy to Points SOP를 연결한다.",
+        "수만 그루의 나무를 메모리 부하 없이 배치한다."
+      ]
+    },
+    {
+      "title": "캐릭터 군집 애니메이션",
+      "steps": [
+        "캐릭터 메쉬를 Pack SOP로 패킹한다.",
+        "포인트 클라우드와 Copy to Points SOP를 활용해 여러 개로 복제한다.",
+        "가벼운 상태로 애니메이션을 재생한다."
       ]
     }
   ],
   "mistakes": [
-    "팩 상태에서 서브오브젝트 편집 시도 → Unpack SOP를 먼저 사용하여 지오메트리를 풀어준 뒤 수정합니다.",
-    "스케일이나 회전 값이 왜곡됨 → Transform 전후의 패킹 순서를 확인하고 Pivot 설정이 올바른지 체크합니다."
+    "팩 상태에서 서브오브젝트를 직접 편집하려 함 → Unpack SOP를 사용하여 지오메트리를 풀어준 뒤 수정한다.",
+    "스케일이나 회전 값이 왜곡됨 → Transform 노드의 적용 순서를 바꾸거나 Pivot 설정을 확인한다.",
+    "어트리뷰트가 유실됨 → Transfer Attributes 옵션이 켜져 있는지 확인한다."
   ],
   "related": [
     "Unpack SOP",
@@ -85,5 +93,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 노드와 파라미터 이름을 정확히 반영하고, 실무에서 바로 쓸 수 있는 단계별 흐름을 유지합니다."
-  }
+  },
+  "improved_at": "2026-12-09T09:18:18.221518+00:00",
+  "improve_note": "요약문 글자 수를 90~150자로 조정하고, 단계와 실수를 자연스러운 평서문 단정조로 다듬었으며, 예시를 3개로 맞췄다."
 }

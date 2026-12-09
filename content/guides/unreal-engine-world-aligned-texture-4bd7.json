@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "World Aligned Texture",
   "title": "World Aligned — 월드 기준 텍스처",
-  "summary": "World Aligned Texture는 UV 좌표를 펴는 과정 없이 오브젝트의 월드 공간 좌표를 기준으로 텍스처를 자연스럽게 투영하는 Unreal Engine의 머티리얼 기능입니다.",
+  "summary": "World Aligned Texture는 UV 전개 과정 없이 월드 공간 좌표를 기준으로 텍스처를 자연스럽게 투영하는 Unreal Engine 머티리얼 기능이다. 복잡한 모델링에 텍스처를 빠르게 넣거나 대형 구조물에 이음새 없는 타일링을 적용할 때 쓴다.",
   "when": [
     "복잡한 모델링이라 수동으로 UV를 펼 시간이 부족할 때",
     "벽면이나 지형처럼 큰 오브젝트에 타일링 텍스처를 이음새 없이 넣고 싶을 때",
     "서로 다른 크기의 여러 오브젝트에 텍스처 크기를 균일하게 맞추고 싶을 때"
   ],
   "steps": [
-    "Content Browser에서 머티리얼을 더블클릭하여 Material Editor를 엽니다.",
-    "그래프 빈 곳을 우클릭하고 'WorldAlignedTexture' 노드를 검색하여 추가합니다.",
-    "텍스처 에셋을 Material 그래프로 드래그 앤 드롭하여 가져옵니다.",
+    "콘텐츠 브라우저에서 머티리얼을 더블클릭해 머티리얼 에디터를 엽니다.",
+    "Graph 빈 곳을 우클릭하고 'WorldAlignedTexture' 노드를 검색해 추가합니다.",
+    "사용할 텍스처 에셋을 Graph로 드래그 앤 드롭합니다.",
     "Texture 노드의 RGB 핀을 WorldAlignedTexture 노드의 Texture 입력 핀에 연결합니다.",
-    "WorldAlignedTexture 노드의 결과 핀을 Material의 Base Color 등에 연결하고 Apply를 누릅니다.",
+    "WorldAlignedTexture 노드의 결과 핀을 머티리얼의 Base Color에 연결하고 Apply를 누릅니다.",
     "Viewport에서 오브젝트에 텍스처가 월드 기준으로 투영되는지 확인합니다."
   ],
   "params": [
@@ -43,7 +43,7 @@
       "steps": [
         "벽돌 텍스처와 WorldAlignedTexture 노드를 준비합니다.",
         "Texture Size를 실제 벽돌 크기에 맞게 설정합니다.",
-        "Base Color와 Roughness에 각각 연결하여 이음새 없는 벽면을 완성합니다."
+        "Base Color와 Roughness에 각각 연결해 이음새 없는 벽면을 완성합니다."
       ]
     },
     {
@@ -51,7 +51,15 @@
       "steps": [
         "불규칙한 바위 스태틱 메시를 배치합니다.",
         "WorldAlignedTexture를 적용해 UV 왜곡 없이 텍스처를 입힙니다.",
-        "Preview를 통해 각진 면마다 텍스처가 늘어나지 않는지 확인합니다."
+        "프리뷰를 통해 각진 면마다 텍스처가 늘어나지 않는지 확인합니다."
+      ]
+    },
+    {
+      "title": "대형 바닥 타일에 연속성 부여하기",
+      "steps": [
+        "넓은 평면 메시를 레벨에 배치합니다.",
+        "WorldAlignedTexture 노드로 타일 텍스처를 연결합니다.",
+        "텍스처 크기를 조절해 타일 간격이 자연스럽게 이어지도록 맞춥니다."
       ]
     }
   ],
@@ -92,5 +100,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 영문 UI 이름과 절차가 정확하며, 실무 활용 사례와 트러블슈팅이 잘 구성되어 있습니다."
-  }
+  },
+  "improved_at": "2026-12-09T09:18:15.828280+00:00",
+  "improve_note": "summary 길이 조정, steps 단계 정리, 예시 3개로 보완"
 }
