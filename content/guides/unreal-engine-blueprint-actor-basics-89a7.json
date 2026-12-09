@@ -5,19 +5,19 @@
   "group": "블루프린트",
   "name": "Blueprint Actor basics",
   "title": "Blueprint Actor 만들기",
-  "summary": "Unreal Engine의 Blueprint Actor 기초 가이드입니다. 3D 공간에 배치할 수 있는 독립된 오브젝트를 만들고, 컴포넌트와 비주얼 Script 노드를 결합하여 다양한 인터랙션을 구현합니다.",
+  "summary": "Unreal Engine Blueprint Actor로 3D 공간에 배치할 독립 오브젝트를 만들고 컴포넌트와 비주얼 Script 노드로 상호작용을 구현할 때 쓴다.",
   "when": [
     "플레이어가 상호작용할 수 있는 문, 스위치, 보물상자 등의 오브젝트를 만들 때",
     "빛, 소리, Particle 등 레벨에 동적으로 배치하고 제어할 부모 개체가 필요할 때",
     "C++ 코드 작성 없이 캐릭터나 프롭에 간단한 게임 로직을 추가하고 싶을 때"
   ],
   "steps": [
-    "Content Browser 빈 공간에서 우클릭 후 Blueprint Class를 선택합니다.",
-    "Pick Parent Class 창에서 Actor를 선택하여 새로운 블루프린트 에셋을 생성합니다.",
-    "생성된 블루프린트 에셋을 더블 클릭하여 Blueprint Editor 창을 엽니다.",
-    "Viewport 패널 상단의 Add 버튼을 눌러 Static Mesh 같은 컴포넌트를 추가합니다.",
-    "Event Graph 탭으로 이동해 노드를 연결하여 게임 로직과 이벤트를 작성합니다.",
-    "컴파일(Compile)과 저장(Save) 후 뷰포트에 배치하여 결과를 확인합니다."
+    "Content Browser 빈 공간에서 우클릭 후 Blueprint Class를 선택한다.",
+    "Pick Parent Class 창에서 Actor를 선택해 새로운 Blueprint 에셋을 생성한다.",
+    "생성한 에셋을 더블 클릭해 Blueprint Editor 창을 연다.",
+    "Viewport 패널 상단의 Add 버튼을 눌러 Static Mesh 같은 컴포넌트를 추가한다.",
+    "Event Graph 탭으로 이동해 노드를 연결하고 게임 로직을 작성한다.",
+    "Compile과 Save를 마친 뒤 레벨 Viewport에 배치해 결과를 확인한다."
   ],
   "params": [
     {
@@ -45,26 +45,32 @@
     {
       "title": "가까이 가면 열리는 자동문",
       "steps": [
-        "Blueprint Class로 Actor를 생성하고 Door Mesh 컴포넌트를 추가합니다.",
-        "Box Collision 컴포넌트를 추가하여 감지 영역을 설정합니다.",
-        "Event Graph에서 OnComponentBeginOverlap 이벤트 노드를 추가합니다.",
-        "Timeline 노드를 연결하여 문의 회전(Rotation) 값을 애니메이션으로 제어합니다."
+        "Actor Blueprint를 만들고 Door Mesh와 Box Collision 컴포넌트를 추가한다.",
+        "Event Graph에서 OnComponentBeginOverlap 이벤트 노드를 더한다.",
+        "Timeline 노드를 연결해 문의 회전 값을 애니메이션으로 제어한다."
       ]
     },
     {
       "title": "획득 가능한 아이템",
       "steps": [
-        "Actor 블루프린트를 만들고 젬(Gem) 스태틱 메시를 추가합니다.",
-        "Box Collision을 추가해 플레이어와 닿는지 확인합니다.",
-        "OnComponentBeginOverlap 이벤트에서 DestroyActor 노드를 연결합니다.",
-        "아이템에 닿는 순간 레벨에서 사라지도록 구현합니다."
+        "Actor Blueprint를 만들고 젬 스태틱 메시와 Box Collision을 추가한다.",
+        "OnComponentBeginOverlap 이벤트에서 DestroyActor 노드를 연결한다.",
+        "플레이어가 닿는 순간 레벨에서 사라지도록 구현한다."
+      ]
+    },
+    {
+      "title": "밟으면 작동하는 발판 스위치",
+      "steps": [
+        "Actor Blueprint에 발판 메시와 Trigger Box 컴포넌트를 배치한다.",
+        "BeginOverlap과 EndOverlap 노드를 꺼내 이벤트 처리를 구성한다.",
+        "조명이나 문 Blueprint와 통신할 수 있도록 디스패처나 참조를 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "컴파일하지 않고 테스트 → 수정 사항이 레벨에 반영되지 않으므로 반드시 Compile 버튼을 누릅니다.",
-    "콜리전 범위 미설정 → 오버랩 이벤트가 작동하지 않으므로 Collision Presets를 OverlapAllDynamic으로 설정합니다.",
-    "이벤트 그래프 연결 오류 → 화살표 선(Execution Pin)이 올바르게 이어졌는지 확인합니다."
+    "컴파일하지 않고 테스트 → 수정 사항이 레벨에 반영되지 않으므로 Compile 버튼을 누른다.",
+    "콜리전 범위 미설정 → 오버랩 이벤트가 작동하지 않으므로 Collision Presets를 OverlapAllDynamic으로 바꾼다.",
+    "이벤트 Graph 연결 오류 → 실행 핀이 올바르게 이어졌는지 확인한다."
   ],
   "related": [
     "Blueprint Class",
@@ -100,5 +106,7 @@
       "블루프린트 컴파일 단축키(Ctrl+B 등) 안내가 추가되면 더 완벽합니다."
     ],
     "fix_hint": "공식 언리얼 엔진 UI 영문 명칭을 일관되게 사용하고 핵심 단축키를 함께 안내하세요."
-  }
+  },
+  "improved_at": "2026-12-09T22:30:59.769002+00:00",
+  "improve_note": "문어체 표현과 중복 수식을 정돈하고 검색 최적화 요건에 맞게 요약과 예시 개수를 맞춤."
 }

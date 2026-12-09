@@ -5,19 +5,18 @@
   "group": "블루프린트",
   "name": "Variables and functions in Blueprint",
   "title": "블루프린트 변수·함수",
-  "summary": "Unreal Engine 블루프린트에서 변수(Variable)와 함수(Function)를 사용하여 데이터를 저장하고, 재사용 가능한 로직을 깔끔하게 정리합니다.",
+  "summary": "Unreal Engine Blueprint에서 변수와 함수를 활용해 게임 데이터를 저장하고 재사용 가능한 로직을 정리하는 기능입니다. 플레이어 체력을 관리하거나 계산 과정을 묶을 때 씁니다.",
   "when": [
-    "플레이어의 체력, 점수, 아이템 보유 개수 같은 게임 데이터를 저장하고 관리할 때",
-    "반복되는 로직이나 계산 과정을 하나의 함수로 묶어 여러 곳에서 재사용할 때",
-    "블루프린트 내부에서 다른 컴포넌트나 액터의 상태를 제어할 때"
+    "플레이어 체력이나 아이템 개수 같은 게임 데이터를 저장하고 관리할 때",
+    "반복되는 로직이나 계산 과정을 함수로 묶어 여러 곳에서 재사용할 때",
+    "Blueprint 내부에서 액터의 상태를 제어하고 외부 값을 전달받을 때"
   ],
   "steps": [
-    "블루프린트 에디터(Blueprint Editor)를 열고 왼쪽 My Blueprint 패널로 이동합니다.",
-    "Variables 항목 옆의 '+' 버튼을 클릭하여 새 변수를 생성합니다.",
-    "Details 패널에서 변수의 이름을 지정하고 Variable Type(데이터 타입: Boolean, Integer, Float 등)을 설정합니다.",
-    "Functions 항목 옆의 '+' 버튼을 클릭하여 새로운 함수를 만들고 이름을 입력합니다.",
-    "함수 내부의 Graph 창에서 입력 파라미터(Inputs)와 출력 파라미터(Outputs)를 필요에 따라 추가합니다.",
-    "노드를 연결하여 로직을 완성한 뒤, 컴파일(Compile)과 저장(Save) 버튼을 누릅니다."
+    "Blueprint 에디터에서 왼쪽 My Blueprint 패널의 Variables 항목 옆 '+' 버튼을 눌러 새 변수를 생성합니다.",
+    "Details 패널에서 변수 이름과 Variable Type을 지정하고 기본값을 설정합니다.",
+    "My Blueprint 패널의 Functions 항목 옆 '+' 버튼을 눌러 새로운 함수를 만듭니다.",
+    "함수 Graph 창에서 Inputs와 Outputs 파라미터를 추가하고 노드를 연결해 로직을 완성합니다.",
+    "에디터 상단의 Compile과 Save 버튼을 눌러 변경 사항을 적용합니다."
   ],
   "params": [
     {
@@ -43,25 +42,34 @@
   ],
   "examples": [
     {
-      "title": "플레이어 체력(HP) 변수 만들기",
+      "title": "플레이어 체력 변수 생성",
       "steps": [
-        "My Blueprint 패널에서 Variables 우측 '+' 클릭 후 이름을 'PlayerHP'로 지정합니다.",
-        "Details 패널에서 Variable Type을 Integer로 변경하고 Default Value를 100으로 설정합니다.",
-        "이벤트 그래프로 PlayerHP 변수를 드래그 앤 드롭하여 Get 또는 Set 노드로 활용합니다."
+        "My Blueprint 패널의 Variables 옆 '+'를 눌러 'PlayerHP' 변수를 만듭니다.",
+        "Details 패널에서 Variable Type을 Integer로 바꾸고 Default Value를 100으로 지정합니다.",
+        "이벤트 Graph로 변수를 끌어다 놓아 Get 또는 Set 노드로 상태를 제어합니다."
       ]
     },
     {
       "title": "데미지 계산 함수 만들기",
       "steps": [
-        "My Blueprint 패널에서 Functions 우측 '+' 클릭 후 'CalculateDamage' 함수를 만듭니다.",
-        "함수 Details 패널에서 Inputs에 'IncomingDamage'(Float)를 추가합니다.",
-        "함수 내부에서 현재 체력과 IncomingDamage를 빼는 Math 노드를 연결하고 결과를 반환합니다."
+        "My Blueprint 패널의 Functions 옆 '+'를 눌러 'CalculateDamage' 함수를 추가합니다.",
+        "Details 패널의 Inputs에서 Float 타입의 'IncomingDamage' 파라미터를 만듭니다.",
+        "함수 내부에서 현재 체력과 데미지를 빼는 노드를 연결하고 결과를 반환합니다."
+      ]
+    },
+    {
+      "title": "인스턴스별 변수 값 설정",
+      "steps": [
+        "생성한 변수의 Details 패널에서 Instance Editable 항목을 체크합니다.",
+        "Compile 후 레벨 Viewport에 액터를 배치합니다.",
+        "배치된 액터의 Details 패널에서 개별 인스턴스마다 다른 변수 값을 입력합니다."
       ]
     }
   ],
   "mistakes": [
-    "변수를 만들고 컴파일(Compile)하지 않아 Default Value가 설정되지 않는 경우 → 에디터 상단 Compile 버튼을 먼저 누르세요.",
-    "함수 내에서 변수 값을 바꿨는데 반영이 안 되는 경우 → Pure 함수에 실행 핀이 누락되었거나 Set 노드가 연결되었는지 확인하세요."
+    "변수를 생성한 뒤 컴파일하지 않아 Default Value가 적용되지 않음 → 상단의 Compile 버튼을 먼저 누른 뒤 값을 설정합니다.",
+    "Pure 함수 내부에서 상태가 변경되지 않음 → 데이터 연산만 수행하는 Pure 함수 대신 실행 핀이 있는 일반 함수를 사용합니다.",
+    "레벨에 배치된 액터마다 다른 값을 주었으나 변경이 안 됨 → Details 패널에서 InstanceEditable 옵션이 켜져 있는지 확인합니다."
   ],
   "related": [
     "Blueprint Class",
@@ -89,5 +97,7 @@
     "My Blueprint",
     "Variables"
   ],
-  "at": "2026-11-06T14:06:40.970754+00:00"
+  "at": "2026-11-06T14:06:40.970754+00:00",
+  "improved_at": "2026-12-09T22:31:04.562579+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps를 5단계로 정리했으며, examples를 3개로 늘리고 mistakes를 원인과 해결책 형태로 수정함."
 }
