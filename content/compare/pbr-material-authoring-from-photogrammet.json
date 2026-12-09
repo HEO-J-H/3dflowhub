@@ -1,0 +1,90 @@
+{
+  "id": "pbr-material-authoring-from-photogrammet",
+  "title": "포토그래메트리 소스 기반 PBR 머티리얼 제작",
+  "task": "Processing scanned photo source data to generate seamless PBR tileable textures with albedo, normal, roughness, and height maps.",
+  "summary": "실사 사진 소스로부터 이음새 없는 Albedo, Normal, Roughness, Height 맵을 생성하여 PBR 머티리얼을 완성하는 작업입니다. 각 DCC 및 엔진은 네이티브 텍스처 베이킹, 노드 시스템, 그리고 오프셋 필터 처리 방식에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor → Image Texture / Normal Map 노드 및 Texture Paint 탭",
+      "how": "Shader Editor에서 노드를 연결하고, 텍스처 페인트나 베이킹 설정을 통해 하이트와 노멀 맵을 생성합니다. 오프셋 래핑 기능은 애드온이나 수동 UV 조절을 거칩니다.",
+      "strength": "무료 환경에서 노드 기반으로 자유로운 텍스처 조합과 실시간 Cycles/Eevee 렌더링 확인이 가능합니다.",
+      "limit": "스캔 소스의 완벽한 타일링 처리를 위한 전용 오프셋 필터와 디스플레이스먼트 베이킹이 다소 복잡합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor 및 Render to Texture (TT) 대화상자",
+      "how": "Slate Material Editor에서 Bitmap 노드와 NormalBump 노드를 조합하고, Render to Texture를 통해 맵을 베이킹합니다.",
+      "strength": "건축 및 하드서페이스 시각화 파이프라인에서 V-Ray 등 외부렌더러와 연동한 디스플레이스먼트 맵 처리가 강력합니다.",
+      "limit": "완전한 절차적 타일링 머티리얼 제작을 위해서는 별도의 외부 텍스처 유틸리티나 플러그인이 필요합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade → File / Normal Camera 노드 및 Arnold Render Settings",
+      "how": "Hypershade에서 이미지 노드를 Standard Surface 셰이더의 각 채널에 연결하고 아놀드 렌더러로 베이킹합니다.",
+      "strength": "VFX 파이프라인 표준에 맞춘 정밀한 컬러 스페이스 관리와 안정적인 텍스처 노드 네트워크를 제공합니다.",
+      "limit": "스캔 소스를 실시간으로 심리스 타일링 텍스처로 자동 변환하는 전용 툴셋이 기본적으로 부족합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "COP(Composite View) 네트워크 및 Principled Shader",
+      "how": "COP 넷에서 이미지 필터를 사용해 타일링 처리를 하고, 디스플레이스먼트와 노멀 맵을 절차적으로 생성합니다.",
+      "strength": "이미지 처리 과정 전체를 노드 기반 절차적 연산으로 자동화하고 대량의 맵을 일괄 처리할 수 있습니다.",
+      "limit": "일반적인 텍스처 드로잉이나 직관적인 수동 리터칭 작업에는 적합하지 않습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser 드래그 앤 드롭 및 Material Editor",
+      "how": "이미지 소스를 Content Browser로 임포트한 뒤 Material Editor에서 각 맵을 Base Color, Normal, Roughness 슬롯에 연결합니다.",
+      "strength": "Nanite와 Virtual Texture를 활용해 고해상도 디스플레이스먼트와 PBR 맵을 실시간 게임 뷰포트에서 즉시 검증할 수 있습니다.",
+      "limit": "엔진 내부에서는 원본 사진의 타일링 보정이나 맵 생성 자체를 수행하기 어렵고 주로 조합과 렌더링에 집중합니다."
+    },
+    {
+      "tool": "Substance",
+      "where": "Substance 3D Sampler / Designer (Bitmap 2 Material)",
+      "how": "스캔 사진을 임포트하여 AI 기반 맵 제너레이터로 Albedo, Normal, Roughness, Height 맵을 자동 추출하고 타일링을 맞춥니다.",
+      "strength": "실사 사진을 완벽한 심리스 PBR 머티리얼 세트로 변환하는 데 최적화된 전용 워크플로우를 제공합니다.",
+      "limit": "독립형 구독 소프트웨어이므로 다른 DCC와 별도의 라이선스 및 연동 과정이 필요합니다."
+    },
+    {
+      "tool": "ZBrush",
+      "where": "Texture 생성 메뉴 및 Spotlight 투영",
+      "how": "Spotlight 기능을 이용해 소스 이미지를 모델 표면에 투영하고, 그레이스케일 정보를 디스플레이스먼트 맵으로 추출합니다.",
+      "strength": "고밀도 스컬프팅 데이터와 스캔 사진의 디테일을 결합하여 정밀한 하이트 및 노멀 맵을 뽑아내는 데 탁월합니다.",
+      "limit": "평면 타일링 텍스처의 이음새 수정이나 일반적인 PBR 채널 편집 작업에는 인터페이스가 복잡합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "실사 사진 한 장으로 빠르고 정확하게 심리스 PBR 맵 세트를 뽑아야 할 때",
+      "tool": "Substance",
+      "why": "AI 기반 맵 추출과 오프셋 타일링 기능이 가장 강력해 수작업 시간을 크게 줄여줍니다."
+    },
+    {
+      "case": "추가 라이선스 없이 무료 툴 안에서 노드와 베이킹으로 처리하고 싶을 때",
+      "tool": "Blender",
+      "why": "Shader Editor와 텍스처 베이킹 기능을 통해 비용 부담 없이 전체 맵 생성 과정을 소화할 수 있습니다."
+    },
+    {
+      "case": "게임 엔진 내에서 대형 지형이나 배경에 고해상도 맵을 즉시 적용해 테스트할 때",
+      "tool": "Unreal Engine",
+      "why": "가져온 맵을 Virtual Texture와 Nanite 환경에서 지연 없이 고품질로 실시간 렌더링할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "텍스처 맵 내보내기 시 색공간 설정을 확인합니다 (Base Color는 sRGB, Normal/Roughness는 Linear/Non-Color).",
+    "파일 이름 규칙에 채널 약어를 명확히 붙입니다 (_albedo, _normal, _roughness, _height).",
+    "DCC 간 이동 시 스케일과 유닛 단위를 통일하여 디스플레이스먼트 강도가 왜곡되지 않도록 합니다.",
+    "파일 포맷은 무손실 압축 포맷(PNG 또는 16-bit TIFF)을 사용하여 밴딩 현상을 방지합니다."
+  ],
+  "apply": [
+    "건축 시각화에서 벽돌이나 콘크리트 스캔 사진을 타일링 머티리얼로 변환하여 대규모 외벽에 적용합니다.",
+    "게임 배경 제작 시 바닥 진흙이나 자갈 소스를 맵으로 변환해 파노라마 뷰포트와 엔진에 동시 배치합니다.",
+    "제품 디자인에서 가죽이나 패브릭 질감 사진을 가상 프로토타입 표면에 사실적으로 입혀 시각화합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': 'Normal 맵을 sRGB 색공간으로 잘못 불러와 표면 음영이 깨지는 현상', 'fix': '텍스처 노드 설정에서 색공간을 Linear 또는 Non-Color로 변경합니다.'}",
+    "{'mistake': '텍스처 가장자리에 타일링 이음새(Seam)가 그대로 드러나는 문제', 'fix': '오프셋 필터를 적용하거나 이미지 편집 툴에서 중앙 부위 블렌딩을 거쳐 심리스 처리를 보완합니다.'}"
+  ],
+  "at": "2026-12-09T10:18:53+00:00"
+}

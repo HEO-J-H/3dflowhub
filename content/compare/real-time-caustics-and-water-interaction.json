@@ -1,0 +1,84 @@
+{
+  "id": "real-time-caustics-and-water-interaction",
+  "title": "실시간 수중 카이스틱스 및 물 상호작용 셰이더",
+  "task": "Creating real-time water surface interaction shaders with dynamic ripple simulation and projected caustics.",
+  "summary": "실시간 수면 상호작용 및 투사 카이스틱 셰이더 제작은 동적 물결 시뮬레이션과 빛의 굴절 패턴을 결합해 사실적인 물속 효과를 구현하는 작업입니다. 각 툴은 내장된 시뮬레이션 솔버와 셰이더 노드 아키텍처의 차이로 인해 연산 방식과 실시간 성능에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor / Geometry Nodes",
+      "how": "Geometry Nodes로 동적 파이트 맵을 생성하고, Shader Editor에서 Principled BSDF와 Vector Math 노드를 조합해 카이스틱과 수면 굴절을 구현합니다.",
+      "strength": "무료 환경에서 노드 기반으로 유연한 셰이더 구성이 가능합니다.",
+      "limit": "대규모 실시간 시뮬레이션에서는 노드 연산 최적화가 필요합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor / Arnold / V-Ray",
+      "how": "OSL 셰이더나 전용 워터 맵을 활용해 리플 노드를 구성하고, 렌더러의 Caustics 옵션을 활성화하여 빛 투사 효과를 줍니다.",
+      "strength": "건축 시각화와 제품 렌더링에서 검증된 고품질 카이스틱 표현력을 제공합니다.",
+      "limit": "실시간 뷰포트 내 완벽한 인터랙션 구현에는 추가 플러그인이 유리합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade / Bifrost",
+      "how": "Bifrost로 유체 및 물결 시뮬레이션을 수행한 뒤, Arnold 셰이더 네트워크에서 Bump와 Transmission을 연결해 수면과 카이스틱을 완성합니다.",
+      "strength": "VFX 파이프라인에 최적화된 강력한 유체 시뮬레이션 연동을 지원합니다.",
+      "limit": "가벼운 실시간 렌더링보다는 오프라인 렌더링에 초점이 맞춰져 있습니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "COPnet / VOPs / Solaris",
+      "how": "VOPs와 Volume Solvers로 정교한 리플과 파도 패턴을 계산하고, Karma 렌더러를 통해 실시간에 가까운 카이스틱 텍스처를 구워냅니다.",
+      "strength": "물리학적으로 정확한 절차적 파도 및 굴절 데이터 생성에 압도적입니다.",
+      "limit": "노드 학습 곡선이 가파르고 실시간 게임 엔진 연동 시 별도 굽기 과정이 필요합니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Material Editor / Niagara / Water System",
+      "how": "Niagara로 실시간 리플 입자를 생성하고, Material Editor에서 World Position Offset과 Custom UV 노드를 활용해 투사 카이스틱을 렌더링합니다.",
+      "strength": "실시간 게임 환경에서 압도적인 프레임과 물리 기반 수면 상호작용을 보여줍니다.",
+      "limit": "복잡한 셰이더 코드를 최적화하지 않으면 모바일 및 구형 하드웨어에서 부하가 큽니다."
+    },
+    {
+      "tool": "Unity",
+      "where": "Shader Graph / High Definition Render Pipeline (HDRP)",
+      "how": "Shader Graph에서 Water Surface 서브그래프를 생성하고, Custom Render Texture를 이용해 동적 리플 시뮬레이션을 구현합니다.",
+      "strength": "HDRP 환경에서 직관적인 노드 편집으로 고품질 실시간 수면을 제작할 수 있습니다.",
+      "limit": "URP 환경으로 전환 시 일부 고급 굴절 효과를 수동으로 구현해야 합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "오픈월드 게임 배경에 실시간으로 상호작용하는 강과 바다를 구현할 때",
+      "tool": "Unreal Engine",
+      "why": "내장된 Water System과 Niagara를 통해 캐릭터 움직임에 반응하는 동적 리플을 가장 빠르고 가볍게 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "영화 VFX 씬에서 물리적으로 정확한 대규모 해양 파도와 굴절을 연출할 때",
+      "tool": "Houdini",
+      "why": "절차적 솔버를 통해 실제 물리학 법칙에 부합하는 정교한 파도 스펙트럼과 카이스틱 데이터를 추출할 수 있기 때문입니다."
+    },
+    {
+      "case": "스타일라이즈드 렌더링이나 인디 게임에서 가볍고 직관적인 수면 셰이더를 만들 때",
+      "tool": "Unity",
+      "why": "Shader Graph를 활용해 복잡한 코드 없이도 시각적으로 뛰어난 굴절과 물결 효과를 빠르게 조립할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 모델을 내보낼 때는 미터법(Meter Scale) 단위를 통일하여 수면 스케일 왜곡을 방지합니다.",
+    "FBX 또는 USD 포맷으로 내보낼 때 Z-Up(3ds Max·Blender)과 Y-Up(Maya) 축 방향 차이를 확인하고 정렬합니다.",
+    "동적 리플 데이터는 실시간 엔진에서 활용할 수 있도록 해상도와 포맷을 맞춘 노멀 맵이나 시퀀스 텍스처로 베이크합니다.",
+    "머티리얼 파라미터(Roughness, Index of Refraction) 명칭은 엔진 간 호환을 위해 표준 PBR 명명 규칙을 따릅니다."
+  ],
+  "apply": [
+    "캐릭터가 물가를 걸을 때 발생하는 동적 리플 파티클과 투사 카이스틱을 실시간으로 연동해 현장감을 높입니다.",
+    "수중 카메라 뷰에서 빛의 감쇠와 카이스틱 왜곡 효과를 결합해 깊이감을 극대화합니다.",
+    "건축 시각화 애니메이션에서 수영장 바닥에 아른거리는 빛의 굴절 패턴을 실시간 렌더링으로 구현합니다."
+  ],
+  "pitfalls": [
+    "수면 메쉬의 폴리곤 수가 너무 적을 때 -> 뷰포트 정점 분할(Subdivision)을 높이거나 지오메트리 노드를 통해 충분한 해상도를 확보합니다.",
+    "굴절 효과가 적용되지 않고 투명하게만 보일 때 -> 머티리얼 블렌드 모드가 Translucent로 설정되었는지와 IOR 값이 올바른지 확인합니다.",
+    "카이스틱 패턴이 끊기거나 깨져 보일 때 -> 투사 텍스처의 밉맵 필터링 설정을 조정하고 UV 좌표 정렬 상태를 재검토합니다."
+  ],
+  "at": "2026-12-09T10:18:46+00:00"
+}
