@@ -940,8 +940,40 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 /* 작품 그림이 없을 때 (2026-12-09) */
 .wph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;padding:16px;text-align:center;font:800 clamp(18px,2.4vw,26px)/1.2 var(--sans,sans-serif);color:var(--text);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,transparent),color-mix(in srgb,var(--accent) 4%,transparent));word-break:break-all}
 /* AI로 3D 작업 환경 (2026-12-08) */
-.as-list{list-style:none;padding:0;display:grid;gap:12px}.as-item{padding:14px 16px;border-radius:var(--r-lg);background:var(--surface-2)}
-.as-item p{margin:6px 0 0}.as-warn{padding:6px 10px;border-radius:8px;background:color-mix(in srgb,#E8A400 16%,transparent);font-size:14px;font-weight:600}.as-item .k{color:var(--muted);font-size:13px}.callout{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);margin:16px 0}
+.as-page{max-width:1180px;margin:0 auto}
+.as-hero{padding:8px 0 4px}.as-eyebrow{margin:0;color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.06em}
+.as-hero h1{margin:4px 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.15;text-wrap:balance}.as-hero .lead{max-width:68ch;margin:0;padding:0;background:none;border:0;font-size:17px;line-height:1.6;color:var(--muted)}
+.as-stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:14px 0 0;font-size:15px;color:var(--muted)}.as-stats b{color:var(--text);font-size:20px;margin-right:2px}
+.as-chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}.as-chips::-webkit-scrollbar{display:none}
+.as-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;transition:background .15s,border-color .15s}
+.as-chip b{font-weight:700;color:var(--muted);font-size:13px}.as-chip:hover{border-color:var(--accent)}.as-chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}.as-chip.on b{color:inherit;opacity:.7}
+.as-start{margin:18px 0;padding:18px 20px;border-radius:var(--r-lg);background:var(--surface-2)}.as-start h2{margin:0 0 10px;font-size:18px}
+.as-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.as-steps li{counter-increment:s;display:grid;gap:4px;padding-left:40px;position:relative;line-height:1.55}.as-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:14px}
+.as-steps span{color:var(--muted);font-size:15px}.as-start .k{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.as-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0}
+.as-search{flex:1 1 240px}.as-search input{width:100%;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font:inherit;font-size:16px}
+.as-search input:focus-visible,.as-seg button:focus-visible,.as-chip:focus-visible,.as-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.as-seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--surface-2);gap:2px}.as-seg button{min-height:38px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--muted);font:600 14px/1 inherit;cursor:pointer}
+.as-seg button[aria-pressed="true"]{background:var(--bg);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.as-tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--muted);cursor:pointer}.as-tog input{width:20px;height:20px;accent-color:var(--accent)}
+.as-count{margin:0;color:var(--muted);font-size:14px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.as-sec{margin:26px 0}.as-sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.as-sh h2{margin:0 0 12px;font-size:20px}.as-sh a{font-size:14px;white-space:nowrap}
+.as-card[hidden],.as-sec[hidden]{display:none!important}
+.as-grid{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.as-card{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface-2);transition:border-color .15s,box-shadow .2s,transform .2s}
+.as-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 6px 20px rgba(0,0,0,.1);transform:translateY(-2px)}
+.as-top{display:flex;flex-direction:column}.as-top h3{margin:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.as-own{font-size:13px;color:var(--muted)}
+.as-meta{display:flex;flex-wrap:wrap;gap:6px}.as-meta span{display:inline-flex;align-items:center;min-height:26px;padding:0 9px;border-radius:99px;background:var(--bg);font-size:13px;font-weight:600;color:var(--muted)}
+.as-lv::before{content:"";width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--muted)}.as-lv.easy::before{background:#2da44e}.as-lv.mid::before{background:#d4a72c}.as-lv.hard::before{background:#e5534b}
+.as-meta .as-ko{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--text)}
+.as-what{margin:0;line-height:1.6;font-size:15px}.as-need{margin:0;font-size:14px;color:var(--muted)}.as-need b,.as-warn b{margin-right:6px;color:var(--text)}
+.as-warn{margin:0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#E8A400 16%,transparent);font-size:14px;line-height:1.5}
+.as-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}.as-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
+.as-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.as-btn:hover{border-color:var(--accent)}
+.as-faq{margin:30px 0}.as-faq details{border-bottom:1px solid var(--line)}.as-faq summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}.as-faq p{margin:0 0 14px;color:var(--muted);line-height:1.6}
+@media (prefers-reduced-motion:reduce){.as-card,.as-chip{transition:none}.as-card:hover{transform:none}}
+.callout{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);margin:16px 0}
 /* 독학 로드맵 (2026-12-07) */
 .rm-weeks{list-style:none;margin:18px 0;padding:0;display:grid;gap:16px}
 .rm-week{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2)}
@@ -2359,45 +2391,142 @@ def build_radar() -> int:
     return len(xs)
 
 
+AISETUP_PAGES = [  # (주소, 분야 앞글자, 검색 제목, 설명) — 분야마다 검색어에 맞춘 별도 페이지 (2026-12-09)
+    ("mcp", "MCP", "블렌더 MCP·언리얼 MCP·마야 MCP 연결 모음 — AI가 3D 툴을 직접 조작",
+     "Claude 같은 AI 앱이 블렌더·언리얼·마야·후디니를 말로 조작하게 하는 MCP를 난이도·라이선스와 함께 정리했어요."),
+    ("skills", "스킬", "3D 작업용 AI 스킬 모음 — Claude·Codex에게 3D 작업법 가르치기",
+     "블렌더·Three.js·언리얼 작업 요령을 AI에게 넣어 주는 스킬 파일을 난이도·라이선스와 함께 정리했어요."),
+    ("local-ai-3d", "로컬", "로컬 AI 3D 생성 — 이미지 한 장으로 3D 모델 만드는 무료 프로그램",
+     "내 PC 그래픽카드로 이미지·글을 3D 모델로 바꾸는 오픈소스(TRELLIS·Hunyuan3D 등)를 필요한 사양·라이선스(한국 제외 여부)와 함께 정리했어요."),
+    ("comfyui", "ComfyUI", "ComfyUI 3D 워크플로·노드 모음 — 텍스처·3D 생성",
+     "ComfyUI에서 3D 모델·텍스처를 만드는 노드와 워크플로를 난이도·라이선스와 함께 정리했어요."),
+    ("agents", "에이전트", "3D 작업 자동화 AI 에이전트 모음 — 여러 단계를 AI가 이어서",
+     "모델링부터 게임 제작까지 여러 단계를 AI가 이어서 하는 에이전트 도구를 난이도·라이선스와 함께 정리했어요."),
+]
+
+
+def jsonld(data: dict) -> str:
+    js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")  # 설명 글에 </script> 가 있어도 안 깨지게
+    return f'<script type="application/ld+json">{js}</script>'
+
+
 def build_aisetup() -> int:
-    """AI로 3D 작업 환경 만들기 (/ai-setup/) — MCP·스킬·로컬 AI 3D·ComfyUI·에이전트 자료를 분야별로 (2026-12-08)."""
+    """AI로 3D 작업 환경 만들기 (/ai-setup/ + 분야별 /ai-setup/<분야>/) — 2026-12-09 재설계.
+    카드 격자 + 난이도·주의·검색 필터(JS 없어도 전부 보임), 분야 칩은 진짜 링크(검색 노출·뒤로 가기), ItemList·FAQ 구조화 데이터."""
     import aisetup
     import linkcheck
+    import guides as _gd
     items = linkcheck.keep(aisetup.load())
     if not items:
         return 0
+    howto = {g["doc"].rstrip("/").lower(): g for g in _gd.load_all() if str(g.get("doc", "")).startswith("http")}
+    for x in items:
+        x["_g"] = howto.get(x["url"].rstrip("/").lower())
+    items.sort(key=lambda x: (not x["_g"], -int(x.get("stars") or 0)))  # 한국어 사용법 있는 것 먼저, 그다음 인기순
+    lvl = {"쉬움": "easy", "보통": "mid", "어려움": "hard"}
+
+    def area_of(x):
+        return next((pg for pg in AISETUP_PAGES if x["area"].startswith(pg[1])), AISETUP_PAGES[-1])
+
+    def card(x, root):
+        owner, name = x["repo"].split("/", 1)
+        lv = x.get("level", "")
+        g = x["_g"]
+        acts = (f'<a class="as-btn pri" href="{root}{learn_url(g)}">한국어 설치·사용법</a>' if g else "") \
+            + f'<a class="as-btn" href="{e(x["url"])}" target="_blank" rel="noopener">GitHub에서 보기 ↗</a>'
+        q = (name + " " + x.get("what", "") + " " + x.get("need", "")).lower()
+        return (f'<li class="as-card" data-lv="{lvl.get(lv, "")}" data-warn="{1 if x.get("risk") else 0}" data-q="{e(q)}">'
+                f'<div class="as-top"><h3>{e(name)}</h3><span class="as-own">{e(owner)}</span></div>'
+                f'<div class="as-meta"><span class="as-lv {lvl.get(lv, "")}">{e(lv or "난이도 ?")}</span>'
+                f'<span>★ {int(x.get("stars") or 0):,}</span><span>{e(x.get("license") or "라이선스 표시 없음")}</span>'
+                + ('<span class="as-ko">한국어 가이드</span>' if g else "") + '</div>'
+                f'<p class="as-what">{e(x.get("what", ""))}</p>'
+                + (f'<p class="as-need"><b>필요한 것</b>{e(x["need"])}</p>' if x.get("need") else "")
+                + (f'<p class="as-warn" role="note"><b>주의</b>{e(x["risk"])}</p>' if x.get("risk") else "")
+                + f'<div class="as-acts">{acts}</div></li>')
+
+    def chip(href, label, n, on):
+        cur = ' aria-current="page"' if on else ""
+        return f'<a href="{href}" class="as-chip{" on" if on else ""}"{cur}>{e(label)} <b>{n}</b></a>'
+
+    def chips(cur, root):
+        out = chip(f"{root}ai-setup/", "전체", len(items), cur is None)
+        for pg in AISETUP_PAGES:
+            n = sum(1 for x in items if area_of(x) is pg)
+            if n:
+                out += chip(f"{root}ai-setup/{pg[0]}/", pg[1], n, cur is pg)
+        return f'<nav class="as-chips" aria-label="분야">{out}</nav>'
+
+    tools = ('<div class="as-tools" role="search"><label class="as-search"><span class="sr-only">이름·설명으로 찾기</span>'
+             '<input type="search" id="as-q" placeholder="찾기 — 예: 블렌더, 텍스처, RTX" autocomplete="off"></label>'
+             '<div class="as-seg" role="group" aria-label="난이도"><button type="button" data-lv="" aria-pressed="true">모든 난이도</button>'
+             '<button type="button" data-lv="easy" aria-pressed="false">쉬움</button><button type="button" data-lv="mid" aria-pressed="false">보통</button>'
+             '<button type="button" data-lv="hard" aria-pressed="false">어려움</button></div>'
+             '<label class="as-tog"><input type="checkbox" id="as-safe"> 주의 없는 것만</label></div>'
+             '<p class="as-count" id="as-count" aria-live="polite"></p>')
+    js = ('<script>(()=>{const q=document.getElementById("as-q"),s=document.getElementById("as-safe"),c=document.getElementById("as-count"),'
+          'cs=[...document.querySelectorAll(".as-card")],bs=[...document.querySelectorAll(".as-seg button")];let lv="";'
+          'function f(){const t=q.value.trim().toLowerCase();let n=0;for(const x of cs){const ok=(!lv||x.dataset.lv===lv)&&(!s.checked||x.dataset.warn==="0")&&(!t||x.dataset.q.includes(t));'
+          'x.hidden=!ok;n+=ok}for(const sec of document.querySelectorAll(".as-sec"))sec.hidden=!sec.querySelector(".as-card:not([hidden])");'
+          'c.textContent=n===cs.length?"":n?n+"개 보는 중":"맞는 자료가 없어요. 조건을 줄여 보세요."}'
+          'bs.forEach(b=>b.onclick=()=>{lv=b.dataset.lv;bs.forEach(x=>x.setAttribute("aria-pressed",x===b));f()});q.oninput=f;s.onchange=f})()</script>')
+
+    def ld(xs, url, title):
+        return jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url, "inLanguage": "ko",
+                       "mainEntity": {"@type": "ItemList", "numberOfItems": len(xs), "itemListElement": [
+                           {"@type": "ListItem", "position": k, "item": {
+                               "@type": "SoftwareSourceCode", "name": x["repo"].split("/")[1], "codeRepository": x["url"],
+                               "description": x.get("what", ""), **({"license": x["license"]} if x.get("license") else {})}}
+                           for k, x in enumerate(xs, 1)]}})
+
+    start = ('<section class="as-start"><h2>처음이라면 이 순서로</h2><ol class="as-steps">'
+             '<li><b>MCP 연결</b><span>지금 쓰는 3D 툴의 MCP를 AI 앱(Claude 등)에 연결하면 “의자 하나 만들어 줘”처럼 말로 시킬 수 있어요.</span></li>'
+             '<li><b>스킬 넣기</b><span>AI가 3D 작업을 더 정확히 하도록 작업 요령을 담은 파일이에요. MCP와 같이 쓰면 결과가 좋아져요.</span></li>'
+             '<li><b>로컬 AI 3D</b><span>이미지 한 장으로 3D 모델을 만들어요. 대부분 NVIDIA 그래픽카드가 필요하니 “필요한 것”부터 보세요.</span></li></ol>'
+             '<p class="k">난이도는 프로그래머가 아닌 3D 작업자 기준이에요. “주의”는 라이선스 원문을 자동으로 읽어 찾은 내용(한국 제외·비상업용·표시 없음)이니, 설치 전에 각 저장소 안내를 꼭 확인하세요.</p></section>')
+    faq = [("MCP가 뭔가요?", "AI 앱이 블렌더·언리얼 같은 프로그램을 직접 조작할 수 있게 이어 주는 연결 방식이에요. 설치하면 말로 모델링·배치를 시킬 수 있어요."),
+           ("그래픽카드가 없어도 되나요?", "MCP와 스킬은 일반 PC면 충분해요. 이미지로 3D를 만드는 로컬 AI는 대부분 NVIDIA 그래픽카드(VRAM 8GB 이상)가 필요해요."),
+           ("회사 작업에 써도 되나요?", "저장소마다 라이선스가 달라요. 카드의 “주의” 표시(한국 제외·비상업용)를 먼저 보고, 원문 라이선스를 직접 확인하세요.")]
+    faq_html = ('<section class="as-faq"><h2>자주 묻는 질문</h2>'
+                + "".join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in faq) + '</section>')
+    faq_ld = jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
+
     d = OUT / "ai-setup"
     d.mkdir(exist_ok=True)
-    lv = {"쉬움": "🟢 쉬움", "보통": "🟡 보통", "어려움": "🔴 어려움"}
-    import guides as _gd
-    howto = {g["doc"].rstrip("/").lower(): g for g in _gd.load_all() if str(g.get("doc", "")).startswith("http")}
-
-    def how(x: dict) -> str:
-        g = howto.get(x["url"].rstrip("/").lower())
-        return f'<p><a class="rm-cta" href="../{learn_url(g)}">📘 한국어 설치·사용법</a></p>' if g else ""
+    root = "../"
     secs = ""
-    for area in aisetup.AREAS:
-        xs = [x for x in items if x["area"] == area]
+    for pg in AISETUP_PAGES:
+        xs = [x for x in items if area_of(x) is pg]
+        if xs:
+            secs += (f'<section class="as-sec"><div class="as-sh"><h2>{e(pg[2].split(" — ")[0])}</h2>'
+                     f'<a href="{root}ai-setup/{pg[0]}/">이 분야만 보기 →</a></div>'
+                     f'<ul class="as-grid">{"".join(card(x, root) for x in xs)}</ul></section>')
+    title = "AI로 3D 작업 환경 만들기 — 블렌더 MCP·스킬·로컬 AI 3D 생성"
+    nguide = sum(1 for x in items if x["_g"])
+    body = ('<article class="as-page"><div class="as-hero"><p class="as-eyebrow">AI 3D</p><h1>AI로 3D 작업 환경 만들기</h1>'
+            '<p class="lead">AI가 블렌더·언리얼을 직접 조작하게 하는 MCP부터 내 PC에서 이미지로 3D를 만드는 로컬 AI까지, 3D 작업에 쓰는 것만 골라 모았어요.</p>'
+            f'<ul class="as-stats"><li><b>{len(items)}</b>개 자료</li><li><b>{nguide}</b>개 한국어 가이드</li><li>링크 <b>매일</b> 확인</li></ul></div>'
+            + chips(None, root) + start + tools + secs + faq_html + feedback_html() + '</article>' + js)
+    (d / "index.html").write_text(page(
+        f"{title} - {SITE_TITLE}", body, root,
+        desc="블렌더·언리얼 MCP 연결, Claude 스킬, 로컬 AI 3D 생성(TRELLIS·Hunyuan3D), ComfyUI 3D 워크플로를 분야별·난이도별로 정리. 라이선스 주의(한국 제외·비상업용)까지 표시.",
+        canonical=f"{BASE_URL}/ai-setup/", extra_head=ld(items, f"{BASE_URL}/ai-setup/", title) + faq_ld), encoding="utf-8")
+
+    root = "../../"  # 분야별 페이지 — '블렌더 MCP', '이미지로 3D 만들기' 같은 검색어마다 입구
+    for pg in AISETUP_PAGES:
+        xs = [x for x in items if area_of(x) is pg]
         if not xs:
             continue
-        rows = "".join(f'<li class="as-item"><a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["repo"].split("/")[1])}</b></a>'
-                       f' <span class="k">{e(x["repo"].split("/")[0])} · ★ {x["stars"]:,} · {e(x["license"])} · {lv.get(x.get("level", ""), e(x.get("level", "")))}</span>'
-                       f'<p>{e(x["what"])}</p><p class="k">필요한 것: {e(x.get("need", ""))}</p>'
-                       + (f'<p class="as-warn">⚠️ {e(x["risk"])}</p>' if x.get("risk") else "") + f'{how(x)}</li>' for x in xs)
-        secs += f'<h2>{e(area)}</h2><ul class="as-list">{rows}</ul>'
-    body = ('<article class="doc"><h1>AI로 3D 작업 환경 만들기 — MCP·스킬·로컬 AI 자료 모음</h1>'
-            '<p class="lead">AI가 블렌더·언리얼을 직접 조작하게 하는 MCP, AI에게 3D 작업법을 알려 주는 스킬, 내 PC에서 이미지로 3D를 만드는 '
-            '로컬 AI까지 — 3D 작업에 쓰는 것만 골라 분야별로 모았습니다. 매주 두 번 새로 찾고, 링크는 매일 확인합니다.</p>'
-            '<div class="callout"><b>처음이라면 이 순서로</b><ol>'
-            '<li><b>MCP 연결</b> — 지금 쓰는 3D 툴에 맞는 MCP를 골라 AI 앱(Claude 등)과 연결하면, 말로 "의자 하나 만들어 줘"처럼 시킬 수 있어요.</li>'
-            '<li><b>스킬</b> — AI가 3D 작업을 더 정확히 하도록 작업 요령을 넣어 주는 파일 묶음이에요. MCP와 함께 쓰면 결과가 좋아져요.</li>'
-            '<li><b>로컬 AI 3D 생성·ComfyUI</b> — 이미지 한 장으로 3D 모델을 만들어요. 대부분 NVIDIA 그래픽카드가 필요하니 “필요한 것”을 먼저 확인하세요.</li>'
-            '</ol><p class="k">설치하는 프로그램은 모두 각 저장소의 안내와 라이선스를 직접 확인하세요. 🟢🟡🔴는 프로그래머가 아닌 3D 작업자 기준 난이도입니다. ⚠️는 라이선스 원문을 자동으로 읽어 찾은 주의 사항입니다 (한국 제외·비상업용·표시 없음).</p></div>'
-            + secs + feedback_html() + '</article>')
-    (d / "index.html").write_text(page(
-        f"AI로 3D 작업 환경 만들기 — 블렌더 MCP·스킬·로컬 AI 3D 생성 - {SITE_TITLE}", body, "../",
-        desc="블렌더·언리얼 MCP 연결, Claude 스킬, 로컬 AI 3D 생성(TRELLIS·Hunyuan3D), ComfyUI 3D 워크플로를 분야별·난이도별로 정리.",
-        canonical=f"{BASE_URL}/ai-setup/"), encoding="utf-8")
+        sd = d / pg[0]
+        sd.mkdir(exist_ok=True)
+        body = (f'<article class="as-page"><nav class="crumb"><a href="{root}ai-setup/">AI로 3D 작업 환경 만들기</a> › {e(pg[1])}</nav>'
+                f'<div class="as-hero"><p class="as-eyebrow">AI 3D · {e(pg[1])}</p><h1>{e(pg[2].split(" — ")[0])}</h1><p class="lead">{e(pg[3])}</p></div>'
+                + chips(pg, root) + tools + f'<section class="as-sec"><ul class="as-grid">{"".join(card(x, root) for x in xs)}</ul></section>'
+                + start + feedback_html() + '</article>' + js)
+        (sd / "index.html").write_text(page(
+            f"{pg[2]} - {SITE_TITLE}", body, root, desc=pg[3],
+            canonical=f"{BASE_URL}/ai-setup/{pg[0]}/", extra_head=ld(xs, f"{BASE_URL}/ai-setup/{pg[0]}/", pg[2])), encoding="utf-8")
     return len(items)
 
 
