@@ -1,0 +1,38 @@
+{
+  "id": "substance-3d-designer-cook-error-evaluating-functi-78e24",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Designer: [Cook] Error evaluating function in FX-Map node because input parameter is zero",
+  "title": "Designer: [Cook] Error evaluating function in FX-Map node because input paramete",
+  "summary": "Substance 3D Designer에서 FX-Map 노드를 연산할 때 입력 파라미터 값이 0이어서 발생하는 오류입니다. 주로 나누기 연산이나 크기 조절 과정에서 0으로 나누는 상황이 생길 때 나타납니다.",
+  "causes": [
+    "FX-Map 노드 내부의 수식이나 함수에서 분모가 0이 되는 연산이 포함된 경우",
+    "입력으로 연결된 노드의 파라미터(예: Scale, Count, Size) 값이 0으로 설정된 경우",
+    "랜덤화 함수나 패턴 생성기에서 크기나 개수 값을 0으로 지정한 경우"
+  ],
+  "steps": [
+    "Graph 뷰에서 오류가 발생한 FX-Map 노드를 더블클릭해 내부로 들어갑니다.",
+    "FX-Map 에디터에서 사용 중인 함수(Function) 노드와 Graph 구조를 살펴봅니다.",
+    "수식 노드 중에서 Division이나 Scale 연산의 입력값으로 0이 들어가는 부분이 있는지 확인합니다.",
+    "입력 파라미터 값이나 슬라이더가 0으로 되어 있다면 최소값(1 또는 0.001 등)으로 수정합니다.",
+    "필요한 경우 Clamp 노드를 추가해 파라미터 값이 0 이하로 떨어지지 않도록 방지합니다."
+  ],
+  "check": [
+    "Substance 3D Designer 상단 메뉴의 Edit → Recompute 또는 F5 키를 눌러 오류가 사라지는지 확인합니다.",
+    "Explorer 패널이나 2D View에서 해당 노드에 더 이상 빨간색 오류 아이콘이 표시되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "함수 노드를 작성할 때 분모가 0이 되는 상황에 대비해 안전 장치를 마련합니다.",
+    "슬라이더 파라미터의 Min 값을 0 대신 0.001 같은 작은 양수로 설정합니다."
+  ],
+  "keywords": [
+    "Substance Designer FX-Map 오류",
+    "input parameter is zero",
+    "Designer Cook Error",
+    "FX-Map 0 나누기",
+    "Substance Designer 에러 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-09T06:38:10+00:00"
+}
