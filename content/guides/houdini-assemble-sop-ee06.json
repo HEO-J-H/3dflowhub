@@ -5,19 +5,17 @@
   "group": "노드",
   "name": "Assemble SOP",
   "title": "Assemble — 조각 정리",
-  "summary": "Houdini의 Assemble SOP는 흩어진 조각(Fragments)들을 인식하여 패킹(Packing)하고, 파편이나 조각들을 하나의 오브젝트 단위로 묶어 조립(Assembly)해 주는 노드입니다.",
+  "summary": "Houdini의 Assemble SOP 노드로 흩어진 조각들을 인식해 패킹하고 파편을 오브젝트 단위로 조립하는 방법을 다룹니다. 조각들을 묶어 시뮬레이션 연산을 최적화할 때 씁니다.",
   "when": [
     "Voronoi Fracture 등으로 깨진 파편들을 각각 Packed Primitive로 변환하여 메모리를 아끼고 싶을 때",
     "건물 파괴 시뮬레이션 후 개별 조각들을 그룹화하거나 패밀리 단위로 묶을 때",
     "여러 개의 독립된 지오메트리 조각을 하나의 깔끔한 오브젝트로 정리하고 싶을 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "assemble 을 입력하고 엔터를 쳐서 Assemble SOP 노드를 생성합니다.",
-    "조각낼 지오메트리(예: Voronoi Fracture의 결과물)와 Assemble SOP 노드를 연결합니다.",
-    "파라미터 패널에서 Create Packed Geometry 옵션을 체크하여 조각들을 Packed Primitive로 변환합니다.",
-    "필요에 따라 Create Name Attribute를 켜서 각 조각에 고유한 이름표(Name)를 부여합니다.",
-    "뷰포트에서 조각들이 하나의 패키지 단위로 묶여 가벼워졌는지 확인합니다."
+    "네트워크 뷰에서 Tab 키를 누릅니다.",
+    "assemble 을 입력해 Assemble SOP 노드를 생성합니다.",
+    "분할된 지오메트리를 Assemble SOP 노드의 입력에 연결합니다.",
+    "파라미터 패널에서 Create Packed Geometry와 Create Name Attribute를 설정합니다."
   ],
   "params": [
     {
@@ -43,21 +41,29 @@
       "steps": [
         "Voronoi Fracture SOP로 건물을 여러 조각으로 쪼갭니다.",
         "그 뒤에 Assemble SOP를 연결하여 각 파편을 Packed Primitive로 변환합니다.",
-        "Rigid Body Solver에 입력하여 시뮬레이션 연산 속도를 대폭 높입니다."
+        "Rigid Body Solver에 입력하여 시뮬레이션 연산 속도를 높입니다."
       ]
     },
     {
       "title": "흩어진 파편에 고유 이름 부여",
       "steps": [
-        "Connectivity SOP와 Blast SOP 등으로 분리된 조각들을 준비합니다.",
-        "Assemble SOP를 연결하고 Create Name 속성을 활성화합니다.",
-        "Alembic 등 외부 파일로 캐시를 내보낼 때 개별 오브젝트 이름으로 활용합니다."
+        "분리된 조각들을 준비합니다.",
+        "Assemble SOP를 연결하고 Name 속성 옵션을 활성화합니다.",
+        "외부 파일로 캐시를 내보낼 때 개별 오브젝트 이름으로 활용합니다."
+      ]
+    },
+    {
+      "title": "패밀리 단위 그룹화",
+      "steps": [
+        "Pack By Attribute 파라미터에 특정 속성을 지정합니다.",
+        "지정한 속성 값을 기준으로 파편들을 묶어 패킹합니다."
       ]
     }
   ],
   "mistakes": [
-    "Packed Geometry가 켜져 있어 서브오브젝트 수정이 안 됨 → Explode나 Unpack SOP를 사용하여 풀어준 뒤 수정합니다.",
-    "Name 속성이 생성되지 않아 후속 노드에서 조각을 인식하지 못함 → Create Name Attribute 옵션이 켜져 있는지 확인합니다."
+    "Packed Geometry가 켜져 있어 서브오브젝트 수정이 안 됨 → Unpack SOP를 사용하여 풀어준 뒤 수정합니다.",
+    "Name 속성이 생성되지 않아 후속 노드에서 조각을 인식하지 못함 → Create Name Attribute 옵션이 켜져 있는지 확인합니다.",
+    "파편들이 예상과 다른 단위로 묶임 → Pack By Attribute 설정을 확인합니다."
   ],
   "related": [
     "Voronoi Fracture SOP",
@@ -90,5 +96,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 카테고리 및 기능 구조를 충실히 반영하고, Houdini의 정확한 노드 영문 명칭과 파라미터 설정을 단계별로 잘 구성했습니다."
-  }
+  },
+  "improved_at": "2026-12-09T10:58:31.415733+00:00",
+  "improve_note": "문장 윤문을 거쳐 자연스러운 한국어로 다듬고 검색용 summary 길이를 조정했습니다."
 }
