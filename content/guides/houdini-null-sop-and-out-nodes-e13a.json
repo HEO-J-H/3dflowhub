@@ -5,19 +5,19 @@
   "group": "노드",
   "name": "Null SOP and OUT nodes",
   "title": "Null — 출력 표시 노드",
-  "summary": "Null SOP는 네트워크를 정리하고 연결 지점을 표시하는 용도이며, OUT 노드는 최종 결과를 외부 파일이나 다른 컨텍스트로 내보내는 출력 포인트입니다.",
+  "summary": "Null SOP와 OUT 노드로 Houdini 네트워크를 정리하고 최종 결과를 내보내는 기능이다. 복잡한 지오메트리 흐름을 명확하게 구분하거나 다른 컨텍스트로 전달할 때 쓴다.",
   "when": [
     "복잡한 SOP 네트워크를 시각적으로 구분하고 싶을 때",
     "여러 파이프라인을 하나의 흐름으로 묶어 관리하고 싶을 때",
     "렌더링이나 파일 출력 등 최종 결과를 다른 컨텍스트에 전달해야 할 때"
   ],
   "steps": [
-    "Network View에서 Tab 키 → Null 입력 → Null SOP 생성",
-    "노드 이름을 의미 있게 Rename (예: \"_geo_main\")",
-    "필요한 SOP 출력 포트를 Null에 연결 (입력 포트에 끌어다 놓기)",
-    "Display Flag(파란 원)와 Render Flag(노란 원)를 필요에 따라 켜고 끈다",
-    "OUT 노드를 만들려면 Tab → Output 입력 → OUT SOP 생성",
-    "OUT SOP에 최종 SOP를 연결하고 파라미터에서 파일 경로나 Export 옵션을 설정한다"
+    "Network View에서 Tab 키를 누르고 Null을 입력해 Null SOP를 생성한다",
+    "노드 이름을 의미 있게 바꾼다",
+    "필요한 SOP 출력 포트를 Null에 연결한다",
+    "Display Flag와 Render Flag를 목적에 맞게 설정한다",
+    "OUT 노드를 만들려면 Tab 키를 누르고 Output을 입력해 OUT SOP를 생성한다",
+    "OUT SOP에 최종 SOP를 연결하고 파라미터에서 파일 경로를 설정한다"
   ],
   "params": [
     {
@@ -49,19 +49,27 @@
     {
       "title": "네트워크 정리용 Null 사용",
       "steps": [
-        "Tab → Null 생성 → \"_geo_body\" 로 Rename",
-        "Body 파트 SOP들을 모두 Null 입력에 연결",
-        "Null에 Color를 파란색으로 지정해 시각적 구분",
-        "필요 시 Null에 Display Flag를 켜서 중간 결과 확인"
+        "Tab 키를 누르고 Null을 생성한 뒤 이름을 바꾼다",
+        "바디 파트 SOP들을 모두 Null 입력에 연결한다",
+        "Null에 색을 지정해 시각적으로 구분한다",
+        "필요 시 Null에 Display Flag를 켜서 중간 결과를 확인한다"
       ]
     },
     {
       "title": "Geometry를 Alembic으로 Export",
       "steps": [
-        "최종 모델 SOP에 Tab → Output 생성 → OUT SOP 연결",
-        "OUT 파라미터에서 File을 \"$HIP/geo/model.abc\" 로 지정",
-        "Export 옵션을 켜고 파일 형식을 Alembic(.abc)으로 선택",
-        "Render 또는 ROP에서 실행해 파일 생성"
+        "최종 모델 SOP에 Tab 키를 누르고 Output을 생성해 OUT SOP를 연결한다",
+        "OUT 파라미터에서 File 경로를 지정한다",
+        "파일 형식을 Alembic(.abc)으로 선택한다",
+        "렌더링을 실행해 파일을 생성한다"
+      ]
+    },
+    {
+      "title": "오브젝트 간 레퍼런스 연결",
+      "steps": [
+        "특정 단계의 지오메트리 끝단에 Null SOP를 배치한다",
+        "다른 네트워크나 오브젝트에서 이 Null 노드를 경로로 참조한다",
+        "원본 네트워크가 수정되더라도 참조 지점을 일정하게 유지한다"
       ]
     }
   ],
@@ -96,5 +104,7 @@
     "Null",
     "Null SOP"
   ],
-  "at": "2026-11-05T19:10:12.013436+00:00"
+  "at": "2026-11-05T19:10:12.013436+00:00",
+  "improved_at": "2026-12-09T06:08:03.452191+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 조정하고, examples를 3개로 맞추었으며, 불필요한 번역투를 정돈함"
 }

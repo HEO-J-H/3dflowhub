@@ -5,19 +5,19 @@
   "group": "재질",
   "name": "Material Instances",
   "title": "Material Instance — 재질 변형 빨리",
-  "summary": "Unreal Engine의 Material Instance는 원본 Material(Master Material)을 다시 컴파일하지 않고도 색상, 거칠기, 텍스처 등의 파라미터를 실시간으로 빠르게 변경할 수 있게 해주는 기능입니다.",
+  "summary": "Unreal Engine의 Material Instance는 원본 Master Material을 다시 컴파일하지 않고 파라미터를 실시간으로 변경하는 기능입니다. 동일한 Shader를 공유하면서 색상이나 텍스처만 다르게 바꿀 때 씁니다.",
   "when": [
     "동일한 머티리얼을 공유하면서 색상이나 텍스처만 미세하게 다른 여러 오브젝트를 만들 때",
-    "대형 프로젝트에서 머티리얼 컴파일 시간을 줄이고 렌더링 성능을 최적화할 때",
-    "게임 플레이 중 블루프린트를 통해 머티리얼의 파라미터를 동적으로 변경하고 싶을 때"
+    "대형 프로젝트에서 머티리얼 Compile 시간을 줄이고 렌더링 성능을 최적화할 때",
+    "게임 플레이 중 Blueprint를 통해 머티리얼의 파라미터를 동적으로 변경하고 싶을 때"
   ],
   "steps": [
-    "Content Browser에서 기반이 될 Master Material을 엽니다.",
-    "변경하고 싶은 속성(색상, 텍스처 등)의 노드 핀을 우클릭하고 'Convert to Parameter'를 선택하여 이름을 지정합니다.",
-    "Material을 저장하고 닫은 뒤, Content Browser에서 해당 Material을 우클릭합니다.",
-    "우클릭 메뉴에서 'Create Material Instance'를 선택하여 Instance 에셋을 생성합니다.",
-    "생성된 Material Instance 에셋을 더블 클릭하여 엽니다.",
-    "상세 패널(Details)에서 파라미터 체크박스를 켜고 원하는 값으로 수정하여 결과를 확인합니다."
+    "Content Browser에서 기반이 될 Master Material을 연다.",
+    "변경하고 싶은 속성의 노드 핀을 우클릭하고 'Convert to Parameter'를 선택해 파라미터로 변환한다.",
+    "머티리얼을 저장하고 닫은 뒤, Content Browser에서 해당 머티리얼을 우클릭한다.",
+    "우클릭 메뉴에서 'Create Material Instance'를 선택해 Instance 에셋을 만든다.",
+    "생성된 Material Instance 에셋을 더블 클릭하여 연다.",
+    "Details 패널에서 파라미터 체크박스를 켜고 원하는 값으로 수정한다."
   ],
   "params": [
     {
@@ -41,24 +41,32 @@
     {
       "title": "자동차 차체 색상 변경",
       "steps": [
-        "차체용 Master Material에 Base Color를 Vector Parameter로 설정합니다.",
-        "Material Instance를 여러 개 생성합니다.",
-        "각 인스턴스마다 Vector Parameter 값을 빨간색, 파란색, 검은색 등으로 다르게 지정합니다.",
-        "동일한 차량 모델에 각각의 Instance를 적용합니다."
+        "차체용 Master Material에 Base Color를 Vector Parameter로 설정한다.",
+        "Material Instance를 여러 개 만든다.",
+        "각 인스턴스마다 Vector Parameter 값을 빨간색과 파란색으로 다르게 지정한다."
       ]
     },
     {
       "title": "벽면 타일의 거칠기 조절",
       "steps": [
-        "타일 머티리얼의 Roughness 노드에 Scalar Parameter를 연결합니다.",
-        "Material Instance를 생성하여 Roughness 값을 높여 건조한 느낌을 줍니다.",
-        "또 다른 Instance에서는 Roughness 값을 낮추어 젖은 타일 표현을 만듭니다."
+        "타일 머티리얼의 Roughness 노드에 Scalar Parameter를 연결한다.",
+        "Material Instance를 생성하여 Roughness 값을 높여 건조한 느낌을 낸다.",
+        "다른 Instance에서는 Roughness 값을 낮추어 젖은 타일 표현을 만든다."
+      ]
+    },
+    {
+      "title": "캐릭터 의상 패턴 교체",
+      "steps": [
+        "의상 머티리얼의 텍스처 샘플러를 Texture Parameter로 변환한다.",
+        "Material Instance를 생성한다.",
+        "Instance에서 의상 텍스처를 다른 무늬의 텍스처로 교체한다."
       ]
     }
   ],
   "mistakes": [
-    "Master Material에서 파라미터로 변환하지 않음 → Material Instance에서 값을 수정할 수 없음. 원본 Material에서 'Convert to Parameter'를 먼저 실행하세요.",
-    "너무 많은 수의 개별 Master Material 생성 → Shader 컴파일 부하증가 및 최적화 저하. 공통된 속성은 Master Material로 묶고 Instance를 활용하세요."
+    "Master Material에서 파라미터로 변환하지 않음 → Material Instance에서 값을 수정할 수 없다. 원본 머티리얼에서 'Convert to Parameter'를 먼저 실행한다.",
+    "너무 많은 수의 개별 Master Material 생성 → Shader Compile 부하가 증가하고 최적화가 저하된다. 공통된 속성은 Master Material로 묶고 Instance를 활용한다.",
+    "Instance 패널에서 오버라이드 체크박스를 켜지 않음 → 값을 입력해도 화면에 반영되지 않는다. 수정할 파라미터 이름 왼쪽에 있는 체크박스를 켠다."
   ],
   "related": [
     "Master Material",
@@ -85,5 +93,7 @@
     "Content Browser",
     "Master Material"
   ],
-  "at": "2026-11-05T15:44:09.110151+00:00"
+  "at": "2026-11-05T15:44:09.110151+00:00",
+  "improved_at": "2026-12-09T06:07:45.849966+00:00",
+  "improve_note": "요약문 글자 수를 90~150자로 맞추고, 예시를 3개로 늘렸으며, 실수를 3개로 보완하고 한국어 문체를 자연스럽게 다듬음."
 }
