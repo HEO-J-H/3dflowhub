@@ -1,0 +1,109 @@
+{
+  "id": "blender-keyframes-basics-603b",
+  "guide_id": "blender-keyframes-basics-603b",
+  "tool": "Blender",
+  "name": "Keyframes basics",
+  "title": "키프레임 넣기(I)",
+  "overview": "Blender의 Keyframes는 Timeline과 F-Curve에 속성 변화를 기록해 오브젝트나 캐릭터의 움직임을 만드는 애니메이션의 근간입니다. 내부적으로는 시간축(Frame)에 따른 뼈대, 메쉬, 재질의 파라미터 값 변화를 수학적 곡선으로 보간하여 프레임별 상태를 계산합니다.",
+  "access": "3D Viewport에서 Hotkey I 키를 눌러 Insert Keyframe Menu를 엽니다. 메뉴나 프로퍼티 패널에서는 각 파라미터 위에 Mouse를 올리고 우클릭하여 Insert Keyframe을 선택하거나, Timeline 헤더의 Auto Keying(빨간색 동그라미 아이콘)을 켤 수 있습니다.",
+  "options": [
+    {
+      "name": "Location",
+      "value": "X, Y, Z 좌표",
+      "effect": "오브젝트의 3차원 위치 이동 값을 Keyframe에 기록합니다.",
+      "tip": "특정 축(예: Z축만)에만 키를 넣으려면 Alt+I를 활용해 단일 채널을 지정할 수 있습니다."
+    },
+    {
+      "name": "Rotation",
+      "value": "XYZ Euler / Quaternion",
+      "effect": "오브젝트의 각도 회전 변화를 기록합니다.",
+      "tip": "짐벌 락(Gimbal Lock) 문제를 방지하려면 캐릭터 애니메이션 시 Quaternion 모드나 XYZ 순서를 확인하세요."
+    },
+    {
+      "name": "Scale",
+      "value": "X, Y, Z 배율 (기본값 1.0)",
+      "effect": "오브젝트의 크기 확대 및 축소 변화를 기록합니다.",
+      "tip": "애니메이션 전 반드시 Ctrl+A를 눌러 Scale을 1.0으로 Apply(적용)해야 왜곡을 막을 수 있습니다."
+    },
+    {
+      "name": "Location & Rotation",
+      "value": "복합 채널",
+      "effect": "위치와 회전 값을 동시에 기록하여 작업 단계를 줄입니다.",
+      "tip": "가장 빈번하게 사용하는 조합이므로 I 키 메뉴에서 상위권에 위치합니다."
+    },
+    {
+      "name": "Available",
+      "value": "활성 채널",
+      "effect": "이미 애니메이션 채널이 존재하거나 Driver가 연결된 파라미터에만 키를 추가합니다.",
+      "tip": "불필요한 데이터가 쌓이는 것을 방지하여 F-Curve 창을 깔끔하게 유지합니다."
+    },
+    {
+      "name": "Auto Keying",
+      "value": "On / Off (기본값 Off)",
+      "effect": "Timeline에서 오브젝트를 이동·회전·스케일 조작할 때 수동으로 I 키를 누르지 않아도 자동으로 Keyframe을 생성합니다.",
+      "tip": "빠른 러프 애니메이션 작업에는 편리하지만, 의도치 않은 프레임에 키가 박힐 수 있어 주의가 필요합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Dope Sheet",
+      "desc": "모든 Keyframe의 타이밍을 블록 형태로 보여주며, 전체적인 타이밍 조절과 키 복사·이동에 적합합니다."
+    },
+    {
+      "name": "Graph Editor",
+      "desc": "Keyframe 사이의 보간 곡선(F-Curve)을 직접 제어하여 감도, 탄성, 속도 감속(Ease-in/out)을 정밀하게 다듬습니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "바운딩 볼 애니메이션 제작",
+      "steps": [
+        "Timeline의 1프레임에서 구를 바닥에 두고 I 키를 눌러 Location Keyframe을 추가합니다.",
+        "15프레임으로 이동한 뒤 구를 위로 올리고 I 키를 눌러 정점을 기록합니다.",
+        "30프레임으로 이동해 다시 바닥으로 내린 뒤 첫 프레임의 Keyframe을 Shift+D로 복사해 붙여넣습니다.",
+        "Graph Editor에서 탄성 곡선을 수정하여 자연스러운 낙하 반동을 만듭니다."
+      ]
+    },
+    {
+      "title": "카메라 턴테이블 워크스루",
+      "steps": [
+        "Camera 오브젝트를 선택하고 1프레임에서 Z축 회전값에 Keyframe을 넣습니다.",
+        "마지막 프레임(예: 120프레임)으로 이동하여 Z축 회전값에 360도를 입력하고 Keyframe을 추가합니다.",
+        "Graph Editor에서 보간 방식을 Linear로 변경하여 회전 속도가 일정하게 유지되도록 설정합니다.",
+        "스페이스바를 눌러 끊김 없는 회전 애니메이션을 확인합니다."
+      ]
+    },
+    {
+      "title": "자동 키잉을 활용한 러프 스케치",
+      "steps": [
+        "Timeline 헤더의 Auto Keying 버튼을 켭니다.",
+        "1프레임에서 오브젝트를 원하는 위치에 배치합니다.",
+        "20프레임으로 이동해 오브젝트를 회전시키면 자동으로 Keyframe이 생성됩니다.",
+        "Dope Sheet에서 생성된 Keyframe 블록을 드래그하여 타이밍 전체를 늘리거나 줄입니다."
+      ]
+    }
+  ],
+  "performance": [
+    "Keyframe 데이터 자체는 가볍지만, 수많은 오브젝트에 개별 키가 들어가면 Viewport 재생 시 병목이 발생할 수 있습니다.",
+    "복잡한 씬에서는 Playback 설정을 Frame Dropping으로 두어 실시간 프레임 속도를 유지합니다.",
+    "캐릭터 릭 애니메이션 시 불필요한 본(Bone) 채널에 Auto Keying으로 키가 생기지 않도록 필요한 채널만 잠급니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "I 키를 눌렀는데 Keyframe이 생성되지 않아요",
+      "fix": "Mouse 커서가 3D Viewport 안에 있는지 확인하고, 포커스가 올바른 창에 있는지 체크합니다. 프로퍼티 패널 값 위라면 우클릭하여 직접 삽입해야 합니다."
+    },
+    {
+      "symptom": "오브젝트 크기가 애니메이션 도중 찌그러지거나 이상하게 변해요",
+      "fix": "오브젝트 모드에서 Ctrl+A를 누르고 Apply Scale을 실행한 뒤 다시 Keyframe을 넣습니다."
+    },
+    {
+      "symptom": "재생하면 애니메이션 속도가 너무 빠르거나 느려요",
+      "fix": "Dope Sheet나 Graph Editor에서 Keyframe 간격을 넓히거나 좁혀서 타이밍을 조정합니다."
+    }
+  ],
+  "versions": "Blender 4.x 대에서는 Keyframe 채널 관리와 Keying Set 인터페이스가 개편되어 Viewport 상단 및 채널 대화상자의 접근성이 더욱 직관적으로 개선되었습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Keyframes%20basics",
+  "grounded": true,
+  "at": "2026-12-09T22:21:16+00:00"
+}
