@@ -1,0 +1,136 @@
+{
+  "id": "blender-inset-faces-17a3",
+  "guide_id": "blender-inset-faces-17a3",
+  "tool": "Blender",
+  "name": "Inset Faces",
+  "title": "Inset — 면 안쪽으로 면 넣기",
+  "overview": "Blender의 Inset Faces 도구는 선택한 면의 안쪽에 새로운 테두리 면을 생성하여 입체적인 디테일을 더할 때 씁니다. 테두리의 두께와 깊이를 Mouse 드래그와 Hotkey로 실시간 조절할 수 있어 창문 틀이나 패널 라인 모델링에 자주 활용됩니다.",
+  "access": "Edit Mode 진입 후 Viewport 상단 메뉴 Mesh ➔ Faces ➔ Inset Faces, 툴바의 Inset Faces 아이콘, 또는 Hotkey I를 눌러 실행합니다.",
+  "options": [
+    {
+      "name": "Thickness",
+      "value": "마우스 움직임 / 기본값 미정",
+      "effect": "새로 생성되는 테두리 면의 두께를 조절합니다.",
+      "tip": "Mouse 커서를 멀리 움직일수록 두께가 두꺼워집니다."
+    },
+    {
+      "name": "Depth",
+      "value": "Ctrl + 마우스 움직임",
+      "effect": "안쪽 면을 밀어 넣거나 띄우는 깊이를 설정합니다.",
+      "tip": "Ctrl 키를 누른 상태로 드래그하면 요철을 만들 수 있습니다."
+    },
+    {
+      "name": "Boundary",
+      "value": "체크박스 / 기본값 On",
+      "effect": "열린 경계(Boundary Edge) 부근에서도 테두리 면을 생성합니다.",
+      "tip": "오픈 메시 구조 작업 시 경계면 처리 방식을 바꿉니다."
+    },
+    {
+      "name": "Offset Even",
+      "value": "체크박스 / 기본값 On",
+      "effect": "모서리를 따라 테두리 두께를 균일하게 유지합니다.",
+      "tip": "비정형 사각형이나 복잡한 모서리에서 두께가 일그러지지 않도록 잡아줍니다."
+    },
+    {
+      "name": "Offset Relative",
+      "value": "체크박스",
+      "effect": "인접한 두 테두리 모서리의 평균 길이에 맞춰 두께와 깊이를 비례 조절합니다.",
+      "tip": "크기가 불균일한 면들을 한꺼번에 처리할 때 유용합니다."
+    },
+    {
+      "name": "Edge Rail",
+      "value": "체크박스",
+      "effect": "새로운 테두리 면 사이의 모서리를 기존 인셋 면의 모서리에 정렬합니다.",
+      "tip": "Topology의 흐름을 유지해야 할 때 켭니다."
+    },
+    {
+      "name": "Outset",
+      "value": "O 키",
+      "effect": "테두리가 안쪽이 아니라 바깥쪽으로 자라나도록 확장합니다.",
+      "tip": "오브젝트 외곽을 두껍게 감싸는 패널을 만들 때 씁니다."
+    },
+    {
+      "name": "Select Outer",
+      "value": "체크박스",
+      "effect": "실행 후 선택 영역을 새로 생성된 테두리 면으로 전환합니다.",
+      "tip": "연속해서 후속 작업을 할 때 선택 과정을 줄여줍니다."
+    },
+    {
+      "name": "Individual",
+      "value": "I 키",
+      "effect": "연결된 덩어리가 아니라 선택된 각 면마다 개별적으로 Inset을 적용합니다.",
+      "tip": "여러 면을 한 번에 선택하고 각각 독립된 액자 틀처럼 만들 때 씁니다."
+    },
+    {
+      "name": "Interpolate",
+      "value": "체크박스",
+      "effect": "UV, Color Attributes, Vertex 그룹 가중치 등 메시 데이터를 새로 생성된 테두리 Vertex에 보간합니다.",
+      "tip": "텍스처나 웨이트가 입혀진 상태에서 디테일을 더할 때 유용합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Connected Inset",
+      "desc": "기본 모드로, 선택한 여러 면을 하나의 덩어리로 묶어서 안쪽에 테두리 면을 만듭니다."
+    },
+    {
+      "name": "Individual Inset",
+      "desc": "I 키를 눌러 활성화하며, 선택된 각 면마다 독립적으로 테두리 면을 생성합니다."
+    },
+    {
+      "name": "Outset Mode",
+      "desc": "O 키를 눌러 안쪽이 아닌 바깥쪽 방향으로 테두리 면을 확장합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "건축 창문 틀 패널 제작",
+      "steps": [
+        "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "숫자 3 키를 눌러 Face Select 모드로 전환하고 창문이 들어갈 면을 선택합니다.",
+        "I 키를 눌러 Inset Faces를 실행하고 적당한 Thickness로 테두리 두께를 잡습니다.",
+        "Ctrl 키를 누른 상태로 Mouse를 밀어 안쪽으로 파이는 Depth를 줍니다."
+      ]
+    },
+    {
+      "title": "개별 타일 형태의 패널 라인 만들기",
+      "steps": [
+        "바닥이나 벽면 오브젝트의 Edit Mode에서 면들을 다중 선택합니다.",
+        "I 키를 누른 뒤 다시 I 키를 눌러 Individual 모드를 활성화합니다.",
+        "각 면의 안쪽에 독립된 테두리 면이 생기도록 Mouse로 두께를 조절합니다.",
+        "Ctrl 키를 이용해 각 면의 깊이를 살짝 주어 입체적인 타일 패턴을 완성합니다."
+      ]
+    },
+    {
+      "title": "외곽 확장을 통한 장갑판 부착",
+      "steps": [
+        "로봇 갑옷 모델의 특정 면들을 선택합니다.",
+        "I 키를 누른 뒤 O 키를 눌러 Outset 모드로 전환합니다.",
+        "Mouse를 바깥쪽으로 움직여 기존 면보다 큰 외곽 테두리 면을 만듭니다.",
+        "E 키를 눌러 바깥쪽으로 돌출시키고 경계면에 Bevel을 주어 장갑판 디테일을 완성합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "밀도가 아주 높은 고정밀 메시에서 수백 개의 면을 한꺼번에 Individual Inset 하면 연산이 지연될 수 있습니다.",
+    "Offset Even이나 Edge Rail 옵션은 복잡한 Topology에서 계산량을 늘리므로 불필요한 경우 끄고 작업합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Inset을 적용할 때 테두리 두께가 한쪽으로 치우치거나 찌그러집니다.",
+      "fix": "오브젝트 모드에서 Ctrl + A를 누르고 Scale을 적용(Apply Scale)하여 스케일 값을 1.0으로 초기화한 뒤 다시 시도합니다."
+    },
+    {
+      "symptom": "면들이 서로 겹치거나 비틀리는 현상이 발생합니다.",
+      "fix": "Offset Even 옵션이 켜져 있는지 확인하고, 너무 깊게 밀어 넣었거나 좁은 공간에서 한계치를 초과했는지 확인합니다."
+    },
+    {
+      "symptom": "여러 면을 선택했는데 하나의 큰 틀이 아니라 각 면마다 따로 인셋이 적용됩니다.",
+      "fix": "실행 중에 실수로 I 키를 눌러 Individual 모드가 켜진 것이므로, I 키를 한 번 더 눌러 해제합니다."
+    }
+  ],
+  "versions": "최신 Blender 버전에서는 상태 바에 Hotkey 안내가 실시간으로 표시되며, 하단 Adjust Last Operation 패널에서 세부 옵션을 정밀하게 제어할 수 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/inset_faces.html",
+  "grounded": true,
+  "at": "2026-12-09T13:49:47+00:00"
+}
