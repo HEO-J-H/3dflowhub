@@ -5,19 +5,18 @@
   "group": "렌더링",
   "name": "Lights and environment light",
   "title": "조명·환경광",
-  "summary": "Houdini에서 Lights와 Environment Light는 씬 내에 광원을 배치하고 HDRI 배경을 적용하여 사실적인 빛과 그림자, 반사를 만드는 핵심 시스템입니다.",
+  "summary": "Houdini의 Lights와 Environment Light로 씬에 광원을 배치하고 HDRI를 적용해 빛과 그림자, 반사를 만드는 기능이다. 물리적 렌더링 셋업을 구성할 때 쓴다.",
   "when": [
-    "VFX 시뮬레이션 씬에서 정교한 3D 캐릭터나 오브젝트를 렌더링할 때",
-    "HDRI 맵을 활용해 주변 환경의 반사와 간접광을 자연스럽게 표현할 때",
-    "Karma 렌더러를 사용해 물리적으로 정확한 라이팅 셋업을 구성할 때"
+    "시뮬레이션 씬에서 3D 캐릭터나 오브젝트를 렌더링할 때",
+    "HDRI 맵을 활용해 주변 환경의 반사와 간접광을 표현할 때",
+    "Karma 렌더러로 물리 기반 라이팅을 구성할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 /out 또는 /stage 레벨로 이동합니다.",
-    "Tab 키를 누르고 'Light' 또는 'Dome Light'를 검색하여 노드를 생성합니다.",
-    "네트워크 뷰에서 생성된 라이트 노드를 선택하고 파라미터 패널(Parameter Pane)을 엽니다.",
-    "Light 탭에서 Intensity(강도)와 Exposure(노출) 값을 조절하여 밝기를 맞춥니다.",
-    "Environment Light의 경우 Texture 파라미터에서 HDRI 파일(.exr, .hdr)을 불러옵니다.",
-    "Render View를 실행하여 뷰포트에서 조명 결과물을 실시간으로 확인합니다."
+    "네트워크 뷰에서 /stage 또는 /out 레벨로 이동한다.",
+    "Tab 키를 누르고 Light 또는 Dome Light를 검색해 노드를 만든다.",
+    "파라미터 패널에서 Intensity와 Exposure 값을 조절해 밝기를 맞춘다.",
+    "Dome Light의 Texture 파라미터에서 HDRI 파일을 불러온다.",
+    "Render View를 실행해 Viewport에서 조명 결과를 확인한다."
   ],
   "params": [
     {
@@ -49,23 +48,32 @@
     {
       "title": "HDRI 환경 조명 셋업",
       "steps": [
-        "Stage 레벨에서 Tab 키를 눌러 Dome Light 노드를 생성합니다.",
-        "파라미터 창의 Texture 항목에서 준비된 야외 HDRI 이미지 파일을 선택합니다.",
-        "Rotate 파라미터를 조절하여 HDRI 배경의 빛 방향과 그림자 위치를 맞춥니다."
+        "Stage 레벨에서 Tab 키를 눌러 Dome Light 노드를 만든다.",
+        "파라미터 창의 Texture 항목에서 야외 HDRI 이미지 파일을 선택한다.",
+        "Rotate 파라미터를 조절해 배경의 빛 방향과 그림자 위치를 맞춘다."
       ]
     },
     {
-      "title": "포인트 라이트로 특정 오브젝트 강조",
+      "title": "포인트 Light로 특정 오브젝트 강조",
       "steps": [
-        "Network View에서 Point Light 노드를 생성하고 씬 중앙에 배치합니다.",
-        "Intensity를 높여 메인 피사체에 국부적인 하이라이트를 만듭니다.",
-        "Render View를 켜고 Falloff 설정을 확인하며 빛의 감쇠 범위를 조절합니다."
+        "Network View에서 Point Light 노드를 만들고 씬 중앙에 놓는다.",
+        "Intensity를 높여 메인 피사체에 국부적인 하이라이트를 만든다.",
+        "Render View를 켜고 Falloff 설정을 확인하며 빛의 감쇠 범위를 조절한다."
+      ]
+    },
+    {
+      "title": "키 Light와 필 Light 조합",
+      "steps": [
+        "두 개의 Light 노드를 생성해 각각 주광원과 보조광으로 지정한다.",
+        "키 Light의 Intensity를 높여 주된 그림자를 만든다.",
+        "필 Light의 밝기를 낮추고 어두운 암부 디테일을 보완한다."
       ]
     }
   ],
   "mistakes": [
-    "빛이 너무 어둡거나 보이지 않음 → Intensity나 Exposure 값이 너무 낮게 설정되었는지 확인하고 값을 올립니다.",
-    "HDRI 배경이 깨지거나 검게 나옴 → Texture 파일 경로가 잘못되었거나 지원하지 않는 파일 형식인지 확인합니다."
+    "빛이 너무 어둡거나 보이지 않음 → Intensity나 Exposure 값이 너무 낮게 설정되었는지 확인하고 값을 올린다.",
+    "HDRI 배경이 깨지거나 검게 나옴 → Texture 파일 경로가 올바른지 확인한다.",
+    "그림자가 지나치게 진함 → Shadow Color나 Light의 섀도 샘플 설정을 조절한다."
   ],
   "related": [
     "Karma",
@@ -95,5 +103,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 문서의 노드 경로와 파라미터 이름을 정확히 반영하고 실무적인 단계별 가이드를 유지하세요."
-  }
+  },
+  "improved_at": "2026-12-10T03:21:53.227645+00:00",
+  "improve_note": "요약문 글자 수를 90~150자 사이로 맞추고, 예시를 3개로 늘렸으며, 실수를 3개로 보완하고 반복되는 한국어 말투를 정돈함."
 }

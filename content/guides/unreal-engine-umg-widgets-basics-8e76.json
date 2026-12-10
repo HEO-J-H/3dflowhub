@@ -5,7 +5,7 @@
   "group": "블루프린트",
   "name": "UMG widgets basics",
   "title": "UMG — 화면 UI",
-  "summary": "Unreal Engine의 UMG(Unreal Motion Graphics)는 게임 내 체력 바, 메인 메뉴, 인벤토리 같은 시각적 유저 인터페이스(UI)를 시각적으로 디자인하고 구현하는 강력한 툴입니다.",
+  "summary": "Unreal Engine의 UMG(Unreal Motion Graphics)로 게임 내 체력 바나 메인 메뉴 같은 유저 인터페이스를 디자인하고 구현하는 방법입니다. HUD를 화면에 띄울 때 씁니다.",
   "when": [
     "화면에 플레이어 체력이나 미니맵 같은 HUD를 띄울 때",
     "메인 메뉴, 일시정지 창 등 게임 UI 화면을 만들 때",
@@ -13,11 +13,11 @@
   ],
   "steps": [
     "Content Browser 빈 공간에서 우클릭 후 User Interface → Widget Blueprint를 선택합니다.",
-    "부모 클래스로 User Widget을 선택하고 위젯 블루프린트 이름을 지정합니다.",
+    "부모 클래스로 User Widget을 선택하고 위젯 Blueprint 이름을 지정합니다.",
     "생성된 위젯을 더블클릭하여 UMG Designer 탭을 엽니다.",
     "Palette 패널에서 Button, Text 같은 UI 요소를 드래그하여 Canvas Panel 위로 배치합니다.",
-    "Details 패널에서 크기, 위치, 텍스트 내용을 수정하고 컴파일 후 저장합니다.",
-    "레벨 블루프린트에서 Create Widget 노드와 Add to Viewport 노드를 연결해 화면에 띄웁니다."
+    "Details 패널에서 크기, 위치, 텍스트 내용을 수정하고 Compile 후 저장합니다.",
+    "레벨 Blueprint에서 Create Widget 노드와 Add to Viewport 노드를 연결해 화면에 띄웁니다."
   ],
   "params": [
     {
@@ -61,11 +61,20 @@
         "Details 패널에서 버튼의 색상과 텍스트 내용을 'Game Start'로 바꿉니다.",
         "버튼의 Details 패널 하단에서 On Clicked 이벤트 노드를 추가하여 레벨 이동 로직을 연결합니다."
       ]
+    },
+    {
+      "title": "인벤토리 창 토글 구현",
+      "steps": [
+        "인벤토리 위젯 Blueprint를 생성하고 화면 중앙에 배치합니다.",
+        "Player Controller나 Character Blueprint에서 I 키 입력 이벤트를 추가합니다.",
+        "Flip Flop 노드를 사용하여 Add to Viewport와 Remove from Parent 노드를 번갈아 실행합니다."
+      ]
     }
   ],
   "mistakes": [
-    "Resolution 변경 시 UI가 깨짐 → Canvas Panel에 올바른 Anchor 설정을 지정하지 않은 경우이므로 위젯의 앵커를 모서리나 중앙에 정확히 고정합니다.",
-    "UI가 화면에 나타나지 않음 → Add to Viewport 노드를 누락했거나 호출하지 않은 경우이므로 레벨 블루프린트에서 위젯 생성 후 뷰포트 추가 노드가 연결되었는지 확인합니다."
+    "Resolution 변경 시 UI가 깨짐 → Canvas Panel에 올바른 Anchor 설정을 지정하지 않은 경우이므로 위젯의 앵커를 모서리나 중앙에 정확히 고정한다.",
+    "UI가 화면에 나타나지 않음 → Add to Viewport 노드를 누락했거나 호출하지 않은 경우이므로 레벨 Blueprint에서 위젯 생성 후 Viewport 추가 노드가 연결되었는지 확인한다.",
+    "버튼 클릭 이벤트가 반응하지 않음 → Mouse 커서가 보이지 않는 상태이므로 플레이어 Controller에서 Show Mouse Cursor를 체크한다."
   ],
   "related": [
     "Editor Utility Widget",
@@ -95,5 +104,7 @@
     "User Widget",
     "UMG Designer"
   ],
-  "at": "2026-11-07T01:37:45.589755+00:00"
+  "at": "2026-11-07T01:37:45.589755+00:00",
+  "improved_at": "2026-12-10T03:21:46.007620+00:00",
+  "improve_note": "예시 항목을 3개로 맞추고 실수를 3개로 보완했으며, 검색 요약을 90~150자 규격에 맞게 수정함."
 }

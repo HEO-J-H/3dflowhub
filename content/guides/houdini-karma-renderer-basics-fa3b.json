@@ -5,18 +5,17 @@
   "group": "렌더링",
   "name": "Karma renderer basics",
   "title": "Karma — 렌더 기초",
-  "summary": "Houdini Karma 렌더러는 USD 기반의 차세대 물리 기반 렌더러로, Solaris 작업 환경에서 사실적인 빛과 Shading을 고속으로 계산합니다. USD 프로덕션 구조를 바탕으로 대규모 씬 조립과 라이팅 작업을 통합하여 여러 샷에 걸쳐 일관된 스테이지를 유지합니다.",
+  "summary": "Houdini Karma 렌더러로 Solaris 환경에서 USD 기반 씬을 렌더링하고 재질을 설정하는 방법을 알아본다. Solaris에서 물리 기반 렌더링을 수행할 때 사용한다.",
   "when": [
-    "Houdini Solaris에서 USD 기반의 복잡한 씬을 렌더링하고 레이어 구조로 대규모 에셋을 관리할 때",
-    "USD MaterialX Shader를 사용하여 물리적으로 정확한 재질을 표현할 때",
-    "CPU와 GPU(Karma XPU)를 활용해 효율적으로 고화질 이미지를 뽑아내며 아티스트 간 협업 시 데이터 충돌을 줄일 때"
+    "Solaris 환경에서 USD 기반 복잡한 씬을 렌더링할 때",
+    "MaterialX Shader로 물리적으로 정확한 재질을 표현할 때",
+    "CPU와 Karma XPU를 활용해 고화질 이미지를 렌더링할 때"
   ],
   "steps": [
-    "Houdini 상단 데스크톱 메뉴에서 Solaris 레이아웃으로 전환합니다.",
-    "네트워크 뷰(Network View)에서 Tab 키를 누르고 Karma 렌더 노드를 생성합니다.",
-    "Tab 키를 눌러 USD Render ROP 노드를 생성하고 Karma 렌더 노드와 연결합니다.",
-    "Scene Graph Tree 패널에서 카메라와 라이트가 제대로 포함되어 있는지 확인합니다.",
-    "Render Gallery 또는 뷰포트에서 Karma 렌더러를 활성화하여 결과를 확인합니다."
+    "상단 Desktop 메뉴에서 Solaris 레이아웃으로 전환한다.",
+    "네트워크 뷰에서 Tab 키를 누르고 Karma 렌더 노드를 생성한다.",
+    "Scene Graph Tree 패널에서 카메라와 Light가 포함되어 있는지 확인한다.",
+    "Render Gallery 또는 Viewport에서 Karma 렌더러를 활성화해 결과를 확인한다."
   ],
   "params": [
     {
@@ -42,23 +41,31 @@
   ],
   "examples": [
     {
-      "title": "Karma XPU로 빠른 뷰포트 렌더링",
+      "title": "Karma XPU로 빠른 Viewport 렌더링",
       "steps": [
-        "Karma 렌더 노드의 파라미터에서 Renderer를 Karma XPU로 변경합니다.",
-        "뷰포트 디스플레이를 Karma로 설정하여 실시간 인터랙티브 렌더링을 확인합니다."
+        "Karma 렌더 노드의 파라미터에서 Renderer를 Karma XPU로 변경한다.",
+        "Viewport 디스플레이를 Karma로 설정해 실시간 렌더링을 확인한다."
       ]
     },
     {
       "title": "MaterialX Shader 적용하기",
       "steps": [
-        "Material Library 노드를 생성하고 내부에서 MaterialX Shader 네트워크를 구성합니다.",
-        "Assign Material 노드를 통해 USD 지오메트리에 재질을 할당합니다."
+        "Material Library 노드를 생성하고 내부에서 Shader 네트워크를 구성한다.",
+        "Assign Material 노드를 통해 USD 지오메트리에 재질을 할당한다."
+      ]
+    },
+    {
+      "title": "렌더 갤러리 활용하기",
+      "steps": [
+        "Render Gallery 패널을 연다.",
+        "현재 Viewport의 렌더 결과를 스냅샷으로 저장해 비교한다."
       ]
     }
   ],
   "mistakes": [
-    "카메라나 라이트가 USD 스테이지에 누락됨 → Scene Graph Tree에서 대상 노드가 뷰포트와 연결되어 있는지 확인",
-    "GPU 메모리 초과로 인한 렌더 실패 → Karma XPU 대신 Karma CPU로 변경하거나 텍스처 Resolution 최적화"
+    "카메라나 Light가 USD 스테이지에 누락됨 → Scene Graph Tree에서 대상 노드 연결을 확인한다",
+    "GPU 메모리 초과로 렌더가 실패함 → Karma XPU 대신 Karma CPU로 변경하거나 텍스처 Resolution를 낮춘다",
+    "재질이 검게 나옴 → MaterialX Shader의 표면 출력 노드가 올바르게 연결되었는지 확인한다"
   ],
   "related": [
     "Solaris",
@@ -115,5 +122,7 @@
       ],
       "skipped": true
     }
-  ]
+  ],
+  "improved_at": "2026-12-10T03:21:43.310409+00:00",
+  "improve_note": "불필요한 중복 노드 생성 단계를 정리하고, 실무 예시 3개와 구체적인 실수 해결법으로 보완함"
 }
