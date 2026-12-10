@@ -2437,11 +2437,11 @@ def build_radar() -> int:
     rank = lambda x: -(x.get("likes") or x.get("stars") or x.get("downloads") or 0)  # noqa: E731
     body = ('<div class="doc"><h1>🛰️ AI 3D 레이더</h1><p class="desc">허깅페이스·GitHub·Civitai·Kaggle 에서 지금 많이 쓰이는 3D 관련 '
             'AI 모델·데모·오픈소스·데이터셋을 모았습니다. 하루 두 번 갱신되고, 카드마다 상업 사용 가능 여부를 표시합니다 '
-            '(최종 조건은 원문 라이선스를 확인하세요).</p></div>'
+            '(최종 조건은 원문 라이선스를 확인하세요).</p>'
             # 5개 묶음이 1만 px 넘게 이어져 아래 묶음은 스크롤해야만 보였음 → 맨 위 바로가기 + 묶음마다 6개만, 나머지는 펼치기
             + '<nav class="as-chips" aria-label="레이더 묶음">' + "".join(
                 f'<a class="as-chip" href="#r-{i}">{e(s)} <b>{sum(x["kind"] == s for x in xs)}</b></a>'
-                for i, (t, s) in enumerate(order) if any(x["kind"] == s for x in xs)) + '</nav>'
+                for i, (t, s) in enumerate(order) if any(x["kind"] == s for x in xs)) + '</nav></div>'
             + "".join(
                 (lambda g: f'<h2 class="sec" id="r-{i}">{e(t)} <small>{len(g)}개</small></h2><div class="cards">'
                  + "".join(radar_card(x) for x in g[:6]) + "</div>"
