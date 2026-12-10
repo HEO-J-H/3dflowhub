@@ -5,19 +5,19 @@
   "group": "시퀀서",
   "name": "Keyframing actors in Sequencer",
   "title": "시퀀서 키프레임",
-  "summary": "Unreal Engine Sequencer에서 캐릭터나 오브젝트(Actor)의 위치, 회전, 스케일 변화를 시간 축에 따라 기록하여 애니메이션을 만드는 핵심 기능입니다. 영화 세트의 배우처럼 가상 공간의 요소를 원하는 타이밍에 움직이게 합니다.",
+  "summary": "Unreal Engine Sequencer에서 액터의 위치, 회전, 스케일 변화를 시간 축에 따라 기록하여 애니메이션을 만드는 기능이다. Cinematic 연출에서 소품이나 캐릭터의 움직임을 정밀하게 제어할 때 쓴다.",
   "when": [
-    "시네마틱 영상에서 프랍이나 소품이 특정 시간에 움직여야 할 때",
+    "Cinematic 영상에서 프랍이나 소품이 특정 시간에 움직여야 할 때",
     "캐릭터의 위치 이동이나 회전 상태를 Timeline으로 정밀하게 제어할 때",
     "카메라 컷과 연동하여 오브젝트의 애니메이션 타이밍을 맞출 때"
   ],
   "steps": [
-    "상단 메뉴바에서 Window → Cinematics → Sequencer를 선택하여 Sequencer 패널을 엽니다.",
-    "Sequencer 패널의 + Track 버튼을 누르고 Level Sequence를 생성하거나 기존 씬의 Actor를 선택합니다.",
-    "애니메이션할 Actor를 드래그하여 Sequencer Timeline에 드롭하여 트랙으로 추가합니다.",
-    "Timeline에서 원하는 프레임(시간)으로 이동한 후, 뷰포트에서 Actor를 이동(W), 회전(E), 스케일(R)합니다.",
-    "디테일 패널 옆의 키프레임 아이콘(+)을 누르거나 뷰포트에서 S 키를 눌러 Transform 키프레임을 추가합니다.",
-    "Timeline을 재생하여 뷰포트에서 애니메이션의 움직임이 자연스러운지 확인합니다."
+    "상단 메뉴바에서 Window → Cinematics → Sequencer를 선택해 시퀀서 패널을 엽니다.",
+    "시퀀서 패널의 + Track 버튼을 누르고 Level Sequence를 생성하거나 레벨의 킈어온 액터를 선택합니다.",
+    "애니메이션할 액터를 드래그하여 시퀀서 Timeline에 드롭하여 트랙으로 추가합니다.",
+    "Timeline에서 원하는 프레임으로 이동한 뒤, Viewport에서 액터를 이동(W), 회전(E), 스케일(R)합니다.",
+    "디테일 패널 옆의 Keyframe 아이콘(+)을 누르거나 Viewport에서 S 키를 눌러 Transform Keyframe을 추가합니다.",
+    "Timeline을 재생하여 Viewport에서 애니메이션의 움직임이 자연스러운지 확인합니다."
   ],
   "params": [
     {
@@ -49,25 +49,32 @@
     {
       "title": "문이 열리는 애니메이션 제작",
       "steps": [
-        "Sequencer에 문 Actor를 트랙으로 추가합니다.",
-        "프레임 0에서 문이 닫힌 상태의 Rotation 키프레임을 추가합니다.",
-        "프레임 30으로 이동한 후 문을 회전시키고 Rotation 키프레임을 추가합니다.",
-        "Timeline을 재생하여 문이 열리는 움직임을 확인합니다."
+        "시퀀서에 문 액터를 트랙으로 추가한다.",
+        "프레임 0에서 문이 닫힌 상태의 Rotation Keyframe을 추가한다.",
+        "프레임 30으로 이동한 후 문을 회전시키고 Rotation Keyframe을 추가한다."
       ]
     },
     {
       "title": "공이 튀어 오르는 움직임",
       "steps": [
-        "Sequencer에 공 Actor를 트랙으로 추가합니다.",
-        "프레임 0에서 바닥에 있는 Location 키프레임을 추가합니다.",
-        "프레임 15로 이동하여 공을 위로 올리고 Location 키프레임을 추가합니다.",
-        "프레임 30으로 이동하여 다시 바닥으로 내리고 키프레임을 추가합니다."
+        "시퀀서에 공 액터를 트랙으로 추가한다.",
+        "프레임 0에서 바닥에 있는 Location Keyframe을 추가한다.",
+        "프레임 15로 이동하여 공을 위로 올리고 Location Keyframe을 추가한다."
+      ]
+    },
+    {
+      "title": "빛의 강도 조절",
+      "steps": [
+        "시퀀서에 Light 액터를 트랙으로 추가한다.",
+        "Light 컴포넌트의 Intensity 트랙에 프레임 0 Keyframe을 추가한다.",
+        "프레임 45로 이동하여 밝기를 높이고 Keyframe을 추가한다."
       ]
     }
   ],
   "mistakes": [
-    "키프레임을 추가했는데 움직임이 저장되지 않음 → 뷰포트에서 Actor를 수정한 뒤 S 키 또는 + 버튼을 눌러 키프레임이 실제로 생성되었는지 확인합니다.",
-    "애니메이션이 갑자기 뚝뚝 끊기며 움직임 → Timeline의 키프레임 보간 방식(Interpolation)이 Constant로 설정되어 있는지 확인하고 Linear나 Auto로 변경합니다."
+    "Keyframe을 추가했는데 움직임이 저장되지 않음 → Viewport에서 액터를 수정한 뒤 S 키 또는 + 버튼을 눌러 Keyframe이 실제로 생성되었는지 확인한다.",
+    "애니메이션이 갑자기 뚝뚝 끊기며 움직임 → Timeline의 Keyframe 보간 방식이 Constant로 설정되어 있는지 확인하고 Linear나 Auto로 변경한다.",
+    "시퀀서 창이 보이지 않음 → Window 메뉴에서 Cinematics 하위의 Sequencer 항목이 활성화되어 있는지 확인한다."
   ],
   "related": [
     "Sequencer",
@@ -101,5 +108,7 @@
       ],
       "skipped": true
     }
-  ]
+  ],
+  "improved_at": "2026-12-10T09:33:44.016528+00:00",
+  "improve_note": "요약 글자수를 90~150자 범위로 맞추고, examples 항목을 정확히 3개로 구성하였으며, 번역투 표현과 중복 문체를 정돈함."
 }

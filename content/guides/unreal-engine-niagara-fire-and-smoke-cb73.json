@@ -5,7 +5,7 @@
   "group": "이펙트",
   "name": "Niagara fire and smoke",
   "title": "Niagara 불·연기",
-  "summary": "Unreal Engine의 Niagara 시스템은 GPU 가속을 활용해 사실적인 불과 연기 Particle을 실시간으로 시뮬레이션하고 렌더링하는 차세대 Particle 시스템입니다.",
+  "summary": "Unreal Engine의 Niagara 시스템으로 사실적인 불과 연기를 실시간 시뮬레이션하고 렌더링하는 기능입니다. 모닥불이나 폭발 현장 같은 실시간 효과를 제작할 때 씁니다.",
   "when": [
     "게임 배경에 모닥불이나 횃불 같은 실시간 불꽃 효과를 배치할 때",
     "폭발이나 화재 현장에서 피어오르는 짙은 연기를 표현할 때",
@@ -13,11 +13,10 @@
   ],
   "steps": [
     "Content Browser 빈 공간에서 우클릭 후 FX → Niagara System을 선택합니다.",
-    "New system from selected emitters or templates에서 Fire 또는 Smoke 관련 Template을 선택하고 Finish를 누릅니다.",
-    "생성된 Niagara System 아웃라이너를 드래그하여 뷰포트 레벨에 배치합니다.",
-    "Details 패널에서 Niagara Component의 부모 또는 파라미터를 확인하고 에셋을 더블클릭하여 Niagara Editor를 엽니다.",
-    "Emitter Summary에서 Spawn Rate나 Sprite Size 등을 조절하여 불과 연기의 양과 크기를 변경합니다.",
-    "뷰포트에서 실시간으로 시뮬레이션되는 불과 연기의 움직임을 확인하고 저장합니다."
+    "Template 선택 창에서 Fire 또는 Smoke 관련 Template을 고르고 Finish를 누릅니다.",
+    "생성된 Niagara System 에셋을 레벨 Viewport로 드래그하여 배치합니다.",
+    "에셋을 더블클릭해 Niagara Editor를 열고 Emitter Summary에서 Spawn Rate나 Sprite Size를 조절합니다.",
+    "Viewport에서 시뮬레이션 결과를 확인하고 변경 사항을 저장합니다."
   ],
   "params": [
     {
@@ -51,21 +50,29 @@
       "steps": [
         "Niagara System에서 Fire Template을 선택해 생성합니다.",
         "Spawn Rate를 높여 불꽃의 밀도를 빽빽하게 만듭니다.",
-        "Color 모듈에서 중심부의 밝은 노란색과 외곽의 주황·붉은색을 조정합니다."
+        "Color 모듈에서 중심부의 밝은 노란색과 외곽의 붉은색을 조정합니다."
       ]
     },
     {
       "title": "굴뚝 연기 표현",
       "steps": [
         "Smoke Template 기반의 Niagara 시스템을 생성합니다.",
-        "Gravity Force의 Z값 음수를 줄여 연기가 천천히 위로 올라가게 합니다.",
+        "Gravity Force의 Z값 음수를 조절해 연기가 천천히 위로 올라가게 합니다.",
         "Sprite Size 모듈에서 수명이 다할수록 연기가 커지도록 커브를 설정합니다."
+      ]
+    },
+    {
+      "title": "마법진 불꽃 효과",
+      "steps": [
+        "Initial Velocity 모듈에서 Particle이 원형으로 퍼져나가도록 속도 벡터를 수정합니다.",
+        "Material 설정을 조정하여 마법진에 어울리는 푸른빛 불꽃 질감을 입힙니다."
       ]
     }
   ],
   "mistakes": [
     "Particle 수(Spawn Rate)를 너무 높게 설정함 → GPU 성능 저하가 발생하므로 적정 수치로 낮추거나 LOD를 설정합니다.",
-    "재질(Material)의 블렌드 모드가 잘못됨 → 투명한 연기가 네모난 박스로 보일 경우 마테어리얼의 Blend Mode를 Translucent로 변경합니다."
+    "재질의 블렌드 모드가 잘못됨 → 투명한 연기가 네모난 박스로 보일 경우 마테어리얼의 Blend Mode를 Translucent로 변경합니다.",
+    "수명(Particle Lifetime)이 너무 김 → 불필요하게 Particle이 오래 남아 연산 부하가 걸리므로 적절한 수명 값으로 단축합니다."
   ],
   "related": [
     "Cascade",
@@ -93,5 +100,7 @@
     "FX",
     "Niagara System"
   ],
-  "at": "2026-11-07T09:08:55.866064+00:00"
+  "at": "2026-11-07T09:08:55.866064+00:00",
+  "improved_at": "2026-12-10T09:33:57.123870+00:00",
+  "improve_note": "예시 항목을 3개로 맞추고 실수를 3개로 보완했으며, 요약문과 단계를 자연스러운 한국어로 다듬었습니다."
 }
