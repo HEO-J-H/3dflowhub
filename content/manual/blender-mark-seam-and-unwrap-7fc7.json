@@ -1,0 +1,89 @@
+{
+  "id": "blender-mark-seam-and-unwrap-7fc7",
+  "guide_id": "blender-mark-seam-and-unwrap-7fc7",
+  "tool": "Blender",
+  "name": "Mark Seam and Unwrap",
+  "title": "Seam 표시 후 펼치기",
+  "overview": "Blender의 Mark Seam과 Unwrap은 3D 입체 표면을 찢어 2D 평면으로 펼치는 핵심 UV 작업 공정입니다. 3D 공간의 좌표를 2D 텍스처 공간으로 변환할 때 왜곡과 이음새를 최소화하도록 돕습니다.",
+  "access": "Edit Mode 진입 후 3D Viewport 상단 메뉴 UV > Unwrap (Hotkey U), 또는 우클릭 후 Mark Seam",
+  "options": [
+    {
+      "name": "Mark Seam",
+      "value": "",
+      "effect": "선택한 에지를 UV 전개를 위한 절개선(Seam)으로 지정합니다.",
+      "tip": "보이지 않는 모서리나 꺾인 면을 따라 자르면 텍스처 이음새를 숨기기 좋습니다."
+    },
+    {
+      "name": "Clear Seam",
+      "value": "",
+      "effect": "지정한 절개선(Seam) 속성을 해제합니다.",
+      "tip": "잘못 지정한 빨간색 에지만 골라서 해제할 때 유용합니다."
+    },
+    {
+      "name": "Unwrap",
+      "value": "",
+      "effect": "설정된 Seam을 기준으로 3D 메시를 2D UV 에디터에 펼칩니다.",
+      "tip": "가장 기본이 되는 알고리즘으로 각진 모델과 유기적인 모델 모두에 쓰입니다."
+    },
+    {
+      "name": "Island Margin",
+      "value": "Default: 0.0",
+      "effect": "UV 아일랜드 간의 간격을 주어 텍스처 겹침(Bleeding)을 방지합니다.",
+      "tip": "베이크나 텍스처 페인팅 전 0.01~0.02 정도의 여유를 주면 픽셀 번짐을 막을 수 있습니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Angle Based",
+      "desc": "면의 각도 왜곡을 최소화하며 펼치는 기본 방식입니다."
+    },
+    {
+      "name": "Conformal",
+      "desc": "면의 형태를 최대한 유지하며 부드럽게 펼치는 방식입니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "실린더 형태 파이프 UV 펼치기",
+      "steps": [
+        "Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "2 키를 눌러 Edge Select 모드를 켭니다.",
+        "Alt + Click으로 파이프 끝단 원형 에지와 측면 세로 직선 에지 하나를 선택합니다.",
+        "우클릭 후 Mark Seam을 골라 절개선을 지정합니다.",
+        "A 키로 전체 메시를 선택하고 U 키를 누른 뒤 Unwrap을 실행합니다."
+      ]
+    },
+    {
+      "title": "상자 모델 텍스처 전개",
+      "steps": [
+        "Tab 키로 Edit Mode에 들어갑니다.",
+        "보이지 않는 뒷면과 바닥면의 모서리 에지들을 Alt + Click으로 연결하여 선택합니다.",
+        "우클릭 후 Mark Seam을 실행해 빨간색 절개선으로 바꿉니다.",
+        "A 키로 모든 면을 선택하고 U > Unwrap을 누릅니다.",
+        "UV Editor에서 아일랜드가 겹치지 않는지 확인합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "폴리곤 수가 수백만 개인 고밀도 모델은 Unwrap 연산에 시간이 걸릴 수 있습니다.",
+    "Seam을 너무 잘게 나누면 UV 아일랜드가 지나치게 늘어나 관리와 텍스처 효율이 떨어집니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Unwrap을 했는데 UV Editor에 아무것도 안 나오거나 찌그러집니다.",
+      "fix": "Object Mode에서 Ctrl + A를 누른 뒤 Scale을 적용(Apply)하고 다시 시도합니다."
+    },
+    {
+      "symptom": "에지가 빨간색으로 바뀌지 않습니다.",
+      "fix": "Vertex나 Face 모드가 아닌 Edge Select 모드(2번 키)인지 확인합니다."
+    },
+    {
+      "symptom": "텍스처를 입혔을 때 이음새가 너무 티 납니다.",
+      "fix": "Seam 위치를 캐릭터의 등 뒤나 물건의 안쪽 면처럼 눈에 띄지 않는 곳으로 옮겨 다시 지정합니다."
+    }
+  ],
+  "versions": "Blender 3.x 및 4.x 최신 버전 기준 동일한 Hotkey와 메뉴 구조를 유지합니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Mark%20Seam%20and%20Unwrap",
+  "grounded": true,
+  "at": "2026-12-10T10:35:09+00:00"
+}
