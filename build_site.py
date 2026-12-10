@@ -1014,6 +1014,8 @@ SEARCH_SYNONYMS = {
 SEARCH_STOP = ["너무", "많음", "많아요", "많은", "어떻게", "해요", "하는법", "하는", "방법", "법", "안됨", "안돼요", "왜", "돼요",
                "고치기", "고쳐요", "하기", "좀", "에서", "모델", "모델이", "ai로", "만든", "생성"]
 
+AI_CHIPS = [("ai-setup/", "AI 작업 환경 만들기"), ("ai-made/", "AI로 만든 3D 웹·툴"), ("radar/", "AI 3D 레이더")]
+
 SEARCH_JS = ""  # 검색은 static/search.js (한/영 자판 변환·여러 단어·키보드 이동)
 
 
@@ -1024,8 +1026,11 @@ def og_default(domain: str = "") -> str:
 
 def page(title: str, body: str, root: str, domain_on: str = "", desc: str = SITE_DESC, canonical: str = "",
          extra_head: str = "") -> str:
-    nav = "".join(f'<a href="{root}{cat_url(d)}" class="{"on" if d == domain_on else ""}">{e(d)}</a>'
-                  for d in board_domains())
+    # AI 3D 중심 운영(2026-12-10): AI 3D 바로가기를 맨 앞에, 분야도 AI 3D 먼저
+    ai = "".join(f'<a href="{root}{u}">{t}</a>' for u, t in AI_CHIPS)
+    doms = sorted(board_domains(), key=lambda d: d != "AI 3D")
+    nav = ai + "".join(f'<a href="{root}{cat_url(d)}" class="{"on" if d == domain_on else ""}">{e(d)}</a>'
+                       for d in doms)
     if desc == SITE_DESC and root:  # 하위 페이지가 사이트 기본 설명을 그대로 쓰면 구글이 중복으로 봄 → 페이지 제목을 앞에
         desc = f"{title.rsplit(' - ', 1)[0]} — {SITE_DESC}"
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
