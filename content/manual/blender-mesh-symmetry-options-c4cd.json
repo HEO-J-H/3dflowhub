@@ -1,0 +1,100 @@
+{
+  "id": "blender-mesh-symmetry-options-c4cd",
+  "guide_id": "blender-mesh-symmetry-options-c4cd",
+  "tool": "Blender",
+  "name": "Mesh Symmetry options",
+  "title": "Mesh Symmetry — 편집 대칭",
+  "overview": "Blender의 Mesh Symmetry 옵션은 Edit Mode에서 메쉬를 편집할 때 지정한 축을 기준으로 반대편 지오메트리를 실시간 동기화하는 도구입니다. 대칭 구조를 지닌 캐릭터나 기계 모델링을 할 때 양쪽을 번갈아 수정하는 번거로움을 덜어줍니다.",
+  "access": "3D Viewport 우측 상단의 Options 팝오버 메뉴를 클릭하여 Mesh Symmetry 항목에 접근합니다.",
+  "options": [
+    {
+      "name": "X",
+      "value": "Check / Uncheck (Default: Off)",
+      "effect": "X축 기준으로 좌우 대칭 편집을 활성화합니다.",
+      "tip": "일반적인 캐릭터 좌우 대칭 작업에 가장 많이 사용합니다."
+    },
+    {
+      "name": "Y",
+      "value": "Check / Uncheck (Default: Off)",
+      "effect": "Y축 기준으로 앞뒤 대칭 편집을 활성화합니다.",
+      "tip": "측면 구조물이 중심축을 기준으로 대칭일 때 활용합니다."
+    },
+    {
+      "name": "Z",
+      "value": "Check / Uncheck (Default: Off)",
+      "effect": "Z축 기준으로 상하 대칭 편집을 활성화합니다.",
+      "tip": "위아래가 대칭인 구조물을 편집할 때 켭니다."
+    },
+    {
+      "name": "Radial",
+      "value": "0 - 100 (Default: 0)",
+      "effect": "지정된 축을 기준으로 원형 대칭(방사형) 복제 편집을 적용합니다.",
+      "tip": "바퀴나 기어처럼 회전 대칭 형태를 만들 때 값을 지정합니다."
+    },
+    {
+      "name": "Merge Thresh",
+      "value": "0.0001m 이상 (Default: 0.0001m)",
+      "effect": "대칭 축 근처의 Vertex가 가까워졌을 때 자동으로 병합하는 허용 거리를 설정합니다.",
+      "tip": "중앙선 부근의 Vertex가 겹치거나 구멍이 생길 때 값을 조절합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Axis Symmetry",
+      "desc": "X, Y, Z 축 중 하나 이상을 선택하여 반대편 지오메트리를 미러링합니다."
+    },
+    {
+      "name": "Radial Symmetry",
+      "desc": "특정 축을 기준으로 방사형 배열을 이루며 동시에 편집합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "캐릭터 얼굴 좌우 대칭 수정",
+      "steps": [
+        "캐릭터 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "3D Viewport 우측 상단 Options 팝오버를 열고 X축 Mesh Symmetry를 활성화합니다.",
+        "Proportional Editing을 켠 상태로 한쪽 광대나 입술 주변 Vertex를 이동합니다.",
+        "반대편 Vertex가 실시간으로 대칭 이동하는지 확인합니다."
+      ]
+    },
+    {
+      "title": "중앙선 Vertex 자동 병합 설정",
+      "steps": [
+        "Edit Mode에서 Mesh Symmetry 패널의 Merge Thresh 값을 확인합니다.",
+        "중앙선 근처로 Vertex를 이동해 서로 붙는지 확인합니다.",
+        "떨어져 있다면 Merge Thresh 값을 미세하게 높여 중앙 접합부를 정리합니다."
+      ]
+    },
+    {
+      "title": "방사형 기계 부품 편집",
+      "steps": [
+        "톱니바퀴나 터빈 메쉬를 선택하고 Edit Mode로 전환합니다.",
+        "Options 팝오버에서 Radial 값을 원하는 개수만큼 입력합니다.",
+        "하나의 날개를 수정하여 전체 방사형 구조에 동시에 반영되도록 편집합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "고밀도 메쉬에서 대칭 연산이 버거울 경우 불필요한 Modifier를 잠시 끕니다.",
+    "Vertex 수가 수십만 개를 넘어가면 실시간 동기화로 인해 Viewport가 끊길 수 있으므로 필요한 부분만 편집합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "반대편이 대칭으로 움직이지 않아요.",
+      "fix": "오브젝트의 Origin 위치가 월드 중심에 정확히 있는지 확인하고, Transform Scale이 1로 적용(Apply Scale)되었는지 점검합니다."
+    },
+    {
+      "symptom": "중앙선 Vertex가 하나로 합쳐지지 않고 겹칩니다.",
+      "fix": "Options 팝오버의 Merge Thresh 값이 너무 작지 않은지 확인하고 값을 약간 높여줍니다."
+    },
+    {
+      "symptom": "엉뚱한 방향으로 대칭이 적용됩니다.",
+      "fix": "메쉬의 회전값이나 Transform 축이 틀어져 있는지 확인하고 오브젝트 회전값을 초기화합니다."
+    }
+  ],
+  "versions": "최신 Blender 버전에서는 Options 팝오버 메뉴 내에서 대칭 축과 머지 임계값을 직관적으로 관리할 수 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Mesh%20Symmetry%20options",
+  "grounded": true,
+  "at": "2026-12-10T18:56:36+00:00"
+}
