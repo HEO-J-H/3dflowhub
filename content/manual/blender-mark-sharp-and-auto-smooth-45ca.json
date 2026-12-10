@@ -1,0 +1,96 @@
+{
+  "id": "blender-mark-sharp-and-auto-smooth-45ca",
+  "guide_id": "blender-mark-sharp-and-auto-smooth-45ca",
+  "tool": "Blender",
+  "name": "Mark Sharp and Auto Smooth",
+  "title": "Mark Sharp — 날카로운 모서리 표시",
+  "overview": "Blender에서 Mark Sharp와 Auto Smooth는 폴리곤 구조를 바꾸지 않고 노멀 벡터를 조작하여 부드러운 곡면과 날카로운 모서리를 동시에 표현합니다. 기계 부품이나 하드서페이스 모델링에서 각진 부분의 음영을 정확히 잡고 불필요한 면 추가를 막습니다.",
+  "access": "Edit Mode에서 우클릭 후 Edge Context Menu 진입 또는 상단 Mesh 메뉴의 Edges ➔ Mark Sharp 사용, Hotkey는 우클릭 메뉴 내에서 M 키.",
+  "options": [
+    {
+      "name": "Auto Smooth",
+      "value": "Check / Uncheck (Blender 4.1 이전 Object Data 속성, 4.2+ Modifie",
+      "effect": "설정된 각도를 기준으로 엣지의 부드러움과 날카로움을 자동 분기합니다.",
+      "tip": ""
+    },
+    {
+      "name": "Angle",
+      "value": "0° ~ 180° (기본값 30°)",
+      "effect": "두 면 사이의 각도가 이 값보다 크면 날카로운 엣지로 처리합니다.",
+      "tip": ""
+    },
+    {
+      "name": "Mark Sharp",
+      "value": "단축키 없음 (우클릭 메뉴)",
+      "effect": "선택한 엣지에 강제로 날카로운 절단면 속성을 부여합니다.",
+      "tip": ""
+    },
+    {
+      "name": "Clear Sharp",
+      "value": "단축키 없음 (우클릭 메뉴)",
+      "effect": "마킹된 Sharp 속성을 해제하고 기본 상태로 되돌립니다.",
+      "tip": ""
+    }
+  ],
+  "modes": [
+    {
+      "name": "Object Mode",
+      "desc": "전체 오브젝트 단위에서 Shade Smooth 적용 및 Auto Smooth 각도 설정을 관리합니다."
+    },
+    {
+      "name": "Edit Mode (Edge)",
+      "desc": "개별 엣지를 선택하여 Mark Sharp와 Clear Sharp로 국소적인 날카로운 음영을 제어합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "기계 부품 파이프 연결부 제작",
+      "steps": [
+        "Cylinder를 생성하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "상단 캡 테두리 엣지를 Alt + Click으로 루프 선택합니다.",
+        "우클릭 후 Mark Sharp를 실행하여 엣지를 지정합니다.",
+        "Object Mode로 돌아와 Auto Smooth를 켜고 각도를 35도로 맞춥니다."
+      ]
+    },
+    {
+      "title": "하드서페이스 패널 라인 정리",
+      "steps": [
+        "스컵팅이나 복잡한 베벨이 들어간 메쉬를 준비합니다.",
+        "음영이 깨지는 각진 모서리를 엣지 선택 모드에서 고릅니다.",
+        "Mark Sharp로 수동 지정하여 빛 반사를 반듯하게 유도합니다.",
+        "Auto Smooth 각도를 조절하여 미세한 곡면의 부드러움을 유지합니다."
+      ]
+    },
+    {
+      "title": "저폴리곤 게임용 에셋 음영 보정",
+      "steps": [
+        "로우폴리곤 모델 전체를 선택하고 Shade Smooth를 적용합니다.",
+        "각져야 할 외곽선 모서리들에 일괄적으로 Mark Sharp를 마킹합니다.",
+        "Auto Smooth를 활성화하고 릴리즈 빌드에서 노멀 깨짐이 없는지 확인합니다.",
+        "FBX Export 시 Edge Sharp 속성이 포함되는지 체크합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "노멀 계산은 CPU에서 처리되므로 폴리곤 수가 수백만 개를 넘어가면 Viewport 반응이 느려질 수 있습니다.",
+    "불필요하게 많은 엣지에 Mark Sharp를 수동 지정하기보다 Auto Smooth 각도를 먼저 활용하는 것이 효율적입니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Mark Sharp를 지정했는데도 모서리가 여전히 부드럽게 나옵니다.",
+      "fix": "Object Data 속성에서 Auto Smooth 옵션이 꺼져 있는지 확인하거나 각도가 너무 높게 설정되어 있는지 점검합니다."
+    },
+    {
+      "symptom": "면이 검게 깨지거나 이상한 음영(Normal Shadow)이 생깁니다.",
+      "fix": "메쉬의 스케일이 균등하지 않은 상태이므로 Object Mode에서 Ctrl + A ➔ Apply Scale을 실행합니다."
+    },
+    {
+      "symptom": "특정 엣지만 지워도 전체 음영이 풀립니다.",
+      "fix": "Clear Sharp를 실행할 때 의도하지 않은 엣지가 함께 선택되었는지 확인하고 재지정합니다."
+    }
+  ],
+  "versions": "Blender 4.1까지는 Object Data Properties에 있던 Auto Smooth가 4.2 버전부터는 Modifier 및 Shading 노드 방식으로 개편되어 인터페이스 위치가 변경되었습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Mark%20Sharp%20and%20Auto%20Smooth",
+  "grounded": true,
+  "at": "2026-12-10T12:43:38+00:00"
+}
