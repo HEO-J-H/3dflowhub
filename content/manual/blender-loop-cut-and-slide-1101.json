@@ -1,0 +1,126 @@
+{
+  "id": "blender-loop-cut-and-slide-1101",
+  "guide_id": "blender-loop-cut-and-slide-1101",
+  "tool": "Blender",
+  "name": "Loop Cut and Slide",
+  "title": "Loop Cut — 엣지 루프 추가",
+  "overview": "Blender의 Loop Cut and Slide 도구는 선택한 면 루프를 가로지르는 새로운 엣지 루프를 추가하고 원하는 위치로 슬라이드합니다. 마치 물체의 흐름을 따라 칼집을 내어 세그먼트를 늘리는 과정과 같습니다.",
+  "access": "Edit Mode 진입 후 상단 메뉴 Edge > Loop Cut and Slide, 혹은 Hotkey Ctrl + R을 누릅니다.",
+  "options": [
+    {
+      "name": "Number of Cuts",
+      "value": "Wheel / PageUp / PageDown",
+      "effect": "생성할 엣지 루프의 개수를 늘리거나 줄입니다.",
+      "tip": "첫 번째 단계에서 Mouse 휠을 스크롤하거나 숫자 키를 입력하여 개수를 즉시 지정합니다."
+    },
+    {
+      "name": "Smoothness",
+      "value": "Alt - Wheel",
+      "effect": "새로 생성된 엣지를 노멀 방향으로 오프셋하여 표면 곡률을 유지합니다.",
+      "tip": "미리보기 단계에서는 눈에 보이지 않으므로 Adjust Last Operation 패널에서 조정하는 것이 편리합니다."
+    },
+    {
+      "name": "Falloff",
+      "value": "",
+      "effect": "Smoothness 적용 시 프로파일의 감쇠 형태를 변경합니다.",
+      "tip": "곡면의 완만한 정도를 조절할 때 사용합니다."
+    },
+    {
+      "name": "Factor",
+      "value": "",
+      "effect": "주변 엣지 루프를 기준으로 새로운 엣지의 상대적 위치를 결정합니다.",
+      "tip": "위치를 수치로 정확하게 제어할 때 사용합니다."
+    },
+    {
+      "name": "Even",
+      "value": "E",
+      "effect": "인접한 엣지와 일정한 간격을 유지하도록 만듭니다.",
+      "tip": "두 번째 단계에서 E 키를 눌러 켤 수 있습니다."
+    },
+    {
+      "name": "Flipped",
+      "value": "F",
+      "effect": "Even이 활성화된 상태에서 기준이 되는 반대쪽 인접 엣지를 전환합니다.",
+      "tip": "두 번째 단계에서 F 키를 눌러 간격 기준 방향을 바꿉니다."
+    },
+    {
+      "name": "Clamp",
+      "value": "C / Alt",
+      "effect": "새로운 엣지 루프가 면의 경계 바깥쪽으로 나가는 것을 제한합니다.",
+      "tip": "해제하면 면 경계를 넘어 슬라이드할 수 있습니다."
+    },
+    {
+      "name": "Mirror Editing",
+      "value": "",
+      "effect": "메시의 대칭 설정이 되어 있을 때 반대쪽의 기존 엣지도 함께 슬라이드합니다.",
+      "tip": "대칭 모델링 작업 시 유용합니다."
+    },
+    {
+      "name": "Correct UVs",
+      "value": "",
+      "effect": "엣지를 비대칭으로 배치해도 UV 맵의 왜곡을 방지합니다.",
+      "tip": "텍스처가 찌그러지는 현상을 막기 위해 켜두는 경우가 많습니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Choose Face Loop",
+      "desc": "절단할 방향과 수직인 엣지 위에 Mouse를 올려 노란색 미리보기 선을 확인하고 LMB로 확정하는 단계입니다."
+    },
+    {
+      "name": "Slide New Edge Loop",
+      "desc": "생성된 엣지 루프를 Mouse로 이동시켜 위치를 결정하고 LMB로 최종 확정하는 단계입니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "실린더 형태에 디테일 세그먼트 추가하기",
+      "steps": [
+        "Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "Ctrl + R을 누르고 실린더 측면 엣지 위에 Mouse를 올립니다.",
+        "Mouse 휠을 스크롤하여 원하는 만큼 컷 개수를 늘립니다.",
+        "LMB를 클릭하여 컷을 생성하고, Mouse를 중앙에 두고 다시 LMB를 눌러 확정합니다."
+      ]
+    },
+    {
+      "title": "곡면 모델링의 볼륨 유지하며 엣지 추가하기",
+      "steps": [
+        "Edit Mode에서 곡면 오브젝트의 자를 위치에 Ctrl + R을 실행합니다.",
+        "LMB로 컷을 확정하고 적절한 위치에 슬라이드합니다.",
+        "Adjust Last Operation 패널을 열어 Smoothness 값을 조절합니다.",
+        "표면의 곡률이 꺾이지 않고 자연스럽게 유지되는지 확인합니다."
+      ]
+    },
+    {
+      "title": "Even 옵션을 활용한 균일한 간격 배치",
+      "steps": [
+        "Loop Cut and Slide를 활성화하고 엣지 루프를 추가합니다.",
+        "두 번째 슬라이드 단계에서 E 키를 눌러 Even 모드를 켭니다.",
+        "F 키를 눌러 기준이 되는 인접 엣지 방향을 변경합니다.",
+        "원하는 위치에서 LMB를 클릭하여 고정합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "폴리곤 수가 매우 많은 고밀도 모델에서 루프 컷을 실행하면 미리보기 계산으로 인해 Viewport가 지연될 수 있습니다.",
+    "복잡한 씬에서는 불필요한 Modifier를 잠시 끄고 작업하면 성능을 유지할 수 있습니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "노란색 미리보기 선이 원하지 않는 방향으로 나타납니다.",
+      "fix": "절단하려는 방향과 수직인 다른 엣지 위에 Mouse를 올리면 방향이 전환됩니다."
+    },
+    {
+      "symptom": "엣지 루프가 오브젝트 전체를 두르지 못하고 중간에 끊깁니다.",
+      "fix": "삼각형(Triangle)이나 오각형(N-gon)이 포함되어 메쉬의 흐름이 끊겼는지 확인하고 쿼드(Quad) 구조로 정리합니다."
+    },
+    {
+      "symptom": "슬라이드 도중 엣지가 면의 경계를 벗어나지 못합니다.",
+      "fix": "Clamp 옵션이 켜져 있는지 확인하고 C 키를 눌러 해제합니다."
+    }
+  ],
+  "versions": "",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/loopcut_slide.html",
+  "grounded": true,
+  "at": "2026-12-10T06:32:35+00:00"
+}
