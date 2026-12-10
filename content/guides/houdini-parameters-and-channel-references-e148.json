@@ -5,17 +5,17 @@
   "group": "기본 조작",
   "name": "Parameters and channel references",
   "title": "파라미터·채널 참조(ch)",
-  "summary": "Houdini의 파라미터와 채널 레퍼런스는 노드 속성을 외부 값에 연결해 자동화와 재사용을 가능하게 합니다.",
+  "summary": "Houdini의 채널 참조(Channel Reference) 기능으로 노드 속성을 다른 값에 연결해 자동화와 재사용을 구현합니다.",
   "when": [
     "다른 노드의 변수를 기반으로 속성을 제어하고 싶을 때",
-    "키프레임 없이 연속적인 변화를 만들 때",
+    "Keyframe 없이 연속적인 변화를 만들 때",
     "복잡한 리깅·시뮬레이션에서 값 일관성을 유지할 때"
   ],
   "steps": [
-    "Network View에서 원하는 노드 선택 → Parameter Pane에서 연결할 파라미터 우클릭",
-    "Context 메뉴에서 ‘Reference’ → ‘Channel Reference’를 선택",
-    "Reference 창에 $CH 혹은 ch('node/parameter') 형식 입력 후 Apply",
-    "필요하면 Expression Editor에서 $CH를 사용해 수식 추가 (Ctrl+E)"
+    "Network View에서 대상 노드 선택 → Parameter Pane에서 연결할 파라미터 우클릭",
+    "메뉴에서 Copy Parameter 선택",
+    "참조할 다른 노드의 파라미터 필드 우클릭 → Paste Copied → Relative Reference 선택",
+    "Parameter Pane이나 Expression Editor(Ctrl+E)에서 수식을 확인하고 조정"
   ],
   "params": [
     {
@@ -45,25 +45,34 @@
   ],
   "examples": [
     {
-      "title": "파이프 굽힘에 다른 노드 회전값 적용",
+      "title": "다른 노드의 회전값 연동하기",
       "steps": [
-        "Pipe 노드의 ‘Twist’ 파라미터 우클릭 → Reference → Channel Reference",
-        "ch('rotate_node/ry') 입력 → Apply",
-        "뷰포트에서 회전 노드 회전 시 Pipe가 실시간으로 굽힘"
+        "회전 값을 줄 노드의 파라미터 우클릭 → Copy Parameter",
+        "적용할 노드의 파라미터 우클릭 → Paste Copied → Relative Reference",
+        "Viewport에서 첫 번째 노드를 회전하면 두 번째 노드가 실시간으로 따라 움직임"
       ]
     },
     {
-      "title": "시뮬레이션 시작 프레임을 전역 변수로 관리",
+      "title": "프레임 번호로 애니메이션 오프셋 만들기",
       "steps": [
-        "Global 변수 노드에 ‘StartFrame’ 파라미터 생성",
-        "다른 DOP 노드의 ‘Start Frame’ 파라미터에 ch('globals/StartFrame') 입력",
-        "시뮬레이션 설정을 바꿀 때 변수만 수정하면 전체가 업데이트"
+        "이동할 파라미터에 ch('node_name/tx') + $F*2 입력",
+        "프레임이 진행됨에 따라 값이 일정하게 증가하며 애니메이션 생성",
+        "수식 결과가 파라미터 필드에 녹색으로 표시되는지 확인"
+      ]
+    },
+    {
+      "title": "전역 변수로 시뮬레이션 시작 프레임 관리하기",
+      "steps": [
+        "Null 노드에 StartFrame 파라미터 생성",
+        "DOP 노드의 Start Frame 파라미터에 상대 경로 채널 참조 입력",
+        "Null 노드의 값만 수정해 전체 시뮬레이션 시작점을 일괄 변경"
       ]
     }
   ],
   "mistakes": [
     "채널 타입 불일치 → chf() 대신 chv() 등 올바른 함수 사용",
-    "레퍼런스 경로 오타 → 정확한 노드/파라미터 경로를 확인하고 재입력"
+    "레퍼런스 경로 오타 → 정확한 노드와 파라미터 경로를 확인하고 재입력",
+    "상대 경로 오류 → 노드 체인이 바뀔 때 경로가 끊기므로 절대 경로로 수정"
   ],
   "related": [
     "Channel Reference",
@@ -87,5 +96,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-07T02:40:46.923595+00:00"
+  "at": "2026-11-07T02:40:46.923595+00:00",
+  "improved_at": "2026-12-10T06:22:28.014448+00:00",
+  "improve_note": "후디니 채널 참조의 실제 워크플로우에 맞춰 복사·붙여넣기 기반의 단축 경로 단계로 수정하고 실무 예시 3가지를 보완함."
 }

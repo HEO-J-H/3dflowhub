@@ -5,18 +5,19 @@
   "group": "애니메이션",
   "name": "Animation Montage",
   "title": "Montage — 동작 재생",
-  "summary": "Animation Montage는 여러 애니메이션을 하나의 시퀀스로 결합하고, 섹션·브랜치·블렌드 등을 제어해 캐릭터 동작을 유연하게 재생합니다.",
+  "summary": "Unreal Engine의 Animation Montage 기능은 여러 애니메이션 시퀀스를 결합하고 섹션과 블렌드를 제어해 캐릭터 동작을 유연하게 재생할 때 씁니다.",
   "when": [
-    "다양한 공격·스킬 동작을 하나의 에셋으로 관리하고 싶을 때",
-    "다중 애니메이션을 순차·동시 재생하거나 블렌드가 필요할 때",
+    "다양한 공격이나 스킬 동작을 하나의 에셋으로 관리하고 싶을 때",
+    "여러 애니메이션을 순차적으로 연결하거나 블렌드가 필요할 때",
     "애니메이션 전환 시점에 정확한 타이밍 제어가 필요할 때"
   ],
   "steps": [
-    "Content Browser 빈 공간 우클릭 → Animation → Animation Montage 선택 → 부모 Skeletal Mesh의 Anim Blueprint 지정 → 이름 입력 후 Create",
-    "Montage 에디터에서 + Slot 클릭 → 사용할 Slot(예: UpperBody) 선택 → Add",
-    "재생할 애니메이션을 Asset Browser에서 드래그하여 Montage Track에 놓고, 필요 시 오른쪽 클릭 → Add Section으로 구간 나누기",
-    "섹션 경계 드래그 또는 Details 패널의 Blend In/Out 값 입력으로 전환 블렌드 타임 조정",
-    "Blueprint에서 Play Montage 노드 사용 → Montage To Play에 만든 Montage 지정 → Slot Name 입력 후 Play"
+    "Content Browser 빈 공간 우클릭 → Animation → Animation Montage 선택",
+    "대상 Skeletal Mesh 선택 후 Montage 생성",
+    "Montage 에디터 하단의 Track에 애니메이션 시퀀스 드래그 앤 드롭",
+    "필요한 지점에 우클릭 후 New Section을 선택해 구간 분할",
+    "Details 패널에서 Blend In과 Blend Out 시간 설정",
+    "Anim Blueprint의 Event Graph에서 Play Montage 노드 연결"
   ],
   "params": [
     {
@@ -46,27 +47,35 @@
   ],
   "examples": [
     {
-      "title": "근접 공격 콤보",
+      "title": "3단 근접 공격 콤보 제작",
       "steps": [
-        "Animation Montage 생성 → UpperBody Slot 추가",
-        "공격1·공격2·공격3 애니메이션을 각각 Section1~3에 배치",
-        "각 Section의 Blend In/Out을 0.1초로 설정",
-        "입력 이벤트에 Play Montage 노드 연결 → Slot Name에 UpperBody 지정"
+        "애니메이션 몽타주를 생성하고 슬롯에 공격 애니메이션 3개를 순서대로 배치",
+        "각 공격 구간마다 새로운 섹션을 나누고 이름을 지정",
+        "플레이어 Blueprint에서 입력 이벤트에 Play Montage 노드를 연결해 콤보 실행"
       ]
     },
     {
-      "title": "점프·착지 연결",
+      "title": "루트 모션을 활용한 회피 동작",
       "steps": [
-        "점프와 착지 애니메이션을 하나의 Montage에 Section1·Section2로 배치",
-        "Section1의 Blend Out을 0.2초, Section2의 Blend In을 0.2초로 설정",
-        "Enable Root Motion 체크 → 점프 시작 시 Montage 재생"
+        "회피 애니메이션 시퀀스로 몽타주 에셋 생성",
+        "몽타주 디테일 패널에서 Enable Root Motion 옵션 활성화",
+        "이벤트 Graph에서 해당 몽타주를 재생하여 캐릭터 위치 이동 제어"
+      ]
+    },
+    {
+      "title": "상하체 분리 애니메이션 재생",
+      "steps": [
+        "애니메이션 몽타주 설정에서 사용할 슬롯을 UpperBody로 지정",
+        "애니 Blueprint의 AnimGraph에 Slot 노드를 배치하고 슬롯 이름 일치시키기",
+        "이동 중에도 상체 공격 동작이 자연스럽게 재생되도록 몽타주 호출"
       ]
     }
   ],
   "mistakes": [
-    "섹션 경계가 겹침 → 섹션 길이와 시작 프레임을 정확히 맞춰 조정",
-    "루트 모션이 적용되지 않음 → Montage 설정에서 Enable Root Motion을 체크하고, Skeletal Mesh의 Root Bone이 올바른지 확인",
-    "잘못된 Slot 사용 → Anim Instance의 Slot 이름과 Montage의 Slot 이름이 일치하는지 확인하고, Play Montage 노드의 Slot Name을 올바르게 입력"
+    "섹션 전환이 매끄럽지 않아요 → Blend In과 Blend Out 값을 늘려서 부드럽게 섞이도록 조정",
+    "몽타주가 재생되지 않아요 → Anim Instance와 Montage의 Slot 이름이 정확히 일치하는지 확인",
+    "루트 모션으로 이동하지 않아요 → Montage 설정에서 Enable Root Motion을 켜고 스켈레톤 루트 본 설정 점검",
+    "콤보 입력이 씹혀요 → Next Section 설정에서 다음 섹션이 올바르게 연결되었는지 확인"
   ],
   "related": [
     "Animation Blueprint",
@@ -97,5 +106,7 @@
     "Anim Blueprint",
     "Create"
   ],
-  "at": "2026-11-07T03:09:21.193023+00:00"
+  "at": "2026-11-07T03:09:21.193023+00:00",
+  "improved_at": "2026-12-10T06:22:38.962451+00:00",
+  "improve_note": "메뉴 경로 최신화, 실전 예시 3개로 확장 및 자주 하는 실수 항목을 해결 중심 문장으로 보완함"
 }

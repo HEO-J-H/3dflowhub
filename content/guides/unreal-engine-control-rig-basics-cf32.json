@@ -5,20 +5,19 @@
   "group": "애니메이션",
   "name": "Control Rig basics",
   "title": "Control Rig — 엔진 안 리깅",
-  "summary": "Control Rig은 Unreal Engine 내에서 리깅과 애니메이션을 실시간으로 제작·편집할 수 있는 시스템입니다.",
+  "summary": "Control Rig은 Unreal Engine 내에서 리깅과 애니메이션을 실시간으로 제작·편집할 수 있는 시스템이다. 캐릭터 Prototyping이나 실시간 애니메이션 조정 작업에 쓴다.",
   "when": [
     "간단한 캐릭터 팔·다리 움직임을 빠르게 프로토타입할 때",
     "리얼타임 게임플레이 중에 직접 애니메이션을 조정해야 할 때",
     "외부 DCC 툴 없이 Unreal만으로 리깅 파이프라인을 구축하고 싶을 때"
   ],
   "steps": [
-    "Content Browser → Add New → Animation → Control Rig → Choose Skeleton → Create",
-    "Control Rig 에디터에서 Graph 탭을 엽니다",
-    "Hierarchy 노드를 추가하고 제어할 Bone을 선택합니다",
-    "Transform (Modify) Bone 노드를 추가하고 Hierarchy 노드와 연결합니다",
-    "필요에 따라 IK, FK, Blend 노드 등을 연결합니다",
-    "Compile 버튼을 눌러 저장합니다",
-    "레벨에 Skeletal Mesh Actor를 배치하고 Details 패널 → Add Component → Control Rig을 추가해 만든 Control Rig을 지정합니다"
+    "Content Browser → Mouse 우클릭 → Animation → Control Rig",
+    "대화상자에서 대상 Skeleton을 선택하고 생성",
+    "Control Rig 에디터에서 Graph 탭을 열고 뼈대 노드 배치",
+    "Transform (Modify) Bone 노드를 추가해 뼈대와 연결",
+    "Compile 버튼을 눌러 에셋을 저장",
+    "레벨의 Skeletal Mesh Actor에 컴포넌트로 추가해 확인"
   ],
   "params": [
     {
@@ -64,12 +63,20 @@
         "IK Weight 값을 1로 설정",
         "컨트롤을 움직이면 손이 목표 위치에 자동으로 맞춰짐"
       ]
+    },
+    {
+      "title": "Controller 핸들 추가하기",
+      "steps": [
+        "Rig Hierarchy 패널에서 New Control 선택",
+        "컨트롤의 셰이프와 초기 Transform 지정",
+        "Graph에서 해당 컨트롤의 변수를 드래그해 노드로 배치"
+      ]
     }
   ],
   "mistakes": [
     "컨트롤이 움직이지 않음 → Hierarchy 노드에 올바른 Skeleton이 연결됐는지, Bone 이름이 정확한지 확인",
-    "키프레임이 저장되지 않음 → Compile 후 Save를 반드시 수행하고, Animation Blueprint에 Control Rig을 연결했는지 검증",
-    "스케일이 비정상적으로 적용 → Transform 노드에서 Scale 값을 1로 초기화하고, 필요 시 Apply Scale를 사용"
+    "Keyframe이 저장되지 않음 → Compile 후 Save를 반드시 수행하고, Animation Blueprint에 Control Rig을 연결했는지 검증",
+    "스케일이 비정상적으로 적용 → Transform 노드에서 Scale 값을 1로 초기화하고, 필요 시 Apply Scale 사용"
   ],
   "related": [
     "Control Rig Blueprint",
@@ -109,5 +116,7 @@
       "Control Rig 생성 및 연결 단계에서 Anim Blueprint와의 연동에 대한 설명이 다소 압축되어 있어 초보자가 완벽히 이해하기 어렵습니다."
     ],
     "fix_hint": "최신 언리얼 엔진 5의 UI 변경 사항을 반영하여 메뉴 경로와 애니메이션 블루프린트 연동 과정을 더 상세히 적어주세요."
-  }
+  },
+  "improved_at": "2026-12-10T06:22:36.313082+00:00",
+  "improve_note": "메뉴 경로를 최신 버전의 우클릭 생성 방식으로 맞추고, 예시 개수를 3개로 맞추었으며, 한국어 자연스러움을 높였다."
 }
