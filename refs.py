@@ -299,12 +299,20 @@ def _fix_len(x: dict) -> int:
     return sum(len(str(x.get(k) or "")) for k in ("summary", "causes", "steps", "check", "prevent", "variants", "faq"))
 
 
+def fix_needs_work(x: dict, min_len: int = 1400) -> bool:
+    """보강 '완료' 기준 = 보강 형식(비슷한 다른 경우)을 갖춤. 형식이 모자라 저장 못 한 글은 2번까지 다시 시도 (2026-12-10:
+    길이만 보면 보강한 글도 '짧음'으로 잡히고, improved_at 만 보면 실패한 11개가 영영 얇은 채로 남았음)."""
+    if x.get("variants") or _fix_len(x) >= min_len:
+        return False
+    return int(x.get("improve_tries") or (1 if x.get("improved_at") else 0)) < 2
+
+
 def improve_fixes(max_n: int = 8, min_len: int = 1400) -> list[str]:
     """짧은(얇은) 오류 해결 글부터 보강 — 원인 구별법·자세한 순서·비슷한 다른 경우·FAQ (애드센스 '가치 낮은 콘텐츠' 대응, 2026-12-08).
-    한 번 보강한 글은 다시 안 함. 형식이 모자라면 저장하지 않고 improved_at 만 남김."""
+    완료 기준은 fix_needs_work. 형식이 모자라면 저장하지 않고 시도 횟수만 올림 (2번까지)."""
     if not core.background_ok(max_n + 2):
         return []
-    todo = sorted((x for x in load("fix") if not x.get("improved_at") and _fix_len(x) < min_len), key=_fix_len)[:max_n]
+    todo = sorted((x for x in load("fix") if fix_needs_work(x, min_len)), key=_fix_len)[:max_n]
     done = []
     for x in todo:
         out = _ask(
@@ -317,7 +325,7 @@ def improve_fixes(max_n: int = 8, min_len: int = 1400) -> list[str]:
               'faq (2 items {"q","a"} beginners search)', tokens=2200)
         fx = core.fix_terms
         lst = lambda k, lo: [fx(str(v)) for v in (out.get(k) or []) if str(v).strip()] if len(out.get(k) or []) >= lo else None
-        new = dict(x, improved_at=_now())
+        new = dict(x, improved_at=_now(), improve_tries=int(x.get("improve_tries") or (1 if x.get("improved_at") else 0)) + 1)
         parts = {"causes": lst("causes", 3), "steps": lst("steps", 4), "check": lst("check", 2), "prevent": lst("prevent", 2),
                  "variants": lst("variants", 2)}
         if parts["causes"] and parts["steps"]:  # 핵심 두 칸이 제대로 와야 저장
