@@ -1371,7 +1371,7 @@ def build_about(posts: list[dict], by_dom: dict, by_cat: dict) -> None:
         f'<div class="step"><span aria-hidden="true" style="font-size:28px">{e(DOMAIN_ICON[x])}</span><b>{e(x)}</b>'
         f'<span>{e(core.DOMAIN_META.get(x, {}).get("about", ""))}</span></div>' for x in board_domains())
     body = f"""<div class="doc"><h1>3D를 함께 배우고 나누는 곳</h1>
-<p class="desc">3dflowhub는 3D·게임 엔진·VFX·AI 3D 분야의 전 세계 소식과 학습 자료를 매일 모아 한국어로 정리하는 큐레이션 아카이브입니다.</p>
+<p class="desc">3dflowhub는 3ds Max·Blender·Maya·Houdini·언리얼의 기본 기능을 영상과 따라 하기로 익히고, 3D·게임 엔진·VFX 소식을 매일 한국어로 정리하는 곳입니다. 블렌더·언리얼 MCP처럼 <a href="../ai-setup/">AI로 3D 작업 환경을 만드는 방법</a>과 <a href="../ai-made/">AI로 만든 3D 웹·툴</a>도 매일 모읍니다.</p>
 <h2 class="sec">만드는 사람</h2>
 <div class="about-me">
 <p>2003년 학원에서 3ds Max를 처음 배웠습니다. 2004년부터 지금까지 방산 분야에서 3D 실무를 하고 있고, 그동안 20~30개가 넘는 프로젝트에 참여했습니다.
@@ -1388,6 +1388,7 @@ def build_about(posts: list[dict], by_dom: dict, by_cat: dict) -> None:
 <div class="step"><span class="pill">공부</span><b>도구별 게시판</b><span>Blender, 3ds Max, 언리얼처럼 쓰는 도구를 골라 <em>튜토리얼·팁</em>만 모아 보세요.</span></div>
 <div class="step"><span class="pill">흐름</span><b>주간 요약</b><span>한 주의 핵심만 추려 둔 <a href="../weekly/">주간 요약</a>으로 업계 변화를 놓치지 마세요.</span></div>
 <div class="step"><span class="pill">확장</span><b>다른 분야 탐색</b><span>모델러라면 AI 3D를, 게임 개발자라면 VFX를 — 옆 분야에서 새로운 아이디어를 얻으세요.</span></div>
+<div class="step"><span class="pill">AI 3D</span><b>AI로 3D 작업하기</b><span><a href="../ai-setup/">MCP·스킬·로컬 AI 3D 설치법</a>과 <a href="../ai-made/">AI로 만든 3D 작품</a>을 난이도·라이선스와 함께 모았습니다.</span></div>
 <div class="step"><span class="pill">깊이</span><b>원문으로 이어가기</b><span>모든 글에 원문 링크가 있습니다. 요약으로 감을 잡고 원문에서 깊게 파고드세요.</span></div>
 </div>
 <h2 class="sec">다루는 분야</h2><div class="steps">{domains}</div>
