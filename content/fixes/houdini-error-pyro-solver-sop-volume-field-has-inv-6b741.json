@@ -4,21 +4,23 @@
   "tool": "Houdini",
   "error": "Error: Pyro solver sop: Volume field has invalid dimensions",
   "title": "Error: Pyro solver sop: Volume field has invalid dimensions — 파이로 솔버 볼륨 Resolution 오류 해",
-  "summary": "Houdini에서 Pyro 시뮬레이션을 실행할 때 볼륨 필드의 해상도나 크기 설정이 잘못되어 계산을 진행할 수 없을 때 발생하는 오류입니다.",
+  "summary": "Houdini에서 Pyro 시뮬레이션을 실행할 때 볼륨 필드의 크기나 Voxel Size 설정이 잘못되어 계산을 진행할 수 없을 때 발생합니다. Domain Size가 0이거나 Voxel Size가 비정상적일 때 나타나며, 파라미터 창에서 영역 크기와 복셀 단위를 다시 조정해 해결합니다.",
   "causes": [
-    "시뮬레이션 구역(Domain) 크기가 0이거나 유효하지 않은 축 비율을 가질 때",
-    "Voxel Size 값이 너무 작거나 커서 필드 배열 크기가 비정상적으로 만들어질 때",
-    "입력된 소스(Source) 지오메트리의 볼륨 변환 단계에서 데이터가 누락되었을 때"
+    "시뮬레이션 영역 크기 오류 — Domain Size의 특정 축 값이 0이거나 유효하지 않은 비율일 때 발생하며, 파라미터 창에서 Size 값을 확인하여 찾을 수 있습니다.",
+    "복셀 크기 설정 과도 — Voxel Size 값이 너무 작거나 커서 필드 배열이 비정상적으로 만들어질 때 발생하며, 노드 파라미터에서 크기 수치를 점검해 알 수 있습니다.",
+    "소스 지오메트리 변환 누락 — Volume Rasterize SOP 등에서 Density나 Temperature 필드가 제대로 생성되지 않았을 때 발생하며, 지오메트리 스프레드시트에서 필드 존재 여부로 확인합니다."
   ],
   "steps": [
-    "Pyro Solver SOP 또는 Smoke Solver 노드 내부의 파라미터 창을 엽니다.",
+    "네트워크 뷰에서 Pyro Solver SOP 노드를 선택하고 파라미터 창을 엽니다.",
     "Size 탭에서 Domain Size와 Center 값이 올바르게 입력되었는지 확인하고 0인 축이 있는지 점검합니다.",
-    "Voxel Size 값이 너무 정밀하게(0에 가깝게) 설정되지 않았는지 확인하고 단위를 조정합니다.",
-    "Source 노드에서 Density나 Temperature 등의 볼륨 필드가 올바른 이름으로 생성되는지 Volume Rasterize SOP 설정에서 확인합니다."
+    "Voxel Size 값이 너무 정밀하게 설정되지 않았는지 확인하고 단위를 조정합니다.",
+    "Volume Rasterize SOP 또는 Source 노드에서 Density나 Temperature 등의 볼륨 필드가 올바른 이름으로 생성되는지 확인합니다.",
+    "네트워크 뷰에서 노드 하단의 경고 아이콘이 사라지는지 확인합니다.",
+    "Viewport에서 Pyro 시뮬레이션의 볼륨 와이어프레임과 연기 형태가 정상적으로 표시되는지 재생 버튼(Play)을 눌러 확인합니다."
   ],
   "check": [
-    "네트워크 뷰에서 노드 하단의 경고 아이콘이 사라지는지 확인합니다.",
-    "Viewport에서 Pyro 시뮬레이션의 볼륨 와이어프레임과 연기 형태가 정상적으로 표시되는지 확인합니다."
+    "네트워크 뷰에서 노드 하단의 경고 아이콘과 에러 메시지가 사라졌는지 확인합니다.",
+    "Viewport에서 볼륨 와이어프레임과 시뮬레이션 결과가 정상적으로 표시되는지 확인합니다."
   ],
   "prevent": [
     "시뮬레이션 영역을 설정할 때 크기 값이 0이 되지 않도록 주의합니다.",
@@ -46,5 +48,20 @@
       "author": "Salvador Salazar"
     }
   ],
-  "visuals_at": "2026-12-09T03:47:14+00:00"
+  "visuals_at": "2026-12-09T03:47:14+00:00",
+  "improved_at": "2026-12-10T11:43:23+00:00",
+  "variants": [
+    "Pyro Solver SOP: Voxel size is too small — 복셀 크기가 지나치게 작아 메모리 부족이 발생할 때 Voxel Size 값을 키웁니다.",
+    "Pyro Import: Volume field not found — 소스 노드에서 필드 이름을 찾지 못할 때 Field 이름을 소스 지오메트리와 일치시킵니다."
+  ],
+  "faq": [
+    {
+      "q": "Domain Size가 0이 아닌데도 계속 이 오류가 발생합니다.",
+      "a": "Voxel Size 값이 너무 작거나 씬 단위 스케일과 맞지 않아 내부 필드가 생성되지 못했을 수 있습니다. Voxel Size를 기본값으로 되돌린 후 단계를 높여가며 조정해 보세요."
+    },
+    {
+      "q": "Volume Rasterize SOP에서 필드가 안 만들어집니다.",
+      "a": "입력되는 지오메트리에 점(Point)이나 Primitive 데이터가 제대로 들어왔는지 Geometry Spreadsheet에서 먼저 확인하고, Attribute 이름을 올바르게 지정했는지 점검합니다."
+    }
+  ]
 }
