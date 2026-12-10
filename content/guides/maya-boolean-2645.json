@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "Boolean",
   "title": "Boolean — 합치기·빼기",
-  "summary": "Maya의 Boolean 툴은 두 개 이상의 메쉬를 합치거나 빼서 새로운 형태를 만들 수 있는 연산입니다.",
+  "summary": "Maya의 Booleans 기능은 두 개 이상의 메쉬를 합치거나 빼서 새로운 형태를 만드는 연산 도구입니다. 복합적인 모델링 형태를 만들거나 메쉬에 구멍을 뚫을 때 씁니다.",
   "when": [
-    "두 메쉬를 합쳐 복합 형태를 만들 때",
-    "하나의 메쉬에서 다른 메쉬 형태만큼을 깎아내어 구멍을 만들 때",
-    "두 메쉬의 교차 영역만 남겨 새로운 실루엣을 만들고 싶을 때"
+    "두 개 이상의 메쉬를 합쳐 복합 형태를 만들 때",
+    "하나의 메쉬에서 다른 메쉬 형태만큼 깎아내어 구멍을 만들 때",
+    "두 메쉬가 겹치는 교차 영역만 남겨 새로운 실루엣을 만들고 싶을 때"
   ],
   "steps": [
     "첫 번째 메쉬를 선택하고 Shift 키를 누른 채 두 번째 메쉬를 클릭해 둘 다 선택합니다",
-    "메인 메뉴에서 Mesh → Booleans → 원하는 Operation(Union, Difference, Intersection)을 선택합니다",
-    "옵션 창이 뜨면 기본값을 확인하고 Apply를 클릭합니다",
-    "결과 메쉬를 확인하고 필요하면 Edit → Delete History로 히스토리를 정리합니다"
+    "메인 메뉴에서 Mesh → Booleans → Union, Difference, Intersection 중 원하는 연산을 선택합니다",
+    "필요하면 채널 박스나 툴 설정에서 옵션을 조정합니다",
+    "결과 메쉬를 확인하고 Edit → Delete by Type → History를 실행해 히스토리를 정리합니다"
   ],
   "params": [
     {
@@ -43,25 +43,32 @@
     {
       "title": "두 파이프를 합쳐 복합 파이프 만들기",
       "steps": [
-        "두 파이프 메쉬를 겹치게 배치하고 모두 선택",
-        "Mesh → Booleans → Union 선택",
-        "Apply 후 파이프가 하나의 메쉬로 합쳐지는지 확인"
+        "두 파이프 메쉬를 서로 겹치게 배치하고 함께 선택합니다",
+        "Mesh → Booleans → Union을 실행합니다",
+        "파이프가 하나의 메쉬로 합쳐지는지 결과 메쉬를 확인합니다"
       ]
     },
     {
       "title": "벽에 창문 구멍 만들기",
       "steps": [
-        "벽 메쉬와 창문 형태 메쉬를 교차하도록 배치",
-        "두 메쉬를 모두 선택",
-        "Mesh → Booleans → Difference 선택",
-        "Apply 후 창문 모양 구멍이 생겼는지 확인"
+        "벽 메쉬와 창문 형태 메쉬가 서로 교차하도록 배치합니다",
+        "벽을 먼저 선택하고 Shift 키를 눌러 창문 메쉬를 추가로 선택합니다",
+        "Mesh → Booleans → Difference를 실행해 창문 모양 구멍을 만듭니다"
+      ]
+    },
+    {
+      "title": "두 메쉬의 교차 영역만 남기기",
+      "steps": [
+        "겹쳐 있는 두 메쉬를 모두 선택합니다",
+        "Mesh → Booleans → Intersection을 실행합니다",
+        "겹친 영역만 남고 나머지 면이 정리되는지 확인합니다"
       ]
     }
   ],
   "mistakes": [
-    "법선이 뒤집힘 → Edit → Normals → Reverse를 실행",
-    "두 메쉬가 정확히 교차하지 않음 → 위치를 조정해 겹치게 만든 후 다시 시도",
-    "Non‑manifold geometry 존재 → Mesh → Clean Up → Select Geometry → Cleanup으로 정리"
+    "Boolean 연산 후 면이 깨지거나 구멍이 뚫림 → 메쉬에 Non‑manifold geometry가 있는지 확인하고 Mesh → Clean Up으로 정리한다",
+    "연산 결과가 이상하게 나옴 → 메쉬의 법선 방향이 뒤집혔는지 확인하고 Mesh Display → Reverse를 실행한다",
+    "원하는 모양으로 잘리지 않음 → 두 메쉬가 서로 충분히 교차하고 있는지 위치를 확인한 뒤 다시 시도한다"
   ],
   "related": [
     "Mesh → Combine",
@@ -92,5 +99,7 @@
     "Difference",
     "Intersection"
   ],
-  "at": "2026-11-08T02:42:54.022288+00:00"
+  "at": "2026-11-08T02:42:54.022288+00:00",
+  "improved_at": "2026-12-10T21:05:35.973126+00:00",
+  "improve_note": "메뉴 경로를 최신 Maya 버전에 맞게 수정하고, 실수를 자연스러운 인과 구조로 다듬었습니다."
 }

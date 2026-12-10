@@ -1,0 +1,97 @@
+{
+  "id": "blender-metaball-basics-0a2d",
+  "guide_id": "blender-metaball-basics-0a2d",
+  "tool": "Blender",
+  "name": "Metaball basics",
+  "title": "Metaball — 말랑한 덩어리",
+  "overview": "Blender의 Metaball은 독립된 수학적 장(Field)을 기반으로 서로 가까워진 오브젝트를 점토나 액체처럼 하나의 유기적 덩어리로 자연스럽게 융합하는 절차적 메타볼 시스템입니다. 폴리곤 모델링으로는 만들기 번거로운 유기적 형태나 물방울, 세포 등의 형태를 실시간 필드 연산을 통해 직관적으로 빚어낼 수 있습니다.",
+  "access": "3D Viewport에서 Shift+A를 누른 뒤 Metaball 메뉴로 이동해 원하는 기본 형태(Ball, Capsule, Plane, Ellipsoid, Cube)를 선택합니다. 또는 상단 메뉴 바의 Add → Metaball 경로로 생성할 수 있습니다.",
+  "options": [
+    {
+      "name": "Resolution Viewport",
+      "value": "기본값 0.4",
+      "effect": "Viewport에서 메타볼 표면을 구성하는 폴리곤의 세밀함과 부드러움을 결정합니다.",
+      "tip": "작업 중에는 값을 높여 성능을 확보하고, 형태를 확인할 때 낮춰서 정밀도를 높입니다."
+    },
+    {
+      "name": "Resolution Render",
+      "value": "기본값 0.05",
+      "effect": "렌더링 시 적용되는 메타볼 표면의 최종 디테일과 Resolution를 조절합니다.",
+      "tip": "값이 너무 낮으면 폴리곤 수가 급증하여 렌더링이 느려지므로 적정 수준을 유지합니다."
+    },
+    {
+      "name": "Threshold",
+      "value": "기본값 0.0",
+      "effect": "메타볼 간의 융합이 일어나는 감쇠 영역의 범위를 조절합니다.",
+      "tip": "값을 높이면 융합되는 범위가 좁아져 서로 떨어지고, 낮추면 멀리서도 쉽게 합쳐집니다."
+    },
+    {
+      "name": "Stiffness",
+      "value": "기본값 2.0",
+      "effect": "개별 메타볼이 주변 오브젝트에 미치는 영향력과 강성을 바꿉니다.",
+      "tip": "음수 값을 주어 주변 메타볼을 밀어내거나 파내는 반대 성질의 덩어리로 만들 수 있습니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Object Mode",
+      "desc": "여러 개의 독립된 메타볼 오브젝트를 생성하고 위치를 이동하거나 패밀리 구조를 관리하는 모드입니다."
+    },
+    {
+      "name": "Edit Mode",
+      "desc": "Tab 키로 진입하며, 하나의 메타볼 본체 내부에서 여러 개의 덩어리 요소를 동시에 추가·복제·수정하는 모드입니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "물방울이 뭉치는 애니메이션 만들기",
+      "steps": [
+        "Shift+A로 Metaball 속 Ball을 생성합니다.",
+        "Edit Mode에서 Shift+D로 덩어리를 여러 개 복제해 가깝게 배치합니다.",
+        "Object Data Properties에서 Threshold 값을 조절해 물방울이 합쳐지는 타이밍을 맞춥니다.",
+        "Timeline에서 Keyframe을 주어 메타볼의 위치를 움직여 융합과 분리 애니메이션을 완성합니다."
+      ]
+    },
+    {
+      "title": "유기적인 크리처 Base 조각하기",
+      "steps": [
+        "서로 다른 크기의 Metaball과 Capsule을 조합해 대략적인 생명체의 뼈대를 잡습니다.",
+        "Stiffness 값을 조절해 관절 부위의 살집이 자연스럽게 연결되도록 만듭니다.",
+        "Object 메뉴에서 Convert to를 선택해 Mesh로 변환합니다.",
+        "Sculpt Mode로 전환하여 세부적인 브러시 조각과 디테일을 더합니다."
+      ]
+    },
+    {
+      "title": "음수 메타볼로 구멍 파기",
+      "steps": [
+        "기본 메타볼 덩어리를 배치해 기본 형태를 만듭니다.",
+        "Edit Mode에서 새로운 메타볼을 추가하고 Stiffness 값을 음수로 설정합니다.",
+        "파내고 싶은 위치로 음수 메타볼을 이동시켜 주변 형태를 자연스럽게 파고들게 만듭니다.",
+        "Viewport Resolution을 조절해 구멍 주변의 폴리곤 흐름을 정리합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "Resolution Viewport 값이 너무 낮으면 실시간 연산 부하가 커져 Viewport가 느려지므로 작업 중에는 값을 높여 유지합니다.",
+    "하나의 메타볼 데이터 안에 너무 많은 서브 덩어리를 포함하지 말고, 필요하면 오브젝트 단위로 분산합니다.",
+    "작업이 끝나면 Mesh로 변환하여 실시간 필드 연산 부하를 완전히 제거합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "가까이 있는 메타볼이 서로 합쳐지지 않고 따로 놉니다.",
+      "fix": "두 메타볼이 서로 다른 메타볼 데이터 그룹에 속해 있는지 확인하고, 같은 Object Data를 공유하도록 설정하거나 Threshold를 조절합니다."
+    },
+    {
+      "symptom": "메타볼 표면이 깨지거나 각져 보입니다.",
+      "fix": "Object Data Properties에서 Resolution Viewport 값을 더 낮은 숫자로 줄여 폴리곤 Resolution를 높입니다."
+    },
+    {
+      "symptom": "Mesh로 변환한 뒤 수정이 안 됩니다.",
+      "fix": "메타볼은 변환 시 순수 폴리곤 메시로 고정되므로, 변환 전에 원본 메타볼 데이터를 백업해 둡니다."
+    }
+  ],
+  "versions": "Blender 4.x 대 기준 Object Data Properties 패널에서 메타볼 관련 파라미터를 실시간으로 제어할 수 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Metaball%20basics",
+  "grounded": false,
+  "at": "2026-12-10T21:05:17+00:00"
+}

@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "Target Weld",
   "title": "Target Weld",
-  "summary": "Target Weld는 선택한 Vertex를 지정한 타깃 Vertex로 정확히 합치는 Maya의 편집 툴입니다.",
+  "summary": "Maya의 Target Weld는 선택한 Vertex를 지정한 타깃 Vertex로 정확히 합치는 편집 기능입니다. 두 Vertex 사이에 미세한 틈이 생겼을 때나 중복된 정점을 정리할 때 유용합니다.",
   "when": [
     "두 Vertex 사이에 미세한 틈이 생겼을 때",
     "중복된 정점이 많아 메쉬가 복잡해졌을 때",
     "특정 포인트에 여러 정점을 모아 하나의 정점으로 만들고 싶을 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 F8(또는 오른쪽 클릭 → Component → Vertex)으로 Vertex 모드 전환",
-    "타깃으로 삼을 Vertex를 클릭하여 선택 (단일 선택)",
-    "Edit Mesh → Target Weld 클릭 (또는 Shift+Ctrl+W)",
-    "옵션 창에서 Threshold 값 조정 후 Apply 클릭"
+    "오브젝트를 선택하고 Mouse 우클릭 후 Vertex를 눌러 Vertex 모드로 전환",
+    "메인 메뉴에서 Modeling 모드로 전환",
+    "Mesh Editing → Target Weld 클릭 (또는 툴박스에서 툴 선택)",
+    "병합할 Vertex를 드래그하여 목표 Vertex 위치로 이동"
   ],
   "params": [
     {
@@ -39,24 +39,32 @@
     {
       "title": "파이프 연결부 틈 메우기",
       "steps": [
-        "파이프 끝부분의 두 Vertex를 선택",
-        "타깃 Vertex로 연결하고 싶은 중앙 Vertex를 선택",
-        "Target Weld 실행 → 파이프가 매끄럽게 연결됨"
+        "파이프 끝단이 만나는 부위의 틈 확인",
+        "Target Weld 툴을 실행하고 이동할 Vertex를 클릭",
+        "목표 Vertex 위치로 드래그하여 두 면을 정확하게 연결"
       ]
     },
     {
-      "title": "Import 후 중복 정점 정리",
+      "title": "모델링 대칭 작업 후 중앙선 정리",
       "steps": [
-        "전체 메쉬를 선택하고 ‘Select All’ → ‘Select Similar → Vertex’",
-        "Threshold를 크게 잡고 Target Weld 실행",
-        "중복 정점이 하나로 합쳐져 메쉬가 정리됨"
+        "미러 복사 후 중앙 축에 생긴 인접 버텍스들 확인",
+        "Target Weld 툴로 양쪽의 Vertex를 하나씩 병합",
+        "중앙 메쉬의 중복 틈새를 완전히 제거"
+      ]
+    },
+    {
+      "title": "불필요한 모서리 포인트 병합",
+      "steps": [
+        "외곽선 부근에 밀집된 불필요한 Vertex 선택",
+        "인접한 메인 Vertex 위치로 드래그하여 병합",
+        "Topology를 단순하게 정리"
       ]
     }
   ],
   "mistakes": [
-    "잘못된 타깃 선택 → 타깃 Vertex를 다시 선택하고 재실행",
-    "Threshold가 너무 낮아 합치지 않음 → Threshold 값을 증가시켜 재시도",
-    "Vertex 모드가 아닌 오브젝트 모드에서 실행 → F8로 Vertex 모드 전환 후 사용"
+    "Vertex 모드가 아님 → F8 키를 눌러 Vertex 모드로 전환한 뒤 툴 실행",
+    "Vertex가 전혀 안 붙음 → 툴 설정의 Threshold 값을 늘려서 재시도",
+    "원하지 않는 점이 선택됨 → 취소 후 올바른 목표 Vertex를 다시 지정"
   ],
   "related": [
     "Merge Vertex",
@@ -85,5 +93,7 @@
     "Edit Mesh",
     "Target Weld"
   ],
-  "at": "2026-11-08T02:23:02.645960+00:00"
+  "at": "2026-11-08T02:23:02.645960+00:00",
+  "improved_at": "2026-12-10T21:05:19.562516+00:00",
+  "improve_note": "실제 Maya의 Target Weld 작동 방식을 반영하여 툴 실행 및 드래그 병합 단계로 수정하고, 단축키와 메뉴 경로를 검증함."
 }
