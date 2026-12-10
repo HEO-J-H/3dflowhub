@@ -1861,7 +1861,7 @@ def image_figure(src: str, source_url: str, alt: str = "") -> str:
             f'<a href="{html.escape(source_url)}" target="_blank" rel="noopener nofollow">'
             f'<img src="{html.escape(src)}" alt="{html.escape(alt)}" referrerpolicy="no-referrer" '
             f'style="max-width:100%;height:auto;"/></a>'
-            f'<figcaption style="color:#888;font-size:0.85em;margin-top:6px;">'
+            f'<figcaption style="color:var(--muted,#5E5E66);font-size:0.85em;margin-top:6px;">'
             f'이미지 출처: <a href="{html.escape(source_url)}" target="_blank" rel="noopener nofollow">'
             f'{html.escape(site)}</a> (원저작자에게 저작권이 있습니다)</figcaption></figure>\n')
 

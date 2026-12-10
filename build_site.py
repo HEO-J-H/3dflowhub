@@ -801,7 +801,7 @@ footer{background:#09090B;color:#A1A1AA;border-radius:32px 32px 0 0;margin-top:6
 .pager a.pg-num,.pager .pg-nav{background:var(--surface)!important;color:var(--muted)!important;box-shadow:var(--clay)!important;border:0!important;font-weight:600}
 .pager a.pg-num{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%!important}
 .pager a.pg-num:hover,.pager a.pg-nav:hover{color:var(--text)!important;transform:translateY(-2px)}
-.pager a.pg-num.on{background:var(--accent)!important;color:#fff!important;font-weight:800;transform:scale(1.14);
+.pager a.pg-num.on{background:var(--accent)!important;color:var(--on-accent,#fff)!important;font-weight:800;transform:scale(1.14);
   box-shadow:0 0 0 4px var(--accent-soft),0 8px 18px rgba(253,58,37,.35)!important;pointer-events:none}
 .pager .pg-count{font:600 14px/1 var(--mono);color:var(--text)}
 .pager .pg-count::first-letter{color:var(--accent)}
@@ -877,8 +877,12 @@ header .top{position:relative}
 .cafe-ask a{color:var(--accent);font-weight:700}
 
 /* 화면 점검 반영 (2026-12-05, UI UX Pro Max 기준: 대비 4.5:1·터치 44px·본문 12px 이상) */
-:root{--muted:#5E5E66;--accent:#C8260F;--accent-2:#C8260F}
-@media (prefers-color-scheme:dark){:root{--muted:#A1A1AA;--accent:#FF3B26;--accent-2:#FF3B26}}
+:root{--muted:#5E5E66;--accent:#C8260F;--accent-2:#C8260F;--on-accent:#fff}
+@media (prefers-color-scheme:dark){:root{--muted:#A1A1AA;--accent:#FF3B26;--accent-2:#FF3B26;--on-accent:#09090B}}
+/* 대비 점검 (2026-12-10): 다크의 밝은 빨강 위 흰 글씨 3.6:1 → 검은 글씨 5.9:1, 도구 색 링크 2.7:1 → 본문색과 섞어 4.5:1 이상 */
+.d.hot,.pg-num.on,.as-btn.pri{color:var(--on-accent)!important}
+article[data-tool] a:not([class]),article[data-tool] .crumb a{color:color-mix(in srgb,var(--tool) 55%,var(--text))}
+.cafe-ask a{color:var(--text);text-decoration:underline}
 .iconbtn{width:44px!important;height:44px!important}
 .search input{min-height:44px}
 footer .cols a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
@@ -895,7 +899,7 @@ h2.sec a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 /* 정형화 개선 (2026-12-06, taste-skill·UI UX Pro Max 점검): 같은 '흰 카드 → 분홍 요약 → 영상 2개' 틀이 모든 페이지에 반복돼 질림
    → 도구마다 고유 색 띠, 페이지 종류마다 다른 첫 화면 (가이드=큰 영상, 오류=터미널, 비교=도구 칩, 바뀐 점=버전 띠) */
 article[data-tool]{border-top:6px solid var(--tool)!important}
-article[data-tool] .crumb a,article[data-tool] h2::before{color:var(--tool)}
+article[data-tool] h2::before{color:var(--tool)}
 article[data-tool] .lead{background:transparent!important;border-left:4px solid var(--tool);border-radius:0!important;padding:4px 0 4px 16px!important;font-size:18px;line-height:1.65}
 /* 기초 가이드: 첫 영상을 크게, 둘째는 아래로 */
 .kind-learn .tvids,.kind-learn .vids{grid-template-columns:1fr!important}
