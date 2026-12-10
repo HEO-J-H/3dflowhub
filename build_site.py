@@ -486,7 +486,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .aside{max-width:780px;margin:0 auto 40px}
 
 /* 문서형 페이지 (소개·주간 요약) */
-.doc{max-width:780px;margin:0 auto}
+.doc{max-width:780px;margin:0 auto}.doc.wide{max-width:none}.doc.wide .desc{max-width:72ch}
 .doc .pill{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
 .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
 .step{background:var(--surface);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
@@ -2435,7 +2435,7 @@ def build_radar() -> int:
              ("🎨 3D 스타일 이미지 모델 (Civitai)", "이미지 모델"),
              ("📦 3D 데이터셋 (Kaggle)", "데이터셋")]
     rank = lambda x: -(x.get("likes") or x.get("stars") or x.get("downloads") or 0)  # noqa: E731
-    body = ('<div class="doc"><h1>🛰️ AI 3D 레이더</h1><p class="desc">허깅페이스·GitHub·Civitai·Kaggle 에서 지금 많이 쓰이는 3D 관련 '
+    body = ('<div class="doc wide"><h1>🛰️ AI 3D 레이더</h1><p class="desc">허깅페이스·GitHub·Civitai·Kaggle 에서 지금 많이 쓰이는 3D 관련 '
             'AI 모델·데모·오픈소스·데이터셋을 모았습니다. 하루 두 번 갱신되고, 카드마다 상업 사용 가능 여부를 표시합니다 '
             '(최종 조건은 원문 라이선스를 확인하세요).</p>'
             # 5개 묶음이 1만 px 넘게 이어져 아래 묶음은 스크롤해야만 보였음 → 맨 위 바로가기 + 묶음마다 6개만, 나머지는 펼치기
