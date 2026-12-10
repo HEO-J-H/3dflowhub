@@ -6,7 +6,8 @@
   const q = document.getElementById('q');
   const box = document.getElementById('results');
   if (!q) return;
-  let idx = null, ALIAS = {};
+  let idx = null, ALIAS = {}, STOP = new Set();
+  const ASK = '<div class="row s">찾는 글이 없나요? <a href="https://cafe.naver.com/3dmaxs" target="_blank" rel="noopener">네이버 카페</a>에 물어보세요.</div>';
   const HOVER = matchMedia('(hover: hover)').matches;  // 키보드 안내는 마우스 환경에서만
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
@@ -71,16 +72,24 @@
     return out;
   }
 
+  // 동의어: '울퉁불퉁해요'처럼 끝말이 붙어도 앞부분(2글자 이상)이 사전에 있으면 같은 뜻으로
+  const syn = w => {
+    if (ALIAS[w]) return ALIAS[w];
+    const k = Object.keys(ALIAS).find(k => k.length >= 2 && /[가-힣]/.test(k) && w.startsWith(k));
+    return k ? ALIAS[k] : '';
+  };
   const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ');
   function search(v) {
-    const words = norm(v).split(' ').filter(Boolean);
+    let words = norm(v).split(' ').filter(Boolean);
+    const core = words.filter(w => !STOP.has(w));  // '너무', '어떻게' 같은 말은 빼고 찾기
+    if (core.length) words = core;
     if (!words.length) return [];
     const scored = [];
     for (const p of idx) {
       const t = norm(p.t), o = norm(p.o), rest = norm(p.c + ' ' + p.g);
       let score = 0, ok = true;
       for (const w of words) {
-        const forms = ALIAS[w] ? [w, ALIAS[w]] : [w];  // 블렌더 ↔ blender
+        const forms = syn(w) ? [w, syn(w)] : [w];  // 블렌더 ↔ blender
         const has = s => forms.some(f => s.includes(f));
         if (has(t)) score += 3;
         else if (has(o)) score += 2;
@@ -93,7 +102,7 @@
   }
 
   async function load() {
-    if (!idx) { const d = await (await fetch(ROOT + 'search.json')).json(); idx = d.i || d; ALIAS = d.a || {}; }
+    if (!idx) { const d = await (await fetch(ROOT + 'search.json')).json(); idx = d.i || d; ALIAS = d.a || {}; STOP = new Set(d.s || []); }
   }
   // 오타 보정까지 한 검색: [결과, 실제로 쓴 검색어]
   function find(v) {
@@ -107,7 +116,7 @@
   function mark(text, v) {  // 검색어 강조
     let out = esc(text);
     norm(v).split(' ').filter(w => w.length > 0).forEach(w => {
-      const forms = ALIAS[w] ? [w, ALIAS[w]] : [w];
+      const forms = syn(w) ? [w, syn(w)] : [w];
       forms.forEach(f => { out = out.replace(new RegExp('(' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); });
     });
     return out;
@@ -122,7 +131,7 @@
       ? `<div class="row s">${hits.length}건${hits.length > 30 ? ' · 상위 30건' : ''}${HOVER ? ' · Enter 전체 결과 · ↑↓ 고르기 · Esc 닫기' : ''}</div>` +
         hits.slice(0, 30).map((p, i) => `<a class="row${i === sel ? ' on' : ''}" href="${ROOT}${p.u}"><span>` +
           `<span class="t">${mark(p.t, v)}</span><br><span class="s">${KIND[p.k] ? KIND[p.k] + ' · ' : ''}${esc(p.c)}</span></span></a>`).join('')
-      : '<div class="row">검색 결과 없음 — 도구 이름(예: Blender, 3ds Max)이나 기능 이름(예: Bend, Geometry Nodes)으로 찾아보세요</div>');
+      : '<div class="row">검색 결과 없음 — 도구 이름(예: Blender, 3ds Max)이나 기능 이름(예: Bend, Geometry Nodes)으로 찾아보세요</div>' + ASK);
   }
 
   let timer = null;
@@ -184,7 +193,7 @@
         + `<a class="t" href="${ROOT}${p.u}">${mark(p.t, term)}</a>`
         + `<p class="s">${p.d ? `<span class="d">${esc(p.d)}</span>` : ''}${p.s ? mark(p.s, term) : (p.o ? mark(p.o, term) : '')}</p></li>`).join('')
         : `<li class="srp-empty"><b>‘${esc(v)}’에 맞는 결과가 없어요.</b><ul><li>단어 수를 줄여 보세요 (예: “Blender 모디파이어 미러” → “미러”)</li>`
-          + `<li>도구 이름을 영어·한글로 바꿔 보세요 (Blender ↔ 블렌더)</li><li>오류는 메시지의 핵심 단어로 찾아보세요</li></ul></li>`;
+          + `<li>도구 이름을 영어·한글로 바꿔 보세요 (Blender ↔ 블렌더)</li><li>오류는 메시지의 핵심 단어로 찾아보세요</li></ul>${ASK}</li>`;
       more.innerHTML = hits.length > shown ? `<a href="#" class="pg-nav" id="srp-next">결과 더 보기 (${hits.length - shown}건 남음)</a>` : '';
       const nx = document.getElementById('srp-next');
       if (nx) nx.onclick = e => { e.preventDefault(); shown += 20; draw(); };

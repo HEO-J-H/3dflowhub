@@ -124,11 +124,9 @@ def feedback_html() -> str:
 
 
 CAFE_URL = "https://cafe.naver.com/3dmaxs"
-KAKAO_URL = "https://open.kakao.com/o/g03XvS0i"
 # 가이드·오류 해결·비교 페이지 끝: 막히면 카페에서 묻기 (2004년부터 운영한 3ds Max 카페 — 사이트 ↔ 카페 연결, 2026-12-01)
 CAFE_ASK = (f'<p class="cafe-ask">막히는 부분이 있나요? <a href="{CAFE_URL}" target="_blank" rel="noopener">3ds Max 클럽(네이버 카페)</a>에 '
-            '질문을 남겨 주세요 — 2004년부터 3D 실무자들이 모인 곳이에요. '
-            f'빠른 질문은 <a href="{KAKAO_URL}" target="_blank" rel="noopener">3dflowhub 카톡 오픈채팅</a>에서도 받아요.</p>')
+            '질문을 남겨 주세요 — 2004년부터 3D 실무자들이 모인 곳이에요.</p>')
 
 
 def report_button(subject: str, text: str = "오류 제보") -> str:
@@ -1003,6 +1001,19 @@ LOGO_SVG = """<svg class="mark" viewBox="0 0 64 64" width="30" height="30" aria-
 <path d="M23.4 43.6 C30 38 30.6 22.6 40 20.4 C41 20.2 42 20.1 43 20.1 C48 20.1 51.2 24 51.2 29.4 V34.6 C51.2 39.4 48 42.4 43.4 42.4 H37.6 V28.6"/>
 </g></svg>"""
 
+# 평소 말 → 가이드에 쓰인 말 (검색어 한 단어씩 바꿔 찾음). AI 관리자도 못 찾은 검색어를 보고 여기에 더함
+SEARCH_SYNONYMS = {
+    "울퉁불퉁": "remesh", "지저분": "cleanup", "구멍": "fill holes", "겹친": "merge by distance",
+    "폴리곤": "decimate", "가볍게": "decimate", "최적화": "optimizer", "용량": "decimate",
+    "펴기": "uv", "펼치기": "uv", "언랩": "unwrap", "텍스처": "texture", "재질": "material", "매테리얼": "material",
+    "굽기": "bake", "베이크": "bake", "노멀": "normal", "리토폴": "retopology", "토폴로지": "retopology",
+    "뼈대": "rig", "리깅": "rig", "애니": "animation", "가져오기": "import", "불러오기": "import", "내보내기": "export",
+    "glb": "gltf", "렌더링": "render", "조명": "light", "그림자": "shadow", "두께": "solidify", "대칭": "mirror",
+    "구부리기": "bend", "휘기": "bend", "느려요": "performance", "멈춤": "crash", "튕김": "crash", "깨짐": "artifact",
+}
+SEARCH_STOP = ["너무", "많음", "많아요", "많은", "어떻게", "해요", "하는법", "하는", "방법", "법", "안됨", "안돼요", "왜", "돼요",
+               "고치기", "고쳐요", "하기", "좀", "에서", "모델", "모델이", "ai로", "만든", "생성"]
+
 SEARCH_JS = ""  # 검색은 static/search.js (한/영 자판 변환·여러 단어·키보드 이동)
 
 
@@ -1042,7 +1053,7 @@ def page(title: str, body: str, root: str, domain_on: str = "", desc: str = SITE
 <nav class="domains" aria-label="분야"><a href="{root}" class="{"on" if not domain_on else ""}">전체</a>{nav}</nav></div></header>
 <main class="wrap" id="main"><div id="results" class="board" hidden style="margin-top:20px" aria-live="polite"></div>{body}</main>
 <footer><div class="wrap"><div class="cols"><a href="{root}about/">소개</a><a href="{root}showcase/">이번 주 작품</a><a href="{root}resources/">추천 자료</a><a href="{root}weekly/">주간 요약</a>
-<a href="{root}feed.xml">RSS 구독</a><a href="{CAFE_URL}" target="_blank" rel="noopener">네이버 카페</a><a href="{KAKAO_URL}" target="_blank" rel="noopener">카톡 오픈채팅</a><a href="{root}contact/">문의</a><a href="{root}privacy/">개인정보처리방침</a></div>
+<a href="{root}feed.xml">RSS 구독</a><a href="{CAFE_URL}" target="_blank" rel="noopener">네이버 카페</a><a href="{root}contact/">문의</a><a href="{root}privacy/">개인정보처리방침</a></div>
 © {datetime.now():%Y} {SITE_TITLE} · 3D를 배우고 나누는 사람들을 위한 큐레이션 · 원문 저작권은 각 출처에 있습니다 · {mail_link()}</div></footer>
 <script>const ROOT="{root}";(function(){{var SECS=["learn","manual","compare","guide","fix","changes","assets","recipes","resources","weekly","showcase","ai-made","ai-setup","radar"];var sec=location.pathname.split("/").filter(function(x){{return SECS.indexOf(x)>-1}})[0]||"";
 document.querySelectorAll("[data-sec]").forEach(function(a){{if(a.dataset.sec===sec)a.classList.add("on")}});
@@ -1068,8 +1079,7 @@ SITE_MENU = [
              ("weekly/", "🗓️", "주간 요약", "한 주의 핵심만"),
              ("showcase/", "🎨", "이번 주 작품", "눈여겨볼 작업물"),
              ("feed.xml", "📡", "RSS 구독", "새 글을 받아보기")]),
-    ("커뮤니티", [(KAKAO_URL, "💬", "AI 3D 오픈채팅", "카톡에서 바로 묻고 답해요"),
-                (CAFE_URL, "☕", "네이버 카페", "3ds Max 클럽 — 2004년부터 3D 실무자 모임")]),
+    ("커뮤니티", [(CAFE_URL, "☕", "네이버 카페", "3ds Max 클럽 — 2004년부터 3D 실무자 모임")]),
 ]
 
 
@@ -2970,7 +2980,6 @@ def build() -> dict:
         f'<a href="{{ROOT}}about/"><b>소개 · 큐레이션 기준</b><span>무엇을 어떻게 고르고 정리하는지</span></a>'
         f'<a href="{{ROOT}}weekly/"><b>주간 요약</b><span>매주 월요일 갱신</span></a>'
         f'<a href="{{ROOT}}guide/"><b>도구별 정리</b><span>도구마다 한 달 흐름과 핵심</span></a>'
-        f'<a href="{KAKAO_URL}" target="_blank" rel="noopener"><b>3D 질문 오픈채팅</b><span>카톡에서 바로 묻고 답해요</span></a>'
         f'<a href="{{ROOT}}compare/"><b>작업별 툴 비교</b><span>같은 작업, 툴마다 어떻게 다른지</span></a>'
         f'<a href="{{ROOT}}feed.xml"><b>RSS 구독</b><span>새 글이 올라오면 바로</span></a>'
         f'<a href="{{ROOT}}contact/"><b>문의·제보</b><span>자료 제보·의견·저작권 요청</span></a></div>'
@@ -3164,7 +3173,9 @@ def build() -> dict:
             alias[ko.lower()] = canon.lower()
             alias[ko.replace(" ", "").lower()] = canon.lower()
             alias[canon.lower()] = ko.lower()
-    (OUT / "search.json").write_text(json.dumps({"a": alias, "i": index}, ensure_ascii=False, separators=(",", ":")),
+    for k, v in SEARCH_SYNONYMS.items():
+        alias.setdefault(k, v)
+    (OUT / "search.json").write_text(json.dumps({"a": alias, "s": SEARCH_STOP, "i": index}, ensure_ascii=False, separators=(",", ":")),
                                      encoding="utf-8")
     items = "".join(f"<item><title>{e(p['title_ko'])}</title><link>{BASE_URL}/p/{p['id']}.html</link>"
                     f"<guid>{BASE_URL}/p/{p['id']}.html</guid><category>{e(p['domain'])}</category>"
