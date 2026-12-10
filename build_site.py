@@ -1027,7 +1027,10 @@ def og_default(domain: str = "") -> str:
 def page(title: str, body: str, root: str, domain_on: str = "", desc: str = SITE_DESC, canonical: str = "",
          extra_head: str = "") -> str:
     # AI 3D 중심 운영(2026-12-10): AI 3D 바로가기를 맨 앞에, 분야도 AI 3D 먼저
-    ai = "".join(f'<a href="{root}{u}">{t}</a>' for u, t in AI_CHIPS)
+    here = canonical.removeprefix(BASE_URL + "/")
+    ai_on = next((u for u, _ in AI_CHIPS if here.startswith(u)), "")  # 지금 보는 AI 3D 페이지 칩을 켬
+    ai = "".join(f'<a href="{root}{u}"{" class=" + chr(34) + "on" + chr(34) + " aria-current=" + chr(34) + "page" + chr(34) if u == ai_on else ""}>{t}</a>'
+                 for u, t in AI_CHIPS)
     doms = sorted(board_domains(), key=lambda d: d != "AI 3D")
     nav = ai + "".join(f'<a href="{root}{cat_url(d)}" class="{"on" if d == domain_on else ""}">{e(d)}</a>'
                        for d in doms)
@@ -1055,7 +1058,7 @@ def page(title: str, body: str, root: str, domain_on: str = "", desc: str = SITE
 <header><div class="wrap"><div class="top"><a class="logo" href="{root}" aria-label="{SITE_TITLE} 홈">{LOGO_SVG}<span class="word" aria-hidden="true"><span class="w3d">3d</span><span class="wflow">flow</span><span class="whub">hub</span></span></a>
 {site_nav(root)[0]}
 <div class="search" role="search"><input id="q" type="search" placeholder="Blender, 언리얼, 가우시안…" aria-label="사이트 검색"></div>{nav_tail(root)}</div>
-<nav class="domains" aria-label="분야"><a href="{root}" class="{"on" if not domain_on else ""}">전체</a>{nav}</nav></div></header>
+<nav class="domains" aria-label="분야"><a href="{root}" class="{"on" if not domain_on and not ai_on else ""}">전체</a>{nav}</nav></div></header>
 <main class="wrap" id="main"><div id="results" class="board" hidden style="margin-top:20px" aria-live="polite"></div>{body}</main>
 <footer><div class="wrap"><div class="cols"><a href="{root}about/">소개</a><a href="{root}showcase/">이번 주 작품</a><a href="{root}resources/">추천 자료</a><a href="{root}weekly/">주간 요약</a>
 <a href="{root}feed.xml">RSS 구독</a><a href="{CAFE_URL}" target="_blank" rel="noopener">네이버 카페</a><a href="{root}contact/">문의</a><a href="{root}privacy/">개인정보처리방침</a></div>
