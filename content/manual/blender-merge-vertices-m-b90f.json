@@ -1,0 +1,132 @@
+{
+  "id": "blender-merge-vertices-m-b90f",
+  "guide_id": "blender-merge-vertices-m-b90f",
+  "tool": "Blender",
+  "name": "Merge vertices (M)",
+  "title": "Merge — 버텍스 합치기",
+  "overview": "Blender의 Merge 기능은 선택한 버텍스들을 하나로 묶어 지오메트리를 정리하고 폴리곤 구조를 최적화하는 도구입니다. 메쉬의 불필요한 점을 줄이거나 겹친 틈새를 메울 때 사용합니다.",
+  "access": "Edit Mode에서 Mesh 메뉴, 컨텍스트 메뉴, 또는 Hotkey M을 눌러 실행합니다.",
+  "options": [
+    {
+      "name": "At Center",
+      "value": "",
+      "effect": "선택한 모든 Vertex의 기하학적 중심 위치로 점들을 합칩니다.",
+      "tip": "바운딩 박스 중심이 아닌 평균 위치를 기준으로 모입니다."
+    },
+    {
+      "name": "At Cursor",
+      "value": "",
+      "effect": "선택한 버텍스들을 3D Cursor 위치로 합칩니다.",
+      "tip": "특정 지점에 점들을 정확히 모아야 할 때 유용합니다."
+    },
+    {
+      "name": "Collapse",
+      "value": "",
+      "effect": "연결된 Vertex 그룹 각각을 평균 위치로 각각 합칩니다.",
+      "tip": "여러 독립된 영역을 동시에 축소할 때 편리합니다."
+    },
+    {
+      "name": "At First",
+      "value": "",
+      "effect": "가장 먼저 선택했던 Vertex 위치로 모두 합칩니다.",
+      "tip": "Vertex 선택 모드에서만 사용할 수 있으며 선택 순서가 유지되어야 합니다."
+    },
+    {
+      "name": "At Last",
+      "value": "",
+      "effect": "가장 나중에 선택했던 Vertex 위치로 모두 합칩니다.",
+      "tip": "마지막에 고른 기준점을 살려두고 주변 점들을 모을 때 씁니다."
+    },
+    {
+      "name": "By Distance",
+      "value": "",
+      "effect": "설정한 거리보다 가까이 있는 버텍스들을 자동으로 찾아 합칩니다.",
+      "tip": "중복 생성된 Vertex를 한 번에 정리할 때 필수적입니다."
+    },
+    {
+      "name": "UVs",
+      "value": "체크박스",
+      "effect": "텍스처 왜곡을 방지하도록 UV 좌표를 보정합니다.",
+      "tip": "텍스처가 입혀진 모델을 병합할 때 켜두는 것이 좋습니다."
+    },
+    {
+      "name": "Merge Distance",
+      "value": "실수값",
+      "effect": "이 거리 값보다 가까운 버텍스들을 병합 대상으로 지정합니다.",
+      "tip": "값이 너무 크면 의도치 않은 면이 무너질 수 있습니다."
+    },
+    {
+      "name": "Centroid Merge",
+      "value": "체크박스",
+      "effect": "병합될 새 Vertex를 평균 위치에 배치합니다.",
+      "tip": "끄면 원래 Vertex 중 가장 가까운 위치가 유지됩니다."
+    },
+    {
+      "name": "Unselected",
+      "value": "체크박스",
+      "effect": "선택한 Vertex를 선택되지 않은 Vertex와도 병합할 수 있게 합니다.",
+      "tip": "경계면을 인접한 다른 메쉬와 맞출 때 씁니다."
+    },
+    {
+      "name": "Sharp Edges",
+      "value": "체크박스",
+      "effect": "병합 후에도 날카로운 모서리(Sharp Edge) 유지를 위해 에지 마크를 추가합니다.",
+      "tip": "스무딩이 적용된 모델의 외곽선 각도가 망가지는 것을 막아줍니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Vertex Mode",
+      "desc": "1 키를 눌러 활성화하며, At First와 At Last 옵션을 사용할 수 있는 기준이 됩니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "중복된 Vertex 일괄 정리하기",
+      "steps": [
+        "Tab 키를 눌러 Edit Mode로 전환합니다.",
+        "A 키를 눌러 전체 Vertex를 선택합니다.",
+        "M 키를 누르고 By Distance를 선택합니다.",
+        "Adjust Last Operation 패널에서 거리를 조정해 겹친 점들을 정리합니다."
+      ]
+    },
+    {
+      "title": "실린더 끝단 한 점으로 모으기",
+      "steps": [
+        "실린더의 뚜껑 부분 버텍스들을 링 형태로 선택합니다.",
+        "M 키를 누릅니다.",
+        "At Center를 선택하여 중앙 한 점으로 모읍니다."
+      ]
+    },
+    {
+      "title": "특정 기준점으로 Vertex 정렬 합치기",
+      "steps": [
+        "합치고자 하는 버텍스들을 순서대로 다중 선택합니다.",
+        "마지막에 기준이 될 Vertex를 선택합니다.",
+        "M 키를 누르고 At Last를 선택하여 기준점으로 점들을 모읍니다."
+      ]
+    }
+  ],
+  "performance": [
+    "폴리곤 수가 수십만 개 이상인 고밀도 모델에서 By Distance를 실행하면 연산에 시간이 걸릴 수 있습니다.",
+    "필요한 부분만 선택한 뒤 국소적으로 Merge를 실행하면 성능 부담을 줄일 수 있습니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "At First나 At Last 메뉴가 회색으로 비활성화되어 있어요.",
+      "fix": "Vertex 선택 모드가 아니거나 선택 순서가 초기화된 상태입니다. 1 키를 눌러 모드를 바꾼 뒤 다시 시도합니다."
+    },
+    {
+      "symptom": "By Distance를 실행했는데 아무 변화가 없어요.",
+      "fix": "Merge Distance 값이 너무 작아서 기준 거리 내에 Vertex가 없는 경우입니다. 값을 조금씩 높여봅니다."
+    },
+    {
+      "symptom": "병합 후에 텍스처가 일그러져요.",
+      "fix": "Merge 연산 후 Adjust Last Operation 패널에서 UVs 옵션이 켜져 있는지 확인합니다."
+    }
+  ],
+  "versions": "Weld Modifier를 사용하면 동일한 거리 병합 작업을 비파괴(Non-destructive) 방식으로 처리할 수 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/merge.html",
+  "grounded": true,
+  "at": "2026-12-10T16:55:07+00:00"
+}
