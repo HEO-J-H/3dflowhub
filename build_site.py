@@ -952,6 +952,8 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 .as-hero h1{margin:4px 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.15;text-wrap:balance}.as-hero .lead{max-width:68ch;margin:0;padding:0;background:none;border:0;font-size:17px;line-height:1.6;color:var(--muted)}
 .as-stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:14px 0 0;font-size:15px;color:var(--muted)}.as-stats b{color:var(--text);font-size:20px;margin-right:2px}
 .as-chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}.as-chips::-webkit-scrollbar{display:none}
+.r-more{margin:12px 0 8px}.r-more>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font-weight:600;list-style:none}.r-more>summary::-webkit-details-marker{display:none}.r-more[open]>summary{margin-bottom:12px}
+[id^="r-"]{scroll-margin-top:130px}
 .as-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;transition:background .15s,border-color .15s}
 .as-chip b{font-weight:700;color:var(--muted);font-size:13px}.as-chip:hover{border-color:var(--accent)}.as-chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}.as-chip.on b{color:inherit;opacity:.7}
 .as-start{margin:18px 0;padding:18px 20px;border-radius:var(--r-lg);background:var(--surface-2)}.as-start h2{margin:0 0 10px;font-size:18px}
@@ -2436,9 +2438,17 @@ def build_radar() -> int:
     body = ('<div class="doc"><h1>🛰️ AI 3D 레이더</h1><p class="desc">허깅페이스·GitHub·Civitai·Kaggle 에서 지금 많이 쓰이는 3D 관련 '
             'AI 모델·데모·오픈소스·데이터셋을 모았습니다. 하루 두 번 갱신되고, 카드마다 상업 사용 가능 여부를 표시합니다 '
             '(최종 조건은 원문 라이선스를 확인하세요).</p></div>'
-            + "".join(f'<h2 class="sec">{e(t)} <small>{sum(x["kind"] == k for x in xs)}개</small></h2><div class="cards">'
-                      + "".join(radar_card(x) for x in sorted([x for x in xs if x["kind"] == k], key=rank)[:24]) + "</div>"
-                      for t, k in order if any(x["kind"] == k for x in xs))
+            # 5개 묶음이 1만 px 넘게 이어져 아래 묶음은 스크롤해야만 보였음 → 맨 위 바로가기 + 묶음마다 6개만, 나머지는 펼치기
+            + '<nav class="as-chips" aria-label="레이더 묶음">' + "".join(
+                f'<a class="as-chip" href="#r-{i}">{e(s)} <b>{sum(x["kind"] == s for x in xs)}</b></a>'
+                for i, (t, s) in enumerate(order) if any(x["kind"] == s for x in xs)) + '</nav>'
+            + "".join(
+                (lambda g: f'<h2 class="sec" id="r-{i}">{e(t)} <small>{len(g)}개</small></h2><div class="cards">'
+                 + "".join(radar_card(x) for x in g[:6]) + "</div>"
+                 + (f'<details class="r-more"><summary>{len(g[6:24])}개 더 보기</summary><div class="cards">'
+                    + "".join(radar_card(x) for x in g[6:24]) + "</div></details>" if len(g) > 6 else ""))(
+                    sorted([x for x in xs if x["kind"] == k], key=rank))
+                for i, (t, k) in enumerate(order) if any(x["kind"] == k for x in xs))
             + ("" if xs else "<p>준비 중입니다.</p>")
             + '<p class="crumb">출처: Hugging Face·GitHub·Civitai(성인물·실존 인물 제외)·Kaggle 공개 API — 이름·설명·인기·라이선스·링크만 모아 원문으로 연결합니다.</p>')
     (OUT / "radar" / "index.html").write_text(page(
