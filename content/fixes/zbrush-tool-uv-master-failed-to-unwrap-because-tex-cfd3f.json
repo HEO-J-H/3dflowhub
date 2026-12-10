@@ -6,20 +6,20 @@
   "title": "Tool: UV Master failed to unwrap because texture map size exceeds limit 오류 해결 방법",
   "summary": "ZBrush에서 UV Master로 UV를 펼칠 때 텍스처 맵 크기 한도를 초과하여 실패하는 오류입니다. UV Master의 Texture Size 값을 낮추거나 폴리곤 수를 줄여서 해결합니다.",
   "causes": [
-    "UV Master의 Texture Size 설정 값이 허용된 크기보다 높은 경우 — UV Master 패널에서 설정된 텍스처 Resolution가 시스템 사양이나 모델 구조에 비해 너무 높게 지정되어 있는지 확인합니다.",
+    "Tool → UV Map 의 UV Map Size 가 너무 큰 경우 — 지정된 크기가 시스템 사양이나 모델 구조에 비해 너무 높게 지정되어 있는지 확인합니다.",
     "하이 폴리곤 모델의 면 수가 과도하게 많은 경우 — Tool 메뉴의 Geometry 탭에서 폴리곤 밀도가 지나치게 높아서 메모리 한계를 초과하는지 살펴봅니다.",
     "다중 SubTool에 일괄적으로 큰 텍스처 크기가 요청된 경우 — 여러 SubTool을 동시에 처리하면서 과도한 Resolution가 한 번에 요구되는지 점검합니다."
   ],
   "steps": [
     "Zplugin 메뉴에서 UV Master를 실행합니다.",
-    "UV Master 패널 하단의 Texture Size 슬라이더 값을 확인합니다.",
-    "기본 설정된 값을 2048 또는 1024 수준으로 낮춥니다.",
+    "UV Master 패널에서 Work On Clone 을 눌러 복제본에서 작업합니다.",
+    "Tool → UV Map 의 UV Map Size 를 2048 또는 1024 로 낮춥니다.",
     "Decimation Master 등을 사용하여 SubTool의 폴리곤 수를 줄입니다.",
     "Unwrap 버튼을 눌러 UV를 다시 생성합니다."
   ],
   "check": [
     "오류 메시지 없이 UV가 정상적으로 생성되는지 확인합니다.",
-    "Flat Flatten 버튼을 눌렀을 때 Viewport에 왜곡 없는 UV가 펼쳐지는지 확인합니다."
+    "Flatten 버튼을 눌렀을 때 Viewport에 왜곡 없는 UV가 펼쳐지는지 확인합니다."
   ],
   "prevent": [
     "모델의 폴리곤 밀도와 최종 출력 목적에 맞는 적절한 텍스처 크기를 미리 설정합니다.",
@@ -55,12 +55,13 @@
   ],
   "faq": [
     {
-      "q": "Texture Size는 보통 어떤 값으로 설정하는 것이 안전한가요?",
+      "q": "UV Map Size 는 보통 어떤 값으로 설정하는 것이 안전한가요?",
       "a": "일반적인 게임 제작이나 에셋 작업에서는 2048 또는 4096을 주로 사용하며, 오류가 발생하면 한 단계 낮춘 2048이나 1024로 설정하는 것이 안전합니다."
     },
     {
       "q": "폴리곤 수를 줄이면 UV 퀄리티가 많이 떨어지나요?",
       "a": "Decimation Master를 사용해 디테일을 유지하면서 면 수만 최적화하므로, UV 전개와 텍스처 Baking에는 큰 지장이 없습니다."
     }
-  ]
+  ],
+  "checked_at": "2026-12-10"
 }
