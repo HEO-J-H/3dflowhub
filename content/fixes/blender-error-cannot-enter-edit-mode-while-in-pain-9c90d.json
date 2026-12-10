@@ -4,22 +4,26 @@
   "tool": "Blender",
   "error": "Error: Cannot enter Edit Mode while in Paint Mode",
   "title": "Error: Cannot enter Edit Mode while in Paint Mode 오류 해결 방법",
-  "summary": "Error: Cannot enter Edit Mode while in Paint Mode 오류는 Blender에서 Vertex Paint, Weight Paint, Texture Paint 등의 페인트 모드가 활성화된 상태에서 Edit Mode로 전환하려고 할 때 발생합니다.",
+  "summary": "Blender에서 페인트 모드가 켜진 상태로 편집 모드로 진입하려 할 때 발생하는 오류입니다. 상단 모드 메뉴에서 모드를 전환하거나 Hotkey를 눌러 해결할 수 있습니다.",
   "causes": [
-    "현재 오브젝트가 Vertex Paint, Weight Paint, 또는 Texture Paint 모드로 설정되어 있음",
-    "이전 작업 후 모드를 Object Mode로 되돌리지 않은 상태에서 Tab 키를 눌러 에디트 모드 진입을 시도함"
+    "Vertex Paint, Weight Paint, Texture Paint 등의 페인트 모드가 활성화된 상태 — 상단 Viewport 모드 메뉴나 상태 표시줄에서 현재 페인트 모드로 표시되는지 확인",
+    "이전 작업 후 모드를 Object Mode로 되돌리지 않은 상태 — Tab 키를 눌렀을 때 메시지가 뜨거나 전환되지 않는 현상 발생",
+    "다른 작업 공간(Workspace)에서 넘어오며 모드가 유지된 상태 — Viewport 상단의 모드 드롭다운이 페인트 관련 모드로 고정되어 있음"
   ],
   "steps": [
-    "Viewport 상단의 모드 선택 드롭다운 메뉴(Mode Menu)를 클릭합니다.",
-    "목록에서 Object Mode 또는 기본 모드로 변경합니다.",
-    "또는 키보드 Hotkey Tab 키를 누르기 전, 상단 메뉴에서 모드가 페인트 모드가 아닌지 확인합니다.",
-    "모드가 Object Mode로 전환된 것을 확인한 후 다시 Tab 키를 눌러 Edit Mode로 진입합니다."
+    "Blender Viewport 상단의 Mode Menu(모드 선택 드롭다운)를 클릭합니다.",
+    "드롭다운 목록에서 Object Mode를 선택합니다.",
+    "또는 키보드 Tab 키를 눌러 현재 모드를 전환합니다.",
+    "모드가 Object Mode로 변경된 것을 확인합니다.",
+    "다시 Tab 키를 눌러 Edit Mode로 진입합니다."
   ],
   "check": [
-    "Viewport 상단 모드 메뉴가 Edit Mode로 정상 변경되고 메쉬의 Vertex, 엣지, 페이스 선택이 가능해졌는지 확인합니다."
+    "Viewport 상단 모드 메뉴가 Edit Mode로 정상 변경되었는지 확인합니다.",
+    "메쉬의 Vertex, Edge, Face 선택이 정상적으로 이루어지는지 확인합니다."
   ],
   "prevent": [
-    "페인트 작업 완료 후 습관적으로 상단 모드 메뉴를 확인하거나 Tab 키를 눌러 Object Mode로 복귀합니다."
+    "페인트 작업 완료 후 습관적으로 상단 모드 메뉴를 확인하거나 Tab 키를 눌러 Object Mode로 복귀합니다.",
+    "작업 공간을 바꿀 때 현재 오브젝트의 모드가 올바르게 설정되어 있는지 먼저 확인합니다."
   ],
   "keywords": [
     "Blender 페인트모드 에디트모드 오류",
@@ -44,5 +48,20 @@
     }
   ],
   "visuals_at": "2026-12-04T01:23:54+00:00",
-  "improved_at": "2026-12-09T08:27:58+00:00"
+  "improved_at": "2026-12-10T17:46:01+00:00",
+  "improve_tries": 2,
+  "variants": [
+    "Error: Cannot edit mesh data in Sculpt Mode — Sculpt Mode에서 Edit Mode로 진입하려 할 때 발생하며, 상단 모드 메뉴에서 Object Mode로 전환한 후 진입합니다.",
+    "Error: Cannot edit locked data — 오브젝트나 데이터가 보호(Lock) 또는 외부 라이브러리(Library Override)로 연결된 경우이며, 잠금을 해제하거나 로컬로 변환합니다."
+  ],
+  "faq": [
+    {
+      "q": "페인트 모드에서 바로 Edit Mode로 갈 수 없나요?",
+      "a": "Blender 구조상 페인트 모드에서 직접 Edit Mode로 전환할 수 없습니다. 반드시 Object Mode를 거쳐야 하므로 Tab 키를 두 번 누르거나 상단 메뉴에서 Object Mode를 거쳐 진입해야 합니다."
+    },
+    {
+      "q": "모드 메뉴가 비활성화되어 선택할 수 없으면 어떻게 하나요?",
+      "a": "오브젝트가 라이브러리 링크 상태이거나 에디터 잠금이 걸려 있는지 확인하세요. 이 경우 오브젝트를 메인 파일로 가져오거나 잠금을 해제해야 모드 변경이 가능합니다."
+    }
+  ]
 }
