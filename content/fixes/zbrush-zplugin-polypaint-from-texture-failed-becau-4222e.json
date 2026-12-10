@@ -4,21 +4,22 @@
   "tool": "ZBrush",
   "error": "Zplugin: Polypaint from Texture failed because UV coordinates are missing",
   "title": "Zplugin: Polypaint from Texture failed because UV coordinates are missing — 폴리페인",
-  "summary": "ZBrush에서 Polypaint from Texture 기능을 실행할 때 UV 좌표가 누락되어 정점 색상 변환에 실패하는 오류입니다. 선택한 서브툴에 UV 맵이 아예 없거나 삭제된 상태에서 텍스처를 정점으로 옮기려 할 때 발생합니다.",
+  "summary": "ZBrush에서 Polypaint from Texture를 실행할 때 UV 좌표가 없어서 정점 색상 변환에 실패하는 문제입니다. 선택한 서브툴에 UV 맵이 없을 때 발생하며, UV Master로 맵을 먼저 생성하면 해결할 수 있습니다.",
   "causes": [
-    "선택한 서브툴(SubTool)에 UV 맵이 전혀 생성되어 있지 않습니다.",
-    "외부 프로그램에서 가져온 모델의 UV 데이터가 손실되었거나 Import 과정에서 누락되었습니다."
+    "서브툴에 UV 맵 없음 — Tool > UV Map이나 서브툴 정보에서 UV가 비어 있는지 확인합니다.",
+    "외부 Import 중 UV 누락 — OBJ나 FBX 파일을 불러올 때 UV 데이터가 빠졌는지 원본 파일을 확인합니다.",
+    "고해상도 메쉬 분할 오류 — 디비전 레벨이 너무 높거나 Mask가 걸려 UV 생성이 실패했을 수 있습니다."
   ],
   "steps": [
-    "Tool Palette에서 오류가 발생한 서브툴을 선택합니다.",
+    "Tool Palette에서 오류가 발생한 SubTool을 선택합니다.",
     "Zplugin > UV Master 메뉴를 엽니다.",
-    "Unwrap 버튼을 눌러 기본 UV 맵을 빠르게 생성합니다.",
+    "Unwrap 버튼을 눌러 기본 UV 맵을 생성합니다.",
     "Tool > Texture Map Palette에서 변환할 텍스처를 불러옵니다.",
     "Tool > Polypaint 메뉴에서 Polypaint From Texture를 다시 실행합니다."
   ],
   "check": [
-    "Tool > Texture Map에서 UV 맵이 정상적으로 표시되는지 확인합니다.",
-    "Polypaint from Texture를 실행했을 때 메쉬 표면에 텍스처 색상이 정점으로 잘 입혀지는지 확인합니다."
+    "Tool > UV Map 메뉴에서 UV가 정상적으로 펼쳐져 있는지 확인합니다.",
+    "Polypaint from Texture 실행 후 메쉬 표면에 색상이 올바르게 입혀졌는지 Viewport에서 확인합니다."
   ],
   "prevent": [
     "텍스처를 정점 색상으로 변환하기 전에 반드시 UV 맵이 존재하는지 먼저 확인합니다.",
@@ -47,5 +48,20 @@
     }
   ],
   "visuals_at": "2026-12-09T03:47:15+00:00",
-  "improved_at": "2026-12-09T14:30:20+00:00"
+  "improved_at": "2026-12-10T20:55:29+00:00",
+  "improve_tries": 2,
+  "variants": [
+    "텍스처가 지정되지 않음 — Tool > Texture Map에서 텍스처를 먼저 선택한 후 다시 시도합니다.",
+    "폴리곤 밀도가 너무 낮음 — Subdivide를 실행해 정점 개수를 늘린 뒤 폴리페인으로 변환합니다."
+  ],
+  "faq": [
+    {
+      "q": "UV Master가 없거나 안 보이면 어떻게 하나요?",
+      "a": "ZBrush 기본 내장 플러그인입니다. Zplugin 메뉴에서 찾을 수 없거나 비활성화되어 있다면 ZBrush 설치 폴더나 플러그인 로드 상태를 확인합니다."
+    },
+    {
+      "q": "자동 UV를 풀면 기존 UV가 덮어씌워지나요?",
+      "a": "그렇습니다. UV Master의 Unwrap을 실행하면 기존 UV 좌표가 새로 계산된 좌표로 대체되므로 주의합니다."
+    }
+  ]
 }
