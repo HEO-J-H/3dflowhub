@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "Fill Hole",
   "title": "Fill Hole",
-  "summary": "Fill Hole은 선택된 경계에 있는 구멍을 자동으로 면으로 메워주는 Maya의 Edit Mesh 기능입니다.",
+  "summary": "Fill Hole은 선택된 경계에 있는 구멍을 자동으로 면으로 메워주는 Maya의 Edit Mesh 기능입니다. 3D 모델링 중 구멍 난 메쉬를 빠르게 복구하고 열린 폴리곤을 정리할 때 씁니다.",
   "when": [
     "구멍이 난 메쉬를 빠르게 복구하고 싶을 때",
     "다각형이 열려 있어 렌더링 오류가 발생할 때",
     "다른 툴에서 가져온 모델에 누락된 면이 있을 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 F10(또는 오른쪽 클릭) → Edit Mesh → Fill Hole 선택",
-    "옵션 창이 뜨면 필요에 따라 Fill Type과 Triangulate를 설정하고 Apply 클릭",
-    "Hotkey Shift+Right‑Click → Fill Hole 로 바로 실행 가능",
-    "완료 후 폴리곤이 생성된 것을 뷰포트에서 확인한다"
+    "메쉬의 구멍 주변 엣지를 선택한다",
+    "상단 메뉴에서 Edit Mesh → Fill Hole을 선택한다",
+    "옵션 창에서 Fill Type과 Triangulate를 설정한다",
+    "Apply를 눌러 구멍을 면으로 채운다"
   ],
   "params": [
     {
@@ -39,25 +39,32 @@
     {
       "title": "구멍 난 캐릭터 얼굴 복구",
       "steps": [
-        "얼굴 메쉬에서 구멍 영역을 Edge Loop으로 선택",
-        "Edit Mesh → Fill Hole 실행",
-        "Triangulate 옵션을 켜고 Apply",
-        "결과를 스무딩 후 정상 렌더"
+        "얼굴 메쉬에서 구멍 영역을 Edge Loop으로 선택한다",
+        "Edit Mesh → Fill Hole을 실행한다",
+        "옵션에서 Triangulate 설정을 조정하고 적용한다"
       ]
     },
     {
       "title": "불완전한 건축 모델의 바닥 메우기",
       "steps": [
-        "바닥 주변 Edge Select 후 전체 선택",
-        "Fill Hole 선택 → Fill Type을 Quad으로 설정",
-        "Apply 후 폴리곤 수를 확인"
+        "바닥 경계 엣지를 전체 선택한다",
+        "Fill Hole 메뉴를 연다",
+        "Fill Type을 Quad로 설정하고 면을 생성한다"
+      ]
+    },
+    {
+      "title": "CAD 데이터의 열린 면 정리",
+      "steps": [
+        "임포트한 메쉬의 끊어진 엣지를 확인한다",
+        "Fill Hole로 빈 영역을 메운다",
+        "Normals를 확인해 면 방향을 정돈한다"
       ]
     }
   ],
   "mistakes": [
     "구멍 경계가 정확히 선택되지 않음 → Edge Loop 전체를 선택하고 다시 시도",
     "Triangulate 옵션을 켜지 않아 비정상적인 삼각형이 생김 → 옵션에서 Triangulate 활성화",
-    "새 면이 기존 메쉬와 다른 노멀 방향을 가짐 → Edit Mesh → Reverse Normals 로 수정"
+    "새 면이 기존 메쉬와 다른 노멀 방향을 가짐 → Mesh Display → Reverse로 수정"
   ],
   "related": [
     "Merge Vertex",
@@ -84,5 +91,7 @@
     "Edit Mesh",
     "Fill Hole"
   ],
-  "at": "2026-11-08T02:01:42.026292+00:00"
+  "at": "2026-11-08T02:01:42.026292+00:00",
+  "improved_at": "2026-12-10T19:25:19.749760+00:00",
+  "improve_note": "F10 단축키를 올바른 엣지 선택 설명으로 고치고, 존재하지 않는 메뉴 경로를 Maya 표준에 맞게 수정함."
 }

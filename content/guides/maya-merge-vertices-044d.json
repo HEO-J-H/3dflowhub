@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "Merge vertices",
   "title": "Merge — 점 합치기",
-  "summary": "Edit Mesh > Merge를 사용해 선택한 Vertex를 하나로 합쳐 메시를 정리하고 모델링 효율을 높입니다.",
+  "summary": "Maya Edit Mesh의 Merge 기능을 사용해 선택한 Vertex를 하나로 합쳐 모델링 메쉬를 정리하고 효율을 높이는 방법을 알아봅니다.",
   "when": [
-    "복잡한 메쉬에서 불필요한 Vertex가 많이 존재할 때",
-    "두 개 이상의 엣지 루프를 하나로 연결해 매끄러운 형태를 만들고 싶을 때",
-    "UV 시트가 겹쳐서 깨지는 경우 Vertex를 정리하고 싶을 때"
+    "복잡한 메쉬 모델링 과정에서 서로 떨어진 버텍스들을 하나로 연결해 면을 정리할 때",
+    "실수로 떨어져 버린 두 개의 엣지 루프를 붙여 매끄러운 형태를 만들고 싶을 때",
+    "UV 편집이나 대칭 작업 중 벌어진 Vertex 틈새를 메워 매끄럽게 다듬을 때"
   ],
   "steps": [
-    "Maya를 실행하고 모델을 선택한 뒤 Tab 키로 Component Mode → Vertex 선택 모드로 전환합니다.",
-    "Merge할 버텍스들을 Shift 클릭으로 다중 선택합니다.",
-    "Edit Mesh 메뉴 → Merge 를 클릭하거나 Shift+Right‑Click 마크 메뉴에서 Merge 선택합니다.",
-    "옵션 창에서 Threshold 값을 필요에 맞게 조정하고 Apply를 눌러 합칩니다."
+    "Maya에서 모델을 선택하고 F9 키를 눌러 Vertex 선택 모드로 바꿉니다.",
+    "하나로 합칠 버텍스들을 Mouse로 드래그하거나 Shift를 누른 채 클릭해 다중 선택합니다.",
+    "상단 메뉴에서 Edit Mesh → Merge를 실행하거나 Viewport에서 Shift + Mouse 우클릭을 눌러 Merge를 선택합니다.",
+    "옵션 창에서 Threshold 값을 조절해 합칠 Vertex 간의 거리를 맞춘 뒤 Merge를 누릅니다."
   ],
   "params": [
     {
@@ -29,25 +29,34 @@
   ],
   "examples": [
     {
-      "title": "파이프 끝 연결",
+      "title": "떨어진 Vertex 하나로 붙이기",
       "steps": [
-        "파이프 양쪽 끝 Vertex를 선택",
-        "Edit Mesh > Merge 선택",
-        "Merge To를 'First'로 설정 후 Apply"
+        "가까이 붙어 있는 두 개의 Vertex를 선택합니다.",
+        "Edit Mesh → Merge 옵션 창을 엽니다.",
+        "Threshold 값을 조금씩 높여 두 Vertex가 하나로 합쳐지는 지점을 확인하고 실행합니다."
       ]
     },
     {
-      "title": "두 개의 면을 하나로 합치기",
+      "title": "파이프 끝단 정점 모으기",
       "steps": [
-        "두 면의 공통 Vertex를 모두 선택",
-        "Threshold를 0.001로 설정",
-        "Merge 실행"
+        "파이프 구멍 테두리에 있는 버텍스들을 원형으로 모두 선택합니다.",
+        "Merge 옵션에서 Merge To를 Center로 지정합니다.",
+        "Apply를 눌러 테두리 버텍스들을 중앙 한 점으로 모읍니다."
+      ]
+    },
+    {
+      "title": "특정 Vertex 위치 기준으로 합치기",
+      "steps": [
+        "합칠 Vertex 여러 개를 순서대로 다중 선택합니다.",
+        "Merge 옵션에서 Merge To를 First로 설정합니다.",
+        "먼저 선택했던 Vertex 위치로 나머지 점들이 이동하며 합쳐집니다."
       ]
     }
   ],
   "mistakes": [
-    "Threshold 값을 너무 크게 설정 → 원치 않는 주변 버텍스까지 합쳐 형태가 뒤틀림 → 적절한 값(보통 0.001~0.01)으로 재조정",
-    "Merge To 옵션을 놓치고 Center로 합침 → 원하는 정점 위치가 유지되지 않음 → Merge To를 First 또는 Last으로 변경"
+    "Threshold 값이 너무 커서 주변 버텍스까지 합쳐짐 → Threshold 수치를 낮추거나 0.001처럼 작은 값부터 다시 올린다.",
+    "원하지 않는 위치로 Vertex가 이동함 → Merge To 옵션이 Center로 되어 있는지 확인하고 First나 Last로 변경한다.",
+    "Vertex가 합쳐지지 않고 그대로 있음 → 버텍스들 사이의 거리가 Threshold 값보다 멀기 때문에 값을 늘려야 한다."
   ],
   "related": [
     "Delete Edge",
@@ -76,5 +85,7 @@
     "Vertex",
     "Merge"
   ],
-  "at": "2026-11-08T02:13:20.007408+00:00"
+  "at": "2026-11-08T02:13:20.007408+00:00",
+  "improved_at": "2026-12-10T19:25:24.383721+00:00",
+  "improve_note": "Tab 키 대신 버텍스 모드 단축키 F9로 수정하고, 단계와 실수를 자연스러운 한국어 표현으로 다듬었습니다."
 }
