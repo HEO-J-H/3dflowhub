@@ -486,7 +486,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .aside{max-width:780px;margin:0 auto 40px}
 
 /* 문서형 페이지 (소개·주간 요약) */
-.doc{max-width:780px;margin:0 auto}.doc.wide{max-width:none}.doc.wide .desc{max-width:72ch}
+.doc{max-width:780px;margin:0 auto}.doc.wide{max-width:none}.sec small{white-space:nowrap}.doc.wide .desc{max-width:72ch}
 .doc .pill{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
 .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
 .step{background:var(--surface);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
