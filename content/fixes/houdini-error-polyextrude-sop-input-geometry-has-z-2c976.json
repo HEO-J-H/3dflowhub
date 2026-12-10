@@ -1,0 +1,37 @@
+{
+  "id": "houdini-error-polyextrude-sop-input-geometry-has-z-2c976",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: PolyExtrude sop: Input geometry has zero areas or invalid normals",
+  "title": "Error: PolyExtrude sop: Input geometry has zero areas or invalid normals - Houdini 폴",
+  "summary": "Houdini에서 PolyExtrude SOP 노드를 사용할 때 입력된 면의 넓이가 0이거나 법선(Normal) 데이터가 유효하지 않아 압출 방향을 계산할 수 없을 때 발생하는 오류입니다.",
+  "causes": [
+    "입력된 지오메트리의 모든 Primitive 면적이 0이거나 일직선으로 찌그러져 있는 경우",
+    "Point나 Normal 속성이 누락되어 면의 방향을 판별할 수 없는 경우",
+    "이전 노드에서 스케일이 0으로 완전히 압축된 경우"
+  ],
+  "steps": [
+    "네트워크 뷰에서 PolyExtrude 노드 앞단에 Normal 노드를 추가합니다.",
+    "Normal 노드의 파라미터 창에서 Create Normals를 활성화하여 법선 데이터를 생성합니다.",
+    "Fuse 노드를 추가하여 겹쳐 있는 중복 점들을 병합하고 면적을 복구합니다.",
+    "Divide 노드나 Clean 노드를 사용하여 유효하지 않은 폴리곤 Topology를 정리합니다."
+  ],
+  "check": [
+    "Viewport에서 지오메트리에 올바른 노멀 방향(초록색 또는 파란색 선)이 표시되는지 확인합니다.",
+    "PolyExtrude 노드의 상태가 초록색으로 바뀌고 정상적으로 압출되는지 확인합니다."
+  ],
+  "prevent": [
+    "임포트한 CAD나 외부 모델의 스케일이 0으로 들어가 있지 않은지 확인합니다.",
+    "면을 생성하는 노드 직후에 Normal 노드를 배치하여 법선 유무를 습관적으로 점검합니다."
+  ],
+  "keywords": [
+    "PolyExtrude zero areas",
+    "Houdini invalid normals 오류",
+    "PolyExtrude sop 노멀 에러",
+    "Houdini 면적 0 오류",
+    "PolyExtrude 노드 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-10T03:51:56+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "unreal-engine-logskinnedmesh-warning-skinned-mesh--d7f51",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogSkinnedMesh: Warning: Skinned mesh has no valid physics asset for collision",
+  "title": "LogSkinnedMesh: Warning: Skinned mesh has no valid physics asset for collision -",
+  "summary": "Unreal Engine에서 스켈레탈 메시(Skeletal Mesh)에 충돌 처리를 위한 피직스 Asset이 지정되지 않았을 때 출력되는 경고입니다. 캐릭터가 바닥이나 벽을 통과하거나 물리 기반 상호작용에서 오류가 생길 수 있습니다.",
+  "causes": [
+    "FBX Import 과정에서 물리 资产(Physics Asset)이 자동으로 생성되지 않았거나 연결이 누락됨",
+    "스켈레탈 메시 세팅에서 Physics Asset 슬롯이 비어 있음",
+    "캐릭터 블루프린트나 메시 컴포넌트에서 충돌 사전 설정이 잘못됨"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 되는 스켈레탈 메시를 더블클릭해 에디터로 엽니다.",
+    "오른쪽 Details 패널에서 Asset Details 또는 Mesh 섹션을 찾습니다.",
+    "Physics Asset 슬롯을 확인하고, 비어 있다면 기존 에셋을 선택하거나 새로 생성합니다.",
+    "새로 만들어야 한다면 Create Physics Asset 버튼을 눌러 기본 본 구조에 맞는 충돌체(Collision Shape)를 자동 생성합니다.",
+    "메시 에디터를 저장(Save)하고 창을 닫습니다."
+  ],
+  "check": [
+    "출력 로그(Output Log)에서 해당 경고 메시지가 더 이상 나타나지 않는지 확인합니다.",
+    "Viewport에서 Collision 표시 옵션을 켜고 메시 주변에 충돌 영역이 올바르게 생성되었는지 확인합니다."
+  ],
+  "prevent": [
+    "FBX 파일 Import 시 Import Physics Asset 옵션이 체크되어 있는지 확인합니다.",
+    "캐릭터 제작 Pipeline 메시 Import 직후 Physics Asset이 정상 연결되었는지 검수하는 습관을 들입니다."
+  ],
+  "keywords": [
+    "스켈레탈 메시 물리 에셋 오류",
+    "LogSkinnedMesh Warning Physics Asset",
+    "Unreal Engine 콜리전 경고 해결",
+    "스킨 메시 충돌 설정",
+    "Physics Asset missing 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-10T03:51:54+00:00"
+}
