@@ -425,6 +425,7 @@ h2.sec a{font-size:15px;font-weight:500;color:var(--accent)}
 .box h3 small{margin-left:auto;font-size:14px;font-weight:500;color:var(--muted)}
 .box ul{list-style:none;margin:0;padding:0}.box li{display:flex;justify-content:space-between;align-items:center;
   min-height:36px;border-bottom:1px solid var(--line);font-size:15px}.box li:last-child{border-bottom:0}
+.box li a{display:flex;align-items:center;min-height:44px}
 .box li .n{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .box .more{margin-top:12px;font-size:14px;font-weight:600;color:var(--accent)}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
@@ -2817,7 +2818,7 @@ def build() -> dict:
     pop = popular(posts, 8)
     rank = "".join(f'<a href="{{ROOT}}p/{p["id"]}.html"><span><span class="t">{e(p["title_ko"])}</span><br>'
                    f'<span class="k">{e(p["domain"])} › {e(p.get("category") or "")}</span></span></a>' for p in pop)
-    latest = "".join(card(p, "{ROOT}") for p in posts[:7])
+    latest = "".join(card(p, "{ROOT}") for p in posts[:5])
     week_card = ""
     if weeks:
         wk = [p for p in posts if iso_week(p) == weeks[0]]
@@ -2845,7 +2846,7 @@ def build() -> dict:
                 f'<small class="n">{len(gs)}</small></h3>{hero}<ul class="lt-list">{rows}</ul>'
                 f'<a class="more" href="{{ROOT}}{learn_url(gs[0])}">처음부터 배우기 →</a></div>')
 
-    learn_tiles = "".join(learn_tile(t, gs) for t, gs in by_tool.items())
+    learn_tiles = "".join(learn_tile(t, gs) for t, gs in list(by_tool.items())[:6])  # 홈은 6개만 (15개면 3천px — 나머지는 전체 보기)
     import events as _ev  # 홈: 마감 임박 공모전·게임 잼 4개
     ev_cards = "".join(event_card(x, "{ROOT}") for x in _ev.load_all()[:4])
     # 인기 기초 가이드: 실제 조회수(방문 통계) 상위 → 없으면 영상 있는 최신 가이드
