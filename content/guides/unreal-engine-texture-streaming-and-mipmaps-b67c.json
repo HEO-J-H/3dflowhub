@@ -5,19 +5,19 @@
   "group": "최적화",
   "name": "Texture streaming and mipmaps",
   "title": "텍스처 스트리밍",
-  "summary": "Texture streaming and mipmaps manage texture memory allocation in real-time by dynamically loading lower-resolution texture maps based on camera distance, preventing VRAM overflow.",
+  "summary": "Unreal Engine의 텍스처 스트리밍과 밉맵 기능으로 카메라 거리에 따라 텍스처 Resolution를 동적으로 조절해 VRAM 부족을 막고 성능을 최적화합니다.",
   "when": [
-    "Large open-world games where millions of square units of textured terrain and buildings are rendered simultaneously",
-    "Projects targeting platforms with limited VRAM such as mobile devices or older graphics cards",
-    "Optimizing overall performance to prevent hitching and out-of-memory crashes during high-speed camera movement"
+    "넓은 오픈월드에서 지형과 건물을 대량으로 렌더링할 때",
+    "모바일 기기처럼 VRAM 용량이 제한된 플랫폼을 목표로 개발할 때",
+    "고속 카메라 이동 중 발생하는 끊김 현상과 메모리 부족 오류를 막을 때"
   ],
   "steps": [
-    "Open the Unreal Engine project and navigate to the Content Browser where target textures are located.",
-    "Double-click a texture asset to open the Texture Editor window and inspect current compression and streaming settings.",
-    "In the Details panel under Level of Detail, verify that 'Mip Gen Settings' is set to 'FromTextureGroup' or 'NoMipmaps' depending on usage.",
-    "Adjust 'Texture Group' in the Details panel to categorize the texture (e.g., World, Character, UI) for global streaming pool management.",
-    "Check 'Never Stream' if the texture must remain fully loaded in memory at all times, such as UI elements or critical mask maps.",
-    "Save the texture asset and verify that VRAM usage updates accordingly in the viewport statistics."
+    "프로젝트를 열고 Content Browser에서 대상 텍스처를 선택한다.",
+    "텍스처를 더블클릭해 Texture Editor 창을 연다.",
+    "Details 패널의 Level of Detail 항목에서 Mip Gen Settings를 확인한다.",
+    "Details 패널에서 Texture Group을 지정해 그룹별 스트리밍 풀을 관리한다.",
+    "UI나 Mask 맵처럼 항상 메모리에 유지해야 하는 자산은 Never Stream을 체크한다.",
+    "텍스처를 저장하고 Viewport 통계에서 VRAM 사용량을 확인한다."
   ],
   "params": [
     {
@@ -43,25 +43,34 @@
   ],
   "examples": [
     {
-      "title": "Optimizing a massive landscape terrain texture",
+      "title": "대형 랜드스케이프 지형 텍스처 최적화",
       "steps": [
-        "Select the giant landscape base color texture in the Content Browser.",
-        "Set 'Texture Group' to 'World' in the Details panel to apply standard terrain streaming rules.",
-        "Ensure mipmaps are enabled so distant landscape tiles load smaller resolutions automatically."
+        "Content Browser에서 랜드스케이프 Base 컬러 텍스처를 선택한다.",
+        "Details 패널에서 Texture Group을 World로 설정한다.",
+        "밉맵을 활성화해 먼 거리의 지형 타일이 낮은 Resolution로 로드되도록 한다."
       ]
     },
     {
-      "title": "Preventing texture blur on a close-up cinematic hero prop",
+      "title": "Cinematic 주인공 소품의 텍스처 흐림 방지",
       "steps": [
-        "Locate the primary hero prop texture in the Content Browser.",
-        "Open the Details panel and check the 'Never Stream' option to lock full resolution in memory.",
-        "Adjust 'Max Texture Size' to allow 4K or 8K resolution without reduction."
+        "Content Browser에서 주요 소품 텍스처를 찾는다.",
+        "Details 패널을 열고 Never Stream 옵션을 체크해 최고 Resolution를 유지한다.",
+        "Max Texture Size를 조정해 고해상도 텍스처가 잘리지 않도록 한다."
+      ]
+    },
+    {
+      "title": "UI 텍스처 선명도 고정",
+      "steps": [
+        "화면 인터페이스에 쓰이는 UI 텍스처 에셋을 연다.",
+        "Texture Group을 UI로 지정해 스트리밍 풀 관리 대상에서 제외한다.",
+        "필요시 Never Stream을 켜서 카메라 거리와 무관하게 원본 Resolution를 유지한다."
       ]
     }
   ],
   "mistakes": [
-    "Textures appearing blurry when viewed up close → Increase texture streaming pool size or check if 'Never Stream' is needed for critical assets.",
-    "VRAM exceeding limits in large scenes → Enable mipmaps on all world textures and assign correct Texture Groups."
+    "텍스처가 가까이서 볼 때 흐리게 보임 → 텍스처 스트리밍 풀 크기를 늘리거나 Never Stream을 설정한다.",
+    "대형 씬에서 VRAM 한도를 초과함 → 모든 월드 텍스처에 밉맵을 켜고 올바른 Texture Group을 할당한다.",
+    "텍스처 로딩이 늦어 회색 타일이 보임 → 텍스처 압축 설정과 스트리밍 예산 설정을 확인한다."
   ],
   "related": [
     "Texture import settings",
@@ -89,5 +98,7 @@
     "Unreal Engine",
     "Content Browser"
   ],
-  "at": "2026-11-07T10:29:25.379627+00:00"
+  "at": "2026-11-07T10:29:25.379627+00:00",
+  "improved_at": "2026-12-10T14:34:05.736011+00:00",
+  "improve_note": "검색용 요약을 90~150자로 맞추고, 단계와 예시를 언리얼 엔진 표준 용어에 맞게 정제함"
 }
