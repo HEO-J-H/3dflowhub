@@ -1802,6 +1802,30 @@ def doc_figures(images: list[dict]) -> str:
     return f'<h2>화면으로 보기</h2><div class="docfigs">{"".join(figs)}</div>'
 
 
+def gaussian_splatting_home_module(guides_: list[dict], root: str) -> str:
+    """홈 화면 상단에 노출할 'Gaussian Splatting 핵심 기초 가이드 3선' 카드 모듈."""
+    gs_guides = [g for g in guides_ if "가우시안 스플래팅" in g.get("tool", "") or "가우시안" in g.get("title", "") or "Splatting" in g.get("title", "")]
+    if not gs_guides:
+        gs_guides = guides_[:3]
+    else:
+        gs_guides = gs_guides[:3]
+    
+    cards_html = "".join(guide_card(g, root) for g in gs_guides)
+    if not cards_html:
+        return ""
+    
+    return (
+        f'<section class="gaussian-splatting-hero-module" style="margin: 32px 0 24px; padding: 24px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--clay);">'
+        f'<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">'
+        f'<h2 style="margin: 0; font-size: 22px; display: flex; align-items: center; gap: 8px;">✨ Gaussian Splatting 핵심 기초 가이드 3선</h2>'
+        f'<a href="{root}learn/t/gaussian-splatting/" style="font-size: 14px; font-weight: 600; color: var(--accent);">전체보기 →</a>'
+        f'</div>'
+        f'<p style="color: var(--muted); margin: 0 0 16px; font-size: 15px;">실무에서 가장 많이 쓰이는 3D 뷰포트·렌더링·변환 기술인 가우시안 스플래팅 필수 가이드를 확인하세요.</p>'
+        f'<div class="gcards">{cards_html}</div>'
+        f'</section>'
+    )
+
+
 def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
     """기초 가이드: 도구별 기본 기능(모디파이어·메뉴·노드)을 영상 + 단계별 사용법으로."""
     root_dir = OUT / "learn"
