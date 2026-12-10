@@ -5,18 +5,18 @@
   "group": "시퀀서",
   "name": "Camera cuts in Sequencer",
   "title": "시퀀서 카메라 컷",
-  "summary": "Unreal Engine Sequencer의 Camera Cuts 트랙은 여러 개의 카메라를 배치하고 원하는 시점에 따라 시점 전환을 자유롭게 편집하는 기능입니다. 영화 같은 컷 편집과 시네마틱 연출을 만들 때 사용합니다.",
+  "summary": "Unreal Engine Sequencer의 Camera Cuts 트랙은 여러 카메라를 배치하고 원하는 시점에 맞춰 시점 전환을 편집하는 기능이다. 영화 같은 컷 편집과 Cinematic 연출을 만들 때 쓴다.",
   "when": [
-    "하나의 씬을 다양한 앵글(클로즈업, 풀샷 등)로 교차 편집하고 싶을 때",
-    "게임 플레이 중 실시간 컷신이나 시네마틱 카메라 연출을 구성할 때",
-    "다수의 카메라 애니메이션을 Timeline에서 비파괴적으로 관리할 때"
+    "하나의 씬을 다양한 앵글로 교차 편집하고 싶을 때",
+    "게임 플레이 중 실시간 컷신이나 Cinematic 카메라 연출을 구성할 때",
+    "다수의 카메라 애니메이션을 비파괴적으로 관리할 때"
   ],
   "steps": [
-    "상단 메뉴바에서 Window → Cinematics → Sequencer를 선택해 시네마틱 트랙을 엽니다.",
-    "레벨에 Cinematic Camera Actor를 2대 이상 배치합니다.",
-    "Sequencer 패널 왼쪽의 + Track 버튼을 눌러 Camera Cuts 트랙을 추가합니다.",
-    "Camera Cuts 트랙의 + Camera 버튼을 클릭하고 첫 번째로 사용할 카메라를 지정합니다.",
-    "Timeline 헤더를 이동한 뒤, 다른 카메라로 변경하여 컷 전환 애니메이션을 완성합니다."
+    "Window 패널 → Cinematics → Sequencer를 선택해 Cinematic 트랙을 연다.",
+    "레벨에 Cinematic Camera Actor를 2대 이상 배치한다.",
+    "Sequencer 패널의 + Track 버튼을 눌러 Camera Cuts 트랙을 추가한다.",
+    "Camera Cuts 트랙의 + Camera 버튼을 클릭해 첫 번째로 사용할 카메라를 지정한다.",
+    "Timeline 헤더를 이동한 뒤, 다른 카메라로 변경하여 컷 전환을 완성한다."
   ],
   "params": [
     {
@@ -44,23 +44,32 @@
     {
       "title": "인물 대화 씬 컷 전환",
       "steps": [
-        "A 캐릭터를 비추는 Camera 1과 B 캐릭터를 비추는 Camera 2를 레벨에 배치합니다.",
-        "Sequencer의 Camera Cuts 트랙에서 Timeline 구간별로 Camera 1과 Camera 2를 번갈아 할당합니다.",
-        "플레이 버튼을 눌러 대화하는 시점에 맞춰 컷이 자연스럽게 전환되는지 확인합니다."
+        "A 캐릭터를 비추는 Camera 1과 B 캐릭터를 비추는 Camera 2를 레벨에 배치한다.",
+        "Sequencer의 Camera Cuts 트랙에서 구간별로 Camera 1과 Camera 2를 번갈아 할당한다.",
+        "플레이 버튼을 눌러 대화하는 시점에 맞춰 컷이 전환되는지 확인한다."
       ]
     },
     {
       "title": "액션 시퀀스 멀티 앵글 연출",
       "steps": [
-        "와이드 샷과 다이내믹한 로우 앵글 샷 카메라를 각각 세팅합니다.",
-        "Camera Cuts 트랙에서 컷 경계 지점을 Mouse로 드래그하여 전환 타이밍을 조절합니다.",
-        "Lock Viewport to Camera Cut을 켜고 전체적인 연출 속도감을 검토합니다."
+        "와이드 샷과 로우 앵글 샷 카메라를 각각 세팅한다.",
+        "Camera Cuts 트랙에서 컷 경계 지점을 드래그하여 전환 타이밍을 조절한다.",
+        "Lock Viewport to Camera Cut을 켜고 전체적인 연출 속도감을 검토한다."
+      ]
+    },
+    {
+      "title": "원격 카메라 시점 교체",
+      "steps": [
+        "공간 내부에 감시 카메라용 Cinematic 카메라를 여러 대 설치한다.",
+        "Camera Cuts 트랙에서 시간 흐름에 따라 각 카메라 뷰를 순서대로 바인딩한다.",
+        "렌더 러너나 미리보기로 컷 흐름을 점검한다."
       ]
     }
   ],
   "mistakes": [
-    "Camera Cuts 트랙이 없는 상태에서 카메라를 움직임 → Sequencer에 반드시 Camera Cuts 트랙을 추가하고 카메라를 바인딩해야 합니다.",
-    "카메라가 뷰포트에서 보이지 않음 → Lock Viewport to Camera Cut 버튼이 꺼져 있는지 확인하고 켜줍니다."
+    "Camera Cuts 트랙이 없는 상태에서 카메라를 움직임 → Sequencer에 반드시 Camera Cuts 트랙을 추가하고 카메라를 바인딩한다.",
+    "카메라가 Viewport에서 보이지 않음 → Lock Viewport to Camera Cut 버튼이 꺼져 있는지 확인하고 켠다.",
+    "컷 전환 구간이 매끄럽지 않음 → Timeline에서 컷 경계의 카메라 바인딩 위치를 정밀하게 조정한다."
   ],
   "related": [
     "Cinematic Camera Actor",
@@ -89,5 +98,7 @@
     "Sequencer",
     "Cinematic Camera Actor"
   ],
-  "at": "2026-11-07T08:19:10.427104+00:00"
+  "at": "2026-11-07T08:19:10.427104+00:00",
+  "improved_at": "2026-12-10T08:02:56.914320+00:00",
+  "improve_note": "실무 중심의 예시 3개를 구성하고 메뉴 경로와 실수를 정비함."
 }
