@@ -247,3 +247,15 @@ def test_guide_card_compact_view_badge():
     }
     html = build_site.guide_card(g, "../")
     assert "⚙️ Width" in html or "badge" in html
+
+
+def test_gaussian_splatting_home_module_rendered():
+    import build_site
+    guides = [
+        {"id": "gs-1", "title": "Gaussian Splatting 기초 1", "tool": "가우시안 스플래팅", "group": "Render", "summary": "설명 1"},
+        {"id": "gs-2", "title": "Gaussian Splatting 기초 2", "tool": "가우시안 스플래팅", "group": "Render", "summary": "설명 2"},
+        {"id": "gs-3", "title": "Gaussian Splatting 기초 3", "tool": "가우시안 스플래팅", "group": "Render", "summary": "설명 3"},
+    ]
+    html = build_site.gaussian_splatting_home_module(guides, "../")
+    assert "Gaussian Splatting 핵심 기초 가이드 3선" in html
+    assert "Gaussian Splatting 기초 1" in html
