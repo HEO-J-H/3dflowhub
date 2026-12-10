@@ -2936,7 +2936,7 @@ def build() -> dict:
         f'<p>3ds Max·Blender·Houdini·언리얼 기본 기능을 영상과 따라 하기로, 3D·VFX 소식은 매일 한국어로. AI로 3D 작업 환경을 만드는 법과 AI로 만든 3D 작품도 매일 모아요.</p>'
         f'<a class="btn primary" href="{{ROOT}}learn/">기초 가이드 시작 <span class="arr" aria-hidden="true">↗</span></a></div>'
         f'<a class="b-stat" href="{{ROOT}}learn/"><b data-count="{len(learn_guides)}">{len(learn_guides)}</b><span>기초 가이드</span><i aria-hidden="true">↗</i></a>'
-        f'<a class="b-stat" href="{{ROOT}}weekly/"><b data-count="{len(posts)}">{len(posts)}</b><span>정리된 소식</span><i aria-hidden="true">↗</i></a>'
+        f'<a class="b-stat" href="{{ROOT}}weekly/"><b data-count="{len(posts)}">{len(posts)}</b><span>최근 소식</span><i aria-hidden="true">↗</i></a>'
         f'<a class="b-tile" href="{{ROOT}}fix/"><span class="b-lab">문제 해결</span><b>오류 해결</b><i aria-hidden="true">↗</i></a>'
         f'<a class="b-tile" href="{{ROOT}}changes/"><span class="b-lab">업데이트</span><b>버전별 바뀐 점</b><i aria-hidden="true">↗</i></a>'
         f'<a class="b-tile dark" href="{{ROOT}}ai-setup/"><span class="b-lab">AI 3D · 매일 갱신</span><b>AI로 3D 작업 환경 만들기</b>'
