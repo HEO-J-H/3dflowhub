@@ -5,7 +5,7 @@
   "group": "물리",
   "name": "Physics Asset Editor",
   "title": "Physics Asset — 래그돌",
-  "summary": "Physics Asset Editor는 Unreal Engine에서 스켈레탈 메시의 물리 충돌 영역(Physics Body와 Constraint)을 설정하고 편집하는 전용 도구입니다.",
+  "summary": "Physics Asset Editor는 Unreal Engine에서 스켈레탈 메시의 물리 충돌 영역인 Physics Body와 Constraint를 설정하는 전용 도구입니다. 캐릭터가 쓰러질 때 래그돌 물리 반응을 만들거나 장착 오브젝트가 충돌할 때 씁니다.",
   "when": [
     "캐릭터나 크리처가 바닥에 쓰러질 때 래그돌(Ragdoll) 물리 반응을 만들 때",
     "무기나 장갑 등 캐릭터에 장착된 오브젝트가 주변 환경과 실시간으로 충돌하게 할 때",
@@ -13,11 +13,10 @@
   ],
   "steps": [
     "Content Browser에서 대상 Skeletal Mesh를 우클릭합니다.",
-    "Create 메뉴에서 Physics Asset을 선택하여 새 피직스 에셋을 생성합니다.",
-    "생성된 Physics Asset을 더블 클릭하여 Physics Asset Editor를 엽니다.",
-    "Hierarchy 패널에서 본(Bone)을 선택하고, 상단 메뉴에서 Add Body를 눌러 충돌 영역을 생성합니다.",
-    "Viewport에서 기즈모(Gizmo)를 사용해 본의 충돌 볼륨(Shape) 크기와 위치를 조절합니다.",
-    "Constraint 설정을 통해 관절의 회전 각도와 제한을 조정하고 저장합니다."
+    "Create 메뉴에서 Physics Asset을 선택하여 피직스 에셋 창을 엽니다.",
+    "Hierarchy 패널에서 본을 우클릭하고 Add Body를 눌러 충돌 영역을 생성합니다.",
+    "Viewport에서 기즈모로 충돌 볼륨의 크기와 위치를 조절합니다.",
+    "Constraint 패널에서 관절의 회전 각도와 제한을 조정합니다."
   ],
   "params": [
     {
@@ -48,7 +47,7 @@
         "Skeletal Mesh의 Physics Asset을 엽니다.",
         "모든 주요 본에 Physics Body를 추가합니다.",
         "각 관절의 Constraint 한계를 조정해 자연스러운 꺾임을 만듭니다.",
-        "캐릭터 블루프린트에서 사망 시 Simulate Physics를 활성화합니다."
+        "캐릭터 Blueprint에서 사망 시 Simulate Physics를 활성화합니다."
       ]
     },
     {
@@ -59,11 +58,20 @@
         "Constraint를 설정해 회전 범위를 넓게 풀어줍니다.",
         "게임 플레이 중 캐릭터가 움직일 때 장신구가 흔들리는지 확인합니다."
       ]
+    },
+    {
+      "title": "무기 충돌 영역 추가",
+      "steps": [
+        "캐릭터의 손에 장착되는 무기 Skeletal Mesh를 엽니다.",
+        "무기 메쉬 형태에 맞는 Physics Body를 추가합니다.",
+        "몸체와 충돌하지 않도록 크기를 조절합니다."
+      ]
     }
   ],
   "mistakes": [
     "충돌 영역(Body)이 서로 겹침 → 캐릭터가 비정상적으로 튕겨 나가거나 떨림 현상 발생. 겹치는 영역의 크기를 줄이거나 모양을 변경하세요.",
-    "Constraint 제한 각도가 너무 넓음 → 관절이 사람의 신체 구조와 다르게 꺾임. Angular Limits 값을 조여 회전 범위를 제한하세요."
+    "Constraint 제한 각도가 너무 넓음 → 관절이 사람의 신체 구조와 다르게 꺾임. Angular Limits 값을 조여 회전 범위를 제한하세요.",
+    "Mass 값이 너무 큼 → 캐릭터가 무겁게 움직이거나 물리 연산이 불안정해짐. 각 본의 무게를 적절한 값으로 수정하세요."
   ],
   "related": [
     "Chaos Destruction",
@@ -92,5 +100,7 @@
     "Create",
     "Physics Asset"
   ],
-  "at": "2026-11-07T09:59:13.294813+00:00"
+  "at": "2026-11-07T09:59:13.294813+00:00",
+  "improved_at": "2026-12-10T12:53:57.249635+00:00",
+  "improve_note": "에디터 메뉴 경로를 다듬고 실습 예시 3개를 채웠으며, 검색용 summary 글자 수를 90~150자 사이로 맞췄습니다."
 }
