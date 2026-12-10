@@ -5,19 +5,18 @@
   "group": "블루프린트",
   "name": "Timeline node",
   "title": "Timeline — 시간에 따른 값",
-  "summary": "Unreal Engine의 Timeline 노드는 블루프린트(Blueprint) 내에서 시간에 따른 변화(애니메이션, 값의 보간)를 프레임 단위로 제어할 수 있는 핵심 노드입니다. 코드 없이 시각적인 커브(Curve) 편집만으로 문을 열거나 조명을 켜는 등의 동적 이벤트를 구현합니다.",
+  "summary": "Unreal Engine의 Timeline 노드는 Blueprint에서 시간에 따른 값의 보간과 애니메이션을 제어할 때 사용한다. 코드 없이 커브 편집으로 문을 열거나 조명을 켜는 동적 이벤트를 구현한다.",
   "when": [
-    "플레이어가 다가갈 때 문이 스르륵 열리는 애니메이션을 만들 때",
-    "스위치를 켤 때 조명 밝기나 색상이 서서히 변하도록 만들 때",
-    "특정 위치로 오브젝트가 부드럽게 이동하거나 회전하는 연출을 할 때"
+    "플레이어가 다가갈 때 문이 서서히 열리는 애니메이션을 만들 때",
+    "스위치를 켤 때 조명 밝기나 색상이 부드럽게 변하도록 만들 때",
+    "특정 위치로 오브젝트가 자연스럽게 이동하거나 회전하는 연출을 할 때"
   ],
   "steps": [
-    "Content Browser 빈 공간에서 우클릭 후 Blueprints → Blueprint Class 를 선택하여 Actor 클래스를 생성합니다.",
-    "생성된 블루프린트를 더블 클릭하여 개방하고, 상단 컴포넌트(Components) 패널에서 원하는 3D 메쉬를 추가합니다.",
-    "Event 그래프 탭으로 이동한 뒤, 그래프 빈 공간에서 우클릭하고 Add Timeline... 을 검색하여 Timeline 노드를 생성합니다.",
-    "Timeline 노드를 더블 클릭하여 Timeline 에디터 창을 엽니다.",
-    "좌측 상단의 + Track 버튼을 눌러 Float Track 등을 추가하고, Shift+클릭으로 키(Key)를 생성해 애니메이션 커브를 그립니다.",
-    "EventGraph로 돌아와 Timeline 노드의 Update 핀을 Set Relative Location 등의 노드와 연결하고, Play 핀을 트리거 이벤트에 연결하여 결과를 확인합니다."
+    "Content Browser에서 우클릭하고 Blueprint Class를 선택해 Actor Blueprint를 생성한다.",
+    "Blueprint 에디터를 열고 Components 패널에서 3D 메쉬를 추가한다.",
+    "Event Graph로 이동해 빈 곳을 우클릭하고 Add Timeline을 검색해 노드를 생성한다.",
+    "Timeline 노드를 더블 클릭해 에디터 창을 열고 + Track 버튼으로 Float Track을 추가한다.",
+    "Shift 키를 누른 채 클릭해 키를 만들고 커브를 편집한 뒤, EventGraph로 돌아와 Update 핀을 처리 노드에 연결한다."
   ],
   "params": [
     {
@@ -39,27 +38,32 @@
   ],
   "examples": [
     {
-      "title": "자동문 열림 연출",
+      "title": "자동문 열기",
       "steps": [
-        "Box Collision 컴포넌트로 트리거 영역을 만듭니다.",
-        "OnComponentBeginOverlap 이벤트에서 Timeline 노드의 Play 핀을 연결합니다.",
-        "Timeline의 Float Track으로 0에서 90까지의 회전 값을 시간에 따라 출력합니다.",
-        "Set Relative Rotation 노드에 값을 연결해 문이 회전하며 열리게 만듭니다."
+        "Box Collision으로 영역을 지정하고 OnComponentBeginOverlap 이벤트에 Timeline의 Play 핀을 연결한다.",
+        "Timeline의 Float Track으로 0초부터 1초 동안 0에서 90까지의 값을 출력한다.",
+        "Update 핀을 Set Relative Location 노드에 연결해 문이 부드럽게 열리도록 만든다."
       ]
     },
     {
-      "title": "조명 서서히 켜기 (Fade In)",
+      "title": "조명 밝기 조절",
       "steps": [
-        "Light 컴포넌트를 블루프린트에 추가합니다.",
-        "Timeline 노드를 생성하고 1초 길이의 Track을 추가합니다.",
-        "Update 핀에서 Set Intensity 노드를 연결해 Light 의 Intensity 값을 제어합니다.",
-        "플레이어가 스위치를 누르면 Timeline이 재생되어 조명이 밝아집니다."
+        "Light 컴포넌트를 추가하고 Timeline 노드의 Update 핀을 Set Intensity 노드에 연결한다.",
+        "Float Track을 활용해 시간이 흐름에 따라 조명 강도가 높아지도록 커브를 설정한다."
+      ]
+    },
+    {
+      "title": "오브젝트 승강기 이동",
+      "steps": [
+        "스위치 입력 이벤트에 Timeline의 PlayFromStart 핀을 연결한다.",
+        "Z축 위치를 제어하는 Float Track을 구성해 플랫폼이 위아래로 움직이게 만든다."
       ]
     }
   ],
   "mistakes": [
-    "루프(Loop)를 체크하지 않아 애니메이션이 한 번 재생된 후 멈춤 → Timeline 내부 설정에서 Loop 아이콘을 활성화합니다.",
-    "Length 값이 너무 짧아 변화가 보이지 않음 → Timeline 에디터 상단의 Length 값을 작업하려는 시간(초)에 맞게 늘려줍니다."
+    "Timeline이 한 번 재생된 후 멈춰요 → Timeline 에디터 하단의 Loop 아이콘을 활성화한다.",
+    "애니메이션 변화가 너무 빨리 끝나요 → Timeline 에디터 상단의 Length 값을 필요한 초(seconds) 단위로 늘린다.",
+    "커브가 직선으로만 움직여요 → 키를 우클릭하여 Auto나 User 방식을 선택해 부드러운 곡선으로 바꾼다."
   ],
   "related": [
     "Blueprint",
@@ -96,5 +100,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "블루프린트 가이드는 핵심 노드 경로와 파라미터 이름을 정확히 유지하여 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-10T00:02:38.540274+00:00",
+  "improve_note": "summary 길이 90~150자 준수, 한국어 AI 말투 제거, 단계를 5단계로 정비하고 예시 3개와 실수 3개를 구체적인 문장으로 수정함"
 }

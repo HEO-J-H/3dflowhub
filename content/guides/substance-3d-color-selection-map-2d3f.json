@@ -1,0 +1,92 @@
+{
+  "id": "substance-3d-color-selection-map-2d3f",
+  "tool": "Substance 3D",
+  "domain": "3D DCC",
+  "group": "메시 및 맵 관리",
+  "name": "Color Selection Map",
+  "title": "컬러 셀렉션 맵 — 특정 색상 영역을 기준으로 빠르게 Mask를 생성하는 기능",
+  "summary": "Color Selection Map은 3D 모델의 고유 색상 ID를 이용해 특정 부위에 재질 Mask를 빠르게 나누어 입히는 기능입니다. 복잡한 표면을 일일이 수동으로 칠할 필요 없이 정밀하게 분리할 때 씁니다.",
+  "when": [
+    "자동차 차체, 내장재, 유리처럼 여러 재질이 촘촘히 얽힌 하드서페이스 모델을 칠할 때",
+    "기계 장치나 로봇 부품에서 파란색, 빨간색 등 부위별로 색상 영역을 칼같이 나누고 싶을 때",
+    "Substance 3D Painter나 외부 툴에서 베이크한 ID 맵을 활용해 머티리얼을 대량으로 배치할 때"
+  ],
+  "steps": [
+    "하드서페이스 3D 모델을 FBX나 OBJ 형식으로 Substance 3D Painter에 불러옵니다.",
+    "TextureSet Settings 패널을 열고 하단의 Bake Mesh Maps 버튼을 클릭합니다.",
+    "Bake Settings 창의 왼쪽 목록에서 ID 항목을 체크합니다.",
+    "Color Source 옵션을 Mesh ID나 Material ID 중 모델에 맞는 방식으로 설정하고 Bake 버튼을 누릅니다.",
+    "Layers 패널에서 Fill Layer를 추가하고 Mask를 우클릭하여 Add Mask with Color Selection을 선택합니다.",
+    "Properties 패널에서 Pick Color 버튼을 누르고 Viewport의 원하는 색상 영역을 클릭해 Mask를 완성합니다."
+  ],
+  "params": [
+    {
+      "name": "Color Source",
+      "desc": "ID 맵을 추출할 때 메쉬의 색상 정보나 재질 구분을 가져오는 기준을 정합니다."
+    },
+    {
+      "name": "Tolerance",
+      "desc": "색상 선택 시 허용 오차 범위를 조절하여 비슷한 색의 인접 영역을 함께 묶거나 분리합니다."
+    },
+    {
+      "name": "Expand",
+      "desc": "선택된 Mask 영역의 경계를 바깥쪽으로 미세하게 넓히거나 좁혀 빈틈을 막습니다."
+    },
+    {
+      "name": "Pick Color",
+      "desc": "Viewport의 모델 표면을 직접 클릭하여 Mask로 지정할 색상을 추출합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "로봇 장갑 부위별 색상 분할",
+      "steps": [
+        "ID 맵을 베이크하여 관절과 장갑 판넬마다 다른 색상 영역을 만듭니다.",
+        "Fill Layer에 Color Selection Mask를 추가합니다.",
+        "Pick Color로 장갑 판넬 색상을 클릭해 해당 부분에만 금속 재질을 입힙니다."
+      ]
+    },
+    {
+      "title": "스위치 패널 버튼과 케이스 구분",
+      "steps": [
+        "외부 케이스와 내부 버튼에 각각 다른 ID 색상이 지정된 맵을 불러옵니다.",
+        "Color Selection Mask로 버튼 영역만 정확히 선택합니다.",
+        "플라스틱 재질을 적용하고 거칠기를 조절합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "ID 맵이 검은색으로만 나와요 → TextureSet Settings에서 ID 항목이 체크되었는지, High Definition Meshes 슬롯이 올바르게 지정되었는지 확인합니다.",
+    "색상 경계선이 지저분해요 → ID 맵 Bake 시 Anti-aliasing 설정을 높여 선명하게 다시 베이크합니다."
+  ],
+  "related": [
+    "Flood Fill",
+    "Polygon Fill",
+    "Bake Mesh Maps",
+    "Fill Layer"
+  ],
+  "videos": [
+    {
+      "id": "b44C0fy_3EU",
+      "title": "Substance Painter Tutorial: Color ID Maps Made Easy",
+      "author": "Cam Ayres"
+    },
+    {
+      "id": "8S2TTbTuqYk",
+      "title": "How to Add Colors in Substance 3D Designer (Pt 16) | For Beginners | Adobe Substance 3D",
+      "author": "Adobe Substance 3D"
+    }
+  ],
+  "doc": "https://helpx.adobe.com/search.html#q=Substance%203D%20Color%20Selection%20Map",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "FBX",
+    "OBJ",
+    "Substance 3D Painter",
+    "TextureSet Settings",
+    "Bake Mesh Maps",
+    "Bake Settings"
+  ],
+  "at": "2026-12-10T00:01:40.641277+00:00"
+}

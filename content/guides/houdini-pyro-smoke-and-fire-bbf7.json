@@ -5,18 +5,17 @@
   "group": "시뮬레이션",
   "name": "Pyro smoke and fire",
   "title": "Pyro — 연기·불",
-  "summary": "Houdini의 Pyro는 연기와 불꽃의 물리적 움직임을 시뮬레이션하는 강력한 볼륨 솔버입니다. 노드 기반으로 연기 밀도, 온도, 불꽃의 확산 등을 세밀하게 제어할 수 있습니다.",
+  "summary": "Houdini의 Pyro로 연기와 불꽃의 물리적 움직임을 시뮬레이션하는 방법이다. 폭발이나 화재 장면, 자연스럽게 피어오르는 유체 효과를 낼 때 쓴다.",
   "when": [
     "폭발이나 화재 장면에서 사실적인 불꽃과 연기를 만들 때",
     "굴뚝이나 담배 연기처럼 자연스럽게 피어오르는 유체 효과를 낼 때",
     "마찰이나 바람에 반응하는 역동적인 볼륨 시뮬레이션이 필요할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 오브젝트 레벨로 이동 후 Tab 키를 누릅니다.",
-    "Pyro Source 노드를 생성하고 연기를 발생시킬 메쉬 오브젝트를 연결합니다.",
-    "Tab 키를 눌러 Pyro Solver 노드를 생성하고 이전 노드와 연결합니다.",
-    "파라미터 창에서 Source Type과 Fuel, Smoke 속성을 설정합니다.",
-    "Timeline의 Play 버튼을 눌러 뷰포트에서 시뮬레이션 결과와 볼륨의 움직임을 확인합니다."
+    "오브젝트 레벨 네트워크 뷰에서 Tab 키를 누른 뒤 Pyro Source 노드를 생성하고 연기를 발생시킬 메쉬 오브젝트를 연결한다.",
+    "Tab 키를 눌러 Pyro Solver 노드를 생성하고 이전 노드와 연결한다.",
+    "파라미터 패널에서 Source Type과 Fuel, Smoke 속성을 설정한다.",
+    "Timeline의 재생 버튼을 눌러 Viewport에서 볼륨 시뮬레이션 결과를 확인한다."
   ],
   "params": [
     {
@@ -44,23 +43,32 @@
     {
       "title": "건물 화재 연기",
       "steps": [
-        "건물 메쉬를 Pyro Source에 연결하여 표면에서 연기가 뿜어져 나오게 설정합니다.",
-        "Buoyancy 값을 높여 연기가 빠르게 위로 솟구치도록 만듭니다.",
-        "Dissipation 값을 낮추어 연기가 오래 유지되게 조절합니다."
+        "건물 메쉬를 Pyro Source에 연결해 표면에서 연기가 뿜어져 나오게 설정한다.",
+        "Buoyancy 값을 높여 연기가 위로 빠르게 솟구치도록 만든다.",
+        "Dissipation 값을 낮추어 연기가 오래 유지되게 조절한다."
       ]
     },
     {
       "title": "작은 폭발 효과",
       "steps": [
-        "구체(Sphere) 메쉬를 소스로 사용하여 짧고 강한 Fuel을 주입합니다.",
-        "Flame Height와 Expansion을 높여 초기 폭발의 팽창 감을 극대화합니다.",
-        "Turbulence를 추가해 불꽃의 파편적인 느낌을 살립니다."
+        "구체 메쉬를 소스로 사용하여 짧고 강한 Fuel을 주입한다.",
+        "Flame Height를 높여 초기 폭발의 팽창감을 키운다.",
+        "Turbulence를 추가해 불꽃의 거친 느낌을 살린다."
+      ]
+    },
+    {
+      "title": "담배 연기",
+      "steps": [
+        "작은 커브나 포인트를 소스로 지정해 가늘게 연기가 피어오르게 만든다.",
+        "Turbulence를 낮추고 Swirl을 조절해 부드러운 곡선 흐름을 만든다.",
+        "Dissipation을 높여 연기가 서서히 흩어지게 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "Divisions 값을 처음부터 너무 높게 설정해 시뮬레이션 속도가 느려짐 → 낮은 Resolution로 먼저 테스트한 뒤 캐시 단계에서 값을 올립니다.",
-    "Fuel이나 Temperature 값이 부족해 불이 붙지 않음 → Source 노드의 Emission 속성에서 Fuel 채널이 제대로 들어오는지 확인합니다."
+    "Divisions 값을 처음부터 너무 높게 설정해 시뮬레이션이 느려진다 → 낮은 Resolution로 먼저 테스트한 뒤 캐시 단계에서 값을 올린다.",
+    "Fuel이나 Temperature 값이 부족해 불이 붙지 않는다 → Source 노드의 Emission 속성에서 Fuel 채널이 제대로 들어오는지 확인한다.",
+    "시뮬레이션 외곽이 딱 잘린 것처럼 네모지게 나온다 → Pyro Solver의 Boundary 패널에서 경계 조건을 확장한다."
   ],
   "related": [
     "Pyro Source",
@@ -93,5 +101,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 문서의 노드와 파라미터 이름을 정확히 유지하고 실무적인 팁을 포함하여 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-10T00:02:40.678045+00:00",
+  "improve_note": "summary 글자 수를 검색 최적화 기준에 맞추고, steps와 examples의 문장을 간결한 평서문으로 다듬었으며, mistakes에 세 번째 항목을 추가했다."
 }
