@@ -5,19 +5,19 @@
   "group": "애니메이션",
   "name": "Skeletal Mesh import",
   "title": "Skeletal Mesh 가져오기",
-  "summary": "FBX 포맷의 3D 캐릭터 모델과 애니메이션 데이터를 Unreal Engine의 Content Browser로 가져와 실시간 렌더링 및 애니메이션 블렌딩이 가능한 Skeletal Mesh로 변환하는 기초 작업입니다.",
+  "summary": "FBX 포맷의 3D 캐릭터 모델과 애니메이션을 Unreal Engine의 Content Browser로 가져와 실시간 렌더링 및 애니메이션 블렌딩이 가능한 Skeletal Mesh로 변환하는 기초 작업입니다.",
   "when": [
-    "리깅(Rigging)과 스킨닝(Skinning)이 완료된 캐릭터나 크리처 모델을 엔진에 넣을 때",
-    "믹사모(Mixamo) 등 외부 소스에서 다운로드한 애니메이션 FBX 파일을 가져올 때",
-    "무기, 문짝 등 본(Bone) 구조가 포함되어 움직임이 필요한 오브젝트를 임포트할 때"
+    "리깅과 스킨닝이 완료된 캐릭터 모델을 엔진에 넣을 때",
+    "외부 소스에서 다운로드한 애니메이션 FBX 파일을 가져올 때",
+    "본 구조가 포함되어 움직임이 필요한 오브젝트를 임포트할 때"
   ],
   "steps": [
-    "Content Browser 에서 Skeletal Mesh를 가져올 폴더를 엽니다.",
-    "우측 상단 Import 버튼을 클릭하거나 FBX 파일을 Mouse로 드래그 앤 드롭합니다.",
-    "파일 탐색기 창에서 가져올 FBX 캐릭터 파일을 선택하고 열기를 누릅니다.",
-    "FBX Import Options 창의 Mesh 섹션에서 Skeletal Mesh 체크박스가 켜져 있는지 확인합니다.",
-    "Skeleton 드롭다운에서 기존에 연결할 스켈레톤 에셋을 선택하거나 새로 생성합니다.",
-    "Import 버튼을 클릭하여 Import를 완료하고 Viewport에서 결과물을 확인합니다."
+    "Content Browser에서 Skeletal Mesh를 가져올 폴더를 연다.",
+    "Import 버튼을 클릭하거나 FBX 파일을 Mouse로 드래그 앤 드롭한다.",
+    "파일 탐색기 창에서 가져올 FBX 캐릭터 파일을 선택하고 열기를 누른다.",
+    "FBX Import Options 창의 Mesh 섹션에서 Skeletal Mesh 옵션을 확인한다.",
+    "Skeleton 드롭다운에서 연결할 스켈레톤 에셋을 지정하거나 새로 생성한다.",
+    "Import 버튼을 클릭해 Import를 완료하고 Viewport에서 결과물을 확인한다."
   ],
   "params": [
     {
@@ -45,23 +45,32 @@
     {
       "title": "기본 캐릭터 모델 Import",
       "steps": [
-        "캐릭터 FBX 파일을 Content Browser 로 드래그 앤 드롭합니다.",
-        "Import Options 창에서 Import Skeleton을 선택해 새 스켈레톤을 생성합니다.",
-        "Import를 눌러 에셋을 생성하고 Physics Asset이 올바르게 생성되었는지 확인합니다."
+        "캐릭터 FBX 파일을 Content Browser로 드래그 앤 드롭한다.",
+        "Import Options 창에서 새 스켈레톤을 생성한다.",
+        "Import를 눌러 에셋을 만들고 Physics Asset이 바르게 생성되었는지 확인한다."
       ]
     },
     {
       "title": "애니메이션이 포함된 FBX 가져오기",
       "steps": [
-        "애니메이션 데이터가 포함된 FBX 파일을 가져옵니다.",
-        "옵션 창에서 Import Animations 체크박스를 활성화합니다.",
-        "Skeleton 항목에서 기존에 만든 캐릭터의 스켈레톤 에셋을 지정하여 호환시킵니다."
+        "애니메이션 데이터가 포함된 FBX 파일을 가져온다.",
+        "옵션 창에서 Import Animations 체크박스를 활성화한다.",
+        "Skeleton 항목에서 기존 캐릭터의 스켈레톤 에셋을 지정하여 호환시킨다."
+      ]
+    },
+    {
+      "title": "모프 타겟이 있는 얼굴 모델 가져오기",
+      "steps": [
+        "표정 데이터가 포함된 페이스 FBX 파일을 임포트한다.",
+        "Import Morph Targets 옵션을 켠다.",
+        "Import를 실행한 뒤 AnimBlueprint에서 블렌드 셰이프 작동을 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "축 방향이 잘못되어 캐릭터가 누워서 들어옴 → DCC 툴에서 Z-Up 축으로 설정한 뒤 다시 Export 합니다.",
-    "스켈레톤이 중구난방으로 여러 개 생성됨 → 기존 캐릭터와 동일한 Skeleton 에셋을 드롭다운에서 명시적으로 지정하여 해결합니다."
+    "축 방향이 잘못되어 캐릭터가 누워서 들어옴 → DCC 툴에서 Z-Up 축으로 설정한 뒤 다시 Export 한다.",
+    "스켈레톤이 중구난방으로 여러 개 생성됨 → 기존 캐릭터와 동일한 Skeleton 에셋을 드롭다운에서 명시적으로 지정해 해결한다.",
+    "메시와 애니메이션이 따로 노는 현상 → 뼈대 구조와 본 이름이 올바르게 일치하는지 확인한 후 재임포트한다."
   ],
   "related": [
     "Static Mesh",
@@ -88,5 +97,7 @@
     "Content Browser",
     "Skeletal Mesh"
   ],
-  "at": "2026-11-07T02:08:46.496274+00:00"
+  "at": "2026-11-07T02:08:46.496274+00:00",
+  "improved_at": "2026-12-10T04:52:13.891161+00:00",
+  "improve_note": "단계와 사례를 구체적으로 다듬고, 실수 항목을 3개로 맞추어 가이드에 맞게 수정했습니다."
 }

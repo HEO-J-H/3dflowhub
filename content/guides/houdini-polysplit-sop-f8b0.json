@@ -5,19 +5,18 @@
   "group": "노드",
   "name": "PolySplit SOP",
   "title": "PolySplit — 면 자르기",
-  "summary": "PolySplit SOP는 폴리곤 면 위에 새로운 엣지를 직접 그리거나 기존 엣지를 원하는 위치에서 분할해 메쉬에 디테일을 추가하는 노드입니다.",
+  "summary": "PolySplit SOP는 Houdini 폴리곤 면 위에 새로운 엣지를 직접 그리거나 기존 엣지를 분할해 메쉬 디테일을 추가할 때 사용하는 노드입니다.",
   "when": [
     "복잡한 형태에 작은 디테일을 삽입하고 싶을 때",
     "UV 시어를 만들기 위해 메쉬에 정확한 절단선을 넣을 때",
-    "기존 폴리곤을 손쉽게 삼각형·사각형 등으로 재구성할 때"
+    "기존 폴리곤을 삼각형이나 사각형으로 재구성할 때"
   ],
   "steps": [
-    "Network View에서 Tab 키 → PolySplit 입력 후 PolySplit SOP 생성",
+    "Network View에서 Tab 키를 누르고 PolySplit 입력 후 노드 생성",
     "대상 Geometry SOP 뒤에 PolySplit 노드 연결",
     "Parameter Pane에서 Edge를 클릭해 분할할 엣지 선택",
-    "Position 슬라이더(또는 직접 입력)로 새 엣지 위치 조정",
-    "필요 시 Split Type을 Edge/Vertex/Face 중 선택",
-    "Preserve Group 옵션을 켜서 기존 그룹 유지"
+    "Position 슬라이더 또는 수치 직접 입력으로 새 엣지 위치 조정",
+    "필요에 따라 Split Type을 선택하고 Preserve Group 활성화"
   ],
   "params": [
     {
@@ -51,8 +50,7 @@
       "steps": [
         "Pipe SOP 뒤에 PolySplit 추가",
         "분할할 파이프 측면 엣지 선택",
-        "Position을 0.5로 설정해 중앙에 홈 삽입",
-        "Split Type을 Edge로 유지하고 결과 확인"
+        "Position을 0.5로 설정해 중앙에 홈 삽입"
       ]
     },
     {
@@ -60,8 +58,7 @@
       "steps": [
         "UV Unwrap 전 Geometry 뒤에 PolySplit 배치",
         "UV 경계에 맞는 엣지 선택 후 Position 조정",
-        "Preserve Group 켜서 UV 그룹 손실 방지",
-        "UV Layout을 다시 실행해 시어 확인"
+        "Preserve Group 켜서 UV 그룹 손실 방지"
       ]
     },
     {
@@ -69,15 +66,14 @@
       "steps": [
         "LowPoly Mesh 뒤에 PolySplit 삽입",
         "디테일이 필요한 면의 엣지 선택",
-        "Position을 0.25~0.75 사이로 조정해 여러 개의 새 엣지 생성",
-        "Split Type을 Face로 바꿔 삼각형 분할"
+        "Position을 조정해 여러 개의 새 엣지 생성"
       ]
     }
   ],
   "mistakes": [
-    "노드를 Geometry 뒤에 연결하지 않음 → PolySplit이 적용되지 않으니 노드 순서를 확인",
-    "Edge 선택을 잘못 지정 → 올바른 엣지를 다시 클릭하거나 Viewport에서 직접 선택",
-    "Preserve Group을 끄면 기존 그룹이 사라짐 → 필요 시 Preserve Group을 활성화"
+    "노드를 Geometry 뒤에 연결하지 않음 → PolySplit이 적용되지 않으니 노드 연결 순서 확인",
+    "Edge 선택을 잘못 지정 → 올바른 엣지를 다시 클릭하거나 Viewport에서 직접 재선택",
+    "Preserve Group을 끄면 기존 그룹이 사라짐 → 필요 시 Preserve Group 활성화"
   ],
   "related": [
     "Clip SOP",
@@ -105,5 +101,7 @@
     "PolySplit",
     "PolySplit SOP"
   ],
-  "at": "2026-11-07T02:20:05.123621+00:00"
+  "at": "2026-11-07T02:20:05.123621+00:00",
+  "improved_at": "2026-12-10T04:52:16.001689+00:00",
+  "improve_note": "요약문 글자 수를 검색 최적화 기준에 맞추고 불필요한 번역투 표현과 중복을 정돈함."
 }

@@ -5,19 +5,18 @@
   "group": "렌더링",
   "name": "MaterialX shaders in Karma",
   "title": "MaterialX 재질",
-  "summary": "Houdini Solaris 환경에서 MaterialX Shader를 생성하고 Karma 렌더러로 사실적인 재질을 렌더링하는 표준 워크플로우입니다. 플랫폼 간 일관된 룩개발과 USD 기반 파이프라인 구축에 사용됩니다.",
+  "summary": "Houdini Solaris 환경에서 MaterialX Shader를 생성하고 Karma 렌더러로 재질을 표현하는 표준 워크플로우입니다. 플랫폼 간 일관된 룩개발과 USD 기반 파이프라인 구축에 씁니다.",
   "when": [
-    "DCC 툴과 게임 엔진 간에 완벽하게 호환되는 표준 재질(MaterialX)을 제작할 때",
-    "Houdini Solaris 환경에서 Karma 렌더러를 사용해 사실적인 표면 질감을 표현할 때",
-    "USD Pipeline 텍스처와 Shader 네트워크를 효율적으로 관리하고 공유할 때"
+    "Houdini Solaris 환경에서 Karma 렌더러로 사실적인 표면을 렌더링할 때",
+    "DCC 툴과 게임 엔진 간에 호환되는 MaterialX 표준 재질을 제작할 때",
+    "USD 기반 Pipeline 텍스처와 Shader 네트워크를 관리할 때"
   ],
   "steps": [
-    "Houdini 상단 데스크톱 레이아웃 메뉴에서 Solaris로 전환합니다.",
-    "네트워크 뷰(Network View)에서 Tab 키를 누르고 Material Library 노드를 생성하여 더블 클릭해 내부로 들어갑니다.",
-    "Tab 키를 누르고 mtlx_standard_surface 노드를 생성하여 기본 Shader를 준비합니다.",
-    "mtlx_standard_surface 노드의 파라미터에서 Base Color, Roughness, Metalness 등의 속성을 설정합니다.",
-    "Tab 키를 누르고 USD Preview Surface 또는 Assign Material 노드를 연결하여 오브젝트에 재질을 할당합니다.",
-    "Karma 렌더 노드를 활성화하고 뷰포트에서 결과물을 확인합니다."
+    "상단 Desktop 레이아웃 메뉴에서 Solaris로 전환합니다.",
+    "Network View에서 Tab 키를 누르고 Material Library 노드를 생성해 내부로 들어갑니다.",
+    "Tab 키를 누르고 mtlx_standard_surface 노드를 생성하여 Base Color와 Roughness를 조절합니다.",
+    "상위 레벨로 나와 Assign Material 노드를 사용해 오브젝트에 재질을 지정합니다.",
+    "Karma 렌더 노드를 실행하고 Viewport에서 렌더링 결과를 확인합니다."
   ],
   "params": [
     {
@@ -43,25 +42,34 @@
   ],
   "examples": [
     {
-      "title": "금속 패널 재질 설정",
+      "title": "금속 재질 표현",
       "steps": [
-        "mtlx_standard_surface 노드의 Metalness 값을 1.0으로 올립니다.",
-        "Roughness 값을 낮추어 매끄러운 금속 반사를 만듭니다.",
-        "Base Color에 어두운 철판 색상을 지정합니다."
+        "mtlx_standard_surface 노드를 생성합니다.",
+        "Metalness 값을 1.0으로 설정합니다.",
+        "Roughness를 낮춰 반사를 매끄럽게 만듭니다."
       ]
     },
     {
       "title": "텍스처 맵 연결",
       "steps": [
-        "Tab 키를 눌러 mtlx_image 노드를 생성합니다.",
-        "File 파라미터에 알베도 텍스처 경로를 불러옵니다.",
-        "mtlx_image의 컬러 출력을 mtlx_standard_surface의 Base Color에 연결합니다."
+        "mtlx_image 노드를 생성합니다.",
+        "File 파라미터에 알베도 텍스처를 불러옵니다.",
+        "mtlx_image 출력을 mtlx_standard_surface의 Base Color에 연결합니다."
+      ]
+    },
+    {
+      "title": "유리 재질 설정",
+      "steps": [
+        "Transmission 값을 높여 빛이 투과하도록 설정합니다.",
+        "IOR 파라미터에서 굴절률을 조절합니다.",
+        "Opacity로 투명도를 제어합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처 경로 오류 → 파일 경로에 한글이나 특수문자가 포함되어 있는지 확인하고 상대 경로 또는 올바른 절대 경로로 수정합니다.",
-    "재질 미적용 → Assign Material 노드에서 Material 패스 지정이 올바르게 되었는지 확인합니다."
+    "텍스처가 검게 나옴 → 파일 경로에 한글이나 특수문자가 없는지 확인하고 경로를 수정합니다.",
+    "재질이 오브젝트에 안 보임 → Assign Material 노드의 Material 패스가 정확히 연결되었는지 확인합니다.",
+    "렌더뷰가 갱신되지 않음 → Karma 렌더 노드가 활성화되어 있는지 확인합니다."
   ],
   "related": [
     "Material Library",
@@ -103,5 +111,7 @@
       ],
       "skipped": true
     }
-  ]
+  ],
+  "improved_at": "2026-12-10T04:52:11.392136+00:00",
+  "improve_note": "불필요한 중복 단계 정리, 예시 3개 구성, 실수 항목 보완 및 자연스러운 한국어 윤문"
 }

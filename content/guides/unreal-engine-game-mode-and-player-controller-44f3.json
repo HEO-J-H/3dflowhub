@@ -5,19 +5,19 @@
   "group": "블루프린트",
   "name": "Game Mode and Player Controller",
   "title": "Game Mode·Player Controller",
-  "summary": "Unreal Engine의 Game Mode와 Player Controller는 게임의 규칙을 정의하고 플레이어의 입력과 제어를 관리하는 핵심 클래스입니다. 게임의 승리 조건, 스폰 지점, 카메라 시점 등을 설정할 때 사용합니다.",
+  "summary": "Unreal Engine의 Game Mode와 Player Controller로 게임 규칙을 정의하고 플레이어 입력을 관리합니다. 승리 조건이나 스폰 지점을 설정할 때 씁니다.",
   "when": [
-    "새로운 게임 규칙이나 승리/패배 조건을 설정할 때",
-    "플레이어의 키보드 및 Mouse 입력을 받아 캐릭터를 움직이고 싶을 때",
-    "레벨이 시작될 때 캐릭터(Pawn)를 특정 위치에 스폰하고 싶을 때"
+    "새로운 게임 규칙이나 승리 조건을 설정할 때",
+    "플레이어의 키보드와 Mouse 입력을 받아 캐릭터를 움직이고 싶을 때",
+    "레벨이 시작될 때 캐릭터를 특정 위치에 스폰하고 싶을 때"
   ],
   "steps": [
     "Content Browser에서 우클릭하고 Blueprint Class를 선택합니다.",
-    "All Classes 확장 메뉴에서 GameModeBase를 검색하여 선택하고 새로운 GameMode 블루프린트를 생성합니다.",
+    "All Classes에서 GameModeBase를 검색해 새로운 GameMode Blueprint를 만듭니다.",
     "같은 방식으로 PlayerController 클래스를 상속받는 커스텀 플레이어 Controller를 생성합니다.",
-    "생성한 GameMode 블루프린트를 열고 Defaults 패널의 Player Controller Class 항목에 방금 만든 커스텀 Player Controller를 지정합니다.",
-    "World Settings 패널(Window → World Settings)에서 GameMode Override를 방금 만든 GameMode로 설정합니다.",
-    "플레이어 캐릭터 블루프린트를 생성하여 GameMode의 Default Pawn Class 항목에 할당하고 뷰포트에서 Play를 눌러 확인합니다."
+    "생성한 GameMode Blueprint를 열고 Defaults 패널의 Player Controller Class에 방금 만든 Controller를 지정합니다.",
+    "Window 패널에서 World Settings를 열고 GameMode Override를 커스텀 GameMode로 바꿉니다.",
+    "GameMode Blueprint의 Default Pawn Class에 플레이어 캐릭터를 할당하고 Play를 눌러 확인합니다."
   ],
   "params": [
     {
@@ -45,23 +45,32 @@
     {
       "title": "기본 캐릭터 스폰 및 제어 설정",
       "steps": [
-        "Content Browser에서 GameModeBase 블루프린트를 엽니다.",
-        "Classes 카테고리에서 Default Pawn Class를 내가 만든 캐릭터 블루프린트로 변경합니다.",
+        "Content Browser에서 GameModeBase Blueprint를 엽니다.",
+        "Classes 카테고리에서 Default Pawn Class를 만든 캐릭터 Blueprint로 변경합니다.",
         "월드에 Player Start를 배치하고 Play를 눌러 캐릭터가 해당 위치에 스폰되는지 확인합니다."
       ]
     },
     {
       "title": "레벨별 게임 규칙 오버라이드",
       "steps": [
-        "새로운 레벨을 열고 창 상단의 Window 메뉴에서 World Settings를 엽니다.",
+        "새로운 레벨을 열고 Window 메뉴에서 World Settings를 엽니다.",
         "World Settings 패널의 GameMode Override를 커스텀 GameMode로 변경합니다.",
         "해당 레벨에서만 다르게 동작할 규칙과 스폰 설정을 적용합니다."
+      ]
+    },
+    {
+      "title": "커스텀 플레이어 Controller 연결",
+      "steps": [
+        "만든 Player Controller Blueprint를 엽니다.",
+        "Event Graph에서 Enhanced Input Context를 추가합니다.",
+        "플레이 시 키 입력이 캐릭터 제어로 이어지는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
     "World Settings에서 GameMode를 오버라이드하지 않음 → 기본 Default GameMode가 작동하여 커스텀 설정이 무시됨. World Settings에서 GameMode Override를 지정하세요.",
-    "Player Controller에 입력 매핑(Enhanced Input)을 연결하지 않음 → 키를 눌러도 캐릭터가 반응하지 않음. Player Controller 블루프린트 내에서 Input Mapping Context를 추가했는지 확인하세요."
+    "Player Controller에 입력 매핑을 연결하지 않음 → 키를 눌러도 캐릭터가 반응하지 않음. Player Controller Blueprint 내에서 Input Mapping Context를 추가했는지 확인하세요.",
+    "Default Pawn Class를 비워둠 → 게임 시작 시 스폰될 캐릭터가 없어 관전자 시점으로 고정됨. GameMode에서 Default Pawn Class를 지정하세요."
   ],
   "related": [
     "Enhanced Input",
@@ -97,5 +106,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": ""
-  }
+  },
+  "improved_at": "2026-12-10T04:52:09.281783+00:00",
+  "improve_note": "World Settings 경로를 Window 메뉴 기준으로 다듬고 예시와 실수를 3개로 맞췄습니다."
 }
