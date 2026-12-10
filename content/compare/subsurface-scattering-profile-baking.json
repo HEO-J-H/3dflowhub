@@ -1,0 +1,96 @@
+{
+  "id": "subsurface-scattering-profile-baking",
+  "title": "서브서페이스 스캐터링 곡률 프로파일 베이킹",
+  "task": "Baking thickness and curvature maps for advanced subsurface scattering profiles",
+  "summary": "서브서페이스 스캐터링(SSS)의 사실적인 빛 투과를 구현하려면 두께 맵과 곡률 맵을 정밀하게 베이킹해야 합니다. 각 툴마다 텍스처 베이킹 아키텍처와 채널 처리 방식이 달라 세팅 경로와 최적화 접근법에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties 패널 → Render Properties → Bake 탭 → Bake Type에서 Thickness 및 Curvature 선택",
+      "how": "Cycles 렌더 엔진을 활성화하고 Bake 탭에서 원하는 맵 타입을 선택한 뒤 Bake 버튼을 누릅니다. 지오메트리 노드나 전용 베이킹 애드온을 활용하면 두께 계산 정밀도를 높일 수 있습니다.",
+      "strength": "추가 라이선스 없이 Cycles 엔진으로 빠르고 안정적인 베이킹 가능",
+      "limit": "복잡한 고폴리곤 모델에서는 베이킹 계산 시간이 길어질 수 있음"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Rendering 메뉴 → Render to Texture (또는 키보드 0) → Add 버튼에서 Thickness / Curvature 맵 요소 추가",
+      "how": "Render to Texture 대화 상자에서 프로젝션 Cage를 설정하고 Bake Elements에 두께와 곡률을 추가하여 대상 메쉬로 텍스처를 출력합니다. 스캔라인 및 Arnold 렌더러 기반 베이킹을 지원합니다.",
+      "strength": "Arnold 및 V-Ray와 연동된 정밀한 물리 기반 텍스처 베이킹 지원",
+      "limit": "UI 설정 단계가 복잡하고 초보자에게 진입장벽이 있음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Rendering 메뉴 세트 → Lighting/Shading 메뉴 → Transfer Maps",
+      "how": "Source Mesh와 Target Mesh를 지정하고 Output Maps에서 Curvature 및 두께 관련 채널을 추가한 뒤 Bake를 실행합니다. 하이폴리곤의 디테일을 로우폴리곤 맵으로 정확하게 전송합니다.",
+      "strength": "풍부한 파이프라인 연동성과 표준화된 프로젝션 베이킹 시스템",
+      "limit": "초기 세팅과 레이캐스팅 옵션 조정에 다소 시간이 소요됨"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network 뷰 → OBJ 레벨에서 Bake Texture 노드 생성 후 파라미터에서 Thickness 및 Curvature 설정",
+      "how": "Bake Texture 노드의 Output 탭에서 채널 이름을 지정하고 렌더를 실행하여 서브서페이스 산란용 맵을 추출합니다. VEX와 Solaris 환경에서 정밀한 절차적 제어가 가능합니다.",
+      "strength": "절차적 파이프라인을 통한 대규모 메쉬의 자동화된 베이킹",
+      "limit": "노드 기반 워크플로우에 대한 숙련도가 필요함"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → 우클릭 → Miscellaneous → Texture Render Target 또는 Modeling Mode 내부 베이킹 툴 활용",
+      "how": "Modeling Mode의 Texture Bake 툴을 열고 Source Mesh와 Target Mesh를 지정한 뒤 Thickness 맵을 구워냅니다. 실시간 엔진 내에서 즉시 머티리얼에 적용해 결과를 확인할 수 있습니다.",
+      "strength": "엔진 내부에서 바로 확인하며 실시간으로 맵을 생성하고 수정 가능",
+      "limit": "외부 전용 베이킹 소프트웨어에 비해 복잡한오브젝트 처리 제한"
+    },
+    {
+      "tool": "Substance Painter",
+      "where": "Texture Set Settings 패널 → Bake Mesh Maps 버튼 클릭 후 Thickness 및 Curvature 체크",
+      "how": "Bake Mesh Maps 창에서 Max Front/Back Distance 값을 조절하여 두께 맵의 투과 깊이를 정밀하게 설정하고 Bake를 누릅니다. 고품질의 SSS 베이킹을 위한 표준 툴로 널리 쓰입니다.",
+      "strength": "직관적인 UI와 뛰어난 베이킹 속도, 마스크 자동 생성 연동",
+      "limit": "외부 파일 임포트 및 유료 라이선스 필요"
+    },
+    {
+      "tool": "ZBrush",
+      "where": "Tool 팔레트 → Texture Map 메뉴 또는 Ambient Occlusion / Cavity 마스크를 활용한 변환",
+      "how": "Cavity Map과 Mask by Thickness 기능을 활용해 두께 정보를 계산하고 이를 텍스처로 클론하여 내보냅니다. 고해상도 스컬프팅 모델의 세밀한 표면 정보를 맵으로 추출하기에 좋습니다.",
+      "strength": "수억 폴리곤의 하이폴 모델에서 직접 정밀한 두께 데이터 추출 가능",
+      "limit": "전통적인 UV 및 맵 베이킹 워크플로우가 다소 생소함"
+    }
+  ],
+  "pick": [
+    {
+      "case": "게임 캐릭터의 사실적인 피부 피부톤과 빛 투과 표현",
+      "tool": "Substance Painter",
+      "why": "Thickness 맵 베이킹의 정밀도가 높고 실시간 머티리얼 적용이 가장 빠르기 때문입니다."
+    },
+    {
+      "case": "대규모 영화용 디지털 휴먼 프로덕션 파이프라인",
+      "tool": "Houdini",
+      "why": "절차적 노드 기반으로 수많은 에셋과 UDIM 타일을 일괄 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "추가 비용 없이 무료로 완성하는 인디 프로젝트",
+      "tool": "Blender",
+      "why": "Cycles 렌더러의 강력한 Bake 기능을 이용해 별도의 프로그램 없이 맵을 얻을 수 있기 때문입니다."
+    },
+    {
+      "case": "언리얼 엔진 내에서 바로 프로토타이핑을 진행할 때",
+      "tool": "Unreal Engine",
+      "why": "외부 툴로 나가지 않고 Modeling Mode에서 즉시 두께 맵을 생성해 머티리얼에 연결할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 유닛(Unit)과 스케일(Scale)을 통일해야 두께 맵의 물리적 투과 깊이가 왜곡되지 않습니다.",
+    "내보내기 시 Z축 방향과 축 정렬(Axis Orientation)을 확인하여 맵이 뒤집히지 않도록 합니다.",
+    "UDIM을 사용하는 경우 파일 이름 규칙과 패딩 설정을 일치시켜야 텍스처가 깨지지 않습니다.",
+    "익스포트 포맷은 16비트 또는 32비트 EXR/PNG를 사용하여 두께 맵의 계단 현상을 방지합니다."
+  ],
+  "apply": [
+    "두께 맵을 Principled BSDF의 Subsurface Radius 컬러 곱하기용으로 연결해 부위별 투과 색상을 다르게 제어합니다.",
+    "Curvature 맵과 결합하여 피부의 미세한 주름과 모공 부위에만 서브서페이스 산란 강도를 다르게 적용합니다.",
+    "식물 잎사귀 모델링에 두께 맵을 활용해 역광에서 나뭇맥과 잎 조직이 투명하게 빛나는 효과를 극대화합니다."
+  ],
+  "pitfalls": [
+    "스케일 미적용으로 두께 맵이 너무 어둡거나 하얗게 나오는 경우 → 오브젝트의 Transform Scale을 1로 적용(Apply Scale)한 뒤 다시 베이킹합니다.",
+    "레이캐스팅 거리 설정 오류로 두께 맵에 구멍이나 노이즈가 생기는 경우 → 베이킹 옵션의 Max Front/Back Distance 값을 메쉬 두께에 맞게 조절합니다.",
+    "UV 무결성 문제로 맵 채널이 겹치는 경우 → UV 시머와 오버랩을 정리한 후 재베이킹합니다."
+  ],
+  "at": "2026-12-10T04:42:36+00:00"
+}

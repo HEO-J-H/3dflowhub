@@ -1,0 +1,77 @@
+{
+  "id": "custom-attribute-data-transfer",
+  "title": "커스텀 어트리뷰트 및 컬러 데이터 전송",
+  "task": "Transferring custom vertex attributes, color sets, and UV data between different topologies",
+  "summary": "서로 다른 토폴로지를 가진 모델 간에 커스텀 정점 데이터와 UV, 컬러 셋을 전송하는 작업은 에셋 제작 파이프라인에서 쉐이딩을 정리하거나 데이터를 복사할 때 필수적입니다. 각 DCC 툴은 모디파이어, 노드 네트워크, 투영 시스템 등 고유한 방식을 사용하여 데이터를 주고받습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Data Transfer",
+      "how": "Source 오브젝트를 지정하고 Vertex Data 항목에서 Custom Normals, Vertex Colors, UV 등을 체크하여 타겟에 실시간 투영합니다.",
+      "strength": "Baking 없이 뷰포트에서 노멀과 컬러를 즉시 확인할 수 있습니다.",
+      "limit": "토폴로지 구조가 크게 다르면 투영 영역이 왜곡될 수 있습니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Modifier List → Skin Wrap 또는 Projection 모디파이어",
+      "how": "Skin Wrap을 통해 하이 폴리곤의 웨이트나 정점 데이터를 로우 폴리곤으로 전송하거나, Projection 모디파이어로 노멀을 투영합니다.",
+      "strength": "리깅 및 웨이트 전송 파이프라인과 완벽하게 연동됩니다.",
+      "limit": "데이터 전용 전송보다는 주로 리깅과 베이킹 과정에 특화되어 있습니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Mesh → Transfer Attributes 또는 Deformers → Wrap",
+      "how": "소스 오브젝트를 먼저 선택하고 타겟을 선택한 뒤 Transfer Attributes 옵션 창에서 Vertex Position, UV, Color Set 등을 설정하여 전송합니다.",
+      "strength": "세부 옵션별로 UV와 컬러 셋을 정밀하게 타겟팅하여 옮길 수 있습니다.",
+      "limit": "기본 토폴로지의 Vertex ID나 순서가 맞지 않으면 결과가 어긋날 수 있습니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Attribute Transfer SOP 또는 Ray SOP",
+      "how": "Attribute Transfer 노드를 통해 소스 지오메트리의 어트리뷰트 값을 거리 기반으로 블렌딩하여 타겟에 복사합니다.",
+      "strength": "절차적 방식으로 대량의 어트리뷰트와 커스텀 데이터를 정밀하게 제어합니다.",
+      "limit": "노드 네트워크 구조와 어트리뷰트 이름 체계에 대한 이해가 필요합니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Modeling Mode → Deform 툴셋 또는 Mesh Paint",
+      "how": "에디터 내에서 간단한 메시 변형이나 Vertex Color 페인팅을 수정하며, 외부에서 임포트된 데이터는 그대로 유지합니다.",
+      "strength": "실시간 엔진 환경에서 곧바로 결과물을 확인할 수 있습니다.",
+      "limit": "엔진 내부에서 정점 토폴로지나 노멀 데이터를 직접 재계산하는 데는 한계가 있습니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "로우 폴리곤 캐릭터에 하이 폴리곤의 정밀한 커스텀 노멀을 Baking 없이 적용할 때",
+      "tool": "Blender",
+      "why": "Data Transfer 모디파이어를 통해 뷰포트 성능 저하 없이 즉시 부드러운 쉐이딩을 얻을 수 있기 때문입니다."
+    },
+    {
+      "case": "복잡한 파라미터와 거리 기반으로 커스텀 어트리뷰트를 동적으로 전송할 때",
+      "tool": "Houdini",
+      "why": "Attribute Transfer SOP를 사용하여 명확한 수치와 거리 조건으로 데이터를 블렌딩할 수 있기 때문입니다."
+    },
+    {
+      "case": "애니메이션 된 메시의 웨이트와 커스텀 컬러 세트를 정밀하게 동기화할 때",
+      "tool": "Maya",
+      "why": "Transfer Attributes 옵션을 통해 세부적인 정점 데이터와 컬러 셋을 정확하게 매칭할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 USD 포맷으로 내보낼 때 Custom Normals와 Vertex Color 옵션이 활성화되어 있는지 확인합니다.",
+    "툴 간 이동 시 Y-up과 Z-up 축 방향 차이로 인해 데이터 투영 방향이 뒤집히지 않도록 주의합니다.",
+    "오브젝트의 Transform 스케일 값이 1.0으로 초기화(Freeze / Apply Scale)된 상태여야 데이터가 정확하게 전송됩니다.",
+    "소스와 타겟 간의 메시 이름과 어트리뷰트 명칭 규칙을 통일하여 전송 오류를 방지합니다."
+  ],
+  "apply": [
+    "하드 표면(Hard Surface) 에셋 제작 시 베이킹 공정을 생략하고 실시간 노멀 전송으로 파이프라인을 간소화합니다.",
+    "캐릭터 의상과 갑옷에 신체 메시의 정점 컬러와 마스크 데이터를 전송하여 자연스러운 블렌딩을 구현합니다.",
+    "절차적으로 생성된 지오메트리에 커스텀 어트리뷰트를 부여한 뒤 주변 메시에 전송하여 군소 오브젝트의 다양성을 높입니다."
+  ],
+  "pitfalls": [
+    "데이터가 전송되지 않아요 → 소스 오브젝트와 타겟 오브젝트의 스케일이 1.0으로 적용(Freeze)되어 있는지 확인합니다.",
+    "노멀이 오히려 깨져서 보여요 → Source 레이어의 Normal 투영 옵션과 Source Space 설정이 올바른지 점검합니다.",
+    "컬러 세트가 엉뚱한 위치에 발라져요 → UV 채널 번호나 Vertex Color 세트의 이름이 서로 일치하는지 확인합니다."
+  ],
+  "at": "2026-12-10T04:42:30+00:00"
+}
