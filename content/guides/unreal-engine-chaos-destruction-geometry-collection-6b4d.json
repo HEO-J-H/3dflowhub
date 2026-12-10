@@ -5,17 +5,17 @@
   "group": "이펙트",
   "name": "Chaos Destruction (Geometry Collection)",
   "title": "Chaos — 부수기",
-  "summary": "Unreal Engine의 Chaos Destruction 시스템은 건물이 무너지거나 오브젝트가 물리적으로 부서지는 효과를 실시간으로 시뮬레이션하는 강력한 파괴 도구입니다.",
+  "summary": "Unreal Engine의 Chaos Destruction 시스템과 Geometry Collection으로 오브젝트와 건물이 부서지는 물리 효과를 시뮬레이션할 때 사용한다.",
   "when": [
     "게임 속에서 플레이어의 공격으로 건물이 무너지는 파괴 연출을 만들 때",
     "차량 충돌로 인해 장애물이나 구조물이 산조각으로 부서질 때",
-    "시네마틱 영상에서 사실적인 잔해와 파편 시뮬레이션을 구현할 때"
+    "Cinematic 영상에서 사실적인 잔해와 파편 시뮬레이션을 구현할 때"
   ],
   "steps": [
     "Content Browser에서 파괴할 3D Mesh를 우클릭하고 Fracture 메뉴를 선택해 Fracture Editor를 엽니다.",
-    "Fracture 모드에서 Voronoi 등 파쇄 방식을 선택하고 점(Points) 개수를 조절한 뒤 Fracture 버튼을 누릅니다.",
-    "파쇄된 메시들을 선택하고 상단 메뉴에서 Geometry Collection으로 변환(New Geometry Collection)합니다.",
-    "Outliner나 Content Browser에서 생성된 Geometry Collection 오브젝트를 뷰포트로 드래그하여 배치합니다.",
+    "Fracture 모드에서 Voronoi 등 파쇄 방식을 선택하고 점 개수를 조절한 뒤 Fracture 버튼을 누릅니다.",
+    "파쇄된 메시들을 선택하고 상단 메뉴에서 New Geometry Collection을 클릭하여 변환합니다.",
+    "Outliner나 Content Browser에서 생성된 Geometry Collection 오브젝트를 Viewport로 드래그하여 배치합니다.",
     "Details 패널에서 Simulation 설정과 Physics 속성을 활성화하고 재생 버튼을 눌러 파괴 시뮬레이션을 확인합니다."
   ],
   "params": [
@@ -51,23 +51,32 @@
         "기둥 메시를 Fracture Editor로 불러옵니다.",
         "Voronoi 파쇄를 적용하여 균일하지 않은 조각으로 쪼갭니다.",
         "Geometry Collection으로 변환 후 Details에서 Damage Threshold를 조정합니다.",
-        "공격 프로젝타일을 충돌시켜 기둥이 무너지는 것을 확인합니다."
+        "프로젝타일을 충돌시켜 기둥이 무너지는 것을 확인합니다."
       ]
     },
     {
       "title": "유리창 깨짐 연출",
       "steps": [
-        "얇은 판 형태의 유리 메시를 선택합니다.",
-        "Uniform 또는 Voronoi 방식으로 파편 간격을 촘촘하게 나눕니다.",
-        "외곽 고정(Anchor) 설정을 통해 창틀에 붙어 있는 형태를 유지합니다.",
-        "물체가 충돌할 때 중심부터 유리 조각이 흩어지도록 설정합니다."
+        "판 형태의 유리 메시를 선택합니다.",
+        "Voronoi 방식으로 파편 간격을 촘촘하게 나눕니다.",
+        "Anchor 설정을 통해 창틀에 붙어 있는 형태를 유지합니다.",
+        "물체가 충돌할 때 유리 조각이 흩어지도록 설정합니다."
+      ]
+    },
+    {
+      "title": "바닥 균열 시뮬레이션",
+      "steps": [
+        "평면 형태의 지형 메시를 Fracture Editor로 엽니다.",
+        "Cluster 설정을 적용하여 단계적인 파괴 구조를 만듭니다.",
+        "충돌 지점에 맞춰 Damage Threshold 값을 낮게 설정합니다.",
+        "중간중간 파편이 떨어지며 바닥이 갈라지는 연출을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "파편 조각이 너무 많아 게임 프레임이 떨어짐 → Fracture 설정에서 Min/Max Size를 키워 폴리곤과 파편 개수를 최적화하세요.",
-    "충돌해도 오브젝트가 꿈쩍도 하지 않음 → Geometry Collection의 Physics 설정에서 Simulate Physics가 켜져 있는지 확인하세요.",
-    "파편이 제멋대로 공중에서 터짐 → Anchor 설정을 통해 고정되어야 할 베이스 영역을 지정해 주세요."
+    "파편 조각이 너무 많아 프레임이 떨어짐 → Fracture 설정에서 Min/Max Size를 키워 파편 개수를 최적화한다.",
+    "충돌해도 오브젝트가 꿈쩍도 하지 않음 → Geometry Collection의 Physics 설정에서 Simulate Physics가 켜져 있는지 확인한다.",
+    "파편이 제멋대로 공중에서 터짐 → Anchor 설정을 통해 고정할 Base 영역을 지정한다."
   ],
   "related": [
     "Geometry Collection",
@@ -101,5 +110,7 @@
       ],
       "skipped": true
     }
-  ]
+  ],
+  "improved_at": "2026-12-10T11:14:01.074244+00:00",
+  "improve_note": "summary 글자 수와 문체 및 단계를 간결하게 다듬음."
 }
