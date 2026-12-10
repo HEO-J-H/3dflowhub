@@ -1,0 +1,101 @@
+{
+  "id": "blender-lattice-modifier-cf24",
+  "guide_id": "blender-lattice-modifier-cf24",
+  "tool": "Blender",
+  "name": "Lattice modifier",
+  "title": "Lattice — 격자로 형태 변형",
+  "overview": "Lattice modifier는 독립된 격자 오브젝트의 제어점 흐름을 바탕으로 대상 메쉬의 Vertex 위치를 공간적으로 재매핑하는 비파괴적 수정자입니다. 수많은 Vertex를 직접 편집하지 않고도 부드러운 곡률을 유지하며 전체적인 실루엣과 볼륨을 유기적으로 조작할 수 있습니다.",
+  "access": "Properties 패널 → Modifier 탭 → Add Modifier → Deform 분류에서 Lattice 선택. 또는 변형할 메쉬를 선택한 상태에서 Ctrl+L 키를 눌러 Lattice를 빠르게 링크할 수도 있습니다.",
+  "options": [
+    {
+      "name": "Object",
+      "value": "",
+      "effect": "변형을 제어할 씬 내의 Lattice 오브젝트를 지정합니다.",
+      "tip": "Lattice 오브젝트의 스케일이 1.0으로 Apply되어 있어야 예기치 않은 변형 왜곡을 막을 수 있습니다."
+    },
+    {
+      "name": "Vertex Group",
+      "value": "",
+      "effect": "Lattice 변형 효과를 특정 Vertex 그룹에만 제한합니다.",
+      "tip": "캐릭터의 특정 부위만 부분적으로 형태를 변형할 때 유용합니다."
+    },
+    {
+      "name": "Invert",
+      "value": "체크박스",
+      "effect": "Vertex Group에서 지정한 영향력의 범위를 반전시킵니다.",
+      "tip": "선택된 영역을 제외한 나머지 부분만 변형할 때 켭니다."
+    },
+    {
+      "name": "Strength",
+      "value": "0.0 ~ 1.0",
+      "effect": "원본 메쉬의 위치와 Lattice에 의해 변형된 위치 사이의 혼합 비율을 조절합니다.",
+      "tip": "애니메이션 도중 변형 강도를 점진적으로 켜고 끌 때 사용합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Object Mode (Lattice)",
+      "desc": "Lattice 오브젝트 자체의 위치, 회전, 크기를 조절하여 전체 메쉬의 배치와 스케일을 잡는 모드입니다."
+    },
+    {
+      "name": "Edit Mode (Lattice)",
+      "desc": "Tab 키를 눌러 진입하며, 격자의 제어점(Control Points)을 선택해 세부적인 형태를 변형하는 모드입니다."
+    },
+    {
+      "name": "Interpolation (Linear / Cubic / B-Spline)",
+      "desc": "Lattice 데이터 속성에서 제어점 사이의 보간 방식을 설정하여 변형의 부드러움을 제어합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "로우폴리곤 캐릭터 체형 수정",
+      "steps": [
+        "Shift+A 키를 눌러 Lattice 오브젝트를 생성하고 캐릭터 전체를 감싸도록 크기를 조절합니다.",
+        "Lattice 데이터 속성에서 U, V, W Resolution 값을 각각 4, 4, 6으로 설정합니다.",
+        "캐릭터 메쉬에 Lattice modifier를 추가하고 방금 만든 Lattice 오브젝트를 연결합니다.",
+        "Lattice 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "Proportional Editing(O 키)을 켠 상태에서 제어점을 이동해 어깨와 허리 라인을 부드럽게 다듬습니다."
+      ]
+    },
+    {
+      "title": "휘어진 파이프 모델링",
+      "steps": [
+        "원통형 메쉬(Cylinder)를 생성하고 충분한 세그먼트를 부여합니다.",
+        "메쉬 주변을 감싸는 Lattice 오브젝트를 배치하고 U Resolution을 높여 제어점을 늘립니다.",
+        "메쉬에 Lattice modifier를 추가하고 Object에 Lattice를 지정합니다.",
+        "Lattice의 제어점들을 회전하고 이동하여 파이프를 자연스러운 각도로 굽힙니다."
+      ]
+    },
+    {
+      "title": "애니메이션을 위한 부드러운 스쿼시 앤 스트레치",
+      "steps": [
+        "오브젝트에 Lattice modifier를 적용하고 크기가 일치하도록 맞춥니다.",
+        "Lattice 오브젝트의 상단 제어점들을 선택하고 S(Scale) 키를 눌러 크기를 조절합니다.",
+        "Strength 값을 Keyframe 애니메이션하여 통일감 있는 탄성 효과를 만듭니다."
+      ]
+    }
+  ],
+  "performance": [
+    "Lattice modifier 자체는 연산 비용이 매우 낮아 실시간 Viewport에서 가볍게 작동합니다.",
+    "대상 메쉬의 Vertex 수가 너무 많으면 Modifier 스택 평가가 느려질 수 있으므로 Subdivision Surface modifier보다 아래에 두는 것이 유리합니다.",
+    "Lattice의 Resolution을 지나치게 높이면 제어점 관리와 조작이 까다로워지므로 필요한 만큼만 설정합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Lattice 오브젝트를 지정했는데 메쉬가 엉뚱한 방향으로 크게 왜곡됩니다.",
+      "fix": "메쉬와 Lattice 오브젝트 모두 Object Mode에서 Ctrl+A 키를 누르고 All Transforms를 적용해 스케일과 회전 값을 초기화합니다."
+    },
+    {
+      "symptom": "Lattice 제어점을 움직여도 메쉬가 전혀 반응하지 않습니다.",
+      "fix": "Modifier 설정의 Object 항목에 올바른 Lattice 오브젝트가 지정되어 있는지 확인하고, Modifier 순서가 올바른지 점검합니다."
+    },
+    {
+      "symptom": "변형 부위가 딱딱하게 꺾이며 부드럽게 이어지지 않습니다.",
+      "fix": "Lattice 데이터 속성에서 Interpolation 방식을 Cubic 또는 B-Spline으로 변경하여 부드러운 곡선을 유도합니다."
+    }
+  ],
+  "versions": "Blender 2.8x 및 3.x, 4.x 대 전반에서 Lattice modifier의 인터페이스와 작동 방식은 동일하게 유지되고 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/lattice.html",
+  "grounded": false,
+  "at": "2026-12-10T00:21:36+00:00"
+}
