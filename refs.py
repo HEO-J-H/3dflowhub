@@ -317,7 +317,7 @@ def improve_fixes(max_n: int = 8, min_len: int = 1400) -> list[str]:
     for x in todo:
         out = _ask(
             f"Improve this Korean troubleshooting page for {x['tool']} error: {x['error']}. Keep facts conservative and "
-            "only well-established; keep English UI names and exact menu paths. Current JSON:\n"
+            "only well-established; keep English UI names and exact menu paths. Never invent menu items, node parameters or error texts — if unsure, say the location may differ by version; when an identifier differs by version, name the version. Current JSON:\n"
             + json.dumps({k: x.get(k) for k in ("title", "summary", "causes", "steps", "check", "prevent")}, ensure_ascii=False)
             + "\nReturn JSON with keys: summary (100-160 Korean chars: symptom + main cause + fix), "
               'causes (3-4 strings, each "원인 — 어떻게 알아보는지"), steps (4-7 detailed steps with menu paths/shortcuts), '
