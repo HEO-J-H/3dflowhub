@@ -5,19 +5,19 @@
   "group": "내보내기",
   "name": "Datasmith import (3ds Max, SketchUp)",
   "title": "Datasmith — 건축 파일 가져오기",
-  "summary": "Datasmith는 3ds Max나 SketchUp 등에서 제작한 3D 데이터와 씬 구조를 Unreal Engine으로 손실 없이 한 번에 가져오는 전용 Import 시스템입니다.",
+  "summary": "Datasmith는 3ds Max와 SketchUp 같은 3D 툴의 모델링과 씬 구조를 Unreal Engine으로 손실 없이 가져오는 전용 Import 시스템입니다. 건축 시각화 작업에서 씬을 빠르게 전환할 때 씁니다.",
   "when": [
-    "건축 인테리어 모델링(SketchUp)을 Unreal Engine 실시간 씬으로 빠르게 전환할 때",
-    "복잡한 3ds Max 씬의 계층 구조, 머티리얼, Instance를 유지하며 가져올 때",
-    "대규모 CAD 및 시각화 에셋의 일괄 Import와 최적화가 필요할 때"
+    "SketchUp 건축 Interior 모델링을 Unreal Engine 실시간 씬으로 빠르게 전환할 때",
+    "3ds Max 씬의 계층 구조, 머티리얼, Instance 설정을 유지하며 가져올 때",
+    "대규모 CAD 및 시각화 에셋을 일괄 Import하고 최적화할 때"
   ],
   "steps": [
-    "Unreal Engine 프로젝트의 Content Browser 에서 에셋을 가져올 폴더를 엽니다.",
-    "상단 툴바의 Quick Add(+) 또는 Import 버튼 옆의 드롭다운을 클릭하거나, Datasmith 파일(.udatasmith)을 드래그 앤 드롭합니다.",
-    "파일 탐색기에서 3ds Max 또는 SketchUp에서 내보낸 Datasmith 파일을 선택하고 Open을 클릭합니다.",
-    "Import Options 대화 상자가 나타나면 씬 구조, 머티리얼, 지오메트리 옵션을 확인합니다.",
-    "하단의 Import 버튼을 클릭하여 씬 변환을 시작합니다.",
-    "Content Browser와 뷰포트에 생성된 에셋과 레벨(Level) 파일이 정상적으로 배치되었는지 확인합니다."
+    "Unreal Engine 프로젝트의 Content Browser에서 에셋을 가져올 폴더를 엽니다.",
+    "상단 툴바의 Quick Add(+) 버튼을 누르고 Import를 선택하거나, Datasmith 파일(.udatasmith)을 드래그 앤 드롭합니다.",
+    "파일 탐색기에서 3ds Max나 SketchUp에서 내보낸 Datasmith 파일을 선택하고 엽니다.",
+    "Import Options 대화 상자에서 씬 구조, 머티리얼, 지오메트리 옵션을 확인합니다.",
+    "하단의 Import 버튼을 눌러 씬 변환을 시작합니다.",
+    "Content Browser와 Viewport에 생성된 에셋과 레벨 파일이 제대로 들어왔는지 확인합니다."
   ],
   "params": [
     {
@@ -43,12 +43,12 @@
   ],
   "examples": [
     {
-      "title": "SketchUp 건축 인테리어 씬 가져오기",
+      "title": "SketchUp 건축 Interior 씬 가져오기",
       "steps": [
         "SketchUp에서 Datasmith Exporter를 이용해 .udatasmith 파일로 내보냅니다.",
         "Unreal Engine Content Browser에서 파일을 임포트합니다.",
         "Import 옵션에서 머티리얼과 라이트맵 생성 옵션을 켭니다.",
-        "생성된 레벨을 열고 뷰포트에서 가구와 벽체 배치를 확인합니다."
+        "생성된 레벨을 열고 Viewport에서 가구와 벽체 배치를 확인합니다."
       ]
     },
     {
@@ -57,14 +57,24 @@
         "3ds Max에서 Datasmith 형식으로 씬을 익스포트합니다.",
         "Unreal Engine으로 파일을 드래그하여 Import 창을 엽니다.",
         "Instance 옵션을 활성화하여 동일한 오브젝트의 메모리 사용량을 최적화합니다.",
-        "뷰포트에서 머티리얼 연결 상태를 확인하고 필요시 에디터에서 수정합니다."
+        "Viewport에서 머티리얼 연결 상태를 확인하고 필요시 에디터에서 수정합니다."
+      ]
+    },
+    {
+      "title": "대규모 CAD 데이터 일괄 가져오기",
+      "steps": [
+        "CAD 툴에서 Datasmith 포맷으로 데이터를 준비합니다.",
+        "Unreal Engine에서 파일을 임포트합니다.",
+        "지오메트리 옵션에서 병합 설정을 조정해 드로우 콜을 줄입니다.",
+        "임포트된 에셋의 라이트맵과 콜리전을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "단위(Unit) 설정 불일치로 오브젝트가 너무 작거나 크게 들어오는 경우 → Datasmith Import 옵션에서 Scale 값을 확인하고 미터/센티미터 단위를 맞춥니다.",
-    "머티리얼이 검은색으로 깨져서 보이는 경우 → 원본 툴에서 지원하지 않는 Shader를 사용했기 때문에 Unreal Engine에서 기본 Material을 다시 할당합니다.",
-    "오브젝트가 겹치거나 피벗 포인트가 잘못된 경우 → 원본 툴에서 피벗 위치와 좌표계(Axis)를 원점으로 정렬한 후 다시 익스포트합니다."
+    "단위 설정 불일치로 오브젝트가 너무 작거나 크게 들어오는 경우 → Datasmith Import 옵션에서 Scale 값을 확인하고 단위를 맞춘다.",
+    "머티리얼이 검은색으로 깨져서 보이는 경우 → 원본 툴에서 지원하지 않는 Shader를 사용했기 때문에 Unreal Engine에서 기본 머티리얼을 다시 할당한다.",
+    "오브젝트가 겹치거나 피벗 포인트가 잘못된 경우 → 원본 툴에서 피벗 위치와 좌표계를 원점으로 정렬한 후 다시 익스포트한다.",
+    "Import 후 씬 계층이 깨지는 경우 → Import Options에서 Scene 구조 옵션이 꺼져 있는지 확인하고 다시 가져온다."
   ],
   "related": [
     "Static Mesh",
@@ -94,5 +104,7 @@
     "Import",
     "Datasmith"
   ],
-  "at": "2026-11-08T00:31:14.862229+00:00"
+  "at": "2026-11-08T00:31:14.862229+00:00",
+  "improved_at": "2026-12-10T16:06:51.074821+00:00",
+  "improve_note": "summary 글자 수를 요건에 맞추고, steps 경로를 툴바 버튼 기준으로 다듬었으며, 예시 3개와 실수 4개로 구성을 보완함."
 }

@@ -5,18 +5,18 @@
   "group": "기본 조작",
   "name": "Node Editor",
   "title": "Node Editor",
-  "summary": "Maya의 Node Editor는 3D 오브젝트와 Shader, 머티리얼 간의 연결 관계를 시각적으로 확인하고 편집할 수 있는 강력한 노드 기반 작업 공간입니다.",
+  "summary": "Maya의 Node Editor는 3D 오브젝트와 Shader, 머티리얼 간의 연결 관계를 시각적으로 확인하고 편집할 수 있는 노드 기반 작업 공간입니다. 복잡한 텍스처 네트워크를 구성하거나 노드 간의 관계를 파악할 때 씁니다.",
   "when": [
-    "복잡한 네트워크 구조를 가진 머티리얼이나 텍스처를 직관적으로 조합할 때",
-    "여러 오브젝트 간의 제약 조건(Constraints)이나 히스토리 연결 관계를 파악하고 수정할 때",
-    "머티리얼 텍스처나 유틸리티 노드(예: Blend Colors, Remap Value)를 연결하여 커스텀 룩을 만들 때"
+    "복잡한 네트워크 구조를 가진 머티리얼이나 텍스처를 조합할 때",
+    "오브젝트 간의 제약 조건이나 히스토리 연결 관계를 파악하고 수정할 때",
+    "유틸리티 노드를 연결하여 커스텀 룩을 만들 때"
   ],
   "steps": [
-    "Maya 상단 메뉴 바에서 Windows → Node Editor 를 클릭하여 창을 엽니다.",
-    "작업 공간에 노드를 추가하려면 Outliner에서 오브젝트나 Shader를 선택한 뒤 Node Editor 툴바의 'Add Selected Nodes to Graph' 아이콘을 클릭합니다.",
-    "Tab 키를 누르고 검색창에 노드 이름(예: file, place2dTexture, blendColors)을 입력해 새로운 노드를 생성합니다.",
-    "출력 포트(파란색 점 등)를 드래그하여 다른 노드의 입력 포트에 연결합니다.",
-    "연결을 해제하려면 연결된 라인을 선택하고 Delete 키를 누르거나 Mouse 우클릭으로 끊습니다."
+    "메뉴 바에서 Windows → Node Editor를 클릭하여 창을 연다.",
+    "Outliner에서 오브젝트나 Shader를 선택한 뒤 Node Editor 툴바의 'Add Selected Nodes to Graph' 아이콘을 클릭한다.",
+    "Tab 키를 누르고 검색창에 노드 이름을 입력해 새로운 노드를 생성한다.",
+    "출력 포트를 드래그하여 다른 노드의 입력 포트에 연결한다.",
+    "연결된 라인을 선택하고 Delete 키를 눌러 연결을 해제한다."
   ],
   "params": [
     {
@@ -48,23 +48,33 @@
     {
       "title": "텍스처와 파일 노드 연결하기",
       "steps": [
-        "Node Editor에 Shader(예: AiStandardSurface) 노드를 띄웁니다.",
-        "Tab 키를 눌러 file 노드와 place2dTexture 노드를 생성합니다.",
-        "file 노드의 outColor 출력을 Shader의 baseColor 입력에 드래그하여 연결합니다."
+        "Node Editor에 AiStandardSurface Shader 노드를 띄운다.",
+        "Tab 키를 눌러 file 노드와 place2dTexture 노드를 생성한다.",
+        "file 노드의 outColor 출력을 Shader의 baseColor 입력에 연결한다."
       ]
     },
     {
-      "title": "두 텍스처를 마스크로 합성하기",
+      "title": "두 텍스처를 Mask로 합성하기",
       "steps": [
-        "두 개의 file 노드와 마스크로 사용할 세 번째 file 노드를 생성합니다.",
-        "Tab 키를 눌러 blendColors 노드를 생성합니다.",
-        "첫 번째 텍스처를 color1에, 두 번째 텍스처를 color2에, 마스크 텍스처를 blender 입력에 연결합니다."
+        "두 개의 file 노드와 마스크용 file 노드를 생성한다.",
+        "Tab 키를 눌러 blendColors 노드를 생성한다.",
+        "첫 번째 텍스처를 color1에, 두 번째 텍스처를 color2에, Mask를 blender 입력에 연결한다."
+      ]
+    },
+    {
+      "title": "범프 맵 연결하기",
+      "steps": [
+        "file 노드를 생성하여 흑백 텍스처를 불러온다.",
+        "Tab 키를 눌러 bump2d 노드를 생성한다.",
+        "file 노드의 outAlpha 출력을 bump2d 노드의 bumpValue에 연결한다.",
+        "bump2d 노드의 outNormal을 Shader의 normalCamera에 연결한다."
       ]
     }
   ],
   "mistakes": [
-    "노드가 보이지 않음 → Outliner에서 대상을 선택한 뒤 'Add Selected Nodes to Graph' 버튼을 누르지 않은 경우이므로 노드를 그래프에 추가합니다.",
-    "연결이 잘못되어 렌더링 에러 발생 → 데이터 타입(컬러와 플로트 등)이 다른 포트끼리 연결되었는지 확인하고 잘못된 라인을 삭제합니다."
+    "노드가 보이지 않음 → Outliner에서 대상을 선택한 뒤 Add Selected Nodes to Graph 버튼을 누른다.",
+    "연결 후 렌더링 에러 발생 → 컬러와 플로트 등 데이터 타입이 다른 포트끼리 연결되었는지 확인하고 잘못된 라인을 삭제한다.",
+    "탭 검색 시 노드가 안 나옴 → 올바른 내부 노드 이름을 입력했는지 확인하고 철자를 점검한다."
   ],
   "related": [
     "Hypershade",
@@ -98,5 +108,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 메뉴 경로와 노드 연결 방법을 명확하게 유지하며 작성합니다."
-  }
+  },
+  "improved_at": "2026-12-10T16:05:16.481046+00:00",
+  "improve_note": "메뉴 경로를 정비하고, 예시 3개를 갖추었으며, 검색 결과 요약문의 길이를 맞추고 어색한 번역투를 다듬음."
 }

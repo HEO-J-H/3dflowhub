@@ -5,19 +5,18 @@
   "group": "기본 조작",
   "name": "Preferences and units",
   "title": "설정·단위",
-  "summary": "Maya Preferences and Units 설정은 씬 전체의 길이 단위와 작업 환경을 정의하여, 다른 DCC 툴과의 에셋 공유 및 모델링 시 스케일 왜곡을 방지합니다.",
+  "summary": "Maya Preferences and Units 설정은 씬의 길이 단위와 작업 환경을 정의하여 다른 DCC 툴과의 에셋 공유 시 스케일 왜곡을 방지합니다.",
   "when": [
-    "새로운 프로젝트를 시작하여 올바른 길이 단위를 설정해야 할 때",
-    "Unreal Engine이나 Substance 3D 등 다른 프로그램으로 에셋을 내보낼 때",
-    "작업 환경의 UI 언어, Hotkey, 백업 주기 등을 사용자 맞춤형으로 변경할 때"
+    "새 프로젝트를 시작하여 올바른 길이 단위를 설정할 때",
+    "Unreal Engine이나 외부 프로그램으로 에셋을 내보낼 때",
+    "작업 환경의 길이, 시간, 수직 축 단위를 맞춤형으로 바꿀 때"
   ],
   "steps": [
-    "상단 메뉴에서 Windows → Settings/Preferences → Preferences 를 선택하여 Preferences 창을 엽니다.",
-    "좌측 카테고리 목록에서 Settings를 클릭하여 Working Units 섹션으로 이동합니다.",
-    "Linear 드롭다운 메뉴에서 프로젝트에 맞는 길이 단위(예: centimeter, meter, millimeter)를 선택합니다.",
-    "Time 드롭다운 메뉴에서 애니메이션 작업에 사용할 프레임 단위(예: film (24 fps), NTSC (30 fps))를 선택합니다.",
-    "우측 하단의 Save 버튼을 클릭하여 설정을 저장하고 창을 닫습니다.",
-    "뷰포트에서 정확한 크기의 모델링이 반영되었는지 확인합니다."
+    "상단 메뉴에서 Windows → Settings/Preferences → Preferences 항목을 선택하여 설정 창을 엽니다.",
+    "좌측 분류 목록에서 Settings 항목을 클릭하여 Working Units 설정 영역으로 이동합니다.",
+    "Linear 항목에서 프로젝트에 맞는 길이 단위를 고릅니다.",
+    "Time 항목에서 애니메이션 기준이 되는 초당 프레임 수를 설정합니다.",
+    "하단의 Save 버튼을 눌러 변경 사항을 저장합니다."
   ],
   "params": [
     {
@@ -43,25 +42,34 @@
   ],
   "examples": [
     {
-      "title": "Unreal Engine 연동을 위한 미터(Meter) 단위 설정",
+      "title": "Unreal Engine 호환을 위한 미터 단위 적용",
       "steps": [
         "Windows → Settings/Preferences → Preferences 창을 엽니다.",
-        "Settings 카테고리에서 Linear 단위를 meter로 변경합니다.",
-        "Save를 눌러 저장한 뒤, 뷰포트 Grid 간격이 실사 기준에 맞게 조정되었는지 확인합니다."
+        "Settings 항목의 Linear 단위를 meter로 지정합니다.",
+        "Save 버튼을 누르고 Viewport Grid 간격이 넓어졌는지 확인합니다."
       ]
     },
     {
-      "title": "애니메이션 작업을 위한 타임프레임(FPS) 변경",
+      "title": "초당 30프레임 애니메이션 기준 설정",
       "steps": [
-        "Preferences 창의 Settings 카테고리로 이동합니다.",
-        "Time 항목을 film (24 fps)에서 30 fps로 변경합니다.",
-        "Timeline의 프레임 눈금이 변경된 규격에 맞춰 표시되는지 확인합니다."
+        "Preferences 창에서 Settings 탭을 엽니다.",
+        "Time 항목을 NTSC (30 fps)로 바꿉니다.",
+        "Timeline의 프레임 눈금이 30프레임 기준으로 갱신되었는지 확인합니다."
+      ]
+    },
+    {
+      "title": "Z축 상향 게임 엔진 맞춤 설정",
+      "steps": [
+        "Preferences 창 내 Settings 탭으로 이동합니다.",
+        "Up Axis 항목을 Z Up으로 변경합니다.",
+        "새 씬을 열어 수직 축이 Z 방향으로 향하는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "단위를 확인하지 않고 모델링을 진행하여 타 툴로 내보냈을 때 크기가 너무 크거나 작아지는 현상 → 작업 초기 Settings에서 올바른 Linear 단위를 먼저 설정합니다.",
-    "Up Axis(축 방향)를 고려하지 않고 에셋을 제작해 게임 엔진에서 누워 보이는 현상 → 프로젝트 시작 전 대상 엔진에 맞는 Up Axis 설정을 확인합니다."
+    "단위를 확인하지 않고 모델링을 진행하여 타 툴로 내보냈을 때 크기가 달라지는 문제 → 프로젝트 시작 전 Settings에서 Linear 단위를 먼저 맞춘다.",
+    "게임 엔진의 수직 축과 Maya의 축이 달라 에셋이 누워 보이는 문제 → 제작 전 대상 엔진에 맞춰 Up Axis 설정을 확인한다.",
+    "실행 취소 횟수가 부족해 이전 작업으로 돌아가지 못하는 문제 → Preferences의 Undo Queue에서 메모리 할당량과 최대 횟수를 늘린다."
   ],
   "related": [
     "File New",
@@ -95,5 +103,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "Maya의 Preferences 경로와 주요 설정 항목(Linear, Time, Up Axis)이 정확하게 기술되어 있어 실무 가이드로 손색이 없습니다."
-  }
+  },
+  "improved_at": "2026-12-10T16:06:59.589705+00:00",
+  "improve_note": "메뉴 경로와 단계를 정돈하고, 예시 3개와 실수 3가지를 가이드 지침에 맞춰 보완함"
 }
