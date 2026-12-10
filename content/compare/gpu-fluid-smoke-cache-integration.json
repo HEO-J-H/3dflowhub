@@ -1,0 +1,70 @@
+{
+  "id": "gpu-fluid-smoke-cache-integration",
+  "title": "GPU 기반 유체 및 볼륨 연기 캐시 연동",
+  "task": "GPU-based fluid and volume smoke cache integration",
+  "summary": "대규모 불과 연기를 고성능 GPU 솔버로 시뮬레이션하고 OpenVDB 캐시로 내보내 DCC 간에 공유하는 작업입니다. 각 소프트웨어의 내장 솔버와 전용 외장 툴은 연산 속도와 파이프라인 연계 방식에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties 패널 > Physics 탭 > Fluid (Domain / Gas) 또는 Geometry Nodes",
+      "how": "Domain 설정을 Gas로 지정하고 GPU Compute를 켜서 시뮬레이션한 뒤 Cache 메뉴에서 OpenVDB 형식으로 저장합니다.",
+      "strength": "추가 비용 없이 블렌더 내부에서 빠른 파이프라인 구축 가능",
+      "limit": "초대규모 프로덕션에서는 전용 솔버에 비해 안정성이 낮음"
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴 세트 > Bifrost > Bifrost Graph Editor",
+      "how": "Bifrost Aero 또는 OpenVDB 노드를 생성하여 볼륨 시뮬레이션을 수행하고 캐시 메뉴에서 VDB 파일로 내보냅니다.",
+      "strength": "절차적 노드 그래프를 통한 유연한 볼륨 및 유체 조작",
+      "limit": "노드 기반 그래프 학습 곡선이 높음"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View > Tab 메뉴 > Pyro Solver (Sparse) 또는 Volume VOP",
+      "how": "Sparse Pyro 소스 및 솔버로 고성능 GPU 연산을 수행하고 ROP OpenVDB 캐시 노드로 볼륨을 출력합니다.",
+      "strength": "업계 최고 수준의 볼륨 시뮬레이션 성능과 세밀한 속성 제어",
+      "limit": "높은 진입 장벽과 가파른 학습 곡선"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser > Niagara 시스템 > Volumetric Smoke 템플릿",
+      "how": "Niagara 부스나 OpenVDBImporter 플러그인을 통해 캐시 시퀀스를 불러와 실시간으로 렌더링합니다.",
+      "strength": "실시간 뷰포트에서 즉각적인 볼륨 렌더링 및 게임 엔진 통합",
+      "limit": "시뮬레이션 자체를 엔진 내에서 정밀하게 연산하기는 어려움"
+    }
+  ],
+  "pick": [
+    {
+      "case": "영화 수준의 정밀한 대규모 화재와 연기 시뮬레이션",
+      "tool": "Houdini",
+      "why": "Sparse Pyro Solver와 OpenVDB 파이프라인이 가장 안정적이고 방대한 데이터를 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "빠른 프로토타이핑과 합리적인 비용의 3D 제작",
+      "tool": "Blender",
+      "why": "추가 플러그인 없이 내장된 GPU 가속 Fluid 솔버와 Geometry Nodes로 즉시 작업할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 실시간으로 대규모 볼륨 연기 재생",
+      "tool": "Unreal Engine",
+      "why": "Niagara 시스템과 VDB 임포트를 통해 고성능 실시간 렌더링을 구현할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 이동 시 OpenVDB 파일의 맵핑 채널 이름(density, temperature, velocity 등)을 일치시킵니다.",
+    "소프트웨어 간 단어 단위 및 공간 스케일(미터법 기준 1:1)을 통과시켜 볼륨의 크기 왜곡을 방지합니다.",
+    "Y-Up 축과 Z-Up 축의 차이를 확인하고 내보내기 설정에서 축 변환을 적용합니다.",
+    "프레임 패딩 규칙(예: name.0001.vdb)을 동일하게 유지하여 시퀀스 불러오기 오류를 막습니다."
+  ],
+  "apply": [
+    "Houdini에서 시뮬레이션한 고품질 폭발 VDB 캐시를 Unreal Engine의 Niagara로 불러와 실시간 시네마틱 제작",
+    "Blender에서 제작한 연기 볼륨을 OpenVDB로 내보내 3ds Max 및 V-Ray 환경에서 정밀 합성",
+    "Maya Bifrost로 생성한 구름 볼륨 캐시를 파이프라인 전반에 공유하여 배경 세팅 통일"
+  ],
+  "pitfalls": [
+    "{'mistake': 'OpenVDB 캐시를 불러왔으나 볼륨이 보이지 않거나 투명하게 나오는 경우', 'fix': '볼륨 셰이더의 Density Scale 값을 높이고 채널 이름이 올바르게 지정되었는지 확인합니다.'}",
+    "{'mistake': '시뮬레이션 캐시 용량이 지나치게 커서 디스크 공간이 부족해지는 경우', 'fix': 'Voxel Size를 조절하고 필요한 채널(density, velocity)만 선택하여 내보내기 용량을 최적화합니다.'}",
+    "{'mistake': '다른 DCC로 넘겼을 때 볼륨의 상하 방향이 뒤집히는 경우', 'fix': '내보내기 및 가져오기 옵션에서 Y-Up과 Z-Up 축 설정을 확인하고 일치시킵니다.'}"
+  ],
+  "at": "2026-12-10T10:53:45+00:00"
+}
