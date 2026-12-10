@@ -5,20 +5,19 @@
   "group": "블루프린트",
   "name": "Opening a door with Blueprint",
   "title": "블루프린트로 문 열기",
-  "summary": "Unreal Engine 블루프린트로 플레이어가 다가가면 문이 자동으로 열리고 닫히는 인터랙션 시스템을 만듭니다. C++ 코드 없이 시각적 노드 연결만으로 구현합니다.",
+  "summary": "Unreal Engine Blueprint(Blueprints)로 플레이어가 다가가면 자동으로 열리고 닫히는 자동문 인터랙션 시스템을 만드는 방법입니다. C++ 코드 없이 시각적 노드 연결만으로 구현할 때 씁니다.",
   "when": [
     "플레이어가 근처에 갔을 때 열리는 자동문을 만들 때",
-    "키를 눌러 열리는 인터랙티브 문을 구현할 때",
+    "키를 눌러 열리는 Interactive 문을 구현할 때",
     "트리거 볼륨(Trigger Volume)을 이용한 공간 진입 이벤트를 만들 때"
   ],
   "steps": [
     "Content Browser 빈 공간에서 우클릭 후 Blueprint Class를 선택하고 Actor를 부모 클래스로 지정합니다.",
-    "블루프린트 에디터를 열고 Components 패널에서 Add 버튼을 클릭해 Static Mesh 컴포넌트를 추가하고 문 모델을 할당합니다.",
-    "다시 Add 버튼을 클릭해 Box Collision(트리거 볼륨)을 추가하고 문 주변 영역을 감싸도록 크기를 조절합니다.",
-    "Event Graph 탭으로 이동하여 Box Collision을 선택한 상태로 우클릭 후 Add Event -> Collision -> Add OnComponentBeginOverlap을 추가합니다.",
-    "Timeline 노드를 추가하고 더블 클릭하여 열린 상태와 닫힌 상태의 애니메이션 커브를 작성합니다.",
-    "Timeline의 Update 출력을 Set Relative Rotation 노드에 연결하여 문의 회전값을 제어합니다.",
-    "Compile 버튼을 클릭하고 뷰포트에 블루프린트 액터를 배치한 뒤 Play로 테스트합니다."
+    "Blueprint 에디터를 열고 Components 패널에서 Add 버튼을 클릭해 Static Mesh 컴포넌트를 추가하고 문 모델을 할당합니다.",
+    "다시 Add 버튼을 클릭해 Box Collision 컴포넌트를 추가하고 문 주변 영역을 감싸도록 크기를 조절합니다.",
+    "Event Graph 탭으로 이동하여 Box Collision을 선택한 상태로 우클릭 후 Add Event → Collision → Add OnComponentBeginOverlap을 추가합니다.",
+    "Timeline 노드를 추가하고 더블 클릭하여 애니메이션 커브를 작성한 뒤, Update 출력을 Set Relative Rotation 노드에 연결합니다.",
+    "Compile 버튼을 클릭하고 Viewport에 Blueprint 액터를 배치한 뒤 Play로 테스트합니다."
   ],
   "params": [
     {
@@ -56,12 +55,19 @@
         "Overlap 이벤트 대신 Input E 키 노드를 활용하여 입력을 받습니다.",
         "FlipFlop 노드를 연결해 누를 때마다 문이 열리고 닫히도록 전환합니다."
       ]
+    },
+    {
+      "title": "사운드가 재생되는 문",
+      "steps": [
+        "Timeline의 Play와 Reverse 핀에 맞춰 Play Sound at Location 노드를 추가합니다.",
+        "문이 열리고 닫히는 시점에 맞춰 닫힘음과 열림음을 각각 할당합니다."
+      ]
     }
   ],
   "mistakes": [
     "콜리전 크기가 너무 작아 오버랩 이벤트가 발생하지 않음 → Box Collision의 크기를 충분히 키우고 플레이어의 Collision Preset을 확인합니다.",
     "문이 회전축 중심이 아니라 이상하게 열림 → Static Mesh의 피벗 포인트(Pivot) 위치가 문의 경첩 부근에 있는지 확인합니다.",
-    "문이 한 번 열린 뒤 다시 안 닫힘 → Timeline의 Play와 Reverse핀이 Overlap Begin과 End에 올바르게 연결되었는지 확인합니다."
+    "문이 한 번 열린 뒤 다시 안 닫힘 → Timeline의 Play와 Reverse 핀이 Overlap Begin과 End에 올바르게 연결되었는지 확인합니다."
   ],
   "related": [
     "Blueprint Class",
@@ -85,5 +91,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-07T00:47:39.132430+00:00"
+  "at": "2026-11-07T00:47:39.132430+00:00",
+  "improved_at": "2026-12-10T01:41:42.408183+00:00",
+  "improve_note": "요약문을 검색 최적화 기준에 맞게 보완하고, 단계를 표준 용어와 경로로 정리했으며, 실용 예시 3가지를 구성함."
 }

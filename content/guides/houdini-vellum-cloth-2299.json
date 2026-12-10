@@ -5,18 +5,18 @@
   "group": "시뮬레이션",
   "name": "Vellum cloth",
   "title": "Vellum Cloth — 천",
-  "summary": "Houdini Vellum cloth는 물리 기반의 빠르고 강력한 연산으로 천, 종이, 연질의 오브젝트가 구겨지고 찢어지는 움직임을 시뮬레이션하는 노드 기반 시스템입니다.",
+  "summary": "Houdini Vellum Cloth는 물리 기반 연산으로 천과 연질 오브젝트가 구겨지고 찢어지는 움직임을 시뮬레이션하는 기능입니다. 바람에 휘날리는 깃발이나 의상을 만들 때 씁니다.",
   "when": [
     "바람에 휘날리는 깃발이나 커튼을 만들 때",
     "캐릭터의 복잡한 의상과 드레이프를 시뮬레이션할 때",
     "천이 찢어지거나 압력에 의해 부풀어 오르는 효과를 낼 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누르고 Vellum Cloth 노드를 생성하거나, 대상 메쉬를 선택한 후 상단 shelf에서 Cloth를 클릭합니다.",
-    "Vellum Cloth 노드의 Geometry 입력단자에 메쉬 오브젝트를 연결합니다.",
-    "Vellum I/O 또는 Vellum Solver 노드를 생성하여 Cloth 노드의 출력을 연결하고 물리 연산을 활성화합니다.",
+    "네트워크 뷰에서 Tab 키를 누르고 Vellum Cloth 노드를 생성합니다.",
+    "Vellum Cloth 노드의 입력 단자에 시뮬레이션할 메쉬 오브젝트를 연결합니다.",
+    "Vellum Solver 노드를 생성하여 Cloth 노드의 출력을 연결하고 물리 연산을 설정합니다.",
     "파라미터 창에서 Substeps와 Mass 값을 조절하여 시뮬레이션의 안정성과 무게감을 맞춥니다.",
-    "뷰포트에서 Play 버튼을 눌러 시뮬레이션 결과물을 확인합니다."
+    "Viewport에서 재생 버튼을 눌러 시뮬레이션 결과물을 확인합니다."
   ],
   "params": [
     {
@@ -44,8 +44,8 @@
     {
       "title": "바람에 휘날리는 깃발",
       "steps": [
-        "Grid 노드를 생성하고 충분한 세그먼트를 주어 촘촘하게 만듭니다.",
-        "Vellum Cloth 노드를 연결하고 깃발의 한쪽 변을 Pin(Group)으로 고정합니다.",
+        "Grid 노드를 생성하고 세그먼트를 높여 촘촘한 메쉬를 만듭니다.",
+        "Vellum Cloth 노드를 연결하고 깃발의 한쪽 변을 고정합니다.",
         "Vellum Wind 노드를 추가하여 바람의 세기와 방향을 설정합니다."
       ]
     },
@@ -54,13 +54,22 @@
       "steps": [
         "Box 노드를 생성하고 Vellum Cloth 노드에 연결합니다.",
         "파라미터에서 Pressure 값을 높여 내부 압력을 가합니다.",
-        "Vellum Solver를 통해 쿠션이 팽창하며 생기는 자연스러운 주름을 만듭니다."
+        "Vellum Solver를 통해 쿠션이 팽창하며 생기는 주름을 만듭니다."
+      ]
+    },
+    {
+      "title": "천 조각을 이어 붙인 의상",
+      "steps": [
+        "두 개의 메쉬 오브젝트를 준비하고 각각 Vellum Cloth 노드에 연결합니다.",
+        "Stitch 파라미터를 활용해 맞닿는 경계면을 고정합니다.",
+        "Solver를 실행하여 천이 자연스럽게 이어진 상태로 떨어지게 합니다."
       ]
     }
   ],
   "mistakes": [
-    "메쉬의 폴리곤이 너무 적을 때 → 세그먼트(Divisions)를 늘려 촘촘하게 만듭니다.",
-    "시뮬레이션이 튀거나 깨질 때 → Vellum Solver의 Substeps 값을 높여 연산 정밀도를 올립니다."
+    "메쉬의 폴리곤이 너무 적을 때 → 세그먼트를 늘려 촘촘하게 만든다.",
+    "시뮬레이션이 튀거나 깨질 때 → Vellum Solver의 Substeps 값을 높여 연산 정밀도를 올린다.",
+    "천이 서로 뚫고 들어갈 때 → Thickness 값을 조절해 두께감을 준다."
   ],
   "related": [
     "Vellum Solver",
@@ -98,5 +107,7 @@
       ],
       "skipped": true
     }
-  ]
+  ],
+  "improved_at": "2026-12-10T01:41:50.353652+00:00",
+  "improve_note": "summary 글자수를 90~150자 사이로 조정하고, steps를 5단계로 정돈했으며, examples를 3개로 늘리고 mistakes에 세 번째 항목을 추가함."
 }
