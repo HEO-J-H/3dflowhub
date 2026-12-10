@@ -4,22 +4,26 @@
   "tool": "Blender",
   "error": "Error: Cannot apply modifier for object with unapplied scale",
   "title": "Error: Cannot apply modifier for object with unapplied scale - Blender Modifier 적용 오류 해",
-  "summary": "Blender에서 스케일 값이 1.0이 아닌 상태로 오브젝트에 Modifier를 적용하려고 할 때 발생하는 오류입니다. 왜곡된 크기 값으로 인해 Modifier 연산이 정상적으로 처리되지 않아 차단됩니다.",
+  "summary": "Blender에서 스케일이 1.0이 아닌 오브젝트에 Modifier를 적용할 때 발생하는 오류입니다. 오브젝트 크기 변환 값이 초기화되지 않아 연산이 차단되며, Ctrl + A Hotkey로 스케일을 적용해 해결합니다.",
   "causes": [
-    "Object Mode에서 크기(Scale)를 키우거나 줄인 후 Apply 작업을 거치지 않음",
-    "다른 툴에서 가져온 모델의 스케일 데이터가 1.0으로 초기화되지 않음"
+    "Object Mode에서 크기를 키우거나 줄인 뒤 스케일 값을 적용하지 않음 — Sidebar의 Transform 탭에서 Scale 값이 1.0이 아닌지 확인합니다.",
+    "다른 3D 툴에서 가져온 모델의 스케일 데이터가 1.0으로 초기화되지 않음 — Viewport에서 오브젝트의 두께나 비율이 비정상적으로 왜곡되는지 확인합니다.",
+    "외부 파일 Import 과정에서 기본 변환 값이 그대로 유지됨 — Object 속성 창에서 Scale 수치가 1.0 외의 다른 숫자로 고정되어 있는지 확인합니다."
   ],
   "steps": [
     "오브젝트를 선택하고 Tab 키를 눌러 Object Mode로 전환합니다.",
-    "키보드에서 Ctrl + A를 누릅니다.",
-    "팝업 메뉴에서 All Transforms 또는 Scale을 선택합니다."
+    "키보드에서 Ctrl + A를 눌러 Apply 메뉴를 엽니다.",
+    "팝업 메뉴에서 All Transforms 또는 Scale을 선택합니다.",
+    "Sidebar(N 키)의 Transform 탭에서 Scale의 X, Y, Z 값이 모두 1.0으로 바뀌었는지 확인합니다.",
+    "Properties 패널의 Modifier 탭에서 Apply 버튼을 눌러 오류 메시지가 사라지는지 확인합니다."
   ],
   "check": [
-    "Sidebar(N 키)의 Transform 탭에서 Scale의 X, Y, Z 값이 모두 1.0으로 바뀌었는지 확인합니다.",
-    "Modifier 패널에서 Apply 버튼을 다시 눌러 오류 메시지가 사라지고 정상 적용되는지 확인합니다."
+    "Sidebar(N 키)의 Transform 탭에서 Scale X, Y, Z 값이 모두 1.0.000으로 고정되었는지 확인합니다.",
+    "Modifier 패널에서 Apply를 다시 눌러오류 없이 정상 적용되는지 확인합니다."
   ],
   "prevent": [
-    "오브젝트 크기를 변경한 직후에는 습관적으로 Ctrl + A Hotkey로 스케일을 적용합니다."
+    "오브젝트 크기를 변경한 직후에는 습관적으로 Ctrl + A Hotkey로 스케일을 적용합니다.",
+    "외부 모델링 파일을 불러온 직후 Transform 값을 먼저 확인합니다."
   ],
   "keywords": [
     "Blender unapplied scale 오류",
@@ -43,5 +47,20 @@
       "author": "Machy"
     }
   ],
-  "visuals_at": "2026-12-10T01:01:13+00:00"
+  "visuals_at": "2026-12-10T01:01:13+00:00",
+  "improved_at": "2026-12-10T02:41:39+00:00",
+  "variants": [
+    "Mirror Modifier가 반대 방향으로 작동해요 — 오브젝트의 Origin 위치가 잘못된 경우이며, Object 메뉴에서 Set Origin을 실행합니다.",
+    "Bevel Modifier가 한쪽만 늘어나요 — 스케일이 적용되지 않은 상태일 수 있으므로 Ctrl + A로 Scale을 적용합니다."
+  ],
+  "faq": [
+    {
+      "q": "Ctrl + A를 눌렀는데 메뉴가 안 나와요",
+      "a": "Edit Mode가 아닌 Object Mode에서 Hotkey를 눌렀는지 확인합니다."
+    },
+    {
+      "q": "Scale을 적용했는데 오브젝트 크기가 변해요",
+      "a": "스케일 값만 초기화되므로 Visual 크기는 유지되며, 내부 데이터 수치만 1.0으로 정렬됩니다."
+    }
+  ]
 }
