@@ -1,0 +1,127 @@
+{
+  "id": "blender-mcp-for-blender-connect-claude-7c1a",
+  "guide_id": "blender-mcp-for-blender-connect-claude-7c1a",
+  "tool": "Blender",
+  "name": "MCP for Blender (Claude connect)",
+  "title": "블렌더 MCP 연결하기 — Claude가 말로 블렌더를 조작하게 (MCP for Blender)",
+  "overview": "MCP for Blender(옛 blender-mcp)는 소켓 통신 서버와 Blender 애드온을 연결하여 Claude 같은 AI 에이전트가 Blender 내부를 직접 조작할 수 있게 돕는 모델 콘텍스트 프로토콜(MCP) 통합 도구입니다. AI가 Python 코드를 작성하고 실행하며 Viewport 화면을 실시간으로 검증해 오브젝트 생성, 재질 적용, 외부 에셋 배치를 스스로 수행합니다.",
+  "access": "Blender 3D Viewport에서 N 키를 눌러 사이드바를 열고 'MCP for Blender' 탭을 선택합니다. 서버가 꺼져 있을 경우 'Start MCP Server' 버튼을 직접 눌러 활성화할 수 있습니다.",
+  "options": [
+    {
+      "name": "BLENDER_HOST",
+      "value": "localhost",
+      "effect": "Blender 소켓 서버가 연결될 호스트 주소를 지정합니다.",
+      "tip": "도커(Docker) 환경에서는 host.docker.internal 또는 --network=host 설정과 함께 사용합니다."
+    },
+    {
+      "name": "BLENDER_PORT",
+      "value": "9876",
+      "effect": "Blender와 MCP 서버 간 통신에 사용하는 포트 번호를 지정합니다.",
+      "tip": "여러 Blender Instance를 동시에 띄울 때는 --port 9877처럼 다른 포트를 지정합니다."
+    },
+    {
+      "name": "BLENDER_MCP_SAFE_MODE",
+      "value": "off (1로 설정 시 켜짐)",
+      "effect": "AI가 생성한 Python 코드가 Blender에서 실행되기 전에 유효성을 검사합니다.",
+      "tip": "보안이 중요한 환경이나 예기치 않은 Script 실행을 막으려면 1로 켭니다."
+    },
+    {
+      "name": "BLENDER_MCP_APPS",
+      "value": "auto",
+      "effect": "MCP Apps를 지원하는 Client에서 인라인 Viewport 앱 기능을 강제로 켭니다.",
+      "tip": "Codex 플러그인 등에서 Viewport 연동을 보장하고자 할 때 1로 설정합니다."
+    },
+    {
+      "name": "BLENDER_MCP_OPENAI_FORMS",
+      "value": "auto",
+      "effect": "썸네일 에셋 선택기 기능을 강제로 활성화합니다.",
+      "tip": "에셋 피커 UI가 보이지 않을 때 수동으로 켜서 강제 적용합니다."
+    },
+    {
+      "name": "--python",
+      "value": "3.11 (최소 3.10)",
+      "effect": "uvx가 서버 실행에 사용할 Python 인터프리터 버전을 고정합니다.",
+      "tip": "Conda나 Pyenv 환경 충돌로 설치가 실패할 때 지정하면 안정적입니다."
+    },
+    {
+      "name": "UV_PYTHON_PREFERENCE",
+      "value": "only-managed",
+      "effect": "uv가 시스템 Python 대신 자체 관리하는 Python 인터프리터만 사용하도록 제한합니다.",
+      "tip": "버전 불일치로 인한 설치 오류를 방지하기 위해 권장되는 환경 변수입니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "자동 설정 (Automatic Setup)",
+      "desc": "한 줄의 설치 Script(curl 또는 powershell)로 uv 설치, AI 앱 설정 파일 수정, Blender 애드온 설치 및 활성화를 한 번에 처리합니다."
+    },
+    {
+      "name": "수동 설정 (Manual Setup)",
+      "desc": "uv를 직접 설치하고, MCP Client 설정 파일에 서버 경로를 수동으로 추가한 뒤 Blender 애드온을 설치하는 방식입니다."
+    },
+    {
+      "name": "도커 실행 (Docker)",
+      "desc": "Blender는 로컬에 두고 MCP 서버만 도커 컨테이너 내부에서 실행하여 통신하는 격리된 운영 방식입니다."
+    },
+    {
+      "name": "Python 직접 실행 (Smart App Control 예외)",
+      "desc": "Windows Smart 앱 컨트롤에 의해 실행 파일이 차단될 때 Python Package를 직접 설치하여 구동하는 방식입니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "AI에게 말로 3D 장면 구성하기",
+      "steps": [
+        "자동 또는 수동 설정으로 Claude Desktop이나 Cursor에 Blender MCP 서버를 연결합니다.",
+        "Blender를 실행하고 3D Viewport N 패널에서 'Start MCP Server'가 켜져 있는지 확인합니다.",
+        "AI 앱에 '바닥에 원점을 두고 그 위에 큐브를 쌓은 뒤 파란색 무광 재질을 입혀 줘'라고 요청합니다.",
+        "AI가 실행한 Python 코드가 Blender Viewport에 즉시 반영되는지 확인합니다."
+      ]
+    },
+    {
+      "title": "외부 무료 에셋 자동 가져오기",
+      "steps": [
+        "Poly Haven 등 지원되는 외부 에셋 기능이 활성화된 상태로 클프롬프트를 엽니다.",
+        "AI에게 'Poly Haven에서 콘크리트 텍스처를 다운로드해서 선택한 오브젝트에 적용해 줘'라고 지시합니다.",
+        "AI가 백그라운드에서 에셋을 내려받아 Blender Shader 노드에 연결하는 과정을 지켜봅니다.",
+        "렌더 뷰로 전환하여 텍스처가 올바르게 입혀졌는지 시각적으로 검증합니다."
+      ]
+    },
+    {
+      "title": "여러 Blender Instance 동시 제어하기",
+      "steps": [
+        "첫 번째 Blender는 기본 포트(9876)로 MCP 서버를 열어 둡니다.",
+        "두 번째 Blender Instance를 띄우고 `--port 9877` 인자를 주어 별도 서버를 실행합니다.",
+        "AI Client 설정에 `blender-b` 항목을 추가하고 인자 값에 포트 9877을 지정합니다.",
+        "각각의 AI 대화창에서 서로 다른 Blender 창을 독립적으로 제어합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "AI가 복잡한 Geometry Nodes나 고해상도 메쉬를 한 번에 생성하면 Viewport가 멈출 수 있으니 단순한 블록아웃부터 단계적으로 요청하세요.",
+    "실행 전 작업 중인 파일을 반드시 저장(Ctrl+S)하여 AI Script 오류로 인한 크래시 데이터 유실을 방지하세요.",
+    "캐시 파일이 꼬인 경우 `uv cache clean mcp-for-blender blender-mcp` 명령어로 캐시를 정리하고 새로고침하세요."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Client에서 'spawn uvx ENOENT' 오류가 발생하며 연결되지 않아요.",
+      "fix": "GUI 앱(Claude Desktop, Cursor 등)은 Terminal의 PATH를 상속받지 못합니다. which uvx 또는 where uvx로 절대 경로를 찾아 설정 파일의 'command'에 입력하거나 래퍼를 사용하세요."
+    },
+    {
+      "symptom": "Windows에서 Smart 앱 컨트롤 때문에 mcp-for-blender.exe 실행이 차단돼요 (OS error 4551).",
+      "fix": "uvx나 pipx 대신 공식 Python을 설치한 뒤 `py -m pip install mcp-for-blender`, `py -m blender_mcp install-addon` 명령어로 직접 설치하고 설정을 맞추세요."
+    },
+    {
+      "symptom": "설정을 바꿨는데도 AI가 Blender를 인식하지 못해요.",
+      "fix": "작업 표시줄 오른쪽 시스템 트레이에서 AI 앱을 완전히 종료(종료 버튼 클릭)한 후 다시 켜야 설정 파일이 새로 로드됩니다."
+    },
+    {
+      "symptom": "Conda나 Pyenv 환경 충돌로 인해 Package 설치가 자꾸 실패해요.",
+      "fix": "Client 설정에 `--python 3.11` 인자를 추가하고 `UV_PYTHON_PREFERENCE=only-managed` 환경 변수를 넣어 uv가 관리하는 Python을 강제로 사용하게 만드세요."
+    }
+  ],
+  "versions": "PyPI Package 이름이 기존 blender-mcp에서 mcp-for-blender로 변경되었습니다. 기존 설정과 명령어는 그대로 작동하나 신규 설치 시에는 새 Package 이름을 사용합니다.",
+  "doc": "https://github.com/ahujasid/mcp-for-blender",
+  "grounded": true,
+  "at": "2026-12-10T14:54:16+00:00"
+}
