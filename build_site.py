@@ -2882,9 +2882,10 @@ def build() -> dict:
                      for p in pool[:24])
     mosaic_pool = json.dumps([p["media"]["image"] for p in pool], ensure_ascii=False)
     # 홈 v2 — 위에서 아래로 '브리핑 → 실무 인덱스 → 레이더 → 그림' 순으로 밀도가 높아짐 (거대 히어로·이모지·3열 카드 반복 없음)
-    feat_main = next((p for p in posts[:40] if (p.get("media") or {}).get("image") and p.get("summary")), None)
-    side = [p for p in (popular([p for p in posts if iso_week(p) == weeks[0]], 6, days=10) if weeks else posts[:6])
-            if not feat_main or p["id"] != feat_main["id"]][:5]
+    shown = {p["id"] for p in posts[:5]}  # '지금 3D 소식'에 이미 나온 글은 반복하지 않음
+    feat_main = next((p for p in posts[5:40] if (p.get("media") or {}).get("image") and p.get("summary")), None)
+    side = [p for p in (popular([p for p in posts if iso_week(p) == weeks[0]], 12, days=10) if weeks else posts[5:11])
+            if p["id"] not in shown and (not feat_main or p["id"] != feat_main["id"])][:5]
     feat_html = ""
     if feat_main:
         feat_html = (
