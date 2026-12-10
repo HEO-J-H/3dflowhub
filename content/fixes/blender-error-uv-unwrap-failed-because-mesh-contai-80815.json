@@ -1,0 +1,38 @@
+{
+  "id": "blender-error-uv-unwrap-failed-because-mesh-contai-80815",
+  "kind": "fix",
+  "tool": "Blender",
+  "error": "Error: UV unwrap failed because mesh contains non-manifold geometry",
+  "title": "Error: UV unwrap failed because mesh contains non-manifold geometry - Blender UV 펴기 ",
+  "summary": "Blender에서 UV 언랩을 실행할 때 메쉬에 비정상적인 구조(Non-manifold geometry)가 포함되어 있어 전개 연산을 진행할 수 없을 때 발생하는 오류입니다.",
+  "causes": [
+    "세 개 이상의 면이 하나의 모서리를 공유하는 비정상적인 구조가 존재할 때",
+    "면이 없는 고립된 모서리나 Vertex가 포함되어 있을 때",
+    "법선(Normal) 방향이 뒤집힌 면이 섞여 있을 때"
+  ],
+  "steps": [
+    "Blender에서 에러가 발생한 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+    "메뉴 바에서 Select → Select All by Trait → Non Manifold 순서로 클릭해 문제가 되는 요소를 선택합니다.",
+    "Mesh → Cleanup → Merge by Distance를 실행해 겹쳐 있는 미세한 Vertex를 정리합니다.",
+    "Mesh → Normals → Recalculate Outside를 실행해 법선 방향을 통일합니다.",
+    "문제가 해결되었는지 확인하고 다시 UV Unwrap을 실행합니다."
+  ],
+  "check": [
+    "Edit Mode에서 Non Manifold 선택 메뉴를 다시 실행했을 때 추가로 선택되는 버텍스나 모서리가 없어야 합니다.",
+    "Unwrap을 다시 시도했을 때 에러 메시지 없이 UV가 정상적으로 펼쳐져야 합니다."
+  ],
+  "prevent": [
+    "모델링 작업 중간에 Mesh → Clean Up 기능을 주기적으로 실행합니다.",
+    "불필요한 내부 면이나 겹친 Vertex가 생성되지 않도록 수시로 확인합니다."
+  ],
+  "keywords": [
+    "Blender UV unwrap 실패",
+    "Non-manifold geometry 오류",
+    "Blender UV 안 펴짐",
+    "메쉬 정리하기",
+    "비정상적 메쉬 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-10T06:52:19+00:00"
+}

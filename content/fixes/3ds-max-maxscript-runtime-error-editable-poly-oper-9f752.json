@@ -1,0 +1,38 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-editable-poly-oper-9f752",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Editable_Poly operation failed because edge selection is empty",
+  "title": "MAXScript: Runtime error: Editable_Poly operation failed because edge selection ",
+  "summary": "MAXScript: Runtime error: Editable_Poly operation failed because edge selection is empty 오류는 3ds Max에서 Script가 엣지(Edge) 선택을 요구하는 명령을 실행했으나 현재 선택된 엣지가 없을 때 발생합니다.",
+  "causes": [
+    "Script 실행 전 Viewport에서 대상 오브젝트의 엣지를 미리 선택하지 않음",
+    "이전 연산에서 잘못된 서브오브젝트 선택 해제(Clear Selection)가 발생함",
+    "에디터블 폴리(Editable Poly) 상태가 아니거나 다른 서브오브젝트(Vertex, Polygon 등) 레벨에 있음"
+  ],
+  "steps": [
+    "오브젝트를 선택하고 Modify 패널에서 Edit Poly 또는 Editable Poly Modifier를 켭니다.",
+    "키보드 2번을 눌러 Edge 서브오브젝트 레벨로 전환합니다.",
+    "Script가 작동할 대상 엣지를 Viewport에서 직접 Mouse로 선택합니다.",
+    "MAXScript Listener (F11) 또는 에디터에서 Script를 다시 실행합니다.",
+    "Script 코드 내에 엣지 선택 여부를 검사하는 조건문(if (polyOp.getNumEdgesSel obj > 0) 등)을 추가하여 예외 처리를 보완합니다."
+  ],
+  "check": [
+    "Viewport에서 대상 엣지가 빨간색으로 선택된 상태인지 확인합니다.",
+    "Script를 재실행했을 때 더 이상 Runtime 오류가 발생하지 않고 연산이 완료되는지 확인합니다."
+  ],
+  "prevent": [
+    "Script 실행 전에 항상 필요한 서브오브젝트가 올바르게 선택되었는지 확인하는 습관을 들입니다.",
+    "자동화 Script를 작성할 때 선택 항목이 비어 있는지 확인하는 에러 핸들링 코드를 포함합니다."
+  ],
+  "keywords": [
+    "MAXScript 오류",
+    "edge selection is empty",
+    "Editable_Poly operation failed",
+    "3ds Max MacroScript 에러",
+    "엣지 선택 오류 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-10T06:52:21+00:00"
+}
