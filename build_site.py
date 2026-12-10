@@ -1068,6 +1068,8 @@ SITE_MENU = [
              ("weekly/", "🗓️", "주간 요약", "한 주의 핵심만"),
              ("showcase/", "🎨", "이번 주 작품", "눈여겨볼 작업물"),
              ("feed.xml", "📡", "RSS 구독", "새 글을 받아보기")]),
+    ("커뮤니티", [(KAKAO_URL, "💬", "AI 3D 오픈채팅", "카톡에서 바로 묻고 답해요"),
+                (CAFE_URL, "☕", "네이버 카페", "3ds Max 클럽 — 2004년부터 3D 실무자 모임")]),
 ]
 
 
@@ -1132,7 +1134,8 @@ def site_menu() -> list:
 def site_nav(root: str) -> str:
     """상단 메뉴: 묶음 4개 + 펼침 메뉴(데스크톱) / '메뉴' 시트(모바일). 같은 데이터로 둘 다 — 항목이 늘어도 잘리지 않음."""
     def items(links):
-        return "".join(f'<a href="{root}{u}" data-sec="{u.split("/")[0]}"><span class="mi" aria-hidden="true">{ic}</span>'
+        return "".join(f'<a href="{u if u.startswith("http") else root + u}"'
+                       + (' target="_blank" rel="noopener"' if u.startswith("http") else f' data-sec="{u.split("/")[0]}"') + f'><span class="mi" aria-hidden="true">{ic}</span>'
                        f'<span><b>{e(t)}</b><small>{e(d)}</small></span></a>' for u, ic, t, d in links)
     desk = "".join(f'<details class="dd"><summary data-secs="{" ".join(u.split("/")[0] for u, *_ in links)}">{e(name)}'
                    f'</summary><div class="ddm" role="menu">{items(links)}</div></details>' for name, links in site_menu())

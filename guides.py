@@ -367,6 +367,9 @@ def make_guide(tool: str, group: str, name: str, title_ko: str, url: str | None)
     }
 
 
+AI_BRIDGE = "AI 결과물 다듬기"  # AI 3D → DCC 를 잇는 가이드 묶음
+
+
 def extra_topics() -> list[tuple]:
     """AI 관리자가 제안·수락된 주제 (strategy.json guide_topics)."""
     return [tuple(t) for t in core.load_strategy().get("guide_topics", []) if isinstance(t, list) and len(t) == 5]
@@ -390,6 +393,7 @@ def pending() -> list[tuple]:
         for q in by_tool.values():
             if q:
                 out.append(q.pop(0))
+    out.sort(key=lambda t: t[1] != AI_BRIDGE)  # AI 3D 중심 운영(2026-12-10): AI 결과물 다듬기 주제를 먼저
     return out
 
 
