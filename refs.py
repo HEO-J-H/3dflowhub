@@ -328,7 +328,8 @@ def improve_fixes(max_n: int = 8, min_len: int = 1400) -> list[str]:
         new = dict(x, improved_at=_now(), improve_tries=int(x.get("improve_tries") or (1 if x.get("improved_at") else 0)) + 1)
         parts = {"causes": lst("causes", 3), "steps": lst("steps", 4), "check": lst("check", 2), "prevent": lst("prevent", 2),
                  "variants": lst("variants", 2)}
-        if parts["causes"] and parts["steps"]:  # 핵심 두 칸이 제대로 와야 저장
+        mixed = bool(re.search(r"[\u4e00-\u9fff]", json.dumps(out, ensure_ascii=False)))  # 중국어가 섞여 나오면 버림 (2026-12-10 점검에서 3건)
+        if parts["causes"] and parts["steps"] and not mixed:  # 핵심 두 칸이 제대로 와야 저장
             new.update({k: v for k, v in parts.items() if v})
             if 60 <= len(str(out.get("summary", ""))) <= 200:
                 new["summary"] = fx(str(out["summary"]))
