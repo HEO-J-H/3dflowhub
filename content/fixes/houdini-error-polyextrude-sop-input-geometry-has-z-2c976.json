@@ -4,20 +4,21 @@
   "tool": "Houdini",
   "error": "Error: PolyExtrude sop: Input geometry has zero areas or invalid normals",
   "title": "Error: PolyExtrude sop: Input geometry has zero areas or invalid normals - Houdini 폴",
-  "summary": "Houdini에서 PolyExtrude SOP 노드를 사용할 때 입력된 면의 넓이가 0이거나 법선(Normal) 데이터가 유효하지 않아 압출 방향을 계산할 수 없을 때 발생하는 오류입니다.",
+  "summary": "Houdini에서 PolyExtrude SOP 노드 실행 시 면적이 0이거나 법선 데이터가 없어 발생하는 오류입니다. Normal 노드로 법선을 생성하거나 Clean 노드로 Topology를 정리해 해결합니다.",
   "causes": [
-    "입력된 지오메트리의 모든 Primitive 면적이 0이거나 일직선으로 찌그러져 있는 경우",
-    "Point나 Normal 속성이 누락되어 면의 방향을 판별할 수 없는 경우",
-    "이전 노드에서 스케일이 0으로 완전히 압축된 경우"
+    "입력된 지오메트리의 모든 Primitive 면적이 0이거나 일직선으로 찌그러져 있는 경우 — 뷰포트나 Geometry Spreadsheet에서 면적이 0인지 확인합니다.",
+    "Point나 Normal 속성이 누락되어 면의 방향을 판별할 수 없는 경우 — Geometry Spreadsheet의 Primitive 탭에서 N 속성이 비어 있는지 확인합니다.",
+    "이전 노드에서 스케일이 0으로 완전히 압축된 경우 — Transform 노드의 Scale 값이 0으로 설정되었는지 확인합니다."
   ],
   "steps": [
     "네트워크 뷰에서 PolyExtrude 노드 앞단에 Normal 노드를 추가합니다.",
     "Normal 노드의 파라미터 창에서 Create Normals를 활성화하여 법선 데이터를 생성합니다.",
     "Fuse 노드를 추가하여 겹쳐 있는 중복 점들을 병합하고 면적을 복구합니다.",
-    "Divide 노드나 Clean 노드를 사용하여 유효하지 않은 폴리곤 Topology를 정리합니다."
+    "Clean 노드를 추가하여 유효하지 않은 폴리곤 Topology를 정리합니다.",
+    "PolyExtrude 노드를 선택하고 상태가 초록색으로 바뀌는지 확인합니다."
   ],
   "check": [
-    "Viewport에서 지오메트리에 올바른 노멀 방향(초록색 또는 파란색 선)이 표시되는지 확인합니다.",
+    "Viewport에서 지오메트리에 올바른 노멀 방향(파란색 선)이 표시되는지 확인합니다.",
     "PolyExtrude 노드의 상태가 초록색으로 바뀌고 정상적으로 압출되는지 확인합니다."
   ],
   "prevent": [
@@ -46,5 +47,20 @@
       "author": "Ke Wang"
     }
   ],
-  "visuals_at": "2026-12-10T04:01:40+00:00"
+  "visuals_at": "2026-12-10T04:01:40+00:00",
+  "improved_at": "2026-12-10T05:42:30+00:00",
+  "variants": [
+    "PolyExtrude 노드에서 면이 뒤집혀서 압출되는 경우 — Normal 노드의 Reverse Normals를 켭니다.",
+    "일부 면만 압출되지 않고 찌그러지는 경우 — Fuse 노드를 추가해 겹친 점을 정리합니다."
+  ],
+  "faq": [
+    {
+      "q": "Normal 노드를 추가해도 오류가 계속 발생합니다.",
+      "a": "면적 자체가 0인 찌그러진 폴리곤이 포함되어 있을 수 있습니다. Clean 노드나 Divide 노드를 앞단에 추가해 유효하지 않은 면을 제거하세요."
+    },
+    {
+      "q": "Geometry Spreadsheet에서 N 속성이 무엇인가요?",
+      "a": "각 면이나 점이 향하는 방향(Normal)을 나타내는 벡터 속성입니다. 이 속성이 없으면 PolyExtrude가 압출 방향을 계산하지 못합니다."
+    }
+  ]
 }

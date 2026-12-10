@@ -4,25 +4,26 @@
   "tool": "Houdini",
   "error": "VEX error: Read-only expression given for read/write parameter",
   "title": "VEX Read-only expression 오류",
-  "summary": "VEX 코드 내에서 수정할 수 없는(Read-only) 변수나 속성을 읽기/쓰기(Read/write) 파라미터에 전달하려고 할 때 발생하는 오류입니다.",
+  "summary": "Houdini Point Wrangle이나 Primitive Wrangle에서 수정할 수 없는 읽기 전용 변수를 읽기/쓰기 인자에 전달할 때 발생하는 오류입니다. 임시 변수를 선언해 값을 복사한 뒤 전달하거나 함수 인자 구조를 확인하여 수정합니다.",
   "causes": [
-    "상수(Constant)나 입력 전용 변수를 수정하려는 함수에 인자로 전달한 경우",
-    "포인트나 Primitive의 기본 속성을 변경 불가능한 상태에서 직접 수정하려고 한 경우",
-    "Point Wrangle이나 Primitive Wrangle 내부에서 함수 출력 인자에 잘못된 변수를 지정한 경우"
+    "상수(Constant)나 입력 전용 변수를 수정하려는 함수에 인자로 전달한 경우 — VEX 에러 메시지의 라인 번호와 해당 줄의 함수 인자를 확인합니다.",
+    "포인트나 Primitive의 기본 속성을 변경 불가능한 상태에서 직접 수정하려고 한 경우 — Geometry Spreadsheet에서 해당 속성이 읽기 전용인지 확인합니다.",
+    "Wrangle 내부에서 함수 출력 인자에 잘못된 변수를 지정한 경우 — VEX 레퍼런스 문서를 열어 해당 함수의 인자가 출력용인지 확인합니다."
   ],
   "steps": [
-    "VEX error 메시지에 언급된 코드 라인 번호를 확인합니다.",
-    "해당 줄에서 사용된 함수의 인자가 Read-only 상태인지 확인합니다.",
-    "변수를 직접 수정해야 하는 경우, 수정 가능한 임시 변수(Local variable)를 새로 선언하여 값을 복사한 뒤 사용합니다.",
-    "함수의 인자 구조가 입력용인지 출력용인지 Wrangle의 도움말이나 VEX 레퍼런스를 참고하여 수정합니다."
+    "Houdini 하단의 Compile 에러 메시지나 Textport를 열어 VEX error가 발생한 정확한 코드 라인 번호를 확인합니다.",
+    "에러 메시지가 지목한 라인에서 사용된 함수의 인자 구성과 변수 속성을 살펴봅니다.",
+    "수정이 불가능한 변수라면, 새로운 임시 변수를 선언하여 기존 값을 복사합니다. 예: vector pos = @P; 형태로 대입합니다.",
+    "함수의 읽기/쓰기 인자에 원본 속성 대신 새로 선언한 임시 변수를 전달하도록 코드를 수정합니다.",
+    "네트워크 뷰에서 Wrangle 노드를 선택하고 파라미터 창을 확인하여 코드가 정상적으로 컴파일되는지 봅니다."
   ],
   "check": [
     "Houdini 하단 상태바에 'VEX compilation successful' 메시지가 표시되는지 확인합니다.",
-    "Geometry Spreadsheet에서 해당 속성이 의도한 대로 정상 갱신되었는지 확인합니다."
+    "Geometry Spreadsheet 뷰어를 열어 해당 포인트나 Primitive 속성이 의도한 값으로 정상 갱신되었는지 확인합니다."
   ],
   "prevent": [
-    "VEX 함수 사용 시 입력 인자와 출력 인자의 역할을 명확히 구분하여 코드를 작성합니다.",
-    "상수 값이나 시스템 전역 변수를 직접 수정하는 코드를 작성하지 않도록 주의합니다."
+    "VEX 함수를 사용할 때 입력 인자와 출력 인자의 역할을 명확히 구분하여 코드를 작성합니다.",
+    "시스템 전역 변수나 상수 값을 직접 수정하는 코드를 작성하지 않도록 주의합니다."
   ],
   "keywords": [
     "Houdini VEX 오류",
@@ -46,5 +47,20 @@
       "author": "Fabian Strube"
     }
   ],
-  "visuals_at": "2026-11-02T14:27:19+00:00"
+  "visuals_at": "2026-11-02T14:27:19+00:00",
+  "improved_at": "2026-12-10T05:42:33+00:00",
+  "variants": [
+    "Type mismatch in VEX function — 함수에 전달한 데이터 타입(Float, Vector 등)이 일치하지 않을 때 발생하며 변수 선언 시 타입을 확인합니다.",
+    "Undefined variable in VEX — 선언되지 않은 변수를 참조할 때 발생하며 스펠링과 대소문자를 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Read-only expression 오류는 어떤 Wrangle 노드에서 주로 발생하나요?",
+      "a": "Point Wrangle, Primitive Wrangle, Detail Wrangle 등 VEX 코드를 직접 작성하는 모든 노드에서 함수 인자에 잘못된 변수를 넘길 때 발생할 수 있습니다."
+    },
+    {
+      "q": "임시 변수를 만들었는데도 계속 에러가 납니다. 어떻게 하나요?",
+      "a": "변수의 데이터 타입(예: float과 vector)이 함수의 요구 사항과 일치하는지, 그리고 해당 함수가 실제로 쓰기 권한을 허용하는 인자를 받는지 VEX 레퍼런스에서 다시 확인해 보세요."
+    }
+  ]
 }
