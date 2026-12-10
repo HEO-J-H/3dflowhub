@@ -37,9 +37,9 @@ import core
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
 SITE_TITLE = "3dflowhub"
-SITE_DESC = ("3ds Max·Blender·Houdini·언리얼의 기본 기능을 영상과 따라 하기로 익히고, "
-             "전 세계 3D·VFX·AI 3D 소식은 매일 한국어로 정리합니다. 블렌더·언리얼 MCP 같은 AI 3D 작업 환경 만들기와 "
-             "AI로 만든 3D 웹·툴도 매일 모읍니다.")
+SITE_DESC = ("AI로 3D 작업하는 법을 한국어로 정리합니다. 3D 생성 AI·가우시안 스플래팅 소식, 블렌더·언리얼 MCP 같은 "
+             "AI 3D 작업 환경 만들기, AI로 만든 3D 웹·툴을 매일 모으고, 3ds Max·Blender·Houdini·언리얼 기초 기능도 "
+             "영상과 따라 하기로 익힙니다.")
 BASE_URL = "https://3dflowhub.kr"  # 커스텀 도메인 연결 시 변경
 PAGE_SIZE = 30
 TOPIC_SLUG = {"업데이트·출시": "update", "튜토리얼·팁": "tutorial", "플러그인·스크립트": "plugin",
@@ -1359,7 +1359,7 @@ def board_pages(posts: list[dict], out_dir: Path, root: str, title: str, header:
         robots = "" if indexable else '<meta name="robots" content="noindex,follow">'
         rel = d.relative_to(OUT).as_posix()
         if rel == "." and n == 1:  # 홈: 브랜드 + 무엇을 하는 사이트인지 (검색 결과 제목)
-            full = f"{SITE_TITLE} — 3D 툴, 기초부터 최신 소식까지 한곳에서"  # 사장님 지정 (2026-11-10)
+            full = f"{SITE_TITLE} — AI로 3D 작업하기, 기초 툴부터 최신 AI까지"  # 사장님 결정 (2026-12-10): AI 3D 중심 운영
             robots += site_ld()
         else:  # 2쪽 이후 제목 중복 방지
             full = f"{title}{f' {n}페이지' if n > 1 else ''} - {SITE_TITLE}"
@@ -2938,9 +2938,10 @@ def build() -> dict:
                       + '</div>')
     home_head = (
         f'<section class="bento" aria-label="3dflowhub 한눈에">'
-        f'<div class="b-intro"><span class="b-lab">3D 학습 아카이브 · 매일 갱신</span><h1>3D 툴, 기초부터<br>최신 소식까지</h1>'
-        f'<p>3ds Max·Blender·Houdini·언리얼 기본 기능을 영상과 따라 하기로, 3D·VFX 소식은 매일 한국어로. AI로 3D 작업 환경을 만드는 법과 AI로 만든 3D 작품도 매일 모아요.</p>'
-        f'<a class="btn primary" href="{{ROOT}}learn/">기초 가이드 시작 <span class="arr" aria-hidden="true">↗</span></a></div>'
+        f'<div class="b-intro"><span class="b-lab">AI × 3D · 매일 갱신</span><h1>AI로 3D 작업하기,<br>기초 툴부터 최신 AI까지</h1>'
+        f'<p>3D 생성 AI·MCP·가우시안 스플래팅 소식과 AI로 3D 작업 환경을 만드는 법을 매일 한국어로. 결과물을 다듬는 3ds Max·Blender·Houdini·언리얼 기초도 영상과 따라 하기로 익혀요.</p>'
+        f'<p class="actions"><a class="btn primary" href="{{ROOT}}ai-setup/">AI 3D 작업 환경 만들기 <span class="arr" aria-hidden="true">↗</span></a> '
+        f'<a class="btn ghost" href="{{ROOT}}learn/">기초 가이드</a></p></div>'
         f'<a class="b-stat" href="{{ROOT}}learn/"><b data-count="{len(learn_guides)}">{len(learn_guides)}</b><span>기초 가이드</span><i aria-hidden="true">↗</i></a>'
         f'<a class="b-stat" href="{{ROOT}}weekly/"><b data-count="{len(posts)}">{len(posts)}</b><span>최근 소식</span><i aria-hidden="true">↗</i></a>'
         f'<a class="b-tile" href="{{ROOT}}fix/"><span class="b-lab">문제 해결</span><b>오류 해결</b><i aria-hidden="true">↗</i></a>'

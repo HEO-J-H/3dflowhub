@@ -1319,7 +1319,11 @@ def collect(domains: list[str], max_items: int, seen: set[str]) -> list[dict]:
     mem_rr = load_memory()
     mem_rr["seed_rr"] = seed_rr
     _save_json(MEMORY_PATH, mem_rr)
-    picked = pick_by_weights(candidates, domains, max_items, load_strategy().get("domain_weights") or {})
+    weights = dict(load_strategy().get("domain_weights") or {})
+    focus = _load_json(CONFIG_PATH, {}).get("focus_domain")  # 사장님 결정(2026-12-10): AI 3D 중심 — 학습된 비율과 별개로 절반 이상
+    if focus in domains:
+        weights[focus] = max(weights.get(focus, 1.0), sum(weights.get(d, 1.0) for d in domains if d != focus))
+    picked = pick_by_weights(candidates, domains, max_items, weights)
     mem = load_memory()  # 선택된 기사 지문 저장 → 이후 실행에서도 같은 기사 재수집 방지
     mem["title_hashes"] = (mem.get("title_hashes", []) + [c["simhash"] for c in picked])[-800:]
     _save_json(MEMORY_PATH, mem)
@@ -1770,7 +1774,7 @@ def enrich_thin_posts(max_n: int = 3) -> int:
 
 # AI로 3D 작업 환경 소식 (MCP·에이전트·스킬·ComfyUI) — 하루 10개 중 이만큼만 (3D 사이트 정체성·애드센스, 2026-12-09)
 AI_SETUP_RE = re.compile(r"\bMCP\b|model context protocol|\bagent(ic|s)?\b|에이전트|copilot|comfyui|claude|codex|\bskills?\b", re.I)
-AI_SETUP_DAILY = 2
+AI_SETUP_DAILY = 4
 
 
 def ai_setup_today() -> int:
