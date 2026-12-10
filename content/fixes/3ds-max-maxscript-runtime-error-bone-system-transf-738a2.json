@@ -1,0 +1,36 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-bone-system-transf-738a2",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Bone system transformation matrix is singular",
+  "title": "MAXScript: Runtime error: Bone system transformation matrix is singular - 3ds Ma",
+  "summary": "MAXScript를 사용하여 뼈대(Bone)를 생성하거나 제어할 때 행렬(Matrix) 연산 과정이 올바르지 않아 발생하는 Runtime 오류입니다. 주로 본의 스케일이 0이거나 축 방향이 겹칠 때 나타납니다.",
+  "causes": [
+    "Script 연산 중 본의 스케일(Scale) 값이 0이나 음수로 잘못 입력된 경우",
+    "부모와 자식 본의 위치 좌표가 정확히 일치하여 행렬(Matrix)이 특이점(Singular) 상태가 된 경우",
+    "회전(Rotation)이나 정렬(Align) 과정에서 축이 붕괴된 경우"
+  ],
+  "steps": [
+    "에러가 발생한 Script 코드에서 본(Bone) 생성 부의 스케일(Scale) 값을 확인합니다.",
+    "MAXScript Listener(F11) 창을 열어 에러를 유발한 행렬(Matrix3) 변수들의 값을 검사합니다.",
+    "본의 Transform에 대입되는 벡터나 좌표 계산식에서 값이 0이 되는 부분이 있는지 수정합니다.",
+    "문제가 되는 본 객체를 수동으로 삭제하고 Script를 다시 실행합니다."
+  ],
+  "check": [
+    "Script를 재실행했을 때 MAXScript Listener 창에 더 이상 오류 메시지가 출력되지 않는지 확인합니다.",
+    "Viewport에서 본의 크기와 형태가 정상적으로 생성되었는지 확인합니다."
+  ],
+  "prevent": [
+    "Script 작성 시 본 생성 위치나 스케일 값에 0이 들어가지 않도록 조건문(if-statement) 예외 처리를 추가합니다.",
+    "본을 생성하거나 정렬할 때 단위 벡터와 정규화(Normalize) 과정을 거치도록 코드를 구성합니다."
+  ],
+  "keywords": [
+    "MAXScript Bone system transformation matrix is singular",
+    "3ds Max 뼈대 Script 오류",
+    "Bone transformation matrix 오류",
+    "MAXScript Runtime 에러 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-10T00:51:27+00:00"
+}

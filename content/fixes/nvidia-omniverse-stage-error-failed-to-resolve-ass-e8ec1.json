@@ -1,0 +1,37 @@
+{
+  "id": "nvidia-omniverse-stage-error-failed-to-resolve-ass-e8ec1",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Stage Error: Failed to resolve asset reference because USD path contains invalid characters",
+  "title": "Stage Error: Failed to resolve asset reference because USD path contains invalid",
+  "summary": "NVIDIA Omniverse에서 USD 씬을 로드할 때 파일 경로에 허용되지 않는 특수문자나 공백, 잘못된 인코딩이 포함되어 에셋 참조를 해석하지 못할 때 발생하는 오류입니다. 주로 로컬 파일 경로에 한글, 기호, Windows 지원 외 문자가 섞여 있을 때 나타납니다.",
+  "causes": [
+    "USD 에셋 참조 경로에 한글, 공백, 특수문자(!, @, # 등)가 포함된 경우",
+    "다른 운영체제에서 작성된 USD 파일을 가져오면서 파일 경로 구분자 문법이 어긋난 경우",
+    "외부에서 가져온 USD 내부의 레퍼런스(Reference) 경로가 잘못 설정된 경우"
+  ],
+  "steps": [
+    "Stage 패널에서 오류를 일으키는 Prim을 선택합니다.",
+    "Property 패널에서 해당 에셋의 Reference 또는 Payload 경로를 확인합니다.",
+    "파일 경로 및 폴더명에 포함된 한글, 특수문자, 불필요한 공백을 영문과 숫자로 수정합니다.",
+    "외부 서버나 다른 드라이브의 파일을 참조 중이라면 절대 경로 대신 올바른 상대 경로 구조로 다시 지정합니다."
+  ],
+  "check": [
+    "Kit 콘솔창에 관련 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Stage 패널의 에셋들이 누락 없이 Viewport에 정상적으로 로드되는지 확인합니다."
+  ],
+  "prevent": [
+    "USD 프로젝트 폴더와 에셋 파일명은 항상 영문 알파벳, 숫자, 언더바(_) 조합으로만 작성합니다.",
+    "에셋을 패키징하거나 공유할 때는 절대 경로 대신 상대 경로 규칙을 준수합니다."
+  ],
+  "keywords": [
+    "Omniverse 에셋 경로 오류",
+    "USD 경로 특수문자 에러",
+    "Failed to resolve asset reference",
+    "Stage Error Omniverse",
+    "USD 파일 경로 수정"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-10T00:51:23+00:00"
+}

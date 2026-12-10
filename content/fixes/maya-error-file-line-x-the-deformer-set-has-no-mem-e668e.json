@@ -1,0 +1,39 @@
+{
+  "id": "maya-error-file-line-x-the-deformer-set-has-no-mem-e668e",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The deformer set has no members to evaluate",
+  "title": "# Error: file: line X: The deformer set has no members to evaluate - Maya 디포머 웨이트 ",
+  "summary": "Maya에서 디포머를 실행할 때 연결된 컴포넌트 세트가 비어 있어 계산을 수행할 수 없을 때 나타나는 오류입니다. 주로 디포머 노드는 생성되었으나 제어할 오브젝트나 Vertex가 지정되지 않았을 때 발생합니다.",
+  "causes": [
+    "오브젝트를 선택하지 않은 상태에서 빈 디포머 노드를 먼저 생성한 경우",
+    "디포머 세트(Deformer Set)와 메시 간의 컴포넌트 연결(Membership)이 끊어진 경우",
+    "스크립트나 플러그인 실행 중 잘못된 인자로 인해 빈 세트가 생성된 경우"
+  ],
+  "steps": [
+    "Outliner에서 문제가 되는 디포머 노드(예: cluster1, nonLinear1 등)를 선택합니다.",
+    "Hypergraph나 Node Editor를 열어 디포머 노드와 연결된 geometrySet 노드를 확인합니다.",
+    "컴포넌트 세트가 비어 있다면, 변형할 오브젝트나 Vertex를 다시 선택합니다.",
+    "메뉴에서 Edit Deformers → Edit Membership Tool을 실행합니다.",
+    "오브젝트를 Mouse로 클릭하거나 Vertex를 드래그하여 디포머 세트에 다시 포함시킵니다.",
+    "필요 없는 빈 디포머 노드라면 Outliner에서 선택 후 Delete 키로 삭제합니다."
+  ],
+  "check": [
+    "Script 에디터에서 오류 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 컨트롤러나 핸들을 움직였을 때 오브젝트가 정상적으로 변형되는지 확인합니다."
+  ],
+  "prevent": [
+    "디포머를 적용할 때는 반드시 대상 오브젝트나 컴포넌트를 먼저 선택한 뒤 실행합니다.",
+    "불필요한 빈 디포머 노드가 생성되지 않도록 작업 내역을 수시로 정리합니다."
+  ],
+  "keywords": [
+    "Maya 디포머 오류",
+    "The deformer set has no members to evaluate",
+    "Maya deformer set 에러",
+    "Edit Membership Tool",
+    "Maya skinCluster set 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-10T00:51:29+00:00"
+}
