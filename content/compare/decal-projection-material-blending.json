@@ -1,0 +1,84 @@
+{
+  "id": "decal-projection-material-blending",
+  "title": "데칼 프로젝션 및 머티리얼 블렌딩 셋업",
+  "task": "Mesh decal projection and multi-layer vertex blending material setup",
+  "summary": "메시 데칼 프로젝션과 다중 레이어 버텍스 블렌딩은 캐릭터나 지형 표면에 이음새 없이 자연스러운 웨어와 디테일을 입히는 핵심 기법입니다. 툴마다 프로젝트 구조, 셰이더 노드 네트워크, 버텍스 컬러 처리 방식이 달라 제작 방식에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor / Geometry Nodes / Vertex Paint 탭",
+      "how": "Shader Editor에서 Principled BSDF에 Mix Shader와 Texture Coordinate 노드를 연결해 데칼을 프로젝션하고, Vertex Color로 레이어 마스크를 구동합니다.",
+      "strength": "무료 환경에서 지오메트리 노드와 셰이더 노드를 자유롭게 조합 가능",
+      "limit": "복잡한 다중 레이어 블렌딩 시 셰이더 네트워크가 복잡해짐"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor / Editable Poly / Vertex Paint 모디파이어",
+      "how": "Standard/Physical Material의 Blend Material 구조를 사용하거나 Vertex Paint 모디파이어로 채널을 칠해 레이어 마스크를 구성합니다.",
+      "strength": "건축 및 하드서페이스 작업에서 직관적인 모디파이어 스택 관리",
+      "limit": "실시간 뷰포트에서 노드 기반 다중 레이어 블렌딩 확인이 다소 번거로움"
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade / Multiverse / Paint Vertex Color Tool",
+      "how": "Hypershade에서 Layered Shader나 aiLayerRgba 노드를 구성하고, Paint Vertex Color Tool로 가중치 맵을 지정합니다.",
+      "strength": "VFX 및 애니메이션 파이프라인에서 검증된 정밀한 채널 제어",
+      "limit": "초기 셰이더 네트워크 설정 단계가 복잡함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View / SHOP / VOP 네트워크",
+      "how": "VEX 및 VOP 네트워크를 통해 지오메트리 어트리뷰트와 커스텀 마스크를 연산하여 셰이더에 전달하고 블렌딩합니다.",
+      "strength": "절차적 어트리뷰트 기반의 강력하고 대규모인 레이어 제어",
+      "limit": "학습 곡선이 가파르고 간단한 작업에도 설정이 긺"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser / Material Editor / Landscape Layer Blend",
+      "how": "Material Editor에서 Decal Actor를 배치하거나 Landscape Layer Blend 노드, 혹은 Vertex Normal 기반 블렌딩 노드를 조합합니다.",
+      "strength": "실시간 렌더링 환경에서 뛰어난 성능과 고품질 머티리얼 레이어 제공",
+      "limit": "정밀한 버텍스 편집과 텍스처 베이킹은 외부 DCC 작업이 선행되어야 함"
+    },
+    {
+      "tool": "Substance Designer",
+      "where": "Explorer 패널 / New Graph / Blend 노드",
+      "how": "노드 기반 그래프에서 Height Blending 노드나 Mask Generator를 이용해 멀티 레이어 텍스처 세트를 미리 제작합니다.",
+      "strength": "타일링 제약 없는 무한한 절차적 마스크와 레이어 베이킹",
+      "limit": "실시간 메시 데칼 투영보다는 텍스처 생성에 특화됨"
+    }
+  ],
+  "pick": [
+    {
+      "case": "게임 엔진에서 실시간 지형 및 환경 오브젝트 블렌딩",
+      "tool": "Unreal Engine",
+      "why": "머티리얼 에디터의 네이티브 블렌딩 노드와 나나이트 환경에서 가장 빠르고 안정적으로 구동되기 때문입니다."
+    },
+    {
+      "case": "절차적이고 정교한 마스크 제작 및 텍스처 소스 확보",
+      "tool": "Substance Designer",
+      "why": "높이 맵 기반의 자연스러운 높이 블렌딩과 다양한 웨어 패턴을 노드로 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "DCC 상에서 캐릭터나 프랍에 직접 버텍스 컬러로 웨어 표현",
+      "tool": "Blender",
+      "why": "가볍고 직관적인 셰이더 에디터와 버텍스 페인트 탭으로 즉각적인 결과를 확인할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 USD로 내보낼 때 Vertex Color 채널과 UV 세트 이름이 유실되지 않도록 전용 익스포트 옵션을 켭니다.",
+    "툴 간 단위 시스템 차이를 방지하기 위해 미터법 기준으로 스케일을 1:1로 맞춘 뒤 내보냅니다.",
+    "다중 레이어 텍스처를 넘길 때는 Albedo, Roughness, Normal뿐만 아니라 마스크용 채널 맵(R, G, B) 포맷을 통일합니다.",
+    "축 방향(Z-up 대 Y-up) 변환 시 노멀 맵의 반전 여부를 반드시 확인합니다."
+  ],
+  "apply": [
+    "배경 가옥 에셋의 모서리와 바닥에 먼지나 이끼 레이어를 버텍스 컬러로 자연스럽게 칠해 몰입감을 높입니다.",
+    "하드서페이스 표면에 데칼 메시를 밀착시켜 용접선이나 패치 디테일을 추가합니다.",
+    "지형 표면과 바위 오브젝트가 만나는 접점에 높이 맵 기반 블렌딩을 적용해 이음새를 없앱니다."
+  ],
+  "pitfalls": [
+    "버텍스 블렌딩이 부드럽지 않고 깨져 보입니다 → 메시의 폴리곤 밀도가 부족한 상태이므로 세그먼트를 충분히 세분화(Subdivide)합니다.",
+    "데칼이 표면에 파묻히거나 Z-Fighting 현상이 발생합니다 → 오프셋 값을 미세하게 조정하거나 데칼 프로젝션 투영 거리를 확인합니다.",
+    "엔진으로 가져온 뒤 버텍스 컬러가 검게 나옵니다 → DCC 익스포트 설정에서 컬러 채널 포함 옵션이 꺼져 있는지 확인하고 다시 내보냅니다."
+  ],
+  "at": "2026-12-10T01:32:32+00:00"
+}

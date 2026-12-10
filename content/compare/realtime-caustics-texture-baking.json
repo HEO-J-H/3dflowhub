@@ -1,0 +1,84 @@
+{
+  "id": "realtime-caustics-texture-baking",
+  "title": "실시간 수중 카이스틱스 텍스처 베이킹",
+  "task": "Baking animated water caustics into tileable flipbook textures for real-time engines",
+  "summary": "애니메이션되는 수중 카이스틱스를 타일링 가능한 플립북(Flipbook) 텍스처로 베이킹하여 실시간 엔진에서 가볍게 사용하는 작업입니다. 툴마다 유체 시뮬레이션 솔버와 렌더 타겟 베이킹 아키텍처가 달라 파이프라인과 텍스처 패킹 방식에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Physics 패널 (Fluid) 또는 Geometry Nodes → Compositor / Bake 패널",
+      "how": "Fluid 시뮬레이션으로 물결을 만들고, 4D 노이즈나 라이트 프로젝션을 통해 카이스틱스 애니메이션을 구성한 뒤 Image Sequence로 렌더링합니다.",
+      "strength": "내장된 Fluid 솔버와 Geometry Nodes로 별도 플러그인 없이 플립북 시퀀스 추출 가능",
+      "limit": "대규모 타일링 시트 패킹을 위해 별도의 애드온이나 컴포지팅 노드 세팅이 필요함"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Geometry → tyFlow 또는 Standard Lights → Caustics",
+      "how": "tyFlow나 내장 물 물리 시뮬레이션으로 파동을 일으킨 후, Render to Texture (0-to-1 UV Space) 기능을 활용해 애니메이션 프레임을 시퀀스로 출력합니다.",
+      "strength": "tyFlow와 V-Ray Caustics 엔진을 연동하여 물리적으로 정확한 빛의 굴절 패턴 추출 가능",
+      "limit": "라이선스 및 렌더러(V-Ray, Arnold 등) 설정에 따라 베이킹 속도와 비용이 달라짐"
+    },
+    {
+      "tool": "Maya",
+      "where": "Arnold Render → Render Sequence / Bifrost Graph Editor",
+      "how": "Bifrost로 유체와 물결 움직임을 시뮬레이션하고, Bifrost Boards 또는 Arnold 셰이더의 Caustics 노드를 거쳐 Image Sequence로 베이킹합니다.",
+      "strength": "Bifrost의 강력한 절차적 유체 다이내믹스와 Arnold의 고품질 라이팅 렌더링 결합",
+      "limit": "플립북 텍스처 자동 패킹 기능이 없어 수동으로 스프라이트 시트를 묶어야 함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → SHOP / COPnet 또는 VOPs → ROP Color Map / ROP Image",
+      "how": "FLIP 유체 시뮬레이션으로 정교한 파문과 Caustic 패턴을 계산하고, COPnet이나 VEX를 이용해 타일링 가능한 플립북 아틀라스 텍스처로 직접 패킹합니다.",
+      "strength": "절차적 파이프라인을 통해 완벽한 심리스(Seamless) 타일링과 대규모 플립북 자동 생성 가능",
+      "limit": "노드 기반 가공 과정이 복잡하고 학습 곡선이 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Media Texture / SubUV Material Expressions 또는 Niagara",
+      "how": "임포트한 플립북 텍스처 시퀀스를 SubUV 노드와 Material Expressions를 조합해 물속 표면이나 지형에 실시간으로 투사합니다.",
+      "strength": "실시간 엔진 내부에서 머티리얼 속도와 루프를 직접 제어하며 가볍게 구동 가능",
+      "limit": "소스 텍스처 자체가 완벽한 타일링 플립북 형태로 제작되어 들어와야 함"
+    },
+    {
+      "tool": "Substance Designer",
+      "where": "Explorer → Graph → FX Maps / Tile Generator 또는 Vector Morph 노드",
+      "how": "노드 기반 프로시저럴 패턴 생성을 통해 4D 노이즈와 워프(Warp) 효과를 조합, 타일링이 유지되는 카이스틱스 시퀀스를 텍스처로 출력합니다.",
+      "strength": "물리적 시뮬레이션 없이 완벽하게 타이밍이 맞아떨어지는 심리스 플립북 텍스처 생성",
+      "limit": "실제 3D 유체 물리의 복잡한 상호작용을 그대로 모사하기는 수치 조정이 까다로움"
+    }
+  ],
+  "pick": [
+    {
+      "case": "프로시저럴 노드만으로 시뮬레이션 없이 깔끔한 타일링 카이스틱스 텍스처를 만들고 싶을 때",
+      "tool": "Substance Designer",
+      "why": "시뮬레이션 대기 시간 없이 FX Map과 노이즈 조합만으로 완벽한 무한 반복 심리스 플립북을 만들 수 있기 때문입니다."
+    },
+    {
+      "case": "대규모 오픈월드 지형에 들어갈 물리적으로 정확한 물결과 빛의 굴절을 대량 추출할 때",
+      "tool": "Houdini",
+      "why": "FLIP 시뮬레이션부터 플립북 아틀라스 패킹까지 전 과정을 스크립트와 노드로 자동화할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 가볍고 빠르게 시뮬레이션 텍스처를 SubUV 머티리얼로 구동할 때",
+      "tool": "Unreal Engine",
+      "why": "Niagara와 SubUV 머티리얼 시스템이 플립북 텍스처를 가장 최적화된 상태로 실시간 렌더링하기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "각 DCC에서 텍스처 시퀀스를 내보낼 때 파일명 규칙(예: Caustic_0001.exr)과 0-to-1 UV 범위를 정확히 맞춥니다.",
+    "언리얼 엔진이나 유니티로 가져갈 때 스프라이트 시트(Flipbook Atlas)의 행·열 개수(SubUV Grid Size)를 정확히 기록해 둡니다.",
+    "색상 왜곡을 방지하기 위해 노멀 및 카이스틱스 텍스처는 sRGB를 끄고 Linear(Gamma 1.0) 컬러 스페이스로 설정합니다.",
+    "타일링 경계선에서 이음새가 생기지 않도록 Houdini나 Substance Designer에서 심리스(Seamless) 보정 옵션을 활성화합니다."
+  ],
+  "apply": [
+    "수심에 따른 빛의 감쇠와 색상 변화를 겹쳐서 입체적인 해저 분위기 연출하기",
+    "지형의 높낮이에 따라 카이스틱스 투사 강도가 달라지도록 월드 포지션 기반 마스크 결합하기",
+    "수면 위 오브젝트와 수중 오브젝트를 구분하는 커스텀 스텐실 마스크와 연동하기"
+  ],
+  "pitfalls": [
+    "애니메이션 루프 구간이 끊겨서 덜컥거리는 현상 → 시퀀스의 첫 프레임과 마지막 프레임이 부드럽게 이어지도록 크로스페이드 또는 루프 노이즈 설정 적용",
+    "플립북 텍스처 해상도가 낮아 격자 무늬가 깨지는 현상 → 아틀라스 시트의 전체 해상도를 4K로 높이거나 프레임 수를 최적화하여 분할",
+    "실시간 엔진에서 카이스틱스가 타일처럼 반복되어 보이는 문제 → UV 스케일을 무작위로 오프셋하거나 서로 다른 주기의 시퀀스 두 개를 블렌딩"
+  ],
+  "at": "2026-12-10T01:32:27+00:00"
+}
