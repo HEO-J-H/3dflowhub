@@ -1181,8 +1181,8 @@ def site_ld() -> str:
     data = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_TITLE, "alternateName": ["3D플로우허브", "3D Flow Hub"],
              "url": BASE_URL + "/", "inLanguage": "ko-KR", "description": SITE_DESC},
             {"@context": "https://schema.org", "@type": "Organization", "name": SITE_TITLE, "url": BASE_URL + "/",
-             "logo": f"{BASE_URL}/favicon.svg", "description": "한국어 3D 학습 사이트 — 툴별 기초 가이드(영상·따라 하기·옵션 전체), "
-             "작업별 툴 비교, 오류 해결, 버전별 바뀐 점, 공모전·게임 잼, AI 3D 레이더", "knowsAbout": topics,
+             "logo": f"{BASE_URL}/favicon.svg", "description": "AI로 3D 작업하는 법을 정리하는 한국어 사이트 — 3D 생성 AI·MCP 소식, AI 3D 작업 환경 만들기, AI로 만든 3D 웹·툴, "
+             "AI 3D 레이더, AI 결과물을 다듬는 툴별 기초 가이드·툴 비교·오류 해결", "knowsAbout": topics,
              "sameAs": ["https://github.com/HEO-J-H/3dflowhub"]}]
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
@@ -1194,7 +1194,9 @@ def write_llms_txt(learn_guides: list[dict]) -> None:
     for g in learn_guides:
         by_tool[g["tool"]].append(g)
     lines = [f"# {SITE_TITLE}", "",
-             "> 한국어 3D 학습 사이트. 3ds Max·Blender·Maya·Houdini·ZBrush·Substance 3D·Unreal·Unity·NVIDIA Omniverse·Pixyz 의 "
+             "> AI로 3D 작업하는 법을 정리하는 한국어 사이트. 3D 생성 AI·가우시안 스플래팅·블렌더/언리얼 MCP 소식을 매일 정리하고, "
+             f"AI 3D 작업 환경 만들기({BASE_URL}/ai-setup/), AI로 만든 3D 웹·툴({BASE_URL}/ai-made/), AI 3D 레이더({BASE_URL}/radar/)를 운영합니다. "
+             "AI 결과물을 다듬는 3ds Max·Blender·Maya·Houdini·ZBrush·Substance 3D·Unreal·Unity·NVIDIA Omniverse·Pixyz 의 "
              "기본 기능을 영상과 따라 하기, 옵션 전체 표, Blender 값 비교 렌더로 설명하고, 같은 작업의 툴별 비교와 오류 메시지별 해결법을 "
              "정리합니다. 공식 문서를 근거로 쓰고, 틀린 내용은 페이지의 제보 버튼으로 고칩니다.", "",
              "## 핵심 페이지",
@@ -1397,7 +1399,7 @@ def build_about(posts: list[dict], by_dom: dict, by_cat: dict) -> None:
     domains = "".join(
         f'<div class="step"><span aria-hidden="true" style="font-size:28px">{e(DOMAIN_ICON[x])}</span><b>{e(x)}</b>'
         f'<span>{e(core.DOMAIN_META.get(x, {}).get("about", ""))}</span></div>' for x in board_domains())
-    body = f"""<div class="doc"><h1>3D를 함께 배우고 나누는 곳</h1>
+    body = f"""<div class="doc"><h1>AI로 3D 작업하는 법을 함께 배우고 나누는 곳</h1>
 <p class="desc">3dflowhub는 3ds Max·Blender·Maya·Houdini·언리얼의 기본 기능을 영상과 따라 하기로 익히고, 3D·게임 엔진·VFX 소식을 매일 한국어로 정리하는 곳입니다. 블렌더·언리얼 MCP처럼 <a href="../ai-setup/">AI로 3D 작업 환경을 만드는 방법</a>과 <a href="../ai-made/">AI로 만든 3D 웹·툴</a>도 매일 모읍니다.</p>
 <h2 class="sec">만드는 사람</h2>
 <div class="about-me">
@@ -1438,7 +1440,7 @@ def build_about(posts: list[dict], by_dom: dict, by_cat: dict) -> None:
 <h2 class="sec">함께해요</h2>
 <p>소개하고 싶은 자료, 잘못된 요약, 원문 저작권 관련 요청은 언제든 {mail_link('[3dflowhub] 자료 제보·의견')} 으로 보내 주세요.
 <a href="../feed.xml">RSS</a>로 구독하면 새 글을 바로 받아볼 수 있습니다.</p></div>"""
-    (d / "index.html").write_text(page(f"소개 - {SITE_TITLE}", body, "../", desc="3D를 함께 배우고 나누는 큐레이션 아카이브, 3dflowhub 소개"),
+    (d / "index.html").write_text(page(f"소개 - {SITE_TITLE}", body, "../", desc="3dflowhub 소개 — AI로 3D 작업하는 법을 한국어로 정리하는 곳. 3D 생성 AI·MCP 소식, AI 3D 작업 환경 만들기, AI로 만든 3D 웹·툴, 툴별 기초 가이드"),
                                   encoding="utf-8")
 
 
