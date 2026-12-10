@@ -4,24 +4,28 @@
   "tool": "Maya",
   "error": "MEL syntax error: Unexpected token",
   "title": "MEL syntax error: Unexpected token – Maya MEL 구문 오류 해결",
-  "summary": "MEL syntax error: Unexpected token 에러는 Maya에서 MEL Script를 실행할 때 문법에 맞지 않는 기호나 구문이 발견되어 파싱에 실패했을 때 발생하는 메시지입니다.",
+  "summary": "Maya에서 MEL Script를 실행할 때 문법에 맞지 않는 기호나 구문이 발견되어 파싱이 실패하면 MEL syntax error: Unexpected token 오류가 발생합니다. 세미콜론이나 괄호 누락, 따옴표 미완성, 변수 달러 기호($) 누락이 주된 원인이며, Script Editor에서 해당 라인을 찾아 문법 오류를 수정하고 재실행하여 해결합니다.",
   "causes": [
-    "Script 코드 내에 괄호, 중괄호, 세미콜론(;) 등의 필수 문장 부호가 누락되거나 잘못 입력되었습니다.",
-    "따옴표(quotation marks)가 제대로 닫히지 않았거나 문자열 처리 중 오타가 발생했습니다.",
-    "변수 이름 앞에 달러 기호($)를 빼먹었거나 MEL 문법 규칙에 어긋나는 예약어를 사용했습니다."
+    "세미콜론(;) 또는 괄호 누락 — Script Editor 하단의 에러 라인 번호에서 빨간색으로 표시된 구문 주변에 필수 부호가 빠졌는지 확인합니다.",
+    "따옴표 미완성 — 문자열 시작과 끝의 큰따옴표(\")나 작은따옴표(')가 짝을 이루지 않았는지 확인합니다.",
+    "변수 명명 오류 — MEL 변수 앞에 필수인 달러 기호($)를 빼먹었거나 예약어를 사용했는지 검토합니다.",
+    "잘못된 특수문자 입력 — 복사-붙여넣기 과정에서 깨진 공백이나 허용되지 않는 기호가 포함되었는지 확인합니다."
   ],
   "steps": [
-    "Script Editor를 열고 에러 발생 라인 번호로 이동하여 빨간색으로 표시된 문제의 구문을 확인합니다.",
-    "명령어 끝에 세미콜론(;)이 빠졌는지, 여닫는 괄호나 따옴표가 짝을 이루는지 확인합니다.",
-    "변수명 앞에 올바르게 $ 기호가 붙어 있는지 검토합니다.",
-    "코드를 수정하거나 다시 입력한 뒤 Script Editor에서 드래그하여 재실행합니다."
+    "상단 메뉴에서 Windows → General Editors → Script Editor 를 실행해 Script Editor 창을 엽니다.",
+    "Script Editor 하단의 History 영역에서 'Error: MEL syntax error' 메시지와 함께 표시된 줄 번호를 확인합니다.",
+    "에러가 발생한 라인으로 이동하여 빨간색으로 표시된 문제의 구문과 주변 기호를 살펴봅니다.",
+    "명령어 끝에 세미콜론(;)이 빠졌는지, 여닫는 괄호나 따옴표가 올바른지 점검합니다.",
+    "변수명 앞에 누락된 달러 기호($)를 추가하거나 잘못된 특수문자를 지웁니다.",
+    "수정한 코드를 블록 지정하여 드래그한 뒤, Ctrl+Enter 키를 눌러 Script를 재실행합니다."
   ],
   "check": [
-    "Script Editor 하단 History 창에 'Error: MEL syntax error' 문구가 사라지고 정상적인 실행 결과가 출력되는지 확인합니다."
+    "Script Editor 하단 History 창에 'Error: MEL syntax error' 문구가 사라졌는지 확인합니다.",
+    "에러 메시지 대신 정상적인 실행 결과와 피드백이 출력되는지 확인합니다."
   ],
   "prevent": [
-    "코드 작성 시 자동 완성 기능이나 괄호 짝 맞추기 기능을 지원하는 외부 코드 편집기를 사용합니다.",
-    "MEL 대신 Python 기반의 pymel 또는 cmds 모듈을 사용하여 구문 오류를 줄입니다."
+    "MEL 대신 Python 기반의 cmds 또는 pymel 모듈을 사용하여 상대적으로 엄격하지 않은 구문 오류를 줄입니다.",
+    "코드 작성 시 외부 텍스트 편집기나 괄호 짝 맞추기 기능을 지원하는 환경을 사용합니다."
   ],
   "keywords": [
     "MEL syntax error",
@@ -45,5 +49,20 @@
       "author": "Suhail Ahmad - Wordpress Tutorials"
     }
   ],
-  "visuals_at": "2026-11-07T08:18:47+00:00"
+  "visuals_at": "2026-11-07T08:18:47+00:00",
+  "improved_at": "2026-12-10T08:42:38+00:00",
+  "variants": [
+    "MEL could not find procedure: 함수나 프로시저를 찾지 못할 때 → 해당 MEL 파일이 Maya Script 경로에 있는지 확인하고 소스(source) 명령으로 불러옵니다.",
+    "Object not found: 존재하지 않는 노드나 이름을 참조할 때 → 대소문자와 네임스페이스를 포함한 오브젝트 이름을 다시 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Script Editor에서 에러 라인은 어떻게 찾나요?",
+      "a": "Script Editor 하단의 History 창에 빨간색 글씨로 에러 메시지와 함께 줄 번호가 표시됩니다. 해당 번호를 누르거나 스크롤하여 코드를 확인하세요."
+    },
+    {
+      "q": "MEL 대신 Python을 써도 Maya에서 똑같이 동작하나요?",
+      "a": "네, Maya는 Python을 공식 지원하며 cmds나 pymel 모듈을 통해 MEL과 동일한 씬 조작과 애니메이션 제어가 가능합니다."
+    }
+  ]
 }
