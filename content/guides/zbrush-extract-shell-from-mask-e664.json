@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Extract (shell from mask)",
   "title": "Extract — 마스크로 껍질",
-  "summary": "Extract는 마스크된 영역을 기준으로 일정 두께의 쉘(새로운 서브툴)을 생성합니다.",
+  "summary": "ZBrush의 Extract는 마스크된 영역을 기준으로 일정 두께의 쉘과 새로운 서브툴을 생성합니다. 의상 조각이나 판금 장갑처럼 얇은 두께의 메쉬를 분리해 만들 때 사용합니다.",
   "when": [
-    "복잡한 디테일을 보존하면서 얇은 판이나 옷감 같은 얇은 메쉬를 만들고 싶을 때",
-    "마스크된 부분을 독립된 오브젝트로 분리해 별도 편집·텍스처링을 할 때",
-    "기존 서브툴을 손상시키지 않고 새로운 레이어를 추가해 리터칭·보강을 할 때"
+    "복잡한 디테일을 보존하면서 옷감 같은 얇은 메쉬를 만들 때",
+    "마스크된 부분을 독립된 오브젝트로 분리해 별도 편집할 때",
+    "기존 서브툴을 손상시키지 않고 새로운 레이어를 추가할 때"
   ],
   "steps": [
-    "1. 마스크할 영역을 선택하고 Masking 팔레트 → Mask By ... 로 마스크 적용",
-    "2. SubTool 메뉴에서 Extract 버튼을 클릭 (또는 Shift+Ctrl+E)",
-    "3. Extract 다이얼로그가 뜨면 Thickness, Surface, Smooth 값을 조정",
-    "4. 필요에 따라 Fill Type(Polygroups / Groups Visible) 옵션 선택",
-    "5. OK 버튼을 눌러 새 서브툴이 생성되면, Geometry 메뉴 → Delete Hidden 로 마스크 제거"
+    "1. 브러시로 모델링 표면에 Mask 영역을 칠한다.",
+    "2. SubTool Palette → Extract를 클릭한다.",
+    "3. 팝업창에서 Thickness와 Smooth 값을 설정한다.",
+    "4. Accept를 눌러 새 서브툴을 생성한다.",
+    "5. 결과물이 마음에 들면 Accept 아래의 Extract를 다시 눌러 확정한다."
   ],
   "params": [
     {
@@ -48,32 +48,32 @@
     {
       "title": "옷감 레이어 만들기",
       "steps": [
-        "1) 옷감이 될 영역을 마스크",
-        "2) Extract → Thickness 0.2, Smooth 1 적용",
-        "3) 새 서브툴을 선택하고 Sculpt로 주름 추가"
+        "1) 캐릭터 몸체에서 옷감이 될 영역을 마스크한다.",
+        "2) SubTool 메뉴에서 Extract를 누르고 Thickness를 조절한다.",
+        "3) Accept를 눌러 옷 주름을 Sculpt로 다듬는다."
       ]
     },
     {
       "title": "배관 내부 쉘 생성",
       "steps": [
-        "1) 배관 내부를 마스크",
-        "2) Extract → Thickness 0.1, Surface 0.02 설정",
-        "3) 새 서브툴을 PolyPaint로 색칠"
+        "1) 배관 모델의 내부에 해당하는 영역을 마스크한다.",
+        "2) Extract 창에서 Thickness와 Surface를 설정한다.",
+        "3) 생성된 새 서브툴을 PolyPaint로 채색한다."
       ]
     },
     {
       "title": "디테일 보강용 판 만들기",
       "steps": [
-        "1) 보강할 면을 마스크",
-        "2) Extract → Thickness 0.05, Fill Type → Groups Visible",
-        "3) 새 서브툴을 ZRemesher로 재구성"
+        "1) 갑옷 표면에서 보강할 면을 마스크한다.",
+        "2) Extract 실행 후 Fill Type을 Groups Visible로 맞춘다.",
+        "3) 새 서브툴의 면 구조를 ZRemesher로 정리한다."
       ]
     }
   ],
   "mistakes": [
-    "마스크가 너무 얇아 추출된 쉘이 사라짐 → 마스크 영역을 확대하거나 Thickness 값을 늘리기",
-    "Extract 후 원본 서브툴에 마스크가 남아 작업이 방해됨 → Geometry → Delete Hidden 로 마스크 제거",
-    "Smooth 값을 과하게 높여 디테일이 사라짐 → 필요한 최소값만 사용하고, 필요 시 Sculpt로 보완"
+    "Mask가 너무 얇아 추출된 쉘이 사라짐 → Mask 영역을 넓히거나 Thickness 값을 늘린다",
+    "Extract 직후 메쉬가 비어 보이거나 울퉁불퉁함 → Accept를 누르기 전에 Smooth 값을 조정한다",
+    "추출 후 원본에 Mask가 남아 방해됨 → Tool → Masking → Clear Mask로 Mask를 지운다"
   ],
   "related": [
     "Masking",
@@ -102,5 +102,7 @@
     "SubTool",
     "Extract"
   ],
-  "at": "2026-11-09T01:47:20.087886+00:00"
+  "at": "2026-11-09T01:47:20.087886+00:00",
+  "improved_at": "2026-12-11T11:38:05.161580+00:00",
+  "improve_note": "ZBrush Extract의 실제 실행 방식(SubTool 팔레트 내 위치, Accept 및 Extract 확정 과정)에 맞춰 단계를 수정하고, AI 말투와 불필요한 단축키 오류를 정리함"
 }

@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Shadowbox",
   "title": "ShadowBox — 실루엣으로 형태",
-  "summary": "ShadowBox는 ZBrush에서 모델을 둘러싼 박스를 생성해 간단한 조명·그림자를 적용해 빠르게 프리뷰 및 렌더링할 수 있는 기능입니다.",
+  "summary": "ZBrush의 ShadowBox 기능으로 2D 실루엣 드로잉을 3차원 Base 메쉬로 변환하는 방법을 안내합니다. 복잡한 형태나 대칭 구조의 하드서페이스 초안을 빠르게 잡을 때 씁니다.",
   "when": [
-    "간단한 실루엣·그림자 프리뷰가 필요할 때",
-    "포트폴리오용 빠른 배경 렌더를 만들 때",
-    "복잡한 라이트 세팅 없이 모델 형태를 확인하고 싶을 때"
+    "복잡한 Base 메쉬를 2D 실루엣 드로잉으로 빠르게 만들고 싶을 때",
+    "대칭 구조의 기계 부품이나 갑옷 외형을 직관적으로 잡을 때",
+    "원하는 두께를 가진 입체 형태를 Mask 드로잉만으로 생성할 때"
   ],
   "steps": [
-    "Render 메뉴 → ShadowBox 클릭",
-    "ShadowBox Settings 창에서 Box Size, Segments, Angle, Softness 조정",
-    "필요 시 Color 슬라이더로 박스 색상 변경",
-    "Create 버튼을 눌러 박스 생성",
-    "Render → BPR 또는 Export로 결과 저장 (선택)"
+    "Tool 패널 → Initialize → ShadowBox를 눌러 메쉬 생성",
+    "Tool 패널의 ShadowBox 슬라이더(Resolution 등)로 Resolution 조절",
+    "Ctrl 키를 누른 채 캔버스에 Mask를 그려 측면·정면·상단 실루엣 편집",
+    "Mask를 지우거나 추가해 3차원 형태를 세부 조정",
+    "Geometry 패널에서 Resolution를 높여 디테일 스컬프팅 진행"
   ],
   "params": [
     {
@@ -42,28 +42,34 @@
   ],
   "examples": [
     {
-      "title": "간단한 실루엣 프리뷰",
+      "title": "기본 형태 빠르게 빚기",
       "steps": [
-        "Render → ShadowBox 클릭",
-        "Box Size를 모델에 맞게 조정",
-        "Angle을 45°로 설정하고 Softness 0.5 적용",
-        "Create 후 Viewport에서 실루엣 확인"
+        "Tool 패널에서 큐빅 메쉬 선택",
+        "Initialize → ShadowBox를 켜서 3면 드로잉 모드 진입",
+        "Ctrl 키로 각 면에 실루엣 Mask를 그려 메쉬 생성"
       ]
     },
     {
-      "title": "포트폴리오용 배경 렌더",
+      "title": "대칭 구조의 갑옷 파츠 만들기",
       "steps": [
-        "ShadowBox Settings에서 Box Size 크게 설정",
-        "Color를 어두운 회색으로 지정",
-        "Segments를 8로 늘려 부드러운 그림자 확보",
-        "Create 후 BPR로 최종 렌더"
+        "Transform 패널에서 X축 Symmetry 활성화",
+        "ShadowBox 상태에서 정면 투영면에 대칭 Mask 드로잉",
+        "두께와 형태를 실시간으로 확인하며 두꺼운 패널 완성"
+      ]
+    },
+    {
+      "title": "하드서페이스 Base 메쉬 제작",
+      "steps": [
+        "ShadowBox Resolution를 적절히 높여 격자 선명도 확보",
+        "직선 Mask와 도형 브러시를 조합해 기계적 형태 빚기",
+        "Polygroup 경계를 활용해 하드서페이스 스컬프팅 준비"
       ]
     }
   ],
   "mistakes": [
-    "Box Size가 모델보다 작아 모델이 잘려 나감 → Box Size를 충분히 크게 조정",
-    "Segments를 0으로 두면 그림자가 거칠게 보임 → 최소 4 이상으로 설정",
-    "ShadowBox를 만든 뒤 Light가 켜져 있지 않아 어두움 → Light를 켜거나 Angle 값을 조정"
+    "ShadowBox 결과물이 너무 각져 보여요 → Tool → Initialize의 Resolution 값을 높여 Resolution를 올린다",
+    "Mask가 지워지지 않아요 → Ctrl 키를 떼고 Mask 영역 바깥을 드래그해 전체 Mask를 해제한다",
+    "입체 형태가 한쪽 면에만 반영돼요 → 캔버스 빈 곳을 드래그해 시점을 돌려가며 다른 투영면에 Mask를 그린다"
   ],
   "related": [
     "Render",
@@ -90,5 +96,7 @@
     "Render",
     "ShadowBox"
   ],
-  "at": "2026-11-09T01:37:55.244674+00:00"
+  "at": "2026-11-09T01:37:55.244674+00:00",
+  "improved_at": "2026-12-11T11:38:02.810801+00:00",
+  "improve_note": "ShadowBox 기능을 렌더링 도구가 아닌 ZBrush 고유의 메쉬 생성 도구(Tool → Initialize) 기준으로 메뉴 경로와 단계를 바로잡고, 실무에 맞는 실루엣 생성과 마스크 편집 과정으로 수정함."
 }
