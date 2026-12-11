@@ -1,0 +1,84 @@
+{
+  "id": "realtime-raytracing-lumen",
+  "title": "실시간 레이트레이싱 반사 및 루멘 설정",
+  "task": "Configuring hardware raytraced reflections, shadows, and dynamic global illumination in real-time viewports.",
+  "summary": "실시간 뷰포트에서 하드웨어 가속 레이 트레이싱 기반 반사, 그림자, 동적 전역 조명을 구성하는 비교 페이지입니다. 실시간 엔진은 동적 연산과 하드웨어 가속에 특화되어 고품질 간접광을 즉시 계산하는 반면, DCC 툴은 오프라인 렌더러와 실시간 뷰포트 엔진의 설정 방식이 나뉩니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Render 패널 (EEVEE 엔진)",
+      "how": "EEVEE Next 엔진을 활성화하고 Ray Tracing 옵션을 켜서 스크린 스페이스와 하드웨어 기반 레이 트레이싱 반사를 설정합니다.",
+      "strength": "오픈소스 환경에서 빠른 실시간 피드백 제공",
+      "limit": "복잡한 대규모 씬에서는 패스 트레이싱 대비 정확도가 떨어질 수 있음"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Rendering → Render Setup (Arnold 또는 V-Ray / Quicksilver)",
+      "how": "ActiveShade 또는 뷰포트 시각화 모드에서 GPU 가속 레이 트레이싱과 앰비언트 오클루전, 반사 옵션을 켭니다.",
+      "strength": "건축 및 제품 시각화에서 검증된 정밀한 렌더 품질",
+      "limit": "완전한 실시간 엔진에 비해 동적 인터랙션 시 연산 부하가 큼"
+    },
+    {
+      "tool": "Maya",
+      "where": "Renderer → Viewport 2.0 옵션",
+      "how": "Viewport 2.0 설정에서 Screen-space Ambient Occlusion과 Floating Point Render Target을 켜서 고품질 반사와 그림자를 구현합니다.",
+      "strength": "애니메이션 작업 중 뷰포트에서 즉시 결과 확인 가능",
+      "limit": "고급 레이 트레이싱 반사는 별도 외부 렌더러(Arnold 등) 연동 필요"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Viewport 상단 표시 설정 및 Karma XPU",
+      "how": "Karma 뷰포트 혹은 뷰포트 시각화 옵션에서 하드웨어 가속 레이 트레이싱과 조명 샘플링을 활성화합니다.",
+      "strength": "절차적 데이터와 연동된 강력한 조명 및 음영 시뮬레이션",
+      "limit": "실시간 게임 엔진 수준의 가벼운 인터랙션보다는 시뮬레이션 중심"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Edit → Project Settings 및 Post Process Volume",
+      "how": "Lumen Global Illumination과 Reflections를 활성화하고, 하드웨어 레이 트레이싱(Hardware Ray Tracing) 옵션을 켭니다.",
+      "strength": "별도 베이크 없이 동적 간접광과 정밀한 반사를 실시간 구현",
+      "limit": "고성능 하드웨어(GPU) 사양이 필수적"
+    },
+    {
+      "tool": "Unity",
+      "where": "Project Settings → Graphics 및 High Definition RP Asset",
+      "how": "HDRP(High Definition Render Pipeline) 환경에서 Ray Tracing과 Screen Space Reflections, Realtime GI 설정을 켭니다.",
+      "strength": "대규모 환경에서 최적화된 실시간 렌더링 파이프라인 제공",
+      "limit": "버전별(URP/HDRP)로 레이 트레이싱 지원 범위가 다름"
+    }
+  ],
+  "pick": [
+    {
+      "case": "건축 인테리어 실시간 워크숍 및 클라이언트 프레젠테이션",
+      "tool": "Unreal Engine",
+      "why": "Lumen과 하드웨어 레이 트레이싱을 통해 빛의 상호 반사와 부드러운 간접광을 대기 시간 없이 즉시 보여줄 수 있기 때문입니다."
+    },
+    {
+      "case": "에셋 제작 후 뷰포트에서 빠르게 최종 느낌 확인",
+      "tool": "Blender",
+      "why": "EEVEE 엔진의 향상된 실시간 레이 트레이싱 기능으로 복잡한 설정 없이 즉시 고품질 반사와 그림자를 얻을 수 있기 때문입니다."
+    },
+    {
+      "case": "대규모 게임 레벨 제작 및 최적화",
+      "tool": "Unity",
+      "why": "HDRP 환경에서 정교한 실시간 레이 트레이싱 반사와 조명 제어를 프로젝트 사양에 맞춰 세밀하게 조절할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 USD 포맷으로 내보낼 때 표면 노멀(Normal)과 UV가 깨지지 않았는지 확인합니다.",
+    "언리얼 엔진이나 유니티로 가져갈 때 미터(Meter) 단위 기준을 통과해 스케일 왜곡을 방지합니다.",
+    "머티리얼의 러프니스(Roughness)와 메탈릭(Metallic) 채널 값이 엔진 간에 올바르게 매핑되도록 점검합니다.",
+    "오브젝트 이름은 영문과 언더바(_) 중심으로 정리하여 엔진 내에서 식별하기 쉽게 만듭니다."
+  ],
+  "apply": [
+    "DCC 툴에서 모델링과 기본 텍스처를 마친 후 언리얼 엔진으로 가져와 Lumen 기반의 동적 실시간 조명을 구축합니다.",
+    "블렌더 EEVEE에서 실시간 레이 트레이싱으로 구도의 시뮬레이션을 끝낸 뒤 사이클스(Cycles)로 최종 고품질 렌더링을 진행합니다.",
+    "유니티 HDRP 환경에서 실시간 반사와 디퓨즈 간접광을 설정하여 인터랙티브 콘텐츠의 시각적 완성도를 높입니다."
+  ],
+  "pitfalls": [
+    "하드웨어 레이 트레이싱을 켰는데도 반사가 검게 나옵니다 → GPU 드라이버 버전과 프로젝트의 레이 트레이싱 지원 설정을 확인합니다.",
+    "실시간 뷰포트 프레임 레이트가 심하게 떨어집니다 → 스크린 스페이스 반사 해상도와 레이 트레이싱 샘플 수를 낮춥니다.",
+    "간접광 누출(Light Leaking) 현상이 발생합니다 → 지오메트리의 두께를 확보하고 씬의 스케일 단위를 정확히 맞춥니다."
+  ],
+  "at": "2026-12-11T05:16:43+00:00"
+}
