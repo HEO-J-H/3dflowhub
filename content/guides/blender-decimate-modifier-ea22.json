@@ -1,0 +1,120 @@
+{
+  "id": "blender-decimate-modifier-ea22",
+  "tool": "Blender",
+  "domain": "3D DCC",
+  "group": "AI 결과물 다듬기",
+  "name": "Decimate Modifier",
+  "title": "AI 생성 모델 폴리곤 수 줄이기 (Decimate)",
+  "summary": "Decimate Modifier는 형태 변화를 최소화하면서 메시의 Vertex와 페이스 수를 줄여 Viewport 성능과 렌더링 속도를 높여주는 비파괴적 최적화 도구입니다.",
+  "when": [
+    "스컬프팅이나 고밀도 지오메트리 모델의 폴리곤 수를 줄여야 할 때",
+    " Subdivision Surface 가 적용된 무거운 오브젝트를 가볍게 만들 때",
+    "게임 엔진이나 웹 Viewport로 Export 전 실시간 렌더링 최적화가 필요할 때"
+  ],
+  "steps": [
+    "최적화할 오브젝트를 선택합니다.",
+    "Properties 패널에서 Modifier (렌치) 아이콘을 클릭합니다.",
+    "Add Modifier 메뉴를 엽니다.",
+    "Generate 카테고리에서 Decimate를 선택합니다.",
+    "Collapse 모드와 Ratio 값을 조절하여 줄어드는 페이스 수를 확인합니다.",
+    "Modifiers 패널에서 Apply를 눌러 적용하거나 그대로 유지합니다."
+  ],
+  "params": [
+    {
+      "name": "Collapse",
+      "desc": "에지와 Vertex를 점진적으로 병합하여 폴리곤 구조를 간소화하는 기본 모드입니다."
+    },
+    {
+      "name": "Ratio",
+      "desc": "원본 대비 유지할 페이스의 비율을 조절합니다. 1.0은 원본 유지, 0.5는 페이스 절반을 줄입니다."
+    },
+    {
+      "name": "Symmetry",
+      "desc": "지정된 단일 축을 기준으로 대칭 구조를 유지하면서 최적화를 진행합니다."
+    },
+    {
+      "name": "Un-Subdivide",
+      "desc": "서브디비전이 적용된 Grid 기반 Topology의 폴리곤을 역으로 줄여줍니다."
+    },
+    {
+      "name": "Planar",
+      "desc": "주로 평면으로 이루어진 오브젝트의 세부 디테일과 불필요한 면을 정리합니다."
+    },
+    {
+      "name": "Vertex Group",
+      "desc": "특정 Vertex 그룹에만 최적화 효과의 영향력을 다르게 적용합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "고밀도 스컬프팅 캐릭터 모델 최적화",
+      "steps": [
+        "스컬프팅이 끝난 캐릭터 오브젝트를 선택합니다.",
+        "Modifier Properties에서 Decimate Modifier를 추가합니다.",
+        "Ratio 값을 점진적으로 낮추며 형태 손실이 적은 지점을 찾습니다.",
+        "실시간 Viewport 속도가 개선되었는지 확인합니다."
+      ]
+    },
+    {
+      "title": "평면 위주의 건축물 모델 면 정리",
+      "steps": [
+        "단순한 상자 형태나 벽체 모델을 선택합니다.",
+        "Decimate Modifier를 추가하고 Planar 모드로 변경합니다.",
+        "Angle Limit 값을 조절하여 평면의 불필요한 에지를 제거합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Edit Mode에서 Modifier 변경 사항이 바로 안 보여요 → Decimate Modifier는 Edit Mode 실시간 시각화를 지원하지 않으므로 Object Mode에서 확인합니다.",
+    "Ratio를 낮췄는데 페이스가 예상보다 적게 줄어요 → 쿼드 폴리곤이 섞여 있으면 삼각형 기준으로 계산되어 남는 면이 생길 수 있으며 Triangulate 옵션을 켜면 해결됩니다.",
+    "좌우 대칭이 틀어져요 → Symmetry 축 설정이 누락되었는지 확인하고 대칭 축을 지정합니다."
+  ],
+  "related": [
+    "Subdivision Surface",
+    "Remesh",
+    "ProOptimizer",
+    "Polygon Reduction"
+  ],
+  "videos": [
+    {
+      "id": "N4QY-1Vf6LM",
+      "title": "BETTER PERFORMANCE in Blender with the Decimate Modifier!",
+      "author": "The CG Essentials"
+    },
+    {
+      "id": "JqoIGxUrLbw",
+      "title": "Blender Tutorial - How to use the Decimate Modifier",
+      "author": "TutsByKai"
+    }
+  ],
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html",
+  "grounded": true,
+  "images": [
+    {
+      "src": "https://docs.blender.org/manual/en/latest/_images/modeling_modifiers_generate_decimate_panel-collapse.png",
+      "alt": "../../../_images/modeling_modifiers_generate_decimate_panel-collapse.png",
+      "caption": "The Decimate modifier in Collapse mode.",
+      "source": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html"
+    },
+    {
+      "src": "https://docs.blender.org/manual/en/latest/_images/modeling_modifiers_generate_decimate_panel-un-subdivide.png",
+      "alt": "../../../_images/modeling_modifiers_generate_decimate_panel-un-subdivide.png",
+      "caption": "The Decimate modifier in Un-Subdivide mode.",
+      "source": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html"
+    },
+    {
+      "src": "https://docs.blender.org/manual/en/latest/_images/modeling_modifiers_generate_decimate_panel-planar.png",
+      "alt": "../../../_images/modeling_modifiers_generate_decimate_panel-planar.png",
+      "caption": "The Decimate modifier in Planar mode.",
+      "source": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html"
+    }
+  ],
+  "menu_path": [
+    "Properties",
+    "Modifier",
+    "Add Modifier",
+    "Generate",
+    "Decimate"
+  ],
+  "at": "2026-12-11T00:06:21.406270+00:00"
+}
