@@ -1914,6 +1914,8 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
             f'<article class="doc guide kind-learn"{tool_attr(g["tool"])}><p class="crumb"><a href="{root}learn/">기초 가이드</a> › {e(g["tool"])} › {e(g["group"])}</p>'
             f'<h1>{e(guide_h1(g))}</h1>'
             + (PS3D_NOTE if g.get("tool") == "Photoshop" and PS3D_RE.search(json.dumps(g, ensure_ascii=False)) else "")
+            + ('<aside class="callout"><b>⚠️ 메뉴 이름 확인</b><p>이 기능 이름은 최신 공식 메뉴 목록에서 확인되지 않았어요. 버전에 따라 이름이나 위치가 다를 수 있으니 '
+               '공식 문서에서 먼저 확인하세요.</p></aside>' if g.get("menu_unverified") else "")
             + ('<p class="aiby">✍️ 운영자 실무 노트를 바탕으로 정리 · ' if g.get("by_operator")
                else '<p class="aiby">🤖 공식 문서·튜토리얼 영상을 바탕으로 AI 가 정리 · ')
             + ('<b class="ok">✔ 에디터 검토 완료</b>' if g.get("reviewed") else '에디터 검토 전')
