@@ -374,7 +374,7 @@ def make_guide(tool: str, group: str, name: str, title_ko: str, url: str | None)
     }
 
 
-VAGUE_TOOLS = ("AI 3D", "가우시안 스플래팅")  # 실제 툴이 아닌 분야 이름 — 지어낸 메뉴가 나와 숨김 (2026-12-11: 88+110개)
+VAGUE_TOOLS = ("AI 3D", "가우시안 스플래팅", "Photoshop")  # 실제 툴이 아닌 분야 이름·제거된 Photoshop 3D — 지어낸 메뉴가 나와 숨김 (2026-12-11~12)
 AI_BRIDGE = "AI 결과물 다듬기"  # AI 3D → DCC 를 잇는 가이드 묶음
 
 
