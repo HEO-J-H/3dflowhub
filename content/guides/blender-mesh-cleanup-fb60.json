@@ -1,0 +1,115 @@
+{
+  "id": "blender-mesh-cleanup-fb60",
+  "tool": "Blender",
+  "domain": "3D DCC",
+  "group": "AI 결과물 다듬기",
+  "name": "Mesh Cleanup",
+  "title": "AI 생성 메시 구멍·겹친 점 정리하기 (Merge by Distance·Fill Holes)",
+  "summary": "Blender의 Mesh Cleanup 기능은 3D 스캔 데이터나 CAD 모델 Import 후 생기는 중복 정점, 구멍 난 면, 불필요한 플로팅 지오메트리를 자동으로 정리해 폴리곤 구조를 가볍고 정밀하게 다듬어주는 도구입니다.",
+  "when": [
+    "외부에서 가져온 모델에 겹친 정점이나 구멍이 많아 수정이 필요할 때",
+    "폴리곤 수가 과도하게 많은 메시의 면을 줄여 최적화할 때",
+    "비평면 면이나 오목한 면을 분할해 렌더링 오류를 막을 때"
+  ],
+  "steps": [
+    "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+    "A 키를 눌러 정리할 메시 전체를 선택합니다.",
+    "메뉴 바에서 Mesh ➔ Clean up을 클릭합니다.",
+    "목록에서 필요한 정리 기능(예: Merge by Distance, Delete Loose 등)을 선택합니다.",
+    "하단 혹은 팝업 패널에서 세부 파라미터 값을 조절하여 정리를 완료합니다."
+  ],
+  "params": [
+    {
+      "name": "Merge Distance",
+      "desc": "설정된 거리보다 가까운 버텍스들을 하나로 병합합니다."
+    },
+    {
+      "name": "Ratio",
+      "desc": "Decimate Geometry에서 유지할 삼각형 면의 비율을 지정합니다."
+    },
+    {
+      "name": "Sides",
+      "desc": "Fill Holes에서 채울 구멍의 최대 변 개수를 제한합니다."
+    },
+    {
+      "name": "Max Angle",
+      "desc": "Split Non-Planar Faces에서 면이 꺾인 각도가 이 값을 넘으면 분할합니다."
+    },
+    {
+      "name": "Iterations",
+      "desc": "Make Planar Faces에서 평탄화 작업을 반복하는 횟수입니다."
+    },
+    {
+      "name": "Invert",
+      "desc": "Decimate Geometry에서 정점 그룹 가중치를 반대로 적용합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "중복된 점 정리하기",
+      "steps": [
+        "Edit Mode에서 A 키로 전체 메시를 선택합니다.",
+        "Mesh ➔ Clean up ➔ Merge by Distance를 실행합니다.",
+        "하단 설정 창에서 거리 값을 조절해 겹친 점들을 하나로 합칩니다."
+      ]
+    },
+    {
+      "title": "스캔 모델의 구멍 메우기",
+      "steps": [
+        "구멍이 뚫린 3D 스캔 모델을 Edit Mode로 엽니다.",
+        "Mesh ➔ Clean up ➔ Fill Holes를 실행합니다.",
+        "Sides 값을 0으로 설정해 모든 구멍을 메웁니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "모든 점이 합쳐져 모델이 일그러져요 → Merge Distance 값이 너무 큽니다. 값을 낮추거나 범위를 좁혀서 다시 시도합니다.",
+    "정리 후 면이 깨져 보여요 → Split Non-Planar Faces나 Make Planar Faces 실행 시 각도 설정을 확인합니다."
+  ],
+  "related": [
+    "Merge by Distance",
+    "Decimate Modifier",
+    "Weld Modifier",
+    "Limited Dissolve"
+  ],
+  "videos": [
+    {
+      "id": "f7F8jNDWae0",
+      "title": "Clean Up 3D Scan Mesh in Blender",
+      "author": "What Make Art"
+    },
+    {
+      "id": "EK9f0HrfnM4",
+      "title": "Blender Limited Dissolve: Clean Up Your Mesh in Seconds",
+      "author": "Maruf Khan Ornob"
+    }
+  ],
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html",
+  "grounded": true,
+  "images": [
+    {
+      "src": "https://docs.blender.org/manual/en/latest/_images/modeling_meshes_editing_mesh_cleanup_split-non-planar-before.png",
+      "alt": "../../../../_images/modeling_meshes_editing_mesh_cleanup_split-non-planar-before.png",
+      "caption": "Original mesh.",
+      "source": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html"
+    },
+    {
+      "src": "https://docs.blender.org/manual/en/latest/_images/modeling_meshes_editing_mesh_cleanup_split-non-planar-after.png",
+      "alt": "../../../../_images/modeling_meshes_editing_mesh_cleanup_split-non-planar-after.png",
+      "caption": "Result of Split Non-Planar Faces.",
+      "source": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html"
+    },
+    {
+      "src": "https://docs.blender.org/manual/en/latest/_images/modeling_meshes_editing_mesh_cleanup_split-concave-before.png",
+      "alt": "../../../../_images/modeling_meshes_editing_mesh_cleanup_split-concave-before.png",
+      "caption": "Original mesh.",
+      "source": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html"
+    }
+  ],
+  "menu_path": [
+    "Edit Mode",
+    "Mesh",
+    "Clean"
+  ],
+  "at": "2026-12-11T00:16:33.010144+00:00"
+}

@@ -1,0 +1,101 @@
+{
+  "id": "blender-bake-normal-map-8712",
+  "tool": "Blender",
+  "domain": "3D DCC",
+  "group": "AI 결과물 다듬기",
+  "name": "Bake Normal Map",
+  "title": "고해상도 AI 모델 디테일을 노멀 맵으로 굽기",
+  "summary": "Blender Cycles에서 하이 폴리곤 모델의 세밀한 표면 디테일을 로우 폴리곤 모델의 노멀 맵으로 투영해 렌더링 부하를 줄입니다. 게임 엔진에 내보낼 최적화 모델을 만들 때 씁니다.",
+  "when": [
+    "하이 폴리곤 스컬프팅 모델의 세부 디테일을 가벼운 로우 폴리곤 모델에 텍스처로 옮길 때",
+    "게임 엔진으로 모델을 Export 전 폴리곤 수를 줄이고 입체감을 유지할 때",
+    "복잡한 표면 굴곡을 노멀 맵 이미지 파일로 추출해 렌더링 속도를 높일 때"
+  ],
+  "steps": [
+    "하이 폴리곤 모델과 로우 폴리곤 모델의 위치와 스케일을 일치시킵니다.",
+    "로우 폴리곤 모델에 펴진 UV 맵과 저장할 빈 이미지를 가진 Image Texture 노드를 Material에 추가합니다.",
+    "Render 패널에서 Render Engine을 Cycles로 설정합니다.",
+    "Bake 항목에서 Bake Type을 Normal로 선택합니다.",
+    "Selected to Active 옵션을 켜고 하이 폴리곤 모델을 선택한 상태에서 로우 폴리곤 모델을 마지막으로 선택합니다.",
+    "Bake 버튼을 눌러 노멀 맵을 추출한 뒤 이미지 에디터에서 저장합니다."
+  ],
+  "params": [
+    {
+      "name": "Bake Type",
+      "desc": "추출할 텍스처 종류를 Normal, Ambient Occlusion 등로 지정합니다."
+    },
+    {
+      "name": "Selected to Active",
+      "desc": "선택한 오브젝트에서 활성 오브젝트로 디테일을 투영합니다."
+    },
+    {
+      "name": "Normal Space",
+      "desc": "노멀 좌표계를 Tangent 또는 Object 등으로 설정합니다."
+    },
+    {
+      "name": "Extrusion",
+      "desc": "레이를 쏠 때 투영 거리를 조절해 투사 오류를 줄입니다."
+    },
+    {
+      "name": "Cage",
+      "desc": "확장된 케이지 메쉬를 이용해 투사 오류를 방지합니다."
+    },
+    {
+      "name": "Margin",
+      "desc": "텍스처 이음새의 깨짐을 막기 위해 픽셀 여백을 줍니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "게임용 캐릭터 갑옷 최적화",
+      "steps": [
+        "고해상도 스컬프팅 갑옷과 저해상도 게임용 갑옷을 겹쳐 배치합니다.",
+        "게임용 갑옷에 UV 맵을 펴고 빈 이미지를 연결한 노드를 만듭니다.",
+        "Selected to Active를 켜고 노멀 맵을 굽습니다."
+      ]
+    },
+    {
+      "title": "하드서페이스 기계 표면 디테일 추출",
+      "steps": [
+        "볼트와 패널 라인이 파인 하이 폴리곤 패널을 로우 폴리곤 Base에 겹칩니다.",
+        "Bake Type을 Normal로 맞추고 외곽선 오류가 없도록 Extrusion 값을 미세 조정합니다.",
+        "추출된 노멀 맵을 메테리어의 Normal Map 노드에 연결해 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "노멀이 깨져서 나옵니다 → UV 맵이 겹치거나 시임(Seam) 위치가 잘못되었는지 확인하고 UV를 다시 폅니다.",
+    "투영 결과가 비어 있거나 검게 나옵니다 → Material에 Image Texture 노드가 추가되어 있고 활성화(Active) 상태인지 확인합니다.",
+    "표면에 투사 오류 자국이 생깁니다 → Extrusion 값을 조절하거나 Cage 메쉬를 따로 지정합니다."
+  ],
+  "related": [
+    "Cycles",
+    "Image Texture",
+    "Multiresolution Modifier",
+    "UV Editing"
+  ],
+  "videos": [
+    {
+      "id": "8cCk8h9Eotk",
+      "title": "How to Bake Perfect Normal Maps in Blender!",
+      "author": "UnrealMatter"
+    },
+    {
+      "id": "dPbrhqqrZck",
+      "title": "How to Bake Normal Maps (Blender Tutorial)",
+      "author": "Ryan King Art"
+    }
+  ],
+  "doc": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "UV",
+    "Image Texture",
+    "Material",
+    "Render",
+    "Render Engine",
+    "Cycles"
+  ],
+  "at": "2026-12-11T00:16:24.648450+00:00"
+}
