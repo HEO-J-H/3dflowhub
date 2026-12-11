@@ -4,23 +4,26 @@
   "tool": "Blender",
   "error": "Error: Cannot apply modifier for a curve object in edit mode",
   "title": "Error: Cannot apply modifier for a curve object in edit mode 오류 해결 방법",
-  "summary": "Error: Cannot apply modifier for a curve object in edit mode 오류는 Blender에서 커브 오브젝트가 에디트 모드(Edit Mode) 상태일 때 Modifier를 적용(Apply)하려고 하면 발생하는 메시지입니다. Modifier를 적용하려면 반드시 오브젝트 모드(Object Mode)로 전환해야 합니다.",
+  "summary": "Blender에서 커브 오브젝트가 Edit Mode 상태일 때 Modifier를 Apply하려고 하면 Error: Cannot apply modifier for a curve object in edit mode 오류가 발생합니다. Tab 키를 눌러 Object Mode로 전환한 뒤 Modifier를 적용하면 해결됩니다.",
   "causes": [
-    "커브 오브젝트가 Edit Mode 상태에서 Properties 패널의 Modifier 탭에서 Apply 버튼을 누른 경우",
-    "Python 스크립트나 애드온이 에디트 모드 상태에서 커브 Modifier를 강제로 적용하려고 시도한 경우"
+    "커브 오브젝트가 Edit Mode 상태인 경우 — 3D Viewport 상단의 모드 표시나 왼쪽 상단 메뉴를 통해 현재 Edit Mode인지 확인합니다.",
+    "Properties 패널의 Modifier 탭에서 Apply 버튼을 누른 경우 — 오브젝트 데이터 구조를 변경하는 연산이 Edit Mode에서 차단되었는지 확인합니다.",
+    "Python 스크립트나 애드온이 Edit Mode에서 커브 Modifier를 일괄 적용하려 한 경우 — 콘솔창의 오류 로그나 애드온 실행 상태를 확인합니다."
   ],
   "steps": [
-    "키보드의 Tab 키를 눌러 현재의 Edit Mode에서 빠져나와 Object Mode로 전환합니다.",
-    "3D Viewport 상단 왼쪽의 모드 선택 드롭다운 메뉴에서 직접 Object Mode를 선택합니다.",
-    "Properties 패널에서 Modifier 탭을 엽니다.",
-    "적용하려는 Modifier의 드롭다운 메뉴를 열고 Apply를 클릭합니다."
+    "키보드의 Tab 키를 눌러 현재의 Edit Mode에서 Object Mode로 전환합니다.",
+    "3D Viewport 상단 왼쪽의 모드 선택 메뉴(Mode Menu)에서 Object Mode를 직접 선택합니다.",
+    "Properties 패널에서 렌치 아이콘의 Modifier 탭을 엽니다.",
+    "적용하려는 Modifier 항목의 드롭다운 메뉴를 클릭합니다.",
+    "Apply를 선택하여 Modifier를 커브 데이터에 영구적으로 반영합니다."
   ],
   "check": [
-    "Modifier가 메쉬나 커브 데이터에 영구적으로 반영되어 스택에서 사라진 것을 확인합니다.",
-    "에디트 모드(Tab)로 다시 진입하여 정상적으로 편집이 가능한지 확인합니다."
+    "Modifier가 스택에서 사라지고 커브 데이터에 영구적으로 반영되었는지 Properties 패널에서 확인합니다.",
+    "Tab 키를 눌러 Edit Mode로 다시 진입하여 커브 정점 편집이 정상적으로 작동하는지 확인합니다."
   ],
   "prevent": [
-    "Modifier를 추가하거나 적용(Apply), 삭제 등 구조적인 변경을 할 때는 항상 Object Mode인지 확인하는 습관을 들입니다."
+    "Modifier를 추가, 적용, 삭제 등 구조를 변경할 때는 항상 Object Mode 상태인지 확인하는 습관을 들입니다.",
+    "복잡한 커브 편집 작업 전에는 Viewport 상단 헤더의 모드 상태를 먼저 확인합니다."
   ],
   "keywords": [
     "Blender 커브 Modifier 오류",
@@ -43,5 +46,21 @@
       "author": "Rithymation"
     }
   ],
-  "visuals_at": "2026-11-28T02:46:49+00:00"
+  "visuals_at": "2026-11-28T02:46:49+00:00",
+  "improved_at": "2026-12-11T05:57:04+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "메쉬 오브젝트에서 Apply가 안 되는 경우 — Edit Mode인지 확인하고 Tab 키로 Object Mode로 전환합니다.",
+    "Geometry Nodes Modifier가 적용되지 않는 경우 — 대상 오브젝트의 모드와 데이터 타입을 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "왜 Edit Mode에서는 Modifier를 적용할 수 없나요?",
+      "a": "Blender는 Modifier의 구조적 변경(Apply)을 오브젝트 전체 데이터에 반영하기 위해 Object Mode 상태를 요구합니다."
+    },
+    {
+      "q": "Tab 키를 눌렀는데도 Object Mode로 바뀌지 않아요.",
+      "a": "현재 다른 툴이 활성화되어 있거나 패널 입력 중일 수 있으므로 Viewport를 클릭한 후 Tab 키를 다시 누릅니다."
+    }
+  ]
 }
