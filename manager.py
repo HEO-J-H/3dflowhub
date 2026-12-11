@@ -561,6 +561,15 @@ def _content_output() -> dict:
         return {}
 
 
+def _idea_candidates(n: int = 8) -> list[dict]:
+    import aisetup
+    import showcase
+    out = [{"from": "AI로 만든 3D 웹·툴", "name": i["title"], "url": i.get("repo") or i["url"], "idea": i["idea"]}
+           for i in showcase.auto_items() if i.get("idea")]
+    out += [{"from": "AI 작업 환경", "name": x["repo"], "url": x["url"], "idea": x["idea"]} for x in aisetup.load() if x.get("idea")]
+    return out[-n:]
+
+
 def snapshot() -> dict:
     """AI 관리자가 볼 지표 (숫자 근거)."""
     posts = [core._load_json(f, {}) for f in core.POSTS_DIR.glob("*.json")]
@@ -614,6 +623,9 @@ def snapshot() -> dict:
         # 품질 성적표 (사장님 방향: 배울 수 있는 사이트가 먼저) — gaps 가 있으면 그것이 가장 큰 병목. 속도는 이미 자동 조절됨
         "scorecard": {k: v for k, v in core._load_json(core.ROOT / "memory" / "scorecard.json", {}).items() if k != "at"},
         "content_output": _content_output(),
+        # 수집한 작품·도구에서 뽑은 '3dflowhub 에 쓸 만한 것' — 글감·가이드 주제는 guide_topic 등 안전한 제안으로,
+        # 사이트 기능 추가는 사람 승인 제안으로. 라이선스 꼬리표 [글감·링크만] 이면 코드를 가져오지 않는다
+        "idea_candidates": _idea_candidates(),
         "config": {k: core.load_config().get(k) for k in ("interval", "max_items", "domains")},
     }
 

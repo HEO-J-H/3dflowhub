@@ -98,7 +98,8 @@ PINNED = [{
     "thumb": "https://raw.githubusercontent.com/xxxxskyxxx/JOYCG-3D/HEAD/docs/images/overview_ko.jpg",
     "info": "free web-based 3D modeler with animation and AI render",
     "note": "브라우저에서 바로 여는 무료 3D 모델러예요. 모델링·애니메이션·AI 이미지/영상 렌더를 한곳에서 하고 한국어도 지원해요.",
-    "at": "2026-12-12T00:00:00+00:00", "ai_made": False, "idea": "",
+    "at": "2026-12-12T00:00:00+00:00", "ai_made": False,
+    "idea": "[글감·링크만 · 라이선스 표시 없음] 설치 없이 브라우저에서 3D·AI 렌더를 해 보는 입문 가이드 주제로 소개",
     "risk": "개인 개발 신규 툴, 라이선스 표시 없음 — 상업 작업 전 제작자에게 확인",
 }]
 

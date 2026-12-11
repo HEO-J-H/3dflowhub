@@ -62,8 +62,9 @@ def describe(cands: list[dict]) -> dict:
         "These GitHub repos were found for 'building an AI-assisted 3D workflow'. Keep ONLY ones clearly useful for making 3D "
         "(DCC tools like Blender/Maya/Unreal/Houdini/3ds Max/Unity/Godot, 3D generation, 3D textures). Drop adult/NSFW, "
         "unrelated, spam, crypto. For each kept id return Korean: what (1 sentence, what it lets you do), need (what you need: "
-        "e.g. 'Claude Desktop + Blender 4.x', 'NVIDIA GPU 12GB+'), level (쉬움|보통|어려움 for a 3D artist who is not a programmer). "
-        'Return JSON {"items": {"<id>": {"what": "", "need": "", "level": ""}}}\n' + lst,
+        "e.g. 'Claude Desktop + Blender 4.x', 'NVIDIA GPU 12GB+'), level (쉬움|보통|어려움 for a 3D artist who is not a programmer), idea (1 Korean sentence ONLY if it could clearly improve "
+        "3dflowhub, a Korean AI-3D learning site — e.g. a guide topic or a site feature; else empty). "
+        'Return JSON {"items": {"<id>": {"what": "", "need": "", "level": "", "idea": ""}}}\n' + lst,
         system="You are a senior technical artist. Output JSON only. Do not invent requirements you cannot infer; say '저장소 안내 참고' instead.",
         max_tokens=2500, json_mode=True)) or {}
     return out.get("items") or {}
@@ -86,7 +87,7 @@ def refresh() -> int:
             break
         except Exception as e:  # noqa: BLE001
             core.log.info("AI 3D 환경 설명 실패 (%s): %s", area, e)
-    items = [{**c, **{k: str(v)[:200] for k, v in info[c["id"]].items() if k in ("what", "need", "level")}}
+    items = [{**c, **{k: str(v)[:200] for k, v in info[c["id"]].items() if k in ("what", "need", "level", "idea")}}
              for c in cands if c["id"] in info and info[c["id"]].get("what") and "참고" not in str(info[c["id"]]["what"])]
     for x in items:
         x["risk"] = license_risk(x)
@@ -139,6 +140,7 @@ PINNED = [{
     "need": "Windows·macOS (Linux 베타), 설치 파일은 angelo.studio 에서",
     "level": "쉬움",
     "risk": "라이선스 표기가 GitHub(GPL-3.0)와 사이트(GPL-2.0)에서 달라요 — 상업 작업 전 원문 확인",
+    "idea": "'Blender + MCP 연결' 과 'AI 내장 Blender(Angelo)' 를 비교하는 한국어 가이드 — 설치 난이도·비용·할 수 있는 일",
 }]
 
 
