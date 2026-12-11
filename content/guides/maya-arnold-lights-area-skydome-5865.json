@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Arnold lights (Area, SkyDome)",
   "title": "Arnold 조명",
-  "summary": "Maya에서 Arnold 렌더러를 사용하여 물리적으로 정확한 빛과 자연스러운 감쇠를 표현하는 광원 시스템입니다. 실내외 렌더링에서 부드러운 그림자와 사실적인 반사를 만드는 데 사용됩니다.",
+  "summary": "Maya에서 Arnold 렌더러로 Area Light와 Skydome Light를 배치해 물리적으로 정확한 빛과 부드러운 그림자를 만드는 기능입니다. 실내외 렌더링에서 자연광과 제품 Studio 조정을 할 때 씁니다.",
   "when": [
-    "실내 건축 렌더링에서 창문을 통해 들어오는 자연광을 표현할 때",
-    "제품 스튜디오 샷에서 부드러운 하이라이트와 확산광을 만들 때",
-    "야외 환경에서 HDRI 텍스처를 활용해 주변광과 배경을 한 번에 설정할 때"
+    "실내 건축 렌더링에서 창문을 통과하는 자연광을 표현할 때",
+    "제품 Studio 샷에서 부드러운 하이라이트와 확산광을 만들 때",
+    "야외 환경에서 HDRI 텍스처로 주변광과 배경을 한 번에 설정할 때"
   ],
   "steps": [
-    "메인 메뉴 상단에서 Rendering 또는 Modeling 메뉴 세트로 전환합니다.",
-    "상단 메뉴 바에서 Arnold → Lights 로 이동합니다.",
-    "원하는 광원(예: Skydome Light, Area Light)을 클릭하여 Viewport에 생성합니다.",
-    "Channel Box 또는 Attribute Editor 에서 광원의 세부 속성을 조정합니다.",
-    "Arnold RenderView 를 열어 조명 결과물을 실시간으로 확인합니다."
+    "메뉴 세트를 Rendering으로 전환합니다.",
+    "상단 메뉴에서 Arnold → Lights로 이동합니다.",
+    "Skydome Light나 Area Light를 클릭해 Viewport에 생성합니다.",
+    "Attribute Editor에서 Intensity와 Exposure를 조절합니다.",
+    "Arnold RenderView를 열어 결과를 실시간으로 확인합니다."
   ],
   "params": [
     {
@@ -46,26 +46,34 @@
   ],
   "examples": [
     {
-      "title": "실내 스튜디오 제품 조명",
+      "title": "실내 Studio 제품 조명",
       "steps": [
-        "Create → Arnold → Light → Area Light 를 생성하여 제품 위쪽에 배치합니다.",
-        "Attribute Editor 에서 Scale 툴(R)을 사용해 Area Light 의 크기를 키워 부드러운 그림자를 만듭니다.",
-        "Intensity 와 Exposure 값을 조절하여 제품 표면에 은은한 하이라이트를 연출합니다."
+        "Arnold → Light → Area Light를 생성해 제품 위쪽에 배치합니다.",
+        "Scale 툴로 Area Light의 크기를 키워 부드러운 그림자를 만듭니다.",
+        "Intensity와 Exposure를 조절해 은은한 하이라이트를 연출합니다."
       ]
     },
     {
       "title": "HDRI 환경광 설정",
       "steps": [
-        "Create → Arnold → Light → Skydome Light 를 생성합니다.",
-        "Attribute Editor 의 Color 탭 옆 체커보드 버튼을 눌러 File 노드를 연결합니다.",
-        "Image Name 경로에서 준비된 HDRI 이미지(.exr 또는 .hdr)를 불러옵니다."
+        "Arnold → Light → Skydome Light를 생성합니다.",
+        "Attribute Editor의 Color 옆 체커보드 버튼을 눌러 File 노드를 연결합니다.",
+        "Image Name 경로에서 HDRI 이미지(.exr 또는 .hdr)를 불러옵니다."
+      ]
+    },
+    {
+      "title": "창문 자연광 연출",
+      "steps": [
+        "Arnold → Light → Area Light를 생성하고 창문 바깥쪽에 놓습니다.",
+        "Shape 탭의 Light Shape를 Quad에서 Rectangle로 바꿉니다.",
+        "Color 온도를 주광색으로 설정해 실내 분위기를 맞춥니다."
       ]
     }
   ],
   "mistakes": [
-    "조명을 만들었는데 화면이 완전히 검은색일 때 → Intensity나 Exposure 값이 너무 낮거나 기본 활성화가 꺼져 있는지 확인합니다.",
-    "그림자 경계선에 지글거리는 노이즈가 심할 때 → Light의 Samples 값을 2 이상으로 높여줍니다.",
-    "Skydome Light에 HDRI를 넣었는데 배경이 하얗게 나오거나 타버릴 때 → Camera 샘플 값을 높이거나 Skydome의 Visibility 옵션에서 Camera 체크를 해제합니다."
+    "조명을 만들었는데 화면이 검은색일 때 → Intensity나 Exposure 값이 너무 낮지 않은지 확인합니다.",
+    "그림자 경계선에 지글거리는 노이즈가 심할 때 → Light의 Samples 값을 높여줍니다.",
+    "Skydome Light에 HDRI를 넣었는데 배경이 하얗게 탈 때 → Skydome의 Visibility 옵션에서 Camera 체크를 해제합니다."
   ],
   "related": [
     "Arnold RenderView",
@@ -100,5 +108,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 UI 경로와 아티스트가 바로 쓸 수 있는 실무 팁을 포함하여 명확한 가이드를 작성하세요."
-  }
+  },
+  "improved_at": "2026-12-11T19:49:30.893490+00:00",
+  "improve_note": "메뉴 경로와 단계를 정돈하고, 예시를 3개로 맞추었으며, 검색용 요약문을 가이드라인에 맞게 수정함."
 }
