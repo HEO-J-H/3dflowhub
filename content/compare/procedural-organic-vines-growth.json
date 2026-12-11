@@ -1,0 +1,84 @@
+{
+  "id": "procedural-organic-vines-growth",
+  "title": "프로시저럴 덩굴 및 식물 성장 생성",
+  "task": "Rule-based procedural generation and animation of climbing vines and organic plant growth over geometry.",
+  "summary": "규칙 기반 덩굴 및 식물 성장을 지오메트리 위에 절차적으로 생성하고 애니메이션하는 작업입니다. 각 3D DCC와 엔진은 스플라인 성장 알고리즘, 충돌 감지 및 인스턴싱 아키텍처 방식에 따라 워크플로우가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier Properties → Add Modifier → Geometry Nodes",
+      "how": "Geometry Nodes 네트워크에서 Raycast와 Simulation Zone을 조합해 표면을 타고 자라는 덩굴 노드 네트워크를 구축합니다.",
+      "strength": "시뮬레이션 노드를 통한 유연한 성장 애니메이션 제어",
+      "limit": "복잡한 노드 네트워크 구성 필요"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Create Panel → Geometry → AEC Extended → Foliage",
+      "how": "기본 Foliage 오브젝트를 배치하거나 서드파티 플러그인(Ivy Generator 등)을 연동해 표면을 따라 덩굴을 생성합니다.",
+      "strength": "빠른 배치와 직관적인 파라미터 조절",
+      "limit": "네이티브 시뮬레이션의 한계로 외부 플러그인 의존성 높음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Generate 메뉴셋 → Paint Effects → Get Brush → Vines",
+      "how": "Paint Effects 스트로크를 표면을 따라 그리거나 비주얼 프로그래밍(Bifrost)을 활용해 덩굴 성장을 구현합니다.",
+      "strength": "정교한 브러시 기반 수동 제어와 Bifrost 확장성",
+      "limit": "실시간 상호작용 및 파라미터 수정의 복잡성"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → L-System 또는 SOP 네트워크",
+      "how": "L-System 노드와 Ray 노드를 연결하여 규칙 기반으로 식물이 표면을 타고 자라나는 정밀한 프로시저럴 시스템을 만듭니다.",
+      "strength": "업계 최고 수준의 규칙 기반 식물 생성 및 시뮬레이션",
+      "limit": "가파른 학습 곡선"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → PCG (Procedural Content Generation) 프레임워크 또는 에픽게임즈 마켓플레이스 플러그인",
+      "how": "PCG 그래프를 통해 표면 메시 위에 식물 인스턴스를 절차적으로 분산 배치하고 성장 애니메이션을 적용합니다.",
+      "strength": "실시간 렌더링 환경에서의 대규모 인스턴싱 최적화",
+      "limit": "세밀한 줄기 성장 시뮬레이션에는 별도 에셋 필요"
+    },
+    {
+      "tool": "Cinema 4D",
+      "where": "Create 메뉴 → Simulation → Grow & Deflect 또는 MoGraph",
+      "how": "C4D의 통합 시뮬레이션 시스템과 MoGraph 효과기를 활용해 오브젝트 표면을 따라 자라나는 덩굴 모션을 제작합니다.",
+      "strength": "모션 그래픽 워크플로우와의 매끄러운 통합",
+      "limit": "복잡한 식물 생태계 시뮬레이션에는 기능 제한"
+    }
+  ],
+  "pick": [
+    {
+      "case": "건물 외벽을 타고 불규칙하게 자라나는 대규모 덩굴 애니메이션",
+      "tool": "Houdini",
+      "why": "L-System과 표면 충돌 알고리즘을 결합해 가장 자연스러운 유기적 성장을 대규모로 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "블렌더 내에서 노드 조작으로 실시간 성장을 제어하고 싶을 때",
+      "tool": "Blender",
+      "why": "Geometry Nodes의 Simulation Zone을 활용해 외부 플러그인 없이도 정교한 성장 애니메이션을 만들 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 대형 지형과 건축물에 대량의 식물을 자동 분산할 때",
+      "tool": "Unreal Engine",
+      "why": "PCG 프레임워크를 이용해 실시간으로 표면 데이터를 분석하고 효율적으로 인스턴싱할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "내보내기 전 Transform Scale을 반드시 1.0으로 Apply하여 크기 오류를 방지합니다.",
+    "Z-Up(Maya, Unreal)과 Y-Up(3ds Max, Blender) 축 변환 설정을 확인합니다.",
+    "덩굴 줄기 메시는 에셋 경량화를 위해 Alembic(.abc) 또는 FBX 캐시로 전달합니다.",
+    "머티리얼 호환성을 위해 텍스처 경로를 상대 경로로 지정하고 PBR 명명 규칙을 통일합니다."
+  ],
+  "apply": [
+    "폐허가 된 도시 건축물 외벽에 덩굴이 서서히 감겨 올라가는 오프닝 시퀀스 제작",
+    "판타지 게임 배경에서 마법의 빛을 따라 자라나는 생체형 식물 경로 시각화",
+    "건축 시각화에서 준공 후 시간이 흐름에 따라 건물이 자연으로 뒤덮이는 타임랩스 연출"
+  ],
+  "pitfalls": [
+    "덩굴이 표면을 파고들거나 공중에 떠요 → 표면 노멀 방향을 확인하고 레이캐스트 오프셋 값을 조정합니다.",
+    "성장 애니메이션 렌더링 시 폴리곤이 깨져요 → 프로시저럴 생성 시 기본 세그먼트 수가 부족한지 확인하고 해상도를 높입니다.",
+    "다른 툴로 내보냈을 때 인스턴스가 깨져요 → 인스턴스 지오메트리를 실제 메시(Realize Instances)로 변환 후 내보냅니다."
+  ],
+  "at": "2026-12-11T02:16:14+00:00"
+}
