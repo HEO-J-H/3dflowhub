@@ -5,19 +5,18 @@
   "group": "재질",
   "name": "File texture node",
   "title": "File 텍스처 연결",
-  "summary": "Maya의 File texture node는 이미지 파일을 3D Shader의 컬러나 범프 맵 등으로 불러와 오브젝트 표면에 입혀주는 핵심 노드입니다. 2D 이미지를 3D 공간에 연결하는 다리 역할을 합니다.",
+  "summary": "Maya의 File texture node는 이미지 파일을 3D Shader의 컬러나 범프 맵 등으로 불러와 오브젝트 표면에 입히는 기능입니다. 캐릭터나 배경에 실제 질감을 적용할 때 씁니다.",
   "when": [
-    "캐릭터나 배경 오브젝트에 실제 질감(컬러, 거칠기 등)을 적용할 때",
+    "캐릭터나 배경 오브젝트에 실제 질감을 적용할 때",
     "하이트 맵이나 노멀 맵을 사용해 입체적인 표면 디테일을 살릴 때",
     "나무, 벽돌 등의 패턴 이미지를 머티리얼에 반복 배치할 때"
   ],
   "steps": [
-    "상단 메뉴 바에서 Windows → Rendering Editors → Hypershade 를 클릭하여 Hypershade 창을 엽니다.",
-    "좌측 Create 탭의 Maya → Surface 또는 Arnold 영역에서 표준 머티리얼(예: aiStandardSurface)을 클릭하여 생성합니다.",
-    "생성된 머티리얼을 우클릭하고 Graph Network를 선택하여 Node Editor에 노드 관계를 띄웁니다.",
-    "Node Editor 탭 상단의 검색창 또는 Tab 키를 눌러 'file'을 입력하고 File texture 노드를 생성합니다.",
-    "File 노드의 Out Color 소켓을 드래그하여 aiStandardSurface 노드의 Base Color 소켓에 연결합니다.",
-    "File 노드를 선택하고 우측 Attribute Editor에서 Image Name 옆의 폴더 아이콘을 눌러 사용할 이미지 파일을 불러옵니다.",
+    "Windows → Rendering Editors → Hypershade를 클릭해 Hypershade 창을 엽니다.",
+    "Hypershade 창 좌측 Create 탭에서 표준 머티리얼을 클릭해 생성합니다.",
+    "Tab 키를 눌러 file을 검색한 뒤 File texture 노드를 생성합니다.",
+    "File 노드의 Out Color 소켓을 머티리얼의 Base Color 소켓에 드래그해 연결합니다.",
+    "File 노드를 선택하고 Attribute Editor의 Image Name에서 불러올 이미지 파일을 지정합니다.",
     "Viewport에서 숫자 6번을 눌러 텍스처가 적용된 결과를 확인합니다."
   ],
   "params": [
@@ -46,26 +45,34 @@
     {
       "title": "벽돌 건물 외벽 텍스처 적용하기",
       "steps": [
-        "Hypershade에서 aiStandardSurface 머티리얼을 만들고 건물 오브젝트에 할당합니다.",
-        "File 노드를 생성하여 벽돌 컬러 이미지(Diffuse)를 불러옵니다.",
-        "File 노드의 Out Color를 aiStandardSurface의 Base Color에 연결합니다.",
-        "Attribute Editor의 Repeat UV 값을 U: 4, V: 4로 높여 벽돌 패턴을 촘촘하게 반복시킵니다."
+        "Hypershade에서 머티리얼을 만들고 건물 오브젝트에 할당합니다.",
+        "File 노드를 생성해 벽돌 컬러 이미지를 불러옵니다.",
+        "File 노드의 Out Color를 머티리얼의 Base Color에 연결합니다.",
+        "Attribute Editor의 Repeat UV 값을 높여 벽돌 패턴을 반복시킵니다."
       ]
     },
     {
       "title": "노멀 맵으로 금속 스크래치 표현하기",
       "steps": [
-        "금속 머티리얼에 연결된 File 노드를 생성하고 스크래치 노멀 맵 이미지를 불러옵니다.",
+        "File 노드를 생성해 스크래치 노멀 맵 이미지를 불러옵니다.",
         "File 노드의 Color Space를 Raw로 설정합니다.",
-        "File 노드와 머티리얼 사이에 bump2d 노드를 추가하여 연결합니다.",
-        "bump2d 노드의 Out Normal을 머티리얼의 Normal Camera 소켓에 연결합니다."
+        "File 노드와 머티리얼 사이에 bump2d 노드를 추가합니다.",
+        "bump2d 노드의 Out Normal을 머티리얼의 Normal Camera에 연결합니다."
+      ]
+    },
+    {
+      "title": "알파 채널을 이용한 나뭇잎 투명도 표현하기",
+      "steps": [
+        "File 노드를 생성해 투명도가 포함된 나뭇잎 이미지를 불러옵니다.",
+        "File 노드의 Out Transparency를 머티리얼의 Opacity에 연결합니다.",
+        "필요시 File노드 속성에서 Alpha Is Luminance 옵션을 켭니다."
       ]
     }
   ],
   "mistakes": [
-    "노멀 맵이나 러프니스 맵을 불러왔는데 색감이 이상함 → File 노드의 Color Space를 sRGB에서 Raw로 변경합니다.",
-    "텍스처 이미지를 바꿨는데 화면에 반영되지 않음 → Attribute Editor의 File 노드 하단에서 Reload 버튼을 클릭합니다.",
-    "텍스처가 오브젝트에 찌그러져서 나옴 → UV 편집이 되어 있지 않은 상태이므로 UV Editor를 열어 UV를 다시 풉니다."
+    "노멀 맵의 색감이 이상함 → File 노드의 Color Space를 Raw로 변경합니다.",
+    "이미지를 바꿨는데 화면에 반영되지 않음 → Attribute Editor의 Reload 버튼을 클릭합니다.",
+    "텍스처가 찌그러져 나옴 → UV Editor를 열어 UV를 다시 풉니다."
   ],
   "related": [
     "Hypershade",
@@ -96,5 +103,7 @@
     "Maya",
     "Surface"
   ],
-  "at": "2026-11-09T08:56:25.315917+00:00"
+  "at": "2026-11-09T08:56:25.315917+00:00",
+  "improved_at": "2026-12-11T14:51:06.573481+00:00",
+  "improve_note": "Hypershade 및 노드 연결 단계 정돈, 예시 3개 확충, 검색용 요약 길이 및 문체 다듬기"
 }

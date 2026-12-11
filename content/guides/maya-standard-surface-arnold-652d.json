@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "Standard Surface (Arnold)",
   "title": "Standard Surface — Arnold 재질",
-  "summary": "Maya Standard Surface(Arnold)는 물리 기반(PBR) 라이팅을 완벽하게 지원하는 Arnold 렌더러의 표준 셰이더입니다. 유리, 금속, 플라스틱 등 실제 세계의 거의 모든 재질을 사실적으로 표현할 수 있습니다.",
+  "summary": "Maya의 Standard Surface(Arnold) Shader로 유리와 금속 같은 물리 기반(PBR) 재질을 설정하는 방법을 다룹니다. 사실적인 렌더링을 구현할 때 씁니다.",
   "when": [
-    "유리나 물처럼 빛이 투과하고 굴절되는 투명한 재질을 만들 때",
+    "유리나 물처럼 빛이 투과하는 투명한 재질을 만들 때",
     "금속, 크롬, 알루미늄 등 반사율이 높은 하드서페이스 재질을 표현할 때",
     "실제 사진처럼 사실적인 PBR 텍스처를 3D 모델에 적용할 때"
   ],
   "steps": [
-    "Hypershade 창을 엽니다 (Windows → Rendering Editors → Hypershade).",
-    "Create 태블릿 또는 창 좌측 Create 바에서 Arnold → Shader → standardSurface를 클릭해 Shader를 생성합니다.",
-    "모델링 오브젝트를 우클릭하고 'Assign Material to Selection'을 선택하여 standardSurface를 적용합니다.",
-    "Attribute Editor에서 standardSurface 노드를 선택하고 Base, Specular, Transmission 등의 파라미터를 조절합니다.",
-    "Render View에서 Arnold IPR(Interactive Production Rendering)을 실행해 결과를 확인합니다."
+    "Windows → Rendering Editors → Hypershade 경로로 Hypershade 창을 엽니다.",
+    "좌측 Create 탭에서 Arnold → Shader → standardSurface를 눌러 Shader를 생성합니다.",
+    "오브젝트를 우클릭하고 Assign Material to Selection을 골라 Shader를 입힙니다.",
+    "Attribute Editor에서 Base, Specular, Transmission 값을 조절합니다.",
+    "Arnold IPR 렌더러를 켜고 결과를 확인합니다."
   ],
   "params": [
     {
@@ -48,24 +48,31 @@
     {
       "title": "투명한 유리 컵 만들기",
       "steps": [
-        "standardSurface Shader를 생성하고 컵에 적용합니다.",
+        "standardSurface Shader를 생성하고 컵 모델에 적용합니다.",
         "Transmission 값을 1.0으로 올려 투명하게 만듭니다.",
-        "IOR(Index of Refraction) 값을 유리에 맞는 1.5로 설정합니다.",
-        "Specular Roughness를 낮추어 매끄러운 유리 표면을 만듭니다."
+        "IOR 값을 유리에 맞는 1.5로 설정합니다."
       ]
     },
     {
-      "title": "리얼한 자동차 도색(Car Paint) 표현",
+      "title": "금속 재질 표현하기",
       "steps": [
-        "Base Color를 원하는 색상(예: 빨간색)으로 설정합니다.",
-        "Metalness를 조절하고 Specular Roughness를 낮추어 유광 코팅 느낌을 냅니다.",
-        "Bump 또는 Normal 맵을 연결해 미세한 요철을 추가합니다."
+        "Metalness 값을 1.0으로 설정합니다.",
+        "Base Color를 원하는 금속 색상으로 지정합니다.",
+        "Specular Roughness를 낮추어 매끄러운 반사를 만듭니다."
+      ]
+    },
+    {
+      "title": "자동차 도색 표현하기",
+      "steps": [
+        "Base Color를 원하는 색상으로 지정합니다.",
+        "Metalness를 적당히 올리고 Specular Roughness를 낮추어 유광 코팅 느낌을 냅니다.",
+        "Bump 맵을 연결해 미세한 요철을 추가합니다."
       ]
     }
   ],
   "mistakes": [
-    "Transmission을 높였는데 유리가 검게 나옵니다 → Arnold Render Settings에서 Ray Depth(특히 Transmission 수치)를 기본값보다 높여주세요.",
-    "텍스처를 연결했는데 Viewport에 반영되지 않습니다 → Hypershade에서 Viewport 텍스처 미리보기 버튼(6번 키 또는 텍스처 아이콘)을 켜주세요."
+    "Transmission을 높였는데 유리가 검게 나옵니다 → Arnold Render Settings에서 Transmission Ray Depth를 기본값보다 높입니다.",
+    "텍스처를 연결했는데 Viewport에 보이지 않습니다 → Hypershade에서 Viewport 텍스처 미리보기 버튼을 켭니다."
   ],
   "related": [
     "Arnold Render",
@@ -102,5 +109,7 @@
     "score": 10,
     "defects": [],
     "fix_hint": "Maya Arnold의 Standard Surface 셰이더 설정 방법, 주요 파라미터, 실습 예제 및 트러블슈팅이 정확한 공식 메뉴 경로와 영문 UI 명칭으로 잘 작성되었습니다."
-  }
+  },
+  "improved_at": "2026-12-11T14:49:15.142922+00:00",
+  "improve_note": "summary 글자 수를 맞추고, steps 경로를 정돈했으며, examples를 3개로 맞추고 실수를 간결하게 다듬음."
 }
