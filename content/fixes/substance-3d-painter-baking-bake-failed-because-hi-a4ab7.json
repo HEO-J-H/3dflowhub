@@ -4,25 +4,27 @@
   "tool": "Substance 3D",
   "error": "Painter: [Baking] Bake failed because high-poly mesh normal map format is incompatible",
   "title": "Painter: [Baking] Bake failed because high-poly mesh normal map format is incomp",
-  "summary": "Substance 3D Painter에서 Baking을 실행할 때 하이 폴리곤 모델에 적용된 노멀맵 포맷이 호환되지 않아 계산이 멈추는 오류입니다.",
+  "summary": "Substance 3D Painter에서 Baking 중 하이 폴리곤 메시의 노멀맵 포맷 비호환으로 실패하는 오류입니다. 지원되지 않는 텍스처 압축 방식이나 잘못된 좌표계가 원인이며, 표준 포맷으로 재저장하고 좌표계를 일치시켜 해결합니다.",
   "causes": [
-    "하이 폴리곤 모델에 포함된 노멀맵이 Painter가 지원하지 않는 압축 방식이나 포맷으로 저장되어 있습니다.",
-    "OpenGL 방식과 DirectX 방식의 노멀맵 좌표계(Green 채널 방향)가 일치하지 않습니다.",
-    "하이 폴리곤 오브젝트에 잘못된 노멀 데이터나 비정상적인 텍스처 채널이 연결되어 있습니다."
+    "하이 폴리곤 노멀맵 포맷 — Painter가 읽지 못하는 압축 포맷인지 파일 형식을 확인합니다.",
+    "좌표계 불일치 — DirectX와 OpenGL 방식의 Green 채널 방향이 서로 다른지 확인합니다.",
+    "비정상적 텍스처 데이터 — 텍스처 채널 비트 심도가 잘못 지정되었는지 확인합니다."
   ],
   "steps": [
-    "3D DCC 툴이나 외부에서 가져온 하이 폴리곤 모델의 노멀맵 설정을 확인합니다.",
-    "하이 폴리곤 모델의 노멀맵을 표준 포맷(예: PNG 또는 TIFF, 8비트/16비트)으로 다시 저장합니다.",
-    "노멀맵의 DirectX와 OpenGL 좌표계 형식이 일치하는지 확인하고 필요시 반전합니다.",
-    "Substance 3D Painter의 Bake Mesh Maps 창을 다시 열고 하이 폴리곤 모델을 교체하거나 재임포트합니다."
+    "외부 3D 툴이나 이미지 편집기에서 하이 폴리곤 모델에 쓰인 노멀맵 파일을 엽니다.",
+    "파일을 표준 8비트 또는 16비트 포맷(PNG 또는 TIFF)으로 다시 저장합니다.",
+    "Substance 3D Painter를 실행하고 Texture Set Settings 패널에서 Bake Mesh Maps를 엽니다.",
+    "High Definition Meshes 항목에 올바른 포맷으로 수정된 하이 폴리곤 모델을 다시 연결합니다.",
+    "좌표계 설정에서 프로젝트와 노멀맵의 DirectX/OpenGL 방향이 일치하는지 확인합니다.",
+    "창 아래의 Bake [Texture Name] 버튼을 눌러 Baking을 다시 실행합니다."
   ],
   "check": [
-    "Bake Mesh Maps 창에서 오류 메시지가 사라지고 정상적으로 Baking 진행률 바가 움직이는지 확인합니다.",
-    "텍스처 Viewport에서 노멀맵과 곡률 맵이 깨짐 없이 정확하게 투영되었는지 확인합니다."
+    "Bake Mesh Maps 창의 진행률 바가 멈추지 않고 완료되는지 확인합니다.",
+    "Viewport에서 노멀 세부 묘사가 깨짐 없이 투영되었는지 확인합니다."
   ],
   "prevent": [
-    "하이 폴리곤 모델을 내보낼 때 노멀맵 포맷은 표준 방식을 유지합니다.",
-    "프로젝트를 시작할 때 로우 폴리곤과 하이 폴리곤의 노멀맵 좌표계 설정 방향을 통일합니다."
+    "하이 폴리곤 모델을 내보낼 때 노멀맵은 압축 없는 표준 포맷으로 저장합니다.",
+    "프로젝트 생성 단계에서 로우 폴리곤과 하이 폴리곤의 노멀 좌표계 기준을 통일합니다."
   ],
   "keywords": [
     "Painter Baking 오류",
@@ -46,5 +48,21 @@
       "author": "Ghost Studios"
     }
   ],
-  "visuals_at": "2026-12-07T02:47:23+00:00"
+  "visuals_at": "2026-12-07T02:47:23+00:00",
+  "improved_at": "2026-12-11T12:08:41+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "하이 폴리곤 파일 경로에 지원하지 않는 특수문자가 포함된 경우 → 파일명을 영문과 숫자로 변경합니다.",
+    "메모리 부족으로 Baking이 멈추는 경우 → Texture Set Resolution를 낮추고 다시 시도합니다."
+  ],
+  "faq": [
+    {
+      "q": "노멀맵 포맷은 어떤 형식이 가장 안전한가요?",
+      "a": "압축률이 없는 8비트 또는 16비트 PNG 또는 TIFF 형식이 가장 호환성이 좋습니다."
+    },
+    {
+      "q": "DirectX와 OpenGL 노멀맵은 어떻게 구분하나요?",
+      "a": "Green 채널의 초록색 음영 방향이 위쪽(DirectX)인지 아래쪽(OpenGL)인지에 따라 구분하며 Painter 설정에서 전환할 수 있습니다."
+    }
+  ]
 }
