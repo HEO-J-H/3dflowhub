@@ -1,0 +1,105 @@
+{
+  "id": "blender-offset-edge-slide-9a63",
+  "guide_id": "blender-offset-edge-slide-9a63",
+  "tool": "Blender",
+  "name": "Offset Edge Slide",
+  "title": "Offset Edge Slide — 양쪽 엣지 추가",
+  "overview": "Blender의 Offset Edge Slide는 선택한 에지 루프를 기준으로 양옆에 평행한 새로운 에지를 동시에 생성한 뒤, 인접한 면의 흐름을 따라 슬라이드시키는 도구입니다. 메쉬의 전체적인 볼륨과 Topology를 유지하면서 입체적인 디테일을 추가할 때 유용하게 쓰입니다.",
+  "access": "Edit Mode 진입 후 상단 메뉴 Mesh → Edge → Offset Edge Slide 실행. 또는 검색창(F3)에서 'Offset Edge Slide' 검색",
+  "options": [
+    {
+      "name": "Factor",
+      "value": "-1.0 ~ 1.0 (기본값 0.0)",
+      "effect": "오프셋 에지가 생성되는 위치와 슬라이드 비율을 조절합니다.",
+      "tip": "Mouse 드래그로 직관적으로 거리를 맞춘 뒤, Operator 패널에서 정확한 수치를 입력합니다."
+    },
+    {
+      "name": "Correction",
+      "value": "체크박스 (기본값 켜짐)",
+      "effect": "왜곡된 UV나 메쉬 비율을 보정하며 슬라이드합니다.",
+      "tip": "텍스처가 늘어나는 현상을 막으려면 켜둔 상태를 유지합니다."
+    },
+    {
+      "name": "Even",
+      "value": "체크박스",
+      "effect": "인접한 에지의 길이에 맞춰 균일한 간격을 유지합니다.",
+      "tip": "복잡한 곡면에서 간격이 불균일해질 때 활성화합니다."
+    },
+    {
+      "name": "Mirrored",
+      "value": "체크박스",
+      "effect": "대칭 구조로 에지를 생성하고 슬라이드합니다.",
+      "tip": "대칭형 모델링 작업 시 균형을 맞추기 좋습니다."
+    },
+    {
+      "name": "Flip",
+      "value": "체크박스",
+      "effect": "슬라이드 방향을 반대로 뒤집습니다.",
+      "tip": "양옆으로 벌어지는 방향이 반대로 지정되었을 때 체크합니다."
+    },
+    {
+      "name": "Clamp",
+      "value": "체크박스 (기본값 켜짐)",
+      "effect": "다른 에지 한계를 넘어가지 않도록 이동 범위를 제한합니다.",
+      "tip": "에지가 서로 겹치거나 꼬이는 현상을 방지합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Edge Select Mode",
+      "desc": "숫자 2 키로 전환하는 모드로, Offset Edge Slide를 실행하기 위해 반드시 에지 루프가 선택되어 있어야 하는 상태입니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "하드서페이스 모델링에 지지 엣지(Support Edge) 추가하기",
+      "steps": [
+        "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "숫자 2 키를 눌러 Edge Select 모드로 바꿉니다.",
+        "Alt + 클릭으로 각진 형태의 중심 에지 루프를 선택합니다.",
+        "Mesh → Edge → Offset Edge Slide를 실행합니다.",
+        "Mouse를 움직여 중심선 양옆으로 에지를 밀어내어 둥글기를 조절하고 클릭합니다.",
+        "Operator 패널에서 Factor 값을 확인하고 확정합니다."
+      ]
+    },
+    {
+      "title": "패널 라인 홈(Panel Line) 표현을 위한 엣지 루프 생성",
+      "steps": [
+        "패널 라인을 넣을 위치의 에지 루프를 선택합니다.",
+        "Offset Edge Slide를 실행하여 간격을 가깝게 설정합니다.",
+        "생성된 에지들을 Bevel (Ctrl + B) 또는 Extrude Region으로 가라앉혀 홈을 만듭니다.",
+        "Subdivision Surface Modifier를 추가해 형태를 다듬습니다."
+      ]
+    },
+    {
+      "title": "캐릭터 의상 절개선 Topology 정리",
+      "steps": [
+        "의상 모델의 봉인선이나 절개선이 지나갈 위치의 에지를 선택합니다.",
+        "Offset Edge Slide로 양옆에 루프를 만들어 촘촘한 세그먼트를 확보합니다.",
+        "생성된 에지를 따라 Vertex를 미세 조정하여 자연스러운 주름 흐름을 잡습니다."
+      ]
+    }
+  ],
+  "performance": [
+    "{'name': '고밀도 메쉬 주의', 'desc': '백만 개 이상의 폴리곤을 가진 하이폴리메쉬에서 실행하면 연산 지연이 발생할 수 있습니다. 필요한 부분만 남기고 숨기거나(H 키) Low-Poly 상태에서 작업하세요.'}",
+    "{'name': 'Subdivision Surface 비활성화', 'desc': 'Modifier 스택에서 Subdivision Surface가 실시간으로 켜져 있으면 슬라이드 반응이 느려집니다. 작업 중에만 Viewport 표시를 끄고 진행하세요.'}"
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Offset Edge Slide 메뉴가 비활성화되어 있습니다.",
+      "fix": "Edit Mode가 아니거나 에지 루프가 올바르게 선택되지 않은 상태입니다. Tab 키로 에디트 모드인지 확인하고 Alt + 클릭으로 단일 에지 루프를 다시 선택하세요."
+    },
+    {
+      "symptom": "에지가 한쪽으로만 생성되거나 엉뚱한 방향으로 이동합니다.",
+      "fix": "선택한 에지가 완전한 루프(Edge Loop) 형태인지 확인하세요. T자 형태의 교차점이 있으면 루프가 끊어져 정상 작동하지 않습니다."
+    },
+    {
+      "symptom": "슬라이드 도중 메쉬가 심하게 찌그러집니다.",
+      "fix": "Object 모드에서 Object → Apply → Scale (Ctrl + A)을 실행해 스케일을 1.0으로 초기화한 뒤 다시 시도하세요."
+    }
+  ],
+  "versions": "Blender 3.x 및 4.x 최신 버전에서 동일한 경로와 옵션으로 지원됩니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Offset%20Edge%20Slide",
+  "grounded": true,
+  "at": "2026-12-11T22:29:59+00:00"
+}
