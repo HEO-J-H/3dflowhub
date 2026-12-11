@@ -374,6 +374,7 @@ def make_guide(tool: str, group: str, name: str, title_ko: str, url: str | None)
     }
 
 
+VAGUE_TOOLS = ("AI 3D", "가우시안 스플래팅")  # 실제 툴이 아닌 분야 이름 — 지어낸 메뉴가 나와 숨김 (2026-12-11: 88+110개)
 AI_BRIDGE = "AI 결과물 다듬기"  # AI 3D → DCC 를 잇는 가이드 묶음
 
 
@@ -382,7 +383,7 @@ def extra_topics() -> list[tuple]:
     # 도구가 'AI 3D' 인 주제는 받지 않음: 실제 툴이 없어 '있지도 않은 AI 패널'을 지어낸 가이드 88개가 나왔음 (2026-12-11 숨김)
     # → AI 3D 주제는 실제 도구 이름(Blender·Tripo·Nerfstudio 등)을 tool 로 써야 함
     return [tuple(t) for t in core.load_strategy().get("guide_topics", [])
-            if isinstance(t, list) and len(t) == 5 and t[0] != "AI 3D"]
+            if isinstance(t, list) and len(t) == 5 and t[0] not in VAGUE_TOOLS]
 
 
 def pending() -> list[tuple]:
