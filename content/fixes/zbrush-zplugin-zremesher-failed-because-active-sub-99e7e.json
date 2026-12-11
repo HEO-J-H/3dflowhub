@@ -4,23 +4,27 @@
   "tool": "ZBrush",
   "error": "Zplugin: ZRemesher failed because active subtool is hidden or empty",
   "title": "Zplugin: ZRemesher failed because active subtool is hidden or empty 해결 방법",
-  "summary": "ZBrush에서 ZRemesher를 실행할 때 현재 활성화된 서브툴(SubTool)이 숨겨져 있거나 폴리곤 데이터가 전혀 없는 비어 있는 상태여서 Retopology 연산을 진행할 수 없을 때 발생하는 오류입니다.",
+  "summary": "ZBrush에서 ZRemesher를 실행할 때 현재 활성화된 서브툴이 숨겨져 있거나 폴리곤이 없어 연산을 못 하는 오류입니다. SubTool Palette에서 대상 오브젝트의 눈 아이콘을 켜고 메쉬가 비어 있는지 확인해 해결합니다.",
   "causes": [
-    "작업 중인 서브툴이 눈 아이콘이 꺼진 상태로 숨겨져 있음",
-    "서브툴 슬롯에 폴리곤 메쉬가 존재하지 않거나 잘못된 빈 오브젝트가 선택됨"
+    "서브툴이 숨겨짐 — SubTool Palette에서 대상의 눈 아이콘이 꺼져 있는지 확인합니다.",
+    "빈 서브툴 선택 — 지오메트리가 없는 빈 슬롯이나 잘못된 오브젝트가 선택되었는지 확인합니다.",
+    "다중 서브툴 상태 — 폴리곤 데이터가 아예 없는 폴더나 빈 레이어가 활성화되었는지 확인합니다."
   ],
   "steps": [
-    "SubTool Palette에서 대상 서브툴의 눈(Visibility) 아이콘이 켜져 있는지 확인합니다.",
-    "서브툴이 숨겨져 있다면 해당 서브툴을 선택한 상태로 눈 아이콘을 클릭하거나 Hotkey Shift+H를 눌러 표시합니다.",
-    "Tool 팔레트나 SubTool Palette에서 선택한 슬롯에 실제 지오메트리(폴리곤 메쉬)가 존재하는지 확인합니다.",
-    "서브툴이 비어 있거나 손상된 경우 올바른 메쉬 오브젝트를 다시 불러오거나 생성합니다."
+    "ZBrush 우측의 SubTool Palette를 엽니다.",
+    "목록에서 오류가 발생한 대상 서브툴의 썸네일과 이름을 확인합니다.",
+    "해당 서브툴 슬롯 오른쪽에 있는 눈(Visibility) 아이콘이 꺼져 있는지 확인합니다.",
+    "눈 아이콘을 클릭하거나 Hotkey Shift+H를 눌러 서브툴을 화면에 표시합니다.",
+    "Tool Palette 상단에서 현재 선택된 메쉬에 폴리곤 데이터가 존재하는지 확인합니다.",
+    "비어 있는 서브툴이라면 올바른오브젝트를 다시 선택하거나 생성한 뒤 ZRemesher를 실행합니다."
   ],
   "check": [
-    "Viewport에서 대상 서브툴의 형태가 정상적으로 화면에 표시되는지 확인합니다.",
-    "ZRemesher를 다시 실행했을 때 에러 메시지 없이 Retopology 연산이 정상적으로 진행되는지 확인합니다."
+    "Viewport에서 대상 서브툴의 형태가 가려지지 않고 정상적으로 화면에 나타나는지 확인합니다.",
+    "ZRemesher를 다시 실행했을 때 경고 창 없이 Retopology 연산이 시작되는지 확인합니다."
   ],
   "prevent": [
-    "ZRemesher를 실행하기 전에 작업 중인 서브툴이 올바르게 선택되어 있고 화면에 표시되어 있는지 확인하는 습관을 들입니다."
+    "ZRemesher를 실행하기 전에 작업할 서브툴이 눈 아이콘이 켜진 상태로 올바르게 선택되어 있는지 확인합니다.",
+    "빈 슬롯이나 잘못된 서브툴에서 기능이 실행되지 않도록 작업 전 SubTool 목록을 정돈합니다."
   ],
   "keywords": [
     "ZBrush ZRemesher 오류",
@@ -44,5 +48,21 @@
       "author": "Maxon ZBrush"
     }
   ],
-  "visuals_at": "2026-12-11T07:17:04+00:00"
+  "visuals_at": "2026-12-11T07:17:04+00:00",
+  "improved_at": "2026-12-11T08:57:58+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "메쉬가 너무 복잡해 ZRemesher가 멈추는 경우 — Geometry Palette의 SDiv를 낮추거나 Decimation Master로 폴리곤 수를 줄인 뒤 실행합니다.",
+    "Mask가 칠해져 있어 연산이 안 되는 경우 — Tool Palette의 Masking 메뉴에서 Clear Mask를 실행해 Mask를 지운 뒤 다시 시도합니다."
+  ],
+  "faq": [
+    {
+      "q": "ZRemesher 버튼을 눌렀는데 계속 이 에러가 떠요.",
+      "a": "SubTool Palette에서 현재 선택된 서브툴의 눈 아이콘이 꺼져 있거나, 폴리곤 메쉬가 아예 없는 빈 슬롯일 때 발생합니다. 대상을 올바르게 선택하고 화면에 표시되도록 설정한 뒤 다시 시도하세요."
+    },
+    {
+      "q": "눈 아이콘을 켰는데도 ZRemesher가 작동하지 않습니다.",
+      "a": "선택한 서브툴에 구멍이 너무 많거나 면이 깨져 있는지 확인하세요. Tool Palette의 Geometry → Mesh Integrity에서 Check Mesh를 눌러 오류를 검사하고 수정할 수 있습니다."
+    }
+  ]
 }
