@@ -1,0 +1,105 @@
+{
+  "id": "blender-multiresolution-modifier-0269",
+  "guide_id": "blender-multiresolution-modifier-0269",
+  "tool": "Blender",
+  "name": "Multiresolution modifier",
+  "title": "Multires — 단계별 조각",
+  "overview": "Blender의 Multiresolution Modifier는 기본 메쉬의 형태를 유지하면서 부드러운 하위 분할 단계를 거쳐 세밀한 스컬프팅 디테일을 단계별로 쌓아 올리는 기능입니다. 섭디비전 서페이스와 달리 Viewport 단계와 렌더링 단계를 다르게 설정할 수 있고, 오리지널 메시의 변형 정보를 고해상도 디스플레이스먼트로 보존합니다.",
+  "access": "Properties 패널에서 파란색 렌치 모양의 Modifier 속성 탭을 열고, Add Modifier 메뉴에서 Generate 항목 아래의 Multiresolution을 선택합니다.",
+  "options": [
+    {
+      "name": "Subdivide",
+      "value": "",
+      "effect": "메쉬를 더 세밀하게 나누어 조각 가능한 면을 추가합니다.",
+      "tip": "높은 단계로 올리기 전에 기본 형태와 Topology가 정돈되었는지 확인합니다."
+    },
+    {
+      "name": "Levels Viewport",
+      "value": "0 - 5",
+      "effect": "Viewport 화면에 표시할 세분화 단계를 조절합니다.",
+      "tip": "작업 중 속도를 높이려면 낮게 설정하고, 디테일 확인할 때만 높입니다."
+    },
+    {
+      "name": "Sculpt Levels",
+      "value": "0 - 5",
+      "effect": "스컬프팅 작업 시 적용될 세분화 단계를 설정합니다.",
+      "tip": "현재 Viewport 레벨과 다르게 설정하여 브러시 반응 속도를 조절할 수 있습니다."
+    },
+    {
+      "name": "Render",
+      "value": "0 - 6",
+      "effect": "렌더링할 때 적용할 세분화 단계를 설정합니다.",
+      "tip": "뷰포트보다 한 단계 높게 설정하면 화면은 가볍게 유지하면서 고화질로 렌더링할 수 있습니다."
+    },
+    {
+      "name": "Subdivide UV",
+      "value": "On/Off",
+      "effect": "UV 경계면도 함께 세분화하여 텍스처 왜곡을 줄입니다.",
+      "tip": "텍스처 이음새가 벌어지는 것을 막으려면 켜두는 것이 좋습니다."
+    },
+    {
+      "name": "Save Displacements",
+      "value": "External",
+      "effect": "디스플레이스먼트 데이터를 외부 파일로 저장합니다.",
+      "tip": "Blender 파일 용량이 너무 커질 때 외부 저장으로 분리합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Object Mode",
+      "desc": "오브젝트 전체를 이동하거나 Modifier 설정을 변경하는 기본 모드입니다."
+    },
+    {
+      "name": "Sculpt Mode",
+      "desc": "브러시를 이용해 세밀한 주름이나 피부 질감을 조각하는 핵심 모드입니다."
+    },
+    {
+      "name": "Edit Mode",
+      "desc": "정점이나 엣지를 직접 편집하는 모드이며, 멀티레스가 적용된 상태에서는 제한적으로 작동합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "캐릭터 얼굴 피부 세밀 조각",
+      "steps": [
+        "기본 모델링이 완료된 캐릭터 오브젝트를 선택합니다.",
+        "Properties 패널의 Modifier 속성 탭에서 Multiresolution Modifier를 추가합니다.",
+        "Subdivide 버튼을 눌러 분할 단계를 2단계까지 올립니다.",
+        "Sculpt Mode로 진입하여 Draw 브러시로 큰 근육 흐름을 잡습니다.",
+        "단계를 더 높여 Crease와 Grab 브러시로 미세한 주름을 표현합니다."
+      ]
+    },
+    {
+      "title": "로우폴리곤 Base에서 노멀 맵 Baking 준비",
+      "steps": [
+        "하이폴리곤 디테일이 완성된 Multiresolution 오브젝트를 복제합니다.",
+        "복제본의 Multiresolution 레벨을 낮춰 로우폴리곤 상태로 만듭니다.",
+        "두 오브젝트의 위치를 일치시킨 뒤 렌더 설정에서 Bake 패널을 엽니다.",
+        "Selected to Active 옵션을 켜고 Normal 맵을 베이킹합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "Levels Viewport 값을 낮추면 폴리곤 수가 줄어들어 Viewport 회전 속도가 빨라집니다.",
+    "컴퓨터 사양이 낮다면 Sculpt Levels를 Viewport 레벨보다 낮게 설정하여 브러시 래그를 줄입니다.",
+    "불필요하게 높은 레벨은 메모리를 많이 차지하므로 작업에 필요한 최소한의 단계만 유지합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Error: Cannot apply modifier for a multiresolution mesh in edit mode",
+      "fix": "오브젝트를 Object Mode로 전환한 뒤에 Modifier를 적용합니다."
+    },
+    {
+      "symptom": "스컬프팅할 때 브러시가 너무 느리거나 멈춘다",
+      "fix": "Levels Viewport 값을 낮추거나 하드웨어 성능에 맞게 멀티레스 단계를 줄입니다."
+    },
+    {
+      "symptom": "정점을 편집한 뒤 Multiresolution 디테일이 깨진다",
+      "fix": "메쉬 Topology를 수정한 후에는 Modifier 패널의 Reshape 또는 Rebuild Subdivisions를 실행합니다."
+    }
+  ],
+  "versions": "최신 Blender 버전에서는 성능 향상과 함께 외부 디스플레이스먼트 파일 저장 및 메쉬 왜곡 방지 알고리즘이 개선되었습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Multiresolution%20modifier",
+  "grounded": true,
+  "at": "2026-12-11T11:57:56+00:00"
+}
