@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Blend Shape",
   "title": "Blend Shape — 표정",
-  "summary": "Blend Shape은 기본 메쉬에 여러 타깃 메쉬를 연결해 슬라이더 하나로 형태 변형을 제어하는 디포머입니다.",
+  "summary": "Maya의 Blend Shape 기능으로 기본 메쉬에 여러 타깃 메쉬를 연결해 슬라이더 하나로 형태 변형을 제어하는 방법을 설명합니다. 표정이나 입술, 눈 등 세밀한 형태 변화를 다룰 때 씁니다.",
   "when": [
-    "표정·입술·눈 등 세밀한 형태 변형이 필요할 때",
-    "같은 Topology를 가진 여러 버전의 메쉬를 빠르게 전환하고 싶을 때",
-    "리깅 후에도 비선형 변형을 추가로 보정하고 싶을 때"
+    "표정이나 입술 모양 등 세밀한 형태 변화를 제어할 때",
+    "같은 위폴로지를 가진 여러 메쉬 버전을 슬라이더로 전환할 때",
+    "스킨 부착 후 비선형 변형을 추가로 보정할 때"
   ],
   "steps": [
-    "베이스 메쉬와 변형용 타깃 메쉬를 모두 준비합니다",
-    "타깃 메쉬를 먼저 선택하고 Shift‑클릭으로 베이스 메쉬를 추가 선택합니다",
-    "Deformer > Blend Shape 메뉴를 클릭해 Blend Shape Deformer를 생성합니다",
-    "Windows > Animation Editors > Blend Shape 로 Blend Shape 에디터를 엽니다",
-    "에디터에서 원하는 타깃의 Weight 슬라이더를 조정해 변형을 확인합니다"
+    "Base 메쉬와 형태가 다른 타깃 메쉬를 준비합니다",
+    "타깃 메쉬를 먼저 선택한 다음 Shift 키를 눌러 Base 메쉬를 추가로 선택합니다",
+    "Animation 메뉴 세트로 전환한 뒤 Deformation > Blend Shape 메뉴를 실행합니다",
+    "Windows > Animation Editors > Blend Shape 에디터를 엽니다",
+    "슬라이더 값을 조절해 메쉬 형태가 변하는지 확인합니다"
   ],
   "params": [
     {
@@ -46,26 +46,35 @@
   ],
   "examples": [
     {
-      "title": "얼굴 표정 변형",
+      "title": "얼굴 표정 제어",
       "steps": [
-        "기본 얼굴 메쉬와 웃는 표정 메쉬를 준비",
-        "두 메쉬를 선택 후 Deformer > Blend Shape 실행",
-        "Blend Shape 에디터에서 \"Smile\" Weight 슬라이더를 0~1 사이로 움직여 표정 변화를 확인"
+        "기본 얼굴 메쉬와 웃는 표정 타깃 메쉬를 준비",
+        "타깃 메쉬를 먼저 선택하고 Base 메쉬를 나중에 선택",
+        "Deformation > Blend Shape 메뉴로 디포머 생성",
+        "Blend Shape 에디터에서 슬라이더를 움직여 표정 변화 확인"
       ]
     },
     {
       "title": "눈 깜빡임 애니메이션",
       "steps": [
-        "눈을 감은 형태 메쉬를 타깃으로 준비",
-        "베이스 눈 메쉬와 타깃을 선택 후 Blend Shape 생성",
-        "Blend Shape 에디터에서 \"Blink\" Weight를 Keyframe에 넣어 눈 깜빡임을 애니메이션"
+        "눈을 감은 형태의 타깃 메쉬를 준비",
+        "두 메쉬를 순서대로 선택해 Blend Shape 적용",
+        "에디터에서 타깃 슬라이더를 조절하여 깜빡임 동작 확인"
+      ]
+    },
+    {
+      "title": "입술 모양 보정",
+      "steps": [
+        "발음 형태별 입술 타깃 메쉬를 각각 생성",
+        "Base 메쉬에 Blend Shape으로 연결",
+        "에디터 슬라이더 조합으로 입모양 변화 제어"
       ]
     }
   ],
   "mistakes": [
-    "타깃 메쉬와 베이스 메쉬의 Topology가 다르면 Blend Shape이 정상 작동하지 않음 → 동일 정점 수·배열로 재구성하거나 새 메쉬를 만든다",
-    "Weight 값을 0이 아닌 상태에서 스키닝을 적용하면 변형이 겹쳐 보임 → Blend Shape Weight를 0으로 초기화 후 Skin Cluster 적용",
-    "History가 너무 많이 쌓여 편집이 느려짐 → 필요 없는 히스토리를 Delete History 로 정리한다"
+    "타깃 메쉬와 Base 메쉬의 정점 구조가 다를 때 오류가 남 → 동일한 Topology를 가진 메쉬로 다시 준비한다",
+    "Weight 값이 남아 있는 상태에서 리깅을 수정하면 메쉬가 틀어짐 → 슬라이더를 0으로 초기화한 뒤 작업한다",
+    "히스토리가 쌓여 작업 속도가 느려짐 → Delete History 기능으로 불필요한 노드를 정리한다"
   ],
   "related": [
     "Skin Cluster",
@@ -93,5 +102,7 @@
     "Blend Shape",
     "Blend Shape Deformer"
   ],
-  "at": "2026-11-09T01:15:47.059073+00:00"
+  "at": "2026-11-09T01:15:47.059073+00:00",
+  "improved_at": "2026-12-11T09:58:40.836704+00:00",
+  "improve_note": "Deformation 메뉴 경로를 바로잡고 타깃과 베이스 메쉬 선택 순서와 실수를 보완함"
 }
