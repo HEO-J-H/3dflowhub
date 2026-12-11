@@ -1,0 +1,104 @@
+{
+  "id": "blender-normal-map-node-abd6",
+  "guide_id": "blender-normal-map-node-abd6",
+  "tool": "Blender",
+  "name": "Normal Map node",
+  "title": "Normal Map — 노멀 맵 연결",
+  "overview": "Blender의 Normal Map 노드는 RGB 텍스처의 색상 정보를 표면의 법선 벡터로 변환해 폴리곤 추가 없이 미세한 굴곡과 질감을 시뮬레이션합니다. 렌더링 시 빛의 반사각을 조작해 입체감을 만들며, 저폴리곤 모델의 성능 부담을 줄이면서 고해상도 디테일을 표현할 때 필수적입니다.",
+  "access": "Shader Editor 열기 → Shift+A 키 누르기 → Add 메뉴에서 Vector 검색 또는 Vector 카테고리 선택 → Normal Map 노드 추가",
+  "options": [
+    {
+      "name": "Strength",
+      "value": "기본값 1.0 (일반적으로 0.0 ~ 2.0 범위 사용)",
+      "effect": "법선 텍스처가 표면에 미치는 굴곡의 강도를 조절합니다.",
+      "tip": "값이 너무 높으면 빛 반사가 부자연스러워지므로 0.5~1.0 사이에서 미세 조정합니다."
+    },
+    {
+      "name": "Space",
+      "value": "Tangent (기본값)",
+      "effect": "법선 텍스처가 해석되는 좌표 공간을 정의합니다.",
+      "tip": "대부분의 표준 노멀 맵은 Tangent 공간을 사용하므로 기본값을 유지합니다."
+    },
+    {
+      "name": "Color",
+      "value": "입력 소켓 (Image Texture의 Color 출력 연결)",
+      "effect": "입력된 RGB 이미지의 색상 값을 법선 벡터 데이터로 받아들입니다.",
+      "tip": "반드시 Non-Color 색상 공간으로 설정된 이미지 텍스처를 연결해야 색상 왜곡이 없습니다."
+    },
+    {
+      "name": "Normal",
+      "value": "출력 소켓 (Principled BSDF의 Normal 입력 연결)",
+      "effect": "계산된 법선 벡터 데이터를 Shader의 노멀 입력으로 전달합니다.",
+      "tip": "중간에 Bump 노드나 Vector Math 노드를 거쳐 벡터를 조합할 수도 있습니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Tangent Space",
+      "desc": "오브젝트의 표면 흐름과 UV 좌표를 기준으로 법선 방향을 계산합니다. 애니메이션이나 변형되는 모델에 적합합니다."
+    },
+    {
+      "name": "Object Space",
+      "desc": "오브젝트의 로컬 좌표계를 기준으로 법선을 계산합니다. 오브젝트가 변형되지 않고 고정된 정적 모델에 씁니다."
+    },
+    {
+      "name": "World Space",
+      "desc": "월드 좌표계를 기준으로 법선을 계산합니다. 주로 특수 효과나 월드 정렬 텍스처링에 활용됩니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "기본 노멀 맵 연결과 Non-Color 설정",
+      "steps": [
+        "Shader Editor를 엽니다.",
+        "Shift+A를 눌러 Image Texture 노드를 추가하고 노멀 맵 이미지 파일을 불러옵니다.",
+        "Image Texture 노드의 Color Space를 Non-Color로 변경합니다.",
+        "Shift+A를 눌러 Vector 메뉴에서 Normal Map 노드를 추가합니다.",
+        "Image Texture의 Color 출력을 Normal Map 노드의 Color 입력에 연결합니다.",
+        "Normal Map 노드의 Normal 출력을 Principled BSDF의 Normal 입력에 연결합니다."
+      ]
+    },
+    {
+      "title": "Roughness와 조합한 가죽 질감 표현",
+      "steps": [
+        "가죽 패턴의 노멀 맵을 Image Texture 노드에 불러오고 Non-Color로 설정합니다.",
+        "Normal Map 노드를 거쳐 Principled BSDF의 Normal에 연결합니다.",
+        "동일한 이미지 텍스처를 하나 더 복사하여 Roughness 입력에 연결합니다.",
+        "ColorRamp 노드를 Image Texture와 Roughness 사이에 추가합니다.",
+        "ColorRamp의 값을 조절해 가죽의 튀어나온 부분은 매끄럽고 들어간 부분은 거칠게 표현합니다."
+      ]
+    },
+    {
+      "title": "Bump 노드와 Normal Map 혼합하기",
+      "steps": [
+        "첫 번째 Image Texture를 Normal Map 노드를 통해 Principled BSDF의 Normal에 연결합니다.",
+        "두 번째 세부 긁힘 텍스처를 위한 Image Texture 노드를 추가합니다.",
+        "Shift+A → Vector → Bump 노드를 추가합니다.",
+        "긁힘 텍스처의 Color를 Bump 노드의 Height 입력에 연결합니다.",
+        "Bump 노드의 Normal 출력을 Normal Map 노드의 Normal 입력에 직렬로 연결하여 두 디테일을 합칩니다."
+      ]
+    }
+  ],
+  "performance": [
+    "노멀 맵 자체는 지오폴리곤을 늘리지 않으므로 렌더링 부하가 적지만, 고해상도(4K 이상) 텍스처를 여러 개 쓰면 VRAM 사용량이 급증합니다.",
+    "실시간 Viewport 성능을 유지하려면 텍스처 Resolution를 2K 이하로 낮추고 압축 포맷을 활용합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "표면의 빛 반사가 이상하고 그림자가 반대로 맺힙니다.",
+      "fix": "Image Texture 노드의 Color Space가 sRGB로 설정되어 있는지 확인하고 반드시 Non-Color로 변경합니다."
+    },
+    {
+      "symptom": "노멀 맵을 연결했는데도 굴곡이 전혀 보이지 않습니다.",
+      "fix": "Normal Map 노드의 Strength 값이 0으로 되어있거나 너무 낮지 않은지 확인하고, 모델의 UV가 올바르게 펴져 있는지 점검합니다."
+    },
+    {
+      "symptom": "오브젝트가 움직일 때 노멀 맵의 음영 방향이 깨집니다.",
+      "fix": "Normal Map 노드의 Space 옵션이 Tangent로 올바르게 선택되어 있는지 확인합니다."
+    }
+  ],
+  "versions": "Blender 4.0 이후 Principled BSDF Shader 구조가 개편되었으나 Normal Map 노드의 입력 및 작동 방식은 동일하게 유지됩니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Normal%20Map%20node",
+  "grounded": true,
+  "at": "2026-12-11T20:20:16+00:00"
+}
