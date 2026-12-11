@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Live Boolean",
   "title": "Live Boolean",
-  "summary": "ZBrush의 Live Boolean은 여러 SubTool을 실시간으로 합치거나(Union), 빼거나(Subtraction), 교차(Intersection)시켜 복잡한 형태를 직관적으로 제작하는 기능입니다.",
+  "summary": "ZBrush의 Live Boolean은 여러 서브툴을 실시간으로 합치거나 빼고 교차하여 복잡한 형태를 직관적으로 제작하는 기능입니다. 하드서페이스 모델에 홈을 파거나 여러 덩어리를 결합할 때 씁니다.",
   "when": [
     "하드서페이스 모델에 복잡한 구멍이나 홈을 파고 싶을 때",
-    "여러 유기적 형태의 SubTool을 하나의 덩어리로 결합할 때",
+    "여러 유기적 형태의 서브툴을 하나의 덩어리로 결합할 때",
     "기계 부품이나 장갑 같은 단단한 표면 구조를 디테일하게 가공할 때"
   ],
   "steps": [
-    "SubTool 팔레트에서 결합할 오브젝트들을 위아래로 배치합니다.",
-    "합치거나 뺄 오브젝트의 SubTool 옆 아이콘을 Union(더하기) 또는 Subtraction(빼기) 모드로 변경합니다.",
-    "상단 메뉴 Bar에서 Transform → Live Boolean 또는 화면 상단의 Live Boolean 아이콘을 클릭하여 활성화합니다.",
+    "SubTool Palette에서 결합할 오브젝트들을 위아래로 배치합니다.",
+    "합치거나 뺄 오브젝트의 SubTool 아이콘을 클릭하여 Union, Subtraction, Intersection 모드로 변경합니다.",
+    "Draw Palette 상단이나 화면 상단의 Live Boolean 아이콘을 눌러 활성화합니다.",
     "결과물이 실시간으로 반영된 Viewport를 확인합니다.",
-    "최종 결과물을 하나의 메쉬로 확정하려면 SubTool 팔레트의 Boolean 폴더에서 Make Boolean Mesh를 클릭합니다."
+    "최종 결과물을 하나의 메쉬로 확정하려면 SubTool Palette의 Boolean → Make Boolean Mesh를 클릭합니다."
   ],
   "params": [
     {
@@ -62,11 +62,21 @@
         "Live Boolean으로 결합된 실루엣을 확인하고 위치를 미세 조정합니다.",
         "Make Boolean Mesh로 하나의 단일 오브젝트로 합칩니다."
       ]
+    },
+    {
+      "title": "복잡한 파츠 교차 영역 추출하기",
+      "steps": [
+        "서로 겹치는 두 개의 SubTool을 준비합니다.",
+        "연산 모드를 Intersection으로 지정합니다.",
+        "Live Boolean을 켜서 겹친 구간만 남는지 확인합니다.",
+        "메쉬로 변환하여 후가공을 진행합니다."
+      ]
     }
   ],
   "mistakes": [
-    "Live Boolean을 켰는데 변화가 없음 → SubTool의 연산 모드(Union/Subtraction)가 올바르게 설정되었는지 확인하세요.",
-    "Make Boolean Mesh 이후 구멍 주변 면이 깨짐 → 원래 메쉬의 서브디비전 레벨을 낮추거나 다이나메시를 미리 정리하세요."
+    "Live Boolean을 켰는데 변화가 없음 → 서브툴의 연산 모드가 올바르게 설정되었는지 확인합니다.",
+    "Make Boolean Mesh 이후 구멍 주변 면이 깨짐 → 원래 메쉬의 서브디비전 레벨을 낮추거나 다이나메시를 미리 정리합니다.",
+    "결과물이 반대로 빠짐 → SubTool의 상하 배치 순서를 바꾸거나 연산 모드를 재확인합니다."
   ],
   "related": [
     "SubTool",
@@ -106,5 +116,7 @@
       "Make Boolean Mesh 실행 시 생성되는 새 메쉬의 툴 탭 내 저장 위치(Tool 팔레트 상단)에 대한 안내가 빠져 있습니다."
     ],
     "fix_hint": "ZBrush의 SubTool 팔레트 내 아이콘 위치와 Make Boolean Mesh 결과물이 생성되는 위치를 단계별로 명확히 적어주세요."
-  }
+  },
+  "improved_at": "2026-12-11T08:27:38.413751+00:00",
+  "improve_note": "요약문을 검색 최적화 기준에 맞게 보완하고, 단계를 실제 ZBrush 인터페이스 경로에 맞춰 5단계로 정비했습니다. 예시를 3개로 늘리고 자주 하는 실수를 보강했습니다."
 }
