@@ -1,0 +1,38 @@
+{
+  "id": "maya-error-file-line-x-the-parent-constraint-has-z-cbb2c",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The parent constraint has zero weight for all targets",
+  "title": "# Error: file: line X: The parent constraint has zero weight for all targets - 마",
+  "summary": "Maya에서 Parent Constraint를 생성하거나 실행할 때 타겟 오브젝트들의 웨이트 값이 모두 0이어서 제어할 수 없을 때 발생하는 오류입니다.",
+  "causes": [
+    "Constraint를 생성할 때 선택한 소스 오브젝트와 타겟 오브젝트의 순서가 잘못되었거나 지정되지 않았습니다.",
+    "이미 설정된 Parent Constraint의 타겟 웨이트(Weight) 값이 실수로 0으로 설정되었습니다.",
+    "애니메이션 스크립트나 MEL/Python 코드로 Constraint를 적용할 때 웨이트 파라미터가 누락되었습니다."
+  ],
+  "steps": [
+    "오류가 발생한 오브젝트를 선택하고 Channel Box나 Attribute Editor에서 Parent Constraint 노드를 찾습니다.",
+    "Constraint 노드의 Extra Attributes 또는 Weight 속성에서 각 타겟의 값이 0으로 되어 있는지 확인합니다.",
+    "웨이트 값이 0인 타겟의 값을 1로 수정하거나, 기존 Constraint를 삭제합니다.",
+    "다시 Constraint를 적용할 때는 제어할 대상(Target)들을 먼저 선택하고 마지막에 Driver(Source) 오브젝트를 선택합니다.",
+    "메뉴 경로: Constrain → Parent 옵션 박스를 열고 Maintain Offset을 체크한 뒤 Apply 합니다."
+  ],
+  "check": [
+    "Viewport에서 Driver 오브젝트를 움직였을 때 타겟 오브젝트가 정상적으로 따라오는지 확인합니다.",
+    "Script Editor에 더 이상 에러 메시지가 출력되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "Constraint를 생성할 때 선택 순서(타겟 선택 후 Driver 선택)를 지킵니다.",
+    "Script 자동화 작업 시 constraint 명령어의 weight 인자가 올바르게 전달되는지 검증합니다."
+  ],
+  "keywords": [
+    "Maya Parent constraint zero weight",
+    "Maya 패런트 컨스트레인트 오류",
+    "the parent constraint has zero weight",
+    "Maya 제로 웨이트 에러",
+    "Maya constraint fix"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-11T01:05:49+00:00"
+}
