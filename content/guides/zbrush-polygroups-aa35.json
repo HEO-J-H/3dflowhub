@@ -5,18 +5,17 @@
   "group": "SubTool",
   "name": "Polygroups",
   "title": "Polygroup — 면 그룹",
-  "summary": "Polygroups는 ZBrush 모델의 특정 면들을 그룹화하여 개별적으로 선택, 숨기기, 마스킹 등을 쉽게 수행할 수 있도록 돕는 영역 관리 기능입니다.",
+  "summary": "ZBrush의 Polygroups 기능은 모델의 면을 영역별로 그룹화하여 선택과 숨기기, 마스킹을 효율적으로 관리할 때 사용하는 필수 도구입니다.",
   "when": [
-    "캐릭터의 갑옷, 의상, 신체 부위 등 서로 다른 파츠를 분리하여 작업할 때",
-    "서브디비전 레벨을 유지한 채 특정 그룹만 숨기거나 마스크를 빠르게 적용할 때",
-    "Hard Edge를 기준으로 자동으로 그룹을 나누어 하드서핑 모델링을 진행할 때"
+    "캐릭터의 갑옷이나 의상 등 서로 다른 파츠를 분리하여 작업할 때",
+    "특정 그룹만 숨기거나 Mask를 적용하여 세부 묘사를 진행할 때",
+    "하드서페이스 모델링에서 경계선을 기준으로 그룹을 자동으로 나눌 때"
   ],
   "steps": [
-    "ZBrush에서 모델의 SubTool을 선택하고 PolyFrame (Shift+F) 활성화",
-    "그룹으로 묶을 영역을 Ctrl+Shift+드래그하여 Mouse로 지정",
-    "숨겨진 나머지 영역을 보이게 하려면 빈 공간을 Ctrl+Shift+클릭",
-    "Tool → Polygroups 메뉴 확장",
-    "원하는 그룹화 방식(예: Auto Groups, Group Visible) 버튼 클릭"
+    "ZBrush에서 작업할 SubTool을 선택하고 PolyFrame (Shift+F)을 켜서 그룹 색상 확인",
+    "그룹으로 묶을 영역을 마스킹하거나 화면에 표시",
+    "Tool 패널에서 Polygroups 메뉴 확장",
+    "원하는 그룹화 방식의 버튼 클릭"
   ],
   "params": [
     {
@@ -44,10 +43,9 @@
     {
       "title": "캐릭터 의상 파츠 분리",
       "steps": [
-        "상체 의상 영역만 보이도록 불필요한 부위를 숨김",
+        "상체 의상 영역만 남기고 나머지 부위 숨기기",
         "Tool → Polygroups → Group Visible 클릭",
-        "다른 파츠도 동일한 방식으로 각각의 그룹으로 지정",
-        "Ctrl+Shift+클릭으로 특정 파츠만 선택하여 집중 수정"
+        "다른 파츠도 같은 방식으로 각각의 그룹 지정"
       ]
     },
     {
@@ -55,14 +53,22 @@
       "steps": [
         "Auto Groups를 실행해 인접 면들을 그룹화",
         "Tool → Polygroups → Group By Normals 실행",
-        "SubTool → Geometry → CreasePG를 눌러 그룹 경계에 크리스 적용",
-        "Divide를 올려도 각진 형태가 유지되는 패널 구조 완성"
+        "SubTool → Geometry → CreasePG를 눌러 경계에 크리스 적용"
+      ]
+    },
+    {
+      "title": "그룹 단위 Mask 활용",
+      "steps": [
+        "Ctrl+Shift를 누른 채 특정 폴리그룹 클릭",
+        "선택된 영역 외의 다른 부위 숨기기",
+        "Ctrl을 누르고 빈 공간을 클릭해 그룹 경계에 Mask 생성"
       ]
     }
   ],
   "mistakes": [
-    "마스크가 칠해져 있어 그룹 지정이 안 됨 → Ctrl+드래그 빈 공간을 그어 마스크를 완전히 해제한 뒤 Polygroup 작업 수행",
-    "전체 모델이 하나의 그룹으로 묶임 → Auto Groups를 사용하여 분리된 매쉬인지 확인"
+    "Mask가 남아 있어 그룹 지정이 안 됨 → Ctrl+드래그로 캔버스를 쓸어 Mask 해제 후 작업",
+    "전체 모델이 하나의 그룹으로 묶임 → Auto Groups를 실행해 분리된 메시인지 확인",
+    "그룹 Hotkey가 작동하지 않음 → PolyFrame 모드가 켜져 있는지 확인"
   ],
   "related": [
     "SubTool",
@@ -93,5 +99,7 @@
     "Tool",
     "Polygroups"
   ],
-  "at": "2026-11-08T09:53:04.776660+00:00"
+  "at": "2026-11-08T09:53:04.776660+00:00",
+  "improved_at": "2026-12-11T05:06:48.673257+00:00",
+  "improve_note": "단계와 예시의 메뉴 경로를 ZBrush 실제 인터페이스에 맞게 수정하고, 불필요한 수식어를 정리함"
 }

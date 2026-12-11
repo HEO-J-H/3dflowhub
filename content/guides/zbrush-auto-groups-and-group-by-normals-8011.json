@@ -5,18 +5,17 @@
   "group": "SubTool",
   "name": "Auto Groups and Group by normals",
   "title": "자동 Polygroup",
-  "summary": "ZBrush의 Auto Groups와 Group by Normals은 모델의 이음새나 법선 각도 차이를 기준으로 폴리곤 면들을 자동으로 서로 다른 Polygroup으로 분할해 주는 영역 관리 기능입니다.",
+  "summary": "ZBrush의 Auto Groups와 Group By Normals로 메쉬 이음새와 법선 각도에 따라 폴리그룹을 나누는 방법입니다. 하드 서페이스 파츠를 분리하거나 복잡한 모델을 부위별로 관리할 때 씁니다.",
   "when": [
     "하드 서페이스 모델의 각진 면이나 파츠별로 폴리그룹을 한 번에 나누고 싶을 때",
-    "SubTool로 분리되지 않은 복잡한 매쉬를 부위별로 빠르게 분리·마스킹할 때",
-    "그룹 경계(Group Border)를 활용해 엣지 크리즈나 스커프 디테일을 넣을 때"
+    "SubTool로 분리되지 않은 복잡한 매쉬를 부위별로 빠르게 분리할 때",
+    "그룹 경계를 활용해 엣지 크리즈나 마스킹을 적용할 때"
   ],
   "steps": [
-    "ZBrush 뷰포트에서 그룹을 나눌 메쉬(SubTool)를 선택합니다.",
-    "키보드 Shift + F 를 눌러 PolyFrame(와이어프레임 및 폴리그룹 컬러)을 활성화합니다.",
-    "오른쪽 툴 팔레트(Tool Palette)에서 SubTool 아래의 Polygroups 메뉴를 클릭하여 엽니다.",
-    "각진 면 기준이라면 Group By Normals를 클릭하고, 아일랜드 기준이라면 Auto Groups를 클릭합니다.",
-    "뷰포트에서 메쉬의 면들이 서로 다른 색상(Polygroup)으로 나뉘었는지 확인합니다."
+    "ZBrush Viewport에서 폴리그룹을 나눌 메쉬를 선택합니다.",
+    "Shift + F 를 눌러 PolyFrame을 켜고 면의 색상을 확인합니다.",
+    "Tool Palette에서 Polygroups 메뉴를 엽니다.",
+    "끊어진 덩어리 기준이라면 Auto Groups를, 각진 면 기준이라면 Group By Normals를 클릭합니다."
   ],
   "params": [
     {
@@ -38,27 +37,34 @@
   ],
   "examples": [
     {
-      "title": "기계 부품 하드 서페이스 파츠별 분리",
+      "title": "기계 부품 파츠 분리",
       "steps": [
-        "여러 파츠가 결합된 복잡한 메쉬를 불러옵니다.",
-        "Polygroups 메뉴에서 Group By Normals를 클릭합니다.",
-        "각진 엣지 경계에 따라 파츠별로 폴리그룹이 나뉘는지 확인합니다.",
-        "Ctrl + Shift + 클릭하여 특정 파츠만 남기고 나머지는 숨깁니다."
+        "하드 서페이스 모델을 불러온 뒤 Polygroups 메뉴를 엽니다.",
+        "Group By Normals를 클릭해 각진 엣지 경계에 따라 폴리그룹을 나눕니다.",
+        "Ctrl + Shift + 클릭으로 특정 파츠만 남기고 나머지는 숨깁니다."
       ]
     },
     {
-      "title": "분리된 메쉬 아일랜드별 그룹 지정",
+      "title": "독립된 아일랜드 그룹 지정",
       "steps": [
-        "여러 개의 독립된 오브젝트가 하나의 SubTool로 합쳐져 있는 메쉬를 준비합니다.",
+        "여러 덩어리가 하나로 합쳐진 서브툴을 준비합니다.",
         "Polygroups 메뉴에서 Auto Groups를 클릭합니다.",
-        "각각의 독립된 메쉬 덩어리마다 고유한 폴리그룹 색상이 할당됩니다.",
-        "SubTool Split ➔ Groups Split을 통해 개별 서브툴로 분리합니다."
+        "분리된 덩어리마다 고유한 폴리그룹 색상이 지정되는지 확인합니다."
+      ]
+    },
+    {
+      "title": "그룹 기반 서브툴 분할",
+      "steps": [
+        "Auto Groups나 Group By Normals로 메쉬를 구룹화합니다.",
+        "SubTool Palette의 Split 하위 메뉴로 이동합니다.",
+        "Groups Split을 실행해 폴리그룹별로 서브툴을 쪼갭니다."
       ]
     }
   ],
   "mistakes": [
-    "그룹이 원치 않게 너무 잘게 쪼개짐 → Max Angle 값을 높여서 각도 민감도를 낮추고 다시 실행합니다.",
-    "그룹 경계가 울퉁불퉁함 → 메쉬의 다중 스컬프팅 레벨(Sdiv)이 높을 경우 발생하므로, 가장 낮은 레벨(Sdiv 1)에서 그룹을 나눈 뒤 레벨을 올립니다."
+    "그룹이 너무 잘게 쪼개짐 → Max Angle 값을 높여서 각도 민감도를 낮춘 뒤 다시 실행합니다.",
+    "그룹 경계가 울퉁불퉁하게 나뉨 → Subdiv 레벨이 높을 때 발생하므로, 가장 낮은 레벨(Sdiv 1)에서 그룹을 나눈 뒤 레벨을 올립니다.",
+    "전체 메쉬가 하나의 그룹으로 묶임 → 메쉬의 법선 각도나 연결 상태를 점검하고 옵션 값을 조절합니다."
   ],
   "related": [
     "Polygroups",
@@ -89,5 +95,7 @@
     "Polygroups",
     "Group By Normals"
   ],
-  "at": "2026-11-08T10:02:38.407610+00:00"
+  "at": "2026-11-08T10:02:38.407610+00:00",
+  "improved_at": "2026-12-11T05:06:57.694723+00:00",
+  "improve_note": "단계(steps)를 간결하게 다듬고, 예시(examples) 3개와 실수(mistakes) 3개를 플레이북 기준에 맞게 보완함."
 }
