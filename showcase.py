@@ -90,8 +90,22 @@ YT_QUERIES = ["3d environment breakdown", "character sculpt breakdown zbrush", "
               "unreal engine environment breakdown", "blender animation breakdown", "substance painter texturing breakdown"]
 
 
+# 사장님이 직접 확인하고 고른 웹 작품 — collect_auto 가 덮어써도 늘 붙는다 (stars 는 넣은 날 기준)
+PINNED = [{
+    "id": "gh-xxxxskyxxx-joycg-3d", "kind": "web", "title": "JOYCG 3D", "artist": "xxxxskyxxx",
+    "artist_url": "https://github.com/xxxxskyxxx", "url": "https://xxxxskyxxx.github.io/JOYCG-3D/demo/",
+    "repo": "https://github.com/xxxxskyxxx/JOYCG-3D", "embed": "", "stars": 3, "thumb": "", "license": "",
+    "info": "free web-based 3D modeler with animation and AI render",
+    "note": "브라우저에서 바로 여는 무료 3D 모델러예요. 모델링·애니메이션·AI 이미지/영상 렌더를 한곳에서 하고 한국어도 지원해요.",
+    "at": "2026-12-12T00:00:00+00:00", "ai_made": False, "idea": "",
+    "risk": "개인 개발 신규 툴, 라이선스 표시 없음 — 상업 작업 전 제작자에게 확인",
+}]
+
+
 def auto_items() -> list[dict]:
-    return core._load_json(AUTO_PATH, {"items": []}).get("items", [])
+    items = core._load_json(AUTO_PATH, {"items": []}).get("items", [])
+    have = {i["id"] for i in items}
+    return items + [p for p in PINNED if p["id"] not in have]
 
 
 def _sketchfab(n: int = 6) -> list[dict]:

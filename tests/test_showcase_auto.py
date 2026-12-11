@@ -14,6 +14,7 @@ def test_collect_auto_keeps_only_noted_items(tmp_path, monkeypatch):
     monkeypatch.setattr(showcase, "_github_web", lambda: [])
     monkeypatch.setattr(showcase, "_youtube", lambda week: [b])
     monkeypatch.setattr(core, "llm", lambda *x, **k: json.dumps({"notes": {"sf-1": "베벨 처리를 보세요", "yt-2": "x"}}))
+    monkeypatch.setattr(showcase, "PINNED", [])  # 고정 작품은 따로 붙음
     assert showcase.collect_auto() == 1
     items = showcase.auto_items()
     assert [i["id"] for i in items] == ["sf-1"] and items[0]["note"] == "베벨 처리를 보세요"
