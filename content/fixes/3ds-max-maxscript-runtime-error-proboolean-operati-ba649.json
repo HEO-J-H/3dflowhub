@@ -1,0 +1,38 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-proboolean-operati-ba649",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: ProBoolean operation failed because operands are invalid",
+  "title": "MAXScript: Runtime error: ProBoolean operation failed because operands are inval",
+  "summary": "MAXScript를 사용하여 ProBoolean 연산을 실행할 때 피연산자(Operand) 객체의 지오메트리 구조가 손상되었거나 유효하지 않아 계산에 실패할 때 발생하는 Runtime 오류입니다.",
+  "causes": [
+    "Script가 참조하는 피연산자 오브젝트가 삭제되었거나 씬에 존재하지 않는 경우",
+    "메시에 열린 면(Open Edges), 중첩된 Vertex(Overlap), 면 뒤집힘 같은 Topology 오류가 있는 경우",
+    "ProBoolean 연산에 지원되지 않는 넌매니폴드(Non-manifold) 지오메트리를 전달한 경우"
+  ],
+  "steps": [
+    "오류가 발생한 Script 코드에서 ProBoolean 연산에 지정된 피연산자 노드 이름을 확인합니다.",
+    "Modifier List에서 XForm Modifier를 적용한 뒤 Reset XForm을 실행해 스케일과 회전값을 초기화합니다.",
+    "Editable Poly로 변환한 후 Polygon 하위 오브젝트 레벨에서 Flip 또는 Cap 홀 메꿔기를 실행해 지오메트리 구조를 정리합니다.",
+    "오브젝트에 남아 있는 히스토리를 지우기 위해 Utility 탭에서 Reset Mesh 또는 Collapse를 수행합니다.",
+    "문제가 지속되면 Script 실행 전 Script 내에서 isValidNode() 함수를 사용해 피연산자의 유효성을 검증하는 코드를 추가합니다."
+  ],
+  "check": [
+    "Script를 다시 실행했을 때 ProBoolean 연산이 오류 없이 완료되고 결과 메시가 올바르게 생성되는지 확인합니다.",
+    "MAXScript 리스너(MAXScript Listener) 창에 더 이상 Runtime error가 출력되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "ProBoolean 연산을 수행하기 전에 대상 오브젝트의 지오메트리 무결성(Mesh Integrity)을 항상 점검합니다.",
+    "Script 작성 시 피연산자 존재 여부와 유효성을 검사하는 예외 처리 구문을 포함합니다."
+  ],
+  "keywords": [
+    "MAXScript ProBoolean 오류",
+    "ProBoolean operation failed",
+    "operands are invalid 3ds Max",
+    "MAXScript 프로불리언 에러",
+    "Editable Poly 지오메트리 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-11T04:06:41+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "maya-error-file-line-x-the-skincluster-has-no-infl-8a03c",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The skinCluster has no influences assigned to selected vertices",
+  "title": "# Error: file: line X: The skinCluster has no influences assigned to selected ve",
+  "summary": "Maya에서 스킨 웨이트를 편집하거나 전송할 때 선택한 정점에 연결된 조인트 인플루언스가 없을 때 발생하는 오류입니다. 정점에 영향을 주는 본이 지정되지 않아 웨이트 연산을 수행할 수 없습니다.",
+  "causes": [
+    "선택한 정점들에 실제로 바인딩된 조인트가 전혀 할당되지 않은 경우",
+    "스킨 바인딩 과정에서 특정 컴포넌트나 정점이 누락된 경우",
+    "다른 오브젝트에서 웨이트를 복사하거나 컴포넌트를 병합하면서 웨이트 정보가 유실된 경우"
+  ],
+  "steps": [
+    "문제가 발생하는 메시를 선택하고 Outliner에서 스킨된 조인트 계층 구조가 올바르게 연결되어 있는지 확인합니다.",
+    "Component Editor를 열어(Windows → General Editors → Component Editor) Skin Weights 탭에서 선택한 정점에 웨이트 값이 0인지 확인합니다.",
+    "Skin → Edit Smooth Skin → Add Influences 기능을 사용하여 해당 정점에 영향을 줄 조인트를 수동으로 추가합니다.",
+    "Paint Skin Weights Tool을 열어(Skin → Paint Skin Weights Tool) 해당 정점에 적절한 웨이트 값을 직접 칠합니다."
+  ],
+  "check": [
+    "Component Editor에서 선택한 정점에 조인트 인플루언스 값과 웨이트가 정상적으로 표시되는지 확인합니다.",
+    "Viewport에서 조인트를 움직였을 때 해당 정점이 정상적으로 따라오는지 확인합니다."
+  ],
+  "prevent": [
+    "스킨 바인딩 시 Max Influences 옵션을 확인하여 충분한 수의 조인트가 정점에 할당되도록 설정합니다.",
+    "메시를 결합하거나 분할하기 전에 스킨 데이터와 인플루언스 연결 상태를 미리 백업하거나 확인합니다."
+  ],
+  "keywords": [
+    "The skinCluster has no influences",
+    "Maya 스킨 에러",
+    "Maya skinCluster 오류",
+    "정점 웨이트 인플루언스",
+    "Component Editor 웨이트"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-11T04:06:43+00:00"
+}

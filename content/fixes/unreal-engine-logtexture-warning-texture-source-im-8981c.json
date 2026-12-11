@@ -1,0 +1,36 @@
+{
+  "id": "unreal-engine-logtexture-warning-texture-source-im-8981c",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogTexture: Warning: Texture source image has invalid dimensions for streaming",
+  "title": "LogTexture: Warning: Texture source image has invalid dimensions for streaming 경",
+  "summary": "LogTexture: Warning: Texture source image has invalid dimensions for streaming 경고는 Unreal Engine에서 텍스처 소스 이미지의 Resolution가 스트리밍 시스템 요구 사항과 맞지 않을 때 발생합니다. 밉맵(Mipmap) 생성이나 스트리밍 풀 계산에 문제가 생길 수 있습니다.",
+  "causes": [
+    "텍스처 소스 이미지의 가로 또는 세로 크기가 밉맵 스트리밍을 지원하는 최소 크기(일반적으로 4픽셀 이상)보다 작습니다.",
+    "압축 설정이나 타일링 규칙에 어긋나는 비정상적인 Resolution로 텍스처가 임포트되었습니다."
+  ],
+  "steps": [
+    "Content Browser에서 문제가 발생하는 텍스처 에셋을 더블클릭하여 Texture Editor를 엽니다.",
+    "Details 패널에서 Source Size 항목을 확인하여 Resolution가 너무 작거나 비정상적인지 검토합니다.",
+    "Texture 설정에서 Mip Gen Settings를 'NoMipmaps'로 변경하거나, 원본 이미지의 Resolution를 2의 제곱수 및 최소 크기 이상으로 수정하여 재임포트합니다.",
+    "변경 사항을 저장(Save)하고 Output Log에서 경고가 사라졌는지 확인합니다."
+  ],
+  "check": [
+    "Texture Editor에서 에셋을 다시 저장한 후 Output Log에 해당 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 해당 텍스처가 포함된 오브젝트가 정상적으로 렌더링되는지 확인합니다."
+  ],
+  "prevent": [
+    "텍스처 소스 이미지를 제작할 때 가로와 세로 크기를 4픽셀 이상의 2의 제곱수(예: 512, 1024, 2048)로 맞춥니다.",
+    "아주 작은 텍스처나 특수 목적의 텍스처는 Texture Editor에서 Mip Gen Settings를 미리 알맞게 설정합니다."
+  ],
+  "keywords": [
+    "Texture source image has invalid dimensions",
+    "Unreal 텍스처 스트리밍 경고",
+    "LogTexture Warning",
+    "텍스처 소스 크기 오류",
+    "Unreal Engine 텍스처 밉맵"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-11T04:06:45+00:00"
+}
