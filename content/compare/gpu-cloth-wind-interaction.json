@@ -1,0 +1,84 @@
+{
+  "id": "gpu-cloth-wind-interaction",
+  "title": "GPU 기반 천과 바람 인터랙션 시뮬레이션",
+  "task": "Setup real-time cloth physics reacting to directional wind forces, turbulent fields, and character movement in game engines.",
+  "summary": "방향성 바람, 난류 필드, 캐릭터 움직임에 반응하는 실시간 천 물리 시뮬레이션을 각 3D DCC 및 게임 엔진에서 설정하는 방법입니다. 툴별로 내장된 물리 엔진의 연산 방식과 컴포넌트 구조의 차이로 인해 세팅 절차와 성능 최적화 방식이 다릅니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Physics 탭 → Cloth 및 Force Field",
+      "how": "메시 오브젝트에 Cloth 모디파이어를 추가하고, Wind 및 Turbulence 힘 필드를 배치하여 바람과 난류에 반응하도록 설정합니다.",
+      "strength": "직관적인 노드 및 모디파이어 구조로 빠른 세팅 가능",
+      "limit": "복잡한 대규모 실시간 시뮬레이션에서는 성능 저하 발생"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Modify 탭 → Cloth 및 Forces",
+      "how": "Cloth 모디파이어를 적용한 뒤 Space Warps 메뉴에서 Wind와 Turbulence를 생성하여 오브젝트에 바인드합니다.",
+      "strength": "오래 검증된 안정적인 수동 세팅과 정밀한 제어",
+      "limit": "실시간 게임 엔진 파이프라인 연동 시 추가 베이킹 필요"
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴세트 → nCloth → Create nCloth",
+      "how": "nCloth를 생성하고 Nucleus 노드에서 바람(Wind)과 공기 저항(Air Density)을 조절하며, nField에서 Turbulence를 추가합니다.",
+      "strength": "강력한 Nucleus 솔버를 통한 정교한 공기역학 시뮬레이션",
+      "limit": "인터페이스와 파라미터 구조가 복잡하여 학습 곡선이 높음"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Vellum Cloth 및 Wind/Turbulence DOP 노드",
+      "how": "Vellum Setup을 통해 천 오브젝트를 구성하고, DOP 네트워크 내에서 Wind 및 Turbulence 소스를 연결하여 물리 반응을 계산합니다.",
+      "strength": "절차적(Procedural) 제어와 압도적인 대규모 물리 연산 능력",
+      "limit": "실시간 게임 엔진 내 직접 구동보다는 오프라인 베이킹에 적합"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Details 패널 → Chaos Cloth 컴포넌트 및 WindDirectionalSource",
+      "how": "Skeletal Mesh에 Chaos Cloth 데이터(Asset)를 할당하고, 레벨에 WindDirectionalSource를 배치하여 실시간 바람과 난류를 적용합니다.",
+      "strength": "게임 엔진 내에서 직접 실시간 연산 및 최적화 가능",
+      "limit": "에디터 내 시뮬레이션 세팅 파라미터가 다소 방대함"
+    },
+    {
+      "tool": "Unity",
+      "where": "Inspector → Cloth 컴포넌트 및 Wind Zone",
+      "how": "Skinned Mesh Renderer에 Cloth 컴포넌트를 추가하고, Wind Zone 오브젝트를 생성하여 바람의 세기와 난류 효과를 부여합니다.",
+      "strength": "가벼운 컴포넌트 구조로 모바일 및 인디 게임에 적합",
+      "limit": "복잡한 다층 의상 충돌 시 물리적 한계 존재"
+    }
+  ],
+  "pick": [
+    {
+      "case": "언리얼 엔진 기반 실시간 액션 게임 개발",
+      "tool": "Unreal Engine",
+      "why": "Chaos Cloth 시스템과 WindDirectionalSource를 통해 런타임 환경에서 캐릭터 움직임과 바람에 즉각 반응하는 의상을 구현할 수 있습니다."
+    },
+    {
+      "case": "영화 및 시네마틱용 고품질 의상 시뮬레이션",
+      "tool": "Houdini",
+      "why": "Vellum 솔버를 사용하여 미세한 주름과 공기 흐름까지 정밀하게 계산된 시뮬레이션을 생성할 수 있습니다."
+    },
+    {
+      "case": "빠른 프로토타이핑 및 에셋 제작",
+      "tool": "Blender",
+      "why": "간단한 모디파이어 조합만으로 바람과 충돌을 테스트하고 결과를 빠르게 확인할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "DCC에서 게임 엔진으로 내보낼 때는 반드시 FBX 또는 USD 형식을 사용하고 축 방향(Z-up 또는 Y-up)을 일치시킵니다.",
+    "천 시뮬레이션을 적용하기 전 오브젝트의 Scale은 반드시 1.0으로 Apply(Freeze) 처리해야 비정상적인 물리 연산을 방지할 수 있습니다.",
+    "메시의 버텍스 컬러나 페인팅된 맵(Maxi/Mass Map)은 DCC 간 이동 시 손실될 수 있으므로 엔진 내에서 재조정이 필요할 수 있습니다.",
+    "오브젝트 및 본(Bone)의 네이밍은 특수문자 없이 영문과 언더바(_)만 사용하여 호환성 문제를 예방합니다."
+  ],
+  "apply": [
+    "야외 배경의 깃발이나 천막에 바람과 난류를 적용하여 동적인 환경 조성",
+    "캐릭터의 망토나 치마 같은 긴 의상에 실시간 바람 반응을 부여하여 생동감 극대화",
+    "폭풍우나 해상 환경에서 강한 바람과 파도에 반응하는 선박의 돛 시뮬레이션 구현"
+  ],
+  "pitfalls": [
+    "바람이 불어도 천이 움직이지 않음 → 고정(Pin)되어야 할 버텍스 그룹(Max/Blender) 또는 Max Distance(Unreal)가 0으로 설정되어 있는지 확인합니다.",
+    "시뮬레이션 도중 천이 캐릭터를 관통함 → 콜리전(Collision) 두께(Thickness) 값을 높이고 충돌 오브젝트의 정밀도를 조절합니다.",
+    "천이 너무 딱딱하거나 젤리처럼 흔들림 → Bend Stricton 또는 Stretching Stiffness 값을 조정하여 재질의 강성을 맞춥니다."
+  ],
+  "at": "2026-12-11T20:40:04+00:00"
+}

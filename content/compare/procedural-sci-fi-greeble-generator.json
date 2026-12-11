@@ -1,0 +1,77 @@
+{
+  "id": "procedural-sci-fi-greeble-generator",
+  "title": "프로시저럴 SF 기블(Greeble) 및 패널 디테일 생성",
+  "task": "Generate complex sci-fi surface panels, mechanical greebles, and hard-surface details procedurally over base meshes.",
+  "summary": "베이스 메시 위에 SF 표면 패널과 기계적 디테일을 프로시저럴로 생성하는 작업입니다. 각 도구는 모디파이어 스택, 노드 네트워크, 지오메트리 처리 방식의 차이로 인해 워크플로우와 최적화 방식이 다릅니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier Properties → Add Modifier → Geometry Nodes",
+      "how": "Geometry Nodes 네트워크를 구성해 베이스 메시의 페이스를 분할하고 인스턴스를 배치합니다.",
+      "strength": "비파괴 수정과 노드 기반 제어가 자유롭습니다.",
+      "limit": "복잡한 노드 구성과 대규모 인스턴스 시 뷰포트 성능이 떨어집니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Modify → Modifier List → Voxel / ProOptimizer 또는 MCG (Max Creation Graph)",
+      "how": "Displace 모디파이어와 베이스 메시 릴리프 맵을 결합하거나 MCG를 통해 절차적 디테일을 생성합니다.",
+      "strength": "하드 서페이스 모델링 모디파이어와 호환성이 높습니다.",
+      "limit": "최신 노드 시스템 기반의 유연한 패널 분할은 플러그인 의존도가 큽니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Modeling Toolkit / Mash Network",
+      "how": "MASH 네트워크를 활용해 표면 분포 포인트를 만들고 하드 서페이스 메스를 인스턴스화합니다.",
+      "strength": "애니메이션 파이프라인과의 연동이 매끄럽습니다.",
+      "limit": "순수 지오메트리 수준의 패널 분할은 별도 스크립트나 수동 작업이 필요합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → PolyExtrude / Scatter / Copy to Points",
+      "how": "VEX와 SOP 노드를 조합해 표면을 정교하게 분할하고 절차적 패널과 그리블을 생성합니다.",
+      "strength": "대규모 하드 서페이스 디테일 생성에서 압도적인 성능을 냅니다.",
+      "limit": "가파른 학습 곡선과 복잡한 노드 관리 구조가 단점입니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Modeling Mode / PCG (Procedural Content Generation)",
+      "how": "PCG 프레임워크를 사용해 런타임이나 에디터에서 표면 기반 디테일과 메스를 절차적으로 배치합니다.",
+      "strength": "실시간 엔진 환경에서 즉각적인 결과 확인과 최적화가 가능합니다.",
+      "limit": "정밀한 폴리곤 레벨의 하드 서페이스 편집 기능은 DCC에 비해 제한적입니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 SF 함선 외형과 패널 라인을 대규모로 제작할 때",
+      "tool": "Houdini",
+      "why": "VEX와 프로시저럴 노드로 규칙적인 패널 분할과 그리블 배치를 자동화할 수 있습니다."
+    },
+    {
+      "case": "에셋 제작 중 실시간으로 노드 값을 수정하며 빠르게 시안을 볼 때",
+      "tool": "Blender",
+      "why": "Geometry Nodes를 통해 직관적인 비파괴 편집과 인스턴스 배치가 가능합니다."
+    },
+    {
+      "case": "게임 엔진 내부에서 지형이나 대형 구조물 표면 디테일을 채울 때",
+      "tool": "Unreal Engine",
+      "why": "PCG 시스템을 활용해 에디터 내에서 대량의 메시를 절차적으로 분산 배치할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 이동 시 스케일 단위(Meter/Centimeter)를 일치시켜 인스턴스 크기 오류를 방지합니다.",
+    "FBX 또는 USD 포맷으로 내보낼 때 인스턴스가 개별 메시로 베이킹되는지 확인합니다.",
+    "노멀 맵과 베이스 메시의 탄젠트 방향이 유지되도록 노멀 전송 옵션을 켭니다.",
+    "메시 네이밍 규칙을 통일해 엔진 임포트 후 머티리얼 할당을 쉽게 만듭니다."
+  ],
+  "apply": [
+    "Houdini로 생성한 SF 패널을 게임 배경 에셋의 기본 하드 서페이스 쉘로 활용합니다.",
+    "Blender Geometry Nodes로 배관과 패널 라인을 자동 생성하여 작업 시간을 단축합니다.",
+    "Unreal Engine PCG를 통해 거대한 sci-fi 구조물 표면에 반복적인 기계 디테일을 실시간으로 채웁니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '인스턴스 메스가 과도하게 생성되어 엔진 프레임레이트가 떨어져요', 'fix': 'Nanite 또는 레벨 오브 디테일(LOD)을 적용하고 불필요한 폴리곤을 줄입니다.'}",
+    "{'mistake': '표면 패널 노멀이 깨지거나 검게 표시돼요', 'fix': '베이스 메시의 스케일을 적용(Apply Scale)하고 법선을 재계산합니다.'}",
+    "{'mistake': '패널 간격이 겹쳐서 시각적 충돌이 발생해요', 'fix': '최소 간격(Min Distance) 파라미터를 조절하거나 충돌 검사 노드 값을 높입니다.'}"
+  ],
+  "at": "2026-12-11T20:40:13+00:00"
+}
