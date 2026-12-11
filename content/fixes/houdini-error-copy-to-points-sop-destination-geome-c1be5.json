@@ -1,0 +1,34 @@
+{
+  "id": "houdini-error-copy-to-points-sop-destination-geome-c1be5",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Copy to points sop: Destination geometry has no point normals",
+  "title": "Error: Copy to points sop: Destination geometry has no point normals 오류 해결",
+  "summary": "Houdini에서 Copy to Points 노드를 사용할 때, 두 번째 입력(Destination)으로 연결된 지오메트리에 포인트 법선(Point Normals, N) 데이터가 존재하지 않아 방향 정렬을 수행할 수 없을 때 발생하는 오류입니다.",
+  "causes": [
+    "Copy to Points 노드의 두 번째 입력(Destination)에 연결된 지오메트리에 Normal(N) 어트리뷰트가 없음",
+    "포인트가 생성되었으나 노말을 계산하거나 전달하는 과정이 누락됨"
+  ],
+  "steps": [
+    "네트워크 뷰에서 두 번째 입력(Destination)에 연결된 Geometry Nodes를 확인합니다.",
+    "해당 노드 뒤에 Normal 노드를 추가합니다 (Tab → Normal).",
+    "Normal 노드의 파라미터 창에서 Compute Normals 옵션이 켜져 있는지 확인합니다.",
+    "필요에 따라 Point 탭에서 Normal을 생성할 소스(Points 또는 Vertices)를 올바르게 지정합니다."
+  ],
+  "check": [
+    "지오메트리 스프레드시트(Geometry Spreadsheet)의 Point 속성 목록에 N(Normal) 어트리뷰트가 정상적으로 표시되는지 확인합니다.",
+    "Viewport에서 노말 방향을 나타내는 파란색 선이 올바르게 출력되는지 확인합니다."
+  ],
+  "prevent": [
+    "포인트를 생성하거나 임포트하는 지오메트리 체인에는 항상 Normal 노드를 거치도록 구성합니다."
+  ],
+  "keywords": [
+    "Houdini Copy to Points 오류",
+    "Destination geometry has no point normals",
+    "Houdini Normal 어트리뷰트",
+    "포인트 노말 오류 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-11T07:07:06+00:00"
+}
