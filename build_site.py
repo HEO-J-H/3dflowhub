@@ -1758,6 +1758,19 @@ def tool_hub(tool: str, root: str) -> str:
 _HUB_POSTS: list = []  # build() 가 최신 소식을 넣어 둠 (도구별 홈용)
 
 
+AI_GEN_RE = re.compile(r"3d 생성|image.?to.?3d|text.?to.?3d|이미지.{0,6}3d|텍스트.{0,6}3d|mesh|메시|메쉬|splat|스플래팅|trellis|hunyuan3d|tripo|meshy|rodin|glb", re.I)
+_BRIDGE: list | None = None
+
+
+def ai_bridge_guides() -> list:
+    """'AI 결과물 다듬기' 묶음 가이드 (guides.AI_BRIDGE) — Blender 먼저."""
+    global _BRIDGE
+    if _BRIDGE is None:
+        import guides
+        _BRIDGE = sorted((g for g in guides.load_all() if g.get("group") == guides.AI_BRIDGE), key=lambda g: (g.get("tool") != "Blender", next((i for i, k in enumerate(("import", "cleanup", "decimate", "bake")) if k in g["id"]), 9)))  # 작업 순서: 가져오기→정리→줄이기→굽기
+    return _BRIDGE
+
+
 def learn_url(g: dict) -> str:
     return f"learn/{g['id']}/"
 
@@ -2194,6 +2207,11 @@ def post_html(p: dict, root: str, related: list[dict]) -> str:
         how = ([("블렌더 MCP 연결하기", "learn/blender-mcp-for-blender-connect-claude-7c1a/")] if "blender" in low or "블렌더" in low else [])             + ([("언리얼 MCP 연결하기", "learn/unreal-engine-enginewire-mcp-connect-4b2e/")] if "unreal" in low or "언리얼" in low else [])             + ([("내 PC에서 이미지로 3D 만들기", "learn/ai-3d-local-image-to-3d-gpu-guide-5d3f/")] if re.search(r"image.to.3d|이미지.{0,4}3d|modly|trellis|hunyuan", low) else [])
         parts.append('<aside class="callout"><b>🧩 직접 해 보려면</b><p>3D 작업에 AI를 붙이는 방법을 분야별·난이도별로 모아 두었어요.</p><p>'
                      + " · ".join(f'<a href="{root}{u}">{e(t)}</a>' for t, u in how + [("AI로 3D 작업 환경 만들기 전체", "ai-setup/")]) + "</p></aside>")
+    bridge = ai_bridge_guides()
+    if bridge and p.get("domain") == "AI 3D" and AI_GEN_RE.search(f'{p.get("title", "")} {p.get("title_ko", "")} {p.get("summary", "")}'):
+        # AI 3D 소식 → AI 결과물을 툴에서 다듬는 가이드로 (AI 3D 중심 운영, DCC 가이드는 그다음 단계)
+        parts.append('<aside class="callout"><b>🧰 AI로 만든 모델, 이렇게 다듬어요</b><p>'
+                     + " · ".join(f'<a href="{root}{learn_url(g)}">{e(g["title"])}</a>' for g in bridge[:4]) + "</p></aside>")
     for x in own_secs:  # 커뮤니티 토론·자료를 근거로 우리가 종합한 섹션 (출처 번호 포함)
         parts.append(f'<h2>{e(x.get("heading", ""))}</h2><p>{e(x.get("body", ""))}</p>')
     tries = [t for t in (p.get("try_it") or []) if isinstance(t, str) and t.strip()]
