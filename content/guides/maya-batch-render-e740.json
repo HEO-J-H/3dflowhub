@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Batch render",
   "title": "Batch Render",
-  "summary": "Maya의 Batch Render는 Maya 화면을 켜두지 않고 백그라운드에서 렌더링을 진행하여 작업 시간을 아껴주는 기능입니다. 퇴근 전이나 대규모 시퀀스를 걸어둘 때 매우 유용합니다.",
+  "summary": "Maya의 Batch Render는 화면을 켜두지 않고 백그라운드에서 렌더링을 진행해 작업 시간을 아끼는 기능이다. 장시간 소요되는 애니메이션 시퀀스를 걸어둘 때 쓴다.",
   "when": [
     "장시간 소요되는 애니메이션 시퀀스를 렌더링할 때",
     "메인 Viewport 작업을 유지하면서 렌더링을 동시에 돌리고 싶을 때",
     "퇴근 전이나 외출 전에 렌더 큐를 걸어두고 싶을 때"
   ],
   "steps": [
-    "Rendering 메뉴 세트로 전환합니다 (F2 키 또는 상단 메뉴 드롭다운).",
-    "상단 메뉴 바에서 Render → Batch Render 옵션 박스(□)를 클릭하여 설정 창을 엽니다.",
-    "Render Options에서 렌더러(Arnold 등), 카메라, 이미지 포맷 및 프레임 범위를 확인합니다.",
-    "Batch Render 버튼을 눌러 백그라운드 렌더링을 시작합니다.",
-    "하단 Script Editor 또는 렌더 로그를 통해 렌더링 진행 상황을 확인합니다."
+    "상단 메뉴 세트를 Rendering으로 전환합니다 (F2 키).",
+    "상단 메뉴 바에서 Render → Batch Render 옵션 박스를 클릭합니다.",
+    "설정 창에서 렌더러와 카메라, 프레임 범위를 확인합니다.",
+    "Batch Render를 눌러 백그라운드 렌더링을 시작합니다.",
+    "하단 Script Editor와 렌더 로그에서 진행 상황을 확인합니다."
   ],
   "params": [
     {
@@ -49,23 +49,32 @@
       "title": "애니메이션 시퀀스 일괄 출력",
       "steps": [
         "Render Settings에서 Arnold Renderer를 선택합니다.",
-        "File Name Prefix와 Animation Ext를 name.#.ext 로 설정합니다.",
-        "Frame Range를 1부터 100까지 입력합니다.",
+        "File Name Prefix와 Animation Ext를 시퀀스 형식으로 지정합니다.",
+        "Frame Range를 시작과 끝 프레임으로 입력합니다.",
         "Batch Render를 실행하여 이미지 시퀀스를 추출합니다."
       ]
     },
     {
       "title": "멀티 카메라 뷰 일괄 렌더링",
       "steps": [
-        "Outliner에서 렌더링할 카메라들을 선택합니다.",
-        "각 카메라의 Attribute Editor에서 Renderable 속성이 켜져 있는지 확인합니다.",
-        "Batch Render를 실행하여 모든 지정 카메라의 뷰를 한 번에 렌더링합니다."
+        "렌더링할 카메라의 Attribute Editor를 엽니다.",
+        "Renderable 속성이 켜져 있는지 확인합니다.",
+        "Batch Render를 실행하여 지정 카메라 뷰를 한 번에 출력합니다."
+      ]
+    },
+    {
+      "title": "백그라운드 렌더링 중 작업 계속하기",
+      "steps": [
+        "Batch Render를 실행해 백그라운드 프로세스를 구동합니다.",
+        "메인 Maya 인터페이스에서 다른 씬을 열거나 모델링 작업을 이어갑니다.",
+        "Script Editor를 통해 렌더링 완료 여부를 모니터링합니다."
       ]
     }
   ],
   "mistakes": [
     "텍스처 경로가 깨진 경우 → 프로젝트 설정(Set Project)을 먼저 실행한 뒤 Batch Render를 진행하세요.",
-    "애니메이션 프레임이 1프레임만 나오는 경우 → Render Settings에서 Frame/Animation Ext 옵션이 단일 이미지가 아닌 시퀀스 형식(예: name.#.ext)으로 설정되어 있는지 확인하세요."
+    "애니메이션 프레임이 1프레임만 나오는 경우 → Render Settings에서 Frame/Animation Ext 옵션이 단일 이미지가 아닌 시퀀스 형식으로 설정되어 있는지 확인하세요.",
+    "배치 렌더링 결과가 검게 나오는 경우 → 라이팅과 카메라 노출 값이 올바르게 지정되었는지 확인하세요."
   ],
   "related": [
     "Render Setup",
@@ -93,5 +102,7 @@
     "Render",
     "Batch Render"
   ],
-  "at": "2026-11-10T00:09:44.691559+00:00"
+  "at": "2026-11-10T00:09:44.691559+00:00",
+  "improved_at": "2026-12-11T21:29:34.696444+00:00",
+  "improve_note": "실제 작업 흐름에 맞게 메뉴 경로와 단축키를 다듬고, 예시 3개와 실수 항목 3개를 요건에 맞추어 보완함."
 }

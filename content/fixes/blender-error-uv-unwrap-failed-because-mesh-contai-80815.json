@@ -4,26 +4,26 @@
   "tool": "Blender",
   "error": "Error: UV unwrap failed because mesh contains non-manifold geometry",
   "title": "Error: UV unwrap failed because mesh contains non-manifold geometry - Blender UV 펴기 ",
-  "summary": "Blender에서 UV 언랩을 실행할 때 메쉬에 비정상적인 구조(Non-manifold geometry)가 포함되어 있어 전개 연산을 진행할 수 없을 때 발생하는 오류입니다.",
+  "summary": "Blender에서 UV 언랩 시 메쉬의 비정상적 구조(Non-manifold geometry)로 인해 전개가 중단되는 오류입니다. Select All by Trait 메뉴로 비정상 요소를 찾아 정리하면 해결할 수 있습니다.",
   "causes": [
-    "세 개 이상의 면이 하나의 모서리를 공유하는 비정상적인 구조가 존재할 때",
-    "면이 없는 고립된 모서리나 Vertex가 포함되어 있을 때",
-    "법선(Normal) 방향이 뒤집힌 면이 섞여 있을 때"
+    "세 개 이상의 면이 하나의 모서리를 공유하는 경우 — Select All by Trait의 Non Manifold 옵션으로 확인합니다.",
+    "면이 연결되지 않은 고립된 모서리나 Vertex가 있는 경우 — Viewport에서 단독 점·선 형태로 식별됩니다.",
+    "법선(Normal) 방향이 제각각 뒤집혀 얽힌 경우 — Face Orientation 오버레이를 켜서 파란색과 빨간색이 섞여 있는지 확인합니다."
   ],
   "steps": [
-    "Blender에서 에러가 발생한 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
-    "메뉴 바에서 Select → Select All by Trait → Non Manifold 순서로 클릭해 문제가 되는 요소를 선택합니다.",
-    "Mesh → Cleanup → Merge by Distance를 실행해 겹쳐 있는 미세한 Vertex를 정리합니다.",
-    "Mesh → Normals → Recalculate Outside를 실행해 법선 방향을 통일합니다.",
-    "문제가 해결되었는지 확인하고 다시 UV Unwrap을 실행합니다."
+    "Blender에서 문제가 발생한 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+    "메뉴 바에서 Select → Select All by Trait → Non Manifold 순서로 클릭해 비정상 구조를 선택합니다.",
+    "Mesh → Cleanup → Merge by Distance를 실행하여 겹쳐 있는 미세한 Vertex를 하나로 합칩니다.",
+    "Mesh → Normals → Recalculate Outside(Hotkey Shift + N)를 실행하여 뒤집힌 법선 방향을 바깥쪽으로 통일합니다.",
+    "Tab 키를 눌러 Object Mode로 돌아간 뒤, UV Editing 탭에서 다시 U를 눌러 Unwrap을 실행합니다."
   ],
   "check": [
-    "Edit Mode에서 Non Manifold 선택 메뉴를 다시 실행했을 때 추가로 선택되는 버텍스나 모서리가 없어야 합니다.",
-    "Unwrap을 다시 시도했을 때 에러 메시지 없이 UV가 정상적으로 펼쳐져야 합니다."
+    "Edit Mode에서 Select → Select All by Trait → Non Manifold를 다시 실행했을 때 추가로 선택되는 요소가 없어야 합니다.",
+    "Unwrap을 재시도했을 때 에러 메시지가 사라지고 UV 에디터에 전개도가 정상적으로 나타나야 합니다."
   ],
   "prevent": [
-    "모델링 작업 중간에 Mesh → Clean Up 기능을 주기적으로 실행합니다.",
-    "불필요한 내부 면이나 겹친 Vertex가 생성되지 않도록 수시로 확인합니다."
+    "모델링 작업 도중 Mesh → Clean Up 기능을 주기적으로 실행하여 미세한 오류를 정리합니다.",
+    "Extrude나 Inset 등 편집 작업을 할 때 내부에 불필요한 면이나 겹친 Vertex가 생기지 않도록 주의합니다."
   ],
   "keywords": [
     "Blender UV unwrap 실패",
@@ -47,5 +47,21 @@
       "author": "Meshy Community"
     }
   ],
-  "visuals_at": "2026-12-10T07:02:00+00:00"
+  "visuals_at": "2026-12-10T07:02:00+00:00",
+  "improved_at": "2026-12-11T21:29:42+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "오브젝트의 Scale 값이 1이 아닐 때 UV 왜곡이 생기는 경우 — Object Mode에서 Ctrl + A를 누르고 Scale을 적용(Apply)합니다.",
+    "Seam(이음새)이 전혀 지정되지 않아 전개가 안 되는 경우 — 엣지를 선택하고 Mouse 우클릭 후 Mark Seam을 실행합니다."
+  ],
+  "faq": [
+    {
+      "q": "Non Manifold를 선택했는데 화면에 아무것도 안 나와요. 왜 그런가요?",
+      "a": "이미 비정상 구조가 정리되었거나, 다른 유형의 메쉬 오류(예: 겹친 면)가 원인일 수 있습니다. Mesh → Cleanup → Delete Loose를 실행해 고립된 점과 선을 먼저 제거해 보세요."
+    },
+    {
+      "q": "Merge by Distance를 실행했더니 모델 모양이 변형돼요.",
+      "a": "합쳐지는 거리(Distance) 값이 너무 크게 설정된 경우입니다. 하단에 나타나는 팝업 메뉴(F9)에서 Distance 값을 0.0001m처럼 아주 작게 낮추어 주세요."
+    }
+  ]
 }

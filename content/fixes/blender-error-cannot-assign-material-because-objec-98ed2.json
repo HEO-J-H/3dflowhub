@@ -4,17 +4,19 @@
   "tool": "Blender",
   "error": "Error: Cannot assign material because object is linked from library",
   "title": "Error: Cannot assign material because object is linked from library 오류 해결",
-  "summary": "Blender에서 외부 라이브러리(Library)나 다른 파일에서 링크(Linked) 방식으로 가져온 오브젝트에는 직접 머티리얼을 할당하거나 편집할 수 없어 발생하는 오류입니다. 링크된 데이터는 원본 파일에 종속되어 있어 현재 파일에서 직접 수정이 제한됩니다.",
+  "summary": "Blender에서 링크 방식으로 가져온 오브젝트에 머티리얼을 할당할 때 발생하는 오류입니다. 원본 파일 종속성이 원인이며, Make Local 기능으로 연결을 해제하여 해결합니다.",
   "causes": [
-    "다른 Blender 파일에서 File 메뉴의 Link 옵션을 통해 오브젝트나 컬렉션을 가져온 경우",
-    "링크된 에셋 라이브러리(Asset Library)에서 씬으로 오브젝트를 드래그 앤 드롭한 경우"
+    "외부 파일에서 File 메뉴의 Link 옵션을 통해 오브젝트나 컬렉션을 가져온 경우 — Outliner에서 아이콘이 링크 상태로 표시됨",
+    "링크된 에셋 라이브러리에서 오브젝트를 씬으로 드래그 앤 드롭한 경우 — 머티리얼 슬롯 편집이 비활성화됨",
+    "다른 파일의 데이터를 Runtime에 참조 중인 상태에서 직접 수정하려는 경우 — 속성 패널에서 변경이 제한됨"
   ],
   "steps": [
-    "Outliner 패널에서 링크된 오브젝트를 선택합니다.",
-    "메뉴 바에서 Object 메뉴를 엽니다.",
-    "Relations 서브메뉴에서 Make Local을 선택합니다.",
-    "All를 선택하여 외부 파일과의 연결을 해제하고 로컬 데이터로 변환합니다.",
-    "Material Properties 탭에서 원하는 머티리얼을 자유롭게 할당합니다."
+    "Outliner 패널에서 링크된 대상 오브젝트를 선택합니다.",
+    "메뉴 바에서 Object 메뉴를 엽니다. (Hotkey: Alt + O 아님, 상단 메뉴 사용)",
+    "Relations 서브메뉴로 이동합니다.",
+    "Make Local 메뉴를 선택합니다.",
+    "All 메뉴를 선택하여 외부 파일과의 연결을 해제하고 로컬 데이터로 변환합니다.",
+    "Material Properties 패널에서 원하는 머티리얼을 할당합니다."
   ],
   "check": [
     "Material Properties 탭에서 New 버튼을 눌러 머티리얼을 정상적으로 추가하고 슬롯에 할당할 수 있는지 확인합니다.",
@@ -22,7 +24,7 @@
   ],
   "prevent": [
     "외부 파일을 가져올 때 Link 대신 Append 옵션을 사용하여 데이터를 현재 파일에 완전히 포함시킵니다.",
-    "링크된 에셋의 머티리얼을 변경해야 하는 경우 원본 파일을 열어서 수정하거나 Material Override를 활용합니다."
+    "링크된 에셋의 머티리얼을 변경해야 하는 경우 원본 파일을 열어서 수정합니다."
   ],
   "keywords": [
     "Blender 재질 할당 오류",
@@ -46,5 +48,21 @@
       "author": "The Blender Launchpad"
     }
   ],
-  "visuals_at": "2026-12-01T03:59:32+00:00"
+  "visuals_at": "2026-12-01T03:59:32+00:00",
+  "improved_at": "2026-12-11T21:29:39+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "오브젝트가 라이브러리 오버라이드(Library Override) 상태로 잠겨 있는 경우 — Object 메뉴의 Relations에서 Library Override 메뉴를 확인합니다.",
+    "오브젝트 데이터가 복수의 씬에서 공유되어 편집이 제한되는 경우 — 데이터 블록 사용자(Users) 숫자를 확인하고 고유 복제를 진행합니다."
+  ],
+  "faq": [
+    {
+      "q": "Link와 Append의 차이가 무엇인가요?",
+      "a": "Link는 원본 파일을 참조만 하고 현재 파일에서는 수정할 수 없는 상태로 가져오며, Append는 데이터 복사본을 만들어 현재 파일에서 자유롭게 수정할 수 있게 가져옵니다."
+    },
+    {
+      "q": "Make Local을 실행했는데도 머티리얼이 바뀌지 않아요",
+      "a": "메뉴에서 All 대신 Data-blocks 등 일부만 선택하면 머티리얼 데이터는 여전히 링크 상태로 남을 수 있습니다. Make Local 실행 시 All을 선택해 전체 데이터 블록을 로컬로 가져와야 합니다."
+    }
+  ]
 }
