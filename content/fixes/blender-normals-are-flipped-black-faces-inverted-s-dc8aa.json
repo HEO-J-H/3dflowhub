@@ -4,25 +4,26 @@
   "tool": "Blender",
   "error": "Normals are flipped (black faces / inverted shading)",
   "title": "면이 검게 보이거나 음영이 뒤집힐 때 — 노멀 뒤집힘",
-  "summary": "Blender에서 면의 방향(Normal)이 안쪽으로 뒤집혀 검게 보이거나 음영이 어색하게 깨지는 현상입니다. 라이팅과 렌더링 결과에 악영향을 줍니다.",
+  "summary": "Blender에서 면의 방향이 안쪽으로 뒤집혀 검게 보이거나 음영이 어색하게 깨지는 현상입니다. 스케일 반전이나 미러링 편집 작업이 주원인이며, Edit Mode에서 노멀 재계산을 실행해 해결합니다.",
   "causes": [
-    "메쉬를 미러링(Mirror)하거나 뒤집는 편집 작업",
-    "다른 소프트웨어에서 FBX나 OBJ 등의 3D 포맷을 가져오는(Import) 과정에서의 면 방향 데이터 오류",
-    "돌출(Extrude)이나 스케일 반전(Negative Scale) 작업 중 발생한 노멀 뒤집힘"
+    "메쉬 미러링 — 미러(Mirror) 모디파이어나 대칭 편집 과정에서 면 방향이 반대로 뒤집힙니다.",
+    "외부 포맷 가져오기 — 다른 3D Software에서 FBX나 OBJ 파일을 가져올 때 면 방향 데이터가 깨져서 들어옵니다.",
+    "음수 스케일 — Object Mode가 아닌 Edit Mode에서 스케일을 뒤집거나 비정상적으로 조절해 노멀이 뒤집힙니다."
   ],
   "steps": [
     "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
-    "A 키를 눌러 모든 버텍스/페이스를 전체 선택합니다.",
-    "상단 메뉴에서 Mesh > Normals > Recalculate Outside (단위: Shift + N)를 실행합니다.",
-    "안쪽 면을 바깥쪽으로 뒤집어야 할 때는 Mesh > Normals > Flip을 실행합니다."
+    "A 키를 눌러 모든 Vertex와 페이스를 전체 선택합니다.",
+    "Viewport 상단 메뉴에서 Mesh → Normals → Recalculate Outside (Hotkey: Shift + N)를 실행합니다.",
+    "특정 면만 안쪽으로 향해 있을 때는 해당 면을 고르고 Mesh → Normals → Flip을 실행합니다."
   ],
   "check": [
-    "Overlays 메뉴(화면 우측 상단 겹쳐진 동그라미 아이콘)에서 Face Orientation을 켜서 모든 면이 파란색으로 표시되는지 확인합니다.",
-    "레드(빨간색)로 표시되는 면은 노멀이 뒤집힌 상태이므로 파란색이 될 때까지 수정합니다."
+    "Viewport 우측 상단의 Viewport Overlays(겹쳐진 동그라미 아이콘) 메뉴를 엽니다.",
+    "Mesh Display 항목 아래의 Face Orientation을 켜서 모든 면이 파란색으로 표시되는지 확인합니다.",
+    "빨간색으로 표시되는 면은 노멀이 뒤집힌 상태이므로 파란색이 될 때까지 수정합니다."
   ],
   "prevent": [
-    "오브젝트 모드(Object Mode)에서 스케일 값이 틀어졌을 경우 Ctrl + A > Apply > Scale을 실행해 스케일을 정규화합니다.",
-    "모델링 과정에서 Extrude나 Scale 조절 후 노멀 방향을 수시로 Face Orientation으로 확인합니다."
+    "Object Mode에서 스케일 값이 왜곡되었을 때는 Ctrl + A → Apply → Scale을 실행해 스케일을 정규화합니다.",
+    "모델링 과정에서 Extrude나 Scale 조절 후 Face Orientation을 켜서 노멀 방향을 수시로 확인합니다."
   ],
   "keywords": [
     "Blender 면이 검은색",
@@ -46,5 +47,21 @@
       "author": "BlenderVitals"
     }
   ],
-  "visuals_at": "2026-11-02T14:27:03+00:00"
+  "visuals_at": "2026-11-02T14:27:03+00:00",
+  "improved_at": "2026-12-11T18:19:53+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "음영이 각져 보이고 매끄럽지 않을 때 — 오브젝트를 우클릭하고 Shade Smooth를 실행해 부드럽게 바꿉니다.",
+    "라이팅을 넣어도 면이 어둡고 무광처럼 보일 때 — Material Properties에서크나큰 무늬나 거칠기(Roughness) 값을 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Recalculate Outside를 했는데도 특정 면이 여전히 빨갛게 나옵니다.",
+      "a": "내부에 닫히지 않은 열린 틈이나 겹친 면(Non-manifold)이 있을 때 발생합니다. 해당 면을 선택하고 Alt + N을 눌러 직접 Flip을 실행하거나, Merge By Distance로 겹친 Vertex를 정리합니다."
+    },
+    {
+      "q": "Face Orientation을 켰는데 전부 빨간색으로 보입니다.",
+      "a": "오브젝트의 모든 노멀 방향이 안쪽을 향하고 있는 상태입니다. A 키로 전체를 선택한 뒤 Shift + N을 눌러 바깥쪽으로 한 번에 뒤집어 줍니다."
+    }
+  ]
 }

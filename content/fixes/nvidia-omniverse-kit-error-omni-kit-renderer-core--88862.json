@@ -4,24 +4,24 @@
   "tool": "NVIDIA Omniverse",
   "error": "Kit: [Error] [omni.kit.renderer.core] Failed to initialize Vulkan device due to outdated driver",
   "title": "Kit: [Error] [omni.kit.renderer.core] Failed to initialize Vulkan device due to ",
-  "summary": "NVIDIA Omniverse에서 Vulkan 렌더링을 지원하기에 그래픽 카드 Driver 버전이 너무 오래되어 뷰포트나 렌더러가 초기화되지 못하는 오류입니다. GPU Driver를 최신 버전으로 업데이트해야 해결됩니다.",
+  "summary": "NVIDIA Omniverse 실행 시 그래픽 카드 Driver가 오래되어 Vulkan 장치를 초기화하지 못하는 오류입니다. GPU Driver를 최신 버전으로 업데이트하면 해결됩니다.",
   "causes": [
-    "오래된 NVIDIA 그래픽스 Driver 버전 사용",
-    "OS 업데이트 후 Driver와 Runtime 간의 호환성 충돌",
-    "Vulkan API를 지원하지 않는 구형 GPU 아키텍처 사용"
+    "오래된 NVIDIA Graphics Driver 버전 사용 — GeForce Experience 또는 제어판에서 현재 버전 확인",
+    "OS 업데이트 후 Driver와 Vulkan Runtime 간의 호환성 충돌 — 장치 관리자에서 그래픽카드 상태 확인",
+    "Vulkan API를 지원하지 않는 구형 GPU 아키텍처 사용 — GPU 모델명과 Vulkan 지원 여부 대조"
   ],
   "steps": [
     "NVIDIA 공식 웹사이트 또는 GeForce Experience를 실행합니다.",
     "사용 중인 GPU 모델에 맞는 최신 Game Ready 또는 Studio Driver를 다운로드하여 설치합니다.",
-    "PC를 재부팅하여 새로운 Driver와 Vulkan Runtime을 시스템에 완전히 적용합니다.",
+    "설치 완료 후 PC를 재부팅하여 새로운 Driver와 Vulkan Runtime을 시스템에 적용합니다.",
     "NVIDIA Omniverse Kit 앱을 다시 실행하여 Viewport가 정상적으로 로드되는지 확인합니다."
   ],
   "check": [
-    "Omniverse 앱을 실행했을 때 콘솔창에 '[omni.kit.renderer.core] Vulkan device initialized successfully' 메시지가 표시되는지 확인합니다.",
-    "Viewport에 3D 씬과 레이 Tracing 화면이 정상적으로 렌더링되는지 확인합니다."
+    "콘솔창에 '[omni.kit.renderer.core] Vulkan device initialized successfully' 메시지가 표시되는지 확인합니다.",
+    "Viewport에 3D 씬과 렌더링 화면이 정상적으로 출력되는지 확인합니다."
   ],
   "prevent": [
-    "그래픽스 Driver를 정기적으로 최신 상태로 유지합니다.",
+    "Graphics Driver를 정기적으로 최신 상태로 유지합니다.",
     "새로운 Omniverse 버전으로 업그레이드하기 전 권장 Driver 버전을 확인합니다."
   ],
   "keywords": [
@@ -46,5 +46,21 @@
       "author": "The Windows Master"
     }
   ],
-  "visuals_at": "2026-11-24T14:40:43+00:00"
+  "visuals_at": "2026-11-24T14:40:43+00:00",
+  "improved_at": "2026-12-11T18:19:45+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Driver 버전은 최신이지만 백그라운드 프로그램 충돌로 Vulkan 초기화가 안 될 때 → 오버레이 프로그램 종료 후 재실행",
+    "내장 그래픽(iGPU)이 우선 지정되어 Vulkan 오류가 날 때 → NVIDIA Control Panel에서 고성능 NVIDIA 프로세서로 기본값 변경"
+  ],
+  "faq": [
+    {
+      "q": "Gegevens Driver를 설치했는데도 계속 같은 오류가 나요.",
+      "a": "클린 설치 옵션을 체크하여 이전 Driver 찌꺼기를 완전히 지운 뒤 재설치하고 PC를 재부팅하세요."
+    },
+    {
+      "q": "구형 GPU인데 Omniverse를 실행할 방법이 없나요?",
+      "a": "해당 GPU가 Vulkan API를 지원하지 않는 경우, 지원되는 하드웨어로 Upgrade가 필요합니다."
+    }
+  ]
 }
