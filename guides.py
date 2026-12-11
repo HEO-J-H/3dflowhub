@@ -372,7 +372,10 @@ AI_BRIDGE = "AI 결과물 다듬기"  # AI 3D → DCC 를 잇는 가이드 묶�
 
 def extra_topics() -> list[tuple]:
     """AI 관리자가 제안·수락된 주제 (strategy.json guide_topics)."""
-    return [tuple(t) for t in core.load_strategy().get("guide_topics", []) if isinstance(t, list) and len(t) == 5]
+    # 도구가 'AI 3D' 인 주제는 받지 않음: 실제 툴이 없어 '있지도 않은 AI 패널'을 지어낸 가이드 88개가 나왔음 (2026-12-11 숨김)
+    # → AI 3D 주제는 실제 도구 이름(Blender·Tripo·Nerfstudio 등)을 tool 로 써야 함
+    return [tuple(t) for t in core.load_strategy().get("guide_topics", [])
+            if isinstance(t, list) and len(t) == 5 and t[0] != "AI 3D"]
 
 
 def pending() -> list[tuple]:
