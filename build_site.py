@@ -1771,6 +1771,12 @@ def ai_bridge_guides() -> list:
     return _BRIDGE
 
 
+# Photoshop 3D 기능은 2023(v24.x)부터 제거 — 해당 가이드 위에 안내 (2026-12-11 점검: 103개 중 90개)
+PS3D_RE = re.compile(r"3D 패널|3D 레이어|Window → 3D|3D 메쉬|3D 메시|3D 모델|3D 재질")
+PS3D_NOTE = ('<aside class="callout"><b>⚠️ 버전 안내</b><p>Photoshop의 3D 기능은 Photoshop 2023(v24)부터 제거되었습니다. '
+             '이 내용은 그 이전 버전 기준이에요. 최신 버전에서 3D 텍스처 작업은 Substance 3D Painter나 Blender를 쓰세요.</p></aside>')
+
+
 def learn_url(g: dict) -> str:
     return f"learn/{g['id']}/"
 
@@ -1907,6 +1913,7 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
         body = (
             f'<article class="doc guide kind-learn"{tool_attr(g["tool"])}><p class="crumb"><a href="{root}learn/">기초 가이드</a> › {e(g["tool"])} › {e(g["group"])}</p>'
             f'<h1>{e(guide_h1(g))}</h1>'
+            + (PS3D_NOTE if g.get("tool") == "Photoshop" and PS3D_RE.search(json.dumps(g, ensure_ascii=False)) else "")
             + ('<p class="aiby">✍️ 운영자 실무 노트를 바탕으로 정리 · ' if g.get("by_operator")
                else '<p class="aiby">🤖 공식 문서·튜토리얼 영상을 바탕으로 AI 가 정리 · ')
             + ('<b class="ok">✔ 에디터 검토 완료</b>' if g.get("reviewed") else '에디터 검토 전')
@@ -1927,7 +1934,8 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
                if g.get("mistakes") else "")
             + (f'<p class="crumb">함께 알아두면 좋은 기능: {e(", ".join(g["related"]))}</p>' if g.get("related") else "")
             + (manual_section(manuals[g["id"]], root) if g["id"] in manuals else "")
-            + f'<p class="crumb">📖 <a href="{e(g["doc"])}" target="_blank" rel="noopener">{e(g["tool"])} 공식 문서에서 자세히 보기</a>'
+            + f'<p class="crumb">📖 <a href="{e(g["doc"])}" target="_blank" rel="noopener">{e(g["tool"])} 공식 문서'
+            + ("에서 찾아보기" if "google.com/search" in str(g.get("doc")) else "에서 자세히 보기") + '</a>'
             + (" · 영상: " + ", ".join(f'<a href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener">'
                                        f'{e(v["author"])}</a>' for v in vids) if vids else "")
             + "</p>" + feedback_html() + "</article>" + nav_path

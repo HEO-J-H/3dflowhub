@@ -35,6 +35,13 @@ CATALOG: list[tuple[str, str, str, str, str | None]] = [
     ("AI 3D", "AI 메시 생성", "Tripo3D and MeshAnything", "AI 이미지 투 3D 메시 생성 툴 비교 및 실무 적용", None),
     ("AI 3D", "가우시안 스플래팅", "Splatting to Unreal Engine workflow", "가우시안 스플래팅 데이터를 언리얼 엔진으로 임포트하는 법", None),
     ("AI 3D", "가우시안 스플래팅", "Blender Gaussian Splatting add-ons", "Blender용 가우시안 스플래팅 애드온 활용 가이드", None),
+    # 실제 AI 3D 도구 — 공식 저장소·문서를 근거로 (2026-12-11: 막연한 'AI 3D 툴' 가이드 88개를 숨기고 실제 도구로 다시 채움)
+    ("AI 3D", "AI 메시 생성", "TRELLIS image-to-3D", "TRELLIS로 이미지 한 장에서 3D 모델(GLB) 만들기", "https://github.com/microsoft/TRELLIS"),
+    ("AI 3D", "AI 메시 생성", "Hunyuan3D 2.1", "Hunyuan3D 2.1로 텍스처 있는 3D 모델 만들기", "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1"),
+    ("AI 3D", "AI 메시 생성", "Stable Fast 3D", "Stable Fast 3D — 이미지에서 몇 초 만에 3D 에셋 만들기", "https://github.com/Stability-AI/stable-fast-3d"),
+    ("AI 3D", "AI 메시 생성", "TripoSR", "TripoSR — 이미지 한 장으로 빠르게 3D 메시 만들기", "https://github.com/VAST-AI-Research/TripoSR"),
+    ("AI 3D", "AI 메시 생성", "Meshy API and web app", "Meshy로 텍스트·이미지에서 3D 모델 만들기", "https://docs.meshy.ai/"),
+    ("AI 3D", "가우시안 스플래팅", "SuperSplat editor", "SuperSplat으로 가우시안 스플래팅 정리·편집하기", "https://github.com/playcanvas/supersplat"),
     # 3ds Max — 모디파이어
     ("3ds Max", "모디파이어", "Edit Poly modifier", "Edit Poly 모디파이어 — 폴리곤 모델링의 기본", None),
     ("3ds Max", "모디파이어", "TurboSmooth modifier", "TurboSmooth — 부드러운 서브디비전", None),
@@ -396,7 +403,7 @@ def pending() -> list[tuple]:
         for q in by_tool.values():
             if q:
                 out.append(q.pop(0))
-    out.sort(key=lambda t: t[1] != AI_BRIDGE)  # AI 3D 중심 운영(2026-12-10): AI 결과물 다듬기 주제를 먼저
+    out.sort(key=lambda t: (t[1] != AI_BRIDGE, t[0] != "AI 3D"))  # AI 3D 중심 운영: 다듬기 → 실제 AI 3D 도구 주제를 먼저
     return out
 
 
