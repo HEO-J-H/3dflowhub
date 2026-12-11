@@ -1,0 +1,117 @@
+{
+  "id": "blender-noise-texture-node-19df",
+  "guide_id": "blender-noise-texture-node-19df",
+  "tool": "Blender",
+  "name": "Noise Texture node",
+  "title": "Noise Texture — 절차적 노이즈",
+  "overview": "Blender의 Noise Texture 노드는 Procedural(절차적) 알고리즘을 사용해 반복 없는 유기적 노이즈 패턴을 생성하는 텍스처 노드입니다. 3D 공간 좌표를 기반으로 수학적 연산을 수행하므로 별도의 UV 전개 없이도 오브젝트 표면에 자연스러운 질감과 변주를 줄 수 있습니다.",
+  "access": "Shader Editor 창을 연 뒤 Shift+A 키를 누르고 Add 메뉴를 엽니다. 검색창에 Noise를 입력하거나 Texture 메뉴에서 Noise Texture를 선택해 노드 Graph에 추가합니다.",
+  "options": [
+    {
+      "name": "Scale",
+      "value": "5.0 (기본값)",
+      "effect": "노이즈 패턴의 전체적인 크기를 조절합니다.",
+      "tip": "값이 클수록 무늬가 촘촘해지고, 작을수록 넓게 퍼집니다."
+    },
+    {
+      "name": "Detail",
+      "value": "2.0 (기본값)",
+      "effect": "프랙탈 레이어의 옥타브 수를 조절하여 세부적인 디테일을 추가합니다.",
+      "tip": "값을 높이면 미세한 텍스처가 살아나지만 렌더링 연산량이 늘어납니다."
+    },
+    {
+      "name": "Roughness",
+      "value": "0.5 (기본값)",
+      "effect": "세부 레이어가 전체 패턴에 섞이는 거칠기와 거칠음의 감쇠를 조절합니다.",
+      "tip": "값을 낮추면 부드러운 구름 같은 무늬가 되고, 높이면 자글자글한 거친 질감이 됩니다."
+    },
+    {
+      "name": "Lacunarity",
+      "value": "2.0 (기본값)",
+      "effect": "각 세부 옥타브 사이의 주파수 간격을 조절합니다.",
+      "tip": "패턴의 반복 주기와 주파수 분포를 바꿀 때 미세 조정합니다."
+    },
+    {
+      "name": "Distortion",
+      "value": "0.0 (기본값)",
+      "effect": "노이즈 자체에 왜곡을 주어 흐트러진 형태의 비정형 패턴을 만듭니다.",
+      "tip": "마블 대리석이나 용암 같은 복잡한 유기적 흐름을 만들 때 유용합니다."
+    },
+    {
+      "name": "Dimension",
+      "value": "3D (기본값)",
+      "effect": "노이즈를 계산할 공간 차원을 1D, 2D, 3D, 4D 중에서 선택합니다.",
+      "tip": "4D를 선택하면 W 슬라이더로 애니메이션을 줄 수 있습니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "1D",
+      "desc": "1차원 공간을 따라 변화하는 노이즈로, 시간에 따른 변화나 선형 변주에 주로 사용합니다."
+    },
+    {
+      "name": "2D",
+      "desc": "2차원 평면 좌표(보통 UV)를 기준으로 노이즈를 생성합니다."
+    },
+    {
+      "name": "3D",
+      "desc": "오브젝트의 3D 월드 또는 로컬 좌표를 기준으로 입체적인 볼륨 노이즈를 생성합니다."
+    },
+    {
+      "name": "4D",
+      "desc": "3D 공간에 시간 축(W)이 추가된 모드로, W 값을 애니메이션하여 자연스러운 노이즈 변화를 만듭니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "금속 표면의 미세한 스크래치와 거칠기 표현",
+      "steps": [
+        "Principled BSDF Shader가 적용된 머티리얼에서 Shader Editor를 엽니다.",
+        "Shift+A를 눌러 Noise Texture 노드를 추가하고 Scale을 150으로 높입니다.",
+        "Noise Texture의 Fac 출력을 ColorRamp 노드를 거쳐 Principled BSDF의 Roughness에 연결합니다.",
+        "ColorRamp의 검정색과 흰색 슬라이더를 조여 반사 거칠기의 대비를 강하게 만듭니다."
+      ]
+    },
+    {
+      "title": "지형 디스플레이스먼트(높낮이) 생성",
+      "steps": [
+        "평면(Plane) 오브젝트에 충분한 세그먼트를 나누거나 Subdivision Surface Modifier를 적용합니다.",
+        "Shader Editor에서 Noise Texture 노드를 추가하고 Dimension을 3D로 설정합니다.",
+        "Noise Texture의 Fac 출력을 Displacement 노드의 Height에 연결합니다.",
+        "Displacement 노드 출력을 Material Output의 Displacement에 연결하고 Scale 값을 낮게 조절합니다."
+      ]
+    },
+    {
+      "title": "두 가지 색상을 섞는 유기적 Mask 제작",
+      "steps": [
+        "Noise Texture 노드의 Scale을 낮게 설정해 큰 덩어리 무늬를 만듭니다.",
+        "Shift+A로 ColorRamp 노드를 추가하고 Noise Texture의 Fac을 ColorRamp의 Fac에 연결합니다.",
+        "ColorRamp의 색상 바를 조절해 두 색상의 경계를 선명하거나 부드럽게 만듭니다.",
+        "ColorRamp의 Color 출력을 Principled BSDF의 Base Color에 연결합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "Detail 값을 5 이상으로 높이면 프랙탈 연산이 중첩되어 렌더링 속도가 눈에 띄게 느려지므로 필요한 수준까지만 올립니다.",
+    "실시간 Viewport 미리보기에서 버벅임이 발생한다면 임시로 Detail 값을 낮추고 작업합니다.",
+    "복잡한 노드 트리 속에서 Noise Texture가 반복 호출되면 EEVEE 및 Cycles 모두 부하가 걸리므로 텍스처 Baking을 고려합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "오브젝트가 움직일 때 노이즈 무늬가 함께 따라 움직여서 부자연스럽습니다.",
+      "fix": "Texture Coordinate 노드의 Object 출력을 Noise Texture의 Vector 입력에 연결하고, 타겟 오브젝트를 지정합니다."
+    },
+    {
+      "symptom": "노이즈 무늬가 한쪽 방향으로 늘어지거나 찌그러져 보입니다.",
+      "fix": "오브젝트 스케일이 1.0이 아닌 상태이므로 Object 모드에서 Ctrl+A를 누르고 Apply ➔ Scale을 실행합니다."
+    },
+    {
+      "symptom": "Detail 값을 높였는데도 화면에 아무런 변화가 없습니다.",
+      "fix": "Roughness 값이 너무 낮거나 Scale이 너무 작아서 세부 무늬가 화면 픽셀 크기보다 작게 렌더링되고 있을 수 있으므로 수치를 확인합니다."
+    }
+  ],
+  "versions": "Blender 3.0 이후 노드 내부 알고리즘이 개선되어 퍼포먼스가 향상되었으며, 최신 버전에서는 4D 노이즈 모드와 W 슬라이더를 지원합니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Noise%20Texture%20node",
+  "grounded": true,
+  "at": "2026-12-11T18:10:43+00:00"
+}

@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Arnold Render View",
   "title": "Arnold Render View",
-  "summary": "Maya에서 Arnold 렌더러의 결과를 실시간으로 확인하고 조명, 재질, 카메라 설정을 즉시 조정할 수 있는 뷰어입니다. 렌더링 품질과 성능을 빠르게 테스트할 수 있습니다.",
+  "summary": "Maya에서 Arnold 렌더러의 결과를 실시간으로 확인하고 조명과 재질을 즉시 조정하는 뷰어입니다. 렌더링 품질과 성능을 빠르게 테스트할 때 씁니다.",
   "when": [
     "재질의 텍스처와 반사 값을 실시간으로 확인하고 싶을 때",
-    "씬 안의 조명(Light) 위치와 강도를 시각적으로 조절할 때",
-    "카메라 앵글과 뎁스 오브 필드(Depth of Field)를 테스트할 때"
+    "씬 안의 조명 위치와 강도를 시각적으로 조절할 때",
+    "카메라 앵글과 뎁스 오브 필드를 테스트할 때"
   ],
   "steps": [
-    "Maya 상단 메뉴 바에서 Arnold를 클릭합니다.",
-    "Open Render View를 선택해 Arnold Render View 창을 엽니다.",
-    "창 왼쪽 상단의 Play 버튼(버튼 아이콘)을 눌러 실시간 렌더링을 시작합니다.",
-    "필요한 경우 렌더링 Resolution를 변경하려면 Resolution 게이지를 조절합니다.",
-    "Viewport에서 조명이나 오브젝트를 수정하면 Arnold Render View에 즉시 반영되는지 확인합니다."
+    "Maya 상단 메뉴 바에서 Arnold를 누른다.",
+    "Open Render View를 선택해 Arnold Render View 창을 연다.",
+    "창 왼쪽 상단의 Play 버튼을 눌러 Interactive 렌더링을 시작한다.",
+    "필요하면 Resolution 설정을 조절해 Resolution 비율을 바꾼다.",
+    "Viewport에서 조명이나 오브젝트를 수정하며 결과가 즉시 반영되는지 확인한다."
   ],
   "params": [
     {
@@ -48,24 +48,32 @@
     {
       "title": "실시간 조명 밝기 테스트",
       "steps": [
-        "Arnold Render View를 엽니다.",
-        "Render 버튼을 눌러 Interactive 렌더링을 켭니다.",
-        "Maya Viewport에서 Point Light의 Exposure 값을 올리며 결과 변화를 확인합니다."
+        "Arnold Render View 창을 연다.",
+        "Play 버튼을 눌러 Interactive 렌더링을 켠다.",
+        "Maya Viewport에서 포인트 Light의 익스포저 값을 올리며 결과 변화를 본다."
       ]
     },
     {
       "title": "스냅샷으로 이전 버전과 비교",
       "steps": [
-        "현재 렌더링 결과에서 Camera 아이콘(Snapshot)을 누릅니다.",
-        "재질의 색상을 수정한 뒤 새로운 결과와 비교합니다.",
-        "Mouse 드래그로 두 이미지의 차이를 확인합니다."
+        "현재 렌더링 결과에서 카메라 아이콘 모양의 스냅샷 버튼을 누른다.",
+        "재질의 색상을 바꾼 뒤 새로운 결과와 나란히 비교한다.",
+        "Mouse 드래그로 두 이미지의 차이를 확인한다."
+      ]
+    },
+    {
+      "title": "특정 오브젝트 단독 확인",
+      "steps": [
+        "오브젝트를 선택한 상태로 Arnold 렌더 뷰를 연다.",
+        "Isolate Selected 버튼을 눌러 선택한 오브젝트만 남긴다.",
+        "세부 재질과 텍스처를 집중적으로 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "렌더 뷰가 검은색으로 나옴 → 씬에 활성화된 조명이 없거나 카메라 노출 값이 너무 낮습니다. 조명을 추가하거나 Exposure를 높이세요.",
-    "Interactive 렌더링이 멈춰 있음 → 다른 작업으로 인해 포커스가 해제되었거나 Play 버튼이 꺼졌습니다. Play 버튼을 다시 누르세요.",
-    "노이즈가 심하게 발생함 → Sampling 값이 너무 낮습니다. Render Settings에서 Camera(AA) 샘플 값을 올리세요."
+    "렌더 뷰가 검은색으로 나옴 → 씬에 활성화된 조명이 없거나 카메라 노출 값이 낮다. 조명을 추가하거나 Exposure를 높인다.",
+    "Interactive 렌더링이 멈춰 있음 → 다른 작업으로 포커스가 해제되었거나 Play 버튼이 꺼졌다. Play 버튼을 다시 누른다.",
+    "노이즈가 심하게 발생함 → 샘플링 값이 낮다. Render Settings에서 Camera(AA) 샘플 값을 올린다."
   ],
   "related": [
     "Maya Standard Surface — Arnold",
@@ -116,5 +124,7 @@
       "일부 UI 요소 및 파라미터(Camera, Resolution, Exposure 등)에 대한 설명이 다소 나열식입니다."
     ],
     "fix_hint": "Maya의 공식 메뉴 경로와 파라미터 이름을 정확한 영문 표기로 통일하고 단계별 실습 순서를 더 명확하게 작성하세요."
-  }
+  },
+  "improved_at": "2026-12-11T18:10:46.120408+00:00",
+  "improve_note": "요약문 글자 수를 90~150자로 맞추고, 단계와 예시의 불필요한 영어 병기 및 어색한 표현을 자연스러운 한국어 평서문으로 수정함."
 }
