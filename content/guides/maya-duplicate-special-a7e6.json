@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Duplicate Special",
   "title": "Duplicate Special — 규칙 복제",
-  "summary": "Duplicate Special은 선택한 오브젝트를 위치, 회전, 크기 등 지정한 규칙에 따라 복제하고 패턴을 만드는 강력한 기능입니다.",
+  "summary": "Maya의 Duplicate Special 기능은 선택한 오브젝트를 위치, 회전, 크기 규칙에 따라 한 번에 복제하고 패턴을 만들 때 씁니다.",
   "when": [
-    "건축물의 기둥, 창문, 울타리처럼 일정한 간격으로 반복되는 요소를 만들 때",
+    "건축물의 창문이나 울타리처럼 일정한 간격으로 요소를 반복 배치할 때",
     "톱니바퀴나 꽃잎처럼 원형으로 회전하며 대칭 복제를 해야 할 때",
-    "계단이나 나선형 구조물처럼 이동과 회전을 동시에 주며 복제할 때"
+    "나선형 구조물처럼 이동과 회전을 동시에 주며 복제할 때"
   ],
   "steps": [
-    "복제할 기본 오브젝트를 선택합니다.",
-    "상단 메뉴에서 Edit → Duplicate Special 옵션 박스(□)를 엽니다.",
-    "Duplicate Special Options 창에서 복사 방식을 Instance 또는 Copy 중에서 선택합니다.",
-    "Translate(이동), Rotate(회전), Scale(크기) 값과 Number of Copies(복제 횟수)를 설정합니다.",
-    "Apply 버튼을 누르면 뷰포트에 규칙에 따른 복제본이 생성됩니다."
+    "복제할 오브젝트를 선택합니다.",
+    "Edit → Duplicate Special 옵션 상자(□)를 엽니다.",
+    "Geometry Type에서 Copy 또는 Instance 방식을 지정합니다.",
+    "Translate, Rotate, Scale 값과 Number of Copies를 설정합니다.",
+    "Apply를 눌러 규칙에 따른 복제본을 생성합니다."
   ],
   "params": [
     {
@@ -44,25 +44,32 @@
     {
       "title": "원형 기둥 배치",
       "steps": [
-        "기둥 오브젝트를 선택하고 피벗(Pivot)을 원점으로 이동합니다.",
-        "Duplicate Special Options 창을 엽니다.",
-        "Rotate Y 값에 360을 복제 개수로 나눈 각도를 입력합니다.",
-        "Number of Copies에 원하는 개수를 입력하고 Apply를 누릅니다."
+        "기둥 오브젝트의 피벗을 회전 중심점으로 이동합니다.",
+        "Duplicate Special Options 창에서 Rotate Y 값을 설정합니다.",
+        "Number of Copies에 개수를 입력하고 Apply를 누릅니다."
       ]
     },
     {
       "title": "일직선 울타리 만들기",
       "steps": [
         "울타리 패널 오브젝트를 선택합니다.",
-        "Duplicate Special Options 창을 엽니다.",
-        "Translate X 값에 패널의 너비만큼 거리를 입력합니다.",
-        "Number of Copies를 설정하고 Apply를 실행합니다."
+        "Translate X에 패널 너비만큼의 거리를 입력합니다.",
+        "Number of Copies를 지정하고 Apply를 실행합니다."
+      ]
+    },
+    {
+      "title": "나선형 계단 제작",
+      "steps": [
+        "계단 디딤판 오브젝트를 선택합니다.",
+        "Rotate Y와 Translate Y 값을 동시에 설정합니다.",
+        "Number of Copies를 입력하고 Apply를 누릅니다."
       ]
     }
   ],
   "mistakes": [
-    "피벗(Pivot) 위치가 원점이 아닌 경우 → 회전 복제 시 원하지 않는 중심축을 기준으로 돌아가므로 D 키를 눌러 피벗을 원하는 위치로 먼저 옮깁니다.",
-    "Instance 대신 Copy로 생성해 수정이 불편한 경우 → 모든 복제본을 한 번에 수정하려면 Geometry Type을 Instance로 설정해야 합니다."
+    "회전 복제 시 원하지 않는 축을 기준으로 도는 경우 → D 키를 눌러 피벗 위치를 올바른 중심으로 이동한다.",
+    "복제본을 한 번에 수정해야 하는데 개별로 움직이는 경우 → Geometry Type을 Instance로 설정한다.",
+    "간격이 좁거나 넓게 벌어지는 경우 → Translate 또는 Rotate 값을 오브젝트 크기에 맞춰 재조정한다."
   ],
   "related": [
     "Duplicate",
@@ -89,5 +96,7 @@
     "Edit",
     "Duplicate Special"
   ],
-  "at": "2026-11-08T09:22:50.969920+00:00"
+  "at": "2026-11-08T09:22:50.969920+00:00",
+  "improved_at": "2026-12-11T03:27:01.598985+00:00",
+  "improve_note": "메뉴 경로와 단계를 정돈하고, 예시 3개와 실수 해결 3개를 기준에 맞게 다듬었습니다."
 }
