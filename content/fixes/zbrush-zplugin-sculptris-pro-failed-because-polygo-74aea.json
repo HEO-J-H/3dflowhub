@@ -4,25 +4,26 @@
   "tool": "ZBrush",
   "error": "Zplugin: Sculptris Pro failed because polygon density is too low",
   "title": "Zplugin: Sculptris Pro failed because polygon density is too low 오류 해결",
-  "summary": "ZBrush에서 Sculptris Pro를 켤 때 메쉬의 폴리곤 밀도가 너무 낮아 동적 세분화 연산을 처리하지 못할 때 발생하는 오류입니다. 브러시 크기에 비해 폴리곤이 부족할 때 나타납니다.",
+  "summary": "ZBrush에서 Sculptris Pro를 켤 때 메쉬의 폴리곤 밀도가 너무 낮아 동적 세분화 연산을 처리하지 못할 때 발생하는 오류입니다. 브러시 크기에 비해 면이 부족할 때 나타나며, Geometry 패널에서 Divide를 실행하거나 폴리곤 수를 늘려 해결합니다.",
   "causes": [
-    "브러시 크기에 비해 메쉬의 폴리곤(Polygon) 개수가 지나치게 적음",
-    "이전에 ZRemesher나 Decimation Master를 거치며 폴리곤이 과도하게 단순화됨",
-    "새로운 스피어(Sphere)를 꺼낸 뒤 기본 Topology 상태에서 Sculptris Pro를 바로 켰을 때"
+    "브러시 크기에 비해 메쉬의 폴리곤 개수가 지나치게 적음 — Polyframe을 켜서 면이 너무 크고 성글게 배치되어 있는지 확인합니다.",
+    "이전에 ZRemesher나 Decimation Master를 거치며 폴리곤이 과도하게 단순화됨 — SubTool 패널에서 현재 메쉬의 총 폴리곤(Total Points) 수치를 확인합니다.",
+    "새로운 기본 스피어를 꺼낸 뒤 Topology 상태를 정리하지 않고 Sculptris Pro를 바로 켰음 — Viewport에서 모델을 브러시로 칠할 때 즉시 오류 창이 뜨는지 확인합니다."
   ],
   "steps": [
-    "상단 Tool 패널이나 Sculptris Pro 버튼 근처에서 메쉬의 폴리곤 밀도 설정(Size 등)을 높입니다.",
-    "Geometry 패널에서 Divide를 실행해 전체 폴리곤 수를 늘립니다.",
-    "Shift+F를 눌러 폴리프레임(Polyframe)을 켜고 메쉬에 면이 충분히 있는지 확인합니다.",
-    "ZRemesher를 다시 실행하거나 표준 폴리곤 구조로 정리합니다."
+    "Tool 패널에서 현재 메쉬의 폴리곤 상태를 확인합니다.",
+    "Geometry 패널로 이동합니다.",
+    "Divide 버튼을 눌러 전체 폴리곤 수를 늘립니다.",
+    "Shift+F를 눌러 Polyframe을 켜고 메쉬에 면이 충분히 있는지 확인합니다.",
+    "Sculptris Pro 아이콘을 다시 클릭하여 활성화합니다."
   ],
   "check": [
-    "Sculptris Pro를 켠 상태로 브러시를 그릴 때 오류 창 없이 면이 실시간으로 쪼개집니다.",
-    "Polyframe 화면에서 브러시가 닿는 자리에 폴리곤이 부드럽게 생성됩니다."
+    "Sculptris Pro를 켠 상태로 브러시를 칠할 때 오류 창 없이 면이 실시간으로 쪼개집니다.",
+    "Polyframe 화면에서 브러시가 지나간 자리에 폴리곤이 부드럽게 생성됩니다."
   ],
   "prevent": [
     "Sculptris Pro를 켜기 전에 모델링할 디테일 수준에 맞춰 충분히 서브디비션을 올립니다.",
-    "로우폴리곤 모델 작업 시에는 Sculptris Pro 대신 Standard 브러시나 일반 Modifier를 씁니다."
+    "로우폴리곤 모델 작업 시에는 Sculptris Pro 기능을 끄고 작업합니다."
   ],
   "keywords": [
     "Sculptris Pro failed",
@@ -46,5 +47,21 @@
       "author": "SoulScience"
     }
   ],
-  "visuals_at": "2026-12-06T08:33:57+00:00"
+  "visuals_at": "2026-12-06T08:33:57+00:00",
+  "improved_at": "2026-12-11T02:56:44+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "메쉬가 다른 서브툴과 Mask로 엉켜 있을 때 → Mask를 해제하고 단독 메쉬 상태에서 Sculptris Pro를 켭니다.",
+    "오브젝트가 열린 면(Open Edges)을 포함하고 있을 때 → Geometry 패널의 Close Holes를 실행한 뒤 다시 시도합니다."
+  ],
+  "faq": [
+    {
+      "q": "Sculptris Pro를 켜면 왜 자꾸 폴리곤 밀도가 낮다는 오류가 뜨나요?",
+      "a": "브러시가 닿는 영역에 면이 너무 부족하면 ZBrush가 동적으로 면을 쪼갤 수 없어 뜨는 메시지입니다. Geometry 패널에서 Divide를 실행해 면을 충분히 늘려주면 해결됩니다."
+    },
+    {
+      "q": "Divide를 너무 많이 하면 어떻게 하나요?",
+      "a": "폴리곤 수가 지나치게 늘어나면 작업 속도가 느려질 수 있습니다. Sculptris Pro는 필요한 부위만 면이 쪼개지므로, 오류가 나지 않을 정도의 최소한의 단계로 Divide를 실행하는 것이 좋습니다."
+    }
+  ]
 }
