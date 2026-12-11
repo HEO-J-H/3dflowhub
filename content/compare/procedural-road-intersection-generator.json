@@ -1,0 +1,75 @@
+{
+  "id": "procedural-road-intersection-generator",
+  "title": "프로시저럴 도로 교차로 및 분기점 생성기",
+  "task": "Construct procedural road intersections, highway ramps, and traffic junctions with dynamic lane adjustments and connection mapping.",
+  "summary": "프로시저럴 도로 교차로, 고속도로 램프, 교통 분기점을 동적 차선 조정 및 연결 매핑과 함께 구축하는 작업입니다. 각 3D DCC와 엔진은 고유의 프로시저럴 노드 아키텍처와 스플라인 데이터 처리 방식의 차이로 인해 교차로 블렌딩과 램프 생성 워크플로우가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Geometry Nodes",
+      "how": "Curve 노드와 Resample Curve를 조합하여 교차로 영역의 스플라인 점을 제어하고, Instance on Points 노드로 차선 마킹 및 연석을 배치합니다.",
+      "strength": "오픈소스 환경에서 지오메트리 노드로 자유로운 커스텀 네트워크 구축 가능",
+      "limit": "고급 교차로 블렌딩과 복잡한 연결 매핑을 구현하려면 복잡한 노드 그룹 설계가 필요함"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Create 탭 → Shapes → Line / Spline 및 Modify 패널 → Modifier List → PathDeform 또는 Civil View",
+      "how": "스플라인 경로를 기반으로 도로 형태를 잡고, Civil View 또는 서드파티 플러그인을 활용해 교차로 및 램프의 차선 연결을 구성합니다.",
+      "strength": "건축 및 토목 시각화에서 검증된 스플라인 편집 워크플로우 제공",
+      "limit": "완전한 프로시저럴 동적 차선 조정은 기본 기능만으로는 한계가 있어 외부 도구 연계가 잦음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Create → Curve Tools 및 Arnold / Bifrost 그래프 에디터",
+      "how": "NURBS 또는 Bezier 커브를 정렬하여 램프와 분기점의 기본 뼈대를 만들고, Bifrost 비주얼 프로그래밍으로 차선 배열을 자동화합니다.",
+      "strength": "정밀한 커브 제어와 애니메이션 리깅 파이프라인과의 원활한 연동",
+      "limit": "전용 도로 생성 모디파이어가 없어 노드 네트워크를 직접 구축해야 함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Curve 노드 및 Labs Intersection Analysis",
+      "how": "Curve 노드로 교차로 중심선을 정의하고, PolyExtrude와 Ray 노드를 이용해 지형에 맞춘 고속도로 램프와 동적 차선을 생성합니다.",
+      "strength": "업계 최고 수준의 절차적 도로 네트워크, 교차로 자동 블렌딩 및 램프 생성 능력",
+      "limit": "가파른 학습 곡선과 노드 구조 설계에 높은 전문성 요구"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Blueprint / Spline Mesh 컴포넌트",
+      "how": "Spline Component와 Construction Script를 활용해 레벨 뷰포트에서 직접 고속도로 램프와 교차로 연결망을 동적으로 늘리고 배치합니다.",
+      "strength": "실시간 렌더링 환경에서 뷰포트를 보며 즉시 도로 네트워크와 지형을 정합",
+      "limit": "복잡한 다중 차선 교차로의 자동 연결 매핑은 별도의 블루프린트 로직 구현이 필수적임"
+    }
+  ],
+  "pick": [
+    {
+      "case": "대규모 고속도로 분기점과 복잡한 램프 연결망을 완벽한 절차적 규칙으로 구축할 때",
+      "tool": "Houdini",
+      "why": "파라미터 변경 한 번으로 수십 개의 교차로와 차선 연결 매핑을 자동으로 재계산하기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 레벨 에디터에서 지형을 보며 실시간으로 도로와 램프를 연결할 때",
+      "tool": "Unreal Engine",
+      "why": "블루프린트 스플라인 컴포넌트를 통해 뷰포트에서 직접 드래그하며 동적으로 차선을 확장할 수 있기 때문입니다."
+    },
+    {
+      "case": "오픈소스 파이프라인에서 지오메트리 노드로 가벼운 커스텀 도로 생성기를 만들 때",
+      "tool": "Blender",
+      "why": "추가 비용 없이 지오메트리 노드만으로 커브 기반 교차로와 연석 배치를 제어할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "서로 다른 툴 간에 스플라인 데이터를 교환할 때는 축 변환(Z-up과 Y-up) 및 단위(Scale) 설정을 일치시킵니다.",
+    "도로 메시를 내보낼 때는 FBX 포맷을 사용하며, 교차로 영역의 법선(Normal)이 깨지지 않도록 스무딩 그룹을 유지합니다.",
+    "차선 마킹과 노면 지오메트리가 겹쳐서 생기는 Z-fighting을 방지하기 위해 미세한 오프셋(Offset) 값을 적용합니다."
+  ],
+  "apply": [
+    "도시 블록아웃 단계에서 Houdini로 생성한 기본 도로망을 Unreal Engine으로 가져와 실시간 레벨 디자인의 뼈대로 활용합니다.",
+    "Blender 지오메트리 노드로 제작한 모듈형 교차로 프리셋을 에셋 라이브러리에 등록해 작업 시간을 단축합니다.",
+    "Unreal Engine의 블루프린트 스플라인을 이용해 지형 높낮이에 맞춰 자동으로 램프와 교차로가 스냅되도록 구축합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '교차로 영역에서 스플라인 핸들이 꼬여 메시가 심하게 뒤틀리는 현상', 'fix': '커브 제어점(Control Point)의 탄젠트 방향을 정렬하고 분할(Resample) 간격을 조정합니다.'}",
+    "{'mistake': '고속도로 램프와 본선이 만나는 지점에서 지형과 메시가 어긋나는 문제', 'fix': '레이(Ray) 노드나 지형 투영 기능을 사용해 램프의 최하단 버텍스가 지형 표면에 정확히 스냅되도록 설정합니다.'}"
+  ],
+  "at": "2026-12-11T17:33:31+00:00"
+}
