@@ -94,7 +94,8 @@ YT_QUERIES = ["3d environment breakdown", "character sculpt breakdown zbrush", "
 PINNED = [{
     "id": "gh-xxxxskyxxx-joycg-3d", "kind": "web", "title": "JOYCG 3D", "artist": "xxxxskyxxx",
     "artist_url": "https://github.com/xxxxskyxxx", "url": "https://xxxxskyxxx.github.io/JOYCG-3D/demo/",
-    "repo": "https://github.com/xxxxskyxxx/JOYCG-3D", "embed": "", "stars": 3, "thumb": "", "license": "",
+    "repo": "https://github.com/xxxxskyxxx/JOYCG-3D", "embed": "", "stars": 3, "license": "",
+    "thumb": "https://raw.githubusercontent.com/xxxxskyxxx/JOYCG-3D/HEAD/docs/images/overview_ko.jpg",
     "info": "free web-based 3D modeler with animation and AI render",
     "note": "브라우저에서 바로 여는 무료 3D 모델러예요. 모델링·애니메이션·AI 이미지/영상 렌더를 한곳에서 하고 한국어도 지원해요.",
     "at": "2026-12-12T00:00:00+00:00", "ai_made": False, "idea": "",
