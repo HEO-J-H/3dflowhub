@@ -1,0 +1,74 @@
+{
+  "id": "blender-import-gltf-glb-d638",
+  "guide_id": "blender-import-gltf-glb-d638",
+  "tool": "Blender",
+  "name": "Import glTF/GLB",
+  "title": "AI로 만든 3D 모델(GLB) Blender로 가져오기",
+  "overview": "Blender에서 glTF 2.0 표준 포맷의 3D 모델, 재질, 애니메이션을 씬 내부로 불러오는 내장 기능입니다. 웹 기반 생성기나 타 DCC에서 제작된 에셋의 지오메트리와 PBR 머티리얼 정보를 손실 없이 복원합니다.",
+  "access": "상단 메뉴 바에서 File → Import → glTF 2.0 (.glb/.gltf) 선택. 또는 F3 키를 누른 뒤 'Import glTF 2.0' 검색.",
+  "options": [
+    {
+      "name": "Bone Dir",
+      "value": "Blender / Prompt",
+      "effect": "가져오는 뼈대의 축 방향을 설정합니다.",
+      "tip": "외부 엔진과 호환성을 맞추려면 기본값 Blender를 유지합니다."
+    },
+    {
+      "name": "Guess Original Bind Pose",
+      "value": "체크박스 (기본 켜짐)",
+      "effect": "애니메이션이 포함된 모델의 초기 바인드 포즈를 유추하여 정렬합니다.",
+      "tip": "리깅된 캐릭터의 변형 오류를 줄이려면 켜둔 채로 가져옵니다."
+    },
+    {
+      "name": "Custom Properties",
+      "value": "체크박스 (기본 꺼짐)",
+      "effect": "glTF 파일에 저장된 커스텀 메타데이터를 사용자 정의 속성으로 불러옵니다.",
+      "tip": "게임 엔진용 에셋 속성을 유지해야 할 때 씁니다."
+    },
+    {
+      "name": "Pack Images",
+      "value": "체크박스 (기본 꺼짐)",
+      "effect": "외부 경로에 있는 텍스처를 Blender 파일 내부에 패킹합니다.",
+      "tip": "파일 공유 시 텍스처 유실을 방지하려면 켭니다."
+    }
+  ],
+  "modes": [],
+  "recipes": [
+    {
+      "title": "웹 생성 AI 3D 모델 배치",
+      "steps": [
+        "File → Import → glTF 2.0 (.glb/.gltf) 경로로 이동합니다.",
+        "웹에서 다운로드한 .glb 파일을 선택합니다.",
+        "Viewport Shading을 Material Preview로 전환해 재질을 확인합니다.",
+        "Tab 키를 눌러 Edit Mode에서 Vertex를 정리합니다."
+      ]
+    },
+    {
+      "title": "애니메이션 에셋 불러오기",
+      "steps": [
+        "애니메이션이 포함된 glb 파일을 선택합니다.",
+        "Guess Original Bind Pose 옵션을 켠 상태로 가져옵니다.",
+        "Timeline 하단의 재생 버튼을 눌러 모션이 정상 작동하는지 확인합니다.",
+        "NLA Editor에서 액션 스트립을 편집합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "폴리곤 수가 많은 파일은 가져올 때 시간이 걸리므로 Decimate Modifier로 미리 정리합니다.",
+    "텍스처 Resolution가 불필요하게 높으면 Image Editor에서 압축합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "모델이 하얗게 보이거나 텍스처가 누락됩니다.",
+      "fix": "Viewport Shading을 Material Preview 또는 Rendered 모드로 변경하고 텍스처 경로를 확인합니다."
+    },
+    {
+      "symptom": "가져온 모델의 크기가 너무 크거나 작습니다.",
+      "fix": "Transform 패널에서 Scale 값을 확인하고 필요시 Ctrl+A를 눌러 스케일을 적용합니다."
+    }
+  ],
+  "versions": "Blender 4.2 이상 버전에서는 glTF 애드온이 기본 내장되어 별도 설치 없이 사용할 수 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/addons/import_export/scene_gltf2.html",
+  "grounded": false,
+  "at": "2026-12-11T05:27:44+00:00"
+}
