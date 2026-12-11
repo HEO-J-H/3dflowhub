@@ -128,8 +128,24 @@ def license_risk(x: dict, fetch=None) -> str:
     return "표준이 아닌 라이선스 — 사용 전 원문 확인"
 
 
+# 검색에 안 잡히지만 사장님이 고른 항목 — refresh 가 덮어써도 load 에서 늘 붙는다 (stars 는 넣은 날 기준)
+PINNED = [{
+    "id": "call-me-sensei-app/angelo", "area": "에이전트·자동화 (여러 단계를 AI가 이어서)",
+    "repo": "call-me-sensei-app/angelo", "url": "https://github.com/call-me-sensei-app/angelo",
+    "stars": 294, "pushed": "2026-12-09", "license": "GPL-3.0",
+    "desc": "Angelo by Call Me Sensei: AI-assisted 3D creation, built on Blender",
+    "what": "AI 에이전트가 처음부터 들어간 Blender 5.3 수정판이에요. AI 없이 손으로도 쓸 수 있고 스튜디오용 도구가 더 들어 있어요. "
+            "기존 Blender에 MCP를 붙이는 방식과 달리 설치 하나로 끝나요. 2026년 10월에 나온 신규 프로젝트이고, 속도 수치는 제작사 발표 기준이에요.",
+    "need": "Windows·macOS (Linux 베타), 설치 파일은 angelo.studio 에서",
+    "level": "쉬움",
+    "risk": "라이선스 표기가 GitHub(GPL-3.0)와 사이트(GPL-2.0)에서 달라요 — 상업 작업 전 원문 확인",
+}]
+
+
 def load() -> list[dict]:
-    return core._load_json(PATH, {}).get("items", [])
+    items = core._load_json(PATH, {}).get("items", [])
+    have = {x["id"] for x in items}
+    return items + [p for p in PINNED if p["id"] not in have]
 
 
 if __name__ == "__main__":

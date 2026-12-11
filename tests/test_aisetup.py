@@ -10,7 +10,8 @@ def test_refresh_keeps_only_described_3d_items(tmp_path, monkeypatch):
     monkeypatch.setattr(aisetup, "candidates", lambda: [c("a"), c("b"), c("c")])
     monkeypatch.setattr(aisetup, "describe", lambda p: {"a": {"what": "블렌더 조작", "need": "x", "level": "쉬움"},
                                                        "c": {"what": "저장소 안내 참고"}})  # b 는 AI가 거름, c 는 설명 없음
-    assert aisetup.refresh() == 1 and [x["id"] for x in aisetup.load()] == ["a"]
+    monkeypatch.setattr(aisetup, "PINNED", [{"id": "p"}])
+    assert aisetup.refresh() == 1 and [x["id"] for x in aisetup.load()] == ["a", "p"]  # 고정 항목은 뒤에 붙음
 
 
 def test_license_risk():
