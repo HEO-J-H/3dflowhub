@@ -1,0 +1,111 @@
+{
+  "id": "blender-mesh-cleanup-fb60",
+  "guide_id": "blender-mesh-cleanup-fb60",
+  "tool": "Blender",
+  "name": "Mesh Cleanup",
+  "title": "AI 생성 메시 구멍·겹친 점 정리하기 (Merge by Distance·Fill Holes)",
+  "overview": "Blender의 Mesh Cleanup은 3D 스캔 데이터나 외부 CAD 모델을 가져올 때 발생하는 중복 정점, 끊어진 선, 비정상적인 면을 자동으로 정돈하는 도구입니다. 복잡한 지오메트리 구조를 수동으로 수정하지 않고도 폴리곤 데이터의 무결성을 빠르게 확보할 수 있습니다.",
+  "access": "Edit Mode 진입 후 상단 메뉴 바에서 Mesh → Clean up을 클릭합니다. 또는 F3 키(또는 Spacebar)를 눌러 'Clean up'을 검색하여 실행할 수 있습니다.",
+  "options": [
+    {
+      "name": "Delete Loose",
+      "value": "",
+      "effect": "어떤 면이나 선에도 연결되지 않은 독립된 Vertex, 에지, 면을 삭제합니다.",
+      "tip": "Import 과정에서 남은 보이지 않는 점들을 청소할 때 유용합니다."
+    },
+    {
+      "name": "Decimate Geometry",
+      "value": "Ratio: 0.0 ~ 1.0 (기본값 1.0)",
+      "effect": "모양을 최대한 유지하면서 폴리곤 면의 개수를 줄입니다.",
+      "tip": "정점 그룹(Vertex Group)을 지정해 특정 영역의 감축 비율을 다르게 줄 수 있습니다."
+    },
+    {
+      "name": "Degenerate Dissolve",
+      "value": "Distance 설정",
+      "effect": "지정된 길이보다 짧은 에지와 면들을 소멸시킵니다.",
+      "tip": "면적이나 길이가 0에 가까운 쓸모없는 지오메트리를 제거합니다."
+    },
+    {
+      "name": "Make Planar Faces",
+      "value": "Factor: 0.0 ~ 1.0, Iterations: 1+",
+      "effect": "선택한 면들을 평평하게 만듭니다.",
+      "tip": "찌그러진 면을 평탄화할 때 값이 부족하면 Iterations를 높입니다."
+    },
+    {
+      "name": "Split Non-Planar Faces",
+      "value": "Max Angle: 각도 설정",
+      "effect": "설정된 각도 이상으로 휘어진 비평면 면들을 쪼갭니다.",
+      "tip": "물리 시뮬레이션이나 리깅 시 면이 꺾여 깨지는 현상을 막습니다."
+    },
+    {
+      "name": "Split Concave Faces",
+      "value": "",
+      "effect": "오목한(Concave) 면을 볼록한(Convex) 면들로 분할합니다.",
+      "tip": "게임 엔진이나 렌더러에서 오목한 면으로 인해 생기는 음영 오류를 방지합니다."
+    },
+    {
+      "name": "Merge by Distance",
+      "value": "Merge Distance",
+      "effect": "설정된 거리보다 가까운 버텍스들을 하나로 병합합니다.",
+      "tip": "중복 생성된 점들을 하나로 합쳐 메시를 가볍게 만듭니다."
+    },
+    {
+      "name": "Fill Holes",
+      "value": "Sides: 0 이상 (0은 제한 없음)",
+      "effect": "닫히지 않은 구멍 면들을 채워 넣습니다.",
+      "tip": "변의 개수가 너무 많은 큰 구멍에는 Grid Fill을 사용하는 편이 낫습니다."
+    }
+  ],
+  "modes": [],
+  "recipes": [
+    {
+      "title": "3D 스캔 데이터 Import 후 기본 정리",
+      "steps": [
+        "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "A 키를 눌러 모든 메시를 선택합니다.",
+        "Mesh → Clean up → Delete Loose를 실행해 잔여 점들을 지웁니다.",
+        "Mesh → Clean up → Merge by Distance를 실행해 겹친 점들을 합칩니다."
+      ]
+    },
+    {
+      "title": "고폴리곤 스캔 메시 데이터 최적화",
+      "steps": [
+        "Edit Mode에서 정리가 필요한 영역을 선택합니다.",
+        "Mesh → Clean up → Decimate Geometry를 엽니다.",
+        "Ratio 값을 조절하여 목표 삼각형 개수 비율을 맞춥니다.",
+        "Symmetry 옵션을 켜서 대칭 구조를 유지합니다."
+      ]
+    },
+    {
+      "title": "비정상적인 꺾임 면 분할 및 평탄화",
+      "steps": [
+        "Edit Mode에서 왜곡된 면들을 선택합니다.",
+        "Mesh → Clean up → Split Non-Planar Faces를 실행해 각도를 정리합니다.",
+        "Mesh → Clean up → Make Planar Faces를 적용해 면을 평평하게 다듬습니다."
+      ]
+    }
+  ],
+  "performance": [
+    "폴리곤 수가 수백만 개인 고밀도 스캔 데이터에 Decimate Geometry나 Make Planar Faces를 실행하면 일시적으로 멈춤 현상이 발생할 수 있습니다.",
+    "필요한 파트만 선택(L 키 등)하여 부분적으로 Clean up을 실행하는 것이 안전합니다.",
+    "복잡한 작업 전에는 반드시 사본을 만들어 두거나 Save As로 백업합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Merge by Distance를 실행했는데도 겹친 점들이 합쳐지지 않아요.",
+      "fix": "Merge Distance 값이 너무 작아서 생기는 현상입니다. 패널 하단 옵션에서 거리를 조금씩 늘려봅니다."
+    },
+    {
+      "symptom": "Fill Holes를 실행했는데 특정 구멍이 메워지지 않아요.",
+      "fix": "구멍을 이루는 변의 개수가 Fill Holes의 Sides 설정값보다 많기 때문입니다. Sides 값을 0으로 설정하거나 수치를 높입니다."
+    },
+    {
+      "symptom": "Make Planar Faces를 써도 면이 완전히 평평해지지 않아요.",
+      "fix": "반복 횟수가 부족한 상태입니다. Iterations 값을 높여서 연산을 여러 번 수행하도록 설정합니다."
+    }
+  ],
+  "versions": "Blender 2.9 이후부터 일부 중복 정점 병합 기능은 Clean up 메뉴에서 Merge 메뉴(By Distance)로 분리되어 제공됩니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html",
+  "grounded": true,
+  "at": "2026-12-11T07:38:15+00:00"
+}
