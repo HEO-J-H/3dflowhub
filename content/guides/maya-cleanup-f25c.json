@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Cleanup",
   "title": "Cleanup — 메시 정리",
-  "summary": "Maya의 Cleanup 기능은 씬 내 모델링 데이터에 숨겨진 깨진 폴리곤, 중복 정점, 0 영역 면 등의 오류를 자동으로 진단하고 한 번에 정리하는 도구입니다.",
+  "summary": "Maya의 Cleanup 기능은 씬 내 모델링 데이터의 깨진 폴리곤과 중복 정점 등을 진단하고 정리하는 도구입니다. 타사 모델을 임포트하거나 리깅을 준비할 때 씁니다.",
   "when": [
-    "타사 포맷(FBX, OBJ, CAD)으로 모델을 임포트한 직후 데이터 오류를 일괄 수정할 때",
-    "스킨닝이나 렌더링 중 알 수 없는 면 깨짐이나 비정상적인 노멀 오류가 발생할 때",
-    "불필요한 히스토리나 제로 면적 요소를 제거해 모델링 최적화를 진행할 때"
+    "타사 포맷으로 모델을 임포트한 직후 데이터 오류를 일괄 수정할 때",
+    "스킨닝 전 Non-manifold 같은 위상 오류를 검사하고 차단할 때",
+    "제로 면적 요소나 불필요한 폴리곤 구조를 정리해 최적화할 때"
   ],
   "steps": [
-    "상단 메뉴 바에서 Mesh를 클릭합니다.",
-    "Mesh 메뉴 드롭다운에서 Cleanup...을 클릭하여 옵션 창을 엽니다.",
-    "Cleanup 옵션 창 상단의 작업 대상(Operation)에서 'Cleanup matching polygons'를 선택합니다.",
-    "정리할 항목(예: Non-manifold geometry, Faces with zero area, Edges with zero length)에 체크합니다.",
-    "창 하단의 'Cleanup' 버튼을 클릭해 오류 데이터를 일괄 수정합니다."
+    "상단 메뉴 바에서 Modeling 세트를 선택합니다.",
+    "Mesh 메뉴에서 Cleanup을 클릭하여 옵션 창을 엽니다.",
+    "작업 대상(Operation)에서 Cleanup matching polygons를 선택합니다.",
+    "정리할 오류 항목인 Non-manifold geometry나 Faces with zero area에 체크합니다.",
+    "창 하단의 Cleanup을 눌러 오류 데이터를 일괄 수정합니다."
   ],
   "params": [
     {
@@ -42,27 +42,37 @@
   ],
   "examples": [
     {
-      "title": "임포트한 CAD 모델의 중복 면 및 0 면적 오류 정돈",
+      "title": "임포트한 CAD 모델의 중복 면 및 0 면적 정돈",
       "steps": [
-        "오브젝트 모드에서 에러가 의심되는 모델을 선택합니다.",
+        "오브젝트 모드에서 점검할 모델을 선택합니다.",
         "Mesh > Cleanup 옵션 창을 엽니다.",
-        "'Faces with zero area'와 'Edges with zero length'에 체크합니다.",
-        "Cleanup을 실행하여 뷰포트에서 깨진 폴리곤이 사라졌는지 확인합니다."
+        "Faces with zero area와 Edges with zero length에 체크합니다.",
+        "Cleanup을 실행하여 깨진 폴리곤을 정리합니다."
       ]
     },
     {
-      "title": "폴리곤 모델링 후 Non-manifold 구조 검사 및 수정",
+      "title": "리깅 전 Non-manifold 구조 검사 및 수정",
       "steps": [
-        "모델링 작업이 끝난 캐릭터 메시를 선택합니다.",
+        "작업이 끝난 캐릭터 메시를 선택합니다.",
         "Mesh > Cleanup 옵션을 엽니다.",
-        "'Non-manifold geometry' 옵션만 체크합니다.",
-        "Cleanup을 눌러 리깅 전 기초 위상(Topology) 오류를 차단합니다."
+        "Non-manifold geometry 항목만 체크합니다.",
+        "Cleanup을 실행하여 기초 위상 오류를 차단합니다."
+      ]
+    },
+    {
+      "title": "불필요한 N-gon 폴리곤 분할",
+      "steps": [
+        "정리가 필요한 모델을 선택합니다.",
+        "Mesh > Cleanup 옵션 창을 엽니다.",
+        "Faces with 4 or more sides를 체크하고 사각형이나 삼각형 변환 옵션을 지정합니다.",
+        "Cleanup을 눌러 면 구성을 균일하게 맞춥니다."
       ]
     }
   ],
   "mistakes": [
-    "필요한 림(Rim)이나 날카로운 엣지가 지워짐 → Cleanup 실행 전 중요한 디테일 부근의 백업 파일(Duplicate)을 만들어 둡니다.",
-    "전체 씬을 선택한 채 실행해 의도치 않은 오브젝트가 변형됨 → 오류를 수정할 대상 메시만 Object Mode에서 단독으로 선택한 뒤 실행합니다."
+    "중요한 디테일 면이 함께 지워짐 → Cleanup 실행 전 모델을 복제해 백업 파일을 먼저 만들어 둔다.",
+    "전체 씬을 선택한 채 실행해 의도치 않은 오브젝트가 변형됨 → 수정할 대상 메시만 Object Mode에서 단독으로 선택한 뒤 실행한다.",
+    "스킨닝이나 히스토리가 꼬임 → 히스토리를 삭제(Delete History)한 뒤 Cleanup을 실행한다."
   ],
   "related": [
     "Merge",
@@ -89,5 +99,7 @@
     "Mesh",
     "Cleanup"
   ],
-  "at": "2026-11-08T09:02:29.310955+00:00"
+  "at": "2026-11-08T09:02:29.310955+00:00",
+  "improved_at": "2026-12-11T01:56:31.158967+00:00",
+  "improve_note": "메뉴 경로를 정확한 Maya 인터페이스 기준으로 다듬고, 실수 항목을 원인과 해결책 구조로 보완함"
 }
