@@ -1,0 +1,110 @@
+{
+  "id": "blender-bake-normal-map-8712",
+  "guide_id": "blender-bake-normal-map-8712",
+  "tool": "Blender",
+  "name": "Bake Normal Map",
+  "title": "고해상도 AI 모델 디테일을 노멀 맵으로 굽기",
+  "overview": "Blender Cycles 렌더 엔진을 사용해 하이 폴리곤 모델의 세밀한 표면 디테일이나 조명 정보를 로우 폴리곤 모델의 이미지 텍스처나 컬러 속성으로 투영하는 기능입니다. 게임 엔진용 최적화 모델을 제작하거나 텍스처 페인팅의 Base를 마련할 때 씁니다.",
+  "access": "Properties 패널(오른쪽) → Render 탭(카메라 아이콘) → Bake 항목",
+  "options": [
+    {
+      "name": "Bake Type",
+      "value": "Combined, Normal, Roughness 등",
+      "effect": "추출할 표면 정보나 패스의 종류를 지정합니다.",
+      "tip": "게임 엔진용 모델에는 Normal이나 Roughness를 주로 선택합니다."
+    },
+    {
+      "name": "Normal Space",
+      "value": "Tangent (기본값) / Object",
+      "effect": "노멀 맵이 계산되는 좌표계를 설정합니다.",
+      "tip": "애니메이션되는 오브젝트에는 Tangent를 선택해야 변형 시 깨지지 않습니다."
+    },
+    {
+      "name": "Selected to Active",
+      "value": "체크박스",
+      "effect": "선택한 다른 오브젝트(하이 폴리곤)의 디테일을 활성 오브젝트(로우 폴리곤)로 투영합니다.",
+      "tip": "하이 폴리곤을 먼저 선택하고 로우 폴리곤을 마지막에 선택해 활성화한 뒤 켭니다."
+    },
+    {
+      "name": "Cage",
+      "value": "체크박스",
+      "effect": "확장된 케이지 메쉬를 사용해 레이 투사 오류를 방지합니다.",
+      "tip": "모서리나 좁은 틈에서 투사가 어긋날 때 케이지를 만들면 깨끗하게 구워집니다."
+    },
+    {
+      "name": "Cage Extrusion",
+      "value": "거리 값",
+      "effect": "케이지를 쓰지 않을 때 안쪽으로 레이를 쏠 투영 거리를 조절합니다.",
+      "tip": "하이 폴리곤이 로우 폴리곤 외곽을 완전히 감싸지 못할 때 값을 미세하게 늘립니다."
+    },
+    {
+      "name": "Max Ray Distance",
+      "value": "거리 값",
+      "effect": "Selected to Active 사용 시 레이가 닿는 최대 거리를 제한합니다.",
+      "tip": "오류로 인해 엉뚱한 부위의 디테일이 투영될 때 거리를 좁혀 해결합니다."
+    },
+    {
+      "name": "Margin",
+      "value": "픽셀 단위",
+      "effect": "UV 이음새 주변에 여백 픽셀을 생성해 텍스처가 깨지는 현상을 막습니다.",
+      "tip": "기본값(16px 등)을 유지해야 밉맵 적용 시 솔기가 보이지 않습니다."
+    },
+    {
+      "name": "Clear Image",
+      "value": "체크박스 (기본 켜짐)",
+      "effect": "Baking을 시작하기 전에 대상 이미지를 지웁니다.",
+      "tip": "기존에 있던 텍스처와 겹치는 것을 막기 위해 켜둡니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Bake from Multires",
+      "desc": "멀티레졸루션 Modifier의 레벨 차이를 이용해 디테일을 굽는 방식입니다. 두 오브젝트를 따로 두지 않고 한 모델에서 스컬프팅한 디테일을 노멀이나 디스플레이스먼트로 추출합니다."
+    },
+    {
+      "name": "Selected to Active Bake",
+      "desc": "서로 다른 두 개의 독립된 모델(하이와 로우)을 두고 디테일을 전사하는 방식입니다. 게임 캐릭터 제작에 가장 많이 씁니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "게임용 로우 폴리곤 노멀 맵 추출",
+      "steps": [
+        "하이 폴리곤과 로우 폴리곤 모델의 위치와 스케일을 일치시킵니다.",
+        "로우 폴리곤 모델에 UV를 펴고, Image Editor에서 빈 새 이미지를 생성합니다.",
+        "로우 폴리곤의 Material에 Image Texture 노드를 추가하고 방금 만든 이미지를 지정한 채 선택(Active)해 둡니다.",
+        "Render 엔진을 Cycles로 바꾸고 Bake 패널에서 Bake Type을 Normal로 설정합니다.",
+        "Selected to Active를 켜고, 하이 폴리곤을 먼저 선택한 뒤 로우 폴리곤을 마지막으로 선택합니다.",
+        "Bake 버튼을 누르고 완료되면 이미지 에디터에서 파일을 외부에 저장합니다."
+      ]
+    },
+    {
+      "title": "멀티레졸루션 스컬프팅 디테일 굽기",
+      "steps": [
+        "오브젝트에 Multiresolution Modifier를 추가하고 디테일을 스컬프팅합니다.",
+        "Viewport Levels는 낮게, Render Levels는 높게 설정합니다.",
+        "UV 맵을 펴고 Material에 빈 이미지가 연결된 Image Texture 노드를 추가합니다.",
+        "Bake 메뉴에서 Bake from Multires를 체크하고 Bake Type을 Normals로 고릅니다.",
+        "Bake 버튼을 눌러 디테일을 텍스처로 변환합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "하이 폴리곤 모델의 폴리곤 수가 지나치게 많으면 메모리 부족으로 Blender가 멈출 수 있습니다. 오브젝트를 하나로 결합(Ctrl + J)해 메모리 사용량을 최적화합니다.",
+    "Cycles 샘플 수(Samples)가 높으면 Baking 시간이 오래 걸립니다. 노멀 맵 Baking은 샘플을 낮추(예: 1~4)거나 디노이징을 끄고 진행해도 결과에 큰 지장이 없습니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Baking 결과물에 검은색 얼룩이나 깨진 부위가 생깁니다.",
+      "fix": "로우 폴리곤 모델의 법선(Normals) 방향이 뒤집혔는지 확인하고 재지정합니다. Cage Extrusion 값을 조절해 레이 투사 거리를 맞춥니다."
+    },
+    {
+      "symptom": "노멀 맵의 일부가 투영되지 않고 비어 있습니다.",
+      "fix": "하이 폴리곤 모델이 로우 폴리곤 모델의 볼륨 내부에 완전히 들어와 있는지 확인하고, Max Ray Distance 값을 조금씩 늘려봅니다."
+    }
+  ],
+  "versions": "",
+  "doc": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html",
+  "grounded": true,
+  "at": "2026-12-11T01:16:40+00:00"
+}
