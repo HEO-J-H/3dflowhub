@@ -1,0 +1,102 @@
+{
+  "id": "blender-pivot-point-individual-origins-1745",
+  "guide_id": "blender-pivot-point-individual-origins-1745",
+  "tool": "Blender",
+  "name": "Pivot Point (Individual Origins)",
+  "title": "피벗 포인트 — 면·오브젝트별로 각각 스케일",
+  "overview": "Blender의 Individual Origins는 여러 개의 오브젝트나 에디트 모드 내 다수의 요소를 선택했을 때, 각각의 요소가 지닌 고유의 중심점을 기준으로 회전과 크기 조절을 수행하는 피벗 모드입니다. 전체 선택 영역의 평균이나 중앙을 기준점으로 삼지 않고 저마다의 원점을 유지하므로, 여러 대상을 동시에 대칭 변형하거나 분산시킬 때 유용합니다.",
+  "access": "3D Viewport 상단 헤더 중앙의 Transform Pivot Point 메뉴 아이콘 클릭, Hotkey . (Period) 입력 후 팝업 메뉴에서 선택, 또는 F3 키를 눌러 'Individual Origins' 검색.",
+  "options": [
+    {
+      "name": "Individual Origins",
+      "value": "Active",
+      "effect": "선택된 각 객체나 면·정점이 저마다의 로컬 중심점을 기준으로 스케일 및 회전을 처리합니다.",
+      "tip": "여러 개의 오브젝트를 동시에 안쪽으로 줄이거나(Extrude / Scale) 바깥으로 퍼지게 만들 때 필수적입니다."
+    },
+    {
+      "name": "Bounding Box Center",
+      "value": "",
+      "effect": "선택된 전체 요소들의 외곽 경계 상자(Bounding Box) 정중앙을 기준으로 변환을 수행합니다.",
+      "tip": "전체 선택 영역의 대칭적 배치가 필요할 때 사용합니다."
+    },
+    {
+      "name": "Median Point",
+      "value": "",
+      "effect": "선택된 요소들의 기하학적 평균 위치를 계산하여 기준점으로 삼습니다.",
+      "tip": "복수의 버텍스나 페이스가 모여 있는 무게 중심을 기준으로 다룰 때 적합합니다."
+    },
+    {
+      "name": "3D Cursor",
+      "value": "",
+      "effect": "현재 3D Viewport에 위치한 3D Cursor의 좌표를 회전 및 스케일의 중심점으로 지정합니다.",
+      "tip": "특정 지점을 수동으로 지정해 회전축으로 쓰고 싶을 때 유용합니다."
+    },
+    {
+      "name": "Active Element",
+      "value": "",
+      "effect": "마지막으로 선택되어 주황색 윤곽선으로 강조된 활성(Active) 요소를 기준으로 변환합니다.",
+      "tip": "기준이 될 오브젝트나 Vertex를 먼저 지정한 후 다중 선택할 때 사용합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Object Mode",
+      "desc": "여러 개로 분리된 개별 오브젝트들의 원점(Origin)을 기준으로 각각 회전 및 스케일 변환을 적용합니다."
+    },
+    {
+      "name": "Edit Mode",
+      "desc": "선택된 개별 페이스, Vertex 그룹, 또는 분리된 메쉬 요소들이 각자의 로컬 중심을 기준으로 변환됩니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "다중 오브젝트 동시 축소 및 돌출",
+      "steps": [
+        "Object Mode에서 변형할 여러 오브젝트를 다중 선택합니다.",
+        "3D Viewport 헤더에서 Pivot Point를 'Individual Origins'로 변경합니다.",
+        "S 키를 입력하고 Mouse를 움직여 각 오브젝트가 제자리에 고립된 채 크기만 줄어드는 것을 확인합니다.",
+        "Alt + S 등을 활용해 각자의 노멀 방향으로 두께를 조절합니다."
+      ]
+    },
+    {
+      "title": "에디트 모드에서 여러 면 개별 스케일 조절",
+      "steps": [
+        "Edit Mode(Tab)로 진입하여 Face Select 모드로 전환합니다.",
+        "A 키로 전체 면을 선택하거나 특정 면 여러 개를 Shift 클릭으로 지정합니다.",
+        "Hotkey .을 눌러 'Individual Origins'를 선택합니다.",
+        "S 키를 누른 뒤 축 지정(예: S 후 Shift+Z)을 통해 각 면이 고유의 중심을 기준으로 줄어들게 만듭니다."
+      ]
+    },
+    {
+      "title": "파이프 레이아웃 및 톱니바퀴 살대 회전",
+      "steps": [
+        "방사형으로 배치된 여러 개의 복제 오브젝트들을 모두 선택합니다.",
+        "피벗 포인트를 'Individual Origins'로 설정합니다.",
+        "R 키를 누르고 Z축(R -> Z)을 입력하여 각각의 살대가 자기 중심을 기준으로 회전하는지 확인합니다.",
+        "원하는 각도만큼 Mouse로 조정하고 클릭하여 확정합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "수천 개 이상의 파츠를 동시에 'Individual Origins'로 변환할 경우 메쉬 연산 부하가 증가할 수 있습니다.",
+    "Edit Mode에서 과도하게 많은 Vertex를 개별 피벗으로 스케일링할 때 버거움이 느껴지면 영역을 나누어 작업합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "오브젝트가 각자의 중심이 아니라 엉뚱한 곳을 기준으로 회전합니다.",
+      "fix": "오브젝트의 실제 원점(Origin) 위치가 잘못 지정되어 있을 수 있습니다. Object 메뉴에서 Set Origin을 실행해 Origin to Geometry로 재설정합니다."
+    },
+    {
+      "symptom": "스케일 조절 시 크기가 한쪽으로 찌그러집니다.",
+      "fix": "오브젝트의 스케일 값이 1.0으로 적용(Apply)되지 않았을 수 있습니다. Object 모드에서 Ctrl + A를 누르고 Scale을 적용합니다."
+    },
+    {
+      "symptom": "Edit Mode에서 면들이 개별 기준이 아니라 하나로 묶여서 움직입니다.",
+      "fix": "피벗 포인트 설정이 'Median Point'나 'Bounding Box Center'로 풀려 있는지 확인하고 . 키를 눌러 'Individual Origins'를 다시 선택합니다."
+    }
+  ],
+  "versions": "Blender 2.8x 이후부터 상단 헤더의 Transform Pivot Point 메뉴 구조가 표준화되었으며, 최신 버전에서도 동일한 Hotkey(.)와 동작 방식을 유지합니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/editors/3dview/controls/pivot_point/index.html",
+  "grounded": true,
+  "at": "2026-12-12T06:41:39+00:00"
+}
