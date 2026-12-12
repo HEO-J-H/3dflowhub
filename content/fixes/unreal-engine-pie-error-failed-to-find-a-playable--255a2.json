@@ -4,26 +4,26 @@
   "tool": "Unreal Engine",
   "error": "PIE error: Failed to find a playable world for spawning player",
   "title": "PIE error: Failed to find a playable world for spawning player 해결 방법",
-  "summary": "Unreal Engine에서 Play in Editor(PIE)를 실행할 때 플레이어를 스폰할 수 있는 유효한 월드나 레벨이 존재하지 않거나 시작 레벨이 지정되지 않아 발생하는 오류입니다.",
+  "summary": "Unreal Engine에서 Play in Editor(PIE) 실행 시 플레이어를 스폰할 유효한 월드나 레벨이 없어 발생하는 오류입니다. Project Settings에서 기본 맵을 지정하거나 레벨을 열어 해결합니다.",
   "causes": [
-    "현재 프로젝트에 열려 있거나 로드된 레벨(Level)이 없는 경우",
-    "Project Settings에서 기본 시작 레벨(Default Map)이 잘못 지정되었거나 비어 있는 경우",
-    "World Settings에 지정된 Game Mode 설정이 누락되었거나 플레이어 스폰을 지원하지 않는 경우"
+    "현재 프로젝트에 열려 있거나 메모리에 로드된 레벨이 없는 경우 — Content Browser가 비어 있거나 Viewport에 맵이 로드되지 않았을 때 발생합니다.",
+    "Project Settings에서 기본 시작 레벨(Default Map)이 잘못 지정되었거나 비어 있는 경우 — 에디터가 시작할 때 읽을 맵을 찾지 못해 나타납니다.",
+    "World Settings에 지정된 Game Mode가 없거나 플레이어 스타트 포인트(Player Start)가 레벨에 배치되지 않은 경우"
   ],
   "steps": [
-    "Content Browser에서 로드하고자 하는 레벨(.umap 파일)을 더블클릭하여 엽니다.",
-    "메뉴 바에서 File → Save Current로 현재 레벨을 저장합니다.",
-    "Edit → Project Settings를 엽니다.",
-    "왼쪽 메뉴에서 Maps & Modes로 이동합니다.",
-    "Default Maps 항목에서 Editor Startup Map과 Game Default Map에 올바른 레벨이 지정되어 있는지 확인하고 선택합니다."
+    "Content Browser에서 작업 중인 레벨(.umap 파일)을 더블클릭하여 Viewport에 엽니다.",
+    "메뉴 바에서 File → Save Current를 눌러 현재 레벨을 저장합니다.",
+    "메뉴 바에서 Edit → Project Settings를 엽니다.",
+    "왼쪽 분류에서 Maps & Modes 항목을 선택합니다.",
+    "Default Maps 설정에서 Editor Startup Map과 Game Default Map에 올바른 레벨 자산(.umap)을 지정합니다."
   ],
   "check": [
-    "상단 툴바의 Play 버튼을 눌렀을 때 에러 없이 에디터 내에서 게임이 정상적으로 실행되는지 확인합니다.",
-    "Output Log에 플레이어 스폰 성공 메시지가 출력되는지 확인합니다."
+    "상단 툴바의 Play 버튼을 눌러 에디터 내에서 게임이 에러 없이 실행되는지 확인합니다.",
+    "Output Log 패널에서 플레이어 스폰 성공 로그가 출력되는지 확인합니다."
   ],
   "prevent": [
-    "새로운 레벨을 생성한 직후 반드시 Project Settings의 Default Maps를 업데이트합니다.",
-    "프로젝트 빌드 및 에디터 재시작 전 항상 현재 작업 중인 레벨을 저장합니다."
+    "새로운 레벨을 생성한 직후 Project Settings의 Default Maps 설정을 즉시 업데이트합니다.",
+    "프로젝트를 패키징하거나 에디터를 재시작하기 전에 항상 현재 레벨을 저장합니다."
   ],
   "keywords": [
     "Unreal Engine 플레이어 스폰 오류",
@@ -47,5 +47,21 @@
       "author": "MrTNT16"
     }
   ],
-  "visuals_at": "2026-11-21T08:16:16+00:00"
+  "visuals_at": "2026-11-21T08:16:16+00:00",
+  "improved_at": "2026-12-12T03:31:01+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Player Start 포인트가 레벨에 없어 스폰에 실패하는 경우 — 레벨에 PlayerStart 아인터를 배치합니다.",
+    "Game Mode에서 Default Pawn Class가 지정되지 않은 경우 — Maps & Modes의 Selected GameMode 설정과 GameMode Blueprint를 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "레벨을 열었는데도 계속 이 에러가 떠요.",
+      "a": "메뉴 바에서 File → Save Current를 통해 레벨을 저장한 뒤 Project Settings의 Default Maps에 해당 레벨이 올바르게 등록되었는지 다시 확인하세요."
+    },
+    {
+      "q": "빈 프로젝트에서 갑자기 이 메시지가 나옵니다.",
+      "a": "새로운 레벨을 만들지 않았거나 시작 맵이 비어 있는 상태입니다. 새 레벨을 만들고 저장한 뒤 기본 맵으로 설정하세요."
+    }
+  ]
 }

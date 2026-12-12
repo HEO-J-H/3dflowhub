@@ -4,20 +4,22 @@
   "tool": "ZBrush",
   "error": "Zplugin: ZModeler failed because target polygon has insufficient edges",
   "title": "Zplugin: ZModeler failed because target polygon has insufficient edges — 지모델러 폴리",
-  "summary": "ZBrush에서 ZModeler 브러시로 폴리곤 편집 작업을 할 때 대상 폴리곤의 엣지 수가 부족하여 명령을 수행할 수 없을 때 발생하는 오류입니다. 주로 면을 구성하는 모서리 구조가 단순하거나 닫혀 있지 않을 때 나타납니다.",
+  "summary": "ZBrush에서 ZModeler 브러시로 폴리곤을 편집할 때 대상 면의 모서리 수가 부족해 연산이 실패하는 오류입니다. 주로 삼각형 면이나 닫힌 구조가 아닐 때 발생하며, Target 옵션을 바꾸거나 엣지를 추가해 해결합니다.",
   "causes": [
-    "선택한 폴리곤이 단일 삼각형이거나 엣지가 부족하여 QMesh나 Extrude 같은 연산을 처리할 수 없는 경우",
-    "브러시 작업 대상 면이 열린 경계에 걸쳐 있거나 노멀이 뒤집혀 있는 경우",
-    "ZModeler 설정에서 타겟 설정(Target)이 잘못 지정된 경우"
+    "선택한 폴리곤이 단일 삼각형이거나 엣지가 부족하여 QMesh 또는 Extrude 연산을 처리할 수 없는 경우 — Polyframe(Shift+F)을 켜서 면의 엣지 구조를 확인합니다.",
+    "브러시 작업 대상 면이 열린 경계에 걸쳐 있거나 노멀이 뒤집혀 있는 경우 — Tool Palette의 Display Properties에서 Flip을 확인합니다.",
+    "ZModeler 팝업 메뉴에서 타겟(Target) 설정이 현재 메쉬 구조와 맞지 않는 경우 — 스페이스바 메뉴에서 Target 설정을 변경합니다."
   ],
   "steps": [
-    "ZModeler 브러시를 선택한 상태에서 스페이스바를 누릅니다.",
-    "상단 팝업 메뉴에서 액션(Action)과 타겟(Target) 옵션을 작업하려는 폴리곤 구조에 맞게 변경합니다.",
-    "Geometry 패널의 Modify Topology에서 Close Holes나 Check Mesh를 실행하여 메쉬 구조를 정리합니다.",
-    "필요한 경우 Insert Mesh나 Bridge 등의 도구로 엣지를 추가한 뒤 다시 시도합니다."
+    "ZBrush Viewport에서 B 키를 누르고 ZM을 입력해 ZModeler 브러시를 선택합니다.",
+    "메쉬 위에서 스페이스바를 누릅니다.",
+    "나오는 팝업 메뉴에서 Action과 Target 옵션을 현재 폴리곤 구조에 맞게 다시 지정합니다.",
+    "Tool Palette → Geometry → Modify Topology로 이동합니다.",
+    "Close Holes 또는 Check Mesh를 눌러 메쉬 구조를 정리합니다.",
+    "필요한 경우 ZModeler 액션 중 Insert Mesh나 Bridge를 사용해 엣지를 추가한 뒤 다시 시도합니다."
   ],
   "check": [
-    "ZModeler로 해당 폴리곤을 다시 조작했을 때 오류 메시지 없이 연산이 정상적으로 수행되는지 확인합니다.",
+    "ZModeler 브러시로 해당 폴리곤을 다시 조작했을 때 오류 메시지 없이 연산이 정상적으로 수행되는지 확인합니다.",
     "Polyframe(Shift+F)을 켜고 면과 엣지 구조가 올바르게 연결되어 있는지 확인합니다."
   ],
   "prevent": [
@@ -46,5 +48,21 @@
       "author": "vnm 3D"
     }
   ],
-  "visuals_at": "2026-12-09T03:47:16+00:00"
+  "visuals_at": "2026-12-09T03:47:16+00:00",
+  "improved_at": "2026-12-12T03:30:59+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "ZModeler QMesh가 작동하지 않을 때 → Target 설정이 Single Polygon으로 되어 있는지 확인하고 Polygroup All 등으로 변경합니다.",
+    "메쉬가 뚫려 있어서 연산이 안 될 때 → Geometry의 Modify Topology에서 Close Holes를 실행합니다."
+  ],
+  "faq": [
+    {
+      "q": "ZModeler 팝업 메뉴는 어떻게 여나요?",
+      "a": "브러시가 선택된 상태에서 툴 위에 Mouse를 올리고 스페이스바를 누르면 팝업 메뉴가 나타납니다."
+    },
+    {
+      "q": "삼각형 면에서도 ZModeler를 쓸 수 있나요?",
+      "a": "삼각형 면은 엣지 수가 부족해 일부 Extrude나 QMesh 연산에서 오류가 날 수 있으므로 쿼드(사각) 구조로 정리하는 것이 좋습니다."
+    }
+  ]
 }

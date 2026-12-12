@@ -4,23 +4,26 @@
   "tool": "Blender",
   "error": "Error: Screw modifier failed because steps value is zero",
   "title": "Error: Screw modifier failed because steps value is zero 오류 해결 방법",
-  "summary": "Blender에서 Screw modifier를 적용할 때 발생하며, Steps 값이나 Render Steps 값이 0으로 설정되어 있어 회전 세그먼트를 계산할 수 없을 때 나타나는 오류입니다.",
+  "summary": "Blender에서 Screw 모디파이를 적용할 때 Steps 또는 Render Steps 값이 0으로 설정되어 회전 세그먼트를 계산하지 못해 발생하는 오류입니다. 모디파이 패널에서 해당 값을 1 이상의 정수로 변경하여 해결합니다.",
   "causes": [
-    "Screw modifier의 Steps 또는 Render Steps 파라미터에 0이 입력됨",
-    "수치를 조정하는 과정 실수로 입력값이 지워지거나 0으로 설정됨"
+    "Steps 또는 Render Steps 파라미터에 0이 입력됨 — Modifier 패널의 수치 입력란에서 확인 가능",
+    "수동 입력 중 값이 지워지거나 0으로 초기화됨 — 파라미터 박스의 입력 상태 확인",
+    "이전 버전 파일이나 외부 에셋을 불러오는 과정에서 파라미터가 유실됨 — 속성 값 검토"
   ],
   "steps": [
-    "Properties 패널에서 Modifier(렌치) 탭을 엽니다.",
-    "Screw modifier 항목을 찾습니다.",
-    "Steps 또는 Render Steps 파라미터의 값을 1 이상의 정수로 입력합니다.",
-    "필요에 따라 각 값(예: 16 또는 32 등)을 늘려 부드러운 회전 형태를 만듭니다."
+    "Properties 패널에서 Modifier(렌치 아이콘) 탭을 엽니다.",
+    "Screw 모디파이 항목을 찾습니다.",
+    "Steps 파라미터의 값을 클릭하여 1 이상의 정수로 입력합니다.",
+    "Render Steps 파라미터의 값도 필요에 따라 1 이상의 정수로 수정합니다.",
+    "Viewport에서 메시가 정상적으로 회전·생성되는지 확인합니다."
   ],
   "check": [
-    "값이 0보다 큰 숫자로 변경된 즉시 Viewport에서 메시가 정상적으로 회전·생성됩니다.",
-    "오류 메시지가 사라지고 모디파이가 활성화됩니다."
+    "값이 1 이상의 숫자로 변경되면 Viewport에서 메시가 즉시 생성됩니다.",
+    "오류 메시지가 사라지고 모디파이가 정상적으로 활성화됩니다."
   ],
   "prevent": [
-    "모디파이 파라미터를 수동으로 입력할 때 값이 0이 되지 않도록 주의합니다."
+    "모디파이 파라미터를 수동으로 입력할 때 값이 0이 되지 않도록 주의합니다.",
+    "기본 단축키나 Mouse 드래그로 수치를 조정할 때 최소값이 유지되는지 확인합니다."
   ],
   "keywords": [
     "Screw modifier 오류",
@@ -43,5 +46,21 @@
       "author": "BlenderMania"
     }
   ],
-  "visuals_at": "2026-12-12T01:30:26+00:00"
+  "visuals_at": "2026-12-12T01:30:26+00:00",
+  "improved_at": "2026-12-12T03:30:56+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Screw 모디파이를 적용했는데 축(Axis) 방향이 잘못되어 형태가 일그러질 때 — Axis 설정을 올바른 축(X, Y, Z)으로 변경합니다.",
+    "회전 중심(Axis Data) 지정이 잘못되어 엉뚱한 위치를 기준으로 회전할 때 — Object 대상 지정을 올바른 빈 오브젝트나 축 오브젝트로 재설정합니다."
+  ],
+  "faq": [
+    {
+      "q": "Steps 값은 보통 얼마로 설정해야 하나요?",
+      "a": "일반적으로 16에서 32 사이의 값을 사용하며, 부드러운 곡면이 필요할 때 더 높은 값을 입력합니다."
+    },
+    {
+      "q": "Render Steps와 Steps의 차이는 무엇인가요?",
+      "a": "Steps는 Viewport에서 실시간으로 보이는 세그먼트 수이며, Render Steps는 렌더링 시 적용되는 세그먼트 수입니다."
+    }
+  ]
 }
