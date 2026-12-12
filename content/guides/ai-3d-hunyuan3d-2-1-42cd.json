@@ -12,7 +12,7 @@
     "오픈소스 환경에서 로컬 GPU를 활용해 3D 생성 파이프라인을 구축할 때"
   ],
   "steps": [
-    "Python 3.10 및 PyTorch 2.5.1 환경에서 pip install -r requirements.txt 명령어로 필수 Package를 설치합니다.",
+    "Python 3.10 환경에서 PyTorch를 먼저 설치합니다: pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124 — 그다음 pip install -r requirements.txt",
     "hy3dpaint/custom_rasterizer 및 DifferentiableRenderer 경로에서 커스텀 렌더러를 컴파일합니다.",
     "Hunyuan3DDiTFlowMatchingPipeline을 불러와 이미지 입력으로 텍스처가 없는 기본 3D 메시를 생성합니다.",
     "Hunyuan3DPaintPipeline을 실행하여 생성된 메시에 PBR 텍스처를 입힙니다.",
@@ -55,7 +55,7 @@
     }
   ],
   "mistakes": [
-    "VRAM 부족 오류 발생 → low_vram_mode 옵션을 활성화하거나 VRAM 사양에 맞춰 형태와 텍스처 생성을 분리하여 실행합니다.",
+    "VRAM 부족 오류 → 모양 생성 10GB, 텍스처 21GB, 둘 다 29GB가 필요해요(README 기준). gradio_app.py 를 --low_vram_mode 로 실행하거나 모양만 먼저 만듭니다.",
     "Compile 오류 발생 → PyTorch 버전과 CUDA Driver 버전이 요구사항(PyTorch 2.5.1+cu124)과 일치하는지 확인합니다."
   ],
   "related": [
@@ -86,5 +86,6 @@
     "DifferentiableRenderer",
     "Hunyuan3DDiTFlowMatchingPipeline"
   ],
-  "at": "2026-12-12T00:00:17.563661+00:00"
+  "at": "2026-12-12T00:00:17.563661+00:00",
+  "checked_at": "2026-12-12"
 }

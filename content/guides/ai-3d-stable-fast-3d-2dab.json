@@ -13,7 +13,7 @@
   ],
   "steps": [
     "Terminal에서 저장소를 클론하고 Python 환경(Python >= 3.8, PyTorch, CUDA)을 설정합니다.",
-    "pip install -r requirements.txt 명령어로 필수 Package를 설치합니다.",
+    "setuptools를 맞춘 뒤 필수 패키지를 설치합니다: pip install -U setuptools==69.5.1 → pip install -r requirements.txt",
     "Hugging Face에서 모델 접근 권한을 승인받고 huggingface-cli login으로 토큰을 인증합니다.",
     "python run.py demo_files/examples/chair1.png --output-dir output/ 명령어를 실행해 3D 모델을 생성합니다.",
     "출력된 output 폴더에서 GLB 파일 형식의 결과물을 확인합니다."
@@ -56,7 +56,7 @@
   ],
   "mistakes": [
     "PyTorch와 CUDA 버전 불일치 → 공식 홈페이지 가이드를 참고하여 시스템 사양에 맞는 PyTorch 재설치",
-    "VRAM 부족 오류 → 기본 실행 시 약 6GB VRAM이 필요하므로 --texture-resolution 값을 낮추거나 CPU 모드 활용",
+    "VRAM 부족 오류 → 기본 약 6GB VRAM이 필요해요. --texture-resolution 값을 낮추거나, 환경 변수 SF3D_USE_CPU=1 로 CPU에서 실행합니다(느림).",
     "Hugging Face 인증 실패 → 액세스 토큰 권한을 확인하고 huggingface-cli login 재실행"
   ],
   "related": [
@@ -81,5 +81,6 @@
   "grounded": true,
   "images": [],
   "menu_path": [],
-  "at": "2026-12-12T00:00:21.774088+00:00"
+  "at": "2026-12-12T00:00:21.774088+00:00",
+  "checked_at": "2026-12-12"
 }
