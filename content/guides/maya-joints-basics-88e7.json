@@ -5,18 +5,18 @@
   "group": "리깅",
   "name": "Joints basics",
   "title": "Joint — 뼈 만들기",
-  "summary": "Maya Joints basics는 3D 모델에 뼈대(Joint) 구조를 심어 캐릭터나 기계 오브젝트를 자연스럽게 변형하고 애니메이션할 수 있게 만드는 리깅의 기초 시스템입니다. 관절 계층 구조를 형성하여 상위 관절의 움직임이 하위 관절로 이어지게 만듭니다.",
+  "summary": "Maya Joint 기능으로 3D 모델에 뼈대 구조를 심어 캐릭터와 오브젝트를 변형하고 애니메이션하는 방법을 알아봅니다. 관절 계층 구조를 형성해 상위 뼈대의 움직임을 하위로 전달할 때 씁니다.",
   "when": [
     "biped나 quadrupod 캐릭터의 팔다리, 척주 뼈대를 세팅할 때",
     "기계 장치나 로봇 팔의 관절 운동을 계층적으로 제어할 때",
     "날개나 꼬리처럼 마디가 여러 개로 이어진 유기적 형태를 움직일 때"
   ],
   "steps": [
-    "Rigging 메뉴 세트로 전환합니다 (상단 메뉴바 왼쪽 드롭다운 또는 F3 키).",
-    "Rigging 메뉴 탭에서 Skeleton → Create Joint 를 선택합니다.",
-    "Front 뷰나 Side Viewport에서 Mouse 좌클릭으로 관절을 순서대로 생성합니다.",
-    "Enter 키를 누르거나 Mouse 우클릭을 눌러 Joint 생성을 완료합니다.",
-    "Outliner 창에서 Joint들의 상하 계층(Parenting) 관계를 확인하고 정돈합니다."
+    "상단 메뉴 세트를 Animation 또는 Rigging으로 전환합니다.",
+    "Skeleton 메뉴에서 Create Joint를 선택합니다.",
+    "Front 또는 Side Viewport에서 Mouse 좌클릭으로 관절을 순서대로 생성합니다.",
+    "Enter 키를 눌러 Joint 생성을 완료합니다.",
+    "Outliner 창에서 Joint의 상하 계층 관계를 확인하고 정돈합니다."
   ],
   "params": [
     {
@@ -38,24 +38,34 @@
   ],
   "examples": [
     {
-      "title": "2절 관절(팔꿈치) 만들기",
+      "title": "2절 관절 팔꿈치 만들기",
       "steps": [
-        "Create Joint 툴로 어깨 위치를 클릭합니다.",
-        "팔꿈치와 손목 위치를 차례대로 클릭하여 3개의 Joint를 연결합니다.",
-        "Enter 키를 눌러 체인을 완성합니다."
+        "Create Joint 툴을 실행합니다.",
+        "어깨와 팔꿈치 위치를 차례대로 클릭합니다.",
+        "손목 위치를 클릭하고 Enter 키를 눌러 체인을 완성합니다."
       ]
     },
     {
       "title": "로봇 실린더 관절 배치",
       "steps": [
-        "로봇 메쉬의 회전 중심축에 맞춰 Joint를 정확히 배치합니다.",
-        "Outliner에서 메쉬를 해당 Joint의 Child로 지정(Parent)합니다."
+        "로봇 메쉬의 회전 중심축 위치를 확인합니다.",
+        "중심축에 맞춰 Joint를 정확히 배치합니다.",
+        "Outliner에서 메쉬를 Joint의 자식으로 지정합니다."
+      ]
+    },
+    {
+      "title": "척추 뼈대 세팅하기",
+      "steps": [
+        "Side Viewport로 시점을 전환합니다.",
+        "골반부터 목까지 이어지는 척추 라인을 따라 Joint를 여러 개 생성합니다.",
+        "Hierarchy 구조를 점검하고 위치를 다듬습니다."
       ]
     }
   ],
   "mistakes": [
-    "퍼스펙티브 뷰에서 Joint를 생성해 축이 틀어짐 → Front나 Side Viewport에서 Grid를 켜고 생성하거나 Joint Orient 기능을 사용해 정렬하세요.",
-    "Joint 생성 후 Transform 값이 남아 있음 → Modify → Freeze Transformations를 실행해 값을 초기화하세요."
+    "퍼스펙티브 뷰에서 Joint를 생성해 축이 틀어짐 → Front나 Side Viewport에서 격자를 켜고 생성하거나 Joint Orient 기능을 사용해 정렬하세요.",
+    "Joint 생성 후 Transform 값이 남아 있음 → Modify → Freeze Transformations를 실행해 값을 초기화하세요.",
+    "관절 계층이 잘못 연결됨 → Outliner 창에서 드래그하여 Parent-Child 관계를 다시 설정하세요."
   ],
   "related": [
     "IK Handle",
@@ -79,5 +89,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-10T02:30:19.660633+00:00"
+  "at": "2026-11-10T02:30:19.660633+00:00",
+  "improved_at": "2026-12-12T05:31:14.410767+00:00",
+  "improve_note": "summary 글자 수를 검색 최적화 기준에 맞추고 steps 단계 명확화, examples 항목을 3개로 맞춤."
 }
