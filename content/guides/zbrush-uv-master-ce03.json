@@ -5,18 +5,18 @@
   "group": "UV",
   "name": "UV Master",
   "title": "UV Master — 자동 UV",
-  "summary": "ZBrush UV Master는 복잡한 하이 폴리곤 모델의 UV를 수작업 없이 빠르고 균일하게 펼쳐주는 자동 UV 언래핑 플러그인입니다. 텍스처 페인팅이나 Substance Painter 연동을 위한 필수 도구입니다.",
+  "summary": "ZBrush UV Master는 복잡한 스컬프팅 모델의 UV를 수작업 없이 빠르고 균일하게 펼쳐주는 자동 UV 언래핑 플러그인입니다. 텍스처 페인팅 전 UV 맵을 생성할 때 씁니다.",
   "when": [
-    "Substance Painter나 다른 DCC 툴로 Export 전 UV 맵을 빠르게 생성해야 할 때",
-    "복잡한 스컬프팅 모델에 왜곡 없는 텍스처 심(Seam)을 자동으로 넣고 싶을 때",
+    "Substance Painter나 다른 3D 툴로 모델을 보내기 전 UV 맵을 빠르게 만들어야 할 때",
+    "복잡한 스컬프팅 결과물에 왜곡이 적은 UV 심을 자동으로 넣고 싶을 때",
     "수작업 UV 전개에 시간을 들이지 않고 최적화된 체스판 패턴을 얻고 싶을 때"
   ],
   "steps": [
-    "ZBrush에서 UV를 펼칠 SubTool을 선택하고 활성화합니다.",
-    "상단 메뉴 바에서 Zplugin → UV Master를 클릭하여 플러그인 패널을 엽니다.",
-    "원하는 옵션(Unwrap, Polygroups 등)을 설정합니다.",
-    "Unwrap 버튼을 클릭하여 자동 UV 계산을 실행합니다.",
-    "Viewport에서 Shift + F 키를 눌러 Polyframe을 켜고 UV가 잘 펼쳐졌는지 확인합니다."
+    "ZBrush에서 UV를 펼칠 SubTool을 선택합니다.",
+    "Zplugin 메뉴에서 UV Master를 실행합니다.",
+    "필요에 따라 Symmetry나 Polygroups 옵션을 설정합니다.",
+    "Unwrap 버튼을 눌러 자동 UV 계산을 완료합니다.",
+    "Shift + F Hotkey로 Polyframe을 켜서 UV 상태를 확인합니다."
   ],
   "params": [
     {
@@ -48,23 +48,32 @@
     {
       "title": "캐릭터 모델의 자동 UV 언래핑",
       "steps": [
-        "캐릭터 SubTool을 선택한 후 Zplugin → UV Master를 엽니다.",
-        "Symmetry 버튼이 켜져 있는지 확인하고 Unwrap을 클릭합니다.",
-        "CheckSeams로 심의 위치를 확인하고 필요시 폴리그룹을 조정해 다시 계산합니다."
+        "캐릭터 SubTool을 선택한 후 Zplugin 메뉴에서 UV Master를 엽니다.",
+        "Symmetry 옵션이 켜져 있는지 확인하고 Unwrap을 클릭합니다.",
+        "CheckSeams로 심의 위치를 확인합니다."
       ]
     },
     {
       "title": "하드서페이스 오브젝트의 PolyGroup 기준 UV 분할",
       "steps": [
         "하드서페이스 모델의 파츠별로 PolyGroup을 미리 지정합니다.",
-        "UV Master 메뉴에서 PolyGroups 옵션을 활성화합니다.",
-        "Unwrap을 눌러 그룹별로 깔끔하게 나뉘어진 UV를 생성합니다."
+        "UV Master 패널에서 PolyGroups 옵션을 활성화합니다.",
+        "Unwrap을 눌러 그룹별로 나뉘어진 UV를 생성합니다."
+      ]
+    },
+    {
+      "title": "Flatten을 활용한 UV 왜곡 확인 및 수정",
+      "steps": [
+        "Unwrap을 마친 모델에서 Flatten 버튼을 클릭합니다.",
+        "2D로 펼쳐진 상태에서 왜곡이나 겹침이 있는지 확인합니다.",
+        "UnFlatten을 눌러 3D 상태로 복귀합니다."
       ]
     }
   ],
   "mistakes": [
     "대칭 모델인데 Symmetry 옵션을 끄고 Unwrap을 실행함 → Symmetry를 켜고 다시 실행합니다.",
-    "모델에 불필요한 마스크가 남아있어 UV가 제대로 안 펼쳐짐 → Ctrl 키를 누르고 빈 공간을 드래그해 마스크를 해제합니다."
+    "모델에 Mask가 남아있어 UV 계산이 제대로 안 됨 → Ctrl 키를 누르고 캔버스 빈 공간을 드래그해 Mask를 해제합니다.",
+    "PolyGroup 경계가 정리되지 않아 심이 난잡하게 생김 → Polygroups나 Control 기능으로 영역을 다시 정리합니다."
   ],
   "related": [
     "Decimation Master",
@@ -92,5 +101,7 @@
     "UV",
     "SubTool"
   ],
-  "at": "2026-11-10T08:31:49.399684+00:00"
+  "at": "2026-11-10T08:31:49.399684+00:00",
+  "improved_at": "2026-12-12T13:52:33.968803+00:00",
+  "improve_note": "실제 ZBrush 메뉴 경로와 3개의 구체적 예시, 3개의 오류 해결 항목을 갖추도록 정비함"
 }

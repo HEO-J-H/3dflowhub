@@ -5,18 +5,17 @@
   "group": "내보내기",
   "name": "USD in Maya",
   "title": "USD 사용",
-  "summary": "Maya의 USD(Universal Scene Description) 기능은 대규모 3D 에셋과 씬을 효율적으로 관리하고 USD 포맷으로 내보내거나 가져올 수 있도록 지원하는 핵심 파이프라인 도구입니다.",
+  "summary": "Maya의 USD(Universal Scene Description) 기능은 대규모 3D 에셋과 씬을 효율적으로 관리하고 USD 포맷으로 내보내거나 가져오는 파이프라인 도구로, 여러 부서가 대형 씬을 협업할 때 쓴다.",
   "when": [
     "여러 부서가 동시에 하나의 대형 3D 씬을 편집하며 협업할 때",
-    "USD 기반 파이프라인(예: NVIDIA Omniverse)으로 씬 데이터를 넘길 때",
-    "무거운 지오메트리와 애니메이션 데이터를 가볍게 참조(Reference) 형태로 불러올 때"
+    "USD 기반 파이프라인으로 씬 데이터를 넘길 때",
+    "무거운 지오메트리와 애니메이션 데이터를 참조 형태로 불러올 때"
   ],
   "steps": [
     "Autodesk Maya를 실행하고 Windows → Settings/Preferences → Plug-in Manager를 엽니다.",
-    "플러그인 목록에서 mayaUsdPlugin.mll을 찾아 Loaded 및 Auto Load에 체크합니다.",
-    "File → Export All 또는 Export Selection을 열고 파일 형식을 USD Export (.usd, .usda, .usdc)로 선택합니다.",
-    "옵션 창에서 Material, Animation, Mesh 등의 Export 항목을 체크하고 Export를 누릅니다.",
-    "Viewport에서 USD 계층 구조가 정상적으로 생성되었는지 확인합니다."
+    "플러그인 목록에서 mayaUsdPlugin.mll을 찾아 Loaded와 Auto Load를 켭니다.",
+    "File → Export All 또는 Export Selection을 열고 파일 형식을 USD Export로 선택합니다.",
+    "옵션 창에서 Material과 Animation 항목을 확인하고 내보냅니다."
   ],
   "params": [
     {
@@ -45,8 +44,8 @@
       "title": "여러 에셋을 하나의 USD 씬으로 조합하기",
       "steps": [
         "빈 Maya 씬에서 Create → USD → Stage를 생성합니다.",
-        "Outliner에서 USD Stage를 선택하고 Mouse 우클릭으로 Sublayer 또는 Reference를 추가합니다.",
-        "외부에 저장된 .usdc 캐릭터와 배경 파일을 불러와 하나의 Viewport에 조립합니다."
+        "Outliner에서 USD Stage를 선택하고 우클릭해 Sublayer 또는 Reference를 추가합니다.",
+        "외부에 저장된 캐릭터와 배경 파일을 불러와 하나의 Viewport에 조립합니다."
       ]
     },
     {
@@ -56,11 +55,20 @@
         "File → Export Selection으로 이동해 USD Export 옵션을 엽니다.",
         "Animation 옵션을 켜고 프레임 범위를 지정한 뒤 내보냅니다."
       ]
+    },
+    {
+      "title": "USD 스테이지 레이어 편집하기",
+      "steps": [
+        "USD Lider나 툴을 통해 스테이지의 레이어 구조를 엽니다.",
+        "오버라이드할 레이어를 활성화하고 속성을 수정합니다.",
+        "변경 사항을 특정 레이어 파일로 저장합니다."
+      ]
     }
   ],
   "mistakes": [
-    "mayaUsdPlugin이 로드되지 않아 메뉴가 안 뜸 → Plug-in Manager에서 mayaUsdPlugin.mll을 체크하고 로드합니다.",
-    "텍스처 경로가 깨짐 → 파일 경로가 상대 경로로 올바르게 지정되었는지 확인하고 텍스처를 에셋 폴더에 모읍니다."
+    "mayaUsdPlugin이 로드되지 않아 메뉴가 안 뜸 → Plug-in Manager에서 mayaUsdPlugin.mll을 체크하고 로드한다.",
+    "텍스처 경로가 깨짐 → 파일 경로가 올바르게 지정되었는지 확인하고 텍스처를 에셋 폴더에 모은다.",
+    "애니메이션이 내보내지지 않음 → Export 옵션에서 Animation 항목이 켜져 있는지 확인한다."
   ],
   "related": [
     "NVIDIA Omniverse Maya USD 플러그인",
@@ -91,5 +99,7 @@
     "Plug",
     "Manager"
   ],
-  "at": "2026-11-10T08:41:59.003341+00:00"
+  "at": "2026-11-10T08:41:59.003341+00:00",
+  "improved_at": "2026-12-12T13:52:36.590796+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 조정하고, examples를 3개로 맞추며 mistakes를 3개 항목으로 정비함."
 }
