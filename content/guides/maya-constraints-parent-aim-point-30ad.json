@@ -5,19 +5,18 @@
   "group": "애니메이션",
   "name": "Constraints (Parent, Aim, Point)",
   "title": "Constraint — 부모·조준",
-  "summary": "Autodesk Maya의 Constraints(Parent, Aim, Point)는 오브젝트 간의 위치, 회전, 스케일을 애니메이션과 관계없이 동적으로 제어할 수 있는 핵심 리깅 및 씬 구성 기능입니다.",
+  "summary": "Autodesk Maya의 Constraints인 Parent, Aim, Point는 오브젝트 간의 위치와 회전을 동적으로 제어할 때 씁니다. 캐릭터에 소품을 붙이거나 카메라 시선을 고정하는 리깅 작업에 필수적입니다.",
   "when": [
     "캐릭터 손에 무기나 소품을 쥐여주고 애니메이션을 따라오게 만들 때",
     "카메라가 특정 캐릭터나 오브젝트를 항상 정확하게 바라보게 고정할 때",
-    "여러 오브젝트의 위치나 회전 값을 특정 대상의 움직임에 실시간으로 동기화할 때"
+    "오브젝트의 위치나 회전 값을 다른 대상의 움직임에 실시간으로 동기화할 때"
   ],
   "steps": [
-    "Viewport에서 제어권을 줄 부모(Driver) 오브젝트를 먼저 선택하고, Shift를 누른 채 자식(Driven) 오브젝트를 나중에 선택합니다.",
-    "상단 메뉴 세트를 Animation 또는 Rigging으로 전환합니다.",
-    "상단 메뉴 바에서 Constrain 메뉴를 클릭합니다.",
-    "원하는 제약 조건인 Parent, Aim, 또는 Point 옵션 박스를 열어 세부 설정을 확인하거나 바로 실행합니다.",
-    "Outliner 패널에서 자식 오브젝트 하위에 제약 조건 노드(Constraint Node)가 생성되었는지 확인합니다.",
-    "부모 오브젝트를 이동·회전하여 자식 오브젝트가 올바르게 따라오는 Viewport 결과를 확인합니다."
+    "Viewport에서 Driver(부모) 오브젝트를 먼저 선택하고 Shift를 누른 채 드리븐(자식) 오브젝트를 선택합니다.",
+    "상단 메뉴 세트를 Animation 또는 Rigging으로 바꿉니다.",
+    "상단 메뉴 바에서 Constrain 메뉴를 엽니다.",
+    "Parent, Aim, Point 중 필요한 제약 조건을 선택해 적용합니다.",
+    "Outliner에서 제약 조건 노드가 생성되었는지 확인합니다."
   ],
   "params": [
     {
@@ -49,25 +48,30 @@
     {
       "title": "캐릭터 손에 검 쥐어주기",
       "steps": [
-        "캐릭터 손 조인트(부모)를 먼저 선택하고 검(자식)을 Shift+클릭합니다.",
+        "손 조인트를 먼저 선택하고 검을 Shift+클릭합니다.",
         "Constrain → Parent 옵션 박스를 엽니다.",
-        "Maintain Offset을 체크하고 Apply를 누릅니다.",
-        "손을 움직여 검이 손을 따라 움직이는지 확인합니다."
+        "Maintain Offset을 켜고 Apply를 누릅니다."
       ]
     },
     {
       "title": "카메라가 주인공을 바라보게 고정하기",
       "steps": [
-        "주인공 캐릭터(부모)를 먼저 선택하고 카메라(자식)를 Shift+클릭합니다.",
-        "Constrain → Aim을 실행합니다.",
-        "카메라를 움직여도 시선이 항상 주인공을 향하는지 Viewport에서 확인합니다."
+        "주인공 캐릭터를 먼저 선택하고 카메라를 Shift+클릭합니다.",
+        "Constrain → Aim을 실행합니다."
+      ]
+    },
+    {
+      "title": "두 오브젝트 사이의 위치 고정하기",
+      "steps": [
+        "기준이 되는 오브젝트를 먼저 선택하고 대상 오브젝트를 Shift+클릭합니다.",
+        "Constrain → Point를 실행합니다."
       ]
     }
   ],
   "mistakes": [
-    "선택 순서 오류 (자식을 먼저 선택함) → 올바른 순서(부모 선택 후 자식 선택)로 다시 선택하고 Constraint를 적용합니다.",
-    "Maintain Offset 체크 누락으로 인한 튀는 현상 → Undo 후 Maintain Offset 옵션을 켜고 다시 Constraint를 적용합니다.",
-    "Aim Constraint 적용 시 카메라가 엉뚱하게 뒤틀리는 현상 → Up Vector와 World Up Type 설정을 확인하고 재조정합니다."
+    "선택 순서 오류 (자식을 먼저 선택함) → 부모를 먼저 선택하고 자식을 나중에 선택한 뒤 다시 적용합니다.",
+    "Maintain Offset 체크 누락으로 인한 튀는 현상 → Undo를 누르고 Maintain Offset 옵션을 켠 상태로 다시 적용합니다.",
+    "Aim Constraint 적용 시 카메라가 뒤틀리는 현상 → Up Vector와 World Up Type 설정을 확인하고 재조정합니다."
   ],
   "related": [
     "Grouping and parenting",
@@ -91,5 +95,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-10T01:40:14.656219+00:00"
+  "at": "2026-11-10T01:40:14.656219+00:00",
+  "improved_at": "2026-12-12T02:11:02.871866+00:00",
+  "improve_note": "summary 글자 수 기준 충족, steps 단계 정비, examples 3개 작성, mistakes 형식을 '실수 → 해결'로 수정함"
 }

@@ -5,19 +5,18 @@
   "group": "애니메이션",
   "name": "Ghosting and Motion Trail",
   "title": "Motion Trail",
-  "summary": "Maya Ghosting and Motion Trail은 애니메이션 캐릭터나 오브젝트의 이전/이후 프레임 잔상과 이동 경로(커브)를 Viewport에 시각적으로 표시하여 타이밍과 궤적을 정교하게 수정할 수 있게 돕는 기능입니다.",
+  "summary": "Maya Ghosting과 Motion Trail은 애니메이션 캐릭터와 오브젝트의 잔상과 이동 경로를 Viewport에 표시해 타이밍과 궤적을 수정하는 기능입니다. 점프 동작이나 투사체 궤적을 정교하게 다듬을 때 씁니다.",
   "when": [
-    "캐릭터의 점프나 달리기 동작의 타이밍과 간격을 확인할 때",
-    "공이나 무기 등 투사체의 비행 궤적(Motion Trail)을 수정할 때",
-    "애니메이션 포징 사이의 간지(Spacing)와 호(Arc)를 시각적으로 분석할 때"
+    "캐릭터의 점프나 달리기 동작 타이밍과 간격을 확인할 때",
+    "투사체의 비행 궤적을 수정할 때",
+    "포징 사이의 간지와 호를 분석할 때"
   ],
   "steps": [
-    "애니메이션이 적용된 오브젝트나 캐릭터의 본(Joint)을 선택합니다.",
-    "메뉴바에서 Animate → Create Editable Motion Trail 또는 Ghost Selected를 실행합니다.",
-    "Motion Trail의 경우 Viewport에 나타난 점(Key)들을 직접 드래그하여 경로를 수정합니다.",
-    "Ghosting의 경우 Timeline(Time Slider)을 재생하여 잔상의 간격을 확인합니다.",
-    "속성(Attribute Editor)에서 프레임 범위와 간격 옵션을 조정하여 가독성을 높입니다.",
-    "Viewport에서 애니메이션을 재생하며 궤적과 타이밍이 자연스러운지 최종 확인합니다."
+    "애니메이션이 적용된 오브젝트나 본을 선택합니다.",
+    "메뉴바에서 Animate → Create Editable Motion Trail 또는 Visualize → Ghost Selected를 실행합니다.",
+    "모션 트레일의 경우 Viewport에 나타난 포인트를 드래그하여 경로를 수정합니다.",
+    "고스팅의 경우 Timeline을 재생하여 잔상 간격을 확인합니다.",
+    "어트리뷰트 에디터에서 프레임 범위와 간격 옵션을 조정합니다."
   ],
   "params": [
     {
@@ -45,23 +44,32 @@
     {
       "title": "공이 튀어 오르는 포물선 궤적 수정",
       "steps": [
-        "공 오브젝트를 선택하고 Create Editable Motion Trail을 적용합니다.",
-        "Viewport에 나타난 포물선 커브의 정점 키를 선택합니다.",
-        "Move 툴을 사용해 정점의 높이와 위치를 미세 조정하여 자연스러운 호(Arc)를 만듭니다."
+        "공 오브젝트를 선택하고 Create Editable Motion Trail을 실행합니다.",
+        "Viewport에 나타난 포물선 커브의 포인트를 선택합니다.",
+        "이동 툴을 사용해 높이와 위치를 미세 조정하여 호를 만듭니다."
       ]
     },
     {
       "title": "캐릭터 점프 동작의 타이밍 분석",
       "steps": [
-        "캐릭터의 루트 본(Root Joint)을 선택합니다.",
+        "캐릭터의 루트 본을 선택합니다.",
         "Visualize 메뉴에서 Ghost Selected를 활성화합니다.",
-        "Timeline을 스럽하며 최고점에 도달할 때 잔상의 간격이 좁아지는지(체공 시간) 확인합니다."
+        "Timeline을 재생하며 최고점에서의 잔상 간격을 확인합니다."
+      ]
+    },
+    {
+      "title": "무기 휘두르기 궤적 점검",
+      "steps": [
+        "무기 오브젝트를 선택하고 모션 트레일을 생성합니다.",
+        "프레임별 키포인트를 확인하며 궤적의 형태를 점검합니다.",
+        "필요시 트레일 속성에서 Step 값을 조절해 가독성을 높입니다."
       ]
     }
   ],
   "mistakes": [
-    "잔상이 너무 많아 화면이 복잡해짐 → Step 값을 2나 3으로 늘려 표시 간격을 넓힙니다.",
-    "모션 트레일 경로가 편집되지 않음 → 일반 모션 트레일 대신 Create Editable Motion Trail을 사용했는지 확인합니다."
+    "잔상이 너무 많아 화면이 복잡해짐 → Step 값을 늘려 표시 간격을 넓힌다.",
+    "모션 트레일 경로가 편집되지 않음 → 일반 모션 트레일 대신 Create Editable Motion Trail을 사용했는지 확인한다.",
+    "고스팅 잔상이 보이지 않음 → Visualize 메뉴에서 올바른 오브젝트가 선택되었는지 확인한다."
   ],
   "related": [
     "Graph Editor",
@@ -102,5 +110,7 @@
       ],
       "skipped": true
     }
-  ]
+  ],
+  "improved_at": "2026-12-12T02:11:07.401774+00:00",
+  "improve_note": "메뉴 경로를 정확히 보완하고, 예시 3개를 채우며 맞춤법과 문체를 매끄럽게 다듬었습니다."
 }
