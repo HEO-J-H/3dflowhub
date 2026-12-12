@@ -1,0 +1,19 @@
+<!-- TITLE: NVIDIA OptiX Toolkit MockOptix — GPU 없는 단위 테스트 | TAGS: NVIDIA OptiX,MockOptix,Google Mock,단위 테스트,AI 에이전트,업데이트·출시 | CATEGORY: AI 3D/NVIDIA Omniverse | NOTION:  -->
+<figure style="margin:0 0 16px;text-align:center;"><a href="https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/" target="_blank" rel="noopener nofollow"><img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/As-Nocturne-3840-2160.webp" alt="NVIDIA OptiX Toolkit MockOptix — GPU 없는 단위 테스트" referrerpolicy="no-referrer" style="max-width:100%;height:auto;"/></a><figcaption style="color:var(--muted,#5E5E66);font-size:0.85em;margin-top:6px;">이미지 출처: <a href="https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/" target="_blank" rel="noopener nofollow">developer.nvidia.com</a> (원저작자에게 저작권이 있습니다)</figcaption></figure>
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — NVIDIA OptiX Toolkit의 MockOptix Framework는 GPU 실행 없이 Google Mock을 활용해 OptiX API 호출을 가로채고 단위 테스트를 수행합니다.</p>
+<p style="color:#888;">분류: AI 3D › NVIDIA Omniverse › 업데이트·출시</p>
+<h2>MockOptix를 통한 OptiX API 상호작용 테스트</h2>
+<p>OptiX API는 공유 라이브러리에서 함수 포인터 테이블로 동적으로 로드되며 &lt;optix_stubs.h&gt; 헤더가 이를 인라인 전역 함수로 제공합니다. &lt;OptiXToolkit/Testing/MockOptix.h&gt;는 이 구조를 활용해 Google Mock 기반의 모의 메서드로 OptiX API를 구현합니다. 프로덕션 코드는 일반 API를 호출하는 동안 단위 테스트가 모든 호출을 관찰하고 제어합니다.</p>
+<h2>AI 에이전트 리팩토링과 특성화 테스트</h2>
+<p>특성화 테스트는 기존 OptiX 상호작용을 포착한 뒤 AI 에이전트가 API 호출 패턴을 유지하면서 코드를 재구성할 수 있도록 돕습니다. 테스트 주도 개발(TDD) 주기를 통해 새로운 기능을 안전하게 개발할 수 있습니다.</p>
+<h2>오류 주입과 정밀한 매처 활용</h2>
+<p>각 OptiX API 호출에서 오류를 체계적으로 주입하여 프로덕션 호스트 코드의 예외 처리 경로를 검증합니다. &lt;OptiXToolkit/Testing/Matchers.h&gt;의 명명된 매처를 사용하면 포인터 순회와 디바이스 메모리 복사를 숨기고 복잡한 OptiX 구조 기대치를 표현할 수 있습니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">MockOptix는 &lt;OptiXToolkit/Testing/MockOptix.h&gt;를 통해 optiX 접두사가 제거된 메서드로 전역 함수 테이블을 대체하며 GPU 없이 API 상호작용을 검증합니다. AI 에이전트가 코드를 리팩토링하는 동안 API 호출 패턴이 유지되는지 확인하는 데 유용합니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. MockOptix를 사용하려면 GPU가 필수인가요?</b><br/>A. 아니요. MockOptix는 Google Mock 기반 Framework로 GPU 실행 없이 API 호출을 가로채어 단위 테스트를 수행합니다.</p>
+<p><b>Q. 복잡한 OptiX 구조체 기대치는 어떻게 표현하나요?</b><br/>A. &lt;OptiXToolkit/Testing/Matchers.h&gt;에 포함된 명명된 매처를 활용하여 포인터 순회나 디바이스 메모리 복사 코드를 숨기고 가독성 있게 구조체 기대치를 표현할 수 있습니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-11-151a0506ebc8a5b9.html">NVIDIA Omniverse와 파트너사의 미국 제조업 AI 혁신</a></li><li><a href="https://3dflowhub.kr/p/2026-12-11-ebd0cfe65adb5a4c.html">NVIDIA Vera Rubin, Amazon EC2 정식 출시</a></li><li><a href="https://3dflowhub.kr/p/2026-12-11-3fae9eb3c3040db1.html">NVIDIA GTC 워싱턴 DC 오픈 모델·에이전트 전략 발표</a></li></ul>
+<hr/><p>원문:<a href="https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/" target="_blank" rel="noopener nofollow">Develop NVIDIA OptiX Applications Faster with MockOptix</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>
