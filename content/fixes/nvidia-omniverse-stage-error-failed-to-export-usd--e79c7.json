@@ -4,26 +4,27 @@
   "tool": "NVIDIA Omniverse",
   "error": "Stage Error: Failed to export USD file because material shaders contain unsupported nodes",
   "title": "Stage Error: Failed to export USD file because material shaders contain unsuppor",
-  "summary": "NVIDIA Omniverse에서 USD 파일을 내보내려 할 때, 머티리얼 Shader에 현재 Kit 앱이나 렌더러가 지원하지 않는 노드가 포함되어 있어서 Export가 차단되는 오류입니다.",
+  "summary": "NVIDIA Omniverse에서 USD 파일 Export 시 지원하지 않는 머티리얼 Shader 노드가 포함되어 차단되는 오류입니다. 렌더러 전용 노드가 원인이며, 표준 노드로 교체하거나 베이크하여 해결합니다.",
   "causes": [
-    "다른 3D DCC에서 USD로 변환할 때 Omniverse에서 지원하지 않는 독점 Shader 노드가 그대로 포함된 경우",
-    "MaterialX나 OmniPBR 표준 규격에 맞지 않는 커스텀 노드나 구형 Shader가 사용된 경우",
-    "서드파티 렌더러 전용 노드가 USD 머티리얼 네트워크에 남아 있는 경우"
+    "서드파티 렌더러 전용 노드 — Material Graph에서 외부 렌더러 고유 노드가 남아 있는지 확인",
+    "독점 Shader 노드 — 다른 DCC에서 변환된 USD 파일에 Omniverse 미지원 노드가 포함되었는지 확인",
+    "비표준 커스텀 노드 — MaterialX 또는 OmniPBR 규격에 맞지 않는 구형 Shader 사용 여부 확인"
   ],
   "steps": [
-    "Stage 패널 또는 Property 패널에서 문제가 되는 머티리얼 선택",
-    "Material 그래프나 Shader 네트워크에서 지원되지 않는 커스텀 노드 찾기",
-    "지원되는 표준 Shader 노드(예: OmniPBR, UsdPreviewSurface)로 노드 교체",
-    "불필요한 서드파티 Shader 연결을 해제하거나 Bake 처리",
-    "파일 메뉴에서 USD Export를 다시 실행"
+    "Stage 패널에서 문제가 발생하는 USD 오브젝트와 연결된 머티리얼 선택",
+    "Property 패널 또는 Material Graph 뷰어 열기",
+    "네트워크에서 지원되지 않는 서드파티 Shader 노드나 커스텀 노드 확인",
+    "해당 노드를 OmniPBR 또는 UsdPreviewSurface 등 지원되는 표준 Shader 노드로 교체",
+    "표준 노드로 교체하기 어렵다면 텍스처를 맵으로 Bake하여 연결",
+    "File 메뉴에서 USD Export를 다시 실행하여 오류가 사라졌는지 확인"
   ],
   "check": [
     "오류 메시지 없이 USD Export가 정상적으로 완료되는지 확인",
-    "내보낸 USD 파일을 새 창에서 열었을 때 머티리얼이 올바르게 표시되는지 확인"
+    "내보낸 USD 파일을 Omniverse 뷰어에서 다시 열었을 때 머티리얼 색상과 텍스처가 올바르게 표시되는지 확인"
   ],
   "prevent": [
-    "USD로 Export 전에 머티리얼을 표준 Shader(UsdPreviewSurface 등) 기반으로 구성",
-    "외부 DCC에서 USD 익스포트 시 지원되지 않는 노드 옵션 제외"
+    "외부 3D DCC에서 USD로 Export 전에 머티리얼을 UsdPreviewSurface 또는 OmniPBR 기반으로 미리 정리",
+    "프로젝트에서 지원하는 표준 Shader 노드 목록을 팀 내 가이드로 공유"
   ],
   "keywords": [
     "Omniverse USD Export 오류",
@@ -47,5 +48,21 @@
       "author": "Hera Kang"
     }
   ],
-  "visuals_at": "2026-12-12T04:41:01+00:00"
+  "visuals_at": "2026-12-12T04:41:01+00:00",
+  "improved_at": "2026-12-12T06:31:27+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "USD 참조 파일 경로 오류로 Export가 실패할 때 → Stage 패널에서 외부 경로가 올바른지 확인하고 상대 경로로 수정",
+    "텍스처 파일 누락으로 USD 패키징이 실패할 때 → File → Collect Assets 기능을 사용하여 필요한 텍스처를 한 폴더로 모은 뒤 다시 Export"
+  ],
+  "faq": [
+    {
+      "q": "어떤 머티리얼 노드가 Omniverse에서 지원되는지 어떻게 알 수 있나요?",
+      "a": "공식 문서의 USD Shader 및 OmniPBR 참고서를 확인하거나, 기본 제공되는 UsdPreviewSurface 및 OmniPBR 노드만 사용하는 것이 안전합니다."
+    },
+    {
+      "q": "복잡한 서드파티 렌더러 노드를 일일이 교체하기 번거로운데 한 번에 해결할 수 있나요?",
+      "a": "복잡한 노드 네트워크는 텍스처 Bake 기능을 통해 단일 이미지 맵으로 추출한 뒤 표준 OmniPBR 노드에 연결하는 방식을 주로 사용합니다."
+    }
+  ]
 }
