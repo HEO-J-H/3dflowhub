@@ -57,7 +57,12 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
     today = datetime.now(ZoneInfo("Asia/Seoul")).date()  # 서버(UTC)가 아닌 한국 날짜
     out: list[dict] = []
 
-    # 1) GitHub 토큰 만료
+    # 1) GitHub 토큰 만료 — 만료일을 안 넘긴 호출(관제 요약 등)은 기록된 만료일로 판단 (없다고 '확인 불가' 오경보 내지 않게)
+    if token_exp is None:
+        try:
+            token_exp = date.fromisoformat(str(cfg.get("gh_pat_expires", "")))
+        except ValueError:
+            pass
     if token_exp:
         d = (token_exp - today).days
         if d <= 14:
