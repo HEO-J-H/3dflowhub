@@ -4,26 +4,28 @@
   "tool": "Maya",
   "error": "# Error: file: line X: Skinning failed. No valid joints selected.",
   "title": "# Error: file: line X: Skinning failed. No valid joints selected. 오류 해결 방법",
-  "summary": "Maya에서 스킨(Skin) 바인딩을 시도할 때 선택된 조인트가 없거나 유효하지 않아 발생하는 오류입니다.",
+  "summary": "Maya에서 스킨 바인딩 시 조인트가 제대로 선택되지 않아 발생하는 오류입니다. 메시와 조인트를 순서대로 정확히 다중 선택한 뒤 Bind Skin을 실행해 해결합니다.",
   "causes": [
-    "메시(Mesh)와 조인트(Joint)를 동시에 올바르게 선택하지 않은 경우",
-    "선택한 조인트가 계층 구조(Hierarchy)에 포함되어 있지 않거나 지오메트리와 연결되지 않은 경우",
-    "그룹 노드나 Transform 노드만 선택하고 실제 Joint를 선택하지 않은 경우"
+    "메시와 조인트를 동시에 올바르게 선택하지 않은 경우 — Outliner에서 선택 항목이 파란색으로 모두 강조되었는지 확인합니다.",
+    "선택한 대상이 Joint가 아니라 빈 그룹 노드나 Transform 노드인 경우 — Outliner 아이콘 모양을 통해 조인트 계층인지 확인합니다.",
+    "루트 조인트나 하위 조인트를 누락하고 지오메트리만 단독으로 지정한 경우 — 선택 목록에 joint 노드가 포함되어 있는지 확인합니다."
   ],
   "steps": [
-    "Outliner에서 바인딩할 폴리곤 메시를 먼저 선택합니다.",
-    "Shift 키를 누른 상태에서 바인딩에 사용할 루트 조인트(Root Joint) 또는 개별 조인트들을 다중 선택합니다.",
-    "상단 메뉴에서 Rigging 세트로 전환한 후 Skin → Bind Skin 옵션 박스를 엽니다.",
-    "Bind to 설정이 'Selected joints'로 되어 있는지 확인하고, 필요시 옵션을 조정합니다.",
-    "Bind Skin 버튼을 클릭하여 스킨 바인딩을 다시 실행합니다."
+    "Outliner를 엽니다.",
+    "바인딩할 폴리곤 메시를 먼저 Mouse로 클릭하여 선택합니다.",
+    "Shift 키를 누른 상태에서 바인딩에 사용할 루트 조인트(Root Joint)를 추가로 선택합니다.",
+    "상단 메뉴 세트를 Rigging으로 전환합니다.",
+    "Skin → Bind Skin 옵션 박스를 엽니다.",
+    "Bind to 설정이 'Selected joints'로 지정되어 있는지 확인합니다.",
+    "Bind Skin 버튼을 클릭하여 바인딩을 수행합니다."
   ],
   "check": [
-    "Viewport에서 메시가 조인트의 움직임에 따라 올바르게 변형(Deformation)되는지 확인합니다.",
-    "Channel Box나 Attribute Editor에서 메시에 skinCluster 노드가 정상적으로 연결되었는지 확인합니다."
+    "Viewport에서 조인트를 회전시켰을 때 메시가 정상적으로 변형(Deformation)되는지 확인합니다.",
+    "Attribute Editor에서 메시에 skinCluster 노드가 연결되었는지 확인합니다."
   ],
   "prevent": [
-    "바인딩 작업 시 Outliner나 Viewport에서 메시와 조인트가 정확하게 선택되었는지 Selection 상태를 먼저 확인하는 습관을 들입니다.",
-    "조인트 계층 구조를 사전에 정리하고 루트 조인트(Root Joint)를 명확히 지정해 둡니다."
+    "바인딩 전 Outliner에서 메시와 조인트가 정확히 함께 선택되었는지 확인하는 습관을 들입니다.",
+    "조인트 계층 구조를 사전에 정리하고 루트 조인트를 명확히 지정해 둡니다."
   ],
   "keywords": [
     "Maya Skinning failed",
@@ -56,5 +58,21 @@
       "오류 해결 후 가중치(Weight) 조정이나 추가 검증 방법에 대한 내용이 생략되어 있습니다."
     ],
     "fix_hint": "오류 해결 가이드는 메뉴 경로와 실행 단계를 번호 매기기나 불릿 포인트로 나누어 가독성을 높여야 합니다."
-  }
+  },
+  "improved_at": "2026-12-12T18:43:06+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "조인트 대신 고정된 지오메트리를 선택한 경우 → 메시를 먼저 고르고 조인트를 Shift로 추가하여 다시 바인딩합니다.",
+    "히스토리가 남아 있어 바인딩이 실패하는 경우 → Edit → Delete by Type → History를 실행한 뒤 다시 시도합니다."
+  ],
+  "faq": [
+    {
+      "q": "조인트를 분명히 선택했는데도 왜 이 오류가 뜨나요?",
+      "a": "조인트의 형태가 아닌 상위 그룹 노드만 선택되었거나 선택 순서가 잘못되었을 수 있습니다. Outliner에서 메시를 먼저 선택하고 Shift 키로 조인트를 나중에 선택해야 합니다."
+    },
+    {
+      "q": "Bind Skin 옵션에서 무엇을 확인해야 하나요?",
+      "a": "Bind to 항목이 'Selected joints'로 설정되어 있는지 확인합니다. 이 옵션이 꺼져 있으면 선택한 조인트 대신 다른 조인트를 참조하려다 오류가 발생할 수 있습니다."
+    }
+  ]
 }
