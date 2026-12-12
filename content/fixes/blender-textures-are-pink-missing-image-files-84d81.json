@@ -4,26 +4,26 @@
   "tool": "Blender",
   "error": "Textures are pink (missing image files)",
   "title": "텍스처가 분홍색으로 나올 때 — 이미지 경로 끊김",
-  "summary": "텍스처가 핑크색으로 표시되는 것은 Blender가 해당 이미지 파일을 찾지 못했음을 의미합니다.",
+  "summary": "Blender에서 텍스처가 분홍색으로 표시되는 것은 이미지 파일을 찾지 못했기 때문입니다. 파일 이동이나 경로 유실이 주원인이며, 외부 데이터 찾기 기능으로 복구할 수 있습니다.",
   "causes": [
-    "이미지 파일이 이동, 이름 변경, 삭제되었습니다.",
-    "프로젝트 폴더와 Blender 파일이 다른 위치에 있어 상대 경로가 깨졌습니다.",
-    "외부 데이터 경로가 올바르게 설정되지 않았습니다."
+    "파일 이동 — 이미지 파일이 원래 위치에서 이동되거나 이름이 변경되었습니다. Outliner나 Image Editor에서 누락된 이미지를 확인합니다.",
+    "상대 경로 깨짐 — 프로젝트 .blend 파일과 텍스처 폴더의 상대적 위치가 달라졌습니다. File > External Data 상태를 봅니다.",
+    "외부 데이터 설정 오류 — 외부 디렉토리 경로가 올바르게 지정되지 않았습니다. 뷰포트나 Shader 노드에서 분홍색 머티리얼로 나타납니다."
   ],
   "steps": [
-    "File > External Data > Find Missing Files 로 이동합니다.",
-    "팝업에서 현재 프로젝트 폴더(또는 이미지가 있는 폴더)를 선택하고 \"Find Missing Files\" 버튼을 클릭합니다.",
-    "이미지가 올바르게 로드되었는지 확인하려면 UV/Image Editor 또는 3D Viewport에서 머티리얼을 확인합니다.",
-    "필요 시 Image > Open으로 개별 이미지를 직접 지정합니다.",
-    "File > External Data > Pack All into .blend 을 사용해 파일을 .blend에 포함시켜 경로 문제를 방지합니다."
+    "Blender 상단 메뉴에서 File > External Data > Find Missing Files 로 이동합니다.",
+    "탐색기 팝업 창에서 이미지 파일이 저장되어 있는 폴더를 선택합니다.",
+    "Find Missing Files 버튼을 클릭하여 누락된 경로를 자동으로 재설정합니다.",
+    "이미지가 정상적으로 로드되지 않는 경우, Shader 노드(Shader Editor)에서 Image Texture 노드의 Open 버튼을 눌러 이미지를 직접 지정합니다.",
+    "향후 경로 유실을 방지하려면 File > External Data > Pack All into .blend 를 실행해 텍스처를 파일 내부에 포함시킵니다."
   ],
   "check": [
-    "머티리얼 미리보기가 핑크색이 아닌 실제 텍스처 이미지로 표시되는지 확인합니다.",
-    "Outliner에서 Image 데이터 블록 옆에 경고 아이콘(느낌표)이 사라졌는지 확인합니다."
+    "3D Viewport의 텍스처/머티리얼 미리보기가 분홍색에서 원래 이미지로 돌아왔는지 확인합니다.",
+    "Image Editor 또는 Shader Editor에서 이미지가 올바르게 로드되어 깨지지 않는지 확인합니다."
   ],
   "prevent": [
-    "프로젝트 폴더 구조를 고정하고, 파일 이동 시 Blender 내부의 \"File > External Data > Find Missing Files\" 로 경로를 업데이트합니다.",
-    "작업 시작 전에 File > External Data > Pack All into .blend 로 텍스처를 패킹합니다."
+    "프로젝트를 시작할 때 외부 데이터(텍스처 등)를 미리 .blend 파일에 패킹합니다.",
+    "작업 중 폴더 구조를 변경하지 않고, 파일을 이동할 때는 반드시 동일한 상대 위치를 유지합니다."
   ],
   "keywords": [
     "Blender 텍스처 핑크",
@@ -47,5 +47,21 @@
       "author": "Sorceress Gamedev"
     }
   ],
-  "visuals_at": "2026-11-02T14:27:08+00:00"
+  "visuals_at": "2026-11-02T14:27:08+00:00",
+  "improved_at": "2026-12-12T15:42:53+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "텍스처 노드 연결 끊김 — Color 소켓이 비어 있거나 잘못 연결된 경우 → Shader Editor에서 Image Texture의 Color 출력을 Principled BSDF의 Base Color에 다시 연결합니다.",
+    "지원하지 않는 이미지 포맷 — Blender가 인식하지 못하는 포맷인 경우 → 이미지를 PNG 또는 JPG 형식으로 변환하여 다시 불러옵니다."
+  ],
+  "faq": [
+    {
+      "q": "분홍색 텍스처를 일괄적으로 해결할 수 있나요?",
+      "a": "네, File > External Data > Find Missing Files 기능을 사용하면 프로젝트 내에서 누락된 모든 이미지 경로를 한 번에 찾아 연결할 수 있습니다."
+    },
+    {
+      "q": "다른 컴퓨터로 프로젝트를 옮기니 텍스처가 깨집니다.",
+      "a": "이미지 파일이 함께 이동하지 않았거나 경로가 달라졌기 때문입니다. 작업 전 File > External Data > Pack All into .blend 로 파일을 패킹하면 다른 PC에서도 텍스처가 유지됩니다."
+    }
+  ]
 }

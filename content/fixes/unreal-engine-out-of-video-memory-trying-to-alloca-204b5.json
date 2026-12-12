@@ -4,25 +4,25 @@
   "tool": "Unreal Engine",
   "error": "Out of video memory trying to allocate a rendering resource",
   "title": "Out of video memory — GPU 메모리 부족",
-  "summary": "Unreal Engine에서 렌더링 리소스를 할당할 VRAM이 부족할 때 발생하는 에러입니다. 주로 고해상도 에셋이나 복잡한 씬에서 그래픽카드 한계를 초과하여 발생합니다.",
+  "summary": "Unreal Engine에서 렌더링 리소스를 할당할 VRAM이 부족할 때 발생합니다. 고해상도 텍스처나 복잡한 씬이 그래픽카드 한계를 초과하여 나타나며, 프로젝트 설정에서 텍스처 풀 크기를 낮추거나 에디터를 재시작하여 해결합니다.",
   "causes": [
-    "GPU의 VRAM 용량이 현재 씬의 텍스처, 지오메트리, 렌더 타겟 요구량을 초과함",
-    "Nanite, Lumen 또는 가상 텍스처(Virtual Texture) 캐시 설정이 너무 높음",
-    "백그라운드에서 실행 중인 다른 3D 프로그램이나 브라우저가 VRAM을 점유함"
+    "GPU의 VRAM 용량이 현재 씬의 텍스처, 지오메트리, 렌더 타겟 요구량을 초과함 — Viewport 통계나 작업 관리자에서 GPU 메모리 점유율을 확인합니다.",
+    "Nanite, Lumen 또는 가상 텍스처(Virtual Texture) 캐시 설정이 너무 높음 — Project Settings에서 관련 캐시 메모리 할당량을 확인합니다.",
+    "백그라운드에서 실행 중인 다른 3D DCC 프로그램이나 브라우저가 VRAM을 점유함 — 운영체제 작업 관리자의 성능 탭에서 GPU 사용량을 살펴봅니다."
   ],
   "steps": [
-    "Unreal Engine 에디터를 재시작하여 VRAM 메모리를 초기화합니다.",
-    "Project Settings에서 Virtual Texture Pool Size 값을 낮춥니다.",
-    "Mesh 및 Texture 에셋의 해상도를 낮추거나 압축 포맷을 최적화합니다.",
-    "Lumen 대신 Screen Space Reflections를 사용하는 등 라이팅 및 렌더링 퀄리티 설정을 낮춥니다.",
-    "DirectX 12 대신 DirectX 11로 프로젝트를 전환하여 VRAM 관리 방식을 변경합니다."
+    "Unreal Engine 에디터를 완전히 종료한 뒤 다시 실행하여 VRAM 메모리를 초기화합니다.",
+    "Edit → Project Settings → Engine → Rendering 메뉴로 이동합니다.",
+    "Virtual Textures 항목에서 Virtual Texture Pool Size 값을 현재 그래픽카드 VRAM 용량에 맞게 낮춥니다.",
+    "Main Toolbar → Settings → Scalability에서 렌더링 품질 Preset을 낮춰 VRAM 부하를 줄입니다.",
+    "Edit → Project Settings → Platforms → Windows 메뉴에서 Default RHI를 DirectX 11로 변경하여 VRAM 관리 방식을 전환합니다 (버전 및 프로젝트 환경에 따라 다를 수 있음)."
   ],
   "check": [
-    "에디터 하단 뷰포트 통계에서 GPU 메모리 사용량이 VRAM 총용량 아래로 떨어졌는지 확인합니다.",
-    "문제가 되던 씬이나 맵을 다시 로드했을 때 에러 없이 정상 실행되는지 확인합니다."
+    "에디터 하단 Viewport 통계에서 GPU 메모리 사용량이 VRAM 총용량 아래로 떨어졌는지 확인합니다.",
+    "문제가 되던 씬이나 맵을 다시 로드했을 때 에러 대화 상자 없이 정상 실행되는지 확인합니다."
   ],
   "prevent": [
-    "텍스처 Import 시 최대 해상도(Maximum Texture Size)를 프로젝트 사양에 맞게 제한합니다.",
+    "텍스처 Import 시 Maximum Texture Size를 프로젝트 사양에 맞게 제한합니다.",
     "LOD(Level of Detail)를 적극적으로 활용하여 씬의 폴리곤 및 텍스처 부하를 분산합니다."
   ],
   "keywords": [
@@ -53,5 +53,21 @@
     "score": 9,
     "defects": [],
     "fix_hint": "Unreal Engine의 VRAM 부족 에러 해결 가이드와 같이 메뉴 경로와 조치 방법을 명확하게 유지하세요."
-  }
+  },
+  "improved_at": "2026-12-12T15:42:50+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Device Lost 에러 발생 시 → GPU Driver를 최신 버전으로 업데이트하거나 TDR(Time-Out Detection and Recovery) 값을 조정합니다.",
+    "쉐이더 Compile 중 멈춤 현상 발생 시 → CPU 오버클록을 해제하고 Shader Working Directory를 정리합니다."
+  ],
+  "faq": [
+    {
+      "q": "그래픽카드 VRAM 용량이 부족한데 하드웨어를 바꿔야 하나요?",
+      "a": "반드시 교체해야 하는 것은 아닙니다. Virtual Texture Pool Size를 낮추고 불필요한 백그라운드 프로그램을 닫으면 상당한 VRAM을 확보할 수 있습니다."
+    },
+    {
+      "q": "DirectX 11로 바꾸면 어떤 점이 달라지나요?",
+      "a": "일부 차세대 렌더링 기능이 제한될 수 있지만, VRAM 할당 및 관리 방식이 달라져 메모리 부족 에러를 임시로 우회하는 데 도움이 됩니다."
+    }
+  ]
 }

@@ -4,26 +4,27 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The referenced file does not contain the node",
   "title": "# Error: file: line X: The referenced file does not contain the node 해결 방법",
-  "summary": "Maya에서 외부 파일을 Reference로 불러올 때, 스크립트나 상위 파일이 특정 노드 이름을 찾지 못해 발생하는 오류입니다.",
+  "summary": "Maya에서 Reference 파일을 불러올 때 상위 파일이나 Script가 지정된 노드 이름을 찾지 못해 발생하는 오류입니다. Reference Editor에서 깨진 에디트를 제거하거나 원본 파일의 노드 이름을 맞추어 해결합니다.",
   "causes": [
-    "참조하려는 원본 파일(.mb, .ma)에서 대상 노드가 삭제되었거나 이름(Name)이 변경된 경우",
-    "네임스페이스(Namespace) 구조가 변경되어 기존 스크립트나 상위 파일이 경로를 찾지 못하는 경우",
-    "오래된 레퍼런스 에디트(Reference Edits)가 존재하여 존재하지 않는 노드를 강제로 호출하는 경우"
+    "참조 원본 파일(.mb, .ma)에서 대상 노드가 삭제되었거나 이름이 변경된 경우 — Outliner에서 해당 노드 존재 여부 확인",
+    "네임스페이스 구조가 달라져 상위 파일이나 Script가 경로를 찾지 못하는 경우 — Script Editor와 Reference Editor의 네임스페이스 표기 대조",
+    "오래된 Reference Edits가 남아 존재하지 않는 노드를 계속 호출하는 경우 — Reference Editor의 List Edits 창에서 빨간색으로 표시되는 끊긴 에디트 확인"
   ],
   "steps": [
-    "Maya 상단 메뉴에서 File > Reference Editor를 실행합니다.",
-    "오류를 발생시키는 Reference 파일을 찾아 선택합니다.",
-    "Reference Editor 메뉴에서 List Edits를 열어 깨진 경로(Broken Edits)를 확인합니다.",
-    "문제가 되는 에디트를 선택하고 Remove Edits를 실행해 초기화합니다.",
-    "원본 파일(.mb, .ma)을 열어 해당 노드가 실제로 존재하는지 확인하고 이름을 맞춘 뒤 다시 저장합니다."
+    "Maya 상단 메뉴에서 File > Reference Editor를 엽니다.",
+    "목록에서 오류를 일으키는 Reference 파일을 선택합니다.",
+    "Reference Editor 창의 메뉴에서 File > List Edits를 선택하여 수정 내역 창을 엽니다.",
+    "목록에서 문제가 되는 깨진 에디트(Broken Edits) 항목을 선택합니다.",
+    "해당 에디트를 Mouse 우클릭하거나 메뉴에서 Remove Edits를 실행하여 초기화합니다.",
+    "원본 파일(.mb, .ma)을 열어 대상 노드가 존재하는지 확인하고 필요하면 이름을 원래대로 수정합니다."
   ],
   "check": [
-    "Script Editor에 더 이상 해당 오류 메시지가 출력되지 않고 레퍼런스가 정상적으로 로드되는지 확인합니다.",
-    "Reference Editor에서 해당 파일의 상태가 'Loaded'로 표시되는지 확인합니다."
+    "Script Editor에 더 이상 해당 오류 메시지가 출력되지 않는지 확인합니다.",
+    "Reference Editor에서 해당 파일의 상태가 오류 없이 'Loaded'로 표시되는지 확인합니다."
   ],
   "prevent": [
-    "레퍼런스 파일의 노드 이름을 임의로 변경하지 않고, 변경이 필요할 때는 상위 파일에서 Reference Edits를 활용합니다.",
-    "파일 구조 변경 시 스크립트나 파이프라인 팀과 사전에 공유합니다."
+    "Reference 파일의 원본 노드 이름을 임의로 바꾸지 않고, 변경이 필요할 때는 상위 파일에서 조율합니다.",
+    "작업 중 파일 구조나 네임스페이스 규칙을 바꿀 때는 파이프라인 팀과 사전에 공유합니다."
   ],
   "keywords": [
     "Maya 레퍼런스 오류",
@@ -47,5 +48,21 @@
       "author": "Naresh C : Animation Mentor"
     }
   ],
-  "visuals_at": "2026-11-21T08:16:14+00:00"
+  "visuals_at": "2026-11-21T08:16:14+00:00",
+  "improved_at": "2026-12-12T15:42:47+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "참조 파일 경로가 바뀐 경우 — Reference Editor에서 파일 경로 우클릭 후 File > Reload 또는 상단 File > Project Settings 경로 재설정",
+    "참조 파일 형식이 맞지 않거나 손상된 경우 — File > Open으로 원본 파일을 직접 열어 손상 여부 확인 후 백업 파일로 복구"
+  ],
+  "faq": [
+    {
+      "q": "Reference Edits를 전부 지우면 상위 파일에서 작업한 애니메이션이나 수정 사항도 사라지나요?",
+      "a": "네, Remove Edits를 실행하면 해당 참조 파일에 대해 상위 파일에서 가졌던 모든 수정 내역이 초기화되므로 필요한 에디트만 골라서 제거해야 합니다."
+    },
+    {
+      "q": "오류 메시지에 나오는 line X는 어떤 것을 의미하나요?",
+      "a": "오류를 발생시킨 MEL이나 Python Script 파일 또는 참조 파일 내부의 특정 줄 번호를 뜻하며, Script Editor에서 어떤 명령이 실패했는지 추적할 때 단서가 됩니다."
+    }
+  ]
 }
