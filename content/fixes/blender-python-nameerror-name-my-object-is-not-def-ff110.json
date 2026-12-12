@@ -4,29 +4,26 @@
   "tool": "Blender",
   "error": "Python: NameError: name 'my_object' is not defined",
   "title": "Python: NameError: name 'my_object' is not defined – Blender에서 변수 미정의 오류 해결",
-  "summary": "Python Script에서 'my_object' 변수가 정의되지 않아 NameError가 발생합니다. 이는 변수를 선언하거나 올바른 객체를 참조하지 않았을 때 나타납니다.",
+  "summary": "Blender Python Script 실행 중 변수나 객체 이름이 정의되지 않아 NameError가 발생하는 현상입니다. Script 상단에 변수 선언을 추가하거나 올바른 객체 참조 방식을 사용해 해결합니다.",
   "causes": [
-    "변수를 사용하기 전에 선언하지 않음",
-    "변수 이름에 오타가 있음",
-    "Script가 실행되는 컨텍스트에 해당 객체가 존재하지 않음",
-    "전역/지역 스코프 혼동으로 변수 접근이 불가능함"
+    "변수 미선언 — 코드를 실행하기 전에 해당 변수나 객체를 대입한 적이 없는 경우 발생하며, Script 상단에 정의 코드가 있는지 확인합니다.",
+    "이름 오타 — 변수나 객체 이름의 철자나 대소문자가 잘못 입력되었는지 소스 코드와 Outliner 패널을 대조해 확인합니다.",
+    "잘못된 컨텍스트 — 3D Viewport에서 선택된 객체가 없는 상태에서 활성 객체를 참조할 때 발생하며, 객체가 선택되어 있는지 확인합니다."
   ],
   "steps": [
-    "Text Editor에서 오류가 발생한 라인을 확인합니다",
-    "변수를 선언합니다 – 예: my_object = bpy.data.objects['ObjectName'] 또는 my_object = bpy.context.active_object",
-    "변수 이름이 정확히 일치하는지 확인하고, 대소문자를 맞춥니다",
-    "함수 내부에서 사용한다면 매개변수로 전달하거나 global my_object 선언을 추가합니다",
-    "필요 시 Script를 올바른 컨텍스트(예: 3D View → Scripting)에서 실행합니다",
-    "콘솔이나 Info 영역에서 다시 실행해 오류가 사라졌는지 확인합니다"
+    "Blender 상단 헤더에서 Scripting 워크스페이스 탭으로 이동합니다.",
+    "Text Editor 영역에서 NameError가 발생한 줄 번호를 확인합니다.",
+    "변수를 사용하기 전에 객체를 할당합니다 – 예: my_object = bpy.context.active_object 또는 bpy.data.objects['Cube']",
+    "존재하지 않을 수 있는 객체는 안전하게 가져오기 위해 my_object = bpy.data.objects.get('Cube') 구문을 사용합니다.",
+    "Scripting 워크스페이스 하단의 Python Console이나 Text Editor의 Run Script 버튼을 눌러 Script를 다시 실행합니다."
   ],
   "check": [
-    "콘솔에 NameError가 더 이상 표시되지 않음",
-    "print(my_object.name) 등으로 객체 이름이 정상 출력됨"
+    "Python Console에 NameError가 더 이상 표시되지 않음",
+    "print(my_object) 실행 시 메모리 주소나 객체 정보가 정상 출력됨"
   ],
   "prevent": [
-    "변수 선언을 코드 앞부분에 명확히 배치합니다",
-    "객체 이름을 직접 입력하기보다 bpy.data.objects.get('ObjectName') 로 존재 여부를 확인합니다",
-    "함수·클래스 설계 시 전역·지역 스코프를 일관되게 사용하고, 필요 시 주석으로 변수 흐름을 기록합니다"
+    "변수를 사용하기 전에 항상 상단에서 객체나 값을 먼저 선언합니다.",
+    "직접 이름을 적기보다 bpy.context.active_object나 bpy.data.objects.get()을 사용하여 예외를 방지합니다."
   ],
   "keywords": [
     "NameError my_object 정의되지 않음",
@@ -50,5 +47,21 @@
       "author": "Comfy Syntax"
     }
   ],
-  "visuals_at": "2026-11-07T02:49:53+00:00"
+  "visuals_at": "2026-11-07T02:49:53+00:00",
+  "improved_at": "2026-12-12T21:43:54+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "TypeError: 'NoneType' object is not subscriptable → 객체를 찾지 못해 변수에 None이 할당된 경우이므로 존재 여부를 먼저 검사합니다.",
+    "KeyError: 'bpy_prop_collection[쇠] key \"쇠\" not found' → 씬에 없는 객체 이름을 직접 지정했을 때 발생하므로 Outliner에서 정확한 이름을 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "active_object와 data.objects의 차이가 무엇인가요?",
+      "a": "bpy.context.active_object는 현재 3D Viewport에서 주황색으로 활성화된 단일 객체를 가져오고, bpy.data.objects['이름']은 씬 전체 데이터베이스에서 이름으로 직접 객체를 찾습니다."
+    },
+    {
+      "q": "스크립트를 실행할 때마다 NameError가 다시 발생합니다.",
+      "a": "이전 실행에서 변수가 초기화되었거나 다른 스코프에서 선언되었을 수 있습니다. Script 최상단에 필요한 객체 할당 코드를 포함해 주세요."
+    }
+  ]
 }
