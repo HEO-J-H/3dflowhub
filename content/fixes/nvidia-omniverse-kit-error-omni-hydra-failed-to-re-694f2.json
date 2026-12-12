@@ -1,0 +1,36 @@
+{
+  "id": "nvidia-omniverse-kit-error-omni-hydra-failed-to-re-694f2",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Kit: [Error] [omni.hydra] Failed to render frame because USD stage has missing light prims",
+  "title": "Kit: [Error] [omni.hydra] Failed to render frame because USD stage has missing l",
+  "summary": "NVIDIA Omniverse에서 렌더링을 수행할 때 USD 스테이지 내에 조명(Light) Primitive가 존재하지 않아 프레임을 렌더링하지 못할 때 발생하는 오류입니다. 스테이지에 유효한 광원이 하나도 없거나 조명 경로가 유실되었을 때 나타납니다.",
+  "causes": [
+    "새로운 USD 스테이지를 생성한 직후 Light를 추가하지 않은 상태로 렌더링을 시도한 경우",
+    "타 3D DCC(Maya, Blender 등)에서 USD를 내보낼 때 조명 데이터가 누락되었거나 포함되지 않은 경우",
+    "Stage 패널에서 실수로 Light Primitive를 삭제했거나 경로가 바뀐 경우"
+  ],
+  "steps": [
+    "메뉴 바에서 Create 메뉴를 엽니다.",
+    "Light 항목으로 이동해 Distant Light나 Dome Light 등 필요한 광원을 생성합니다.",
+    "Stage 패널에서 새로 생성된 Light Primitive가 루트 경로 아래에 올바르게 배치되었는지 확인합니다.",
+    "Property 패널에서 Intensity와 Exposure 값을 조절해 렌더 Viewport에 빛이 정상적으로 들어오는지 확인합니다."
+  ],
+  "check": [
+    "Viewport 상단 렌더러가 정상적으로 이미지를 그려내고 에러 로그가 더 이상 출력되지 않는지 확인합니다.",
+    "Stage 패널의 계층 구조에 최소 하나의 Light Primitive가 존재하는지 확인합니다."
+  ],
+  "prevent": [
+    "새로운 USD 씬을 구성할 때 기본 환경광이나 Directional Light를 먼저 배치하는 습관을 들입니다.",
+    "외부 파일에서 USD를 가져올 때 조명 데이터가 포함되었는지 옵션을 확인합니다."
+  ],
+  "keywords": [
+    "Omniverse 렌더 오류",
+    "omni.hydra missing light",
+    "USD 조명 없음",
+    "Kit 렌더링 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-12T01:21:09+00:00"
+}

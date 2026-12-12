@@ -1,0 +1,39 @@
+{
+  "id": "maya-error-file-line-x-the-target-blendshape-has-m-1f105",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The target blendShape has mismatched topology",
+  "title": "# Error: file: line X: The target blendShape has mismatched topology 해결하기",
+  "summary": "Maya에서 Blend Shape 타겟을 추가하거나 편집할 때 Base 메시와 타겟 메시의 정점 수나 구조가 일치하지 않아 발생하는 오류입니다. Topology가 다르면 디포머가 올바른 변형 연산을 수행하지 못합니다.",
+  "causes": [
+    "Base 메시와 타겟 메시의 Vertex(정점) 개수나 Face 구성이 다를 때",
+    "타겟 메시 제작 과정에서 실수로 정점을 추가하거나 삭제했을 때",
+    "대칭 복사나 미러링(Mirror) 작업 중 Topology 순서가 어긋났을 때"
+  ],
+  "steps": [
+    "오류가 발생하는 Base 메시와 타겟 메시를 선택합니다.",
+    "메뉴에서 Windows → General Editors → Component Editor 를 엽니다.",
+    "Mesh → Cleanup 메뉴를 열어 두 메시에 잘못된 지오메트리(N-gons, Zero length edges 등)가 있는지 확인합니다.",
+    "Topology가 일치하지 않는 타겟 메시는 삭제하고, Base 메시를 복제(Duplicate)하여 타겟을 다시 제작합니다.",
+    "Sculpt Geometry Tool 이나 Soft Modification 등을 사용하여 새 타겟의 형태를 잡습니다.",
+    "Window → Animation Editors → Shape Editor 에서 타겟을 다시 추가합니다."
+  ],
+  "check": [
+    "Shape Editor에서 타겟 슬라이더를 움직였을 때 에러 메시지 없이 정상적으로 형태가 변형되는지 확인합니다.",
+    "Script Editor에 빨간색 에러 문구가 더 이상 나타나지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "Blend Shape 타겟을 만들 때는 반드시 원본 Base 메시를 복제(Duplicate, Ctrl+Shift+D)하여 시작합니다.",
+    "타겟 제작 중에는 메시의 Vertex 번호나 면 구조를 변경하는 모델링 작업을 절대 하지 않습니다."
+  ],
+  "keywords": [
+    "Maya blendShape 오류",
+    "mismatched topology 에러",
+    "BlendShape Topology 불일치",
+    "Maya target topology error",
+    "Blend Shape 타겟 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-12T01:21:14+00:00"
+}
