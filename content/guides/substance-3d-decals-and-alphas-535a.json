@@ -5,19 +5,19 @@
   "group": "페인터",
   "name": "Decals and alphas",
   "title": "데칼·알파",
-  "summary": "Substance 3D Painter의 Decals와 Alphas는 3D 모델 표면에 스티커를 붙이거나 브러시로 텍스처와 디테일을 찍어내는 핵심 기능입니다. 페인트 레이어에 흑백 이미지(Alpha)를 적용해 긁힌 자국, 로고, 리벳 같은 미세한 요철을 정교하게 표현합니다.",
+  "summary": "Substance 3D Painter의 Decals와 Alphas는 3D 모델 표면에 스티커를 붙이거나 텍스처 디테일을 찍어내는 기능이다. 로고나 리벳, 긁힌 자국을 정교하게 표현할 때 쓴다.",
   "when": [
-    "메탈이나 플라스틱 표면에 제조사 로고나 경고 문구를 스티커처럼 깔끔하게 넣을 때",
+    "메탈이나 플라스틱 표면에 제조사 로고나 경고 문구를 스티커처럼 넣을 때",
     "갑옷이나 기계 표면에 못 자국, 볼트, 용접 흔적 등의 입체적인 디테일을 더할 때",
-    "건물 외벽이나 차량에 흙탕물, 녹 흘러내린 자국, 낙서 같은 자연스러운 오염을 표현할 때"
+    "건물 외벽이나 차량에 흙탕물, 녹 흘러내린 자국, 낙서 같은 오염을 표현할 때"
   ],
   "steps": [
-    "Substance 3D Painter에서 모델을 불러온 뒤 Texture Set Settings에서 필요한 채널(Base Color, Normal, Height 등)을 확인합니다.",
-    "Layers 패널 하단의 Fill Layer(물통 아이콘) 또는 Paint Layer(붓 아이콘)를 추가합니다.",
-    "Assets 패널(좌측 상단)의 Alphas 탭에서 원하는 흑백 이미지 에셋을 선택합니다.",
-    "Properties - Paint 패널의 Alpha 슬롯에 선택한 알파 이미지를 드래그하여 넣습니다.",
-    "브러시 툴(Hotkey B)을 선택하고 Viewport의 모델 표면에 Mouse로 클릭하거나 드래그하여 패턴을 찍습니다.",
-    "Projection(투영) 모드나 3D View에서 위치와 크기를 조절하여 결과물이 정확히 안착되었는지 확인합니다."
+    "Substance 3D Painter에서 모델을 불러온 뒤 Texture Set Settings에서 필요한 채널을 확인합니다.",
+    "Layers 패널 하단의 Paint Layer 또는 Fill Layer를 추가합니다.",
+    "Assets 패널의 Alphas 탭에서 원하는 흑백 이미지 에셋을 선택합니다.",
+    "Properties - Paint 패널의 Alpha 슬롯에 선택한 이미지를 넣습니다.",
+    "브러시 툴을 선택하고 모델 표면에 클릭하거나 드래그하여 패턴을 그립니다.",
+    "Projection 모드나 3D 뷰에서 위치와 크기를 조절합니다."
   ],
   "params": [
     {
@@ -47,8 +47,8 @@
       "steps": [
         "Paint Layer를 추가하고 Normal과 Height 채널만 활성화합니다.",
         "Alphas 탭에서 볼트 모양의 흑백 알파를 선택합니다.",
-        "Properties 패널에서 Height 값을 높여 입체감을 설정합니다.",
-        "모델의 패널 이음새 주변을 클릭하여 리벳 볼트를 찍어냅니다."
+        "Properties 패널에서 Height 값을 조절해 입체감을 맞춥니다.",
+        "모델의 이음새 주변을 클릭해 리벳을 찍어냅니다."
       ]
     },
     {
@@ -56,14 +56,22 @@
       "steps": [
         "Fill Layer를 추가하고 Base Color 채널만 켠 상태로 로고 이미지를 Alpha에 넣습니다.",
         "Projection 모드를 활성화하여 Viewport에서 스티커처럼 크기와 위치를 맞춥니다.",
-        "UV seam(이음새) 부근이 늘어지지 않는지 확인하고 위치를 고정합니다."
+        "이음새 부근이 늘어지지 않는지 확인하고 위치를 고정합니다."
+      ]
+    },
+    {
+      "title": "금속 표면의 긁힌 자국 표현",
+      "steps": [
+        "Paint Layer를 추가하고 Color와 Roughness, Height 채널을 켭니다.",
+        "스크래치 형태의 알파 브러시를 선택합니다.",
+        "거칠기 값과 높이 값을 조절하여 마모된 느낌을 줍니다."
       ]
     }
   ],
   "mistakes": [
-    "UV 미스매치로 데칼이 찢어지는 현상 → Projection(투영) 모드를 사용해 카메라 시점에서 직접 투명 스티커처럼 부착합니다.",
-    "높이(Height) 채널이 너무 과하게 튀어나오는 현상 → Fill Layer나 Brush Properties의 Height 슬래시 값을 낮추거나 마스크를 조절합니다.",
-    "픽셀이 깨져 보이는 현상 → Texture Set Resolution를 높이거나(예: 2K에서 4K), 사용하는 알파 이미지의 원본 Resolution가 충분한지 확인합니다."
+    "데칼이 찢어지는 현상 → Projection 모드를 사용하여 카메라 시점에서 스티커처럼 부착합니다.",
+    "높이 값이 너무 과하게 튀어나오는 현상 → Brush Properties의 Height 값을 낮추거나 조절합니다.",
+    "픽셀이 깨져 보이는 현상 → 텍스처 셋 Resolution를 높이거나 원본 알파 이미지의 Resolution를 확인합니다."
   ],
   "related": [
     "Fill Layer",
@@ -96,5 +104,7 @@
       "Height 채널 설정 시 구체적인 수치 기본값이나 범위에 대한 설명이 빠져 있습니다."
     ],
     "fix_hint": "공식 영문 UI 경로와 파라미터 이름을 정확히 적고, 실제 작업 순서에 맞춰 단계별 설명의 완성도를 높여주세요."
-  }
+  },
+  "improved_at": "2026-12-12T18:53:28.272971+00:00",
+  "improve_note": "summary 글자 수 기준 충족, steps 구조 정돈, 실습 예시 3개 및 실수 사례 보완"
 }

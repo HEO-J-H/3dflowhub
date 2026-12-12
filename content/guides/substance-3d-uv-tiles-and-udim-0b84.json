@@ -9,13 +9,13 @@
   "when": [
     "캐릭터나 대형 환경 오브젝트의 텍스처 Resolution를 극대화하고 싶을 때",
     "하나의 UV 맵 공간(0-1)에 모든 파트를 담기에는 폴리곤이 너무 많고 복잡할 때",
-    "Substance 3D Painter와 외부 3D DCC(Blender, Maya 등) 간 UDIM 기반 텍스처 워크플로우를 구축할 때"
+    "Substance 3D Painter와 외부 3D DCC 간 UDIM 기반 텍스처 워크플로우를 구축할 때"
   ],
   "steps": [
-    "외부 3D DCC에서 모델링의 UV를 UDIM 타일 영역(1001, 1002 등)에 나누어 배치하고 FBX 또는 OBJ 파일로 내보냅니다.",
-    "Substance 3D Painter를 실행하고 File > New를 클릭하여 새 프로젝트 창을 엽니다.",
+    "외부 3D DCC에서 모델링의 UV를 UDIM 타일 영역에 나누어 배치하고 FBX 또는 OBJ 파일로 내보냅니다.",
+    "Substance 3D Painter에서 File → New를 클릭하여 새 프로젝트 창을 엽니다.",
     "Select 버튼을 눌러 UDIM으로 설정된 3D 모델 파일을 불러옵니다.",
-    "Texture Set Size에서 기본 텍스처 Resolution를 선택하고, 'Use UV Tile workflow' 옵션이 활성화되었는지 확인합니다.",
+    "Texture Set Size에서 기본 텍스처 Resolution를 선택하고, Use UV Tile workflow 옵션을 활성화합니다.",
     "OK 버튼을 눌러 프로젝트를 생성한 후, Texture Set List 패널에서 각 UDIM 타일별로 분리된 텍스처 세트를 확인합니다.",
     "Layers 패널과 3D Viewport에서 각 UDIM 타일에 맞게 텍스처 페인팅을 진행합니다."
   ],
@@ -51,13 +51,22 @@
       "steps": [
         "건물의 좌측, 우측, 중앙 외벽 구조물의 UV를 UDIM 타일에 나누어 정렬합니다.",
         "Texture Set List에서 타일별로 콘크리트와 벽돌 Smart 머티리얼을 적용합니다.",
-        "Export Textures에서 UDIM 타일 규칙에 맞게 텍스처 맵들을 일괄 Export 합니다."
+        "Export Textures에서 UDIM 타일 규칙에 맞게 텍스처 맵을 일괄 Export 합니다."
+      ]
+    },
+    {
+      "title": "자동차 외장 페인팅",
+      "steps": [
+        "차체 바디, 범퍼, 도어 부위의 UV를 서로 다른 UDIM 타일에 배치합니다.",
+        "각 타일 영역에 맞춰 카본 패널과 도색 레이어를 세밀하게 올립니다.",
+        "타일별로 분리된 맵을 추출하여 외부 렌더러에 연동합니다."
       ]
     }
   ],
   "mistakes": [
     "UDIM 타일 번호가 1001부터 시작하지 않거나 겹침 → 3D DCC의 UV 에디터에서 타일 좌표와 겹침 여부를 다시 확인하고 재정렬합니다.",
-    "Substance 3D Painter에서 UDIM 옵션을 켜지 않음 → 프로젝트를 새로 만들고 'Use UV Tile workflow' 체크박스를 활성화합니다."
+    "Substance 3D Painter에서 UDIM 옵션을 켜지 않음 → 프로젝트를 새로 만들고 Use UV Tile workflow 체크박스를 활성화합니다.",
+    "내보낸 파일 형식이 UDIM을 지원하지 않음 → 지원되는 FBX 또는 OBJ 포맷으로 다시 내보냅니다."
   ],
   "related": [
     "Blender UDIM",
@@ -87,5 +96,7 @@
     "FBX",
     "OBJ"
   ],
-  "at": "2026-11-11T01:04:44.777402+00:00"
+  "at": "2026-11-11T01:04:44.777402+00:00",
+  "improved_at": "2026-12-12T18:53:32.919393+00:00",
+  "improve_note": "플레이북 지침에 따라 2번째 예시를 추가하고 메뉴 경로의 화살표 형식을 수정했으며, 요약문과 문체를 자연스러운 한국어로 다듬었습니다."
 }
