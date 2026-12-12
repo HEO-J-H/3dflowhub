@@ -1,0 +1,87 @@
+{
+  "id": "procedural-road-marking-generator",
+  "title": "프로시저럴 도로 노면 표시 및 차선 생성기",
+  "task": "Procedural generation of road markings, crosswalks, and lane lines along curved spline networks.",
+  "summary": "곡선을 따라 흐르는 스플라인 네트워크 위에 차선, 횡단보도, 도로 노면 표지를 프로시저럴로 생성하는 작업입니다. 각 3D DCC와 엔진은 스플라인 투영 방식, 텍스처 오프셋 제어, 노드 네트워크 구조의 차이로 인해 표지 배치 워크플로우가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Geometry Nodes",
+      "how": "Curve to Mesh 및 Resample Curve 노드로 노면 영역을 잡고, Sample Curve와 Instance on Points 노드를 조합해 차선 점선과 횡단보도를 곡선 축에 맞춰 배치합니다.",
+      "strength": "지오메트리 노드로 차선 간격과 폭을 실시간 동적 제어할 수 있습니다.",
+      "limit": "복잡한 곡률 구간에서 텍스처 스트레칭을 막으려면 추가적인 UV 매핑 노드 세팅이 필요합니다.",
+      "case": "도시 블록 내 곡선 교차로에 횡단보도와 점선 차선을 실시간으로 배치할 때",
+      "tool_name": "Blender"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Modify 패널 → Modifier List → Path Deform 또는 ShapeMerge",
+      "how": "스플라인 경로를 따라 노면 표지 메시를 배치하거나, ShapeMerge로 도로 표면에 차선 형태를 투영하여 마스크 맵을 생성합니다.",
+      "strength": "기존 3ds Max 스플라인 워크플로우와 연동하여 익숙한 방식으로 램프 차선을 배치합니다.",
+      "limit": "스플라인 곡률이 급격할 때 표지 형태가 일그러질 수 있어 수동 보정이 필요합니다.",
+      "case": "고속도로 합류부 곡선 구간에 유도선과 화살표 노면 표지를 배치할 때",
+      "tool_name": "3ds Max"
+    },
+    {
+      "tool": "Maya",
+      "where": "Create → Curve Tool 및 Mash 네트워크",
+      "how": "MASH 분배 노드를 곡선(Curve)에 스냅하고, Distribute 노드의 Offset과 Rotation 매개변수를 조절해 횡단보도 줄무늬와 차선 간격을 정렬합니다.",
+      "strength": "MASH의 정밀한 분포 노드를 활용해 다양한 간격의 노면 표지를 쉽게 나열합니다.",
+      "limit": "도로 메시의 폭 변화에 맞춰 노면 표지 크기가 자동으로 스케일링되도록 별도 설정해야 합니다.",
+      "case": "도심지 회전교차로 주위에 방사형 차선과 양보 표지판 마킹을 배치할 때",
+      "tool_name": "Maya"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Resample 및 Copy to Points 노드",
+      "how": "Resample 노드로 스플라인 간격을 고정하고, Ray 노드로 도로 지형 표면에 노면 표지 메시를 정확히 투영한 뒤 각도별로 정렬합니다.",
+      "strength": "대규모 도로망 어디에나 지형 굴곡과 완벽히 밀착되는 노면 표지를 자동 생성합니다.",
+      "limit": "노드 네트워크 구조가 복잡해 초기 세팅과 파라미터 최적화에 학습이 필요합니다.",
+      "case": "광활한 오픈월드 지형을 가로지르는 복잡한 차선과 횡단보도 네트워크를 짤 때",
+      "tool_name": "Houdini"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Spline Mesh Component 또는 PCG 프레임워크",
+      "how": "Landscape Splines에 차선 머티리얼을 적용하거나 PCG(Procedural Content Generation) 그래프로 곡선 경로를 따라 노면 마킹 메시를 인스턴싱합니다.",
+      "strength": "실시간 엔진 환경에서 도로 지형 변화에 반응하는 노면 표지를 즉시 확인할 수 있습니다.",
+      "limit": "머티리얼 투영 방식일 경우 곡선 코너부에서 텍스트나 표지가 깨지지 않도록 UV 타일링 조절이 필요합니다.",
+      "case": "게임 레벨 내 주행 도로에 실시간으로 차선과 정지요선을 배치할 때",
+      "tool_name": "Unreal Engine"
+    }
+  ],
+  "pick": [
+    {
+      "case": "대규모 오픈월드 도로망에 지형 굴곡을 반영한 차선과 횡단보도를 자동으로 뿌릴 때",
+      "tool": "Houdini",
+      "why": "Resample과 Ray 노드를 사용해 어떤 복잡한 지형 위에서도 표지 메시를 정확하게 밀착시킬 수 있기 때문입니다."
+    },
+    {
+      "case": "에디터 내에서 실시간으로 스플라인을 수정하며 차선 간격과 횡단보도 개수를 바꿀 때",
+      "tool": "Blender",
+      "why": "Geometry Nodes의 파라미터 조절을 통해 곡선 길이에 맞춰 차선이 실시간으로 늘어나고 정렬되기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 빌드 전 런타임 성능을 고려해 스플라인 메시 기반으로 가볍게 처리할 때",
+      "tool": "Unreal Engine",
+      "why": "Landscape Splines 기능으로 지형 데이터와 노면 마킹을 하나의 파이프라인에서 효율적으로 처리할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 스플라인 데이터를 내보낼 때는 축 방향(Z-up, Y-up) 변환 오류를 막기 위해 FBX 또는 Alembic 포맷을 사용합니다.",
+    "노면 표지 메시와 도로 메시를 별도 오브젝트로 분리하여 내보내야 엔진에서 Z-Fighting(면 겹침) 현상을 방지할 수 있습니다.",
+    "스케일 값은 반드시 Apply Scale을 거친 뒤 내보내야 엔진이나 다른 툴에서 표지가 비정상적으로 커지는 것을 막습니다.",
+    "머티리얼 ID나 오브젝트 이름을 영문 표준 네이밍으로 통일해야 후속 텍스처링 작업이 매끄럽습니다."
+  ],
+  "apply": [
+    "Houdini나 Blender로 생성한 노면 표지 데이터셋을 Unreal Engine의 PCG 시스템과 연동해 도시 전체의 도로 마킹을 자동화합니다.",
+    "차선 점선 메시에 거리별 LOD를 적용하여 대규모 도로망 렌더링 시 드로우 콜과 폴리곤 부하를 줄입니다.",
+    "노면 표지 셰이더에 파손 및 타이어 자국 마스크를 프로시저럴로 섞어 웨어하우스나 아스팔트의 사실감을 높입니다."
+  ],
+  "pitfalls": [
+    "표지가 도로 표면보다 아래에 묻혀 보이지 않아요 → Z-offset 값을 미세하게 높이거나 Ray 노드의 투영 오프셋을 조정합니다.",
+    "곡선 코너에서 차선 점선이 늘어나거나 찌그러져요 → 스플라인의 Resample 간격을 좁히거나 Mesh Distribution 방식을 균등 간격으로 바꿉니다.",
+    "엔진으로 가져온 뒤 차선 머티리얼이 투명해지거나 깨져요 → 셰이더의 블렌드 모드와 깊이 정렬(Depth Bias) 설정을 확인합니다."
+  ],
+  "at": "2026-12-12T15:05:25+00:00"
+}

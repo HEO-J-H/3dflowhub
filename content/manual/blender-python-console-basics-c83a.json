@@ -1,0 +1,80 @@
+{
+  "id": "blender-python-console-basics-c83a",
+  "guide_id": "blender-python-console-basics-c83a",
+  "tool": "Blender",
+  "name": "Python Console basics",
+  "title": "Python 콘솔 — 첫 Script",
+  "overview": "Blender Python Console은 내부 씬 데이터와 연산 과정을 실시간으로 조작하는 인터프리터 환경입니다. Python 문법을 사용해 오브젝트의 속성을 직접 변경하고, 반복 작업을 자동화하는 Script를 테스트합니다.",
+  "access": "Blender 상단 에디터 타입 전환 아이콘을 클릭하거나 Shift+F4 Hotkey를 눌러 Python Console로 전환합니다. 또는 메인 메뉴에서 General 레이아웃 Template을 선택해 기본 배치로 엽니다.",
+  "options": [
+    {
+      "name": "bpy",
+      "value": "",
+      "effect": "Blender 제어를 위한 최상위 Python 모듈을 불러옵니다.",
+      "tip": "콘솔 창을 열면 기본 로드되어 있으나, 외부 Script에서는 'import bpy'를 명시합니다."
+    },
+    {
+      "name": "bpy.context",
+      "value": "",
+      "effect": "현재 선택된 오브젝트, 모드, Viewport 상태 등 실시간 문맥 정보를 가져옵니다.",
+      "tip": "활성 오브젝트를 제어할 때 'bpy.context.active_object'를 사용합니다."
+    },
+    {
+      "name": "bpy.data",
+      "value": "",
+      "effect": "메시, 머티리얼, 씬 등 파일 내 모든 데이터 블록에 접근합니다.",
+      "tip": "씬에 존재하는 특정 이름을 가진 오브젝트를 찾을 때 'bpy.data.objects[\"Cube\"]' 형태로 접근합니다."
+    },
+    {
+      "name": "bpy.ops",
+      "value": "",
+      "effect": "사용자가 Viewport UI에서 수행하는 연산을 코드로 실행합니다.",
+      "tip": "오브젝트 추가나 편집 모드 전환 등 연산 중심 작업에 사용합니다."
+    },
+    {
+      "name": "Info Editor",
+      "value": "",
+      "effect": "콘솔 상단이나 별도 에디터에서 UI 조작에 대응하는 Python 코드를 기록합니다.",
+      "tip": "어떤 코드를 써야 할지 모를 때 Info Editor의 기록을 복사해 콘솔에 붙여넣습니다."
+    }
+  ],
+  "modes": [],
+  "recipes": [
+    {
+      "title": "반복문을 이용한 오브젝트 원형 배치",
+      "steps": [
+        "Python Console에서 math 모듈을 불러옵니다 (import math).",
+        "for 문을 작성해 지정된 개수만큼 큐브를 생성하고 회전값을 부여합니다.",
+        "수학 함수(sin, cos)를 사용해 원형 좌표계로 위치를 계산합니다.",
+        "Viewport에서 오브젝트들이 원형으로 정렬되었는지 확인합니다."
+      ]
+    },
+    {
+      "title": "선택된 모든 오브젝트의 이름 일괄 변경",
+      "steps": [
+        "변경할 오브젝트들을 Viewport에서 다중 선택합니다.",
+        "for obj in bpy.context.selected_objects: 코드를 입력합니다.",
+        "obj.name = 'NewName_' + obj.name 형태로 이름을 변경합니다.",
+        "Outliner 패널에서 이름이 규칙에 맞게 바뀌었는지 확인합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "콘솔 창에 방대한 텍스트 출력을 반복하면 Viewport 갱신이 느려질 수 있습니다.",
+    "복잡한 반복 연산은 한 번에 실행하기보다 외부 텍스트 에디터에서 Script로 작성해 실행합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Tab 키를 눌러도 자동완성 목록이 뜨지 않습니다.",
+      "fix": "모듈 이름이나 변수명이 올바르게 입력되었는지 확인하고, 명령어 접두사(예: bpy.data.)를 먼저 완성합니다."
+    },
+    {
+      "symptom": "AttributeError: 'NoneType' object has no attribute 오류가 발생합니다.",
+      "fix": "현재 선택된 활성 오브젝트가 없을 때 발생하므로, Viewport에서 오브젝트를 먼저 선택하고 실행합니다."
+    }
+  ],
+  "versions": "Blender 4.x 대 버전에서는 Python API의 일부 최적화와 내부 데이터 구조가 개선되었으나, 기본적인 Python Console 사용법과 bpy 모듈 구조는 동일합니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Python%20Console%20basics",
+  "grounded": false,
+  "at": "2026-12-12T15:05:11+00:00"
+}
