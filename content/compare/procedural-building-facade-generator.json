@@ -1,0 +1,82 @@
+{
+  "id": "procedural-building-facade-generator",
+  "title": "프로시저럴 건물 파사드 및 창문 생성기",
+  "task": "Procedural building facade and architectural window generator setup",
+  "summary": "건물 파사드와 창문 구조를 절차적으로 생성하고 모듈형 패널 배치를 제어하는 작업입니다. 각 DCC와 엔진은 스플라인 데이터 처리 방식과 노드 인스턴싱 아키텍처의 차이로 인해 창문 마스크 분할 및 프레임 디테일 생성 워크플로우가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Geometry Nodes",
+      "how": "Grid 노드와 Mesh Line 노드로 파사드 기본 면을 분할하고, Instance on Points 노드로 창문 프레임을 절차적으로 배치합니다.",
+      "strength": "무료 환경에서 지오메트리 노드를 통한 유연한 파사드 구조화가 가능합니다.",
+      "limit": "복잡한 곡면 파사드에서 UV 매핑 좌표가 흐트러질 수 있습니다.",
+      "bridge": "Blender Geometry Nodes의 창문 인스턴스를 실제 메시로 변환 후 FBX로 내보냅니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Create 패널 → AEC Extended → Windows 또는 Modify 패널 → Modifier List → RailClone",
+      "how": "AEC Extended의 기본 창문 오브젝트를 배치하거나, RailClone 플러그인을 사용하여 모듈형 파사드 패널을 스플라인 경로를 따라 절차적으로 배열합니다.",
+      "strength": "건축 시각화 표준에 맞춘 파라메트릭 창문과 패널 조립이 빠릅니다.",
+      "limit": "복잡한 파사드 변위는 외부 플러그인 라이선스에 의존합니다.",
+      "bridge": "3ds Max AEC 창문은 인스턴스 해제 및 콜랩스 후 FBX로 내보냅니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Create → Polygon Primitives 또는 Bifrost Graph Editor",
+      "how": "Bifrost 노드 네트워크를 구성하여 파사드 그리드를 나누고 건축 패널과 창문 인스턴스를 절차적으로 분산시킵니다.",
+      "strength": "정밀한 폴리곤 제어와 씬 구조화 능력이 우수합니다.",
+      "limit": "기본 제공되는 절차적 건축 파사드 템플릿이 부족합니다.",
+      "bridge": "Maya Bifrost 결과물은 캐시 처리 후 USD 형식으로 넘깁니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Grid, Copy to Points 노드",
+      "how": "Grid 노드로 건물 매스를 잡고, Scatter와 Resample 노드로 창문이 배치될 포인트를 생성한 뒤 Copy to Points로 창문 모듈을 복제합니다.",
+      "strength": "세계 최고 수준의 절차적 노드 제어력과 대규모 파사드 변형 능력을 가집니다.",
+      "limit": "학습 곡선이 매우 가파릅니다.",
+      "bridge": "Houdini 파사드는 USD 아키텍처를 통해 엔진으로 온전하게 전달됩니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → PCG (Procedural Content Generation) 그래프",
+      "how": "PCG 프레임워크를 활용하여 대형 건물 메시 표면 위에 창문과 외장재 패널을 실시간으로 분산 배치합니다.",
+      "strength": "실시간 렌더링 환경에서 대규모 도시 파사드를 가볍게 구축할 수 있습니다.",
+      "limit": "정밀한 CAD 수준의 창문 프레임 베벨 편집은 DCC 선행 작업이 필요합니다.",
+      "bridge": "Unreal Engine에서는 PCG 볼륨 설정을 저장하여 런타임 최적화를 유지합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "대규모 도시 배경의 반복적인 건물 파사드 신속 제작",
+      "tool": "Houdini",
+      "why": "파라미터 변경 하나로 수백 동의 건물 창문 배열과 높낮이를 한 번에 바꿀 수 있습니다."
+    },
+    {
+      "case": "건축 시각화에서 세부 창문 프레임과 개폐 구조 표현",
+      "tool": "3ds Max",
+      "why": "오랜 건축 CG 표준에 맞춰진 파라메트릭 창문 및 RailClone 조합이 가장 직관적입니다."
+    },
+    {
+      "case": "실시간 게임 엔진 내에서 무작위 외장재 패널 자동 생성",
+      "tool": "Unreal Engine",
+      "why": "PCG 시스템을 통해 레벨 에디터 안에서 표면 가이드에 맞춘 창문 배치를 실시간으로 제어할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 이동 시 미터(Meter) 단위계를 유지하여 창문 비율 왜곡을 방지합니다.",
+    "인스턴스 형태의 창문은 내보내기 전 실오브젝트로 변환(Convert to Mesh)해야 깨지지 않습니다.",
+    "축 방향은 Z-up 표준을 확인하고 상호 호환성을 위해 FBX 또는 USD 형식을 사용합니다.",
+    "파사드 머티리얼 ID 번호는 DCC 간 이동 시 유지되도록 이름을 통일합니다."
+  ],
+  "apply": [
+    "절차적 파사드 노드에 노이즈 변위를 결합하여 오래된 건축물의 풍화된 벽면을 표현합니다.",
+    "창문 프레임과 유리 재질을 분리하여 엔진 내에서 셰이더 기반의 동적 야간 조명 반사를 적용합니다.",
+    "스플라인 경로를 연동하여 곡선형 상업 지구 건물의 외벽 패널을 자동으로 생성합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '인스턴스 포인트가 뒤집혀서 창문이 벽 안쪽을 향해 생성됩니다', 'fix': '노드 네트워크에서 노멀(Normal) 방향 정렬 옵션을 켜거나 방향 벡터를 다시 계산합니다.'}",
+    "{'mistake': 'FBX로 내보낸 뒤 창문 프레임의 스케일이 찌그러집니다', 'fix': '내보내기 전 각 DCC에서 오브젝트의 Transform(Scale) 값을 반드시 초기화(Apply Scale)합니다.'}",
+    "{'mistake': '지오메트리 노드 분할 후 UV 매핑 좌표가 겹칩니다', 'fix': '파사드 생성 단계에서 트림 시트(Trim Sheet) 기반의 프로젝션 UV 노드를 연결합니다.'}"
+  ],
+  "at": "2026-12-12T05:51:30+00:00"
+}

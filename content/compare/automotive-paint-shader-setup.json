@@ -1,0 +1,84 @@
+{
+  "id": "automotive-paint-shader-setup",
+  "title": "자동차 페인트 레이어 셰이더 및 플레이크 셋업",
+  "task": "Automotive car paint multi-layer shader with flake reflection setup",
+  "summary": "자동차 도색의 다층 코팅과 금속 플레이크 반사를 구현하는 셰이더 설정 방법을 주요 3D 툴별로 비교합니다. 베이스 코트와 클리어 코트, 플레이크 레이어의 구조와 노드 네트워크 방식의 차이를 다룹니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor → Principled BSDF 노드 또는 무광/유광 레이어 조합",
+      "how": "Principled BSDF의 Coat 및 Roughness 값으로 클리어 코트를 흉내 내고, Voronoi 텍스처를 Normal에 연결해 메탈 플레이크를 표현합니다.",
+      "strength": "노드 편집이 직관적이며 추가 플러그인 없이 기본 기능으로 구현 가능",
+      "limit": "전용 자동차 페인트 셰이더가 없어 복잡한 다중 레이어 설정 필요"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor → V-Ray 탭 → VRayCarPaintMtl2 또는 Autodesk Car Paint",
+      "how": "Material Editor에서 전용 셰이더를 불러와 Base Color, Flake Filter, Coat Amount 값을 직접 조절합니다.",
+      "strength": "실제 자동차 도색 레이어 구조를 그대로 재현하는 전용 셰이더 제공",
+      "limit": "렌더러(V-Ray, Arnold 등)에 따라 셰이더 호환성이 제한됨"
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade → Arnold 탭 → aiCarPaint",
+      "how": "Hypershade에서 aiCarPaint 노드를 생성하여 메시의 표면 머티리얼에 할당하고, Flake Scale과 Coatior 설정 값을 조정합니다.",
+      "strength": "Arnold 렌더러와 완벽하게 연동되어 물리적으로 정확한 반사 계산",
+      "limit": "노드 파라미터가 많아 세부 조정에 학습 필요"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Solaris / Karma Material Builder → Car Paint VOP",
+      "how": "Solaris 렌더 맥락에서 Material Builder를 열고 Car Paint VOP 노드를 생성하여 USD 기반 셰이딩 네트워크를 구축합니다.",
+      "strength": "Houdini의 절차적 워크플로와 연동되어 대량의 차량 베리에이션 제작에 유리",
+      "limit": "VOP 네트워크 구성이 복잡하고 초기 진입 장벽이 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Material Editor → Shading Model: Automotive / Clear Coat",
+      "how": "머티리얼 세부 정보에서 Shading Model을 Clear Coat로 설정하고, Clear Coat Roughness와 Base Color 노드를 연결합니다.",
+      "strength": "실시간 렌더링 환경에서 루멘과 나나이트를 활용한 극사실적 표현 가능",
+      "limit": "실시간 연산 특성상 정밀한 플레이크 노드 생성에 성능 최적화 필요"
+    },
+    {
+      "tool": "Cinema 4D",
+      "where": "Material Manager → Create → Redshift → Material → Car Paint",
+      "how": "Redshift Car Paint 노드를 생성하여 기본 색상, 플레이크 밀도, 클리어 코트 두께를 설정하고 오브젝트에 적용합니다.",
+      "strength": "모던 렌더러에서 제공하는 직관적인 프리셋과 빠른 렌더링 속도",
+      "limit": "기본 표준 렌더러보다 외부 서드파티 렌더러 의존도가 높음"
+    }
+  ],
+  "pick": [
+    {
+      "case": "실시간 게임 엔진 배경에 고품질 차량을 배치할 때",
+      "tool": "Unreal Engine",
+      "why": "Clear Coat 셰이딩 모델과 실시간 반사(Lumen)를 조합하여 가볍고 빠른 속도로 극사실적 도색 질감을 낼 수 있기 때문입니다."
+    },
+    {
+      "case": "건축 시각화에서 정밀한 V-Ray 렌더링 컷을 뽑을 때",
+      "tool": "3ds Max",
+      "why": "VRayCarPaintMtl2가 물리적 도색 레이어를 완벽하게 모사해 별도의 복잡한 노드 작업 없이 완성도 높은 결과물을 얻을 수 있기 때문입니다."
+    },
+    {
+      "case": "Houdini로 대규모 차량 군중 시뮬레이션을 구성할 때",
+      "tool": "Houdini",
+      "why": "Solaris와 USD 기반 머티리얼 네트워크를 통해 수백 대의 차량에 각각 다른 플레이크와 도색 컬러를 절차적으로 부여할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "다른 툴로 모델을 내보낼 때는 반드시 UV가 겹치지 않도록 펴고 Scale을 1로 Apply(Freeze)합니다.",
+    "FBX나 USD로 머티리얼 베이스 컬러와 노멀 맵 정보를 전달하되, 전용 셰이더의 수치 값은 툴마다 다르므로 텍스처 맵 위주로 공유합니다.",
+    "메탈 플레이크의 크기감을 유지하기 위해 익스포트 전 모델의 실제 물리적 단위(cm/m)가 일치하는지 확인합니다.",
+    "실시간 엔진(Unreal)으로 넘길 때는 클리어 코트와 노멀 맵이 압축 과정에서 깨지지 않도록 노멀 맵 압축 세팅을 점검합니다."
+  ],
+  "apply": [
+    "차체 전용 페인트 셰이더에 마스크 텍스처를 연결해 부분적으로 무광과 유광이 섞인 투톤 레이스카 디자인을 만듭니다.",
+    "플레이크 노드의 스케일을 극단적으로 키워 눈(Snow)이 쌓인 듯한 독특한 겨울철 차량 표면 질감으로 응용합니다.",
+    "오래된 차량 표현을 위해 클리어 코트 레이어 위에러스트와 스크래치 마스크를 오버레이하여 웨어(Wear) 효과를 더합니다."
+  ],
+  "pitfalls": [
+    "플레이크가 너무 자글자글하게 깨져 보일 때 → 플레이크 노드의 UV 스케일이나 주파수 값을 낮추거나 카메라 거리에 따른 밉맵 설정을 조정합니다.",
+    "클리어 코트 반사가 너무 단조로울 때 → 환경맵(HDRI)의 밝기와 콘트라스트를 높여 도색 표면에 맺히는 반사 라인을 선명하게 만듭니다.",
+    "노멀 맵 방향이 뒤집혀 플레이크가 파여 보일 때 → 그린(Green) 채널의 반전(Invert) 옵션을 켜거나 내려받은 맵의 표준 규격을 확인합니다."
+  ],
+  "at": "2026-12-12T05:51:36+00:00"
+}
