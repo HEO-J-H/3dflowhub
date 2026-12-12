@@ -1,0 +1,85 @@
+{
+  "id": "ai-3d-stable-fast-3d-2dab",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "AI 메시 생성",
+  "name": "Stable Fast 3D",
+  "title": "Stable Fast 3D — 이미지에서 몇 초 만에 3D 에셋 만들기",
+  "summary": "단 한 장의 2D 이미지에서 UV 언래핑과 조명 분리가 완료된 3D 메시를 빠르게 복원하는 Stability AI의 오픈소스 모델입니다.",
+  "when": [
+    "2D 컨셉 아트나 사진을 기반으로 빠르게 3D Prototype 에셋을 만들 때",
+    "게임 엔진에 바로 넣을 수 있는 텍스처와 재질 파라미터가 포함된 GLB 파일이 필요할 때",
+    "로컬 환경에서 Python 스크립트나 ComfyUI를 통해 이미지 투 3D 작업을 자동화할 때"
+  ],
+  "steps": [
+    "Terminal에서 저장소를 클론하고 Python 환경(Python >= 3.8, PyTorch, CUDA)을 설정합니다.",
+    "pip install -r requirements.txt 명령어로 필수 Package를 설치합니다.",
+    "Hugging Face에서 모델 접근 권한을 승인받고 huggingface-cli login으로 토큰을 인증합니다.",
+    "python run.py demo_files/examples/chair1.png --output-dir output/ 명령어를 실행해 3D 모델을 생성합니다.",
+    "출력된 output 폴더에서 GLB 파일 형식의 결과물을 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "--output-dir",
+      "desc": "생성된 3D 모델(GLB 파일)이 저장될 경로를 지정합니다."
+    },
+    {
+      "name": "--texture-resolution",
+      "desc": "출력되는 텍스처의 Resolution를 픽셀 단위로 설정합니다."
+    },
+    {
+      "name": "--remesh_option",
+      "desc": "메시 리메싱 방식을 선택합니다 (None, Triangle, Quad)."
+    },
+    {
+      "name": "SF3D_USE_CPU=1",
+      "desc": "GPU 이슈가 있을 때 환경 변수를 설정하여 CPU 백엔드로 강제 구동합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "단일 이미지로 의자 3D 에셋 생성하기",
+      "steps": [
+        "demo_files/examples/chair1.png 경로에 대상 의자 이미지를 준비합니다.",
+        "Terminal에서 python run.py demo_files/examples/chair1.png 명령어를 입력합니다.",
+        "생성된 GLB 파일을 확인합니다."
+      ]
+    },
+    {
+      "title": "리메시 옵션을 적용한 쿼드 Topology 추출",
+      "steps": [
+        "실행 명령어 뒤에 --remesh_option quad 인수를 추가합니다.",
+        "원하는 목표 Vertex 카운트 옵션을 함께 지정합니다.",
+        "출력된 메시의 Topology 구조를 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "PyTorch와 CUDA 버전 불일치 → 공식 홈페이지 가이드를 참고하여 시스템 사양에 맞는 PyTorch 재설치",
+    "VRAM 부족 오류 → 기본 실행 시 약 6GB VRAM이 필요하므로 --texture-resolution 값을 낮추거나 CPU 모드 활용",
+    "Hugging Face 인증 실패 → 액세스 토큰 권한을 확인하고 huggingface-cli login 재실행"
+  ],
+  "related": [
+    "TripoSR",
+    "ComfyUI",
+    "Blender",
+    "Unreal Engine"
+  ],
+  "videos": [
+    {
+      "id": "-BwmvjMxDBo",
+      "title": "Stable Fast 3D (SF3D) 2D Image to 3D Model from Stability AI",
+      "author": "Kevin Wood | Robotics & AI"
+    },
+    {
+      "id": "4x_BBIWGfRA",
+      "title": "Stable Fast 3D Review: Stability’s Open Fast Image-to-3D Model Beyond TripoSR",
+      "author": "AI-KSK"
+    }
+  ],
+  "doc": "https://github.com/Stability-AI/stable-fast-3d",
+  "grounded": true,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-12T00:00:21.774088+00:00"
+}

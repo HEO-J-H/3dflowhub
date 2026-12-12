@@ -1,0 +1,94 @@
+{
+  "id": "ai-3d-trellis-image-to-3d-a5f7",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "AI 메시 생성",
+  "name": "TRELLIS image-to-3D",
+  "title": "TRELLIS로 이미지 한 장에서 3D 모델(GLB) 만들기",
+  "summary": "Microsoft TRELLIS는 단일 이미지나 텍스트를 입력받아 Radiance Fields, 3D Gaussians, 메쉬 등 다양한 형식의 고품질 3D 에셋을 생성하는 오픈소스 AI 모델입니다.",
+  "when": [
+    "컨셉 아트나 2D 사진을 기반으로 빠르게 3D 모델 초안을 만들 때",
+    "3D Gaussian Splatting 또는 Radiance Fields 결과물이 필요할 때",
+    "오픈소스 기반으로 로컬 환경에서 직접 3D 생성 AI를 실행하고 싶을 때"
+  ],
+  "steps": [
+    "Terminal에서 저장소를 복제합니다: git clone --recurse-submodules https://github.com/microsoft/TRELLIS.git",
+    "TRELLIS 디렉토리로 이동합니다: cd TRELLIS",
+    "권장 사양의 Linux 환경 및 NVIDIA GPU (최소 16GB VRAM)를 준비합니다.",
+    "설정 Script를 실행해 가상 환경과 종속성을 설치합니다: . ./setup.sh --new-env --basic --xformers --flash-attn --diffoctreerast --spconv --mipgaussian --kaolin --nvdiffrast",
+    "Gradio 데모 앱을 실행합니다: python app.py"
+  ],
+  "params": [
+    {
+      "name": "Text or Image Prompt",
+      "desc": "3D 모델 생성의 기준이 되는 텍스트 명령어 또는 입력 이미지"
+    },
+    {
+      "name": "SLAT",
+      "desc": "다양한 형식으로 디코딩을 지원하는 통합 Structured LATent 표현"
+    },
+    {
+      "name": "3D Gaussians",
+      "desc": "출력 형식 중 하나로, 실시간 렌더링에 적합한 Gauss Splatting 데이터"
+    },
+    {
+      "name": "Radiance Fields",
+      "desc": "빛의 상응을 기록하는 뷰 합성용 출력 형식"
+    },
+    {
+      "name": "Mesh Export",
+      "desc": "전통적인 DCC 툴에서 편집할 수 있는 다각형 메쉬 데이터 추출"
+    }
+  ],
+  "examples": [
+    {
+      "title": "2D 컨셉 이미지로 3D 메쉬 생성",
+      "steps": [
+        "app.py를 실행해 로컬 웹 인터페이스를 엽니다.",
+        "Image to 3D 탭에 고품질 2D 이미지를 업로드합니다.",
+        "Generate 버튼을 눌러 SLAT 기반 3D 생성을 수행합니다.",
+        "결과물을 Mesh 형식으로 Export 합니다."
+      ]
+    },
+    {
+      "title": "텍스트를 통한 3D Gauss 에셋 생성",
+      "steps": [
+        "app_text.py Script를 실행합니다.",
+        "Prompt 입력창에 생성할 오브젝트의 영문 묘사를 적습니다.",
+        "3D Gaussians 출력 옵션을 선택하고 생성합니다.",
+        "생성된 Gauss 데이터를 Viewport에서 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Windows 환경에서 사전 테스트 부족으로 서브모듈 Compile 오류 발생 → Linux 환경 또는 공식 문서의 Windows 가이드(#3) 확인",
+    "VRAM이 부족한 GPU에서 실행 시 CUDA Out of Memory 발생 → 최소 16GB 이상의 NVIDIA GPU 사용",
+    "텍스트 Prompt만으로 디테일한 모델 생성 시도 → 텍스트로 2D 이미지를 먼저 만든 후 TRELLIS 이미지 모델을 사용하는 것이 유리"
+  ],
+  "related": [
+    "3D Gaussians",
+    "Radiance Fields",
+    "Meshy",
+    "Blender"
+  ],
+  "videos": [
+    {
+      "id": "yML1Czi7h94",
+      "title": "I Tested Trellis 2 (Open source): Is it the best AI tool to turn images to 3D model?",
+      "author": "3D Polygon"
+    },
+    {
+      "id": "BVpE-g39SZU",
+      "title": "Image to 3D Made Easy: Trellis 2 + Pixal3D in ComfyUI (Ep33)",
+      "author": "pixaroma"
+    }
+  ],
+  "doc": "https://github.com/microsoft/TRELLIS",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "Terminal",
+    "TRELLIS"
+  ],
+  "at": "2026-12-12T00:00:13.517042+00:00"
+}
