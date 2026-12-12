@@ -1,0 +1,54 @@
+{
+  "title_ko": "NVIDIA Nemotron 3.5 Super VL 리테일 AI 에이전트 인프라 확장",
+  "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
+  "url": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
+  "domain": "AI 3D",
+  "category": "NVIDIA DSX",
+  "topic": "업계 소식",
+  "tags": [
+    "NVIDIA Nemotron",
+    "AI 에이전트",
+    "vLLM",
+    "인프라 최적화",
+    "LangChain"
+  ],
+  "summary": "NVIDIA Nemotron 3.5 Super VL과 LangChain Deep Agents 기반 리테일 쇼핑 에이전트 레퍼런스 Blueprint를 통해 대규모 AI 추론 비용을 최적화하는 방법입니다.",
+  "insight": "프리픽 캐싱을 활성화하면 Prompt 토큰의 약 60%를 캐시에서 처리하여 프리필 연산량을 약 2.5배 줄이고 처리량을 1.4배에서 1.7배까지 높일 수 있습니다.",
+  "try_it": [
+    "build.nvidia.com에서 API 키를 발급받습니다.",
+    "Retail Shopping Assistant Blueprint 레포지토리를 클론합니다.",
+    "첫 번째 주피터 노트북을 실행하여 추론 트레이스를 확인합니다."
+  ],
+  "sections": [
+    {
+      "heading": "LangChain Deep Agents와 Nemotron 3.5 Super VL 구조",
+      "body": "NVIDIA 리테일 쇼핑 에이전트 Blueprint는 LangChain Deep Agents 하네스와 Nemotron 3.5 Super VL 모델을 결합한 오픈 레퍼런스 에이전트입니다. Arize Phoenix와 OpenTelemetry를 연동해 모든 모델 호출을 추적하며, 전체 대화 턴 중 모델 호출은 세 단계에 불과하고 나머지는 결정론적 코드로 작동합니다."
+    },
+    {
+      "heading": "H100 GPU 환경에서의 프리픽 캐싱 성능 측정",
+      "body": "vLLM을 구동하는 네 대의 NVIDIA H100 GPU 서버에서 Script 기반 쇼핑객 여정을 재생한 결과, 프리픽 캐싱을 비활성화하면 첫 토큰 생성 시간(TTFT)이 약 2배 늘어나고 처리량이 최대 40%까지 감소했습니다. 반면 프리픽 캐싱을 켜면 Prompt 토큰의 약 60%가 캐시에서 처리되어 처리량이 최대 1.7배까지 향상되었습니다."
+    },
+    {
+      "heading": "KV 캐시 라우팅과 B200 GPU 최적화",
+      "body": "캐시 인식 라우팅을 적용하지 않으면 프로덕션 환경의 실제 트래픽은 캐시가 꺼진 상태의 성능으로 수렴하기 쉽습니다. NVIDIA Dynamo KV-aware 라우팅과 세션 어피니티, KV 캐시 오프로드를 활용하면 B200 GPU 환경에서 최대 8배 더 많은 사용자에게 서비스를 제공하고 첫 토큰 지연 시간을 85% 단축할 수 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "NVIDIA 리테일 쇼핑 에이전트 Blueprint는 어떤 기술 스택으로 구성되어 있나요?",
+      "a": "LangChain Deep Agents 하네스와 NVIDIA Nemotron 3.5 Super VL 모델을 기반으로 하며, OpenTelemetry와 Arize Phoenix를 통해 모델 호출을 추적합니다."
+    },
+    {
+      "q": "프리픽 캐싱을 켰을 때 얻을 수 있는 성능 이점은 무엇인가요?",
+      "a": "Prompt 토큰의 약 60%를 캐시에서 처리하여 프리필 연산량을 2.5배 줄이고, 동시성에 따라 처리량을 1.4배에서 1.7배까지 높일 수 있습니다."
+    }
+  ],
+  "media": {
+    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/retail-shopping-assistant-featured-1920x1080-1.webp",
+    "video": ""
+  },
+  "collected_at": "2026-12-12T16:22:34.181750+00:00",
+  "notion_id": "",
+  "id": "2026-12-12-cfa0ae296747d571",
+  "img_ok": "2026-12-12T16:22:34+00:00"
+}
