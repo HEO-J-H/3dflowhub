@@ -5,19 +5,19 @@
   "group": "페인터",
   "name": "Material painting",
   "title": "Material 칠하기",
-  "summary": "Substance 3D Painter에서 브러시나 채널을 이용해 모델 표면에 다양한 재질(Material)을 직접 칠하거나 배치하여 사실적인 질감을 표현하는 기능입니다.",
+  "summary": "Substance 3D Painter에서 브러시나 채널을 이용해 모델 표면에 다양한 재질을 직접 칠하거나 배치하여 사실적인 질감을 표현하는 기능입니다. 단색 모델에 복합적인 질감을 부분적으로 입힐 때 씁니다.",
   "when": [
     "단색 모델에 가죽, 금속, 나무 등 복합적인 질감을 부분적으로 입힐 때",
     "이음새나 모서리에 마모, 먼지, 긁힘 같은 세부 재질을 수작업으로 더할 때",
     "Smart 머티리얼을 기본으로 얹은 뒤 특정 부위만 브러시로 수정할 때"
   ],
   "steps": [
-    "Substance 3D Painter에서 프로젝트를 열고 3D Viewport에 텍스처링할 모델을 로드합니다.",
-    "Texture Set Settings 패널에서 Bake Mesh Maps를 눌러 Normal, World Space Normal 등 기본 맵을 베이킹합니다.",
-    "Layers 패널에서 Fill Layer를 추가하여 전체 기본 재질을 깔거나, Paint Layer를 추가해 빈 레이어로 시작합니다.",
-    "Assets 패널에서 원하는 Material(재질)을 드래그하여 Layers 패널의 Fill Layer 위에 올리거나 브러시에 적용합니다.",
-    "Properties 패널에서 Color, Roughness, Normal, Height 등의 채널 체크박스를 조절해 칠할 속성을 선택합니다.",
-    "3D Viewport나 2D Viewport에서 브러시로 모델 표면을 칠해 재질을 적용하고 결과를 확인합니다."
+    "Substance 3D Painter에서 프로젝트를 열고 3D Viewport에 모델을 불러옵니다.",
+    "Texture Set Settings 패널에서 Bake Mesh Maps를 눌러 노멀과 곡률 맵을 생성합니다.",
+    "Layers 패널에서 Fill Layer나 Paint Layer를 추가해 재질을 입힐 준비를 합니다.",
+    "Assets 패널에서 원하는 재질을 골라 레이어에 올리거나 브러시에 적용합니다.",
+    "Properties 패널에서 채널 체크박스를 켜고 끄며 칠할 속성을 선택합니다.",
+    "Viewport에서 브러시로 모델 표면을 칠해 재질을 입히고 결과를 확인합니다."
   ],
   "params": [
     {
@@ -49,24 +49,32 @@
     {
       "title": "금속 상자 모서리 마모 표현",
       "steps": [
-        "Fill Layer로 전체에 어두운 철판 재질을 적용합니다.",
-        "새로운 Paint Layer를 만들고 밝은 은색을 선택합니다.",
-        "모서리 부분에 브러시로 칠해 페인트가 벗겨진 효과를 냅니다."
+        "Fill Layer로 철판 재질을 전체에 깔아 기본 바탕을 만듭니다.",
+        "새로운 Paint Layer를 추가하고 밝은 회색을 선택합니다.",
+        "모서리를 브러시로 칠해 페인트가 벗겨진 자국을 표현합니다."
       ]
     },
     {
-      "title": "가죽 가방 스티치 및 질감 칠하기",
+      "title": "가죽 가방 이음새 바느질 자국 그리기",
       "steps": [
-        "가죽 Material을 Fill Layer로 전체에 적용합니다.",
-        "Layers 패널에서 Height와 Roughness 채널만 켠 채로 붓질을 합니다.",
-        "스티치 브러시를 선택해 이음새에 바느질 자국을 그려 넣습니다."
+        "가죽 Material을 Fill Layer로 적용해 전체 질감을 잡습니다.",
+        "Paint Layer를 추가한 뒤 Height와 Roughness 채널만 켭니다.",
+        "스티치 브러시로 이음새 부위를 따라 붓질합니다."
+      ]
+    },
+    {
+      "title": "목재 가구 긁힘과 먼지 표현",
+      "steps": [
+        "나무 재질을 Fill Layer로 배치해 기본 색상을 입힙니다.",
+        "새 레이어를 만들고 어두운 색으로 미세한 긁힌 자국을 그립니다.",
+        "블렌딩 모드를 바꿔 나무 결 사이로 먼지가 쌓인 효과를 더합니다."
       ]
     }
   ],
   "mistakes": [
-    "메시 맵 Baking을 안 함 → Bake Mesh Maps를 먼저 실행해 지오메트리 정보를 생성하세요.",
-    "잘못된 채널 선택 → Properties 패널에서 칠하려는 채널(Color, Roughness 등)이 켜져 있는지 확인하세요.",
-    "레이어 순서 오류 → 상위 레이어가 하위 레이어를 가리므로 Layers 패널의 순서를 확인하세요."
+    "메시 맵을 베이킹하지 않음 → Texture Set Settings 패널에서 Bake Mesh Maps를 먼저 실행하세요.",
+    "칠하려는데 반응이 없음 → Properties 패널에서 Color나 Roughness 등 채널이 켜져 있는지 확인하세요.",
+    "칠한 자국이 보이지 않음 → Layers 패널에서 레이어 순서가 잘못되었거나 가려져 있는지 확인하세요."
   ],
   "related": [
     "Height and normal painting",
@@ -97,5 +105,7 @@
     "Normal",
     "World Space Normal"
   ],
-  "at": "2026-11-11T02:04:57.841927+00:00"
+  "at": "2026-11-11T02:04:57.841927+00:00",
+  "improved_at": "2026-12-12T23:34:26.554304+00:00",
+  "improve_note": "summary 글자 수를 90~150자 범위로 조정하고, steps와 mistakes 항목을 자연스러운 한국어 문장으로 다듬었습니다."
 }
