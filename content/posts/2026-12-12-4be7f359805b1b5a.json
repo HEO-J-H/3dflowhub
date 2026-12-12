@@ -1,0 +1,59 @@
+{
+  "title_ko": "NVIDIA Health Validation으로 AI Factory GPU 노드 상태 진단",
+  "title": "Evaluating GPU Node Health in AI Factories with NVIDIA Health Validation",
+  "url": "https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation/",
+  "domain": "AI 3D",
+  "category": "NVIDIA DSX",
+  "topic": "업데이트·출시",
+  "tags": [
+    "NVIDIA",
+    "GPU",
+    "DSX OS",
+    "AI Factory",
+    "NVLink"
+  ],
+  "summary": "NVIDIA Health Validation은 센서 데이터를 수집하여 GPU 노드의 CPU 상태, NVLink, Xid 오류 등을 평가하고 권장 조치를 제공하는 공유 카탈로그 기반 진단 툴킷입니다.",
+  "insight": "NVIDIA DSX OS 플랫폼의 하드웨어 신뢰성 검증 기능을 제공합니다. 대규모 분산 학습 작업을 실행하기 전 노드 상태를 점검하여 실패를 예방합니다. 단일 불량 노드가 전체 분산 학습 작업을 지연시키거나 중단시키는 문제를 사전에 차단합니다.",
+  "try_it": [
+    "소스 코드를 빌드하고 대상 GPU 노드에서 단일 노드 평가를 실행합니다.",
+    "NVIDIA Health Validation 문서를 참조하여 온디맨드 노드 평가 지침을 확인합니다.",
+    "확장 가이드를 검토하여 카탈로그에 자체 검사 항목을 추가합니다."
+  ],
+  "sections": [
+    {
+      "heading": "NVIDIA Health Validation 개요",
+      "body": "NVIDIA Health Validation은 정의된 임계값과 비교하여 GPU 노드 측정값을 평가하는 공유 카탈로그를 제공합니다. 참조 툴킷 CLI는 센서 데이터를 수집하고 노드의 GPU 및 CPU 상태, NVLink 상태, Xid 오류 등을 평가합니다. 기존 프로비저닝 스크립트나 모니터링 시스템마다 달랐던 임계값과 결함 분류 기준을 하나로 통합합니다."
+    },
+    {
+      "heading": "노드 평가 및 NodeVerdict 출력",
+      "body": "노드 평가 결과는 전체 심각도, 개별 검사 결과, 건너뛴 검사 및 권장 조치 시퀀스를 포함하는 NodeVerdict를 생성합니다. 운영 체계는 이 진단 결과를 사용하여 노드 수용 여부를 결정하고 복구를 검증합니다. 예를 들어 reset_gpu 이후 service_required 같은 단계적 복구 지침이 제시됩니다."
+    },
+    {
+      "heading": "시스템 사전 요구 사항 및 환경 준비",
+      "body": "평가를 실행하려면 NVIDIA Grace Blackwell Superchips 기반 Linux GPU 노드가 필요합니다. 기본 전력 및 스로틀 검사에는 NVIDIA Data Center GPU Manager 4와 실행 중인 hostengine이 필요합니다. 또한 NVIDIA Container Toolkit이 설정된 Docker 런타임과 읽기 권한이 있는 시스템 로그가 요구됩니다."
+    },
+    {
+      "heading": "기존 텔레메트리 연동 및 확장",
+      "body": "자체 텔레메트리 시스템을 갖춘 조직은 측정값을 카탈로그의 측정 계약에 매핑하여 참조 툴킷 없이 직접 평가를 수행할 수 있습니다. 확장 가이드를 참고하여 카탈로그에 비공개 검사 항목을 추가하는 것도 가능합니다. 스케줄러 훅을 통해 작업 전후에 노드 상태를 자동으로 확인할 수 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "NVIDIA Health Validation은 어떤 항목을 평가하나요?",
+      "a": "GPU 및 CPU 상태, NVIDIA NVLink 상태, 저널에 기록된 Xid 오류, mlx5 RDMA 링크 중단 등을 평가합니다."
+    },
+    {
+      "q": "어떤 하드웨어 시스템이 공식 지원되나요?",
+      "a": "NVIDIA GB200 NVL72 시스템의 컴퓨팅 노드와 같은 NVIDIA Grace Blackwell Superchips 시스템이 검증되었습니다."
+    }
+  ],
+  "media": {
+    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/ai-factory-health-monitoring-1.webp",
+    "video": ""
+  },
+  "collected_at": "2026-12-12T17:03:02.666865+00:00",
+  "notion_id": "",
+  "id": "2026-12-12-4be7f359805b1b5a",
+  "img_ok": "2026-12-12T17:03:02+00:00",
+  "enriched": "2026-12-12"
+}
