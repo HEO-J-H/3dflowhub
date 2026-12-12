@@ -5,19 +5,18 @@
   "group": "리토폴로지",
   "name": "Freeze Subdivision Levels",
   "title": "Freeze Subdivision Levels",
-  "summary": "ZBrush의 Freeze Subdivision Levels 기능은 서브디비전 레벨을 유지한 채 디테일(디바이드)을 임시로 잠그고, Base Mesh 상태에서 폴리곤 구조 변경이나 마스크 작업 등을 수행할 수 있게 해줍니다.",
+  "summary": "ZBrush의 Freeze Subdivision Levels 기능은 서브디비전 레벨을 잠근 채 Base 메쉬 형태를 수정할 때 씁니다. 고해상도 디테일을 유지하면서 폴리곤 구조를 바꿀 수 있습니다.",
   "when": [
-    "서브디비전 레벨이 있는 모델의 Base Mesh 구조(Topology)를 수정하고 싶을 때",
-    "상위 레벨의 세밀한 스컬프팅 디테일을 잠근 상태로 대형 변형을 주고 싶을 때",
-    "고해상도 메쉬에서 레벨 손실 없이 안전하게 대대적인 형태 수정을 진행할 때"
+    "서브디비전 레벨이 있는 모델의 Base 메쉬 구조를 수정하고 싶을 때",
+    "상위 레벨의 스컬프팅 디테일을 잠근 채 전체 비율을 바꿀 때",
+    "고해상도 메쉬에서 디테일 손실 없이 안전하게 형태를 수정할 때"
   ],
   "steps": [
-    "ZBrush에서 서브디비전 레벨이 적용된 SubTool을 선택합니다.",
-    "Tool 팔레트를 열고 Geometry 서브 팔레트를 클릭합니다.",
-    "Geometry 메뉴 하단에서 SDiv(Subdivision Levels) 섹션을 확장합니다.",
-    "Freeze SubD 버튼을 클릭하여 서브디비전 레벨을 임시로 잠급니다.",
-    "Base Mesh 상태에서 Move 브러시나 ZModeler 등으로 형태를 수정합니다.",
-    "작업 완료 후 다시 Freeze SubD 버튼을 눌러(Unfreeze) 원래의 디테일을 복원합니다."
+    "ZBrush에서 서브디비전 레벨이 적용된 서브툴을 선택한다.",
+    "Tool Palette에서 Geometry 메뉴를 연다.",
+    "SDiv 섹션에서 Freeze SubD 버튼을 클릭한다.",
+    "Base 메쉬 상태에서 브러시로 형태를 수정한다.",
+    "작업을 마친 뒤 Freeze SubD 버튼을 다시 눌러 디테일을 복원한다."
   ],
   "params": [
     {
@@ -43,24 +42,32 @@
   ],
   "examples": [
     {
-      "title": "Base Mesh 형태 수정하기",
+      "title": "Base 메쉬 비율 수정하기",
       "steps": [
-        "디테일이 올려진 캐릭터 모델에서 Geometry > SDiv 메뉴를 엽니다.",
-        "Freeze SubD를 실행하여 가장 낮은 레벨 상태로 만듭니다.",
-        "Move 브러시로 전체적인 비율을 수정한 뒤 Freeze SubD를 다시 눌러 디테일을 되살립니다."
+        "Geometry 메뉴의 SDiv 섹션에서 Freeze SubD를 실행한다.",
+        "Move 브러시로 캐릭터의 전체적인 비율과 실루엣을 수정한다.",
+        "Freeze SubD를 해제하여 기존 디테일을 되살린다."
       ]
     },
     {
-      "title": "Topology 수정 시 디테일 보존",
+      "title": "Topology 편집 시 디테일 보존",
       "steps": [
-        "ZModeler 브러시로 Edge를 추가하기 전 Freeze SubD를 켭니다.",
-        "필요한 면 구조를 편집한 뒤 Freeze SubD를 해제하여 기존 스컬프팅을 유지합니다."
+        "ZModeler 브러시로 엣지를 추가하기 전 Freeze SubD를 켠다.",
+        "필요한 면 구조를 편집한 뒤 Freeze SubD를 끈다."
+      ]
+    },
+    {
+      "title": "Mask 작업을 통한 형태 변형",
+      "steps": [
+        "Freeze SubD를 켜서 가장 낮은 레벨 상태로 전환한다.",
+        "Mask를 칠하고 트랜스포즈 라인으로 구조를 변형한다.",
+        "Freeze SubD를 해제하여 상위 디테일을 복구한다."
       ]
     }
   ],
   "mistakes": [
-    "Freeze 상태에서 폴리곤 개수나 정점의 순서를 완전히 바꾸는 것 → Topology가 크게 변경되면 언프리즈 시 디테일이 왜곡되거나 오류가 발생할 수 있으므로 주의합니다.",
-    "언프리즈(Unfreeze)를 잊고 계속 스컬프팅 작업하기 → 상위 레벨의 디테일 데이터가 유실될 수 있으므로 구조 수정 후 반드시 Freeze를 해제합니다."
+    "Freeze 상태에서 정점 개수를 크게 바꾸기 → Topology가 달라지면 언프리즈 시 디테일이 일그러지므로 Base 메쉬 수준의 수정만 진행한다.",
+    "언프리즈를 잊은 채 상위 레벨에서 작업하기 → 구조 수정 후 곧바로 Freeze SubD를 해제하여 원래 레벨로 돌아간다."
   ],
   "related": [
     "Subdivision Levels",
@@ -97,5 +104,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 UI 명칭과 절차를 명확히 유지하고, 주의사항을 간결하게 정리하여 실무 학습 가이드의 완성도를 높입니다."
-  }
+  },
+  "improved_at": "2026-12-12T12:12:55.012929+00:00",
+  "improve_note": "단계 문장을 능동형 간결체로 다듬고, examples 항목을 3개로 맞추었으며, 검색 설명 요약문의 글자 수를 기준에 맞추어 정돈함."
 }
