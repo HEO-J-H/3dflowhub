@@ -1,0 +1,110 @@
+{
+  "id": "blender-proportional-editing-1338",
+  "guide_id": "blender-proportional-editing-1338",
+  "tool": "Blender",
+  "name": "Proportional Editing",
+  "title": "Proportional Editing — 부드럽게 함께 움직이기",
+  "overview": "Blender의 Proportional Editing은 선택한 요소뿐만 아니라 주변의 비선택 요소까지 거리와 감쇠 곡선에 따라 비례하여 부드럽게 변형하는 도구입니다. 흙을 빚는 듯한 유기적인 곡면이나 대형 지형을 제작할 때 불필요한 수동 조작을 줄여줍니다.",
+  "access": "Viewport 상단 헤더 중앙의 Proportional Editing 아이콘을 클릭하거나, 키보드 Hotkey O를 눌러 활성화 및 비활성화할 수 있습니다.",
+  "options": [
+    {
+      "name": "Disable",
+      "value": "Off",
+      "effect": "기능을 끕니다. 선택한 버텍스나 오브젝트만 변형됩니다.",
+      "tip": "일반적인 하드서페이스 작업 시 켜져 있으면 의도치 않은 변형이 생기므로 꺼둡니다."
+    },
+    {
+      "name": "Enable",
+      "value": "On",
+      "effect": "지정된 반경 내의 주변 Vertex가 비례하여 함께 움직입니다.",
+      "tip": "활성화 상태에서 변형 도구(G, R, S)를 실행합니다."
+    },
+    {
+      "name": "Proportional Size",
+      "value": "Radius",
+      "effect": "영향을 미치는 원형 반경의 크기를 조절합니다.",
+      "tip": "변형 중 Mouse 휠(WheelUp / WheelDown)을 굴리거나 PageUp / PageDown 키로 조절합니다."
+    },
+    {
+      "name": "Falloff",
+      "value": "Smooth",
+      "effect": "변형 감쇠 곡선의 형태를 변경하여 꺾이는 모양을 제어합니다.",
+      "tip": "변형 중 Shift + O를 눌러 파이프 메뉴에서 즉시 전환할 수 있습니다."
+    },
+    {
+      "name": "Connected Only",
+      "value": "Alt - O",
+      "effect": "공간적 거리 대신 Topology 연결 상태를 기준으로 영향 범위를 제한합니다.",
+      "tip": "캐릭터 손가락처럼 서로 밀접하지만 구조적으로 떨어진 부위를 변형할 때 필수적입니다."
+    },
+    {
+      "name": "Projected from View",
+      "value": "Toggle",
+      "effect": "뷰 카메라 시점을 기준으로 깊이 값을 무시하고 2차원 화면 기준으로 반경을 적용합니다.",
+      "tip": "화면 정면에서 보았을 때 가려진 뒷면까지 일괄적으로 둥글게 밀어낼 때 유용합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Object Mode",
+      "desc": "개별 메쉬 컴포넌트가 아니라 씬 내의 전체 오브젝트 단위로 비례 변형을 적용합니다. 인접한 여러 오브젝트를 동시에 부드럽게 배치할 때 씁니다."
+    },
+    {
+      "name": "Edit Mode",
+      "desc": "메쉬의 Vertex, Edge, Face 컴포넌트 단위로 세밀한 유기적 변형을 수행합니다. 고밀도 메쉬에서 자연스러운 곡선을 만들 때 주로 사용합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "저폴리곤 지형(Landscape) 제작",
+      "steps": [
+        "Grid 메쉬를 추가하고 충분히 서브디비전하여 고밀도 지형 Base를 만듭니다.",
+        "Edit Mode로 진입하여 특정 Vertex 몇 개를 선택합니다.",
+        "O 키를 눌러 Proportional Editing을 활성화합니다.",
+        "G 키를 누르고 Z축으로 끌어올리면서 Mouse 휠을 굴려 영향 범위를 넓힙니다.",
+        "Shift + O를 눌러 Falloff를 Smooth나 Sharp로 바꾸어 산등성이 형태를 다듬습니다."
+      ]
+    },
+    {
+      "title": "캐릭터 손가락 개별 포징",
+      "steps": [
+        "캐릭터 손가락 메쉬의 Edit Mode에서 특정 마디의 Vertex를 선택합니다.",
+        "O 키로 Proportional Editing을 켭니다.",
+        "Alt + O를 눌러 Connected Only를 활성화하여 인접한 다른 손가락에 영향이 가지 않도록 합니다.",
+        "R 키를 눌러 회전시키며 Mouse 휠로 영향 범위를 손가락 한 마디 크기로 맞춥니다."
+      ]
+    },
+    {
+      "title": "오브젝트 집단 배치 변형 (Object Mode)",
+      "steps": [
+        "Object Mode에서 여러 개의 실린더 오브젝트를 늘어놓습니다.",
+        "헤더에서 Proportional Editing을 켭니다.",
+        "기준 오브젝트를 선택하고 S 키를 누른 뒤 Z축을 입력하여 스케일을 키웁니다.",
+        "Mouse 휠을 조절하여 주변 실린더들이 함께 비례해서 커지는 범위를 조정합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "밀도가 극도로 높은 고폴리곤 메쉬에서 반경이 너무 넓으면 연산량이 늘어나 Viewport가 느려질 수 있습니다.",
+    "불필요한 영역까지 영향권에 들어가지 않도록 Connected Only 옵션을 적극 활용하여 계산 범위를 좁힙니다.",
+    "스컬프팅 단계의 메쉬라면 Proportional Editing 대신 전용 브러시 도구를 사용하는 편이 성능 면에서 유리합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "오브젝트 모드에서 Proportional Editing이 작동하지 않고 오류 메시지가 뜹니다.",
+      "fix": "오류 메시지 내용을 확인하고, 컴포넌트 단위 편집이 필요하다면 Tab 키를 눌러 Edit Mode로 전환합니다."
+    },
+    {
+      "symptom": "주변 메쉬가 전혀 움직이지 않고 선택한 부분만 늘어납니다.",
+      "fix": "헤더의 아이콘이 꺼져 있는지 확인하고 O 키를 눌러 활성화합니다. 혹은 반경(Proportional Size)이 너무 작을 수 있으므로 Mouse 휠을 위로 굴려 반경을 키웁니다."
+    },
+    {
+      "symptom": "원하지 않는 반대편 면이나 다른 손가락까지 함께 변형됩니다.",
+      "fix": "Alt + O 키를 눌러 Connected Only 옵션을 켭니다. 공간적 거리가 가까워도 Topology 연결이 끊겨 있으면 영향이 차단됩니다."
+    }
+  ],
+  "versions": "",
+  "doc": "https://docs.blender.org/manual/en/latest/editors/3dview/controls/proportional_editing.html",
+  "grounded": true,
+  "at": "2026-12-12T13:03:49+00:00"
+}
