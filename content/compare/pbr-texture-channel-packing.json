@@ -1,0 +1,91 @@
+{
+  "id": "pbr-texture-channel-packing",
+  "title": "게임 엔진용 PBR 텍스처 채널 패킹 및 최적화",
+  "task": "PBR texture channel packing (Roughness, Metallic, AO) for game engines",
+  "summary": "게임 엔진 최적화를 위해 Roughness, Metallic, Ambient Occlusion 흑백 텍스처를 하나의 이미지 파일의 R, G, B 채널에 나누어 담는 채널 패킹 작업입니다. 각 DCC와 엔진은 내장 텍스처 팩커, 셰이더 노드 채널 분리 기능, 또는 별도의 익스포트 프리셋 설정 방식에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor → Separate Color / Combine Color 노드",
+      "how": "Combine Color 노드의 R, G, B 입력에 각각 Roughness, Metallic, AO 텍스처를 연결하여 하나의 이미지로 베이크하거나 익스포트합니다.",
+      "strength": "노드 기반으로 직관적인 채널 조합과 즉각적인 확인이 가능합니다.",
+      "limit": "별도의 익스포트 템플릿을 설정하거나 수동으로 컴바인 노드를 거쳐야 합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Render Setup 또는 Substance In-App / Bitmap Texture",
+      "how": "Bitmap 노드의 Output 드롭다운에서 각 맵을 채널별로 지정하거나, 렌더링 요소를 활용해 단일 이미지로 합성합니다.",
+      "strength": "기존 맥스 머티리얼 에디터 워크플로우 내에서 처리할 수 있습니다.",
+      "limit": "전용 팩킹 UI가 없어 수동 채널 라우팅 작업이 필요합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade → Remap Color 또는 Channel Offset 노드",
+      "how": "Hypershade에서 각 텍스처의 흑백 채널을 모아 단일 파일로 셰이더 네트워크를 구성하거나 텍스처를 베이크합니다.",
+      "strength": "마야의 강력한 셰이딩 네트워크를 통해 유연하게 채널을 재배치할 수 있습니다.",
+      "limit": "초기 노드 연결 과정이 복잡하고 직관적인 팩킹 프리셋이 부족합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "COP(Composite View) 네트워크 → Channel Copy 노드",
+      "how": "Houdini의 2D 합성 네트워크(COP)에서 Channel Copy 노드를 사용해 개별 흑백 맵을 R, G, B 채널에 정확히 복사합니다.",
+      "strength": "절차적(Procedural) 파이프라인 안에서 대량의 텍스처 패킹을 자동화할 수 있습니다.",
+      "limit": "텍스처 합성만을 위해 콤포지팅 네트워크를 구축해야 하는 진입 장벽이 있습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Texture Editor → Advanced 하위 Compression Settings",
+      "how": "언리얼 엔진은 압축 설정이나 머티리얼 그래프(R, G, B 채널 핀)에서 직접 채널을 분기하여 사용하므로, 패킹된 텍스처를 그대로 임포트합니다.",
+      "strength": "게임 엔진 레벨에서 드로우 콜을 줄이고 메모리를 효율적으로 관리합니다.",
+      "limit": "엔진 임포트 전 외부에서 이미 채널 패킹을 완료해야 합니다."
+    },
+    {
+      "tool": "Substance 3D Painter",
+      "where": "File → Export Textures → Configuration 탭",
+      "how": "익스포트 셰이더 설정에서 새 채널(RGB)을 만들고, 각 슬롯에 Roughness(R), Metallic(G), AO(B)를 드래그하여 매핑한 뒤 내보냅니다.",
+      "strength": "게임 엔진 규격에 맞춘 커스텀 익스포트 프리셋을 완벽하게 지원합니다.",
+      "limit": "설정 법을 모르면 기본 프리셋 외에 수동으로 템플릿을 만들어야 합니다."
+    },
+    {
+      "tool": "Unity",
+      "where": "Inspector → Texture Import Settings",
+      "how": "임포트된 패킹 텍스처의 Inspector 창에서 개별 채널(Mask 맵 등)의 소스 슬롯을 지정하여 URP/HDRP 셰이더에 연결합니다.",
+      "strength": "유니티 표준 셰이더(URP/HDRP)와 완벽하게 호환되어 렌더링 성능이 최적화됩니다.",
+      "limit": "엔진 버전에 따라 Mask 맵 채널 규격(예: Smoothness vs Roughness 반전)을 확인해야 합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "Substance 3D Painter에서 유니티나 언리얼용으로 바로 내보낼 때",
+      "tool": "Substance 3D Painter",
+      "why": "익스포트 맵 설정(Configuration)에서 한 번의 설정으로 ORM 맵을 자동으로 묶어 출력할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진에서 임포트 후 머티리얼 노드에서 직접 채널을 뽑아쓸 때",
+      "tool": "Unreal Engine",
+      "why": "텍스처 샘플러 노드의 R, G, B 핀에서 곧바로 각 맵을 분기하여 셰이더에 연결할 수 있기 때문입니다."
+    },
+    {
+      "case": "외부 프로그램 없이 블렌더 내에서 텍스처를 합쳐야 할 때",
+      "tool": "Blender",
+      "why": "Shader Editor의 Combine Color 노드로 쉽게 묶은 뒤 Image Texture로 베이크할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "색상 공간(Color Space) 설정: Roughness, Metallic, AO 맵은 반드시 sRGB가 아닌 Non-Color(Linear)로 설정하여 익스포트 및 임포트해야 합니다.",
+    "채널 규격 확인: 엔진에 따라 Roughness와 Smoothness 중 어떤 채널을 쓰는지 확인하고, 필요시 Invert 노드를 거쳐야 합니다.",
+    "파일 형식 선택: 압축 손실이 없는 PNG 또는 TGA 형식으로 저장해야 채널 간 간섭(Bleeding)을 막을 수 있습니다.",
+    "네이밍 규칙 통일: 파일명 뒤에 _ORM, _Mask 등 공통 접미사를 붙여 협업 시 혼선을 방지합니다."
+  ],
+  "apply": [
+    "모바일 게임 최적화: 파드(Packed) 텍스처를 사용하여 모바일 기기의 메모리 대역폭과 드로우 콜을 동시에 줄입니다.",
+    "절차적 파이프라인 구축: Houdini나 Substance Automation Toolkit을 연동해 수백 장의 텍스처를 일괄 패킹합니다.",
+    "셰이더 인스턴스 활용: 엔진 내에서 패킹된 맵을 공통으로 사용하는 마스터 머티리얼을 만들어 작업 속도를 높입니다."
+  ],
+  "pitfalls": [
+    "Roughness 맵에 sRGB가 적용됨 → 비주얼이 너무 번들거리거나 탁해짐 → 텍스처 임포트 설정에서 sRGB 체크를 해제합니다.",
+    "채널 순서가 바뀜 (R과 B가 반대 등) → 재질의 금속성과 거칠기가 반대로 표현됨 → 익스포트 셰이더 설정에서 R, G, B 매핑 위치를 다시 확인합니다.",
+    "압축 손실로 인한 노이즈 발생 → JPG 포맷을 사용하여 채널 간 색상 번짐이 일어남 → 무손실 포맷인 PNG로 변경하여 내보냅니다."
+  ],
+  "at": "2026-12-12T12:01:41+00:00"
+}
