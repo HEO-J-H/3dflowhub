@@ -1,0 +1,81 @@
+{
+  "id": "ai-3d-triposr-fc07",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "AI 메시 생성",
+  "name": "TripoSR",
+  "title": "TripoSR — 이미지 한 장으로 빠르게 3D 메시 만들기",
+  "summary": "Tripo AI와 Stability AI가 공동 개발한 오픈소스 모델로, 단 한 장의 2D 이미지에서 0.5초 만에 고품질 3D 모델을 생성합니다.",
+  "when": [
+    "콘셉트 아트나 제품 사진 한 장으로 빠르게 3D 초안을 만들 때",
+    "로컬 환경에서 외부 API 비용 없이 이미지를 3D로 변환하고 싶을 때",
+    "게임이나 시각화 작업에서 배경 에셋의 기본 형태를 빠르게 뽑아낼 때"
+  ],
+  "steps": [
+    "Terminal을 열고 공식 저장소를 클론한 뒤 디렉토리로 이동합니다.",
+    "Python >= 3.8 환경과 PyTorch를 플랫폼에 맞게 설치합니다.",
+    "pip install --upgrade setuptools 명령어로 setuptools를 업데이트합니다.",
+    "pip install -r requirements.txt 명령어로 필수 라이브러리를 설치합니다.",
+    "python run.py examples/chair.png --output-dir output/ 명령어를 실행해 3D 모델을 추출합니다.",
+    "생성된 3D 모델을 확인하고 텍스처 Baking이 필요하면 --bake-texture 옵션을 추가합니다."
+  ],
+  "params": [
+    {
+      "name": "--output-dir",
+      "desc": "생성된 3D 모델 파일이 저장될 폴더 경로를 지정합니다."
+    },
+    {
+      "name": "--bake-texture",
+      "desc": "Vertex 컬러 대신 별도의 이미지 파일로 텍스처를 구워냅니다."
+    },
+    {
+      "name": "--texture-resolution",
+      "desc": "출력될 텍스처의 Resolution를 픽셀 단위로 지정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "의자 이미지로 3D 에셋 생성하기",
+      "steps": [
+        "배경이 제거된 의자 정면 사진을 준비합니다.",
+        "Terminal에서 python run.py chair.png --output-dir output/ 명령어를 입력합니다.",
+        "output 폴더에서 생성된 3D 파일(.obj 또는 .glb)을 확인합니다."
+      ]
+    },
+    {
+      "title": "텍스처 Baking 옵션 적용하기",
+      "steps": [
+        "명령어 뒤에 --bake-texture 플래그를 추가합니다.",
+        "python run.py chair.png --bake-texture --texture-resolution 1024 명령어를 실행합니다.",
+        "텍스처 맵이 분리된 고해상도 에셋을 얻습니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "torchmcubes 관련 CUDA 오류 발생 → PyTorch와 설치된 CUDA 메이저 버전을 일치시킨 후 torchmcubes를 재설치한다.",
+    "VRAM 부족 오류 발생 → 단일 이미지 입력 기준 최소 6GB 이상의 VRAM이 확보되었는지 확인한다."
+  ],
+  "related": [
+    "Stable Fast 3D",
+    "TRELLIS",
+    "Blender",
+    "3ds Max"
+  ],
+  "videos": [
+    {
+      "id": "Dy5nf1LKidw",
+      "title": "How to Install TripoSR for 2D to 3D Printing with AI – Step-by-Step Guide",
+      "author": "Create With Tech"
+    },
+    {
+      "id": "2jtNXuICtr0",
+      "title": "TripoSR: Generate 3D Models in Under 0.5 Seconds",
+      "author": "Gradient Daily"
+    }
+  ],
+  "doc": "https://github.com/VAST-AI-Research/TripoSR",
+  "grounded": true,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-12T00:10:41.427184+00:00"
+}
