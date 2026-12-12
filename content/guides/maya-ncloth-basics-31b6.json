@@ -5,18 +5,18 @@
   "group": "이펙트",
   "name": "nCloth basics",
   "title": "nCloth — 천",
-  "summary": "nCloth는 Maya의 동적 시뮬레이션 시스템으로 옷감·깃발·커튼 등 유연한 물체의 물리 기반 움직임을 실시간으로 계산합니다.",
+  "summary": "nCloth는 오토데스크 Maya(Autodesk Maya)의 동적 시뮬레이션 시스템으로 옷감이나 커튼 같은 유연한 물체의 물리 기반 움직임을 계산합니다. 의상 제작이나 바람에 날리는 깃발을 표현할 때 씁니다.",
   "when": [
     "옷이나 커튼처럼 늘어나고 휘어지는 물체를 자연스럽게 표현하고 싶을 때",
-    "리깅된 캐릭터에 옷을 입혀 실시간 애니메이션을 만들고 싶을 때",
-    "바람·중력 등 외부 힘에 반응하는 플래그나 배너를 만들고 싶을 때"
+    "리깅된 캐릭터에 옷을 입혀 애니메이션을 만들고 싶을 때",
+    "바람과 중력 같은 외부 힘에 반응하는 깃발을 만들고 싶을 때"
   ],
   "steps": [
-    "시뮬레이션할 메쉬(예: 평면)를 만든다.",
-    "메쉬 선택 → nCloth 메뉴 → Create nCloth (Shift+Ctrl+N).",
+    "시뮬레이션할 대상 메쉬를 준비한다.",
+    "메쉬 선택 → FX 메뉴셋 전환 → nCloth → Create nCloth",
     "Attribute Editor에서 nClothShape 탭을 연다.",
-    "Stretch Resistance·Bend Resistance·Mass·Damping 등 기본 파라미터를 조정한다.",
-    "Play 버튼을 눌러 시뮬레이션을 재생한다."
+    "Stretch Resistance, Bend Resistance, Mass 파라미터를 조정한다.",
+    "Timeline의 Play 버튼을 눌러 시뮬레이션을 재생한다."
   ],
   "params": [
     {
@@ -48,23 +48,33 @@
     {
       "title": "옷감 시뮬레이션",
       "steps": [
-        "캐릭터 몸에 맞는 평면 메쉬를 만든다.",
-        "Create nCloth 후 Stretch/Bend 값을 조정한다.",
-        "nCloth → Attach to Dynamic 로 캐릭터 리깅에 연결한다.",
-        "Play하여 옷이 자연스럽게 움직이는지 확인한다."
+        "캐릭터 체형에 맞는 의상 메쉬를 만든다.",
+        "Create nCloth를 실행하고 Stretch와 Bend 값을 조정한다.",
+        "Play를 눌러 옷이 자연스럽게 떨어지는지 확인한다."
       ]
     },
     {
       "title": "깃발 시뮬레이션",
       "steps": [
-        "깃발용 평면 메쉬를 만든다.",
-        "Create nCloth 후 Collision Thickness를 적절히 설정한다.",
-        "nParticle → Air 필드(또는 Field → Air)를 추가해 바람을 만든다.",
-        "Play하여 깃발이 바람에 휘날리는 모습을 확인한다."
+        "깃발용 평면 메쉬를 만들고 한쪽 변을 고정한다.",
+        "Create nCloth로 천 속성을 부여한다.",
+        "Fields/Solvers 메뉴에서 Air 필드를 추가해 바람을 일으킨다."
+      ]
+    },
+    {
+      "title": "충돌 설정",
+      "steps": [
+        "캐릭터 메쉬를 선택한 후 nMesh → Create Passive Collider를 실행한다.",
+        "옷과 캐릭터가 서로 파고들지 않는지 재생하여 확인한다.",
+        "필요시 Collision Thickness를 높여 간격을 넓힌다."
       ]
     }
   ],
-  "mistakes": [],
+  "mistakes": [
+    "옷이 캐릭터 몸을 그대로 통과해요 → 캐릭터 메쉬를 선택하고 Create Passive Collider를 적용한다.",
+    "시뮬레이션이 멈춘 뒤 원래 모양으로 돌아오지 않아요 → Rest Length Scale이나 Reset 포즈 설정을 확인한다.",
+    "움직임이 너무 느리거나 떨려요 → Nucleus 노드의 Substeps와 Max Collision Iterations를 늘린다."
+  ],
   "related": [],
   "videos": [
     {
@@ -85,5 +95,7 @@
     "Cloth",
     "Create"
   ],
-  "at": "2026-11-10T04:11:12.472165+00:00"
+  "at": "2026-11-10T04:11:12.472165+00:00",
+  "improved_at": "2026-12-12T08:52:05.791777+00:00",
+  "improve_note": "마야 FX 메뉴 경로 수정, 실무 예시 3개로 보완, 자주 하는 실수 항목 추가."
 }

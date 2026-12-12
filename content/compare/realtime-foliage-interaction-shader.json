@@ -1,0 +1,84 @@
+{
+  "id": "realtime-foliage-interaction-shader",
+  "title": "캐릭터 이동에 반응하는 실시간 풀 및 식생 인터랙션 셰이더",
+  "task": "Real-time foliage interaction shader reacting to character movement and physics",
+  "summary": "캐릭터의 움직임과 충돌에 실시간으로 반응하는 식생 인터랙션 셰이더 및 물리 셋업 방식입니다. 각 DCC와 엔진의 노드 구조, 월드 포지션 오프셋(WPO) 처리 방식, 충돌 감지 컴포넌트의 차이로 인해 세팅 절차가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor 및 Geometry Nodes",
+      "how": "Geometry Nodes에서 캐릭터의 위치를 Distance 노드로 계산하고, 이를 Vector Math를 통해 월드 포지션 오프셋(WPO)에 적용해 풀이 밀려나는 효과를 만듭니다.",
+      "strength": "추가 플러그인 없이 노드 네트워크로 자유로운 제어가 가능합니다.",
+      "limit": "복잡한 다중 캐릭터 충돌 처리 시 성능 최적화가 필요합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor 및 Vertex Paint",
+      "how": "Vertex Paint로 캐릭터 접촉 영역을 마스킹하고, ShaderFX 또는 HLSL 노드 네트워크에서 캐릭터 위치 데이터와 연동하여 셰이더 오프셋을 구동합니다.",
+      "strength": "기존 파이프라인의 버텍스 컬러 워크플로와 쉽게 연동됩니다.",
+      "limit": "실시간 거리 계산 셰이더 노드 구성이 복잡합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade 및 Bifrost / MASH",
+      "how": "Bifrost 또는 nParticle을 활용해 캐릭터의 이동 경로에 위치 데이터를 생성하고, 이를 뷰포트 2.0 셰이더나 Material X 노드로 전달해 식생을 밀어냅니다.",
+      "strength": "정교한 물리 시뮬레이션 기반의 인터랙션 구현이 가능합니다.",
+      "limit": "실시간 엔진으로 내보낼 때 노드 호환성 검증이 까다롭습니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "LOPs / Solaris 및 VOPs",
+      "how": "SOP 레벨에서 캐릭터와 식생 간의 거리(Distance Field)를 계산해 포인트 어트리뷰트로 저장하고, Material VOPs에서 이를 활용해 셰이더 변위를 제어합니다.",
+      "strength": "절차적 데이터 생성과 대규모 식생 인터랙션 처리에 압도적입니다.",
+      "limit": "실시간 게임 엔진 파이프라인 구축 난도가 높습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Material Graph (WPO) 및 Blueprint / MPC",
+      "how": "Material Parameter Collection(MPC)을 통해 캐릭터의 월드 좌표를 실시간으로 전달받고, Material Graph의 WPO 슬롯에서 거리 기반 굽힘 효과를 계산합니다.",
+      "strength": "나이트(Nanite) 및 루멘(Lumen) 환경과 완벽히 연동되는 고성능 실시간 물리 효과를 제공합니다.",
+      "limit": "셰이더 복잡도가 높아지면 렌더링 비용이 증가합니다."
+    },
+    {
+      "tool": "Unity",
+      "where": "Shader Graph 및 Scriptable Render Pipeline",
+      "how": "Shader Graph에서 Custom Function 노드나 Global Vector Property를 사용해 캐릭터 위치를 받고, Vertex Position에 오프셋을 더해 풀의 반응을 구현합니다.",
+      "strength": "URP와 HDRP 환경에서 가볍고 유연하게 셰이더를 최적화할 수 있습니다.",
+      "limit": "엔진 버전별 셰이더 그래프 노드 사양이 일부 다릅니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "오픈월드 게임 환경에서 수만 그루의 풀이 캐릭터와 자연스럽게 상호작용해야 할 때",
+      "tool": "Unreal Engine",
+      "why": "Material Parameter Collection과 WPO 조합으로 다수의 캐릭터 위치를 가볍게 처리할 수 있습니다."
+    },
+    {
+      "case": "영화 및 시네마틱 렌더링에서 정교한 물리 기반 식생 반응을 연출할 때",
+      "tool": "Houdini",
+      "why": "거리 필드(Distance Field)를 이용해 캐릭터의 털과 옷깃까지 고려한 세밀한 밀림 효과를 만들 수 있습니다."
+    },
+    {
+      "case": "모바일 및 저사양 플랫폼에서 가벼운 인터랙션 셰이더를 구현할 때",
+      "tool": "Unity",
+      "why": "URP 환경의 셰이더 그래프를 통해 연산 부하를 최소화하면서 필요한 시각적 효과를 낼 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "FBX 내보내기 시 식생 메시의 피벗 포인트가 오브젝트 하단에 정확히 위치하는지 확인합니다.",
+    "애니메이션 및 셰이더 데이터 교환 시 Z-Up(3ds Max·Blender)과 Y-Up(Maya·Unity) 축 변환을 통일합니다.",
+    "버텍스 컬러 채널(R, G, B)의 매핑 규칙을 DCC와 엔진 간에 사전에 정의합니다.",
+    "스케일 값은 반드시 1.0으로 Apply(Freeze Transform)한 뒤 내보냅니다."
+  ],
+  "apply": [
+    "캐릭터의 발자국 위치를 텍스처 렌더 타겟에 기록하여 식생이 밟힌 자리가 서서히 복원되는 효과 구현",
+    "바람의 세기와 캐릭터의 이동 속도를 곱하여 식생이 흔들리는 주파수를 동적으로 조절",
+    "대형 보스가 지나갈 때 주변 풀과 나무가 광범위하게 밀려나는 구역(Radial Push) 셰이더 적용"
+  ],
+  "pitfalls": [
+    "{'mistake': '셰이더의 WPO 계산에서 캐릭터와 식생의 스케일 단위를 맞추지 않아 반응 범위가 너무 넓거나 좁음', 'fix': '월드 좌표계 기준의 미터 단위를 기준으로 통일하고 거리 계산 노드의 배수 값을 조정합니다.'}",
+    "{'mistake': '버텍스 컬러 마스크가 유실되어 모든 식생이 캐릭터에 반응함', 'fix': 'DCC에서 내보낼 때 Vertex Color 옵션이 활성화되어 있는지 확인하고 엔진 임포트 설정에서 체크합니다.'}",
+    "{'mistake': '지나치게 복잡한 거리 계산 노드로 인해 GPU 프레임 드랍 발생', 'fix': '거리 계산 주기를 줄이거나 카메라와의 거리에 따라 인터랙션 연산을 생략하는 로드스파링(LOD)을 적용합니다.'}"
+  ],
+  "at": "2026-12-12T08:52:31+00:00"
+}

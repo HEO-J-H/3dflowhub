@@ -1,0 +1,74 @@
+{
+  "id": "blender-poke-faces-acbe",
+  "guide_id": "blender-poke-faces-acbe",
+  "tool": "Blender",
+  "name": "Poke Faces",
+  "title": "Poke — 면 가운데 점 넣기",
+  "overview": "Blender의 Poke Faces는 선택한 폴리곤 면의 중심에 Vertex를 생성하고 기존 모서리와 연결해 삼각형 구조로 분할합니다. 평면적인 사각형이나 다각형 면을 피라미드 형태로 입체화하거나 로우폴리곤 그래픽 스타일을 구현할 때 주로 활용됩니다.",
+  "access": "Edit Mode에서 Face Select 모드로 전환한 뒤 상단 메뉴 Mesh > Faces > Poke Faces를 클릭하거나, Hotkey Alt + P를 눌러 실행합니다. 또는 공중 메뉴(Spacebar 또는 F3)에서 'Poke Faces'를 검색하여 실행할 수 있습니다.",
+  "options": [
+    {
+      "name": "Offset",
+      "value": "",
+      "effect": "중심에 생성된 Vertex의 높낮이를 조절하여 안쪽으로 파이게 하거나 뾰족하게 튀어나오게 만듭니다.",
+      "tip": "수치를 양수로 높이면 뾰족한 뿔 형태가 되고, 음수로 낮추면 안쪽으로 움푹 들어간 형태가 됩니다."
+    },
+    {
+      "name": "Use Center Average",
+      "value": "Checked",
+      "effect": "선택된 면들의 평균 중심 위치를 기준으로 Vertex를 생성합니다.",
+      "tip": "복수의 비정형 면을 다룰 때 중심점이 한쪽으로 치우치는 현상을 막아줍니다."
+    },
+    {
+      "name": "Even Offset",
+      "value": "Unchecked",
+      "effect": "면의 크기와 상관없이 일정한 간격과 오프셋을 유지하도록 보정합니다.",
+      "tip": "크기가 다른 여러 면에 동시에 Poke를 적용할 때 왜곡을 줄이려면 켭니다."
+    },
+    {
+      "name": "Quadrangulate",
+      "value": "Unchecked",
+      "effect": "생성된 삼각형 구조를 인접한 면과 조합하여 사각형(Quad) 형태로 변환합니다.",
+      "tip": "삼각형 폴리곤 대신 사각형 흐름이 필요할 때 유용합니다."
+    }
+  ],
+  "modes": [],
+  "recipes": [
+    {
+      "title": "로우폴리곤 지형 만들기",
+      "steps": [
+        "Plane 오브젝트를 추가하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "Subdivide 연산을 여러 번 실행하여 면을 적당히 쪼갭니다.",
+        "Alt + P 키를 눌러 Poke Faces를 실행합니다.",
+        "Adjust Last Operation 패널에서 Offset 값을 조절해 불규칙한 산등성이 형태를 만듭니다."
+      ]
+    },
+    {
+      "title": "뾰족한 성벽 지붕 표현",
+      "steps": [
+        "원형 실린더 상단 캡 면을 선택합니다.",
+        "Inset Faces(I 키)를 이용해 안쪽에 테두리 면을 만듭니다.",
+        "Alt + P 키를 눌러 Poke Faces를 실행합니다.",
+        "Offset 값을 높여 뾰족한 원뿔형 지붕 구조로 완성합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "밀도가 매우 높은 하이폴리곤 메시 전체에 Poke Faces를 적용하면 Viewport가 멈추거나 연산이 지연될 수 있습니다.",
+    "대형 메시는 필요한 영역만 선택(Face Mask)한 뒤 부분적으로 적용하는 것이 안전합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Poke Faces를 실행했는데 면이 쪼개지지 않고 변화가 없습니다.",
+      "fix": "Vertex Mode나 Edge Mode가 아닌 Face Select 모드(숫자 3 키)에서 면을 선택했는지 확인합니다."
+    },
+    {
+      "symptom": "실행 직후 패널이 사라져서 Offset 값을 바꿀 수 없습니다.",
+      "fix": "F9 키를 누르거나 화면 좌측 하단의 Adjust Last Operation 패널을 열어 옵션을 다시 조정합니다. 다른 도구를 쓰면 패널이 사라지므로 주의합니다."
+    }
+  ],
+  "versions": "",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Poke%20Faces",
+  "grounded": false,
+  "at": "2026-12-12T08:51:58+00:00"
+}
