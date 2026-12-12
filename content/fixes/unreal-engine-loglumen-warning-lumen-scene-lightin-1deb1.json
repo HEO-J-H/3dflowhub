@@ -4,25 +4,27 @@
   "tool": "Unreal Engine",
   "error": "LogLumen: Warning: Lumen Scene lighting capture failed because distance field is missing",
   "title": "LogLumen: Warning: Lumen Scene lighting capture failed because distance field is",
-  "summary": "Unreal Engine에서 Lumen을 사용하는 동안 씬의 거표면(Distance Field) 데이터가 생성되지 않아 조명 캡처가 실패할 때 발생하는 경고 메시지입니다.",
+  "summary": "Unreal Engine에서 Lumen 구동 중 메시에 Distance Field 데이터가 없어 조명 캡처가 실패할 때 출력되는 경고입니다. Project Settings에서 Generate Mesh Distance Fields를 켜서 해결합니다.",
   "causes": [
-    "프로젝트 설정에서 Generate Mesh Distance Fields 옵션이 꺼져 있을 때",
-    "메시의 유효한 거표면(Distance Field) 데이터가 누락되었거나 계산되지 않았을 때",
-    "Lumen을 지원하지 않는 커스텀 메시나 특수 지오메트리를 사용할 때"
+    "프로젝트 설정 누락 — Project Settings에서 Generate Mesh Distance Fields가 꺼져 있는지 확인합니다.",
+    "메시 데이터 누락 — 개별 Static Mesh 에셋에 Distance Field가 제대로 빌드되지 않았는지 확인합니다.",
+    "지원 불가 지오메트리 — Lumen이 지원하지 않는 특수 에셋이나 커스텀 지오메트리를 사용했는지 확인합니다."
   ],
   "steps": [
-    "Project Settings → Rendering → Distance Fields 항목으로 이동합니다.",
-    "Generate Mesh Distance Fields 옵션을 체크하여 활성화합니다.",
-    "에디터를 재시작하여 프로젝트 전체의 거표면 데이터를 다시 빌드합니다.",
-    "거표면 데이터가 누락된 개별 Static Mesh의 상세 패널(Details)에서 Use Full Precision UVs나 Distance Field 관련 옵션을 확인합니다."
+    "메뉴바에서 Edit → Project Settings로 이동합니다.",
+    "좌측 카테고리에서 Engine → Rendering 항목을 선택합니다.",
+    "Lighting 섹션에서 Generate Mesh Distance Fields 옵션을 찾아서 체크합니다.",
+    "에디터를 재시작하여 프로젝트 전체의 메시 거표면 데이터를 다시 빌드합니다.",
+    "개별 에셋의 문제가 의심되면 Content Browser에서 해당 Static Mesh를 더블 클릭하여 엽니다.",
+    "Details 패널에서 Build Settings의 Generate Lightmap UVs나 Distance Field 관련 설정을 확인합니다."
   ],
   "check": [
     "Output Log에서 LogLumen 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "Viewport의 Show → Visualize → Mesh Distance Fields를 켜서 씬에 거표면이 올바르게 생성되었는지 확인합니다."
+    "Viewport의 Show → Visualize → Mesh Distance Fields 메뉴를 켜서 씬에 거표면 시각화 데이터가 정상적으로 표시되는지 확인합니다."
   ],
   "prevent": [
-    "신규 프로젝트 생성 시 기본값으로 Lumen을 사용하는 경우 거표면 생성 옵션을 항상 켜둡니다.",
-    "커스텀 Viewport 메시를 임포트할 때 거표면 빌드 설정이 누락되지 않도록 확인합니다."
+    "신규 프로젝트를 생성할 때 Lumen을 사용하는 경우 프로젝트 설정에서 거표면 생성 옵션이 켜져 있는지 먼저 확인합니다.",
+    "복잡한 커스텀 Static Mesh를 임포트할 때 Distance Field 빌드 옵션이 누락되지 않도록 주의합니다."
   ],
   "keywords": [
     "Lumen Distance Field missing",
@@ -46,5 +48,21 @@
       "author": "CG Foundry"
     }
   ],
-  "visuals_at": "2026-12-06T05:33:16+00:00"
+  "visuals_at": "2026-12-06T05:33:16+00:00",
+  "improved_at": "2026-12-12T12:42:28+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "메시의 스케일이 너무 작거나 커서 거표면 계산이 비정상적일 때 — 에셋의 Transform 스케일을 1로 적용하고 재빌드합니다.",
+    "Nanite 메시에서 충돌이나 호환 문제로 거표면이 누락될 때 — 메시 설정에서 Nanite 빌드 상태와 충돌 옵션을 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Generate Mesh Distance Fields를 켜도 경고가 계속 나타나요.",
+      "a": "프로젝트 설정을 바꾼 뒤 에디터를 완전히 재시작했는지 확인하고, 여전히 문제가 되는 특정 Static Mesh 에셋의 상세 패널에서 거표면 빌드 상태를 다시 점검합니다."
+    },
+    {
+      "q": "Distance Field를 켜면 성능에 영향이 있나요?",
+      "a": "거표면을 생성하면 빌드 시간과 메모리가 추가로 소모되므로, Lumen이나 하드웨어 레이트레이싱을 사용하는 프로젝트에서만 활성화하는 것이 좋습니다."
+    }
+  ]
 }

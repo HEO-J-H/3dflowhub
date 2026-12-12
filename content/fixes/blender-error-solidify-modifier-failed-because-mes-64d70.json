@@ -4,24 +4,26 @@
   "tool": "Blender",
   "error": "Error: Solidify modifier failed because mesh has non-uniform scale",
   "title": "Error: Solidify modifier failed because mesh has non-uniform scale 오류 해결 방법",
-  "summary": "Blender에서 Solidify modifier를 사용할 때 오브젝트의 스케일 값이 균일하지 않으면 계산에 실패하여 이 오류 메시지가 나타납니다. X, Y, Z축의 스케일 비율이 서로 다를 때 발생합니다.",
+  "summary": "Blender에서 Solidify modifier 사용 시 오브젝트의 X, Y, Z축 스케일 값이 균일하지 않을 때 발생하는 계산 실패 오류를 해결합니다. Object 모드에서 스케일을 초기화하는 방법을 다룹니다.",
   "causes": [
-    "Object 모드에서 오브젝트를 한쪽 축으로만 늘리거나 줄인 경우",
-    "스케일 값을 적용(Apply)하지 않은 채 Modifier를 추가한 경우"
+    "Object 모드 스케일 불균일 — X, Y, Z축의 스케일 값이 서로 다를 때 발생합니다. N 패널의 Transform 항목에서 숫자가 1.0이 아닌지 확인합니다.",
+    "미적용된 변환 값 — 오브젝트를 생성하거나 크기를 바꾼 뒤 Apply를 실행하지 않아 Modifier 연산에 오류가 생깁니다.",
+    "임의 축 크기 조절 — 오브젝트 모드에서 한쪽 축만 늘려 두께 계산 방향이 어그러집니다."
   ],
   "steps": [
-    "Object 모드로 전환합니다.",
-    "오브젝트를 선택하고 Hotkey Ctrl + A를 누릅니다.",
-    "메뉴에서 Scale을 선택하여 스케일 값을 1.0으로 초기화합니다.",
-    "Modifiers 패널에서 Solidify modifier를 다시 확인합니다."
+    "Viewport 상단이나 Viewport 왼쪽 모서리 메뉴를 통해 Object 모드로 전환합니다.",
+    "문제가 발생하는 오브젝트를 Mouse 좌클릭하여 선택합니다.",
+    "키보드에서 Ctrl + A를 눌러 Apply 메뉴를 엽니다.",
+    "팝업 메뉴에서 Scale을 선택하여 스케일 값을 (1.0, 1.0, 1.0)으로 초기화합니다.",
+    "Properties 패널에서 Modifier(렌치 아이콘) 탭을 열어 Solidify modifier가 정상 작동하는지 확인합니다."
   ],
   "check": [
-    "오브젝트의 스케일 값이 (1.0, 1.0, 1.0)으로 변경되었는지 확인합니다.",
-    "Viewport에서 Solidify modifier가 정상적으로 두께를 생성하는지 확인합니다."
+    "N 패널 Transform 항목에서 Scale의 X, Y, Z 값이 모두 1.0인지 확인합니다.",
+    "Viewport에서 Solidify modifier가 외곽선이나 두께를 바르게 형성하는지 확인합니다."
   ],
   "prevent": [
-    "오브젝트 크기를 변경할 때는 가능하면 Edit 모드에서 정점을 편집합니다.",
-    "Object 모드에서 스케일을 변경했다면 즉시 Ctrl + A를 눌러 Apply Scale을 실행합니다."
+    "오브젝트 크기를 바꿀 때는 가능하면 Edit 모드에서 정점을 선택해 편집합니다.",
+    "Object 모드에서 스케일을 변경했다면 작업 직후 Ctrl + A를 눌러 Apply Scale을 실행합니다."
   ],
   "keywords": [
     "Solidify modifier failed",
@@ -46,6 +48,20 @@
     }
   ],
   "visuals_at": "2026-12-12T07:41:35+00:00",
-  "improved_at": "2026-12-12T09:32:36+00:00",
-  "improve_tries": 1
+  "improved_at": "2026-12-12T12:42:26+00:00",
+  "improve_tries": 2,
+  "variants": [
+    "면 방향이 뒤집혀 두께가 안쪽으로 파고드는 경우 — Edit 모드에서 전체 선택(A) 후 Shift + N을 눌러 Recalculate Normals를 실행합니다.",
+    "중첩된 정점이 남아 있는 경우 — Edit 모드에서 전체 선택(A) 후 M 키를 누르고 By Distance를 선택해 병합합니다."
+  ],
+  "faq": [
+    {
+      "q": "Ctrl + A를 눌렀는데 메뉴가 다르게 나와요.",
+      "a": "Edit 모드에서는 Apply 메뉴가 나오지 않습니다. 반드시 상단 모드 전환 메뉴에서 Object 모드로 바꾼 뒤 Ctrl + A를 누르세요."
+    },
+    {
+      "q": "스케일을 1로 만들었는데도 두께가 이상하게 두껍거나 얇아요.",
+      "a": "오브젝트 크기 자체가 너무 크거나 작기 때문입니다. Solidify modifier 패널의 Thickness 값을 줄이거나 늘려 조절하세요."
+    }
+  ]
 }
