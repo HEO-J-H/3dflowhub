@@ -1,0 +1,77 @@
+{
+  "id": "usd-material-variant-authoring",
+  "title": "USD 머티리얼 변형 및 바리언트 저작",
+  "task": "Author and manage multiple material variants and look-dev switches within a Universal Scene Description (USD) stage pipeline.",
+  "summary": "Universal Scene Description(USD) 스테이지 안에서 여러 머티리얼 Variant와 룩스펙 스위치를 관리하고 전환하는 방법입니다. 각 DCC와 엔진은 USD 코어 라이브러리와 씬 그래프 해석 방식이 달라서 바인딩 오버라이드와 Variant Set 구성 경로에 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Output / Scene 또는 File → Export / Import → Universal Scene Description",
+      "how": "USD 아웃라이너나 지오메트리 노드를 통해 Material Variant를 정의하고 익스포트 시 바인딩 설정을 포함합니다.",
+      "strength": "오픈소스 파이프라인과의 가벼운 연동",
+      "limit": "복잡한 컴포지션 아크의 실시간 뷰포트 미리보기 제한"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "File → Export → USD 또는 USD Stage 오브젝트",
+      "how": "USD 스테이지를 로드한 뒤 프로퍼티 패널에서 Variant Set을 선택하거나 슬매틱 머티리얼 맵을 통해 오버라이드를 관리합니다.",
+      "strength": "익숙한 아티스트 인터페이스와 안정적인 익스포트",
+      "limit": "네이티브 씬 그래프 기반의 고급 컴포지션 제어 한계"
+    },
+    {
+      "tool": "Maya",
+      "where": "File → Export All / Selection (USD Export) 또는 USD Layer Editor",
+      "how": "USD Layer Editor와 LOPs 워크플로우를 통해 Material Variant Set을 생성하고 Prims에 바인딩 오버라이드를 적용합니다.",
+      "strength": "VFX 파이프라인 표준에 맞춘 강력한 씬 구조 제어",
+      "limit": "설정 과정의 학습 곡선이 높음"
+    },
+    {
+      "tool": "Houdini",
+      "where": "LOPs 네트워크 → USD Primitive / USD Material / Variant Edit 노드",
+      "how": "LOP 네트워크에서 Material Library 노드로 룩업을 구성하고 Variant Edit 노드로 머티리얼 스위치를 조립합니다.",
+      "strength": "절차적 방식의 정교한 룩스펙 및 Variant 제어",
+      "limit": "라이트급 아티스트에게는 다소 복잡한 노드 구조"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → USD Stage 패널 / Level Sequencer",
+      "how": "USD Stage 창에서 외부 USD 파일을 불러온 뒤 Variant Sets 드롭다운을 통해 룩스펙과 머티리얼 변형을 실시간으로 전환합니다.",
+      "strength": "실시간 렌더러 환경에서의 즉각적인 룩데브 확인",
+      "limit": "커스텀 USD 셰이더 매핑 시 별도 설정 필요"
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 룩스펙 변형을 절차적으로 자동 관리할 때",
+      "tool": "Houdini",
+      "why": "LOPs와 Variant Edit 노드를 활용해 수백 개의 에셋에 일괄적으로 룩스펙 스위치를 적용할 수 있기 때문입니다."
+    },
+    {
+      "case": "실시간 엔진에서 클라이언트와 함께 즉시 룩을 확정할 때",
+      "tool": "Unreal Engine",
+      "why": "USD Stage 패널과 Level Sequencer를 통해 변형된 머티리얼 셋을 실시간으로 보여줄 수 있기 때문입니다."
+    },
+    {
+      "case": "전통적인 에셋 제작 파이프라인에서 가볍게 USD로 내보낼 때",
+      "tool": "Maya",
+      "why": "USD Layer Editor가 직관적으로 제공되어 아티스트가 머티리얼 바인딩 오버라이드를 쉽게 구성할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "서로 다른 DCC 간에 머티리얼 경로가 깨지지 않도록 USD 내에서 상대 경로 또는 공통 Material Scope 구조를 유지합니다.",
+    "Blender와 Maya 간 스케일 단위(Meter vs Centimeter)를 일치시켜 익스포트합니다.",
+    "Z-Up 또는 Y-Up 축 체계를 사전에 통일하여 스테이지 조립 시 방향 틀어짐을 방지합니다.",
+    "Variant Set 이름과 프림(Prim) 패스명을 팀 내 표준 규칙으로 고정합니다."
+  ],
+  "apply": [
+    "Houdini로 대규모 환경 에셋을 생성하고 머티리얼 Variant를 구성한 뒤 Unreal Engine의 USD Stage로 불러와 실시간 라이팅을 잡습니다.",
+    "Maya에서 에셋별 머티리얼 바인딩 오버라이드를 USD 레이어로 분리하여 레벨 디자인 단계에서 룩스펙을 선택적으로 로드합니다.",
+    "Blender와 3ds Max 간의 베이스 지오메트리를 USD로 공유하며 텍스처 바인딩 베리에이션을 테스트합니다."
+  ],
+  "pitfalls": [
+    "{'fault': 'USD 익스포트 시 머티리얼 경로가 절대 경로로 고정되어 다른 PC에서 열리지 않음', 'fix': '익스포트 옵션에서 상대 경로(Relative Paths)를 활성화하거나 USD 코어에서 경로를 수정합니다.'}",
+    "{'fault': 'Unreal Engine의 USD Stage에서 Variant 드롭다운이 활성화되지 않음', 'fix': 'USD 파일 내에 Variant Set 구문이 올바르게 정의되었는지 아웃라이너에서 Prim 구조를 확인합니다.'}",
+    "{'fault': '머티리얼 오버라이드가 뷰포트에 반영되지 않고 기본 셰이더로 나옴', 'fix': 'Material Binding API가 올바른 Prim에 적용되었는지, 셰이더 바인딩 서브레이어가 상위에 위치하는지 확인합니다.'}"
+  ],
+  "at": "2026-12-12T02:51:10+00:00"
+}
