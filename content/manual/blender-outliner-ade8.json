@@ -1,0 +1,117 @@
+{
+  "id": "blender-outliner-ade8",
+  "guide_id": "blender-outliner-ade8",
+  "tool": "Blender",
+  "name": "Outliner",
+  "title": "아웃라이너 — 씬 정리",
+  "overview": "Blender의 Outliner는 씬 내 모든 데이터를 계층 구조로 나열하고 제어하는 핵심 허브입니다. 내부적으로는 씬 Graph(Scene Graph)의 데이터 블록을 실시간으로 반영하여 오브젝트, 컬렉션, 데이터 블록 간의 관계를 관리합니다.",
+  "access": "기본 레이아웃 기준 화면 우측 상단의 Outliner 패널을 직접 확인하거나, 새 에디터 창을 열어 에디터 유형을 Outliner로 변경합니다.",
+  "options": [
+    {
+      "name": "View Layer",
+      "value": "",
+      "effect": "현재 뷰 레이어에 포함된 오브젝트와 데이터 구조를 표시합니다.",
+      "tip": "여러 뷰 레이어를 다룰 때 활성 레이어의 포함 여부를 확인합니다."
+    },
+    {
+      "name": "Orphan Data",
+      "value": "",
+      "effect": "씬에서 사용되지 않는 유령 데이터(메시, 머티리얼 등)를 표시합니다.",
+      "tip": "파일 용량을 줄이기 위해 불필요한 데이터를 정리할 때 사용합니다."
+    },
+    {
+      "name": "Filter",
+      "value": "",
+      "effect": "컬렉션, 오브젝트 타입, 제한 컬럼 등을 조건별로 필터링합니다.",
+      "tip": "특정 타입의 오브젝트만 빠르게 찾으려 할 때 활성화합니다."
+    },
+    {
+      "name": "Hide in Viewport",
+      "value": "",
+      "effect": "Viewport에서 해당 오브젝트를 숨깁니다.",
+      "tip": "시야를 가리는 오브젝트를 일시적으로 감출 때 사용합니다."
+    },
+    {
+      "name": "Disable in Renders",
+      "value": "",
+      "effect": "최종 렌더링 시 해당 오브젝트를 제외합니다.",
+      "tip": "보조 가이드나 임시 오브젝트가 렌더링에 나오지 않도록 설정합니다."
+    },
+    {
+      "name": "Selectable",
+      "value": "",
+      "effect": "Viewport에서 Mouse 클릭으로 선택되지 않도록 잠급니다.",
+      "tip": "배경이나 바닥 오브젝트를 실수로 건드리지 않게 고정합니다."
+    },
+    {
+      "name": "Collections",
+      "value": "",
+      "effect": "오브젝트를 그룹화하여 체계적으로 관리합니다.",
+      "tip": "M 키를 눌러 새 컬렉션으로 빠르게 묶을 수 있습니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "View Layer",
+      "desc": "현재 렌더링 및 작업 중인 뷰 레이어의 오브젝트 계층을 보여줍니다."
+    },
+    {
+      "name": "Blender File",
+      "desc": "현재 .blend 파일에 로드된 모든 데이터 블록(메시, 머티리얼, 텍스처 등)을 계층 없이 원본 데이터 기준으로 보여줍니다."
+    },
+    {
+      "name": "Orphan Data",
+      "desc": "참조가 끊겨 메모리를 차지하는 유령 데이터만 모아서 보여줍니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "대규모 씬에서 이름으로 오브젝트 빠르게 찾기",
+      "steps": [
+        "Outliner 상단의 검색창을 클릭하거나 Hotkey를 사용합니다.",
+        "찾으려는 오브젝트의 이름을 입력합니다.",
+        "검색 결과로 필터링된 목록에서 해당 오브젝트를 확인합니다.",
+        "필요한 경우 오브젝트를 클릭하여 바로 선택합니다."
+      ]
+    },
+    {
+      "title": "부모-자식 관계 설정 및 해제",
+      "steps": [
+        "3D Viewport 또는 Outliner에서 자식으로 만들 오브젝트를 선택합니다.",
+        "오브젝트를 드래그하여 부모가 될 오브젝트 위로 올립니다.",
+        "Mouse 버튼을 놓아 부모-자식 관계를 형성합니다.",
+        "관계를 해제하려면 Alt+P 키를 누릅니다."
+      ]
+    },
+    {
+      "title": "미사용 데이터 정리로 파일 용량 줄이기",
+      "steps": [
+        "Outliner 모드를 Blender File 또는 Orphan Data로 전환합니다.",
+        "Purge All 버튼을 클릭하여 참조되지 않는 데이터를 삭제합니다.",
+        "파일을 저장하여 정리된 상태를 유지합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "오브젝트와 컬렉션이 수만 개로 늘어나면 Outliner의 실시간 갱신 부하가 커질 수 있습니다.",
+    "필터 기능을 적극 활용하여 불필요한 데이터 표시를 줄이면 반응 속도가 빨라집니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Outliner에서 오브젝트가 보이지 않습니다.",
+      "fix": "상단의 Filter 메뉴에서 해당 오브젝트 타입이나 컬렉션 필터가 꺼져 있는지 확인합니다."
+    },
+    {
+      "symptom": "오브젝트가 Viewport에서 선택되지 않습니다.",
+      "fix": "Outliner의 제한 컬럼에서 Selectable 아이콘(Mouse 커서 모양)이 꺼져 있는지 확인합니다."
+    },
+    {
+      "symptom": "렌더링할 때 오브젝트가 자꾸 빠집니다.",
+      "fix": "Outliner 우측의 Disable in Renders 아이콘(카메라 모양)이 켜져 있는지 확인합니다."
+    }
+  ],
+  "versions": "Blender 4.0 이상 버전에서는 검색 필터와 데이터 블록 탐색 UI가 개선되었습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/editors/outliner/index.html",
+  "grounded": false,
+  "at": "2026-12-12T00:40:35+00:00"
+}
