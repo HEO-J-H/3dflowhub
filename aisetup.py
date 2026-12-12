@@ -141,6 +141,17 @@ PINNED = [{
     "level": "쉬움",
     "risk": "라이선스 표기가 GitHub(GPL-3.0)와 사이트(GPL-2.0)에서 달라요 — 상업 작업 전 원문 확인",
     "idea": "'Blender + MCP 연결' 과 'AI 내장 Blender(Angelo)' 를 비교하는 한국어 가이드 — 설치 난이도·비용·할 수 있는 일",
+}, {
+    "id": "graphdeco-inria/gaussian-splatting", "area": "로컬 AI 3D 생성 (내 PC에서 이미지·글 → 3D)",
+    "repo": "graphdeco-inria/gaussian-splatting", "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+    "stars": 24710, "pushed": "2025-10-17", "license": "NOASSERTION",
+    "desc": "Original reference implementation of 3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+    "what": "사진·영상 여러 장으로 3D 장면을 만드는 가우시안 스플래팅의 원조 연구 코드예요(INRIA, SIGGRAPH 2023). "
+            "기술의 출발점이라 배경을 이해하기 좋지만, 직접 돌리기는 어렵고 2025년 10월 이후 업데이트가 거의 없어요.",
+    "need": "NVIDIA GPU(학습 시 VRAM 24GB 권장) + CUDA + COLMAP, 명령줄 작업",
+    "level": "어려움",
+    "risk": "연구·비상업용 전용 라이선스(Inria) — 상업 작업에 쓸 수 없어요. 상업용은 gsplat(Apache-2.0) 등을 확인",
+    "idea": "사진으로 가우시안 스플래팅 만들기 입문 가이드 — 원조 코드는 배경, 실습은 SuperSplat·gsplat 같은 쉬운 도구로",
 }]
 
 

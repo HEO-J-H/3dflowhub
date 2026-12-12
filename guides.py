@@ -41,6 +41,7 @@ CATALOG: list[tuple[str, str, str, str, str | None]] = [
     ("AI 3D", "AI 메시 생성", "Stable Fast 3D", "Stable Fast 3D — 이미지에서 몇 초 만에 3D 에셋 만들기", "https://github.com/Stability-AI/stable-fast-3d"),
     ("AI 3D", "AI 메시 생성", "TripoSR", "TripoSR — 이미지 한 장으로 빠르게 3D 메시 만들기", "https://github.com/VAST-AI-Research/TripoSR"),
     ("AI 3D", "AI 메시 생성", "Meshy API and web app", "Meshy로 텍스트·이미지에서 3D 모델 만들기", "https://docs.meshy.ai/"),
+    ("AI 3D", "가우시안 스플래팅", "Photos to Gaussian Splatting", "사진·영상으로 가우시안 스플래팅 만들기 — 원조 연구 코드와 쉬운 도구 비교", "https://github.com/graphdeco-inria/gaussian-splatting"),
     ("AI 3D", "가우시안 스플래팅", "SuperSplat editor", "SuperSplat으로 가우시안 스플래팅 정리·편집하기", "https://github.com/playcanvas/supersplat"),
     # 3ds Max — 모디파이어
     ("3ds Max", "모디파이어", "Edit Poly modifier", "Edit Poly 모디파이어 — 폴리곤 모델링의 기본", None),
