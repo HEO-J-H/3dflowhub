@@ -1,0 +1,138 @@
+{
+  "id": "blender-particle-system-hair-2dbf",
+  "guide_id": "blender-particle-system-hair-2dbf",
+  "tool": "Blender",
+  "name": "Particle system hair",
+  "title": "Particle 헤어",
+  "overview": "Blender의 Particle 시스템 Hair 기능은 메쉬 오브젝트 표면에 가닥 기반의 섬유질 요소를 생성하는 Procedural 시뮬레이션 도구입니다. 내부적으로 정점 데이터와 가중치를 기반으로 스트랜드를 분배하고, 파이프라인 전용 Modifier 스택을 거쳐 Viewport에 렌더링 가능한 지오메트리를 계산합니다.",
+  "access": "Properties 패널(오른쪽 하단) → Particle Properties(파란색 입자 아이콘) 탭 클릭 → + 버튼으로 Particle 슬롯 추가",
+  "options": [
+    {
+      "name": "Number",
+      "value": "1 ~ 10,000+",
+      "effect": "생성할 전체 부모 헤어 스트랜드의 개수를 조절합니다.",
+      "tip": "Viewport 작업 시에는 값을 낮추고 렌더 시에만 높여 작업 속도를 유지합니다."
+    },
+    {
+      "name": "Hair Length",
+      "value": "0.001m ~",
+      "effect": "모든 헤어 스트랜드의 기본 길이를 일괄적으로 조절합니다.",
+      "tip": "길이를 조정한 뒤에는 반드시 Particle Edit 모드에서 브러시로 다듬어야 어색하지 않습니다."
+    },
+    {
+      "name": "Segments",
+      "value": "2 ~ 100",
+      "effect": "헤어 스트랜드의 곡선을 부드럽게 표현하기 위한 마디(분할) 개수를 설정합니다.",
+      "tip": "값이 높으면 둥글게 꺾이지만 Viewport 성능이 떨어지므로 보통 5~10 사이로 설정합니다."
+    },
+    {
+      "name": "Children",
+      "value": "None / Simple / Interpolated",
+      "effect": "부모 헤어 주변에 자식 헤어를 대량으로 복제하여 모발의 숱을 풍성하게 만듭니다.",
+      "tip": "Interpolated 옵션을 선택하면 자연스럽게 부모 가닥 사이를 채워줍니다."
+    },
+    {
+      "name": "Display Step",
+      "value": "1 ~ 10",
+      "effect": "Viewport 화면에서 렌더링될 때와 달리, 작업 중에 표시되는 세그먼트 단계를 줄여 성능을 확보합니다.",
+      "tip": "작업 속도가 느릴 때 이 값을 낮추면 가벼워집니다."
+    },
+    {
+      "name": "Render Step",
+      "value": "1 ~ 10",
+      "effect": "최종 렌더링 이미지나 애니메이션에서 적용될 곡선의 세밀함을 결정합니다.",
+      "tip": "최종 렌더 전에는 반드시 Display Step보다 높거나 같게 설정해야 부드러운 곡선이 나옵니다."
+    },
+    {
+      "name": "Radius",
+      "value": "0.0m ~",
+      "effect": "자식 헤어가 부모 헤어 주변으로 퍼지는 최대 반경을 설정합니다.",
+      "tip": "값이 너무 크면 털이 붕 뜨거나 엉킨 것처럼 보일 수 있습니다."
+    },
+    {
+      "name": "Clump",
+      "value": "-1.0 ~ 1.0",
+      "effect": "자식 헤어들이 끝부분이나 뿌리쪽으로 모이도록 뭉침 현상을 부여합니다.",
+      "tip": "캐릭터의 젖은 머리나 자연스러운 털 질감을 표현할 때 필수적입니다."
+    },
+    {
+      "name": "Kink",
+      "value": "Nothing / Curl / Radial / Wave / Braid",
+      "effect": "헤어 스트랜드 전체에 파도나 곱슬거리는 형태의 변형을 추가합니다.",
+      "tip": "곱슬머리나 털의 미세한 꼬임 표현에 유용합니다."
+    },
+    {
+      "name": "Roughness",
+      "value": "Uniform / Endpoint / Random",
+      "effect": "스트랜드에 무작위 불규칙성을 주어 뻣뻣하거나 정돈된 느낌을 분산시킵니다.",
+      "tip": "너무 인위적인 느낌이 들 때 Random 값을 살짝 주면 자연스러워집니다."
+    },
+    {
+      "name": "Hair Dynamics",
+      "value": "체크박스",
+      "effect": "물리 시뮬레이션을 활성화하여 바람이나 캐릭터 움직임에 따라 머리카락이 흔들리게 합니다.",
+      "tip": "캐릭터 애니메이션과 연동할 때 필수적으로 켜야 합니다."
+    },
+    {
+      "name": "Gravity",
+      "value": "0.0 ~ 2.0",
+      "effect": "헤어 시뮬레이션 시 아래로 처지는 중력의 영향을 조절합니다.",
+      "tip": "중력이 너무 강하면 머리가 지나치게 처지므로 0.5~1 사이로 맞춘 뒤 조정합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Object Mode / Particle Edit",
+      "desc": "Particle Edit 모드로 전환하면 Viewport에서 직접 빗기(Comb), 자르기(Cut), 길이 조절(Length), 부풀리기(Puff) 등의 브러시 툴로 헤어의 형태를 세밀하게 조형할 수 있습니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "캐릭터 두피 영역 제한 (Vertex Group)",
+      "steps": [
+        "Object 데이터 속성에서 Vertex Groups에 새로운 그룹을 추가합니다.",
+        "Weight Paint 모드로 전환하여 머리카락이 자라날 두피 영역에 칠합니다.",
+        "Particle Properties 탭의 Vertex Groups 항목에서 Density에 해당 그룹을 지정합니다."
+      ]
+    },
+    {
+      "title": "바람에 날리는 헤어 시뮬레이션 설정",
+      "steps": [
+        "Physics 패널에서 Hair Dynamics를 활성화하고 Quality 단계를 5 이상으로 올립니다.",
+        "Viewport에서 Force Field(예: Wind)를 추가하여 바람 오브젝트를 배치합니다.",
+        "Timeline 재생 버튼을 눌러 헤어가 바람에 반응하는 움직임을 확인합니다."
+      ]
+    },
+    {
+      "title": "Cycles 렌더를 위한 Principled Hair BSDF 연결",
+      "steps": [
+        "Material Properties에서 새로운 재질을 만들고 기본 Surface를 Principled Hair BSDF로 바꿉니다.",
+        "Color 및 Melanin 값을 조절하여 모발의 색상과 멜라닌 농도를 설정합니다.",
+        "F12 키를 눌러 렌더 뷰에서 가닥 단위로 렌더링되는지 확인합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "Viewport에서 헤어 밀도가 너무 높으면 Viewport FPS가 급감하므로 Display 패널의 Percentage 값을 낮춰 미리보기 밀도를 줄입니다.",
+    "Children 탭의 자식 헤어 개수가 많을 경우 씬 전체 연산이 무거워지므로 작업 중에는 Children을 끄거나 Simple로 낮춥니다.",
+    "Viewport Display에서 난잡한 선 정리가 필요할 때는 스텝 분할(Segments) 값을 최소화하여 작업합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Particle Edit 모드로 진입했는데 브러시가 전혀 반응하지 않거나 에러가 납니다.",
+      "fix": "메쉬 오브젝트의 스케일(Scale) 값이 1.0이 아닐 때 발생합니다. Object 모드에서 Ctrl+A를 누르고 Apply → All Transforms를 실행한 후 다시 시도합니다."
+    },
+    {
+      "symptom": "헤어 스트랜드의 방향이 두피 안쪽으로 파고들거나 제멋대로 뻗어 나갑니다.",
+      "fix": "Edit 모드에서 메쉬 전체를 선택한 후 상단 메뉴 Mesh → Normals → Recalculate Outside(Shift+N)를 실행하여 법선 방향을 바로잡습니다."
+    },
+    {
+      "symptom": "최종 렌더링 이미지에서 머리카락 가닥이 너무 가늘거나 아예 보이지 않습니다.",
+      "fix": "Material Properties에서 전용 재질이 제대로 할당되었는지 확인하고, Render 패널 내 Strand Thickness(가닥 두께) 설정을 조정합니다."
+    }
+  ],
+  "versions": "Blender 3.3 이후부터는 전통적인 Particle Hair 시스템 외에도 새로운 Curve 기반 Hair(Geometry Nodes 연동) 워크플로우가 도입되었으나, 기존 Particle System Hair 기능은 구형 파이프라인 및 호환성을 위해 여전히 유지되고 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Particle%20system%20hair",
+  "grounded": false,
+  "at": "2026-12-12T04:41:15+00:00"
+}
