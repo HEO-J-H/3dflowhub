@@ -5,20 +5,18 @@
   "group": "페인트",
   "name": "Polypaint from texture",
   "title": "텍스처에서 Polypaint",
-  "summary": "Polypaint from texture는 이미지 파일을 메쉬에 직접 입혀 정점 색으로 변환해 빠르게 색칠하고 텍스처 Baking 등에 활용합니다.",
+  "summary": "ZBrush의 Polypaint From Texture 기능을 이용해 이미지 파일을 메쉬의 정점 색상으로 변환하고, 텍스처를 입히거나 Baking 작업을 할 때 사용합니다.",
   "when": [
     "UV가 없는 모델에 빠르게 색을 입히고 싶을 때",
     "텍스처를 정점 색으로 변환해 실시간 Viewport 색상으로 작업할 때",
     "Baking 전 색상 정보를 미리 확인하고 싶을 때"
   ],
   "steps": [
-    "Tool > Polypaint > Load Texture (또는 Shift+F, Texture 팔레트에서 Load Texture) 로 이미지 로드",
-    "Texture 팔레트 > Polypaint From Texture 버튼 클릭",
-    "팝업에서 원하는 채널(R,G,B,Alpha) 선택 후 Apply 클릭",
-    "Viewport에서 Colorize 모드가 켜진 것을 확인하고 Brush (B) 로 추가 색칠 가능",
-    "필요 시 Colorize (Shift+F) 로 기존 Polypaint을 켜고 조정",
-    "완료 후 Color > Export > Vertex Colors 로 정점 색을 저장",
-    "(선택) Geometry > Modify Topology > Decimation Master 로 폴리 수 줄이기"
+    "Texture Palette에서 Import 버튼을 눌러 이미지 로드",
+    "Tool > Polypaint 메뉴 확장",
+    "Polypaint From Texture 버튼 클릭",
+    "Viewport에서 Colorize가 켜진 것을 확인하고 브러시로 추가 색칠",
+    "완료 후 Tool > Texture Map 메뉴에서 정점 색상 저장"
   ],
   "params": [
     {
@@ -50,24 +48,32 @@
     {
       "title": "초기 스컬프팅 색상 배치",
       "steps": [
-        "Texture 팔레트에서 원하는 컬러 레퍼런스 이미지 로드",
-        "Polypaint From Texture 로 전체 메쉬에 색 입히기",
-        "Brush 로 강조하고 싶은 부위만 추가 색칠"
+        "Texture Palette에서 컬러 레퍼런스 이미지 로드",
+        "Polypaint From Texture로 전체 메쉬에 색 입히기",
+        "브러시로 강조할 부위만 추가로 칠하기"
       ]
     },
     {
-      "title": "게임용 저폴리 모델에 색상 Baking",
+      "title": "게임용 저폴리 모델 색상 Baking",
       "steps": [
-        "UV 없이 모델을 준비",
-        "Polypaint From Texture 로 전체 색 입히기",
-        "Export > Vertex Colors 로 저장 후 엔진에 Import"
+        "모델 준비 후 텍스처 이미지 불러오기",
+        "Polypaint From Texture로 전체 색 입히기",
+        "텍스처 맵 메뉴를 통해 엔진에 Export"
+      ]
+    },
+    {
+      "title": "디테일한 텍스처 투영",
+      "steps": [
+        "고해상도 소스 이미지 준비",
+        "폴리페인트 변환을 거쳐 세부 질감 반영",
+        "추가 스컬프팅과 함께 색상 보정"
       ]
     }
   ],
   "mistakes": [
     "텍스처 Resolution가 낮아 정점 색이 거칠게 보임 → 고해상도 이미지 사용",
-    "이미 적용된 Polypaint이 있을 때 바로 Load Texture 하면 색이 겹침 → 먼저 Colorize (Shift+F) 로 기존 색을 초기화",
-    "채널 선택을 잘못해 알파만 적용 → 올바른 RGB 채널을 선택 후 재시도"
+    "이미 적용된 폴리페인트가 있을 때 색이 겹침 → 기존 색을 초기화하고 재적용",
+    "채널 선택을 잘못해 색상이 다르게 들어감 → 올바른 RGB 채널을 선택 후 재시도"
   ],
   "related": [
     "Texture",
@@ -96,5 +102,7 @@
     "Load Texture",
     "Texture"
   ],
-  "at": "2026-11-10T04:51:53.886477+00:00"
+  "at": "2026-11-10T04:51:53.886477+00:00",
+  "improved_at": "2026-12-12T10:33:07.605068+00:00",
+  "improve_note": "ZBrush 실제 메뉴 경로에 맞춰 1단계의 텍스처 불러오기 경로와 마지막 단계의 저장 경로를 수정함."
 }

@@ -5,19 +5,19 @@
   "group": "이펙트",
   "name": "Bifrost Graph basics",
   "title": "Bifrost — 노드 Effect",
-  "summary": "Bifrost Graph는 Maya에서 노드 기반으로 Particle·유체·연기 시뮬레이션을 시각적으로 만들고 편집할 수 있는 툴입니다.",
+  "summary": "Bifrost Graph는 Maya에서 노드 기반으로 입자, 유체, 연기 시뮬레이션을 시각적으로 제작하고 편집하는 기능이다. 복잡한 Particle 흐름을 제어하거나 시뮬레이션 결과를 캐시할 때 쓴다.",
   "when": [
     "복잡한 Particle 흐름을 직접 제어하고 싶을 때",
-    "다양한 입자 속성을 노드로 연결해 실시간 피드백을 확인하고 싶을 때",
+    "입자 속성을 노드로 연결해 실시간 피드백을 확인하고 싶을 때",
     "시뮬레이션 결과를 캐시하고 다른 씬에 재사용하려 할 때"
   ],
   "steps": [
-    "Maya 메뉴 → Bifrost → Bifrost Graph Editor 열기 (Shift+Ctrl+G)",
-    "Create → Emit From 노드 추가 후 원하는 메쉬에 연결",
-    "필요한 변형을 위해 Add → Turbulence, Collision 등 추가 노드 연결",
-    "각 노드의 Attribute 창에서 파라미터(예: Particle Count, Lifetime) 설정",
-    "Graph 상단의 Cook 버튼을 눌러 시뮬레이션 실행",
-    "시뮬레이션이 만족스러우면 Bifrost → Cache → Create Cache 로 결과 저장"
+    "Windows 메뉴 → General Editors → Bifrost Graph Editor 선택",
+    "Tab 키를 눌러 노드 검색창을 띄우고 필요한 시뮬레이션 노드 추가",
+    "Tab 키를 눌러 Emit 노드를 생성하고 방출할 메쉬나 커브에 연결",
+    "Attribute Editor에서 Particle Count, Lifetime 파라미터 값 조정",
+    "Timeline의 재생 버튼을 눌러 시뮬레이션 결과를 확인",
+    "Bifrost 메뉴에서 캐시를 생성해 결과를 파일로 저장"
   ],
   "params": [
     {
@@ -49,26 +49,30 @@
     {
       "title": "물방울 떨어지는 효과",
       "steps": [
-        "Emit From 노드에 평면 메쉬 연결",
-        "Add → Gravity 노드 연결, Strength 9.8 설정",
-        "Add → Collision 노드에 바닥 메쉬 연결",
-        "Cook 후 Cache 생성"
+        "Emit 노드에 평면 메쉬를 연결해 입자 방출",
+        "중력 노드를 추가해 아래로 떨어지는 힘 설정",
+        "충돌 노드를 추가해 바닥 메쉬와 상호작용 설정"
       ]
     },
     {
       "title": "연기 시뮬레이션",
       "steps": [
-        "Emit From 노드에 스모크 도메인 메쉬 연결",
-        "Add → Turbulence 노드 추가, Scale 2.0 설정",
-        "Add → Aerodynamics 노드 연결, Viscosity 0.1 설정",
-        "Cook 후 Cache 저장"
+        "볼륨 방출 노드를 스모크 도메인 메쉬에 연결",
+        "난류 노드를 추가해 연기가 퍼지는 모양 조절"
+      ]
+    },
+    {
+      "title": "바람에 날리는 먼지",
+      "steps": [
+        "포인트 방출 노드를 넓은 영역에 배치",
+        "벡터 노드를 연결해 한쪽 방향으로 흐르는 바람 구현"
       ]
     }
   ],
   "mistakes": [
-    "입자 수를 과도하게 높이면 Cook 시간이 급격히 늘어납니다 → Particle Count를 적절히 낮추고 필요 시 Sub‑Division 사용",
-    "Collision 메쉬에 Transform이 적용돼 있으면 입자가 통과합니다 → 캐시 전 Apply Transform (Modify → Freeze Transformations)",
-    "Cache 경로를 잘못 지정하면 시뮬레이션이 로드되지 않습니다 → Bifrost → Cache → Browse에서 절대 경로 지정"
+    "입자 수를 과도하게 높이면 연산 시간이 늘어난다 → Particle Count를 낮추고 테스트한다",
+    "충돌 메쉬에 트랜스폼 값이 남아 있으면 입자가 통과한다 → Modify 메뉴에서 Freeze Transformations를 실행한다",
+    "캐시 경로 설정이 잘못되면 파일이 저장되지 않는다 → Bifrost 캐시 설정에서 올바른 디렉터리를 지정한다"
   ],
   "related": [
     "Bifrost",
@@ -102,5 +106,7 @@
     "score": 9,
     "defects": [],
     "fix_hint": "공식 UI 명칭과 파라미터 경로를 정확히 유지하고 실무 중심의 예시를 지속적으로 보완하세요."
-  }
+  },
+  "improved_at": "2026-12-12T10:31:56.596587+00:00",
+  "improve_note": "실제 Bifrost Graph의 노드 생성 방식과 메뉴 경로에 맞춰 단축키 및 실행 단계를 수정함."
 }

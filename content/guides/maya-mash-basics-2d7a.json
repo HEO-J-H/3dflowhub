@@ -5,18 +5,18 @@
   "group": "이펙트",
   "name": "MASH basics",
   "title": "MASH — 모션 그래픽 복제",
-  "summary": "MASH는 Maya의 절차적 복제·애니메이션 툴로, 대량 오브젝트를 빠르게 배치하고 동적으로 제어합니다.",
+  "summary": "MASH는 오토데스크 Maya의 절차적 모션 그래픽 및 복제 도구다. 수백 개 이상의 오브젝트를 대량으로 배치하고 애니메이션이나 노이즈를 더해 동적인 효과를 만들 때 쓴다.",
   "when": [
-    "수백~수천 개의 오브젝트를 한 번에 배치하고 싶을 때",
-    "복제된 오브젝트에 애니메이션·노이즈를 적용해 자연스러운 움직임을 만들고 싶을 때",
-    "리얼타임 Viewport에서 퍼포먼스를 유지하며 복제 작업을 반복하고 싶을 때"
+    "수백에서 수천 개의 오브젝트를 규칙적이거나 무작위로 배치할 때",
+    "복제된 요소에 노이즈나 애니메이션을 주어 유기적인 움직임을 만들 때",
+    "실시간 Viewport 성능을 유지하면서 복제 작업을 효율적으로 반복할 때"
   ],
   "steps": [
-    "Maya 메뉴에서 Create → MASH → Create MASH Network 선택 (Hotkey: Shift+Ctrl+M)",
-    "MASH Network 에디터가 열리면 Add Node → Repro 선택하여 MASH Repro 노드 추가",
-    "복제할 원본 오브젝트를 선택하고 MASH Network의 Input에 드래그",
-    "MASH Repro 노드의 Distribution 탭에서 Count와 Distribution Type을 설정",
-    "Viewport에서 결과를 확인하고 필요 시 Offset·Scale·Rotation 파라미터 조정"
+    "복제할 원본 오브젝트를 선택한다.",
+    "상단 메뉴에서 Create → MASH → Create MASH Network를 연다.",
+    "MASH Editor에서 Distribute 노드를 선택하고 Distribution Type을 설정한다.",
+    "Signal이나 Noise 같은 추가 노드를 연결해 애니메이션을 더한다.",
+    "Viewport에서 결과를 확인하며 파라미터를 조절한다."
   ],
   "params": [
     {
@@ -48,26 +48,33 @@
     {
       "title": "파이프 배열",
       "steps": [
-        "파이프 모델을 하나 만든 뒤 선택",
-        "Create → MASH → Create MASH Network",
-        "MASH Repro 의 Distribution을 Grid 로 설정, Count를 5×1×1 로 지정",
-        "Offset X 값을 조정해 파이프 간 간격을 맞춤"
+        "파이프 모델을 만들고 선택한다.",
+        "Create → MASH → Create MASH Network를 실행한다.",
+        "Distribute 노드에서 Distribution을 Grid로 바꾸고 Count를 입력한다.",
+        "간격을 맞추기 위해 Offset 값을 조절한다."
       ]
     },
     {
-      "title": "나뭇잎 클러스터",
+      "title": "나뭇잎 Cluster",
       "steps": [
-        "단일 나뭇잎 모델을 준비",
-        "MASH Network 생성 후 Distribution을 Scatter 로 선택",
-        "Count를 200 정도로 설정하고 Noise Strength 로 자연스러운 위치 변동 적용",
-        "Scale 파라미터에 Random 값을 켜서 크기 변화를 줌"
+        "단일 나뭇잎 모델을 준비한다.",
+        "MASH Network를 생성한 뒤 Distribution을 Scatter로 고른다.",
+        "Count를 높여 개체를 늘리고 Random 노드로 크기를 다르게 만든다."
+      ]
+    },
+    {
+      "title": "건물 군집 배치",
+      "steps": [
+        "건물 매스를 준비하고 MASH 네트워크에 연결한다.",
+        "Distribute 노드를 Mesh 유형으로 바꾸고 지형 오브젝트를 입력한다.",
+        "지형 표면에 맞게 건물이 자연스럽게 배치되도록 파라미터를 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "Count 값을 과도하게 크게 설정 → Viewport가 느려짐. → 필요 수보다 적게 설정하고 Viewport 2.0의 Display → Geometry → Instancing 옵션 활용",
-    "원본 오브젝트에 Transform이 적용되지 않음 → Apply Transform (Modify → Freeze Transformations) 후 MASH에 연결",
-    "MASH Repro 의 Output Geometry가 비활성화 → Output 탭에서 Geometry 체크를 활성화"
+    "Count 값을 너무 높게 설정해 Viewport가 느려진다 → 필요한 만큼만 값을 낮추거나 인스턴싱 설정을 점검한다.",
+    "원본 오브젝트의 트랜스폼 값이 남아 있다 → Modify → Freeze Transformations를 실행해 피벗과 축을 정리한 뒤 연결한다.",
+    "복제된 지오메트리가 보이지 않는다 → Outliner에서 MASH_Repro 노드의 출력 설정을 확인한다."
   ],
   "related": [
     "MASH Instancer",
@@ -97,5 +104,7 @@
     "Create MASH Network",
     "Hotkey"
   ],
-  "at": "2026-11-10T04:42:12.377630+00:00"
+  "at": "2026-11-10T04:42:12.377630+00:00",
+  "improved_at": "2026-12-12T10:32:47.506858+00:00",
+  "improve_note": "MASH 생성 메뉴 경로와 Distribute 노드 흐름을 마야 실제 인터페이스 기준으로 다듬고 예시를 세 개로 맞춤."
 }
