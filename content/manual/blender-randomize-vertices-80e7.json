@@ -1,0 +1,87 @@
+{
+  "id": "blender-randomize-vertices-80e7",
+  "guide_id": "blender-randomize-vertices-80e7",
+  "tool": "Blender",
+  "name": "Randomize vertices",
+  "title": "Randomize — 점 흐트러뜨리기",
+  "overview": "Blender의 Randomize Vertices는 선택한 정점의 위치를 지정된 축과 강도에 따라 무작위로 이동시켜 불규칙한 요철이나 자연스러운 변형을 만드는 기능입니다. 내부적으로 노이즈 기반의 변위 알고리즘을 사용해 메쉬의 균일한 형태를 깨고 유기적인 실루엣을 빠르게 형성합니다.",
+  "access": "Edit Mode 진입 후 3차원 Viewport 상단 메뉴에서 Mesh → Vertices → Randomize를 선택합니다. 또는 Viewport에서 우클릭 후 Randomize Vertices를 누르거나, F3(또는 Shift+Space) 검색창에 'Randomize'를 입력해 실행합니다.",
+  "options": [
+    {
+      "name": "Amount",
+      "value": "기본값 1.0m",
+      "effect": "정점이 무작위로 이동하는 전체적인 거리와 강도를 조절합니다.",
+      "tip": "값이 너무 크면 메쉬가 심하게 찢어지거나 뒤틀릴 수 있으므로 세밀한 조정이 필요합니다."
+    },
+    {
+      "name": "Uniform",
+      "value": "0.0 ~ 1.0",
+      "effect": "모든 축 방향으로 균일하게 무작위 변형을 분산시킵니다.",
+      "tip": "지형이나 천 같은 사방으로 퍼지는 형태를 만들 때 유용합니다."
+    },
+    {
+      "name": "Normal",
+      "value": "-1.0 ~ 1.0",
+      "effect": "Vertex의 법선 방향을 기준으로 이동 거리를 제어합니다.",
+      "tip": "양수 값을 주면 표면 바깥쪽으로 부풀어 오르는 효과를 냅니다."
+    },
+    {
+      "name": "Seed",
+      "value": "정수 값",
+      "effect": "무작위 난수 생성 번호를 변경하여 완전히 다른 형태의 변형 패턴을 만듭니다.",
+      "tip": "원하는 느낌이 나오지 않을 때 시드 값을 바꿔가며 마음에 드는 형태를 찾습니다."
+    }
+  ],
+  "modes": [],
+  "recipes": [
+    {
+      "title": "저지대 지형 울퉁불퉁하게 다듬기",
+      "steps": [
+        "Plane 오브젝트를 추가하고 Subdivide를 여러 번 실행해 충분한 정점을 만듭니다.",
+        "Tab 키를 눌러 Edit Mode로 진입하고 Vertex Select 모드를 켭니다.",
+        "Mesh → Vertices → Randomize를 실행하여 Redo 패널을 엽니다.",
+        "Amount를 낮게 설정하고 Normal 값을 조절하여 지형의 기복을 자연스럽게 만듭니다."
+      ]
+    },
+    {
+      "title": "바위나 돌덩이 형태 만들기",
+      "steps": [
+        "Cube나 Icosphere 오브젝트를 생성하고 다수의 정점을 확보합니다.",
+        "Edit Mode에서 전체 정점을 선택합니다.",
+        "Randomize 메뉴를 실행한 뒤 Uniform 값을 높여 사방으로 불규칙하게 밀어냅니다.",
+        "Seed 값을 변경해 각기 다른 바위 형태를 연출합니다."
+      ]
+    },
+    {
+      "title": "찌그러진 유기적 파이프 표현",
+      "steps": [
+        "Cylinder 오브젝트를 만들고 루프 컷(Ctrl+R)을 여러 개 추가합니다.",
+        "특정 구역의 정점만 선택합니다.",
+        "Randomize를 실행하고 Normal 축을 조절하여 파이프 표면을 찌그러뜨립니다.",
+        "Subdivision Surface Modifier를 추가해 부드러운 유기적 형태로 다듬습니다."
+      ]
+    }
+  ],
+  "performance": [
+    "고밀도 메쉬에서 정점을 전체 선택하고 Randomize를 실행하면 Viewport 연산이 지연될 수 있습니다.",
+    "변형이 필요한 특정 영역만 부분적으로 선택하여 연산 부하를 줄입니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "정점이 움직이지 않고 메쉬에 변화가 없습니다.",
+      "fix": "Edit Mode에서 정점이 올바르게 선택되었는지 확인하고, Amount 값이 0으로 되어 있는지 체크합니다."
+    },
+    {
+      "symptom": "변형 후 메쉬가 한쪽 방향으로만 심하게 쏠립니다.",
+      "fix": "Object Mode에서 Object → Apply → Scale을 실행해 스케일 값을 1.0으로 초기화한 뒤 다시 시도합니다."
+    },
+    {
+      "symptom": "실행 직후 옵션 패널이 나타나지 않습니다.",
+      "fix": "변형 직후 Viewport 좌측 하단의 F9 키를 누르거나 Adjust Last Operation 패널을 열어 값을 수정합니다."
+    }
+  ],
+  "versions": "Blender 버전에 따라 Redo 패널의 UI 배치나 Hotkey 동작에 미세한 차이가 있을 수 있으나 기본 파라미터는 동일하게 유지됩니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Randomize%20vertices",
+  "grounded": false,
+  "at": "2026-12-12T17:13:20+00:00"
+}

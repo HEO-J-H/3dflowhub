@@ -5,18 +5,18 @@
   "group": "페인터",
   "name": "Polygon Fill tool",
   "title": "Polygon Fill — 면 단위 마스크",
-  "summary": "Substance 3D Painter의 Polygon Fill 툴은 3D 모델의 폴리곤, UV 섬, 메시를 클릭 한 번으로 빠르게 선택하고 마스크나 색상을 채울 수 있는 핵심 도구입니다.",
+  "summary": "Substance 3D Painter의 Polygon Fill 툴로 모델 표면을 폴리곤이나 UV 섬 단위로 선택하고 Mask를 채우는 방법입니다. 복잡한 기계 부품이나 경계선을 깔끔하게 분리할 때 씁니다.",
   "when": [
-    "UV IsMesh, Polygon, Mesh 등 특정 영역에만 머티리얼이나 마스크를 적용하고 싶을 때",
+    "UV IsMesh, Polygon, Mesh 등 특정 영역에만 머티리얼이나 Mask를 적용하고 싶을 때",
     "브러시로 직접 칠하기 어려운 복잡한 기계 부품이나 모서리를 깔끔하게 분리할 때",
-    "텍스처 세트 내 특정 영역을 빠르게 선택하여 마스크를 생성할 때"
+    "텍스처 세트 내 특정 영역을 빠르게 선택하여 Mask를 생성할 때"
   ],
   "steps": [
-    "Toolbar 에서 Polygon Fill 툴을 선택합니다 (Hotkey 4).",
-    "Properties 패널에서 Fill mode를 UV IsMesh, Polygon, 또는 Mesh 중 작업 목적에 맞게 선택합니다.",
-    "모델의 Viewport에서 원하는 폴리곤이나 영역을 Mouse로 클릭하여 선택합니다.",
-    "Layers 패널에서 마스크를 적용할 레이어를 우클릭하고 Add Mask with Selection을 선택하여 채웁니다.",
-    "Viewport에서 선택 영역이 마스크로 정확히 지정되었는지 확인합니다."
+    "Toolbar에서 Polygon Fill 툴을 선택한다 (Hotkey 4).",
+    "Properties 패널에서 Fill mode를 UV IsMesh, Polygon, Mesh 중 작업 목적에 맞게 고른다.",
+    "Viewport에서 원하는 폴리곤이나 영역을 클릭해 선택한다.",
+    "Layers 패널에서 Mask를 적용할 레이어를 우클릭하고 Add Mask with Selection을 눌러 채운다.",
+    "Viewport에서 선택 영역이 Mask로 정확히 지정되었는지 확인한다."
   ],
   "params": [
     {
@@ -44,23 +44,32 @@
     {
       "title": "로봇 갑옷 부위별 색상 분할",
       "steps": [
-        "Polygon Fill 툴을 켜고 Fill mode를 Mesh로 설정합니다.",
-        "로봇의 팔 부위 3D 모델 Mesh를 클릭하여 전체를 한 번에 선택합니다.",
-        "새 Fill Layer를 만들고 우클릭하여 Add Mask with Selection을 적용합니다."
+        "Polygon Fill 툴을 켜고 Fill mode를 Mesh로 설정한다.",
+        "로봇의 팔 부위 메시를 클릭하여 전체를 한 번에 선택한다.",
+        "새 Fill 레이어를 만들고 우클릭하여 Add Mask with Selection을 적용한다."
       ]
     },
     {
       "title": "손잡이와 날의 경계선 마스킹",
       "steps": [
-        "Polygon Fill 툴의 Fill mode를 Polygon으로 설정합니다.",
-        "검의 손잡이 부분 폴리곤들을 드래그하거나 연속 클릭하여 선택합니다.",
-        "Layers 패널에서 Black Mask를 생성하고 선택 영역을 채워 가죽 질감을 입힙니다."
+        "Polygon Fill 툴의 Fill mode를 Polygon으로 설정한다.",
+        "검의 손잡이 부분 폴리곤들을 드래그하거나 연속 클릭하여 선택한다.",
+        "Layers 패널에서 블랙 Mask를 생성하고 선택 영역을 채운다."
+      ]
+    },
+    {
+      "title": "UV 섬 단위 패널 색상 지정",
+      "steps": [
+        "Polygon Fill 툴의 Fill mode를 UV IsMesh로 변경한다.",
+        "Viewport에서 원하는 UV 패널을 클릭해 단일 섬 단위로 선택한다.",
+        "Mask를 추가해 해당 영역에만 개별 머티리얼을 입힌다."
       ]
     }
   ],
   "mistakes": [
-    "뒷면까지 같이 선택되는 실수 → Properties 패널에서 Ignore backfacing 또는 Visible polygons only 옵션을 켭니다.",
-    "원하지 않는 세부 폴리곤이 선택되는 실수 → Fill mode를 Polygon에서 UV IsMesh 또는 Mesh 단위로 변경하여 클릭합니다."
+    "뒷면까지 같이 선택되는 문제 → Properties 패널에서 Ignore backfacing 또는 Visible polygons only 옵션을 켠다.",
+    "원하지 않는 세부 폴리곤이 선택되는 문제 → Fill mode를 Polygon에서 UV IsMesh나 Mesh 단위로 변경한다.",
+    "선택 영역이 채워지지 않는 문제 → Layers 패널의 레이어에 Mask가 생성되어 있는지 확인한다."
   ],
   "related": [
     "Paint Layer",
@@ -88,5 +97,7 @@
     "Polygon Fill",
     "Hotkey 4"
   ],
-  "at": "2026-11-11T00:44:28.239898+00:00"
+  "at": "2026-11-11T00:44:28.239898+00:00",
+  "improved_at": "2026-12-12T17:13:33.910401+00:00",
+  "improve_note": "요약문 글자 수를 검색 최적화 기준에 맞추고, 예시를 3개로 늘리며 실수를 3개로 조정함."
 }
