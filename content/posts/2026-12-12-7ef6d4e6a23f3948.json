@@ -1,0 +1,58 @@
+{
+  "title_ko": "NVIDIA NCCL 2.32 Runtime 진단 기능으로 통신 오류 해결하기",
+  "title": "Solve NCCL Communication Issues Faster with Runtime Diagnostics",
+  "url": "https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/",
+  "domain": "AI 3D",
+  "category": "NVIDIA DCGM",
+  "topic": "업데이트·출시",
+  "tags": [
+    "NVIDIA",
+    "NCCL",
+    "Runtime 진단",
+    "GPU",
+    "AI 학습"
+  ],
+  "summary": "NVIDIA NCCL 2.32에 추가된 활성 진단과 RAS 진단 기능을 통해 멀티 GPU Cluster의 네트워크 및 통신 문제를 사전에 감지하고 해결할 수 있습니다.",
+  "insight": "NCCL 2.32 버전에서는 NCCL_RUN_DIAGNOSTICS=1 설정을 통해 초기화 단계에서 ib_write_bw 기반 대역폭 검증을 동기식으로 실행하므로, 실제 학습 트래픽이 시작되기 전에 하드웨어 결함을 잡아낼 수 있습니다.",
+  "try_it": [
+    "터미널에서 NCCL_RUN_DIAGNOSTICS=1 환경 변수를 설정하여 활성 진단을 활성화합니다.",
+    "실행 중인 작업에 대해 ncclras -D 명령어를 입력하여 RAS 진단 결과를 조회합니다.",
+    "진단 결과 출력 라인에서 [OK] 및 [INFO] 태그를 확인하여 하드웨어 설정 상태를 검사합니다."
+  ],
+  "sections": [
+    {
+      "heading": "NCCL 2.32 Runtime 진단의 개요",
+      "body": "NVIDIA Collective Communications Library(NCCL)는 멀티 GPU 및 멀티 노드 간 통신을 최적화하는 통신 라이브러리입니다. 최신 NCCL 2.32 버전에는 통신 초기화 단계에서 실행되는 활성 진단과 백그라운드에서 동작하는 RAS 진단 기능이 새롭게 추가되었습니다."
+    },
+    {
+      "heading": "활성 진단과 동기식 대역폭 검증",
+      "body": "활성 진단은 NCCL_RUN_DIAGNOSTICS=1 환경 변수를 설정하면 커뮤니케이터 초기화 과정에서 동기식으로 실행됩니다. 동일 NIC 및 교차 NIC 경로 전반에서 ib_write_bw를 활용해 대역폭을 검증하며, 실제 데이터 트래픽이 흐르기 전에 하드웨어 결함을 포착합니다."
+    },
+    {
+      "heading": "RAS 진단을 통한 비동기 상태 비교",
+      "body": "RAS 진단은 모든 NCCL 프로세스에 기본 포함된 RAS 서브시스템 내부에서 비동기식으로 실행됩니다. 데이터 경로에 영향을 주지 않으면서 각 랭크 간 인벤토리와 설정을 비교하며, ncclras -D 명령어로 실행 중인 작업의 상태를 언제든 조회할 수 있습니다."
+    },
+    {
+      "heading": "실무 적용 사례와 문제 추적",
+      "body": "실제 사례에서 활성 진단은 특정 랭크의 저속 원인이 RDMA 큐 파이프를 점유한 프로세스에 있음을 밝혀냈습니다. 또한 RAS 진단은 재이미징된 노드의 오래된 설정 파일로 인해 잘못된 네트워크 경로가 선택된 문제를 찾아내 전체 작업 속도 저하를 막았습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "활성 진단은 어떻게 활성화하나요?",
+      "a": "작업을 실행할 때 환경 변수 NCCL_RUN_DIAGNOSTICS=1을 설정하면 커뮤니케이터 초기화 중에 동기식으로 활성 진단이 수행됩니다."
+    },
+    {
+      "q": "RAS 진단은 작업 속도나 데이터 경로에 영향을 주나요?",
+      "a": "아니오. RAS 진단은 데이터 경로를 전혀 건드리지 않고 백그라운드에서 비동기식으로 실행되며, 검출된 조건으로 인해 커뮤니케이터 생성이 중단되지 않습니다."
+    }
+  ],
+  "media": {
+    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nccl-runtime-diagnostics.webp",
+    "video": ""
+  },
+  "collected_at": "2026-12-12T16:52:34.060829+00:00",
+  "notion_id": "",
+  "id": "2026-12-12-7ef6d4e6a23f3948",
+  "img_ok": "2026-12-12T16:52:34+00:00"
+}
