@@ -43,6 +43,15 @@ CATALOG: list[tuple[str, str, str, str, str | None]] = [
     ("AI 3D", "AI 메시 생성", "Meshy API and web app", "Meshy로 텍스트·이미지에서 3D 모델 만들기", "https://docs.meshy.ai/"),
     ("AI 3D", "가우시안 스플래팅", "Photos to Gaussian Splatting", "사진·영상으로 가우시안 스플래팅 만들기 — 원조 연구 코드와 쉬운 도구 비교", "https://github.com/graphdeco-inria/gaussian-splatting"),
     ("AI 3D", "가우시안 스플래팅", "SuperSplat editor", "SuperSplat으로 가우시안 스플래팅 정리·편집하기", "https://github.com/playcanvas/supersplat"),
+    # 2026-12-12 추가 — 별·최근 업데이트·라이선스 확인한 실제 저장소만 (첫 6개 README 대조에서 지어낸 내용 0)
+    ("AI 3D", "AI 메시 생성", "TRELLIS.2", "TRELLIS.2로 고품질 3D 에셋 만들기 — TRELLIS와 달라진 점", "https://github.com/microsoft/TRELLIS.2"),
+    ("AI 3D", "AI 메시 생성", "TripoSG", "TripoSG — 이미지에서 정밀한 3D 형태 만들기", "https://github.com/VAST-AI-Research/TripoSG"),
+    ("AI 3D", "AI 메시 생성", "SPAR3D", "SPAR3D(Stable Point Aware 3D) — 이미지에서 3D 만들고 포인트로 고치기", "https://github.com/Stability-AI/stable-point-aware-3d"),
+    ("AI 3D", "가우시안 스플래팅", "Brush", "Brush — 내 PC·브라우저에서 가우시안 스플래팅 학습하기 (상업 사용 가능)", "https://github.com/ArthurBrussee/brush"),
+    ("AI 3D", "가우시안 스플래팅", "gsplat", "gsplat — 상업 작업에도 쓸 수 있는 가우시안 스플래팅 라이브러리", "https://github.com/nerfstudio-project/gsplat"),
+    ("AI 3D", "사진으로 3D", "VGGT", "VGGT — 사진 여러 장에서 카메라 위치·깊이·점구름 한 번에 얻기", "https://github.com/facebookresearch/vggt"),
+    ("AI 3D", "ComfyUI 3D", "ComfyUI-3D-Pack", "ComfyUI-3D-Pack으로 노드 연결해 이미지→3D 만들기", "https://github.com/MrForExample/ComfyUI-3D-Pack"),
+    ("AI 3D", "ComfyUI 3D", "ComfyUI Hunyuan3D wrapper", "ComfyUI에서 Hunyuan3D로 3D 모델·텍스처 만들기", "https://github.com/kijai/ComfyUI-Hunyuan3DWrapper"),
     # 3ds Max — 모디파이어
     ("3ds Max", "모디파이어", "Edit Poly modifier", "Edit Poly 모디파이어 — 폴리곤 모델링의 기본", None),
     ("3ds Max", "모디파이어", "TurboSmooth modifier", "TurboSmooth — 부드러운 서브디비전", None),
