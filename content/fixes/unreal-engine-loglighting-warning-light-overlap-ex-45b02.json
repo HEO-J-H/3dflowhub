@@ -1,0 +1,37 @@
+{
+  "id": "unreal-engine-loglighting-warning-light-overlap-ex-45b02",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogLighting: Warning: Light overlap exceeds maximum allowed limit for mobile preview",
+  "title": "LogLighting: Warning: Light overlap exceeds maximum allowed limit for mobile pre",
+  "summary": "Unreal Engine 모바일 프리뷰에서 허용된 최대 겹침 개수를 초과하는 실시간 Light가 겹칠 때 발생하는 경고 메시지입니다. 모바일 플랫폼의 성능 한계로 인해 과도한 Light 오버랩이 발생하면 렌더링 부하가 커지고 시각적 결함이 생길 수 있습니다.",
+  "causes": [
+    "모바일 프리뷰 모드에서 허용된 제한 개수를 초과하는 다수의 실시간 Light가 서로 겹쳐 있을 때",
+    "모바일 프로젝트에서 고가의 스태틱 Light 대신 다이내믹 Light를 과도하게 배치했을 때",
+    "Light의 영향 반경(Attenuation Radius)이 지나치게 넓어 인접한 라이트들과 불필요하게 겹칠 때"
+  ],
+  "steps": [
+    "Viewport 상단 모드 메뉴에서 Preview Rendering Level을 확인하여 모바일 프리뷰 환경이 맞는지 점검합니다.",
+    "문제의 Light를 선택하고 Details 패널에서 Attenuation Radius 값을 줄여 Light 간 겹침 범위를 축소합니다.",
+    "Details 패널의 Mobility 설정을 Static으로 변경하여 모바일에서 비용이 큰 다이내믹 연산을 줄입니다.",
+    "불필요하게 밀집된 Light를 삭제하거나 통합하여 Light 겹침 허용 한도 내로 조정합니다."
+  ],
+  "check": [
+    "Output Log에서 해당 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "모바일 프리뷰 화면에서 Light 겹침으로 인한 과도한 밝기나 렌더링 깨짐 현상이 사라졌는지 확인합니다."
+  ],
+  "prevent": [
+    "모바일 플랫폼 타겟 프로젝트에서는 Light 배치 시 영향 반경이 서로 겹치지 않도록 간격을 유지합니다.",
+    "모바일 환경에 적합한 라이팅 예산을 수립하고 다이내믹 Light 사용을 최소화합니다."
+  ],
+  "keywords": [
+    "모바일 Light 겹침 오류",
+    "Unreal Engine 모바일 프리뷰 Light 경고",
+    "Light overlap exceeds limit",
+    "모바일 라이팅 최적화",
+    "Unreal Engine Light 제한"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-12T04:31:11+00:00"
+}

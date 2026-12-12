@@ -1,0 +1,38 @@
+{
+  "id": "nvidia-omniverse-stage-error-failed-to-export-usd--e79c7",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Stage Error: Failed to export USD file because material shaders contain unsupported nodes",
+  "title": "Stage Error: Failed to export USD file because material shaders contain unsuppor",
+  "summary": "NVIDIA Omniverse에서 USD 파일을 내보내려 할 때, 머티리얼 Shader에 현재 Kit 앱이나 렌더러가 지원하지 않는 노드가 포함되어 있어서 Export가 차단되는 오류입니다.",
+  "causes": [
+    "다른 3D DCC에서 USD로 변환할 때 Omniverse에서 지원하지 않는 독점 Shader 노드가 그대로 포함된 경우",
+    "MaterialX나 OmniPBR 표준 규격에 맞지 않는 커스텀 노드나 구형 Shader가 사용된 경우",
+    "서드파티 렌더러 전용 노드가 USD 머티리얼 네트워크에 남아 있는 경우"
+  ],
+  "steps": [
+    "Stage 패널 또는 Property 패널에서 문제가 되는 머티리얼 선택",
+    "Material 그래프나 Shader 네트워크에서 지원되지 않는 커스텀 노드 찾기",
+    "지원되는 표준 Shader 노드(예: OmniPBR, UsdPreviewSurface)로 노드 교체",
+    "불필요한 서드파티 Shader 연결을 해제하거나 Bake 처리",
+    "파일 메뉴에서 USD Export를 다시 실행"
+  ],
+  "check": [
+    "오류 메시지 없이 USD Export가 정상적으로 완료되는지 확인",
+    "내보낸 USD 파일을 새 창에서 열었을 때 머티리얼이 올바르게 표시되는지 확인"
+  ],
+  "prevent": [
+    "USD로 Export 전에 머티리얼을 표준 Shader(UsdPreviewSurface 등) 기반으로 구성",
+    "외부 DCC에서 USD 익스포트 시 지원되지 않는 노드 옵션 제외"
+  ],
+  "keywords": [
+    "Omniverse USD Export 오류",
+    "Stage Error unsupported nodes",
+    "USD material shader error",
+    "옴니버스 Shader 오류",
+    "USD export 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-12T04:31:23+00:00"
+}
