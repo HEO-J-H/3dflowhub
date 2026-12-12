@@ -5,17 +5,17 @@
   "group": "리깅",
   "name": "Component Editor weights",
   "title": "Component Editor — 웨이트 숫자로",
-  "summary": "Component Editor를 이용해 개별 Vertex·Edge·Face의 스킨 웨이트를 직접 수치 입력·편집합니다.",
+  "summary": "Maya Component Editor로 개별 Vertex와 엣지의 스킨 웨이트를 숫자로 직접 입력하고 정밀하게 편집하는 기능을 다룹니다. 브러시로 제어하기 어려운 세밀한 관절 부위를 수정할 때 씁니다.",
   "when": [
-    "특정 본에 과도하게 할당된 웨이트를 미세 조정해야 할 때",
-    "자동 웨이트가 부정확해 특정 부위가 뭉개지거나 끊어질 때",
-    "다른 툴(Paint Skin Weights)로는 접근하기 어려운 소수점 이하 정밀 조정이 필요할 때"
+    "특정 본에 과도하게 할당된 스킨 웨이트를 소수점 단위로 미세 조정해야 할 때",
+    "자동 웨이트가 부정확해 관절 부위가 뭉개지거나 끊어질 때",
+    "브러시 툴로는 접근하기 어려운 좁은 영역의 정밀 수정이 필요할 때"
   ],
   "steps": [
-    "Mesh를 선택하고 Windows → General Editors → Component Editor 로 이동합니다",
-    "Component Editor 상단 탭에서 Smooth Skins 를 클릭합니다",
-    "좌측 Component 리스트에서 편집하려는 Vertex(또는 Edge, Face)를 선택합니다",
-    "Weight 열에 원하는 값(0~1)을 직접 입력하고 Enter 키를 눌러 적용합니다"
+    "메시를 선택하고 Windows → General Editors → Component Editor 순서로 이동합니다",
+    "Component Editor 상단 탭에서 Smooth Skins를 클릭합니다",
+    "Viewport에서 편집하려는 Vertex, 엣지, 또는 페이스를 선택합니다",
+    "행렬 표의 Weight 열에서 원하는 수치를 직접 입력하고 엔터 키를 누릅니다"
   ],
   "params": [
     {
@@ -39,24 +39,32 @@
     {
       "title": "팔꿈치 관절 웨이트 정밀 조정",
       "steps": [
-        "팔꿈치 주변 Vertex를 선택",
-        "Component Editor에서 해당 Vertex의 Weight 값을 0.85→0.92 로 증가",
-        "Enter 로 적용 후 Viewport에서 팔꿈치 굽힘을 확인"
+        "팔꿈치 주변 Vertex를 선택합니다",
+        "Component Editor에서 해당 Vertex의 Weight 값을 0.85에서 0.92로 바꿉니다",
+        "엔터 키로 적용한 뒤 Viewport에서 팔을 구부려 변형을 확인합니다"
       ]
     },
     {
-      "title": "얼굴 눈 주위 웨이트 미세 조정",
+      "title": "눈 주위 Vertex 웨이트 수정",
       "steps": [
-        "눈 주변 Vertex를 선택",
-        "Weight 값을 0.6에서 0.73 으로 입력",
-        "Enter 후 눈 깜빡임 애니메이션을 재생해 변형 확인"
+        "눈꺼풀 주변 Vertex를 선택합니다",
+        "Weight 열에 0.73을 입력해 수치를 높입니다",
+        "엔터 키를 누른 뒤 눈 깜빡임 애니메이션을 재생해 모양을 점검합니다"
+      ]
+    },
+    {
+      "title": "어깨 본 영향력 세밀 제어",
+      "steps": [
+        "어깨와 가슴이 만나는 부위의 Vertex를 선택합니다",
+        "불필요한 본의 Weight 값을 0으로 맞춥니다",
+        "엔터 키로 확정하고 팔을 들어 올려 찢어짐이 없는지 확인합니다"
       ]
     }
   ],
   "mistakes": [
-    "잘못된 컴포넌트(Edge 대신 Vertex)를 선택 → 올바른 Component 모드로 전환 후 다시 선택",
-    "Weight 값을 입력하고 Enter 를 누르지 않음 → 값이 적용되지 않음 → 입력 후 반드시 Enter 로 확정",
-    "Lock 을 켜놓고 수정하려고 함 → Lock 해제 후 수정 필요"
+    "웨이트 값이 적용되지 않음 → 숫자를 입력한 뒤 반드시 엔터 키를 눌러 확정합니다",
+    "수정이 되지 않음 → Lock 항목이 켜져 있는지 확인하고 잠금을 풉니다",
+    "선택한 컴포넌트가 나타나지 않음 → 컴포넌트 리스트 탭이 올바른 모드로 선택되었는지 확인합니다"
   ],
   "related": [
     "Paint Skin Weights Tool",
@@ -85,5 +93,7 @@
     "General Editors",
     "Component Editor"
   ],
-  "at": "2026-11-10T03:30:44.289144+00:00"
+  "at": "2026-11-10T03:30:44.289144+00:00",
+  "improved_at": "2026-12-12T07:11:24.068262+00:00",
+  "improve_note": "메뉴 경로와 단계를 다듬고, 실전 사례를 보완했으며, 검색용 요약과 실수 해결 단계를 규칙에 맞춰 수정함"
 }

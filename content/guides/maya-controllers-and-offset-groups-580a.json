@@ -5,18 +5,18 @@
   "group": "리깅",
   "name": "Controllers and offset groups",
   "title": "Controller·오프셋 그룹",
-  "summary": "Maya의 Controllers와 Offset Group은 오브젝트의 변형을 독립적으로 제어하고, 원본 트랜스폼을 보존해 애니메이션 작업을 효율화합니다.",
+  "summary": "Maya의 Controllers와 Offset Group은 오브젝트의 변형을 독립적으로 제어하고 원본 트랜스폼을 보존하여 애니메이션 작업을 효율화하는 기능이다. 복잡한 리깅에서 개별 파트를 따로 제어하거나 애니메이션 Keyframe 관리를 편하게 할 때 쓴다.",
   "when": [
-    "복잡한 리깅에서 개별 파트의 회전·이동을 별도 제어하고 싶을 때",
-    "오브젝트의 원본 위치·축을 유지하면서 Controller만 움직이고 싶을 때",
-    "Keyframe을 넣을 때 트랜스폼이 섞이는 것을 방지하고 싶을 때"
+    "복잡한 리깅에서 개별 파트의 회전과 이동을 별도 제어하고 싶을 때",
+    "오브젝트의 원본 위치와 축을 유지하면서 Controller만 움직이고 싶을 때",
+    "Keyframe을 넣을 때 트랜스폼 값이 섞이는 것을 방지하고 싶을 때"
   ],
   "steps": [
     "Create > NURBS Primitives > Circle 로 Controller 생성",
-    "Controller를 선택하고 이름을 \"*_ctrl\" 로 변경",
-    "오브젝트와 Controller를 모두 선택 후 Edit > Parent (Hotkey P) 로 오브젝트를 Controller에 부모화",
-    "오브젝트를 선택한 상태에서 Ctrl+Shift+G (Edit > Group > Offset Group) 로 오프셋 그룹 생성",
-    "Controller를 원하는 위치·회전으로 이동 – 오프셋 그룹은 원래 위치를 유지합니다"
+    "Controller 이름을 알맞게 변경",
+    "오프셋 그룹을 만들 오브젝트를 선택하고 그룹 생성 (Ctrl+G 또는 Edit > Group)",
+    "오브젝트와 Controller를 계층 구조에 맞게 연결",
+    "Controller를 원하는 위치와 회전으로 이동"
   ],
   "params": [
     {
@@ -48,24 +48,32 @@
     {
       "title": "팔 리깅용 Controller와 오프셋 그룹",
       "steps": [
-        "팔 메쉬 선택 → Create > NURBS Primitives > Circle 로 arm_ctrl 생성",
-        "arm_ctrl을 팔 메쉬 위에 배치 → 팔 메쉬와 arm_ctrl 선택 후 P 로 부모화",
-        "팔 메쉬 선택 → Ctrl+Shift+G 로 arm_offset 그룹 생성"
+        "팔 메쉬 위에 Circle로 arm_ctrl 생성",
+        "팔 메쉬를 그룹화하여 arm_offset 그룹 생성",
+        "arm_offset 그룹을 arm_ctrl 하위로 부모화"
       ]
     },
     {
       "title": "머리 회전 제어",
       "steps": [
-        "머리 메쉬 선택 → Create > NURBS Primitives > Circle 로 head_ctrl 생성",
-        "head_ctrl을 머리 메쉬에 부모화 (P)",
-        "머리 메쉬 선택 → Ctrl+Shift+G 로 head_offset 그룹 생성"
+        "머리 메쉬 위치에 head_ctrl 생성",
+        "머리 메쉬를 그룹화하여 head_offset 생성 후 controller 하위로 배치",
+        "head_ctrl을 이용해 머리 회전 값 제어"
+      ]
+    },
+    {
+      "title": "다리 관절 Controller 설정",
+      "steps": [
+        "다리 조인트 위치에 leg_ctrl 생성",
+        "다리 조인트를 감싸는 leg_offset 그룹 생성",
+        "그룹과 Controller의 부모-자식 관계 설정"
       ]
     }
   ],
   "mistakes": [
-    "Controller를 직접 이동 → 오프셋 그룹이 원점에 남아 움직임이 깨짐 → 오프셋 그룹을 먼저 만든 뒤 Controller를 이동",
-    "Controller와 오프셋 그룹을 동시에 선택 후 Group → 계층이 복잡해짐 → 개별 선택 후 Offset Group 사용",
-    "스케일을 조정 후 Freeze Transformations을 하지 않음 → 애니메이션 시 스케일 비율이 변함 → Modify > Freeze Transformations 후 진행"
+    "Controller를 직접 이동 → 오프셋 그룹이 원점에 남아 움직임이 깨짐 → 오프셋 그룹을 먼저 만든 뒤 Controller를 이동한다",
+    "Controller와 오프셋 그룹을 동시에 선택 후 Group → 계층이 복잡해짐 → 개별 선택 후 Offset Group을 사용한다",
+    "스케일을 조정 후 Freeze Transformations을 하지 않음 → 애니메이션 시 스케일 비율이 변함 → Modify > Freeze Transformations 후 진행한다"
   ],
   "related": [
     "Parent Constraint",
@@ -98,5 +106,7 @@
       "부모화 및 그룹 생성 순서가 실제 리깅 워크플로우와 다소 혼동될 수 있습니다 (일반적으로 컨트롤러 안에 오프셋 그룹을 넣거나, 오프셋 그룹 아래에 컨트롤러를 배치하는 계층 구조 설명이 더 명확해야 함)."
     ],
     "fix_hint": "Maya의 리깅 가이드 작성 시 정확한 메뉴 경로(Group 옵션 등)와 표준 계층 구조(Offset Group 하위에 Controller 배치)를 명시하세요."
-  }
+  },
+  "improved_at": "2026-12-12T07:11:28.858366+00:00",
+  "improve_note": "단계 순서와 그룹 생성 방식을 마야 작업 표준에 맞게 다듬고 실무 예시 3가지를 정리함."
 }

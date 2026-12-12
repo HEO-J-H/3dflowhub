@@ -5,18 +5,17 @@
   "group": "리깅",
   "name": "HumanIK",
   "title": "HumanIK — 캐릭터 리그",
-  "summary": "HumanIK는 Maya에 내장된 인간형 리깅·포즈·모션 리타게팅 시스템으로, 스켈레톤을 빠르게 정의하고 컨트롤 리그를 자동 생성합니다.",
+  "summary": "HumanIK는 Maya에 내장된 인간형 캐릭터 리깅 및 모션 리타게팅 시스템으로, 스켈레톤을 정의하고 컨트롤 리그를 자동으로 생성할 때 쓴다.",
   "when": [
-    "복잡한 휴머노이드 캐릭터를 빠르게 리깅하고 싶을 때",
-    "다른 캐릭터의 애니메이션을 재사용(리타게팅)하고 싶을 때",
-    "리얼타임 포즈를 즉시 확인하고 싶을 때"
+    "인간형 캐릭터의 리깅과 포즈 편집을 빠르게 끝내고 싶을 때",
+    "다른 체형의 캐릭터 간 애니메이션을 재사용할 때",
+    "실시간으로 관절을 움직이며 애니메이션을 수정할 때"
   ],
   "steps": [
-    "Window → Animation Editors → HumanIK → Create Character Definition 선택",
-    "Character Definition 창에서 ‘Create New’ 클릭 후 이름 입력",
-    "Skeleton Definition 탭에서 ‘Add Skeleton’ → 기존 스켈레톤 선택 후 ‘Match Skeleton’ 클릭",
-    "Control Rig 탭에서 ‘Generate Control Rig’ 클릭하여 자동 컨트롤 생성",
-    "HumanIK Panel에서 원하는 관절을 선택하고 Translate/Rotate 툴로 포즈 적용"
+    "Window → Animation Editors → HumanIK 창을 열고 Create Character Definition 버튼을 클릭한다.",
+    "Skeleton Definition 탭에서 각 관절 슬롯을 더블클릭하거나 우클릭해 씬의 본과 매핑한다.",
+    "Control Rig 탭에서 Generate Control Rig를 눌러 애니메이션 제어용 Controller를 생성한다.",
+    "HumanIK 패널과 Viewport에서 Controller를 조작해 캐릭터 포즈를 잡거나 리타게팅을 수행한다."
   ],
   "params": [
     {
@@ -46,25 +45,33 @@
   ],
   "examples": [
     {
-      "title": "기본 포즈 만들기",
+      "title": "휴머노이드 캐릭터 리깅",
       "steps": [
-        "Character Definition 생성 → Skeleton Definition 매핑 → Control Rig 생성",
-        "HumanIK Panel에서 ‘Root’와 ‘Spine’ 관절을 선택하고 회전하여 T‑pose 만들기"
+        "HumanIK 패널에서 Create New Character Definition을 실행한다.",
+        "Skeleton Definition 탭에서 캐릭터의 골격을 표준 본 구조에 맞게 연결한다.",
+        "Generate Control Rig를 실행해 즉시 움직일 수 있는 Controller를 만든다."
       ]
     },
     {
-      "title": "다른 캐릭터에 모션 리타게팅",
+      "title": "모션 리타게팅 적용",
       "steps": [
-        "소스 캐릭터에 HumanIK 정의 후 애니메이션 저장",
-        "타깃 캐릭터에 동일한 HumanIK 정의 생성",
-        "Retargeting Options에서 소스와 타깃 선택 후 ‘Retarget’ 실행"
+        "소스 캐릭터와 타깃 캐릭터 모두 HumanIK 정의와 컨트롤 Rig를 각각 생성한다.",
+        "HumanIK 패널의 Retargeting 메뉴에서 소스 캐릭터를 지정한다.",
+        "타깃 캐릭터의 HumanIK 패널에서 소스를 선택하고 모션을 전송한다."
+      ]
+    },
+    {
+      "title": "포즈 반전 및 대칭 편집",
+      "steps": [
+        "HumanIK 패널에서 Edit → Mirror 툴을 연다.",
+        "대칭 복사할 축을 선택하고 포즈를 반전시킨다."
       ]
     }
   ],
   "mistakes": [
-    "관절 매핑이 잘못됨 → ‘Match Skeleton’을 다시 실행하고 Joint Mapping을 확인",
-    "스케일이 맞지 않아 포즈가 왜곡 → ‘Freeze Transformations’ 후 스케일 1로 초기화",
-    "Control Rig를 생성하지 않음 → ‘Generate Control Rig’ 버튼을 누르지 않으면 포즈 편집 불가"
+    "Controller가 생성되지 않아요 → Control Rig 탭에서 Generate Control Rig를 눌렀는지 확인한다.",
+    "본 매핑이 어긋나요 → Skeleton Definition에서 각 관절의 연결 상태를 다시 확인하고 매칭한다.",
+    "포즈를 잡을 때 캐릭터가 찌그러져요 → 본 조절 전 Transform 값을 초기화한다."
   ],
   "related": [
     "Character Set",
@@ -93,5 +100,7 @@
     "HumanIK",
     "Create Character Definition"
   ],
-  "at": "2026-11-10T03:51:02.929211+00:00"
+  "at": "2026-11-10T03:51:02.929211+00:00",
+  "improved_at": "2026-12-12T07:11:33.697864+00:00",
+  "improve_note": "Maya HumanIK의 메뉴 경로와 리깅 절차를 검증하고, 검색 설명과 실무 예시를 간결한 문장으로 다듬음"
 }

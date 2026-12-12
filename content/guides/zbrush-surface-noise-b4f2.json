@@ -5,18 +5,18 @@
   "group": "브러시",
   "name": "Surface noise",
   "title": "Surface Noise — 표면 질감",
-  "summary": "Surface Noise는 ZBrush에서 현재 서브툴의 표면에 절차적인 노이즈를 추가해 거칠거나 질감 있는 형태를 만드는 기능입니다.",
+  "summary": "ZBrush의 Surface Noise 기능은 현재 서브툴 표면에 절차적인 노이즈를 추가해 거친 질감과 요철을 빠르게 만들 때 쓴다.",
   "when": [
     "돌, 금속 등 거친 재질을 빠르게 구현하고 싶을 때",
-    "스컬프팅 후 디테일을 한 번에 크게 늘리고 싶을 때",
-    "텍스처 없이 형태적인 요철·주름을 만들고 싶을 때"
+    "스컬프팅 마감 단계에서 미세한 요철과 주름을 넣을 때",
+    "알파 텍스처 없이 절차적인 방식으로 표면 질감을 더할 때"
   ],
   "steps": [
-    "Tool 팔레트에서 원하는 SubTool을 선택한다",
-    "Tool > Surface > Noise 패널을 연다",
-    "Noise Type 드롭다운에서 원하는 노이즈 종류를 선택한다 (예: Perlin, Turbulence)",
-    "Scale, Strength, Detail 슬라이더를 조정해 노이즈 크기·강도·세부 정도를 설정한다",
-    "Noise 버튼을 클릭해 노이즈를 적용한다"
+    "Tool Palette에서 원하는 SubTool을 선택한다",
+    "Tool 메뉴에서 Surface Palette를 연다",
+    "Noise 버튼을 클릭해 Surface Noise 대화상자를 실행한다",
+    "Noise Type에서 원하는 노이즈 종류를 고른 뒤 Scale과 Strength 슬라이더로 크기와 깊이를 설정한다",
+    "Apply To Mesh 버튼을 눌러 서브툴 지오메트리에 노이즈를 반영한다"
   ],
   "params": [
     {
@@ -46,27 +46,37 @@
   ],
   "examples": [
     {
-      "title": "돌 조각에 거친 표면 만들기",
+      "title": "바위 표면에 거친 암석 질감 주기",
       "steps": [
-        "SubTool을 선택하고 Surface Noise 패널을 연다",
-        "Noise Type을 \"Perlin\"으로 설정한다",
-        "Scale 0.8, Strength 0.6, Detail 0.4 로 조정한다",
-        "Noise 버튼을 눌러 적용하고 Viewport에서 거친 질감 확인"
+        "바위 SubTool을 선택하고 Surface Noise 대화상자를 연다",
+        "Noise Type을 Perlin으로 지정한다",
+        "Scale을 키우고 Strength를 조절해 거친 요철을 만든다",
+        "Apply To Mesh로 모델에 확정한다"
       ]
     },
     {
-      "title": "피부에 미세한 주름 추가",
+      "title": "갑옷 표면의 미세한 철판 흠집 표현",
       "steps": [
-        "스컬프팅이 끝난 얼굴 SubTool 선택",
-        "Noise Type을 \"Turbulence\"로 선택한다",
-        "Scale 0.3, Strength 0.2, Detail 0.7 로 설정한다",
-        "Noise 적용 후 필요 시 Strength 를 미세 조정"
+        "금속 갑옷 SubTool을 선택한 뒤 Surface Noise를 연다",
+        "Noise Type에서 Turbulence를 선택한다",
+        "Detail 값을 높여 미세한 스크래치 질감을 만든다",
+        "Apply To Mesh를 눌러 메시에 적용한다"
+      ]
+    },
+    {
+      "title": "가죽 소품의 미세한 표면 주름 만들기",
+      "steps": [
+        "가죽 가방 SubTool을 고르고 Surface Noise 대화상자를 켠다",
+        "Scale을 낮게 설정해 잔주름 패턴의 간격을 좁힌다",
+        "Strength를 약하게 주어 자연스러운 가죽 결을 만든다",
+        "Apply To Mesh로 적용을 마친다"
       ]
     }
   ],
   "mistakes": [
-    "노이즈 강도를 너무 높게 설정 → 표면이 과도하게 변형돼 원본 형태가 손실됩니다. Strength 를 낮추고 Detail 로 보완하세요",
-    "Scale 값을 너무 작게 하면 눈에 보이는 변화가 없어요 → Scale 을 0.5~1.0 사이로 올린 뒤 다시 적용합니다"
+    "노이즈 강도를 너무 높게 설정 → 표면이 과도하게 깨져 원본 볼륨이 손실된다. Strength를 낮춘 뒤 Detail을 올려 보완한다",
+    "Scale 값을 지나치게 키우거나 줄임 → 패턴이 너무 크거나 작아져 질감이 보이지 않는다. Viewport를 돌려가며 적정 값을 찾는다",
+    "서브툴의 폴리곤 수가 너무 적음 → 노이즈 디테일이 깨져서 표현된다. Divide를 실행해 폴리곤을 늘린 뒤 적용한다"
   ],
   "related": [
     "Displacement",
@@ -95,5 +105,7 @@
     "Surface",
     "Noise"
   ],
-  "at": "2026-11-10T03:41:41.852223+00:00"
+  "at": "2026-11-10T03:41:41.852223+00:00",
+  "improved_at": "2026-12-12T07:11:31.414718+00:00",
+  "improve_note": "ZBrush Surface Noise의 실제 적용 절차와 메뉴 경로를 올바르게 수정하고, 예시 3개와 실수 해결 3가지를 보완함"
 }
