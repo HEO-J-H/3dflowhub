@@ -5,19 +5,19 @@
   "group": "페인터",
   "name": "Baking with cage",
   "title": "Cage로 Baking",
-  "summary": "Substance 3D Painter에서 하이 폴리곤 모델의 디테일을 로우 폴리곤에 투영할 때, 케이지(Cage)를 사용하여 오류 없이 정확한 노멀 맵과 텍스처를 구워내는 기능입니다.",
+  "summary": "Substance 3D Painter에서 하이 폴리곤 모델의 세밀한 디테일을 로우 폴리곤에 투영할 때, 케이지를 사용하여 프로젝션 오류 없이 정확한 맵을 구워내는 기능이다.",
   "when": [
     "복잡한 하이 폴리곤의 돌출부가 로우 폴리곤 표면을 벗어나 잘릴 때",
-    "맞닿은 면이나 각진 모서리에 프로젝션 오류(레이 빗나감 현상)가 발생할 때",
-    "모델 전체의 일괄적인 Max Front/Back Front 값으로는 디테일 조절이 어려울 때"
+    "맞닿은 면이나 각진 모서리에 프로젝션 오류와 레이 빗나감 현상이 생길 때",
+    "모델 전체의 일괄적인 Max Front와 Back Front 값으로 디테일을 조절하기 어려울 때"
   ],
   "steps": [
-    "Substance 3D Painter에서 로우 폴리곤 모델을 불러옵니다.",
-    "Texture Set Settings 패널에서 Bake Mesh Maps 버튼을 클릭하여 Bake 창을 엽니다.",
-    "Common 탭의 High Definition Meshes 항목에 하이 폴리곤 모델을 연결합니다.",
-    "Bake Settings 탭의 Cage 항목을 활성화하거나 외부에서 제작한 케이지 파일을 불러옵니다.",
-    "Viewport에서 직접 케이지의 외형을 조절하거나 Max Front/Back Front 파라미터를 미세 조정합니다.",
-    "오른쪽 하단의 Bake 버튼을 클릭하여 텍스처 투영 결과를 확인합니다."
+    "Substance 3D Painter에서 로우 폴리곤 모델을 불러온다.",
+    "Texture Set Settings 패널에서 Bake Mesh Maps를 클릭해 Bake 창을 연다.",
+    "Common 탭의 High Definition Meshes 항목에 하이 폴리곤 모델을 연결한다.",
+    "Bake Settings 탭의 Cage 항목을 켜거나 외부에서 만든 케이지 파일을 불러온다.",
+    "Viewport에서 직접 케이지의 외형을 조절하거나 Max Front와 Back Front 파라미터를 미세 조정한다.",
+    "오른쪽 아래의 Bake 버튼을 눌러 텍스처 투영 결과를 확인한다."
   ],
   "params": [
     {
@@ -45,21 +45,29 @@
     {
       "title": "돌출된 볼트와 리벳 표현",
       "steps": [
-        "로우 폴리곤에 볼트가 파묻히지 않도록 케이지 범위를 바깥쪽으로 확장합니다.",
-        "Viewport에서 왜곡된 부분이 없는지 확인하고 Bake를 실행합니다."
+        "로우 폴리곤에 볼트가 파묻히지 않도록 케이지 범위를 바깥쪽으로 확장한다.",
+        "Viewport에서 왜곡된 부분이 없는지 확인한 뒤 Bake를 실행한다."
       ]
     },
     {
       "title": "기계 부품의 깊은 홈과 틈새",
       "steps": [
-        "좁은 틈새에 레이가 엉뚱한 면을 타격하지 않도록 케이지 간격을 좁게 맞춥니다.",
-        "Ignore Backface 옵션을 켜고 Baking을 수행합니다."
+        "좁은 틈새에 레이가 엉뚱한 면을 타격하지 않도록 케이지 간격을 좁게 맞춘다.",
+        "Ignore Backface 옵션을 켜고 Baking을 수행한다."
+      ]
+    },
+    {
+      "title": "비대칭 유기체 모델 투영",
+      "steps": [
+        "외부 3D 툴에서 세밀하게 조정한 맞춤형 케이지 둥지를 불러온다.",
+        "Cage 파일 슬롯에 해당 오브젝트를 지정하고 노멀 맵 오류를 잡는다."
       ]
     }
   ],
   "mistakes": [
-    "케이지가 너무 좁아 하이 폴리곤을 감싸지 못함 → 모델 바깥쪽으로 케이지 크기를 키우거나 Max Front 값을 늘립니다.",
-    "서브디비전 차이로 인한 표면 깨짐 현상 → Normal Map의 Average Normals 옵션을 켜고 다시 베이크합니다."
+    "케이지가 너무 좁아 하이 폴리곤을 감싸지 못함 → 모델 바깥쪽으로 케이지 크기를 키우거나 Max Front 값을 늘린다.",
+    "서브디비전 차이로 인한 표면 깨짐 현상 → Normal Map의 Average Normals 옵션을 켜고 다시 베이크한다.",
+    "레이가 반대편 표면을 관통하여 오염됨 → Max Front 값을 낮추거나 Ignore Backface를 활성화한다."
   ],
   "related": [
     "Bake Mesh Maps",
@@ -92,5 +100,7 @@
       "Bake Settings 탭의 Cage 항목 활성화 시 외부 파일(.obj 등)을 불러오는 구체적인 확장자나 형식이 언급되지 않았습니다."
     ],
     "fix_hint": "UI 메뉴 경로와 설정 항목을 명확한 단계별 목록이나 불릿 포인트로 정리하여 가독성을 높여주세요."
-  }
+  },
+  "improved_at": "2026-12-12T20:24:36.862618+00:00",
+  "improve_note": "단계 문장을 자연스러운 단정조로 다듬고, 실전 활용 예시를 3가지로 맞추었으며, 검색용 요약 글자 수를 가이드에 맞게 조정함."
 }

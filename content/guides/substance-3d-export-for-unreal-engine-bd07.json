@@ -5,19 +5,17 @@
   "group": "페인터",
   "name": "Export for Unreal Engine",
   "title": "Unreal용 Export",
-  "summary": "Substance 3D Painter에서 제작한 텍스처를 Unreal Engine에서 최적화된 상태로 불러올 수 있도록 적절한 텍스처 맵 세트로 내보내는 기능입니다. 실시간 렌더링에 적합한 채널 조합과 파일 포맷을 생성합니다.",
+  "summary": "Substance 3D Painter에서 제작한 텍스처를 Unreal Engine에 맞게 내보내는 기능입니다. Unreal Engine의 ORM 팩 채널 구조로 텍스처를 묶어 실시간 렌더링에 최적화할 때 사용합니다.",
   "when": [
     "Substance 3D Painter에서 완성한 텍스처를 Unreal Engine 프로젝트에 적용할 때",
-    "Roughness와 Metallic 맵을 Unreal Engine의 Packed Texture 구조(ORM 채널)로 합쳐야 할 때",
+    "Roughness와 Metallic 맵을 Unreal Engine의 Packed Texture 구조로 합쳐야 할 때",
     "실시간 게임 엔진 환경에 맞추어 텍스처 Resolution와 파일 형식을 일괄 변환할 때"
   ],
   "steps": [
-    "Substance 3D Painter 상단 메뉴 바에서 File → Export Textures를 클릭하거나 Hotkey Ctrl+Shift+E를 누릅니다.",
-    "Export 설정 창의 Output directory에서 저장할 폴더 경로를 지정합니다.",
-    "Output template 항목에서 Unreal Engine (Packed) 프리셋을 선택하여 ORM 맵(Occlusion, Roughness, Metallic)을 자동으로 생성합니다.",
-    "Texture format 드롭다운 메뉴에서 텍스처 포맷(예: PNG 또는 TGA)과 비트 깊이를 프로젝트에 맞게 설정합니다.",
-    "Size 드롭다운 메뉴에서 텍스처 Resolution(예: 2048x2048)를 선택합니다.",
-    "우측 하단의 Export 버튼을 클릭하여 텍스처 맵을 일괄 Export 합니다."
+    "Substance 3D Painter 상단 메뉴에서 File → Export Textures를 클릭하거나 Hotkey Ctrl+Shift+E를 누릅니다.",
+    "Export 창의 Output directory에서 텍스처를 저장할 폴더 경로를 지정합니다.",
+    "Output template 항목에서 Unreal Engine (Packed) Preset을 선택하여 Occlusion, Roughness, Metallic 맵을 하나로 묶습니다.",
+    "Texture format과 크기를 프로젝트 사양에 맞게 설정한 뒤 Export를 클릭합니다."
   ],
   "params": [
     {
@@ -46,22 +44,31 @@
       "title": "게임 캐릭터 무기 텍스처 Export",
       "steps": [
         "File → Export Textures를 실행합니다.",
-        "Unreal Engine (Packed) 프리셋을 선택하여 메모리를 절약합니다.",
-        "Export 버튼을 눌러 에셋 폴더로 바로 저장합니다."
+        "Unreal Engine (Packed) Preset을 선택하여 ORM 맵을 생성합니다.",
+        "Export 버튼을 눌러 프로젝트 에셋 폴더에 저장합니다."
       ]
     },
     {
       "title": "건축 배경용 콘크리트 바닥 텍스처 Export",
       "steps": [
         "Texture format을 PNG로 설정하여 무손실 품질을 유지합니다.",
-        "Size를 4K로 설정하여 디테일을 높입니다.",
-        "Export를 실행한 뒤 Unreal Engine Content Browser로 드래그 앤 드롭합니다."
+        "Size를 4K Resolution로 지정하여 표면 디테일을 높입니다.",
+        "Export를 실행한 뒤 Unreal Engine Content Browser로 가져옵니다."
+      ]
+    },
+    {
+      "title": "모듈러 배경 프랍 텍스처 일괄 Export",
+      "steps": [
+        "여러 프랍의 텍스처를 한 번에 선택하고 Export 설정을 엽니다.",
+        "Output directory를 공용 에셋 폴더로 지정합니다.",
+        "Export를 실행해 모든 메쉬의 텍스처를 일괄 생성합니다."
       ]
     }
   ],
   "mistakes": [
-    "Roughness와 Metallic 맵이 반대로 적용됨 → Unreal Engine (Packed) 프리셋 대신 개별 맵을 내보냈거나 채널 세팅이 잘못된 경우이므로 프리셋을 다시 확인하고 내보냅니다.",
-    "Unreal Engine에서 텍스처가 너무 어둡거나 왜곡됨 → Normal Map의 압축 포맷 설정이나 sRGB 체크박스(Normal 맵의 경우 해제 필요)가 올바른지 확인합니다."
+    "Roughness와 Metallic 맵이 반대로 적용됨 → Unreal Engine (Packed) Preset 대신 개별 맵을 내보냈거나 채널 세팅이 잘못된 경우이므로 Preset을 다시 확인하고 내보냅니다.",
+    "Unreal Engine에서 텍스처가 너무 어둡거나 왜곡됨 → Normal Map의 압축 포맷 설정이나 sRGB 체크박스가 올바른지 확인합니다.",
+    "텍스처 이음새에 검은 선이 생김 → Padding 설정이 Dilate with transparency로 되어 있는지 확인하고 여백 값을 조정합니다."
   ],
   "related": [
     "Bicubic Filtering",
@@ -90,5 +97,7 @@
     "Export Textures",
     "Hotkey Ctrl"
   ],
-  "at": "2026-11-11T01:15:05.658843+00:00"
+  "at": "2026-11-11T01:15:05.658843+00:00",
+  "improved_at": "2026-12-12T20:24:44.987219+00:00",
+  "improve_note": "플레이북 지침에 따라 요약문 글자 수를 90~150자로 맞추고, 불필요한 번역투 표현과 이모지를 제거했으며, 예시 3개와 실수 항목 3개를 구성함."
 }

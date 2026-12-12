@@ -5,18 +5,17 @@
   "group": "페인터",
   "name": "Export for Unity",
   "title": "Unity용 Export",
-  "summary": "Substance 3D Painter에서 작업한 텍스처를 Unity 게임 엔진에 최적화된 형식으로 내보내는 기능입니다. Unity 표준 Shader(Standard Shader 또는 URP/HDRP)에 맞게 맵을 자동 조합하여 깨짐 없는 머티리얼을 만듭니다.",
+  "summary": "Substance 3D Painter에서 제작한 텍스처를 Unity 게임 엔진 규격에 맞게 내보내는 Export Textures 기능입니다. Unity Standard나 URP 프로젝트에 텍스처를 적용할 때 씁니다.",
   "when": [
-    "Substance 3D Painter에서 제작한 텍스처를 Unity 프로젝트 에셋 폴더로 가져와야 할 때",
-    "메탈릭/러프니스 워크플로우로 제작된 텍스처를 Unity Standard Shader 규격에 맞게 변환할 때",
-    "노멀 맵(Normal Map)의 Y축 반전(OpenGL to DirectX) 설정을 Unity에 맞게 적용해야 할 때"
+    "Substance 3D Painter에서 완성한 텍스처를 Unity 프로젝트 에셋 폴더로 가져와야 할 때",
+    "메탈릭과 스무스니스 맵을 Unity Shader 규격에 맞춰 알파 채널로 묶어야 할 때",
+    "노멀 맵의 Y축 방향을 Unity 표준인 DirectX 기준으로 맞춰야 할 때"
   ],
   "steps": [
-    "Substance 3D Painter에서 상단 메뉴 File → Export Textures (Ctrl+Shift+E)를 엽니다.",
-    "Output Template 항목에서 Unity URP, Unity HDRP 또는 Unity Standard (Metallic) 중 사용하는 렌더 피라인 프리셋을 선택합니다.",
-    "Export 경로(Location) 설정에서 Unity 프로젝트의 Assets 폴더 내 텍스처 저장 경로를 지정합니다.",
-    "File format 설정에서 PNG 또는 TGA 등 프로젝트에 적합한 이미지 포맷을 선택합니다.",
-    "Size 설정에서 텍스처 Resolution(예: 2048x2048)를 확인하고 오른쪽 아래 Export 버튼을 누릅니다."
+    "Substance 3D Painter 상단 메뉴 File → Export Textures를 엽니다.",
+    "Output Template에서 Unity Standard 또는 Unity URP Preset을 선택합니다.",
+    "Export 경로를 Unity 프로젝트의 Assets 폴더 내부로 지정합니다.",
+    "File format과 Size를 프로젝트 사양에 맞게 설정한 뒤 Export를 누릅니다."
   ],
   "params": [
     {
@@ -38,25 +37,34 @@
   ],
   "examples": [
     {
-      "title": "Unity 표준 셰이더용 PBR 텍스처 Export",
+      "title": "Unity Standard 셰이더용 PBR 텍스처 Export",
       "steps": [
-        "File → Export Textures를 엽니다.",
-        "Output Template에서 Unity (Standard) 프리셋을 선택합니다.",
-        "Albedo, Normal, MetallicSmoothness 맵이 올바르게 생성되는지 확인하고 Export 합니다."
+        "File → Export Textures 창을 엽니다.",
+        "Output Template에서 Unity Standard (Metallic) Preset을 고릅니다.",
+        "Metallic 채널과 Smoothness 채널이 하나의 맵에 올바르게 패킹되는지 확인하고 내보냅니다."
       ]
     },
     {
-      "title": "URP(Universal Render Pipeline) 캐릭터 텍스처 Export",
+      "title": "URP 파이프라인용 캐릭터 텍스처 Export",
       "steps": [
-        "File → Export Textures를 엽니다.",
-        "Output Template에서 Unity URP 프리셋을 선택합니다.",
-        "Unity 프로젝트의 에셋 폴더로 경로를 지정한 뒤 내보냅니다."
+        "Export Textures 메뉴에서 Output Template을 Unity URP로 설정합니다.",
+        "Unity 프로젝트의 에셋 폴더 경로를 Location에 지정합니다.",
+        "Resolution를 2048로 맞추고 Export를 실행합니다."
+      ]
+    },
+    {
+      "title": "노멀 맵 Y축 반전 적용하기",
+      "steps": [
+        "Export Textures 설정의 Configuration 탭으로 이동합니다.",
+        "Normal 맵 포맷이 DirectX로 설정되어 있는지 확인합니다.",
+        "필요한 경우 Y축 반전 옵션을 체크하여 Unity에서의 깨짐을 방지합니다."
       ]
     }
   ],
   "mistakes": [
-    "노멀 맵 방향 오류 → Unity는 DirectX 방식을 사용하므로 Substance에서 Normal DirectX 형식을 사용하거나 Y축 반전을 확인하세요.",
-    "메탈릭과 스무스니스 맵 분리 오류 → Unity Standard Shader는 알파 채널에 Smoothness가 포함된 패킹 맵을 요구하므로 올바른 Template을 선택했는지 확인하세요."
+    "노멀 맵이 반대로 파여 보임 → Unity는 DirectX 방식을 쓰므로 Export 설정에서 Normal 형식을 확인합니다.",
+    "메탈릭과 스무스니스가 따로 적용됨 → 올바른 Unity Template을 선택해 알파 채널 패킹을 맞춥니다.",
+    "텍스처 이음새에 선이 생김 → Padding 값을 기본값 이상으로 높여 테두리를 확장합니다."
   ],
   "related": [
     "Bake Mesh Maps",
@@ -84,5 +92,7 @@
     "File",
     "Export Textures"
   ],
-  "at": "2026-11-11T01:24:46.421977+00:00"
+  "at": "2026-11-11T01:24:46.421977+00:00",
+  "improved_at": "2026-12-12T20:24:47.630278+00:00",
+  "improve_note": "메뉴 경로와 단축키 표기를 정돈하고, 예시 3개와 실수 항목을 구체적인 해결 방식으로 다듬었습니다."
 }
