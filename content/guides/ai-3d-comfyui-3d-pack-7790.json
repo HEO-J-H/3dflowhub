@@ -1,0 +1,85 @@
+{
+  "id": "ai-3d-comfyui-3d-pack-7790",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "ComfyUI 3D",
+  "name": "ComfyUI-3D-Pack",
+  "title": "ComfyUI-3D-Pack으로 노드 연결해 이미지→3D 만들기",
+  "summary": "ComfyUI-3D-Pack은 ComfyUI에서 3D 입력 데이터와 메시, 텍스처를 최신 알고리즘으로 처리할 수 있게 돕는 확장 노드 모음입니다.",
+  "when": [
+    "ComfyUI 노드 파이프라인 안에서 2D 이미지를 3D 에셋이나 텍스처로 바로 변환하고 싶을 때",
+    "InstantMesh나 Hunyuan3D 같은 최신 3D 생성 모델을 워크플로우에 통합할 때",
+    "메시 분할이나 멀티뷰 이미지 기반 3D 생성 작업을 자동화하고 싶을 때"
+  ],
+  "steps": [
+    "ComfyUI-Manager를 실행하고 Install Missing Custom Nodes를 선택합니다.",
+    "검색창에 ComfyUI-3D-Pack을 입력하고 Install 버튼을 눌러 설치합니다.",
+    "수동 설치의 경우 ComfyUI의 custom_nodes 디렉토리로 이동합니다.",
+    "Terminal에서 git clone https://github.com/MrForExample/ComfyUI-3D-Pack.git 명령어를 입력합니다.",
+    "python_embeded 폴더 경로에서 pip install -r requirements.txt와 install.py를 실행합니다."
+  ],
+  "params": [
+    {
+      "name": "Checkpoints",
+      "desc": "3D 생성 모델의 가중치 파일과 데이터가 저장되는 폴더 경로입니다."
+    },
+    {
+      "name": "Install Missing Custom Nodes",
+      "desc": "누락된 커스텀 노드와 종속성을 자동으로 감지하고 설치합니다."
+    },
+    {
+      "name": "Example Workflows",
+      "desc": "기능별로 미리 구성된 예제 워크플로우 파일을 불러와 테스트합니다."
+    },
+    {
+      "name": "input folder",
+      "desc": "워크플로우 실행에 필요한 입력 이미지와 소스 파일을 배치하는 폴더입니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "단일 이미지로 3D 메시 생성하기",
+      "steps": [
+        "ComfyUI input 폴더에 기준이 될 2D 이미지를 넣습니다.",
+        "예제 워크플로우를 불러와 이미지 노드와 3D 생성 노드를 연결합니다.",
+        "Queue Prompt를 눌러 메시 생성 연산을 실행합니다."
+      ]
+    },
+    {
+      "title": "텍스처가 포함된 3D 에셋 출력하기",
+      "steps": [
+        "Hunyuan3D나 TripoSG 관련 노드 세트를 캔버스에 추가합니다.",
+        "참조 이미지와 텍스트 Prompt 노드에 값을 입력합니다.",
+        "출력된 3D 메시와 RGB 텍스처 파일을 확인하고 저장합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "종속성 누락 오류 → python_embeded 환경에서 pip install -r requirements.txt를 다시 실행한다.",
+    "모델 가중치 파일 누락 → 지정된 Checkpoints 디렉토리에 알맞은 .json 및 모델 파일을 수동으로 넣는다.",
+    "Runtime 빌드 실패 → Windows 환경에서는 Visual Studio Build Tools, Linux에서는 gcc g++를 설치한다."
+  ],
+  "related": [
+    "TripoSR",
+    "Stable Fast 3D",
+    "Meshy",
+    "Hunyuan3D_V2"
+  ],
+  "videos": [
+    {
+      "id": "QUGWIkar2Ic",
+      "title": "ComfyUI 3D Pack: Make 3D Models From One Image",
+      "author": "Tech Lead Corner"
+    }
+  ],
+  "doc": "https://github.com/MrForExample/ComfyUI-3D-Pack",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "ComfyUI-Manager",
+    "Install Missing Custom Nodes",
+    "ComfyUI-3D-Pack",
+    "Install"
+  ],
+  "at": "2026-12-13T00:24:55.711321+00:00"
+}

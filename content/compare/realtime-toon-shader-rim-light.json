@@ -1,0 +1,81 @@
+{
+  "id": "realtime-toon-shader-rim-light",
+  "title": "실시간 툰 셰이더 및 림 라이트 셋업",
+  "task": "Creating stylized non-photorealistic rendering shaders with custom rim lighting, halftone hatching, and shadow ramp controls.",
+  "summary": "비포토실얼리스틱 렌더링(NPR)을 위해 림 라이팅, 하프톤 해칭, 섀도 램프를 커스텀 셰이더로 구현하는 작업입니다. 각 DCC 및 엔진마다 렌더링 파이프라인과 머티리얼 노드 구조에 차이가 있어 셋업 절차가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor > Principled BSDF 또는 Toon BSDF",
+      "how": "Shader Editor에서 Toon BSDF 노드나 Color Ramp 노드를 추가하여 림 라이팅과 섀도 램프를 단계별로 나누고 하프톤 패턴을 텍스처 좌표로 연결합니다.",
+      "strength": "EEVEE 엔진을 통해 실시간으로 노드 결과와 램프 톤을 즉시 확인할 수 있습니다.",
+      "limit": "복잡한 해칭 패턴이나 애니메이션 되는 스크린스페이스 패턴은 별도의 2D 포스트 프로세스나 커스텀 노드 조합이 필요합니다.",
+      "note": "EEVEE 엔진 설정에서 블렌드 모드와 섀도 맵 해상도를 조절하면 툰 섀도가 선명해집니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor > OSL 또는 Advanced Material",
+      "how": "Slate Material Editor에서 OSL(Open Shading Language) 맵이나 램프 마스크를 활용해 림 라이팅과 계단식 섀도 컬러를 지정합니다.",
+      "strength": "Scanline이나 Arnold 렌더러와 연동하여 건축 및 제품 시각화용 비실사 일러스트 톤을 안정적으로 낼 수 있습니다.",
+      "limit": "실시간 뷰포트(Viewport 2.1)에서는 커스텀 OSL 셰이더의 세부 하프톤 연산 결과가 완벽하게 라이브로 반영되지 않을 수 있습니다.",
+      "note": "뷰포트 하드웨어 셰이더 설정에서 High Quality를 켜야 램프 셰이딩이 보입니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade > Ramp Shader 또는 aiUtility / aiToon",
+      "how": "Hypershade에서 Ramp Shader 노드를 활용해 디퓨즈와 스페큘러 단계를 나뉘고, 노멀 벡터와 뷰 벡터를 내적하여 림 라이팅 마스크를 만듭니다.",
+      "strength": "Arnold 렌더러의 aiToon 노드를 통해 윤곽선(Contour)과 림 라이팅, 섀도 톤을 세밀하게 제어할 수 있습니다.",
+      "limit": "실시간 뷰포트(Viewport 2.0)에서 커스텀 노드 네트워크의 하프톤 패턴을 구현하려면 전용 뷰포트 셰이더 설정을 거쳐야 합니다.",
+      "note": "Arnold Render Settings의 Enable Contour를 켜면 외곽선 두께를 함께 조절할 수 있습니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "VOP (VEX VOP Network) 또는 Karma Material Builder",
+      "how": "Karma Material Builder 내부에서 Dot Product 노드와 Ramp 노드를 조합하여 커스텀 림 라이팅과 섀도 램프를 계산합니다.",
+      "strength": "포인트 속성이나 뷰어 벡터를 직접 제어하여 정교한 절차적 하프톤 패턴과 섀도 마스크를 만들 수 있습니다.",
+      "limit": "아티스트 친화적인 프리셋 노드가 적어 VEX나 머티리얼 빌더 네트워크를 직접 짜야 합니다.",
+      "note": "VOP 네트워크에서 Normalize 노드로 노멀과 뷰 방향 벡터를 먼저 정리해야 림 라이팅이 깨지지 않습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Material Editor > Shading Model (Unlit / Toon Shading) 또는 Custom NodeType",
+      "how": "Material Editor에서 PixelNormalWS와 CameraVectorWS를 Dot 노드로 연산한 뒤 Clamp와 Ramp 텍스처를 곱해 림 라이팅과 툰 섀도를 구현합니다.",
+      "strength": "Lumen 및 Nanite 환경과 결합하여 게임 화면에서 실시간으로 완벽한 NPR 스타일과 하프톤 화면을 출력할 수 있습니다.",
+      "limit": "엔진 버전에 따라 기본 투니 셰이딩 모델 설정이나 커스텀 포스트 프로세스 머티리얼 연동 과정이 복잡할 수 있습니다.",
+      "note": "언리얼 5에서는 머티리얼 세팅의 Shading Model을 Unlit이나 Custom으로 바꾸고 라이트 벡터를 직접 참조해야 정교합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "빠른 웹 기반 일러스트풍 렌더링과 실시간 확인이 필요할 때",
+      "tool": "Blender",
+      "why": "EEVEE 엔진의 강력한 실시간 뷰포트 성능 덕분에 림 라이팅과 램프 톤 변화를 즉시 확인하며 작업할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 동적이고 완벽한 실시간 NPR 셰이더를 구축할 때",
+      "tool": "Unreal Engine",
+      "why": "머티리얼 에디터의 벡터 연산과 포스트 프로세스 조합으로 화면 전체의 하프톤과 림 라이팅을 고성능으로 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "애니메이션 제작 파이프라인에서 정교한 카툰 렌더링과 외곽선을 뽑을 때",
+      "tool": "Maya",
+      "why": "Arnold의 aiToon과 램프 셰이더가 일러스트레이티브한 외곽선 및 음영 단계를 가장 안정적으로 지원하기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 림 라이팅과 섀도 램프의 결과물 차이를 줄이려면 노멀(Normal) 맵과 베이스 컬러를 표준 sRGB 및 OpenGL/DirectX 노멀 방향으로 일치시켜 내보냅니다.",
+    "FBX 또는 USD로 내보낼 때 커스텀 머티리얼 네트워크는 유지되지 않으므로, 머티리얼 슬롯 이름과 UV 채널 번호를 통일한 뒤 각 DCC의 셰이더로 다시 연결합니다.",
+    "스케일과 축 방향(Blender Z-up vs Maya/3ds Max Y-up) 변환 시 벡터 연산 기반의 림 라이팅 방향이 틀어질 수 있으므로 트랜스폼을 반드시 적용(Apply Transform)합니다."
+  ],
+  "apply": [
+    "웹툰이나 2D 애니메이션 스타일의 3D 렌더링 파이프라인 구축",
+    "카툰 네트워크나 셀셰이딩 기반의 인디 게임 비주얼 제작",
+    "건축 일러스트 및 제품 콘셉트 디자인의 수채화·해칭풍 시각화"
+  ],
+  "pitfalls": [
+    "{'mistake': '림 라이팅이 카메라 회전에 따라 고정되지 않고 어색하게 움직여요', 'fix': '월드 공간(World Space) 대신 카메라 공간(Camera Space) 또는 뷰 벡터(View Vector)와 노멀 벡터의 내적값으로 계산 방식을 수정합니다.'}",
+    "{'mistake': '섀도 램프 경계선이 계단 현상(Aliasing)처럼 지저분하게 끊어져요', 'fix': '램프 텍스처나 Color Ramp 노드의 보간(Interpolation) 값을 Linear나 Ease로 바꾸고, 노멀의 스무딩 그룹(Smoothing Group)을 정리합니다.'}",
+    "{'mistake': '하프톤 패턴이 모델의 크기에 따라 너무 촘촘하거나 깨져 보여요', 'fix': '텍스처 좌표(Texture Coordinate) 노드에서 Object나 Screen Space를 기준으로 스케일 멀티플라이어 값을 조절합니다.'}"
+  ],
+  "at": "2026-12-13T00:25:11+00:00"
+}

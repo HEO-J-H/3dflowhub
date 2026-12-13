@@ -1,0 +1,76 @@
+{
+  "id": "gpu-cloth-wind-tunnel-simulation",
+  "title": "GPU 기반 풍동 실험실 천 공기역학 시뮬레이션",
+  "task": "Simulating high-velocity aerodynamic wind interactions on complex cloth assets using GPU solvers.",
+  "summary": "복잡한 옷감 자산에 고속 공기역학적 바람 상호작용을 GPU 솔루션으로 시뮬레이션하는 작업입니다. 툴마다 내장된 물리 솔버의 연산 방식과 공력(Aerodynamic) 컴포넌트 구조가 달라 고속 유동 반영과 성능 최적화에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Physics 탭 → Cloth → Field Weights 및 Collision",
+      "how": "Cloth 모디파이어를 적용한 뒤 Aerodynamics 설정을 켜고 외부 Force Field(Wind, Turbulence)를 배치해 고속 바람 상호작용을 처리합니다.",
+      "strength": "오픈클 기반의 기본 GPU 가속 활용이 용이함",
+      "limit": "초고속 유동이나 복잡한 공기역학적 난류 처리에는 별도 애드온이 필요할 수 있음"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Modify 탭 → Modifier List → Cloth 및 Forces",
+      "how": "Cloth 모디파이어의 Object Properties에서 Aero 매개변수와 압력(Pressure)을 조절하고 Space Warps(Wind, Vortex)를 바인드해 바람을 적용합니다.",
+      "strength": "직관적인 모디파이어 스택 구조와 강력한 스페이스 워프 연동",
+      "limit": "대규모 고속 에어로 다이내믹스 시뮬레이션 시 연산 부하가 증가함"
+    },
+    {
+      "tool": "Maya",
+      "where": "nDynamics 메뉴셋 → nCloth → Create nCloth",
+      "how": "nCloth 개체를 생성하고 Nucleus 노드에서 바람 속성(Wind Speed, Wind Direction)과 공기 저항(Air Density, Drag)을 설정하여 고속 유동을 시뮬레이션합니다.",
+      "strength": "Nucleus 솔버 기반의 정교한 공기 저항 및 압력 제어",
+      "limit": "실시간 GPU 가속보다는 CPU 병렬 연산 중심이라 세팅 조정이 필요함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Vellum Cloth 객체 및 Vellum Wind 노드",
+      "how": "Vellum 솔버 네트워크에서 Vellum Wind 노드를 연결하고 속도와 난류를 조절하여 고속 공기역학적 상호작용을 계산합니다.",
+      "strength": "초고속 유동과 방대한 천 시뮬레이션을 GPU 기반 Vellum 솔버로 정밀하게 처리",
+      "limit": "노드 기반 파이프라인 이해가 필요해 학습 곡선이 가파름"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Details 패널 → Chaos Cloth 컴포넌트 및 Wind 설정",
+      "how": "Chaos Cloth 자산에 바람 속성(Wind Velocity, Drag)을 부여하고 레벨에 Wind Directional Source를 배치해 실시간으로 고속 바람 상호작용을 렌더링합니다.",
+      "strength": "게임 엔진에서 완벽한 GPU 실시간 시뮬레이션 및 인게임 반응성 제공",
+      "limit": "DCC 레벨의 오프라인 베이킹만큼 정밀한 공기역학 제어는 제한적임"
+    }
+  ],
+  "pick": [
+    {
+      "case": "실시간 게임 엔진에서 캐릭터 의상의 고속 주행 바람 반응을 구현할 때",
+      "tool": "Unreal Engine",
+      "why": "Chaos Cloth와 실시간 바람 컴포넌트를 통해 추가 베이킹 없이 엔진 내부에서 즉각적인 GPU 물리 연산을 수행하기 때문입니다."
+    },
+    {
+      "case": "복잡한 난류와 초고속 공기역학 시뮬레이션을 가장 정밀하게 계산할 때",
+      "tool": "Houdini",
+      "why": "Vellum GPU 솔버가 강력한 에어로 다이내믹스 계산과 대규모 패브릭 상호작용을 안정적으로 처리하기 때문입니다."
+    },
+    {
+      "case": "전통적인 DCC 환경에서 모디파이어로 빠르게 세팅하고 수정할 때",
+      "tool": "3ds Max",
+      "why": "Cloth 모디파이어와 스페이스 워프의 조합으로 직관적인 바람 연출과 즉각적인 피드백을 얻을 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 모델 이동 시 단일 단위(Scale: 1 Unit = 1 Meter)를 유지해야 물리적 스케일 왜곡이 방지됩니다.",
+    "축 체계(Z-up vs Y-up) 변환 시 회전 값 오류를 막기 위해 FBX 내보내기 설정에서 축을 일치시킵니다.",
+    "옷감 메쉬는 불필요한 N-gon을 정리하고 균등한 쿼드 토폴로지로 내보내야 시뮬레이션이 안정적입니다."
+  ],
+  "apply": [
+    "Houdini에서 정밀하게 시뮬레이션한 고속 천 움직임을 USD 캐시로 내보내어 라이팅 및 렌더링 파이프라인에 통합합니다.",
+    "Unreal Engine의 Chaos Cloth에 바람 컴포넌트를 연동하여 게임 플레이 중 캐릭터 속도에 따라 의상이 실시간으로 휘날리도록 설정합니다.",
+    "Blender에서 제작한 기본 의상 메쉬에 풍동(Wind Tunnel) 환경을 가정하여 공기 저항 테스트를 거친 뒤 최종 제작에 착수합니다."
+  ],
+  "pitfalls": [
+    "바람 속도나 공기 밀도를 지나치게 높게 설정하면 → 천 메쉬가 폭발하거나 찢어지는 현상이 발생합니다. 솔버의 서브스텝(Substeps) 값을 늘려 해결합니다.",
+    "천 메쉬의 폴리곤 간격이 너무 넓으면 → 바람과의 충돌 계산이 부정확해집니다. 리토폴로지를 통해 균일한 밀도의 면을 유지합니다.",
+    "스케일 값이 실제 단위와 다르면 → 물리 시뮬레이션의 중력과 바람 영향이 의도와 다르게 작용합니다. 각 툴의 단위 설정을 프로젝트 시작 시 통일합니다."
+  ],
+  "at": "2026-12-13T00:25:04+00:00"
+}

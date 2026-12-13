@@ -1,0 +1,92 @@
+{
+  "id": "ai-3d-comfyui-hunyuan3d-wrapper-5b39",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "ComfyUI 3D",
+  "name": "ComfyUI Hunyuan3D wrapper",
+  "title": "ComfyUI에서 Hunyuan3D로 3D 모델·텍스처 만들기",
+  "summary": "ComfyUI-Hunyuan3DWrapper는 ComfyUI 환경에서 텐센트의 Hunyuan3D-2 모델을 실행하여 이미지나 텍스트에서 3D 에셋을 생성하는 래퍼 노드입니다. 노드 기반 파이프라인으로 형태 생성과 텍스트 제너레이션을 연결합니다.",
+  "when": [
+    "ComfyUI 워크플로우에 3D 생성 기능을 통합하고 싶을 때",
+    "이미지 한 장으로 텍스처가 포함된 3D 모델을 만들 때",
+    "노드 연결을 통해 3D 에셋 생성 과정을 세밀하게 제어할 때"
+  ],
+  "steps": [
+    "ComfyUI의 custom_nodes 폴더에서 git clone https://github.com/Kijai/ComfyUI-Hunyuan3DWrapper 명령어로 저장소를 클론합니다.",
+    "Python 환경에서 pip install -r requirements.txt 명령어로 기본 종속성을 설치합니다.",
+    "허깅페이스에서 Hunyuan3D-2 모델 가중치를 다운로드하여 ComfyUI/models/diffusion_models/ 경로에 배치합니다.",
+    "텍스처 생성 기능을 위해 Windows 환경에 맞는 custom_rasterizer 휠 파일을 pip install 명령어로 설치합니다.",
+    "ComfyUI를 실행하고 example_workflows 폴더의 예제 워크플로우를 불러와 3D 생성 노드를 연결합니다."
+  ],
+  "params": [
+    {
+      "name": "model.ckpt",
+      "desc": "디퓨전 모델 가중치 파일 경로"
+    },
+    {
+      "name": "Preview3D",
+      "desc": "ComfyUI Viewport에서 생성된 3D 결과물을 실시간으로 확인하는 노드"
+    },
+    {
+      "name": "custom_rasterizer",
+      "desc": "텍스처 생성과 래스터화 처리를 담당하는 컴파일된 모듈"
+    },
+    {
+      "name": "mesh_processor",
+      "desc": "정점 인페인팅과 메시 후처리를 수행하는 확장 모듈"
+    },
+    {
+      "name": "bpt",
+      "desc": "형상 생성 품질을 높여주는 선택적 서브 모듈"
+    }
+  ],
+  "examples": [
+    {
+      "title": "이미지 기반 3D 캐릭터 생성",
+      "steps": [
+        "Load Image 노드에 캐릭터 2D 컨셉 아트를 불러옵니다.",
+        "Hunyuan3D 생성 노드와 연결하고 Preview3D 노드를 추가합니다.",
+        "Queue Prompt를 실행하여 3D 메시가 생성되는 과정을 확인합니다."
+      ]
+    },
+    {
+      "title": "PBR 텍스처 합성 및 보정",
+      "steps": [
+        "생성된 3D 모델에 texturegen 노드를 연결합니다.",
+        "vertex inpainting 옵션을 켜서 텍스처 빈 공간을 채웁니다.",
+        "최종 결과물을 OBJ 또는 USD 형식으로 내보냅니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Python.h 누락 오류 → Visual Studio 빌드 툴 또는 사전 컴파일된 .whl 파일을 사용해 해결합니다.",
+    "텍스처 생성 시 Compile 오류 → 시스템의 Python 버전과 CUDA 버전에 맞는 custom_rasterizer 휠 파일을 설치합니다."
+  ],
+  "related": [
+    "ComfyUI",
+    "Hunyuan3D 2.1",
+    "Blender",
+    "TripoSR"
+  ],
+  "videos": [
+    {
+      "id": "EtBKmHJGyWo",
+      "title": "How to make image to 3D model in Blender with Hunyuan 3D and ComfyUI",
+      "author": "Gioxyer"
+    },
+    {
+      "id": "0ShuDf5mgRs",
+      "title": "Hunyuan3D on a 4GB RTX 3050: Mesh + Textures in ComfyUI",
+      "author": "Pulse of Now"
+    }
+  ],
+  "doc": "https://github.com/kijai/ComfyUI-Hunyuan3DWrapper",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "ComfyUI",
+    "Kijai",
+    "ComfyUI-Hunyuan3DWrapper"
+  ],
+  "at": "2026-12-13T00:24:59.596344+00:00"
+}
