@@ -5,18 +5,18 @@
   "group": "샘플러",
   "name": "Atlas creator in Sampler",
   "title": "Sampler 아틀라스",
-  "summary": "Substance 3D Sampler의 Atlas Creator는 여러 개별 텍스처와 요소를 하나의 아틀라스 맵으로 자동 배치하고 정렬해 주는 도구입니다. 복잡한 에셋의 드로우 콜을 줄이고 효율적으로 텍스처와 소스를 관리할 수 있습니다.",
+  "summary": "Adobe Substance 3D Sampler의 Atlas Creator로 여러 개별 텍스처를 하나의 아틀라스 맵으로 자동 배치합니다. 게임 에셋의 드로우 콜을 줄이고 텍스처 소스를 효율적으로 정리할 때 씁니다.",
   "when": [
     "게임 배경에 들어갈 풀, 나뭇잎, 돌멩이 등 여러 작은 소스를 하나의 텍스처 아틀라스로 묶을 때",
     "건축 시각화에서 벽돌이나 타일 파편들을 효율적으로 한 장의 맵에 정리할 때",
-    "드로우 콜 최적화가 필요한 실시간 엔진용 로우폴리 에셋을 제작할 때"
+    "드로우 콜 최적화가 필요한 실시간 엔진용 Low-Poly 에셋을 제작할 때"
   ],
   "steps": [
-    "Adobe Substance 3D Sampler를 실행하고 새 프로젝트를 만듭니다.",
-    "Assets 패널에서 Atlas Creator 필터를 검색하여 캔버스나 레이어 스택에 드래그하여 추가합니다.",
-    "Layer Stack 또는 Properties 패널에서 Input 영역에 병합할 개별 텍스처와 소스 이미지들을 불러옵니다.",
-    "Properties 패널에서 패딩(Padding), 정렬(Alignment), 크기 조절 옵션을 조절하여 요소 간격을 맞춥니다.",
-    "출력된 Albedo, Normal, Roughness 아틀라스 맵을 확인하고 디스크에 Export 합니다."
+    "Substance 3D Sampler를 실행하고 새 프로젝트를 만든다.",
+    "Assets 패널에서 Atlas Creator를 검색해 레이어 스택에 추가한다.",
+    "Properties 패널의 Input 영역에 병합할 개별 텍스처를 불러온다.",
+    "Padding, Layout Mode, Scale 옵션을 조절해 요소 간격과 배치를 맞춘다.",
+    "출력된 Albedo, Normal, Roughness 아틀라스 맵을 확인하고 내보낸다."
   ],
   "params": [
     {
@@ -44,23 +44,32 @@
     {
       "title": "풀과 나뭇잎 아틀라스 제작",
       "steps": [
-        "다양한 나뭇잎 소스 이미지를 Input에 등록합니다.",
-        "Layout Mode를 조정하여 겹치지 않게 배치합니다.",
-        "Padding 값을 높여 텍스처 간 간격을 확보합니다."
+        "다양한 나뭇잎 소스 이미지를 Input에 등록한다.",
+        "Layout Mode를 조정하여 겹치지 않게 배치한다.",
+        "Padding 값을 높여 텍스처 간 간격을 확보한다."
       ]
     },
     {
-      "title": "데칼(Decal) 시트 생성",
+      "title": "데칼 시트 생성",
       "steps": [
-        "낙서, 오염 등의 데칼 텍스처들을 모아 불러옵니다.",
-        "Scale을 조절해 크기를 균일하게 맞춥니다.",
-        "Albedo와 Normal 맵을 함께 출력합니다."
+        "낙서, 오염 등의 데칼 텍스처들을 모아 불러온다.",
+        "Scale을 조절해 크기를 균일하게 맞춘다.",
+        "Albedo와 Normal 맵을 함께 출력한다."
+      ]
+    },
+    {
+      "title": "바위 파편 아틀라스 구성",
+      "steps": [
+        "다양한 형태의 돌멩이 텍스처를 불러온다.",
+        "Rotation 값을 주어 무작위 회전을 준다.",
+        "최종 아틀라스 맵을 디스크에 저장한다."
       ]
     }
   ],
   "mistakes": [
-    "Padding 값이 너무 좁음 → 밉맵(Mipmap) 단계에서 인접한 텍스처 색상이 섞이는 현상 발생 (Padding 값을 2px 이상으로 늘려 해결)",
-    "소스 이미지의 Resolution가 제각각임 → 아틀라스 내에서 Resolution 저하 발생 (사전에 소스 이미지 크기를 통일하여 입력)"
+    "Padding 값이 너무 좁음 → 밉맵 단계에서 인접 텍스처 색상이 섞이는 현상 발생 (Padding 값을 2px 이상으로 늘려 해결)",
+    "소스 이미지 Resolution가 제각각임 → 아틀라스 내에서 품질 저하 발생 (사전에 소스 이미지 크기를 통일해 입력)",
+    "회전 값이 과도함 → 요소가 겹치거나 여백이 낭비됨 (Rotation 값을 낮추고 Layout Mode 재조정)"
   ],
   "related": [
     "Atlas Maker",
@@ -88,5 +97,7 @@
     "Assets",
     "Atlas Creator"
   ],
-  "at": "2026-11-12T01:09:05.574837+00:00"
+  "at": "2026-11-12T01:09:05.574837+00:00",
+  "improved_at": "2026-12-13T10:37:29.001525+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps를 5단계로 간결하게 다듬었으며, examples를 정확히 3개로 구성하고 mistakes 항목을 보완했습니다."
 }
