@@ -2,41 +2,215 @@
   "checked": "2026-12-13",
   "note": "3D 자동화 공정 지도 — 공정 단계별 선택지(상용·오픈소스·연구). auto=명령줄·스크립트 자동화 지원. 확인 안 된 칸은 '확인 필요'. 새 도구는 공식 문서·저장소가 확인된 것만 추가.",
   "stages": [
-    {"id": "input", "name": "1. 입구 — 무엇인지 알아내고 찾기", "desc": "모델명이 있는 상용품은 CAD를 먼저 찾고, 없을 때만 만들어요. 입력 종류(CAD·사진 수·스캔)에 따라 갈래를 나눠요.",
-     "tools": [
-       {"name": "TraceParts", "type": "상용(무료 다운로드)", "url": "https://www.traceparts.com/", "auto": "확인 필요", "note": "표준 부품 CAD 카탈로그 — 약관상 다운로드는 사람이"},
-       {"name": "GrabCAD", "type": "커뮤니티", "url": "https://grabcad.com/library", "auto": "확인 필요", "note": "정확도 제각각 — 참고용"},
-       {"name": "IfcOpenShell", "type": "오픈소스 (LGPL)", "url": "https://github.com/IfcOpenShell/IfcOpenShell", "auto": "Python", "note": "BIM(IFC) 읽기·변환"}]},
-    {"id": "capture", "name": "2. 사진·스캔 → 3D", "desc": "사진이 많으면 사진 측량, 3~4장뿐이면 AI 다시점 생성(추정 모델)으로 가요.",
-     "tools": [
-       {"name": "RealityScan", "type": "상용 (조건부 무료)", "url": "https://dev.epicgames.com/documentation/en-us/realityscan/command-line-operations", "auto": "명령줄", "note": "정렬·메시·텍스처까지"},
-       {"name": "COLMAP", "type": "오픈소스 (BSD)", "url": "https://colmap.github.io/tutorial.html", "auto": "명령줄", "note": "카메라 위치·점구름"},
-       {"name": "VGGT", "type": "연구 (상업용 체크포인트 별도)", "url": "https://github.com/facebookresearch/vggt", "auto": "Python", "note": "적은 사진으로 카메라·깊이"},
-       {"name": "TRELLIS / TripoSG", "type": "오픈소스 (MIT)", "url": "https://github.com/microsoft/TRELLIS", "auto": "Python", "note": "사진 적을 때 AI 추정 모델"}]},
-    {"id": "cad", "name": "3. CAD → 메시 (테셀레이션)", "desc": "설계 데이터는 원본(B-Rep)에서 면 종류(평면·원통·필렛)를 보고 규칙대로 메시를 만들어야 구멍·필렛 분할을 정확히 맞출 수 있어요.",
-     "tools": [
-       {"name": "Pixyz (Asset Transformer)", "type": "상용", "url": "https://docs.unity.com/en-us/asset-transformer-studio/2026.5.0/api/python/algo_functions", "auto": "Python", "note": "원본 CAD 직접 읽기, 오차·각도 기준 테셀레이션"},
-       {"name": "Open CASCADE", "type": "오픈소스 (LGPL)", "url": "https://dev.opencascade.org/doc/overview/html/occt_user_guides__mesh.html", "auto": "Python(pythonocc·OCP)", "note": "면 종류별 규칙 테셀레이션을 직접 짤 수 있음"},
-       {"name": "Unreal Datasmith", "type": "상용 (엔진 무료)", "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/datasmith-plugins-overview", "auto": "Python·Dataprep", "note": "CAD를 언리얼로"}]},
-    {"id": "optimize", "name": "4. 최적화 (폴리곤·부품 정리)", "desc": "폴리곤 줄이기, 숨은·작은 부품 제거, 같은 부품 인스턴스화. 대량 부품은 병렬·재사용이 핵심이에요.",
-     "tools": [
-       {"name": "Pixyz", "type": "상용", "url": "https://docs.unity.com/en-us/asset-transformer-studio/2026.5.0/api/python/algo_functions", "auto": "Python", "note": "디피처링·인스턴스화"},
-       {"name": "meshoptimizer", "type": "오픈소스 (MIT)", "url": "https://github.com/zeux/meshoptimizer", "auto": "C++·명령줄(gltfpack)", "note": "단순화·LOD"},
-       {"name": "Instant Meshes", "type": "오픈소스", "url": "https://github.com/wjakob/instant-meshes", "auto": "명령줄", "note": "자동 쿼드 리토폴로지"},
-       {"name": "Houdini PDG(TOPs)", "type": "상용", "url": "https://www.sidefx.com/docs/houdini/tops/index.html", "auto": "PDG", "note": "대량 부품 병렬 공정 전체"}]},
-    {"id": "uv", "name": "5. UV 펴기", "desc": "부품마다 예외가 많아 자동 결과를 검사하는 단계가 같이 필요해요.",
-     "tools": [
-       {"name": "RizomUV", "type": "상용", "url": "https://www.rizom-lab.com/", "auto": "확인 필요 (스크립트 지원)", "note": "자동 UV 품질 최상위권"},
-       {"name": "xatlas", "type": "오픈소스 (MIT)", "url": "https://github.com/jpcy/xatlas", "auto": "C++·Python", "note": "자동 펴기·패킹"},
-       {"name": "Blender Smart UV", "type": "오픈소스 (GPL)", "url": "https://docs.blender.org/api/current/bpy.ops.object.html", "auto": "Python(bpy)", "note": "화면 없이 실행 가능"}]},
-    {"id": "bake", "name": "6. 베이크·PBR 텍스처", "desc": "노멀·AO 같은 기본 맵은 자동, 재질 마무리는 사람이 다듬는 구조가 현실적이에요. 설계 데이터는 재질 이름 → PBR 재질 매칭표로.",
-     "tools": [
-       {"name": "Blender Cycles 베이크", "type": "오픈소스 (GPL)", "url": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html", "auto": "Python(bpy)", "note": "고해상도→저해상도 베이크"},
-       {"name": "Substance 3D Painter", "type": "상용", "url": "https://www.adobe.com/products/substance3d/apps/painter.html", "auto": "Python (프로그램 실행 상태)", "note": "재질 마무리에 최적"},
-       {"name": "Marmoset Toolbag", "type": "상용", "url": "https://www.marmoset.co/toolbag/", "auto": "확인 필요", "note": "빠른 베이크"}]},
-    {"id": "export", "name": "7. 내보내기·검사·화면", "desc": "GLB·FBX·USD로 내보내고, 부품마다 규칙 위반을 표로 남겨 사람은 빨간 줄만 보게 해요.",
-     "tools": [
-       {"name": "Blender 명령줄", "type": "오픈소스 (GPL)", "url": "https://docs.blender.org/api/current/bpy.ops.object.html", "auto": "Python(bpy)", "note": "GLB·FBX·USD 내보내기"},
-       {"name": "Gradio", "type": "오픈소스 (Apache-2.0)", "url": "https://github.com/gradio-app/gradio", "auto": "Python", "note": "브라우저 화면 (localhost)"}]}
+    {
+      "id": "input",
+      "name": "1. 입구 — 무엇인지 알아내고 찾기",
+      "desc": "모델명이 있는 상용품은 CAD를 먼저 찾고, 없을 때만 만들어요. 입력 종류(CAD·사진 수·스캔)에 따라 갈래를 나눠요.",
+      "tools": [
+        {
+          "name": "TraceParts",
+          "type": "상용(무료 다운로드)",
+          "url": "https://www.traceparts.com/",
+          "auto": "확인 필요",
+          "note": "표준 부품 CAD 카탈로그 — 약관상 다운로드는 사람이"
+        },
+        {
+          "name": "GrabCAD",
+          "type": "커뮤니티",
+          "url": "https://grabcad.com/library",
+          "auto": "확인 필요",
+          "note": "정확도 제각각 — 참고용"
+        },
+        {
+          "name": "IfcOpenShell",
+          "type": "오픈소스 (LGPL)",
+          "url": "https://github.com/IfcOpenShell/IfcOpenShell",
+          "auto": "Python",
+          "note": "BIM(IFC) 읽기·변환"
+        }
+      ]
+    },
+    {
+      "id": "capture",
+      "name": "2. 사진·스캔 → 3D",
+      "desc": "사진이 많으면 사진 측량, 3~4장뿐이면 AI 다시점 생성(추정 모델)으로 가요.",
+      "tools": [
+        {
+          "name": "RealityScan",
+          "type": "상용 (조건부 무료)",
+          "url": "https://dev.epicgames.com/documentation/en-us/realityscan/command-line-operations",
+          "auto": "명령줄",
+          "note": "정렬·메시·텍스처까지"
+        },
+        {
+          "name": "COLMAP",
+          "type": "오픈소스 (BSD)",
+          "url": "https://colmap.github.io/tutorial.html",
+          "auto": "명령줄",
+          "note": "카메라 위치·점구름"
+        },
+        {
+          "name": "VGGT",
+          "type": "연구 (상업용 체크포인트 별도)",
+          "url": "https://github.com/facebookresearch/vggt",
+          "auto": "Python",
+          "note": "적은 사진으로 카메라·깊이"
+        },
+        {
+          "name": "TRELLIS / TripoSG",
+          "type": "오픈소스 (MIT)",
+          "url": "https://github.com/microsoft/TRELLIS",
+          "auto": "Python",
+          "note": "사진 적을 때 AI 추정 모델"
+        }
+      ]
+    },
+    {
+      "id": "cad",
+      "name": "3. CAD → 메시 (테셀레이션)",
+      "desc": "설계 데이터는 원본(B-Rep)에서 면 종류(평면·원통·필렛)를 보고 규칙대로 메시를 만들어야 구멍·필렛 분할을 정확히 맞출 수 있어요.",
+      "tools": [
+        {
+          "name": "Pixyz (Asset Transformer)",
+          "type": "상용",
+          "url": "https://docs.unity.com/en-us/asset-transformer-studio/2026.5.0/api/python/algo_functions",
+          "auto": "Python",
+          "note": "원본 CAD 직접 읽기, 오차·각도 기준 테셀레이션"
+        },
+        {
+          "name": "Open CASCADE",
+          "type": "오픈소스 (LGPL)",
+          "url": "https://dev.opencascade.org/doc/overview/html/occt_user_guides__mesh.html",
+          "auto": "Python(pythonocc·OCP)",
+          "note": "면 종류별 규칙 테셀레이션을 직접 짤 수 있음"
+        },
+        {
+          "name": "Unreal Datasmith",
+          "type": "상용 (엔진 무료)",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/datasmith-plugins-overview",
+          "auto": "Python·Dataprep",
+          "note": "CAD를 언리얼로"
+        }
+      ]
+    },
+    {
+      "id": "optimize",
+      "name": "4. 최적화 (폴리곤·부품 정리)",
+      "desc": "폴리곤 줄이기, 숨은·작은 부품 제거, 같은 부품 인스턴스화. 대량 부품은 병렬·재사용이 핵심이에요.",
+      "tools": [
+        {
+          "name": "Pixyz",
+          "type": "상용",
+          "url": "https://docs.unity.com/en-us/asset-transformer-studio/2026.5.0/api/python/algo_functions",
+          "auto": "Python",
+          "note": "디피처링·인스턴스화"
+        },
+        {
+          "name": "meshoptimizer",
+          "type": "오픈소스 (MIT)",
+          "url": "https://github.com/zeux/meshoptimizer",
+          "auto": "C++·명령줄(gltfpack)",
+          "note": "단순화·LOD"
+        },
+        {
+          "name": "Instant Meshes",
+          "type": "오픈소스",
+          "url": "https://github.com/wjakob/instant-meshes",
+          "auto": "명령줄",
+          "note": "자동 쿼드 리토폴로지"
+        },
+        {
+          "name": "Houdini PDG(TOPs)",
+          "type": "상용",
+          "url": "https://www.sidefx.com/docs/houdini/tops/index.html",
+          "auto": "PDG",
+          "note": "대량 부품 병렬 공정 전체"
+        }
+      ]
+    },
+    {
+      "id": "uv",
+      "name": "5. UV 펴기",
+      "desc": "부품마다 예외가 많아 자동 결과를 검사하는 단계가 같이 필요해요.",
+      "tools": [
+        {
+          "name": "RizomUV (앱)",
+          "type": "상용",
+          "url": "https://www.rizomuv.com/",
+          "auto": "확인 필요 (스크립트 지원)",
+          "note": "자동 UV 품질 최상위권, 손으로 다듬기"
+        },
+        {
+          "name": "RizomUV C++ Library",
+          "type": "상용 (견적 필요)",
+          "url": "https://www.rizomuv.com/c-library/",
+          "auto": "C++ 라이브러리 (Windows·Linux)",
+          "note": "앱 기능 전체(CAD 포함)를 사내 공정에 직접 넣기 — 자동 분할·펴기·GPU 패킹·텍셀 밀도"
+        },
+        {
+          "name": "xatlas",
+          "type": "오픈소스 (MIT)",
+          "url": "https://github.com/jpcy/xatlas",
+          "auto": "C++·Python",
+          "note": "자동 펴기·패킹"
+        },
+        {
+          "name": "Blender Smart UV",
+          "type": "오픈소스 (GPL)",
+          "url": "https://docs.blender.org/api/current/bpy.ops.object.html",
+          "auto": "Python(bpy)",
+          "note": "화면 없이 실행 가능"
+        }
+      ]
+    },
+    {
+      "id": "bake",
+      "name": "6. 베이크·PBR 텍스처",
+      "desc": "노멀·AO 같은 기본 맵은 자동, 재질 마무리는 사람이 다듬는 구조가 현실적이에요. 설계 데이터는 재질 이름 → PBR 재질 매칭표로.",
+      "tools": [
+        {
+          "name": "Blender Cycles 베이크",
+          "type": "오픈소스 (GPL)",
+          "url": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html",
+          "auto": "Python(bpy)",
+          "note": "고해상도→저해상도 베이크"
+        },
+        {
+          "name": "Substance 3D Painter",
+          "type": "상용",
+          "url": "https://www.adobe.com/products/substance3d/apps/painter.html",
+          "auto": "Python (프로그램 실행 상태)",
+          "note": "재질 마무리에 최적"
+        },
+        {
+          "name": "Marmoset Toolbag",
+          "type": "상용",
+          "url": "https://www.marmoset.co/toolbag/",
+          "auto": "확인 필요",
+          "note": "빠른 베이크"
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "name": "7. 내보내기·검사·화면",
+      "desc": "GLB·FBX·USD로 내보내고, 부품마다 규칙 위반을 표로 남겨 사람은 빨간 줄만 보게 해요.",
+      "tools": [
+        {
+          "name": "Blender 명령줄",
+          "type": "오픈소스 (GPL)",
+          "url": "https://docs.blender.org/api/current/bpy.ops.object.html",
+          "auto": "Python(bpy)",
+          "note": "GLB·FBX·USD 내보내기"
+        },
+        {
+          "name": "Gradio",
+          "type": "오픈소스 (Apache-2.0)",
+          "url": "https://github.com/gradio-app/gradio",
+          "auto": "Python",
+          "note": "브라우저 화면 (localhost)"
+        }
+      ]
+    }
   ]
 }
