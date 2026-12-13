@@ -21,6 +21,7 @@ import core
 PATH = core.ROOT / "content" / "radar.json"
 UA = {"User-Agent": "3dflowhub-radar/1.0 (+https://3dflowhub.kr/)"}
 HF_TASKS = ["image-to-3d", "text-to-3d"]
+HF_SPACE_QUERIES = ["3d", "mesh", "cad", "pbr"]
 GH_TOPICS = ["gaussian-splatting", "3d-reconstruction", "nerf", "text-to-3d", "image-to-3d", "blender-addon", "photogrammetry"]
 CIVITAI_TAGS = ["3d", "game asset", "isometric", "low poly"]  # texture 태그엔 인쇄 질감 등 3D 와 무관한 것이 섞임
 # 상업 사용이 대체로 가능한 라이선스 (표시용 — 최종 확인은 원문)
@@ -57,8 +58,13 @@ def hf_models(per: int = 12) -> list[dict]:
 
 
 def hf_spaces(n: int = 16) -> list[dict]:
-    out = []
-    for s in _get(f"https://huggingface.co/api/spaces?search=3d&sort=trendingScore&limit={n * 2}&full=true") or []:
+    out, seen = [], set()
+    # 2026-12-13 사장님: 출처 넓히기 — '3d' 말고 공정 단계(메시·CAD·PBR 텍스처)도. 검색어마다 앞쪽만, 중복 제외
+    spaces = [s for q in HF_SPACE_QUERIES for s in (_get(f"https://huggingface.co/api/spaces?search={q}&sort=trendingScore&limit={n}&full=true") or [])]
+    for s in sorted(spaces, key=lambda s: -int(s.get("trendingScore") or 0)):
+        if s.get("id") in seen:
+            continue
+        seen.add(s.get("id"))
         stage = (s.get("runtime") or {}).get("stage", "")
         if stage and stage not in ("RUNNING", "RUNNING_BUILDING"):
             continue  # 꺼진 데모는 눌러도 안 됨

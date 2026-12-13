@@ -139,7 +139,10 @@ DOMAINS: dict[str, dict] = {
                   "https://www.reddit.com/r/blender/.rss", "https://magazine.artstation.com/feed/",
                   "https://www.creativebloq.com/feeds/tag/3d",
                   # 한국 3D 커뮤니티 및 정보 소스 보강 (알고스팟/디시/오픈소스 한국 커뮤니티 피드 등)
-                  "https://rss.arxiv.org/rss/cs.GR"],
+                  "https://rss.arxiv.org/rss/cs.GR",
+                  # 3D 자동화 공정 오픈소스 공식 릴리스 (2026-12-13 출처 넓히기 — 최근 릴리스 확인, 매주 빌드가 도는 FreeCAD 등은 제외)
+                  "https://github.com/alicevision/Meshroom/releases.atom", "https://github.com/colmap/colmap/releases.atom",
+                  "https://github.com/zeux/meshoptimizer/releases.atom", "https://github.com/donmccurdy/glTF-Transform/releases.atom"],
     },
     "Game Engine": {
         "seeds": ["Unreal Engine 5", "Unity 6", "Nanite", "Lumen", "Godot"],
