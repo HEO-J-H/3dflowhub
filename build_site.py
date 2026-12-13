@@ -1081,6 +1081,7 @@ SITE_MENU = [
     ("문제 해결", [("fix/", "🛠", "오류 해결", "오류 메시지로 원인과 해결"),
                  ("changes/", "🆕", "버전별 바뀐 점", "새 버전에서 달라진 것")]),
     ("AI 3D", [("ai-setup/", "🧩", "AI로 3D 작업 환경 만들기", "블렌더·언리얼 MCP·스킬·로컬 AI 3D 생성"),
+               ("ai-setup/license/", "⚖️", "AI 3D 라이선스 한눈에", "상업 사용·한국 적용·필요한 VRAM 비교"),
                ("ai-made/", "🤖", "AI로 만든 3D 웹·툴", "AI와 혼자 만든 3D 웹·게임·애드온, 매일 업데이트"),
                ("radar/", "🛰️", "AI 3D 레이더", "지금 뜨는 3D AI 모델·데모·오픈소스")]),
     ("자료", [("assets/", "🎁", "무료 에셋", "텍스처·재질·HDRI"),
@@ -2507,6 +2508,60 @@ def jsonld(data: dict) -> str:
     return f'<script type="application/ld+json">{js}</script>'
 
 
+
+def build_ai3d_license() -> int:
+    """AI 3D 도구 라이선스 한눈에 보기 — 상업 사용·한국 적용·VRAM (content/ai3d_licenses.json, 원문 확인한 것만)."""
+    data = core._load_json(core.ROOT / "content" / "ai3d_licenses.json", {})
+    items = data.get("items") or []
+    if not items:
+        return 0
+    import guides as _gd
+    howto = {}
+    for g in _gd.load_all():
+        if str(g.get("doc", "")).startswith("http") and g.get("tool") == "AI 3D":
+            howto.setdefault(g["doc"].rstrip("/"), g)
+    mark = {"yes": ("가능", "ok"), "limited": ("조건부", "mid"), "no": ("불가", "no"), "check": ("확인 필요", "mid")}
+    korea = {"yes": ("적용", "ok"), "no": ("적용 안 됨", "no"), "check": ("확인 필요", "mid")}
+    root = "../../"
+    rows = ""
+    for x in items:
+        c, cc = mark.get(x["commercial"], ("?", "mid"))
+        k, kc = korea.get(x["korea"], ("?", "mid"))
+        g = howto.get(x["url"].rstrip("/"))
+        how = f' <a href="{root}{learn_url(g)}">가이드</a>' if g else ""
+        rows += (f'<tr><th scope="row"><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["name"])}</a>{how}'
+                 f'<small>{e(x["kind"])}</small></th><td>{e(x["license"])}</td>'
+                 f'<td><span class="lc {cc}">{c}</span></td><td><span class="lc {kc}">{k}</span></td>'
+                 f'<td>{e(x["vram"])}</td><td>{e(x.get("note", ""))}</td></tr>')
+    css = ('<style>.lt-wrap{overflow-x:auto}.lt{width:100%;border-collapse:collapse;font-size:.92rem}'
+           '.lt th,.lt td{padding:.6rem .5rem;border-bottom:1px solid var(--line,#e5e5e5);text-align:left;vertical-align:top}'
+           '.lt{min-width:760px}.lt thead th{white-space:nowrap}.lt th[scope=row]{min-width:9.5rem}'
+           '.lt th small{display:block;opacity:.65;font-weight:400}.lt th a+a{font-size:.8rem;font-weight:400}'
+           '.lc{display:inline-block;padding:.1rem .5rem;border-radius:99px;font-size:.82rem;white-space:nowrap}'
+           '.lc.ok{background:#dcfce7;color:#14532d}.lc.mid{background:#fef3c7;color:#713f12}.lc.no{background:#fee2e2;color:#7f1d1d}</style>')
+    faq = [("Hunyuan3D를 한국에서 써도 되나요?", "Tencent Hunyuan 3D 2.1 라이선스 원문에 'EU·영국·대한민국에는 적용되지 않는다'고 적혀 있어요. 이 라이선스로 받는 사용 권리가 한국에는 없다는 뜻이라, 쓰기 전에 원문을 확인하거나 MIT·Apache 도구를 고르는 게 안전해요."),
+           ("회사 작업에 마음 편히 쓸 수 있는 건?", "MIT·Apache-2.0 표시(TRELLIS, TripoSR, TripoSG, gsplat, Brush, SuperSplat)는 상업 사용이 허용돼요. 단, 안에서 받는 모델 가중치에 별도 조건이 있는지 함께 보세요."),
+           ("Stability AI 모델은 상업용으로 되나요?", "Stability AI Community License는 연 매출 100만 달러 미만인 개인·회사에 상업 사용을 무료로 허용해요. 그 이상이면 별도 계약이 필요해요.")]
+    faq_html = '<section class="as-faq"><h2>자주 묻는 질문</h2>' + "".join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in faq) + '</section>'
+    ld = jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
+    title = "AI 3D 도구 라이선스 한눈에 보기 — 상업 사용·한국 적용·필요한 VRAM"
+    body = (f'<article class="as-page"><nav class="crumb"><a href="{root}ai-setup/">AI로 3D 작업 환경 만들기</a> › 라이선스 한눈에 보기</nav>'
+            f'<div class="as-hero"><p class="as-eyebrow">AI 3D</p><h1>AI 3D 도구 라이선스 한눈에 보기</h1>'
+            '<p class="lead">이미지로 3D, 가우시안 스플래팅, ComfyUI 3D 도구를 <b>상업 사용</b>, <b>한국 적용</b>, <b>필요한 VRAM</b>으로 나란히 비교했어요.</p></div>'
+            + css + f'<div class="lt-wrap"><table class="lt"><caption class="k">{e(data.get("checked", ""))} 기준 · 각 저장소 LICENSE 원문 확인</caption>'
+            '<thead><tr><th scope="col">도구</th><th scope="col">라이선스</th><th scope="col">상업 사용</th><th scope="col">한국</th>'
+            f'<th scope="col">VRAM</th><th scope="col">메모</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            '<p class="k">법률 자문이 아니에요. 라이선스는 바뀔 수 있으니 쓰기 전에 각 저장소의 원문을 직접 확인하세요. 결과물 권리는 넣은 사진·이미지의 권리도 함께 따져야 해요.</p>'
+            + faq_html + feedback_html() + '</article>')
+    d = OUT / "ai-setup" / "license"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(page(
+        f"{title} - {SITE_TITLE}", body, root,
+        desc="TRELLIS·Hunyuan3D·Stable Fast 3D·TripoSR·VGGT·가우시안 스플래팅 도구의 상업 사용 가능 여부, 한국 적용 여부(Hunyuan3D 한국 제외), 필요한 VRAM을 원문 기준으로 비교.",
+        canonical=f"{BASE_URL}/ai-setup/license/", extra_head=ld), encoding="utf-8")
+    return len(items)
+
 def build_aisetup() -> int:
     """AI로 3D 작업 환경 만들기 (/ai-setup/ + 분야별 /ai-setup/<분야>/) — 2026-12-09 재설계.
     카드 격자 + 난이도·주의·검색 필터(JS 없어도 전부 보임), 분야 칩은 진짜 링크(검색 노출·뒤로 가기), ItemList·FAQ 구조화 데이터."""
@@ -2580,7 +2635,7 @@ def build_aisetup() -> int:
              '<li><b>MCP 연결</b><span>지금 쓰는 3D 툴의 MCP를 AI 앱(Claude 등)에 연결하면 “의자 하나 만들어 줘”처럼 말로 시킬 수 있어요.</span></li>'
              '<li><b>스킬 넣기</b><span>AI가 3D 작업을 더 정확히 하도록 작업 요령을 담은 파일이에요. MCP와 같이 쓰면 결과가 좋아져요.</span></li>'
              '<li><b>로컬 AI 3D</b><span>이미지 한 장으로 3D 모델을 만들어요. 대부분 NVIDIA 그래픽카드가 필요하니 “필요한 것”부터 보세요.</span></li></ol>'
-             '<p class="k">난이도는 프로그래머가 아닌 3D 작업자 기준이에요. “주의”는 라이선스 원문을 자동으로 읽어 찾은 내용(한국 제외·비상업용·표시 없음)이니, 설치 전에 각 저장소 안내를 꼭 확인하세요.</p></section>')
+             '<p class="k">난이도는 프로그래머가 아닌 3D 작업자 기준이에요. “주의”는 라이선스 원문을 자동으로 읽어 찾은 내용(한국 제외·비상업용·표시 없음)이니, 설치 전에 각 저장소 안내를 꼭 확인하세요. <a href="/ai-setup/license/">주요 AI 3D 도구 라이선스 한눈에 보기 →</a></p></section>')
     faq = [("MCP가 뭔가요?", "AI 앱이 블렌더·언리얼 같은 프로그램을 직접 조작할 수 있게 이어 주는 연결 방식이에요. 설치하면 말로 모델링·배치를 시킬 수 있어요."),
            ("그래픽카드가 없어도 되나요?", "MCP와 스킬은 일반 PC면 충분해요. 이미지로 3D를 만드는 로컬 AI는 대부분 NVIDIA 그래픽카드(VRAM 8GB 이상)가 필요해요."),
            ("회사 작업에 써도 되나요?", "저장소마다 라이선스가 달라요. 카드의 “주의” 표시(한국 제외·비상업용)를 먼저 보고, 원문 라이선스를 직접 확인하세요.")]
@@ -3101,6 +3156,7 @@ def build() -> dict:
     build_projects()  # 따라 만들기
     build_roadmaps()  # 도구별 독학 로드맵
     build_aisetup()  # AI로 3D 작업 환경 만들기
+    build_ai3d_license()  # AI 3D 라이선스 한눈에 보기
     build_events()  # 공모전·게임 잼
     build_radar()  # AI 3D 레이더
     write_llms_txt(learn_guides)  # AI 검색용 안내

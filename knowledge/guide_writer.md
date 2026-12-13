@@ -57,3 +57,4 @@
 - 웹 서비스(Meshy 등)는 버전 이름·메뉴 이름이 자주 바뀌므로 특정 버전(예: 'Meshy 7.5')을 단정하지 말고 '화면에서 확인'으로 쓴다.
 - 라이선스는 가이드 '자주 하는 실수'에 꼭 넣는다 (2026-12-13): Hunyuan3D 계열(Tencent Hunyuan 커뮤니티 라이선스)은 EU·영국·대한민국 제외, VGGT 기본 체크포인트는 비상업(상업용은 VGGT-1B-Commercial), 원조 3DGS(Inria)는 비상업, SPAR3D 는 Stability Community License.
 - git clone 은 SSH(git@github.com:) 대신 HTTPS 주소로 쓴다 — 초보자는 SSH 키가 없어 실패한다.
+- AI 3D 도구 가이드를 새로 만들면 content/ai3d_licenses.json 에도 한 줄 추가한다 (2026-12-13): LICENSE 원문을 읽고 commercial(yes/limited/no/check)·korea(yes/no/check)·vram(README 숫자). 원문을 못 읽었으면 'check' 로 둔다 — 추측 금지. 페이지는 /ai-setup/license/.
