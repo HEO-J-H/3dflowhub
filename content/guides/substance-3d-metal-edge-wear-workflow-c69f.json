@@ -5,19 +5,19 @@
   "group": "페인터",
   "name": "Metal edge wear workflow",
   "title": "금속 모서리 마모",
-  "summary": "Substance 3D Painter의 Metal Edge Wear 워크플로우는 텍스처의 곡률(Curvature) 정보를 활용하여 금속 오브젝트의 모서리에 자연스러운 마모와 까진 페인트를 표현하는 절차적 기법입니다.",
+  "summary": "Substance 3D Painter의 Metal Edge Wear 제너레이터로 금속 오브젝트의 모서리에 자연스러운 도색 벗김과 마모를 표현하는 절차적 워크플로우를 다룹니다. 하드서페이스 장비나 기계의 사실적인 질감을 빠르게 만들 때 씁니다.",
   "when": [
     "오래되거나 전투에서 닳은 하드서페이스 무기 및 장비를 표현할 때",
     "철제 가구나 기계 장치의 손잡이, 모서리 부분의 도색 벗김을 만들 때",
     "수작업 페인팅 없이 빠르고 사실적인 금속 질감을 구현하고 싶을 때"
   ],
   "steps": [
-    "Texture Set Settings 패널에서 Bake Mesh Maps 버튼을 눌러 Curvature 맵을 반드시 베이크합니다.",
-    "Layers 패널에서 Fill Layer를 생성하여 하단에 깨끗한 베이스 메탈(Metal) 재질을 설정합니다.",
-    "그 위에 새로운 Fill Layer를 올리고 상단 재질 슬롯에서 페인트나 코팅된 표면 색상을 설정합니다.",
-    "상단 Fill Layer에 우클릭 후 Add Mask with Generator를 선택하여 마스크 슬롯을 만듭니다.",
-    "Properties 패널의 Generator 항목에서 Metal Edge Wear를 선택합니다.",
-    "Wear Level과 Contrast 파라미터를 조절하여 모서리가 까진 정도를 Viewport에서 확인하며 맞춥니다."
+    "Texture Set Settings 패널에서 Bake Mesh Maps를 열어 Curvature 맵을 베이크합니다.",
+    "Layers 패널에서 Fill Layer를 생성하여 하단에 깨끗한 Base 메탈 재질을 설정합니다.",
+    "그 위에 새로운 Fill Layer를 얹고 표면 페인트 색상을 지정합니다.",
+    "상단 Fill Layer를 우클릭하고 Add Mask with Generator를 골라 Mask를 생성합니다.",
+    "Properties 패널의 Generator 목록에서 Metal Edge Wear를 선택합니다.",
+    "Wear Level과 Contrast 값을 조절해 마모 정도를 맞춥니다."
   ],
   "params": [
     {
@@ -45,23 +45,32 @@
     {
       "title": "전투용 하드서페이스 총기",
       "steps": [
-        "어두운 베이스 메탈 레이어 위에 검은색 페인트 Fill Layer를 올립니다.",
-        "Metal Edge Wear 제너레이터를 적용해 총열과 개머리판 모서리에 긁힌 금속을 드러냅니다.",
-        "Levels 조절을 통해 가장 많이 손상되는 부위에만 마모가 집중되도록 다듬습니다."
+        "어두운 Base 메탈 레이어 위에 검은색 페인트 Fill Layer를 올린다.",
+        "Metal Edge Wear 제너레이터를 적용해 총열과 개머리판 모서리에 긁힌 금속을 드러낸다.",
+        "Levels 조절을 거쳐 가장 많이 손상되는 부위에만 마모를 집중시킨다."
       ]
     },
     {
       "title": "녹슨 공장 철제 기계",
       "steps": [
-        "녹슨 철 재질을 하단에 배치하고, 그 위에 도색된 페인트 레이어를 쌓습니다.",
-        "Metal Edge Wear로 도색이 벗겨진 모서리 표현을 만듭니다.",
-        "추가로 Dirt 제너레이터를 조합해 홈 파인 곳에 먼지를 더합니다."
+        "녹슨 철 재질을 하단에 배치하고 그 위에 도색된 페인트 레이어를 쌓는다.",
+        "Metal Edge Wear로 도색이 벗겨진 모서리 표현을 만든다.",
+        "추가로 Dirt 제너레이터를 조합해 홈 파인 곳에 먼지를 더한다."
+      ]
+    },
+    {
+      "title": "노후된 산업용 파이프",
+      "steps": [
+        "철제 파이프 Base 위에 노란색 코팅 레이어를 얹는다.",
+        "Metal Edge Wear를 적용해 자주 부딪히는 모서리 부분의 도색을 벗겨낸다.",
+        "Roughness를 높여 마모된 부위의 질감 차이를 강조한다."
       ]
     }
   ],
   "mistakes": [
     "Curvature 맵을 베이크하지 않음 → 모서리를 인식하지 못해 제너레이터가 작동하지 않으므로 Texture Set Settings에서 Bake를 먼저 수행합니다.",
-    "오브젝트의 스케일이 균일하지 않음 → 마모 효과가 한쪽으로 쏠리므로 Ctrl+A를 눌러 Transform을 초기화(Freeze)합니다."
+    "오브젝트의 스케일이 균일하지 않음 → 마모 효과가 한쪽으로 쏠리므로 Transform을 초기화합니다.",
+    "Mask 제너레이터가 작동하지 않음 → Fill Layer에 검은색이나 흰색 Mask가 추가되어 있는지 확인합니다."
   ],
   "related": [
     "Bake Mesh Maps",
@@ -92,5 +101,7 @@
     "Fill Layer",
     "Metal"
   ],
-  "at": "2026-11-11T02:55:12.870678+00:00"
+  "at": "2026-11-11T02:55:12.870678+00:00",
+  "improved_at": "2026-12-13T04:06:17.941625+00:00",
+  "improve_note": "요약문을 검색 최적화 기준에 맞추고 예시 항목을 3개로 맞췄으며, 단계와 실수를 자연스럽게 정돈함"
 }
