@@ -1,0 +1,76 @@
+{
+  "id": "virtual-production-led-wall-color-calibr",
+  "title": "버추얼 프로덕션 LED 월 카메라 컬러 캘리브레이션 및 동기화",
+  "task": "Calibrating real-time in-camera visual effects (ICVFX) color spaces, frustum nDisplay setups, and tracking sync.",
+  "summary": "인카메라 VFX(ICVFX) 환경에서 실시간 컬러 스페이스, nDisplay 프러스텀, 카메라 트래킹을 동기화하는 작업입니다. 각 DCC와 실시간 엔진은 네이티브 렌더 뷰포트 설정, 카메라 프로젝션 매핑, 외부 트래킹 데이터 수신 방식에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Output Properties (Color Management) 및 Movie Clip Editor / Camera Data",
+      "how": "AgX 및 Filmic 컬러 스페이스를 설정하고, 카메라 데이터에서 센서 크기와 트래킹 오프셋을 입력합니다. nDisplay 기능은 직접 지원하지 않으므로 카메라 매핑과 컴포지팅 노드로 대체합니다.",
+      "strength": "무료 환경에서 강력한 카메라 솔브 및 노드 기반 컬러 관리 기능 제공",
+      "limit": "멀티 디스플레이 nDisplay 프러스텀 실시간 분산 렌더링 기능 부재"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Rendering → Environment 및 Camera Object → Physical Camera 설정",
+      "how": "OCIO(OpenColorIO) 설정을 적용하여 컬러 스페이스를 맞추고, Physical Camera 파라미터와 맥로스크립트를 통해 외부 트래킹 데이터를 연동합니다. 실시간 LED 볼륨 렌더링은 외부 플러그인이나 게임 엔진 연계가 필요합니다.",
+      "strength": "정밀한 물리 카메라 파라미터 조작 및 폭넓은 서드파티 렌더러 지원",
+      "limit": "실시간 LED 볼륨 nDisplay 시스템과의 직접적인 동기화 기능 없음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Windows → Settings/Preferences → Color Management 및 Camera Attributes",
+      "how": "OCIO 기반 컬러 매니지먼트를 활성화하고, Camera 릴레이션십과 트래킹 툴셋을 연동합니다. nDisplay 기능은 Unreal Engine과의 전용 라이브 링크 플러그인을 거쳐야 합니다.",
+      "strength": "VFX 파이프라인 표준 카메라 정합성 및 Live Link 데이터 수신 용이",
+      "limit": "독자적인 LED 볼륨 프러스텀 분산 렌더링 시스템 부재"
+    },
+    {
+      "tool": "Houdini",
+      "where": "COP(Compositing View) 및 LOP(USD) / Solaris Camera 설정",
+      "how": "SOLARIS와 USD 스테이지에서 물리 카메라를 생성하고, OCIO 노드로 실시간 컬러 스페이스를 관리합니다. 트래킹 데이터는 CHOP 네트워크를 통해 실시간으로 수신하여 카메라 트랜스폼에 반영합니다.",
+      "strength": "프로시저럴한 카메라 데이터 제어 및 강력한 USD 파이프라인 연동",
+      "limit": "실시간 LED 볼륨 nDisplay 프러스텀 설정의 복잡도 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Project Settings → Rendering (Color Management) 및 nDisplay Config Editor / Cine Camera Actor",
+      "how": "OCIO 설정을 켜고 컬러 프레임을 맞춘 뒤, nDisplay로 LED 월 세부 프러스텀과 오프액시스 프로젝션을 구성합니다. Live Link를 통해 실제 카메라 트래킹 데이터를 수신하여 실시간 동기화를 완성합니다.",
+      "strength": "완벽한 LED 볼륨 프러스텀 렌더링, nDisplay 분산 제어, 실시간 트래킹 동기화",
+      "limit": "에셋 임포트 및 초기 멀티 클러스터 네트워크 설정 난이도 높음"
+    }
+  ],
+  "pick": [
+    {
+      "case": "언리얼 엔진 LED 볼륨에서 다중 디스플레이 nDisplay와 카메라 트래킹을 실시간으로 동기화할 때",
+      "tool": "Unreal Engine",
+      "why": "nDisplay 프러스텀 설정과 Live Link 트래킹 수신을 네이티브로 지원하여 지연 없는 ICVFX 구현이 가능합니다."
+    },
+    {
+      "case": "실사 촬영본을 바탕으로 카메라 트래킹을 풀고 렌즈 왜곡과 컬러를 정밀하게 맞출 때",
+      "tool": "Blender",
+      "why": "Movie Clip Editor의 Lens Distortion 솔브 기능과 노드 기반 컬러 관리가 직관적이기 때문입니다."
+    },
+    {
+      "case": "USD 기반 대규모 파이프라인에서 카메라와 컬러 스페이스를 통합 관리할 때",
+      "tool": "Houdini",
+      "why": "SOLARIS와 LOP를 통해 USD 스테이지에서 카메라 데이터와 OCIO 설정을 일괄 제어할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 카메라 애니메이션을 내보낼 때는 에이전트 축 시스템(Y-Up vs Z-Up) 차이를 고려해 FBX나 USD 포맷으로 베이크합니다.",
+    "OCIO 컬러 스페이스 설정(ACEScg 등)이 DCC와 Unreal Engine 사이에서 동일하게 유지되도록 설정 파일을 맞춥니다.",
+    "렌즈 왜곡 데이터는 오버스캔 값과 함께 전송하여 엔진 내 프러스텀 투사 시 잘림 현상을 방지합니다."
+  ],
+  "apply": [
+    "Unreal Engine nDisplay와 Live Link를 결합하여 실제 카메라 위치에 따른 시점 왜곡 없는 LED 배경 실시간 렌더링 구축",
+    "Blender에서 푼 카메라 트래킹 데이터와 렌즈 왜곡 프로파일을 언리얼 엔진 Cine Camera Actor에 적용",
+    "Houdini USD 스테이지에서 컬러 관리와 카메라 애니메이션을 패키징하여 실시간 엔진 파이프라인으로 일괄 전송"
+  ],
+  "pitfalls": [
+    "오인하기 쉬운 실수: DCC와 언리얼 엔진의 Z-Up/Y-Up 축 방향 차이를 무시하고 카메라를 임포트함 → 해결: 엑스포트 시 축 변환 설정을 통일하거나 언리얼 임포트 옵션에서 조정합니다.",
+    "오인하기 쉬운 실수: 렌즈 왜곡 데이터 적용 시 오스버스캔을 고려하지 않아 화면 모서리가 검게 비어 보임 → 해결: 카메라 뷰포트에서 오버스캔(Overscan) 비율을 1.0 이상으로 확보합니다.",
+    "오인하기 쉬운 실수: 컬러 스페이스가 일치하지 않아 엔진 프리뷰와 최종 렌더링 결과물의 톤이 다르게 나타남 → 해결: 프로젝트 전체의 OCIO 설정과 뷰포트 컬러 매니지먼트 옵션을 동일한 프로파일로 맞춥니다."
+  ],
+  "at": "2026-12-13T06:35:16+00:00"
+}
