@@ -5,18 +5,17 @@
   "group": "에디터",
   "name": "Geometry Nodes basics",
   "title": "Geometry Nodes 입문",
-  "summary": "Geometry Nodes는 노드 기반의 연산으로 오브젝트의 지오메트리를 동적으로 수정하고 생성하는 시스템입니다. 철사를 구부리듯 절차적인 방식으로 형태를 자유롭게 조작할 수 있으며, Houdini의 노드 로직을 이식해 미니 Houdini처럼 활용하는 등 강력한 확장성을 제공합니다.",
+  "summary": "Geometry Nodes는 노드 기반 연산으로 오브젝트 지오메트리를 수정하는 시스템입니다. Modifier를 추가하고 노드 에디터에서 절차적으로 형태를 바꿀 때 씁니다.",
   "when": [
-    "규칙적인 패턴이나 반복되는 오브젝트를 대량으로 배치할 때",
-    "파라미터 조절만으로 형태가 실시간으로 변하는 절차적 에셋을 만들 때",
-    "기존 메시나 커브를 기반으로 복잡한 구조물을 자동으로 생성할 때"
+    "오브젝트에 Geometry Nodes Modifier를 추가해 형태를 수정할 때",
+    "Geometry Node Editor에서 노드 그룹을 연결해 지오메트리를 변형할 때",
+    "입출력 노드를 통해 데이터 흐름을 제어하고 다음 Modifier로 전달할 때"
   ],
   "steps": [
-    "오브젝트를 선택한 상태로 Properties 패널의 Modifier 속성 탭으로 이동합니다.",
-    "Add Modifier 메뉴에서 Geometry Nodes를 선택하여 Modifier를 추가합니다.",
-    "Modifier 패널의 새로 만들기 버튼을 클릭하거나 Geometry Node Editor 작업 공간으로 진입합니다.",
-    "Shift+A를 눌러 원하는 노드를 검색하고 추가합니다.",
-    "Group Input 노드와 Group Output 노드 사이에 노드들을 연결하여 지오메트리를 변형합니다."
+    "오브젝트를 선택한 후 Modifier 패널에서 Add Modifier를 클릭합니다.",
+    "Modifier 목록에서 Geometry Nodes를 선택해 추가합니다.",
+    "Geometry Node Editor 작업 공간으로 진입합니다.",
+    "Shift+A를 눌러 노드를 추가하고 Group Input과 Group Output 노드 사이에 연결합니다."
   ],
   "params": [
     {
@@ -69,9 +68,9 @@
     }
   ],
   "mistakes": [
-    "스케일 미적용 → 오브젝트 모드에서 Ctrl+A를 눌러 Scale을 1로 Apply한 뒤 노드를 연결하세요.",
-    "세그먼트 부족 → 변형이나 분포가 어색하다면 원본 메시의 Resolution를 높이세요.",
-    "Instance 미적용 → Instance 상태의 오브젝트가 렌더링되지 않거나 편집되지 않는다면 Realize Instances 노드를 추가하세요."
+    "노드 미연결 → Group Input과 Group Output이 연결되지 않으면 결과가 전달되지 않습니다.",
+    "Modifier 누락 → Geometry Nodes Modifier가 추가되지 않은 상태에서는 노드를 편집할 수 없습니다.",
+    "잘못된 지오메트리 타입 → Empties, Meshes, Curves, Point Clouds, Volumes, Instances 유형에 맞지 않는 노드를 연결하면 오류가 발생합니다."
   ],
   "related": [
     "Modifier",
@@ -157,6 +156,9 @@
       ]
     }
   ],
-  "improved_at": "2026-12-01T18:43:03.592796+00:00",
-  "improve_note": "실제 블렌더 작동 방식을 반영하여 스텝과 예제, 주의사항의 오류를 정돈하고 개수를 규격에 맞게 조정함"
+  "improved_at": "2026-12-13T16:57:41.345773+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 지오메트리 유형(Meshes, Curves 등)을 실제 사양에 맞게 수정했습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-13T16:57:41.345773+00:00",
+  "checked_by": "ai-doc"
 }
