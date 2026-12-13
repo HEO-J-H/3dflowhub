@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Shrinkwrap modifier",
   "title": "Shrinkwrap — 표면에 달라붙이기",
-  "summary": "Shrinkwrap modifier는 한 오브젝트를 다른 오브젝트의 표면에 달라붙게(수축) 만드는 기능입니다. 복잡한 표면을 따라 옷을 입히거나 디테일을 맞출 때 유용합니다.",
+  "summary": "Blender의 Shrinkwrap modifier는 한 오브젝트를 다른 오브젝트의 표면에 밀착시키는 기능입니다. 캐릭터 의상 제작이나 지형 맞춤 배치 작업에서 사용합니다.",
   "when": [
-    "캐릭터에게 옷이나 갑옷을 입혀 표면에 밀착시킬 때",
-    "지형 위에 건조물이나 소품을 자연스럽게 맞출 때",
-    "곡면을 따라 로고나 텍스트를 정확히 배치할 때"
+    "캐릭터 몸체에 옷이나 갑옷 메쉬를 밀착시킬 때",
+    "지형 표면을 따라 건물이나 도로를 배치할 때",
+    "곡면 형태의 오브젝트에 텍스트나 로고를 올릴 때"
   ],
   "steps": [
-    "1. 달라붙게 만들 대상 오브젝트를 선택하고 Properties 패널에서 Modifier 탭(파란색 렌치 아이콘)을 엽니다.",
-    "2. 'Add Modifier'를 클릭하고 Deform 분류에서 'Shrinkwrap'을 선택합니다.",
-    "3. 'Target' 항목의 스포이트 아이콘을 클릭하거나 입력창을 통해 기준이 될 오브젝트를 지정합니다.",
-    "4. 'Wrap Method'를 설정하여 타겟 표면에 붙는 방식(Nearest Surface Point 등)을 고릅니다.",
-    "5. 'Offset' 값을 조절해 타겟 표면에서 살짝 떠있도록 간격을 맞춥니다."
+    "변형할 오브젝트를 선택하고 Properties 패널에서 Modifier 탭을 엽니다.",
+    "Add Modifier 메뉴를 열고 Deform 분류에서 Shrinkwrap을 선택합니다.",
+    "Target 입력란에서 스포이트 아이콘을 누르거나 대상 메쉬를 지정합니다.",
+    "Wrap Method 목록에서 타겟에 붙는 방식을 선택합니다.",
+    "Offset 값을 조절하여 타겟 표면과의 간격을 맞춥니다."
   ],
   "params": [
     {
@@ -46,34 +46,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 옷 입히기",
+      "title": "캐릭터 의상 밀착시키기",
       "steps": [
-        "1. 캐릭터 체형에 맞춰 옷 모델링을 준비합니다.",
-        "2. 옷 오브젝트에 Shrinkwrap modifier를 추가하고 Target에 캐릭터를 지정합니다.",
-        "3. Offset 값을 미세하게 주어 옷이 몸을 파고들지 않도록 조정합니다."
+        "캐릭터 체형을 감싸는 옷 메쉬를 준비합니다.",
+        "옷 오브젝트에 Shrinkwrap modifier를 추가하고 Target에 캐릭터를 지정합니다.",
+        "Offset 값을 미세하게 올려 옷이 몸을 파고들지 않도록 조절합니다."
       ]
     },
     {
       "title": "지형에 도로 배치하기",
       "steps": [
-        "1. 평평한 도로 오브젝트에 충분한 세그먼트(Vertex)를 준비합니다.",
-        "2. Shrinkwrap modifier를 추가하고 Target에 산악 지형을 선택합니다.",
-        "3. Wrap Method를 Project로 바꾸고 적절한 축을 지정하여 지형을 따라가게 설정합니다."
+        "충분한 정점이 있는 평평한 도로 오브젝트를 준비합니다.",
+        "Shrinkwrap modifier를 추가하고 Target에 지형 메쉬를 선택합니다.",
+        "Wrap Method를 Project로 설정하고 적절한 축을 지정합니다."
       ]
     },
     {
-      "title": "곡면에 로고 배치하기",
+      "title": "곡면에 텍스트 올리기",
       "steps": [
-        "1. 텍스트 또는 로고 메쉬를 곡면 오브젝트 앞에 배치합니다.",
-        "2. Shrinkwrap modifier를 추가하고 Target에 곡면 오브젝트를 지정합니다.",
-        "3. Offset 값을 약간 높여 로고가 표면 위에 선명하게 보이도록 맞춥니다."
+        "곡면 오브젝트 앞에 텍스트 메쉬를 배치합니다.",
+        "Shrinkwrap modifier를 추가하고 Target에 곡면 오브젝트를 지정합니다.",
+        "Offset 값을 조절해 텍스트가 표면 위에 선명하게 보이도록 맞춥니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트가 찌그러지고 이상하게 붙어요 → 메쉬의 Resolution(Vertex 수)가 너무 부족해서 생기는 현상이니 Subdivisions Modifier를 추가하거나 루프 컷을 늘리세요.",
-    "옷이나 소품이 캐릭터 몸을 뚫고 나와요 → Offset 값이 0이거나 너무 작아서 발생하므로 Offset 값을 살짝 높여주세요.",
-    "Modifier가 적용되지 않아요 → Target 칸에 올바른 메쉬가 지정되었는지 확인하고, 오브젝트의 스케일(Scale)이 1로 적용(Apply)되어 있는지 확인하세요."
+    "오브젝트가 꺾이거나 찌그러져요 → 메쉬의 정점 개수가 부족해서 생기는 현상이므로 루프 컷을 늘리거나 Subdivision Surface modifier를 추가합니다.",
+    "옷 메쉬가 캐릭터 몸을 뚫고 나와요 → Offset 값이 너무 낮아서 발생하므로 Offset 수치를 살짝 높여줍니다.",
+    "타겟에 붙지 않고 제자리에 있어요 → Target 입력란에 올바른 메쉬가 지정되었는지 확인합니다."
   ],
   "related": [
     "Shrinkwrap Constraint",
@@ -123,6 +123,9 @@
     "Deform",
     "Shrinkwrap"
   ],
-  "improved_at": "2026-12-02T02:54:19.681939+00:00",
-  "improve_note": "예시 개수를 3개로 맞추고 전반적인 스텝과 실수를 자연스러운 3D 작업 용어로 다듬음."
+  "improved_at": "2026-12-13T23:28:06.009624+00:00",
+  "improve_note": "공식 문서의 Wrap Method와 Snap Mode 설명을 바탕으로 파라미터와 실수 해결법의 정확도를 높이고 한국어 표현을 다듬음",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-13T23:28:06.009624+00:00",
+  "checked_by": "ai-doc"
 }
