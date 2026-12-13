@@ -1,0 +1,91 @@
+{
+  "id": "ai-3d-photos-to-gaussian-splatting-78d0",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "가우시안 스플래팅",
+  "name": "Photos to Gaussian Splatting",
+  "title": "사진·영상으로 Gaussian Splatting 만들기 — 원조 연구 코드와 쉬운 도구 비교",
+  "summary": "여러 장의 사진이나 비디오에서 추출한 데이터를 바탕으로 실시간 렌더링이 가능한 3D Gaussian Splatting 모델을 생성하고 최적화합니다.",
+  "when": [
+    "실제 환경이나 오브젝트를 여러 각도의 사진으로 촬영해 고화질 3D 자산으로 만들 때",
+    "실시간 1080p Resolution에서 30 fps 이상의 속도로 장면을 탐색하고 렌더링할 때",
+    "포토그래메트리 데이터를 기반으로 정밀한 볼륨 방사 필드를 최적화할 때"
+  ],
+  "steps": [
+    "Terminal에서 저장소를 클론합니다: git clone https://github.com/graphdeco-inria/gaussian-splatting.git --recursive",
+    "conda 환경 설정 파일인 environment.yml을 사용해 필요한 종속성을 설치합니다.",
+    "입력 데이터셋을 준비하고 COLMAP 카메라 캘리브레이션을 실행하여 스파스 포인트를 생성합니다.",
+    "convert.py Script를 실행하여 훈련에 적합한 데이터 형태로 변환합니다.",
+    "train.py를 실행하여 PyTorch 기반 최적화기로 3D Gaussian 모델 학습을 시작합니다.",
+    "SIBR_viewers 또는 OpenGL 기반 뷰어를 통해 훈련된 모델을 로드하고 실시간으로 결과물을 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "convert.py",
+      "desc": "입력 비디오나 이미지를 COLMAP 포맷 및 훈련 데이터로 변환하는 Script"
+    },
+    {
+      "name": "train.py",
+      "desc": "PyTorch를 기반으로 3D Gaussian 모델을 최적화하고 학습하는 메인 Script"
+    },
+    {
+      "name": "render.py",
+      "desc": "학습이 완료된 모델을 활용해 새로운 시점에서 이미지를 렌더링하는 Script"
+    },
+    {
+      "name": "SIBR_viewers",
+      "desc": "훈련 과정 시각화 및 실시간 렌더링 결과를 탐색하는 OpenGL 기반 뷰어"
+    },
+    {
+      "name": "--recursive",
+      "desc": "저장소 클론 시 하위 모듈까지 모두 함께 불러오는 명령어 옵션"
+    }
+  ],
+  "examples": [
+    {
+      "title": "실내 공간 사진을 3D Gaussian 모델로 변환하기",
+      "steps": [
+        "스마트폰이나 카메라로 실내 공간을 여러 각도에서 촬영한 사진 세트를 준비합니다.",
+        "convert.py Script를 실행해 이미지 정렬 및 카메라 캘리브레이션을 거칩니다.",
+        "train.py를 구동하여 3D Gaussian 파라미터를 최적화합니다.",
+        "SIBR 뷰어를 열어 생성된 실내 3D 공간을 실시간으로 확인합니다."
+      ]
+    },
+    {
+      "title": "객체 비디오를 활용한 3D 오브젝트 자산 제작",
+      "steps": [
+        "대상 오브젝트를 중심으로 카메라를 회전하며 촬영한 비디오 파일을 준비합니다.",
+        "COLMAP 데이터 추출 및 포맷 변환 단계를 거칩니다.",
+        "학습 Script를 실행해 객체의 디테일과 밀도를 조절합니다.",
+        "뷰어에서 불필요한 배경을 확인하고 렌더링 품질을 검증합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "서브모듈 누락으로 인한 빌드 오류 → git clone 시 --recursive 옵션을 빠뜨리지 않고 함께 입력한다.",
+    "카메라 캘리브레이션 실패 → 사진 간의 오버랩(겹치는 영역)이 부족하거나 흐린 이미지가 많을 경우 발생하므로 충분한 중복 촬영본을 제공한다."
+  ],
+  "related": [
+    "COLMAP",
+    "PyTorch",
+    "SIBR_viewers",
+    "NeRF"
+  ],
+  "videos": [
+    {
+      "id": "_K69lRIX22U",
+      "title": "How to Make 3D Models From Video (Gaussian Splatting Tutorial)",
+      "author": "VIVERSE"
+    },
+    {
+      "id": "Xn4h0vJ-wYQ",
+      "title": "Generate 3D from ANY Video! │Gaussian Splatting Tutorial w/ Postshot",
+      "author": "Black Mixture"
+    }
+  ],
+  "doc": "https://github.com/graphdeco-inria/gaussian-splatting",
+  "grounded": true,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-13T00:04:03.320802+00:00"
+}

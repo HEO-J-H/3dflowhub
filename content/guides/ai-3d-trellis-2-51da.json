@@ -1,0 +1,83 @@
+{
+  "id": "ai-3d-trellis-2-51da",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "AI 메시 생성",
+  "name": "TRELLIS.2",
+  "title": "TRELLIS.2로 고품질 3D 에셋 만들기 — TRELLIS와 달라진 점",
+  "summary": "Microsoft TRELLIS.2는 단일 이미지에서 고품질 PBR 재질과 복잡한 Topology를 지닌 3D 에셋을 생성하는 4B 파라미터 규모의 오픈소스 AI 모델입니다.",
+  "when": [
+    "단 한 장의 2D 이미지로 텍스처가 포함된 3D 모델을 빠르게 만들 때",
+    "의류나 나뭇잎 같은 열린 표면 및 비다형체 구조를 생성할 때",
+    "Base 컬러와 거칠기, 금속성까지 포함된 완전한 PBR 에셋이 필요할 때"
+  ],
+  "steps": [
+    "Terminal을 열고 저장소를 클론합니다: git clone -b main https://github.com/microsoft/TRELLIS.2.git --recursive",
+    "클론한 디렉토리로 이동합니다: cd TRELLIS.2",
+    "CUDA 12.4 환경이 설정되어 있는지 확인하고 CUDA_HOME 경로를 지정합니다: export CUDA_HOME=/usr/local/cuda-12.4",
+    "설치 Script를 실행해 새 가상환경과 종속성을 설치합니다: . ./setup.sh --new-env --basic --flash-attn --nvdiffrast --nvdiffrec --cumesh --o-voxel --flexgemm",
+    "가상환경을 활성화하고 예제 Python Script를 실행해 3D 에셋을 생성합니다."
+  ],
+  "params": [
+    {
+      "name": "OPENCV_IO_ENABLE_OPENEXR",
+      "desc": "OpenEXR 이미지 입출력을 활성화하는 환경 변수"
+    },
+    {
+      "name": "PYTORCH_CUDA_ALLOC_CONF",
+      "desc": "PyTorch CUDA 메모리 할당 방식을 조절해 VRAM 부족을 방지"
+    },
+    {
+      "name": "ATTN_BACKEND",
+      "desc": "Flash-attention을 지원하지 않는 GPU에서 xformers 백엔드로 전환"
+    }
+  ],
+  "examples": [
+    {
+      "title": "캐릭터 의류 에셋 생성",
+      "steps": [
+        "의류가 선명하게 나온 단일 이미지를 준비합니다.",
+        "Python 환경에서 TRELLIS.2 추론 Script를 실행합니다.",
+        "O-Voxel 구조를 통해 열린 표면과 복잡한 주름을 지닌 3D 메시를 얻습니다."
+      ]
+    },
+    {
+      "title": "PBR 텍스처가 포함된 오브젝트 제작",
+      "steps": [
+        "질감이 드러나는 2D 소스 이미지를 입력합니다.",
+        "형태 생성과 텍스처 합성이 완료될 때까지 대기합니다.",
+        "Base Color와 Roughness가 적용된 3D 모델을 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "VRAM이 24GB 미만인 GPU에서 실행 → NVIDIA A100 또는 H100 환경을 사용하거나 VRAM을 확보한다.",
+    "flash-attn을 지원하지 않는 V100 등에서 에러 발생 → xformers를 수동 설치하고 ATTN_BACKEND를 xformers로 설정한다."
+  ],
+  "related": [
+    "TRELLIS",
+    "Hunyuan3D 2.1",
+    "TripoSR",
+    "OpenLRM"
+  ],
+  "videos": [
+    {
+      "id": "yML1Czi7h94",
+      "title": "I Tested Trellis 2 (Open source): Is it the best AI tool to turn images to 3D model?",
+      "author": "3D Polygon"
+    },
+    {
+      "id": "sPoV7FeC0GQ",
+      "title": "Trellis 2 in ComfyUI: Best Settings for HIGH-QUALITY 3D Models (Local & FREE)",
+      "author": "MDMZ"
+    }
+  ],
+  "doc": "https://github.com/microsoft/TRELLIS.2",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "Terminal",
+    "TRELLIS"
+  ],
+  "at": "2026-12-13T00:04:07.349977+00:00"
+}
