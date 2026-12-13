@@ -4,22 +4,23 @@
   "tool": "NVIDIA Omniverse",
   "error": "Kit: [Error] [omni.client] Failed to connect to Nucleus server because connection timed out",
   "title": "Kit: [Error] [omni.client] Failed to connect to Nucleus server because connectio",
-  "summary": "NVIDIA Omniverse에서 Nucleus 서버로 연결을 시도하는 도중 응답 시간이 초과되어 접속에 실패할 때 발생하는 네트워크 오류입니다.",
+  "summary": "NVIDIA Omniverse에서 Nucleus 서버로 연결하는 중 응답 시간이 초과되어 접속이 끊길 때 발생하는 네트워크 오류입니다. 주로 로컬 Nucleus 서비스가 꺼져 있거나 방화벽이 통신 포트를 막아서 생기며, 서비스 상태를 켜고 방화벽 예외를 등록해 해결합니다.",
   "causes": [
-    "로컬 또는 원격 Nucleus 서버가 실행 중이지 않거나 중단되었습니다.",
-    "방화벽이나 백신 프로그램이 Omniverse 통신 포트를 차단하고 있습니다.",
-    "네트워크 환경이 불안정하거나 잘못된 서버 주소를 입력했습니다.",
-    "VPN이나 프록시 서버가 Nucleus 통신을 방해하고 있습니다."
+    "로컬 Nucleus 서비스 중단 — NVIDIA Omniverse Launcher에서 서비스 상태가 중지(Stopped)로 되어 있는지 확인합니다.",
+    "방화벽 포트 차단 — Windows Defender 방화벽이나 백신 프로그램이 Omniverse 통신 포트를 막고 있는지 확인합니다.",
+    "서버 주소 오류 — Navigator 또는 Kit 앱 설정에 입력된 Nucleus 서버 주소가 올바른지 확인합니다.",
+    "VPN 및 프록시 간섭 — 활성화된 VPN이나 프록시 서버가 로컬 네트워크 통신을 방해하는지 확인합니다."
   ],
   "steps": [
-    "NVIDIA Omniverse Launcher를 실행하고 Nucleus 서비스가 정상적으로 켜져 있는지 확인합니다.",
-    "Windows 검색창에 Windows Defender 방화벽을 입력하고 실행합니다.",
-    "방화벽에서 앱 허용 메뉴로 이동해 Omniverse 관련 프로세스와 Nucleus 포트가 차단되어 있는지 확인합니다.",
-    "Omniverse Navigator 또는 Kit 앱의 Settings Package에서 Nucleus 서버 주소가 올바르게 입력되었는지 점검합니다.",
-    "사용 중인 VPN이나 프록시를 잠시 끄고 접속을 다시 시도합니다."
+    "NVIDIA Omniverse Launcher를 실행하고 왼쪽 메뉴에서 Nucleus 탭으로 이동합니다.",
+    "Nucleus 서비스 상태가 Running으로 되어 있는지 확인하고, 꺼져 있다면 Start 버튼을 누릅니다.",
+    "Windows 검색창에 'Windows Defender 방화벽'을 입력해 실행합니다.",
+    "왼쪽 메뉴에서 'Windows Defender 방화벽을 통해 앱 또는 기능 허용'을 클릭합니다.",
+    "목록에서 Omniverse 및 Nucleus 관련 프로세스가 허용되어 있는지 확인하고, 차단되어 있다면 허용으로 바꿉니다.",
+    "Omniverse Navigator 또는 Kit 앱의 Settings 패널에서 Nucleus 서버 주소가 정확히 입력되었는지 점검합니다."
   ],
   "check": [
-    "Kit 앱을 재시작했을 때 콘솔창에 connection timed out 오류 메시지가 더 이상 나타나지 않습니다.",
+    "Kit 앱을 재시작했을 때 콘솔창에 connection timed out 오류 메시지가 나타나지 않습니다.",
     "Omniverse View나 Navigator에서 로컬 서버의 프로젝트와 파일이 정상적으로 로드됩니다."
   ],
   "prevent": [
@@ -48,5 +49,21 @@
       "author": "TechLover"
     }
   ],
-  "visuals_at": "2026-12-09T06:48:22+00:00"
+  "visuals_at": "2026-12-09T06:48:22+00:00",
+  "improved_at": "2026-12-13T22:17:51+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "인증 실패 오류 (Authentication Failed) — Nucleus 계정 로그인 정보나 토큰이 만료되었을 때 발생하며, Launcher에서 로그아웃 후 다시 로그인합니다.",
+    "포트 충돌 오류 (Port Conflict) — 다른 프로그램이 Nucleus 기본 포트를 사용 중일 때 발생하며, 설정에서 포트 번호를 변경하거나 충돌 프로그램을 종료합니다."
+  ],
+  "faq": [
+    {
+      "q": "Nucleus 서비스를 켰는데도 계속 연결 시간이 초과됩니다.",
+      "a": "방화벽이나 백신 프로그램이 Omniverse 포트를 차단하고 있을 가능성이 높습니다. Windows Defender 방화벽 설정에서 관련 예외 처리를 다시 확인하세요."
+    },
+    {
+      "q": "회사 네트워크에서 Nucleus 접속이 자꾸 끊깁니다.",
+      "a": "사내 방화벽이나 프록시 서버가 외부 통신을 제한하기 때문입니다. 로컬 네트워크 환경이나 사내망 보안 정책을 확인해야 합니다."
+    }
+  ]
 }

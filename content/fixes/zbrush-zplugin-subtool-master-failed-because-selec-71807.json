@@ -4,25 +4,26 @@
   "tool": "ZBrush",
   "error": "Zplugin: SubTool master failed because selected subtools have different point counts",
   "title": "Zplugin: SubTool master failed because selected subtools have different point co",
-  "summary": "ZBrush에서 SubTool Master 기능을 사용할 때 선택한 서브툴들의 Vertex(점) 개수가 서로 달라 연산을 수행할 수 없을 때 발생하는 오류입니다. 병합이나 다중 처리 작업을 하기 전에 각 서브툴의 구조를 통일해야 합니다.",
+  "summary": "ZBrush에서 SubTool Master 기능을 쓸 때 선택한 서브툴들의 점 개수가 달라 연산이 멈추는 오류입니다. 서브툴 간의 디비전 레벨 상태가 어긋났을 때 발생하며, 각 오브젝트의 폴리곤 구조를 통일해 해결합니다.",
   "causes": [
-    "서브툴 간에 디비전 레벨(Subdivision Levels) 상태가 다를 때",
-    "일부 서브툴만 대칭(Mirror) 작업이나 델리트(Delete Lower/Higher)를 거쳤을 때",
-    "서로 다른 툴을 불러와서 결합하거나 폴리곤 밀도가 다른 오브젝트를 함께 선택했을 때"
+    "서브툴 간에 디비전 레벨(Subdivision Levels) 상태가 다를 때 — Tool ➔ Geometry ➔ Subdivision 레벨 수치 확인",
+    "일부 서브툴만 델리트(Delete Lower/Higher) 작업을 거쳤을 때 — 각 서브툴의 최하위·최상위 레벨 히스토리 확인",
+    "서로 다른 밀도를 가진 오브젝트를 함께 선택했을 때 — 상단 툴 정보 패널에서 Point Count(점 개수) 비교"
   ],
   "steps": [
-    "SubTool Palette에서 오류가 발생하는 대상 서브툴들을 하나씩 클릭합니다.",
-    "Geometry Palette의 Subdivision 레벨을 확인하여 모든 서브툴의 레벨 상태를 동일하게 맞춥니다.",
-    "디비전 레벨 차이가 있다면 Delete Lower 또는 Divide를 사용해 레벨 구조를 일치시킵니다.",
-    "필요한 경우 SubTool Master의 다른 옵션을 조정하거나 폴리곤 밀도를 맞춘 뒤 다시 연산을 실행합니다."
+    "SubTool 패널에서 오류가 발생하는 대상 서브툴들을 각각 클릭하여 선택합니다.",
+    "Tool ➔ Geometry ➔ Subdivision 레벨 수치를 확인하여 모든 서브툴의 레벨 상태가 동일한지 점검합니다.",
+    "디비전 레벨 차이가 있다면 Tool ➔ Geometry ➔ Delete Lower 또는 Divide 버튼을 사용하여 레벨 구조를 일치시킵니다.",
+    "필요한 경우 Tool ➔ Geometry ➔ Reconstruct Subdiv 기능을 사용하여 낮은 레벨 구조를 복원합니다.",
+    "SubTool Master 메뉴에서 원하는 연산을 다시 실행하여 정상 작동하는지 확인합니다."
   ],
   "check": [
     "SubTool Master 연산을 다시 실행했을 때 오류 메시지가 뜨지 않고 정상적으로 처리되는지 확인합니다.",
-    "선택된 모든 서브툴의 점 개수(Point Count)가 일치하는지 상단 툴 정보에서 확인합니다."
+    "선택된 모든 서브툴의 점 개수(Point Count)가 화면 상단 툴 정보에서 완전히 일치하는지 확인합니다."
   ],
   "prevent": [
     "여러 서브툴을 한 번에 다루는 SubTool Master 기능을 쓰기 전에 점 개수와 디비전 상태를 먼저 점검합니다.",
-    "대량 작업 전에는 복사본을 만들어 두고, 작업 단계를 동일하게 거친 서브툴끼리만 그룹화합니다."
+    "대량 작업 전에는 복사본을 만들어 두고, 동일한 작업 단계를 거친 서브툴끼리만 그룹화하여 관리합니다."
   ],
   "keywords": [
     "SubTool master failed",
@@ -45,5 +46,21 @@
       "author": "Iki Tendrio (GraphicApes)"
     }
   ],
-  "visuals_at": "2026-12-13T08:15:26+00:00"
+  "visuals_at": "2026-12-13T08:15:26+00:00",
+  "improved_at": "2026-12-13T22:18:44+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "서브툴에 Mask가 칠해져 연산이 안 될 때 → Tool ➔ Masking ➔ Clear Mask로 Mask를 해제합니다.",
+    "서브툴이 숨겨져 있어 연산 대상에서 제외될 때 → Tool ➔ Visibility ➔ Show All을 눌러 모든 폴리곤을 표시합니다."
+  ],
+  "faq": [
+    {
+      "q": "점 개수가 다른데 왜 SubTool Master를 쓸 수 없나요?",
+      "a": "SubTool Master의 병합이나 대칭 같은 일괄 연산 기능은 대상 서브툴들의 Topology 구조와 점 개수가 정확히 일치해야 충돌 없이 처리되기 때문입니다."
+    },
+    {
+      "q": "디비전 레벨을 지웠다가 되돌릴 수 있나요?",
+      "a": "Delete Lower나 Delete Higher를 이미 실행해 버린 상태에서는 원본 히스토리가 사라져 복구가 어렵습니다. 작업 전 항상 백업본을 만들어 두는 것이 안전합니다."
+    }
+  ]
 }
