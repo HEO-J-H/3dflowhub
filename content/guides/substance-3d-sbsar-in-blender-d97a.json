@@ -5,18 +5,18 @@
   "group": "공통",
   "name": "SBSAR in Blender",
   "title": "Blender에서 SBSAR",
-  "summary": "Blender에서 Adobe Substance 3D SBSAR 파일을 불러와 실시간으로 파라미터를 조절하고 PBR 텍스처를 적용하는 방법입니다. 노드 기반으로 재질 속성을 유연하게 제어할 수 있습니다.",
+  "summary": "Blender에서 Adobe Substance 3D SBSAR 파일을 불러와 실시간으로 파라미터를 조절하고 PBR 텍스처를 적용합니다. 절차적 재질 속성을 유연하게 제어할 때 씁니다.",
   "when": [
     "외부에서 제작된 절차적 SBSAR 머티리얼을 Blender 프로젝트에 바로 적용하고 싶을 때",
     "해상도나 거칠기, 색상 등을 수치 조절로 실시간 변경하며 작업할 때",
-    "USD 및 Substance 통합 애드온을 활용해 워크플로우를 간소화할 때"
+    "Substance 3D in Blender 애드온을 활용해 워크플로우를 간소화할 때"
   ],
   "steps": [
-    "Blender를 실행하고 Edit → Preferences → Add-ons에서 Substance 관련 애드온이 활성화되어 있는지 확인합니다.",
-    "Shader Editor를 열고 Substring 또는 Substance 3D in Blender 기능을 통해 .sbsar 파일을 불러옵니다.",
+    "Blender를 실행하고 Edit → Preferences → Add-ons에서 Substance 3D 애드온이 활성화되어 있는지 확인합니다.",
+    "Shader Editor를 열고 Substance 3D 노드 기능을 통해 .sbsar 파일을 불러옵니다.",
     "불러온 SBSAR 노드에서 Base Color, Normal, Roughness 등의 출력 소켓을 Principled BSDF 노드에 연결합니다.",
-    "Node Editor 또는 지정된 패널에서 Exposure, Roughness, Color 변형 등의 파라미터 값을 조절합니다.",
-    "Viewport 렌더 모드(Material Preview 또는 Rendered)에서 재질이 올바르게 적용되었는지 확인합니다."
+    "노드 패널에서 Exposure, Roughness, Color 변형 등의 파라미터 값을 조절합니다.",
+    "Viewport 렌더 모드를 Material Preview 또는 Rendered로 설정하여 재질이 올바르게 적용되었는지 확인합니다."
   ],
   "params": [
     {
@@ -56,11 +56,20 @@
         "Metallic 값을 1.0으로 설정하고 Wear 파라미터를 조절해 긁힌 자국을 만듭니다.",
         "Normal Intensity를 높여 패널의 용접선 입체감을 강조합니다."
       ]
+    },
+    {
+      "title": "타일 바닥 재질 생성",
+      "steps": [
+        "Tile SBSAR 파일을 불러와 바닥 메시에 적용합니다.",
+        "Grout Width 파라미터를 조절해 타일 사이의 줄바꿈 간격을 맞춥니다.",
+        "Roughness와 Normal Intensity를 조정해 타일 표면의 질감을 살립니다."
+      ]
     }
   ],
   "mistakes": [
     "텍스처가 늘어나거나 깨져 보임 → UV Unwrapping이 되어 있지 않거나 Scale 값이 잘못 설정된 경우이므로 UV를 펴고 Scale을 재조정합니다.",
-    "파라미터를 바꿔도 화면에 반응이 없음 → Material Preview 또는 Rendered Viewport 모드가 아닌 Solid 모드로 뷰가 설정되어 있는지 확인합니다."
+    "파라미터를 바꿔도 화면에 반응이 없음 → Material Preview 또는 Rendered Viewport 모드가 아닌 Solid 모드로 뷰가 설정되어 있는지 확인합니다.",
+    "SBSAR 파일을 불러오지 못함 → Substance 3D in Blender 애드온이 올바르게 설치되었거나 활성화되었는지 확인합니다."
   ],
   "related": [
     "Substance 3D Designer",
@@ -91,5 +100,7 @@
     "Substance",
     "Shader Editor"
   ],
-  "at": "2026-11-12T01:29:03.388512+00:00"
+  "at": "2026-11-12T01:29:03.388512+00:00",
+  "improved_at": "2026-12-13T12:16:18.663751+00:00",
+  "improve_note": "summary 글자 수를 90~150자 범위로 맞추고, examples를 정확히 3개로 구성했으며, 실무 실수 항목을 보강함."
 }
