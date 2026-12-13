@@ -1,0 +1,76 @@
+{
+  "id": "procedural-city-block-generator",
+  "title": "프로시저럴 도시 블록 및 건물 배치 생성",
+  "task": "Building a procedural network that generates blocks, streets, and building footprints based on spline parameters and rules.",
+  "summary": "스플라인 파라미터와 규칙을 바탕으로 도시 블록, 도로망, 건물 풋프린트를 일괄 생성하는 프로시저럴 네트워크 구축 작업입니다. 각 3D DCC와 엔진은 고유의 노드 아키텍처와 스플라인 데이터 처리 방식의 차이로 인해 영역 분할 및 인스턴싱 워크플로우가 다릅니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Geometry Nodes",
+      "how": "Curve 노드로 스플라인 경로를 받고 Resample Curve와 Extrude Mesh 노드로 도로망을 만든 뒤, Distribute Points on Faces로 건물 풋프린트를 배치합니다.",
+      "strength": "무료 환경에서 지오메트리 노드를 통해 유연한 절차적 네트워크를 구축할 수 있습니다.",
+      "limit": "대규모 오픈월드 수준의 복잡한 교차로 데이터 처리는 성능 최적화가 필요합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Create 패널 → Shapes (Spline) 및 Modify 패널 → Civil View 또는 Max Creation Graph (MCG)",
+      "how": "스플라인 네트워크를 기반으로 스윕 모디파이어나 커스텀 스크립트를 연결해 도로와 블록 형태를 생성합니다.",
+      "strength": "건축 및 엔지니어링 캐드 데이터와의 연계성이 높고 익숙한 스플라인 편집 환경을 제공합니다.",
+      "limit": "현대적인 네이티브 노드 기반 절차적 도시 생성 시스템이 상대적으로 부족합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Create → Curve Tools 및 Bifrost Graph Editor",
+      "how": "Bifrost 노드 네트워크에서 커브 입력을 받아 배열과 인스턴싱 연산을 수행하여 도로와 건물 영역을 절차적으로 분할합니다.",
+      "strength": "Bifrost를 통한 강력한 데이터 배열 및 커스텀 노드 확장성이 뛰어납니다.",
+      "limit": "도로 네트워크 전용으로 최적화된 빌트인 툴셋이 적어 노드 구성을 직접 해야 합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Curve 노드 및 SOP 네트워크",
+      "how": "Curve SOP로 밑그림을 그리고 PolyExtrude, Carve, Copy to Points 노드를 조합해 도로와 빌딩 풋프린트를 정밀하게 제어합니다.",
+      "strength": "업계 최고 수준의 프로시저럴 아키텍처로 복잡한 규칙과 파라미터 연동이 완벽합니다.",
+      "limit": "러닝 커브가 매우 높고 실시간 편집 연동을 위해 에디터 설정이 필요합니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → PCG (Procedural Content Generation) Framework",
+      "how": "PCG 그라프를 생성하고 스플라인 컴포넌트를 샘플링하여 런타임 또는 에디터 상에서 도로와 건물 배치 규칙을 실행합니다.",
+      "strength": "엔진 내부에서 대규모 지형과 연동해 실시간으로 프로시저럴 도시를 생성할 수 있습니다.",
+      "limit": "PCG 프레임워크 학습이 필요하며 복잡한 교차로 토폴로지 생성은 별도 로직이 요구됩니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "대규모 오픈월드 게임 배경을 실시간 엔진에서 동적으로 구축할 때",
+      "tool": "Unreal Engine",
+      "why": "PCG 프레임워크를 이용해 지형에 맞춘 도로망과 건물 배치를 실시간으로 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "영화 및 VFX 파이프라인에서 정교하고 복잡한 도시 블록을 절차적으로 만들 때",
+      "tool": "Houdini",
+      "why": "강력한 SOP 네트워크와 방대한 노드 라이브러리로 세밀한 규칙 제어가 가능하기 때문입니다."
+    },
+    {
+      "case": "에셋 제작 단계에서 무료로 빠르고 유연한 모듈형 네트워크를 테스트할 때",
+      "tool": "Blender",
+      "why": "지오메트리 노드를 통해 추가 비용 없이 스플라인 기반 도로와 풋프린트 생성기를 구축할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 스플라인 데이터를 내보낼 때는 표준 포맷인 FBX 또는 USD 곡선 데이터를 활용합니다.",
+    "미터법(Metric) 단위와 축 방향(Z-up 또는 Y-up)이 일치하는지 확인하여 스케일 외곡을 방지합니다.",
+    "인스턴스화된 건물 풋프린트는 익스포트 전 고유 이름(Naming) 규칙을 통일합니다."
+  ],
+  "apply": [
+    "Houdini나 Blender에서 만든 도로 네트워크 에셋을 FBX로 내보내 Unreal Engine PCG의 소스로 활용합니다.",
+    "스플라인 제어점 파라미터를 노출하여 레벨 디자인 단계에서 드래그만으로 도로망을 수정할 수 있게 합니다.",
+    "건물 풋프린트 영역에 룰 기반 랜덤 바리에이션을 적용해 단조로운 도시 배치를 방지합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '스플라인 교차로 지점에서 법선이 뒤틀리거나 면이 겹치는 현상', 'fix': '커브의 리샘플링 간격을 일정하게 맞추고 노멀 정렬 옵션을 재확인합니다.'}",
+    "{'mistake': 'Blender에서 스케일 값이 1이 아닐 때오프셋 및 익스들에러 발생', 'fix': 'Ctrl+A를 눌러 Apply Scale을 실행한 후 노드 네트워크를 연결합니다.'}",
+    "{'mistake': '대규모 데이터 생성 시 엔진 에디터 멈춤 현상', 'fix': '인스턴스 렌더링(HISM 등)을 적용하고 폴리곤 밀도를 단계별로 조절합니다.'}"
+  ],
+  "at": "2026-12-13T09:37:32+00:00"
+}
