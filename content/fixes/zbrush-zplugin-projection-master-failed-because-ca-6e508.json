@@ -4,15 +4,15 @@
   "tool": "ZBrush",
   "error": "Zplugin: Projection Master failed because canvas contains uncommitted drops",
   "title": "Zplugin: Projection Master failed because canvas contains uncommitted drops 오류 해",
-  "summary": "ZBrush에서 Projection Master를 실행하거나 편집을 완료하려 할 때 캔버스에 커밋되지 않은 브러시 스트로크나 투영 메쉬가 남아 있어 발생하는 오류입니다. 도구를 해제하기 전에 캔버스 드롭 상태를 확정하지 않아 생깁니다.",
+  "summary": "ZBrush에서 Projection Master 편집 중 캔버스 드롭 상태를 확정하지 않아 발생하는 오류입니다. G 키를 눌러 Projection Master 패널을 다시 열고 Accept 또는 Enter 키를 눌러 변경 사항을 커밋하면 해결됩니다.",
   "causes": [
-    "Projection Master 창에서 드롭(Drop) 작업을 수행한 뒤 [Accept]를 누르지 않고 다른 작업을 시도한 경우",
-    "Projection Master가 활성화된 상태에서 툴(Tool)을 변경하거나 캔버스를 조작한 경우",
-    "Hotkey 오입력으로 인해 캔버스 드롭 상태가 그대로 방치된 경우"
+    "Projection Master 패널에서 드롭 작업을 한 뒤 Accept를 누르지 않고 다른 작업을 시도함 — 화면 상에 메쉬가 캔버스에 투영된 채로 남아 있는지 확인",
+    "Projection Master가 켜진 상태에서 툴을 변경하거나 캔버스를 조작함 — 툴 팔레트나 Viewport 상태가 비정상적으로 고정되어 있는지 확인",
+    "Hotkey 오입력으로 인해 캔버스 드롭 상태가 그대로 방치됨 — Viewport에 이전에 작업하던 투영 흔적이 남아 있는지 확인"
   ],
   "steps": [
     "키보드에서 G 키를 눌러 Projection Master 패널을 다시 엽니다.",
-    "패널 하단에 있는 [Accept] 버튼을 클릭하거나 키보드의 Enter 키를 눌러 변경 사항을 모델에 반영(Commit)합니다.",
+    "패널 하단에 있는 [Accept] 버튼을 클릭하거나 키보드의 Enter 키를 눌러 변경 사항을 모델에 반영합니다.",
     "만약 수정을 취소하려면 [Cancel]을 누르거나 키보드의 Ctrl + N 키를 눌러 캔버스를 지웁니다.",
     "Tool Palette에서 메쉬가 정상적으로 편집 모드로 돌아왔는지 확인합니다."
   ],
@@ -46,5 +46,21 @@
       "author": "Anastasia Melnichuk"
     }
   ],
-  "visuals_at": "2026-12-06T08:33:56+00:00"
+  "visuals_at": "2026-12-06T08:33:56+00:00",
+  "improved_at": "2026-12-13T13:06:37+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "캔버스를 지운 뒤 모델이 사라진 경우 — Ctrl + Z 키를 눌러 이전 상태로 되돌립니다.",
+    "메쉬가 편집 모드(Edit Mode)로 전환되지 않은 경우 — T 키를 눌러 Edit Mode를 활성화합니다."
+  ],
+  "faq": [
+    {
+      "q": "Projection Master를 쓸 때 왜 갑자기 이 오류가 뜨나요?",
+      "a": "이전에 드롭한 텍스처나 지오메트리 변경 사항을 Accept하지 않고 캔버스를 건드렸기 때문입니다. G 키를 눌러 패널을 연 뒤 Accept를 누르면 됩니다."
+    },
+    {
+      "q": "Accept를 눌렀는데 모델 모양이 이상하게 변했어요.",
+      "a": "Projection Master 안에서 시점을 돌리거나 메쉬를 잘못 움직였을 수 있습니다. Ctrl + Z로 되돌린 뒤 다시 시도하세요."
+    }
+  ]
 }

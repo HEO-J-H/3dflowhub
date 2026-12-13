@@ -4,26 +4,27 @@
   "tool": "Blender",
   "error": "Error: Cannot unwrap: overlapping UV islands detected",
   "title": "Error: Cannot unwrap: overlapping UV islands detected 오류 해결 방법",
-  "summary": "Blender에서 UV 언랩(Unwrap)을 수행할 때, 기존 UV 아일랜드들이 서로 겹치거나 포개져 있어 정상적인 텍스처 패킹이 불가능할 때 발생하는 경고 및 오류 메시지입니다.",
+  "summary": "Blender에서 UV 언랩을 수행할 때 기존 UV 아일랜드가 겹쳐 텍스처 패킹이 안 되는 오류입니다. UV 영역 재배치나 패킹 옵션 조절로 해결합니다.",
   "causes": [
-    "이미 UV가 펼쳐진 상태에서 중복 패킹이나 재언랩을 실행했을 때",
-    "대칭(Symmetry) 복사나 미러 Modifier 적용 전후로 UV 영역이 겹칠 때",
-    "복잡한 메시 구조에서 Seam(심) 경계가 올바르게 분리되지 않았을 때"
+    "이미 UV가 펼쳐진 상태에서 중복 패킹이나 재언랩을 실행했을 때 — UV Editor에서 아일랜드가 겹쳐 있는지 육안으로 확인 가능합니다.",
+    "대칭 복사나 미러 Modifier 적용 전후로 UV 영역이 겹칠 때 — 미러 적용 후 UV가 겹쳐서 나타납니다.",
+    "복잡한 메시 구조에서 Seam 경계가 올바르게 분리되지 않았을 때 — UV Editor에서 아일랜드를 선택해 보면 경계가 붙어 있습니다."
   ],
   "steps": [
     "Edit Mode에서 A 키를 눌러 전체 메시를 선택합니다.",
-    "UV 메뉴 또는 UV Editor 창에서 UVs → Pack Islands를 실행합니다.",
+    "UV Editor 창의 메뉴에서 UVs → Pack Islands를 실행합니다.",
     "Pack Islands 옵션 패널에서 Margin 값을 조절하여 아일랜드 간 간격을 확보합니다.",
     "겹침이 심한 경우 UV Editor에서 L 키로 아일랜드를 개별 선택하여 G 키로 이동해 수동으로 분리합니다.",
-    "필요시 UVs → Minimize Stretch 또는 Average Island Scale을 실행해 왜곡과 겹침을 정돈합니다."
+    "필요시 UVs → Average Island Scale을 실행해 아일랜드 크기를 균등하게 맞춥니다.",
+    "UVs → Minimize Stretch를 실행해 텍스처 왜곡을 줄입니다."
   ],
   "check": [
-    "UV Editor에서 더 이상 빨간색이나 노란색으로 경고되는 겹침 영역이 보이지 않는지 확인합니다.",
-    "체커 패턴(Checker Texture)을 적용했을 때 텍스처 왜곡이나 겹침 없이 고르게 출력되는지 확인합니다."
+    "UV Editor에서 더 이상 겹침 경고 영역이 보이지 않는지 확인합니다.",
+    "체커 패턴 텍스처를 적용했을 때 왜곡 없이 고르게 출력되는지 확인합니다."
   ],
   "prevent": [
-    "UV 언랩 전 Mesh → Clean Up 메뉴를 통해 중복 정점이나 빈 페이스를 먼저 정리합니다.",
-    "미러 Modifier를 적용(Apply)하기 전에 UV를 미리 펴거나, UV 레이아웃 공간을 충분히 확보합니다."
+    "UV 언랩 전 Mesh → Clean Up 메뉴를 통해 중복 정점을 먼저 정리합니다.",
+    "미러 Modifier를 적용하기 전에 UV를 미리 펴거나 영역을 분리합니다."
   ],
   "keywords": [
     "Blender 겹침 UV 오류",
@@ -47,5 +48,21 @@
       "author": "Sergey Tyapkin"
     }
   ],
-  "visuals_at": "2026-11-20T11:22:08+00:00"
+  "visuals_at": "2026-11-20T11:22:08+00:00",
+  "improved_at": "2026-12-13T13:06:58+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Unwrap 실패: Seam이 지정되지 않음 — Edge Select 모드에서 Alt+Click으로 심을 지정한 뒤 U 키 → Unwrap을 실행합니다.",
+    "Scale이 적용되지 않아 언랩이 일그러짐 — Object Mode에서 Ctrl+A → Scale을 적용한 뒤 다시 언랩합니다."
+  ],
+  "faq": [
+    {
+      "q": "Pack Islands를 실행했는데도 계속 겹쳐요.",
+      "a": "Margin 값을 더 높이거나, UV Editor에서 L 키로 겹친 아일랜드를 골라 G 키로 직접 이동해 간격을 넓혀야 합니다."
+    },
+    {
+      "q": "체커 패턴은 어떻게 적용하나요?",
+      "a": "Shading 탭이나 UV Editor에서 새 이미지를 만들고 Grid나 UV Test Grid 패턴을 선택해 모델에 입히면 왜곡을 확인할 수 있습니다."
+    }
+  ]
 }
