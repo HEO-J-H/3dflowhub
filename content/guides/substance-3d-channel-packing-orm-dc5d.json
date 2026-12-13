@@ -5,18 +5,18 @@
   "group": "공통",
   "name": "Channel packing (ORM)",
   "title": "채널 패킹(ORM)",
-  "summary": "Substance 3D Painter에서 여러 흑백 텍스처 맵을 하나의 이미지 파일의 R, G, B 채널에 나누어 담아 게임 엔진의 메모리와 드로우 콜을 최적화하는 기능입니다.",
+  "summary": "Substance 3D Painter에서 여러 흑백 텍스처 맵을 하나의 이미지 파일에 나누어 담아 메모리와 드로우 콜을 최적화하는 채널 패킹 기능입니다. 실시간 게임 엔진으로 텍스처를 내보낼 때 씁니다.",
   "when": [
     "Unreal Engine이나 Unity 같은 실시간 게임 엔진으로 텍스처를 내보낼 때",
     "AO, Roughness, Metallic 맵을 하나로 합쳐 파일 용량과 메모리 대역폭을 줄이고 싶을 때",
-    "PBR Shader가 ORM(Occlusion, Roughness, Metallic) 패킹 형식을 요구할 때"
+    "PBR Shader가 ORM 패킹 형식을 요구할 때"
   ],
   "steps": [
-    "Substance 3D Painter 상단 메뉴 바에서 File → Export Textures를 클릭하여 Export 창을 엽니다.",
-    "Configuration 탭으로 이동하여 기존 설정(예: Unreal Engine)을 복제하거나 새로운 Custom Configuration을 만듭니다.",
-    "Output Templates 패널에서 새로운 RGB 마스크 맵을 생성하고 채널 슬롯에 각각 Red, Green, Blue 출력을 할당합니다.",
+    "Substance 3D Painter 상단 메뉴에서 File → Export Textures를 클릭합니다.",
+    "Export 창의 Configuration 탭으로 이동해 기존 Preset을 복제하거나 새로 만듭니다.",
+    "Output Templates 패널에서 새로운 RGB 채널 구성을 생성하고 각 슬롯에 채널을 할당합니다.",
     "Red 채널에 Ambient Occlusion, Green 채널에 Roughness, Blue 채널에 Metallic 맵을 연결합니다.",
-    "Export 탭으로 돌아와 방금 만든 설정(Preset)을 선택하고 Export 버튼을 클릭해 텍스처를 저장합니다."
+    "Export 탭으로 이동해 방금 만든 설정을 선택하고 Export 버튼을 눌러 텍스처를 저장합니다."
   ],
   "params": [
     {
@@ -36,23 +36,32 @@
     {
       "title": "Unreal Engine용 ORM 맵 제작",
       "steps": [
-        "Export Configuration에서 새 프리셋을 생성합니다.",
-        "R 채널에 AO, G 채널에 Roughness, B 채널에 Metallic을 드래그하여 배치합니다.",
-        "파일명 접미사를 _ORM으로 설정하고 PNG 형식으로 내보냅니다."
+        "Export Configuration에서 새 Preset을 생성합니다.",
+        "R 채널에 AO, G 채널에 Roughness, B 채널에 Metallic을 각각 드래그하여 배치합니다.",
+        "파일 이름을 확인하고 PNG 형식으로 내보냅니다."
       ]
     },
     {
-      "title": "커스텀 게임 엔진 최적화",
+      "title": "Unity HDRP 채널 패킹",
       "steps": [
-        "엔진 Shader 사양에 맞춰 알파 채널(A)까지 포함한 RGBA 패킹 구조를 설계합니다.",
-        "Substance Painter의 Export 맵 설정에서 각 채널에 올바른 텍스처 소스를 매핑합니다.",
-        "텍스처를 추출하여 엔진 Import 설정에서 sRGB 체크를 해제합니다."
+        "Mask 맵 규격에 맞추어 Metallic과 Ambient Occlusion 슬롯을 조합합니다.",
+        "Unity Shader가 요구하는 채널 순서대로 텍스처 슬롯을 연결합니다.",
+        "텍스처를 추출하여 프로젝트 폴더에 임포트합니다."
+      ]
+    },
+    {
+      "title": "커스텀 Shader 최적화",
+      "steps": [
+        "엔진 Shader 사양에 맞춰 RGBA 채널 구조를 설계합니다.",
+        "Export 맵 설정에서 각 채널에 올바른 텍스처 소스를 매핑합니다.",
+        "압축 손실을 막기 위해 비손실 포맷으로 추출합니다."
       ]
     }
   ],
   "mistakes": [
-    "채널 순서 혼동 → AO, Roughness, Metallic의 배치 순서가 엔진 Shader의 입력 채널과 일치하는지 반드시 확인합니다.",
-    "sRGB 감마 적용 오류 → 데이터성 맵(Roughness, Metallic, AO)이 포함된 패킹 텍스처는 엔진에서 sRGB 옵션을 끄고 임포트해야 합니다."
+    "채널 순서 혼동 → AO, Roughness, Metallic의 배치 순서가 엔진 Shader의 입력 채널과 일치하는지 확인합니다.",
+    "sRGB 감마 적용 오류 → 데이터성 맵이 포함된 패킹 텍스처는 엔진에서 sRGB 옵션을 끄고 임포트합니다.",
+    "압축 포맷 설정 오류 → 손실 압축 포맷을 쓰면 채널 데이터가 오염되므로 PNG나 TGA 형식을 사용합니다."
   ],
   "related": [
     "Export Textures",
@@ -76,5 +85,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-12T01:49:14.532631+00:00"
+  "at": "2026-11-12T01:49:14.532631+00:00",
+  "improved_at": "2026-12-13T13:46:47.426809+00:00",
+  "improve_note": "summary 글자 수를 90~150자 사이로 맞추고, steps와 examples의 개수 및 형식 요건을 플레이북 기준에 따라 수정했습니다."
 }
