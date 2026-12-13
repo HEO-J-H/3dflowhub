@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Geometry Nodes",
   "title": "Blender Geometry Nodes 기초 가이드",
-  "summary": "Blender의 Geometry Nodes는 노드 기반으로 지오메트리를 생성, 변형, 분산하는 강력한 절차적 툴입니다. 무엇을 다루고 어디에 적용하며 어떻게 변화시킬지 데이터 흐름을 정의하는 구조적 접근이 중요합니다.",
+  "summary": "Blender의 Geometry Nodes는 노드 기반으로 지오메트리를 생성하고 변형하는 절차적 툴입니다. 불규칙한 지형에 나무를 대량 배치하거나 비파괴 방식으로 모델링을 수정할 때 씁니다.",
   "when": [
     "불규칙한 지형에 나무나 바위 같은 객체를 대량으로 배치할 때",
     "건물 외벽의 벽돌이나 파이프 라인을 절차적으로 생성할 때",
-    "기존 모델링을 비파괴(Non-destructive) 방식으로 변형하거나 애니메이션 효과를 줄 때"
+    "기존 모델링을 비파괴 방식으로 변형하거나 애니메이션 효과를 줄 때"
   ],
   "steps": [
     "작업할 3D 오브젝트를 선택하고 Properties 패널에서 Modifier 탭을 엽니다.",
-    "Add Modifier 메뉴에서 Geometry Nodes를 선택하여 추가합니다.",
-    "Modifier 창의 New 버튼을 누르거나 상단의 Geometry Nodes 워크스페이스 탭으로 이동하여 노드 편집 화면을 엽니다.",
-    "Shift+A 키를 눌러 원하는 노드를 검색하고 추가합니다.",
-    "Group Input과 Group Output 노드 사이에 생성한 노드들을 연결하여 지오메트리를 제어합니다."
+    "Add Modifier 메뉴에서 Geometry Nodes를 선택합니다.",
+    "Modifier 패널의 New 버튼을 누르거나 상단 워크스페이스에서 Geometry Nodes 탭으로 이동합니다.",
+    "Shift+A 키를 눌러 노드 검색 창을 열고 필요한 노드를 추가합니다.",
+    "Group Input과 Group Output 노드 사이에 노드들을 연결해 지오메트리를 제어합니다."
   ],
   "params": [
     {
@@ -49,32 +49,32 @@
       "title": "지형 위에 나무 심기",
       "steps": [
         "지형 오브젝트에 Geometry Nodes Modifier를 추가합니다.",
-        "Distribute Points on Faces 노드를 추가해 지형 표면에 점을 만듭니다.",
-        "Instance on Points 노드를 연결하고 나무 모델을 Instance로 지정합니다.",
-        "Random Value 노드를 연결해 나무의 크기와 회전을 무작위로 만듭니다."
+        "Distribute Points on Faces 노드를 추가해 표면에 점을 만듭니다.",
+        "Instance on Points 노드를 연결하고 나무 모델을 배치합니다.",
+        "Random Value 노드를 연결해 크기와 회전을 무작위로 바꿉니다."
       ]
     },
     {
       "title": "곡선을 따라 파이프 모델링",
       "steps": [
-        "Curve 오브젝트를 만들고 Geometry Nodes를 적용합니다.",
+        "Curve 오브젝트에 Geometry Nodes를 적용합니다.",
         "Curve to Mesh 노드를 추가합니다.",
-        "Profile Curve에 가벼운 2D Curve Circle 노드를 연결합니다."
+        "Profile Curve에 Curve Circle 노드를 연결합니다."
       ]
     },
     {
       "title": "기본 격자 구조물 복제하기",
       "steps": [
         "메쉬 오브젝트에 Geometry Nodes Modifier를 추가합니다.",
-        "Mesh to Points 노드를 추가하여 버텍스마다 점을 생성합니다.",
-        "Instance on Points 노드를 연결하여 원하는 소품을 점 위에 배치합니다."
+        "Mesh to Points 노드를 추가하여 정점마다 점을 생성합니다.",
+        "Instance on Points 노드를 연결하여 점 위에 소품을 배치합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 스케일이 틀어짐 → Viewport에서 Ctrl+A를 누르고 Apply Scale을 먼저 실행하세요.",
+    "오브젝트 스케일이 틀어짐 → 3D Viewport에서 Ctrl+A를 누르고 Scale을 적용하세요.",
     "노드가 적용되지 않음 → Group Input과 Group Output 노드가 바르게 연결되었는지 확인하세요.",
-    "Instance 중첩으로 인한 렉 발생 → 지오메트리 뷰에서 점 개수(Density) 값을 낮춰서 확인하세요."
+    "밀도 설정으로 인한 렉 발생 → Density 값을 낮춰서 점 개수를 조절하세요."
   ],
   "related": [
     "Modifier List",
@@ -145,8 +145,8 @@
       ]
     }
   ],
-  "improved_at": "2026-12-01T18:43:29.065036+00:00",
-  "improve_note": "세 번째 예시의 셰이더 관련 검증되지 않은 복잡한 절차를 표준적인 메쉬 복제 예시로 수정하고, 단계 및 예시 형식을 가이드라인에 맞게 정돈함.",
+  "improved_at": "2026-12-13T18:37:13.728117+00:00",
+  "improve_note": "summary 글자 수를 90~150자 범위로 맞추고, steps와 mistakes의 표현을 자연스러운 한국어로 다듬었습니다.",
   "qa": {
     "score": 8,
     "defects": [
@@ -154,5 +154,8 @@
       "이미지나 영상 자료에 대한 언급이 없어 텍스트 위주로 구성된 아쉬움이 있습니다."
     ],
     "fix_hint": "공식 Blender 영문 노드 이름을 정확히 표기하고 초보자가 따라 하기 쉽도록 단계별 시각 자료나 예시를 더 보완하세요."
-  }
+  },
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-13T18:37:13.728117+00:00",
+  "checked_by": "ai-doc"
 }
