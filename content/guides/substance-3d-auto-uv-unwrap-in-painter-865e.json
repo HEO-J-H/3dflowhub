@@ -5,18 +5,17 @@
   "group": "페인터",
   "name": "Auto UV unwrap in Painter",
   "title": "Painter 자동 UV",
-  "summary": "Substance 3D Painter의 Auto UV unwrap 및 Mesh Maps Baking 기능은 별도의 외부 3D DCC 툴을 거치지 않고, 로우 폴리곤 모델에 자동으로 UV 시머를 생성하며 하이폴리곤과의 정합성을 고려한 깨끗한 맵 추출을 지원합니다.",
+  "summary": "Substance 3D Painter의 Auto UV unwrap과 Mesh Maps Baking으로 외부 DCC 툴 없이 로우 폴리곤 모델의 자동 UV 시머 생성과 깨끗한 맵 추출을 수행할 때 씁니다.",
   "when": [
-    "외부 툴에서 UV 작업을 미리 하지 않고 모델링 파일을 바로 가져왔을 때",
-    "하드 서페이스 모델의 빠른 텍스처링을 위해 급하게 UV를 펴야 할 때",
-    "하이폴리곤과 로우폴리곤 모델 간의 Baking 아티팩트를 줄이고 깨끗한 맵을 추출하고 싶을 때"
+    "외부 3D 툴에서 UV 작업을 거치지 않고 모델링 파일을 바로 가져왔을 때",
+    "하드 서페이스 모델의 빠른 텍스처링을 위해 UV를 자동으로 펼쳐야 할 때",
+    "하이폴리곤과 로우폴리곤 모델 간의 Baking Artifact를 줄이고 맵을 추출할 때"
   ],
   "steps": [
-    "Substance 3D Painter를 실행하고 하이폴리곤과 로우폴리곤 3D 모델을 불러옵니다.",
-    "프로젝트 설정 및 Texture Sets 구성을 올바르게 분리하여 머티리얼 관리를 준비합니다.",
-    "메뉴 바에서 Texture Set Settings 또는 관련 Mesh Maps 패널을 확인합니다.",
-    "Bake Mesh Maps 또는 관련 Auto UV 메뉴 옵션을 선택합니다.",
-    "옵션 창에서 Auto Unwrap 또는 노멀 및 AO 오류 최소화를 위한 Baking 파라미터를 설정하고 실행하여 맵 추출을 완료합니다."
+    "Substance 3D Painter를 실행하고 로우 폴리곤 3D 모델을 불러옵니다.",
+    "Texture Set Settings 패널로 이동합니다.",
+    "Auto Unwrap 버튼을 눌러 UV 시머를 생성하고 펼칩니다.",
+    "Bake Mesh Maps를 열어 Normal과 Ambient Occlusion 맵을 추출합니다."
   ],
   "params": [
     {
@@ -41,22 +40,31 @@
       "title": "기계 부품 하드 서페이스 텍스처링",
       "steps": [
         "각진 기계 부품 모델을 Substance 3D Painter에 임포트합니다.",
-        "Auto UV 옵션을 활성화하여 자동으로 셸을 분리합니다.",
-        "Mesh Maps Baking을 실행해 Normal 및 AO 맵을 추출합니다."
+        "Texture Set Settings에서 Auto Unwrap을 실행해 셸을 분리합니다.",
+        "Mesh Maps Baking을 실행해 Normal과 AO 맵을 추출합니다."
       ]
     },
     {
-      "title": "아티팩트 없는 실시간 캐릭터 Baking",
+      "title": "Artifact 없는 실시간 캐릭터 Baking",
       "steps": [
         "하이폴리곤과 로우폴리곤 모델의 구조적 정합성을 검토합니다.",
-        "Texture Sets를 올바르게 분리한 후 Baking 메뉴에서 노멀 맵과 AO 오류를 최소화하도록 파라미터를 조정합니다.",
-        "Localized AO와 Global AO 특성을 활용해 표면 깨짐 현상을 방지하고 완성도를 높입니다."
+        "Texture Sets를 분리한 후 Baking 메뉴에서 노멀 맵 파라미터를 조정합니다.",
+        "표면 깨짐 현상을 방지하고 맵 완성도를 높입니다."
+      ]
+    },
+    {
+      "title": "소품 신속 배치 및 텍스처 작업",
+      "steps": [
+        "단일 오브젝트 소품 모델을 Painter에 불러옵니다.",
+        "Auto Unwrap으로 즉시 UV를 펼친 뒤 기본 머티리얼을 적용합니다.",
+        "실시간 Viewport에서 텍스처 정렬 상태를 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "스케일 값이 왜곡된 모델에 바로 적용하는 경우 → 오브젝트 모드에서 Ctrl+A를 눌러 스케일을 먼저 적용(Apply Scale)합니다.",
-    "하이폴리곤과 로우폴리곤 간의 형태적 차이가 큰 상태에서 바로 Baking하는 경우 → 후속 단계에서 노멀 맵이나 AO 오류가 발생하므로 사전에 구조적 정합성을 확인합니다."
+    "스케일 값이 왜곡된 모델에 바로 적용하는 경우 → 오브젝트 모드에서 스케일을 먼저 적용(Apply Scale)합니다.",
+    "하이폴리곤과 로우폴리곤 간의 형태적 차이가 큰 상태에서 베이킹하는 경우 → 사전에 구조적 정합성을 확인합니다.",
+    "자동 UV 셸 정렬이 겹치는 경우 → 패딩 값을 조정하거나 수동으로 배치합니다."
   ],
   "related": [
     "Bake Mesh Maps",
@@ -102,5 +110,7 @@
         "p:2026-11-12-fa91e42840a0183c"
       ]
     }
-  ]
+  ],
+  "improved_at": "2026-12-13T01:04:43.681967+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps를 실제 UI 경로에 맞게 4단계로 간소화했으며, examples를 3개로 늘리고 mistakes 형식을 수정함."
 }
