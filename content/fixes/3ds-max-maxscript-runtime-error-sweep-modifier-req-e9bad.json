@@ -1,0 +1,37 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-sweep-modifier-req-e9bad",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Sweep modifier requires a valid shape in custom shape slot",
+  "title": "MAXScript: Runtime error: Sweep modifier requires a valid shape in custom shape ",
+  "summary": "MAXScript: Runtime error: Sweep modifier requires a valid shape in custom shape slot 오류는 3ds Max에서 Sweep Modifier를 Script로 제어할 때 커스텀 단면 슬롯에 올바른 Shape 오브젝트가 지정되지 않아 발생하는 Runtime 오류입니다.",
+  "causes": [
+    "Sweep Modifier가 생성되었으나 커스텀 단면으로 지정할 Shape 노드가 지정되지 않았거나 삭제된 경우",
+    "Script 실행 중 변수로 선언된 Shape 오브젝트가 올바른 노드를 참조하지 못하고 undefined 상태인 경우",
+    "이름으로 Shape을 불러오는 과정에서 오타나 잘못된 경로 지정으로 오브젝트를 찾지 못한 경우"
+  ],
+  "steps": [
+    "Command Panel → Modify 탭에서 오류가 발생한 Sweep Modifier를 선택합니다.",
+    "Modifier 모파이어 스택 아래의 파라미터 롤아웃에서 Section 유형을 Use Custom Section으로 설정했는지 확인합니다.",
+    "Custom Shape 영역의 Pick Shape 버튼을 클릭하고 Viewport에서 사용할 올바른 2차원 Shape(Line, Rectangle 등)을 클릭하여 지정합니다.",
+    "MAXScript 코드를 사용하는 경우 sweepObj.shapes[1] = getNodeByName \"ShapeName\" 형태로 유효한 노드가 할당되어 있는지 코드를 점검합니다."
+  ],
+  "check": [
+    "Script를 재실행하거나 Modifier 파라미터를 조정할 때 Runtime 오류 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport의 오브젝트에 Sweep 단면이 정상적으로 적용되어 형태가 만들어지는지 확인합니다."
+  ],
+  "prevent": [
+    "Script 내에서 Sweep Modifier에 단면을 지정하기 전에 대상 Shape 노드의 존재 여부(isValidNode)를 조건문으로 검사합니다.",
+    "단면으로 사용할 Shape 오브젝트의 이름을 명확하게 관리하고 불필요한 삭제를 방지합니다."
+  ],
+  "keywords": [
+    "Sweep modifier error",
+    "MAXScript Sweep 오류",
+    "Sweep custom shape slot",
+    "3ds Max Script 에러",
+    "Sweep shape 오류 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-13T01:46:15+00:00"
+}

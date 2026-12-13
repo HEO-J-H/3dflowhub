@@ -1,0 +1,37 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-edit-poly-operatio-37780",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Edit_Poly operation failed because target faces are hidden",
+  "title": "MAXScript: Runtime error: Edit_Poly operation failed because target faces are hi",
+  "summary": "MAXScript를 사용하여 Edit Poly 수정자나 서브오브젝트 레벨에서 폴리곤 편집 작업을 수행할 때, 대상 면(Face)이 숨겨져 있어 연산을 처리하지 못하고 발생하는 Runtime 오류입니다.",
+  "causes": [
+    "Script가 실행되는 시점에 대상 면이 Hiding 처리되어 있는 상태입니다.",
+    "이전 작업에서 선택하거나 분리하려던 면이 실수로 숨겨졌습니다.",
+    "멀티디소브(MultiSub)나 서브오브젝트 선택 상태가 갱신되지 않았습니다."
+  ],
+  "steps": [
+    "Command Panel의 Modify 탭에서 해당 오브젝트의 Edit Poly 수정자를 엽니다.",
+    "서브오브젝트 레벨을 Polygon(4 키)으로 변경합니다.",
+    "Command Panel 아래쪽의 Edit Geometry 또는 Selection 롤아웃을 확인합니다.",
+    "Unhide All 버튼을 클릭하여 숨겨진 모든 면을 다시 표시합니다.",
+    "Script를 다시 실행하여 오류가 사라졌는지 확인합니다."
+  ],
+  "check": [
+    "Viewport에서 숨겨져 있던 면들이 다시 나타나고 에러 메시지 없이 Script가 정상 완료됩니다."
+  ],
+  "prevent": [
+    "Script 실행 전, 대상 오브젝트에 숨겨진 서브오브젝트가 없는지 확인합니다.",
+    "MAXScript 작성 시 연산 대상 면이 숨겨져 있는지 검사하는 예외 처리 코드를 추가합니다."
+  ],
+  "keywords": [
+    "Edit Poly 오류",
+    "MAXScript Runtime error",
+    "target faces are hidden",
+    "3ds Max Script 에러",
+    "면 숨김 오류 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-13T01:46:13+00:00"
+}
