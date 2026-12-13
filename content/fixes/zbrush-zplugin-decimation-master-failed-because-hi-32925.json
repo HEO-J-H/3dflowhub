@@ -1,0 +1,38 @@
+{
+  "id": "zbrush-zplugin-decimation-master-failed-because-hi-32925",
+  "kind": "fix",
+  "tool": "ZBrush",
+  "error": "Zplugin: Decimation Master failed because high poly mesh has unmasked areas",
+  "title": "Zplugin: Decimation Master failed because high poly mesh has unmasked areas 해결 방",
+  "summary": "ZBrush에서 Decimation Master를 실행할 때 Mask가 칠해지지 않은 영역이 남아 있어 폴리곤 감소 연산을 진행할 수 없을 때 발생하는 오류입니다. Protect나 Include Mask 옵션이 켜져 있으나 모델 전체에 Mask가 적용되지 않았을 때 나타납니다.",
+  "causes": [
+    "Mask 기반 최적화 옵션(Keep Masked Areas 등)이 활성화되어 있으나 모델에 Mask가 전혀 없는 상태",
+    "일부 서브툴이나 파츠에만 Mask가 칠해져 있고 전체 모델에 적용되지 않은 경우",
+    "이전 작업에서 사용한 Mask가 해제된 상태로 Decimation Master를 실행한 경우"
+  ],
+  "steps": [
+    "Zplugin 메뉴에서 Decimation Master 패널을 엽니다.",
+    "Mask 관련 옵션(예: Keep Masked Areas)을 사용하지 않으려면 해당 체크박스를 해제합니다.",
+    "Mask를 유지한 채 줄이고 싶다면, Ctrl 키를 누른 채 모델 위를 드래그하여 필요한 영역에 Mask를 칠합니다.",
+    "모델 전체에 Mask를 적용하려면 Ctrl + Shift를 누르거나 Tool 패널의 Masking 탭에서 Mask All을 클릭합니다.",
+    "Pre-process Current를 다시 실행하여 연산을 진행합니다."
+  ],
+  "check": [
+    "Pre-process Current 연산이 오류 없이 완료되고 폴리곤 감소 준비 상태가 됩니다.",
+    "Decimate Current 버튼을 눌러 지정한 비율대로 폴리곤이 줄어드는지 확인합니다."
+  ],
+  "prevent": [
+    "특정 영역을 보호할 필요가 없다면 Mask 관련 옵션을 끈 상태로 Decimation Master를 사용합니다.",
+    "Mask를 활용할 때는 연산 전 모델 전체에 Mask가 올바르게 칠해졌는지 확인하는 습관을 들입니다."
+  ],
+  "keywords": [
+    "ZBrush Decimation Master 오류",
+    "unmasked areas 에러",
+    "ZBrush 데시메이션 Mask",
+    "Decimation Master unmasked",
+    "ZBrush 폴리곤 줄이기 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-13T08:05:27+00:00"
+}
