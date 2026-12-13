@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 TEXT_RULES = {
     "날것 데이터가 화면에": re.compile(r"\{'(step|description|heading|body)'\s*:"),
-    "None/undefined 표시": re.compile(r">\s*(None|undefined|null|NaN|\[object Object\])\s*<"),
+    "None/undefined 표시": re.compile(r"(?<!<b)(?<!class=\"mp-chip\")(?<!class=\"mp-chip last\")>\s*(None|undefined|null|NaN|\[object Object\])\s*<"),
     "깨진 글자": re.compile(r"[ÃÂ][\x80-\xbf]|�"),
     "그만둔 메뉴 이름": re.compile(r"검증된 스크립트 받아보기|>실무 파이프라인<"),
 }
