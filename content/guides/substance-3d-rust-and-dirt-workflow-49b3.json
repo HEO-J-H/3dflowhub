@@ -5,19 +5,18 @@
   "group": "페인터",
   "name": "Rust and dirt workflow",
   "title": "녹·먼지 표현",
-  "summary": "Substance 3D Painter의 Rust와 Dirt 워크플로우는 메쉬의 곡률과 오클루전 정보를 활용해 사실적인 녹과 먼지 오염을 자동으로 표현하는 기법입니다.",
+  "summary": "Substance 3D Painter의 Rust와 Dirt 제너레이터로 메쉬 곡률과 오클루전 정보를 활용해 사실적인 녹과 먼지 오염을 자동 표현하는 방법이다. 부식된 금속이나 야외 에셋을 제작할 때 쓴다.",
   "when": [
     "오랫동안 방치되어 부식되거나 녹슨 금속 오브젝트를 표현할 때",
     "비바람과 먼지에 노출된 야외 배경 에셋을 제작할 때",
     "하드서페이스 모델의 모서리 마모와 자연스러운 사용감을 더할 때"
   ],
   "steps": [
-    "Texture Set Settings 패널에서 Bake Mesh Maps를 클릭하여 Curvature와 Ambient Occlusion 맵을 먼저 베이킹합니다.",
-    "Layers 패널에서 Fill Layer를 추가하고 메탈릭과 러프니스 값을 조절하여 녹이나 먼지 재질의 기본 색상을 잡습니다.",
-    "추가한 Fill Layer에 우클릭 후 Add Mask with Generator를 선택합니다.",
-    "Properties 패널의 Generator 드롭다운에서 Rust 또는 Dirt를 선택합니다.",
-    "Balance와 Roughness 파라미터를 조절해 녹이나 먼지의 분포 범위와 밀도를 시각적으로 맞춥니다.",
-    "Viewport에서 모서리와 틈새에 오염이 자연스럽게 스며들었는지 확인합니다."
+    "Texture Set Settings 패널에서 Bake Mesh Maps를 열어 Curvature와 Ambient Occlusion 맵을 베이킹한다.",
+    "Layers 패널에서 Fill Layer를 추가하고 Base 컬러와 러프니스 값을 맞춘다.",
+    "Fill Layer를 우클릭하고 Add Mask with Generator를 누른다.",
+    "Properties 패널의 Generator에서 Rust나 Dirt를 선택한다.",
+    "Balance와 Roughness를 조절해 오염의 퍼짐 범위와 광택을 맞춘다."
   ],
   "params": [
     {
@@ -45,24 +44,32 @@
     {
       "title": "오래된 철제 파이프",
       "steps": [
-        "어두운 갈색 계열의 Fill Layer를 생성합니다.",
-        "Add Mask with Generator로 Rust를 추가합니다.",
-        "Balance를 높여 파이프 이음새와 곡률 주변으로 녹이 슬게 만듭니다."
+        "어두운 갈색 계열의 Fill Layer를 올린다.",
+        "Add Mask with Generator로 Rust를 적용한다.",
+        "Balance를 높여 이음새와 곡률 주변에 녹을 표현한다."
       ]
     },
     {
       "title": "방치된 기계 장치",
       "steps": [
-        "회색 철판 재질 위에 먼지 색상의 Fill Layer를 올립니다.",
-        "Generator에서 Dirt를 선택합니다.",
-        "오목한 구멍과 틈새 위주로 먼지가 고여 있는 형태로 세팅합니다."
+        "철판 재질 위에 먼지 색상의 Fill Layer를 추가한다.",
+        "Generator에서 Dirt를 선택한다.",
+        "오목한 틈새 위주로 먼지가 고이도록 조절한다."
+      ]
+    },
+    {
+      "title": "야외 방치 철판",
+      "steps": [
+        "금속 레이어 위에 먼지와 녹 제너레이터를 각각 얹는다.",
+        "Scale을 높여 거친 입자의 오염 패턴을 만든다.",
+        "Grunge Amount로 불규칙한 얼룩을 더한다."
       ]
     }
   ],
   "mistakes": [
-    "메쉬 맵 Baking을 누락함 → Generator가 곡률과 틈새를 인식하지 못하므로 Bake Mesh Maps를 먼저 실행합니다.",
-    "UV 경계선에 어색한 이음새가 생김 → Texture Set 설정에서 Seam 여부를 확인하고 페인팅 클론 브러시로 보정합니다.",
-    "모든 곳에 동일한 강도로 녹이 슬어 부자연스러움 → Mask의 Grunge Amount와 Contrast 값을 조절해 불규칙함을 더합니다."
+    "메쉬 맵을 베이킹하지 않음 → Generator가 틈새를 인식하지 못하므로 Bake Mesh Maps를 먼저 실행한다.",
+    "모든 곳에 오염이 균일하게 들어감 → Grunge Amount와 Contrast를 조절해 불규칙함을 준다.",
+    "오염 범위가 너무 넓음 → Balance 값을 낮춰 모서리 위주로 좁힌다."
   ],
   "related": [
     "Smart Materials",
@@ -93,5 +100,7 @@
     "Layers",
     "Fill Layer"
   ],
-  "at": "2026-11-11T02:35:07.968628+00:00"
+  "at": "2026-11-11T02:35:07.968628+00:00",
+  "improved_at": "2026-12-13T02:35:43.851993+00:00",
+  "improve_note": "단계와 예시의 문장을 자연스러운 단정조로 정돈하고, 검색용 요약문을 가이드라인에 맞춰 재작성함."
 }
