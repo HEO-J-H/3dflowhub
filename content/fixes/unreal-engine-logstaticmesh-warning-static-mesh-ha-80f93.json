@@ -1,0 +1,38 @@
+{
+  "id": "unreal-engine-logstaticmesh-warning-static-mesh-ha-80f93",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogStaticMesh: Warning: Static mesh has invalid lightmap UVs",
+  "title": "LogStaticMesh: Warning: Static mesh has invalid lightmap UVs 해결 방법",
+  "summary": "Unreal Engine에서 Static Mesh의 라이트맵 UV가 비정상적이거나 0-1 범위를 벗어날 때 발생하는 경고 메시지입니다. 라이트맵 굽기 과정에서 그림자 깨짐이나 Artifact를 유발합니다.",
+  "causes": [
+    "3D DCC 툴에서 UV가 정해진 UV 채널 0-1 범위를 벗어나 배치되었거나 겹쳐 있는 경우",
+    "Static Mesh에 라이트맵 UV(UV Channel 1 등)가 아예 존재하지 않는 경우",
+    "Import 설정에서 잘못된 라이트맵 채널을 지정했거나 자동 생성 옵션이 누락된 경우"
+  ],
+  "steps": [
+    "Content Browser에서 해당 Static Mesh를 더블클릭하여 Static Mesh Editor를 엽니다.",
+    "상단 툴바의 UVs 메뉴를 클릭하여 UV 채널을 확인하고 비어 있는지 검토합니다.",
+    "상단 메뉴의 Window → Details 패널에서 Build Settings를 확장합니다.",
+    "Generate Lightmap UVs 옵션을 체크하고 Source Lightmap Index와 Destination Lightmap Index 값을 올바르게 설정합니다.",
+    "상단 툴바의 Apply Changes 버튼을 클릭하여 변경 사항을 저장하고 메시를 재빌드합니다."
+  ],
+  "check": [
+    "Output Log 창에서 LogStaticMesh 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Static Mesh Editor Viewport에서 Lightmap 채널을 선택했을 때 UV가 0-1 범위 내에 올바르게 펼쳐져 있는지 확인합니다."
+  ],
+  "prevent": [
+    "Blender나 3ds Max 등 3D DCC 툴에서 모델링 작업 시 라이트맵 전용 두 번째 UV 채널을 미리 제작합니다.",
+    "Unreal Engine Import 옵션에서 Generate Lightmap UVs를 켜두어 자동으로 UV가 생성되도록 설정합니다."
+  ],
+  "keywords": [
+    "invalid lightmap uvs",
+    "라이트맵 UV 오류",
+    "Static mesh has invalid lightmap UVs",
+    "Unreal Engine 라이트맵 경고",
+    "스태틱 메시 라이트맵"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-13T04:55:17+00:00"
+}
