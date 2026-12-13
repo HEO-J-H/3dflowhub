@@ -5,18 +5,18 @@
   "group": "디자이너",
   "name": "Levels and Histogram Scan",
   "title": "Levels·Histogram Scan",
-  "summary": "Substance 3D의 Levels와 Histogram Scan은 텍스처의 밝기, 대비, 마스크 범위를 정밀하게 조절하여 디테일을 살리거나 거친 마스크를 다듬는 필수 절차적 노드입니다.",
+  "summary": "Substance 3D의 Levels와 Histogram Scan 기능으로 텍스처 밝기와 Mask 범위를 조절하는 방법을 다룹니다. 흑백 Mask 경계를 선명하게 다듬거나 텍스처 대비를 바꿀 때 씁니다.",
   "when": [
-    "흑백 마스크의 경계를 더 선명하고 단단하게 만들고 싶을 때",
-    "텍스처의 전체적인 밝기나 어두운 영역의 깊이감을 조절하고 싶을 때",
-    "노이즈나 그라데이션에서 특정 영역만 잘라내어 날카로운 경계의 웨어(Wear) 효과를 만들 때"
+    "흑백 Mask 경계를 선명하게 다듬고 싶을 때",
+    "텍스처의 전체 밝기나 어두운 영역의 깊이감을 조절하고 싶을 때",
+    "노이즈나 그라데이션에서 특정 영역을 잘라내어 웨어 효과를 만들 때"
   ],
   "steps": [
-    "Substance 3D Painter 또는 Designer에서 프로젝트를 엽니다.",
-    "Layers 패널 또는 Graph 뷰에서 Levels나 Histogram Scan 효과를 적용할 레이어(Layer) 또는 마스크를 선택합니다.",
-    "Effects 아이콘(더하기 모양 또는 마스크 아이콘)을 클릭하고 Levels 또는 Histogram Scan을 선택합니다.",
-    "Properties 패널에서 그래프 또는 슬라이더를 조정하여 원하는 밝기나 마스크 범위를 설정합니다.",
-    "Viewport에서 텍스처와 마스크의 대비 및 경계면이 자연스럽게 적용되었는지 확인합니다."
+    "Substance 3D Painter 또는 Designer에서 작업 중인 프로젝트를 엽니다.",
+    "Layers 패널 또는 Graph 뷰에서 Levels나 Histogram Scan을 적용할 레이어나 Mask를 선택합니다.",
+    "Effects 더하기 아이콘을 누르고 Levels 또는 Histogram Scan을 고릅니다.",
+    "Properties 패널에서 슬라이더를 움직여 밝기나 Mask 범위를 조절합니다.",
+    "Viewport 화면을 보며 텍스처 대비와 경계면이 어울리는지 확인합니다."
   ],
   "params": [
     {
@@ -38,25 +38,34 @@
   ],
   "examples": [
     {
-      "title": "금속 엣지 마스크 경계 다듬기",
+      "title": "금속 엣지 Mask 경계 다듬기",
       "steps": [
-        "Mesh Map에서 Curvature를 가져와 마스크로 추가합니다.",
-        "Effects에서 Levels를 추가합니다.",
-        "Level Max와 Min을 조절하여 모서리의 하얀 선을 더 얇고 선명하게 만듭니다."
+        "Mesh Map의 Curvature를 Mask로 가져옵니다.",
+        "Effects 메뉴에서 Levels를 추가합니다.",
+        "Level Max와 Min을 조절해 모서리 선을 얇고 선명하게 다듬습니다."
       ]
     },
     {
-      "title": "절차적 노이즈로 먼지(Dust) 효과 만들기",
+      "title": "절차적 노이즈로 먼지 효과 만들기",
       "steps": [
-        "Noise 노드를 상단 면에 투영합니다.",
-        "Histogram Scan 노드를 추가 연결합니다.",
-        "Position과 Contrast를 조절해 상단에만 쌓인 먼지 마스크를 완성합니다."
+        "Noise 노드를 메쉬 상단 면에 배치합니다.",
+        "Histogram Scan 노드를 연결합니다.",
+        "Position과 Contrast를 조절해 상단에만 쌓인 먼지 Mask를 만듭니다."
+      ]
+    },
+    {
+      "title": "그라데이션 맵 블랙 포인트 조절하기",
+      "steps": [
+        "Gradient Map 노드에 Levels를 연결합니다.",
+        "Level Min 슬라이더를 높여 어두운 영역을 깊게 만듭니다.",
+        "전체적인 톤의 대비를 맞추어 디테일을 살립니다."
       ]
     }
   ],
   "mistakes": [
-    "마스크가 완전히 하얗게 변함 → Level Max나 Contrast 값이 너무 높기 때문이며, 슬라이더를 낮추어 조절합니다.",
-    "효과가 전혀 보이지 않음 → 올바른 레이어나 마스크의 Effects 슬롯에 추가되었는지 Layers 패널을 다시 확인합니다."
+    "Mask가 완전히 하얗게 변함 → Level Max나 Contrast 값이 너무 높아서 생기는 현상이며, 슬라이더를 낮추어 조절한다.",
+    "효과가 전혀 보이지 않음 → 올바른 레이어나 Mask의 Effects 슬롯에 들어갔는지 Layers 패널을 다시 확인한다.",
+    "경계선이 너무 거칠게 끊어짐 → Contrast 값을 낮추어 그라데이션 부드러움을 더한다."
   ],
   "related": [
     "Substance 3D Filter",
@@ -87,5 +96,7 @@
     "Levels",
     "Histogram Scan"
   ],
-  "at": "2026-11-12T00:09:14.925284+00:00"
+  "at": "2026-11-12T00:09:14.925284+00:00",
+  "improved_at": "2026-12-13T05:45:32.175100+00:00",
+  "improve_note": "문체와 길이를 가이드에 맞추어 정돈하고, 예시와 실수를 구체화했습니다."
 }
