@@ -951,6 +951,7 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 .as-hero{padding:8px 0 4px}.as-eyebrow{margin:0;color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.06em}
 .as-hero h1{margin:4px 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.15;text-wrap:balance}.as-hero .lead{max-width:68ch;margin:0;padding:0;background:none;border:0;font-size:17px;line-height:1.6;color:var(--muted)}
 .as-stats{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:14px 0 0;font-size:15px;color:var(--muted)}.as-stats b{color:var(--text);font-size:20px;margin-right:2px}
+.as-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:18px 0 0}.as-quick a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:12px 14px;min-height:44px;border:1px solid var(--line,#e5e5e5);border-radius:14px;background:var(--card,transparent);color:var(--text);text-decoration:none}.as-quick a:hover{border-color:var(--text)}.as-quick span{grid-row:span 2;font-size:22px}.as-quick small{color:var(--muted)}
 .as-chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}.as-chips::-webkit-scrollbar{display:none}
 .r-more{margin:12px 0 8px}.r-more>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font-weight:600;list-style:none}.r-more>summary::-webkit-details-marker{display:none}.r-more[open]>summary{margin-bottom:12px}
 [id^="r-"]{scroll-margin-top:130px}
@@ -2725,6 +2726,8 @@ def build_aisetup() -> int:
     body = ('<article class="as-page"><div class="as-hero"><p class="as-eyebrow">AI 3D</p><h1>AI로 3D 작업 환경 만들기</h1>'
             '<p class="lead">AI가 블렌더·언리얼을 직접 조작하게 하는 MCP부터 내 PC에서 이미지로 3D를 만드는 로컬 AI까지, 3D 작업에 쓰는 것만 골라 모았어요.</p>'
             f'<ul class="as-stats"><li><b>{len(items)}</b>개 자료</li><li><b>{nguide}</b>개 한국어 가이드</li><li>링크 <b>매일</b> 확인</li></ul></div>'
+            f'<nav class="as-quick" aria-label="직접 정리한 비교표"><a href="{root}ai-setup/license/"><span aria-hidden="true">⚖️</span><b>AI 3D 라이선스 한눈에</b><small>상업 사용·한국 적용·VRAM</small></a>'
+            f'<a href="{root}ai-setup/pipeline-map/"><span aria-hidden="true">🏭</span><b>3D 자동화 공정 지도</b><small>CAD·사진 → 최적화·UV·베이크</small></a></nav>'
             + chips(None, root) + start + tools + secs + faq_html + feedback_html() + '</article>' + js)
     (d / "index.html").write_text(page(
         f"{title} - {SITE_TITLE}", body, root,
