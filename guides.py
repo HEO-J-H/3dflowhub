@@ -51,6 +51,17 @@ CATALOG: list[tuple[str, str, str, str, str | None]] = [
     ("AI 3D", "가우시안 스플래팅", "gsplat", "gsplat — 상업 작업에도 쓸 수 있는 가우시안 스플래팅 라이브러리", "https://github.com/nerfstudio-project/gsplat"),
     ("AI 3D", "사진으로 3D", "VGGT", "VGGT — 사진 여러 장에서 카메라 위치·깊이·점구름 한 번에 얻기", "https://github.com/facebookresearch/vggt"),
     ("AI 3D", "ComfyUI 3D", "ComfyUI-3D-Pack", "ComfyUI-3D-Pack으로 노드 연결해 이미지→3D 만들기", "https://github.com/MrForExample/ComfyUI-3D-Pack"),
+    # 2026-12-13 3D 자동화 공정 — 공정 단계별 도구를 폭넓게 (상용·오픈소스), 공식 문서·저장소가 확인된 것만
+    ("Pixyz Studio", "Python 자동화", "Pixyz Python API algo functions", "Pixyz Python API로 테셀레이션·최적화 자동화하기", "https://docs.unity.com/en-us/asset-transformer-studio/2026.5.0/api/python/algo_functions"),
+    ("3D 자동화 공정", "사진 복원", "RealityScan command line", "RealityScan 명령줄로 사진→3D 자동 처리하기", "https://dev.epicgames.com/documentation/en-us/realityscan/command-line-operations"),
+    ("3D 자동화 공정", "사진 복원", "COLMAP tutorial", "COLMAP으로 사진에서 카메라 위치·점구름 만들기", "https://colmap.github.io/tutorial.html"),
+    ("3D 자동화 공정", "CAD 테셀레이션", "Open CASCADE mesh", "Open CASCADE로 CAD(STEP)를 정밀하게 메시로 바꾸기", "https://dev.opencascade.org/doc/overview/html/occt_user_guides__mesh.html"),
+    ("3D 자동화 공정", "BIM 변환", "IfcOpenShell", "IfcOpenShell로 IFC(BIM)를 3D 메시로 변환하기", "https://github.com/IfcOpenShell/IfcOpenShell"),
+    ("3D 자동화 공정", "최적화", "meshoptimizer", "meshoptimizer로 메시 단순화·LOD 자동 만들기", "https://github.com/zeux/meshoptimizer"),
+    ("3D 자동화 공정", "최적화", "Instant Meshes", "Instant Meshes로 자동 쿼드 리토폴로지", "https://github.com/wjakob/instant-meshes"),
+    ("3D 자동화 공정", "UV", "xatlas", "xatlas로 UV 자동 펴기·패킹", "https://github.com/jpcy/xatlas"),
+    ("Blender", "자동화", "Command line baking", "Blender를 화면 없이 실행해 PBR 맵 자동 베이크하기", "https://docs.blender.org/manual/en/latest/render/cycles/baking.html"),
+    ("Houdini", "자동화", "PDG TOPs batch processing", "Houdini PDG(TOPs)로 대량 부품 자동 처리 공정 만들기", "https://www.sidefx.com/docs/houdini/tops/index.html"),
     ("AI 3D", "ComfyUI 3D", "ComfyUI Hunyuan3D wrapper", "ComfyUI에서 Hunyuan3D로 3D 모델·텍스처 만들기", "https://github.com/kijai/ComfyUI-Hunyuan3DWrapper"),
     # 3ds Max — 모디파이어
     ("3ds Max", "모디파이어", "Edit Poly modifier", "Edit Poly 모디파이어 — 폴리곤 모델링의 기본", None),

@@ -22,6 +22,9 @@ AREAS = {
     "로컬 AI 3D 생성 (내 PC에서 이미지·글 → 3D)": ["image-to-3d", "text-to-3d", "hunyuan3d", "trellis 3d"],
     "ComfyUI 3D 워크플로": ["comfyui 3d", "comfyui texture"],
     "에이전트·자동화 (여러 단계를 AI가 이어서)": ["3d agent blender", "game agent unreal"],
+    # 2026-12-13 사장님: 특정 도구가 아니라 공정 단계별로 폭넓게 (CAD·사진·최적화·UV·베이크·대량 처리)
+    "3D 자동화 공정 (CAD·스캔·최적화·UV·베이크)": ["cad tessellation step", "photogrammetry pipeline", "mesh simplification lod",
+                                             "auto uv unwrap", "texture baking automation", "retopology automatic", "ifc to gltf"],
 }
 PER_AREA = 8
 
@@ -59,7 +62,7 @@ def candidates() -> list[dict]:
 def describe(cands: list[dict]) -> dict:
     lst = "\n".join(f'- {c["id"]} | {c["area"]} | {c["desc"]}' for c in cands)
     out = core._parse_json(core.llm(
-        "These GitHub repos were found for 'building an AI-assisted 3D workflow'. Keep ONLY ones clearly useful for making 3D "
+        "These GitHub repos were found for 'building an AI-assisted 3D workflow'. Keep ONLY ones clearly useful for making 3D (including 3D asset pipelines: CAD/BIM conversion, photogrammetry, mesh optimization, UV, baking) "
         "(DCC tools like Blender/Maya/Unreal/Houdini/3ds Max/Unity/Godot, 3D generation, 3D textures). Drop adult/NSFW, "
         "unrelated, spam, crypto. For each kept id return Korean: what (1 sentence, what it lets you do), need (what you need: "
         "e.g. 'Claude Desktop + Blender 4.x', 'NVIDIA GPU 12GB+'), level (쉬움|보통|어려움 for a 3D artist who is not a programmer), idea (1 Korean sentence ONLY if it could clearly improve "

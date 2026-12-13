@@ -928,7 +928,7 @@ URLS = {
     "Building USD Composer from Kit App Template": "https://github.com/NVIDIA-Omniverse/kit-app-template",
     "Kit App Template": "https://github.com/NVIDIA-Omniverse/kit-app-template",
 }
-FIRST = ("Substance 3D", "Unity", "Pixyz Studio", "NVIDIA Omniverse")  # 부족한 도구 먼저 (Substance 4·Unity 1개, 2026-11-10)  # 도구 순서에서 먼저 (운영자 요청 — 한국어 자료가 부족한 분야)
+FIRST = ("3D 자동화 공정", "Substance 3D", "Unity", "Pixyz Studio", "NVIDIA Omniverse")  # 부족한 도구 먼저 (Substance 4·Unity 1개, 2026-11-10)  # 도구 순서에서 먼저 (운영자 요청 — 한국어 자료가 부족한 분야)
 
 
 def topics() -> list[tuple]:

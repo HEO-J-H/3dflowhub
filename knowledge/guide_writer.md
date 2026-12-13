@@ -58,3 +58,4 @@
 - 라이선스는 가이드 '자주 하는 실수'에 꼭 넣는다 (2026-12-13): Hunyuan3D 계열(Tencent Hunyuan 커뮤니티 라이선스)은 EU·영국·대한민국 제외, VGGT 기본 체크포인트는 비상업(상업용은 VGGT-1B-Commercial), 원조 3DGS(Inria)는 비상업, SPAR3D 는 Stability Community License.
 - git clone 은 SSH(git@github.com:) 대신 HTTPS 주소로 쓴다 — 초보자는 SSH 키가 없어 실패한다.
 - AI 3D 도구 가이드를 새로 만들면 content/ai3d_licenses.json 에도 한 줄 추가한다 (2026-12-13): LICENSE 원문을 읽고 commercial(yes/limited/no/check)·korea(yes/no/check)·vram(README 숫자). 원문을 못 읽었으면 'check' 로 둔다 — 추측 금지. 페이지는 /ai-setup/license/.
+- 3D 자동화 공정 (2026-12-13 사장님): 특정 도구가 아니라 공정 단계별(입구·사진/스캔·CAD 테셀레이션·최적화·UV·베이크·내보내기)로 상용·오픈소스·연구를 폭넓게 모은다. content/pipeline_map.json 이 지도 — 새 도구는 공식 문서·저장소가 확인된 것만, 자동화(명령줄·스크립트) 여부를 모르면 '확인 필요'. 페이지 /ai-setup/pipeline-map/. 사장님 회사 업무·사내 데이터 관련 내용은 공개 저장소에 쓰지 않는다.

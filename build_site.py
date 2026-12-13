@@ -1082,6 +1082,7 @@ SITE_MENU = [
                  ("changes/", "🆕", "버전별 바뀐 점", "새 버전에서 달라진 것")]),
     ("AI 3D", [("ai-setup/", "🧩", "AI로 3D 작업 환경 만들기", "블렌더·언리얼 MCP·스킬·로컬 AI 3D 생성"),
                ("ai-setup/license/", "⚖️", "AI 3D 라이선스 한눈에", "상업 사용·한국 적용·필요한 VRAM 비교"),
+               ("ai-setup/pipeline-map/", "🏭", "3D 자동화 공정 지도", "CAD·사진 → 최적화·UV·베이크 단계별 도구"),
                ("ai-made/", "🤖", "AI로 만든 3D 웹·툴", "AI와 혼자 만든 3D 웹·게임·애드온, 매일 업데이트"),
                ("radar/", "🛰️", "AI 3D 레이더", "지금 뜨는 3D AI 모델·데모·오픈소스")]),
     ("자료", [("assets/", "🎁", "무료 에셋", "텍스처·재질·HDRI"),
@@ -1715,7 +1716,7 @@ def updates_html(x: dict) -> str:
 TOOL_COLORS = {"Blender": "#E87D0D", "3ds Max": "#1E9AA8", "Maya": "#2B8FB8", "Unreal Engine": "#3A3A44",
                "Unity": "#4C4C55", "Houdini": "#E2551F", "ZBrush": "#B8312F", "Substance 3D": "#C8452E",
                "NVIDIA Omniverse": "#5E9B12", "DaVinci Resolve": "#3D6FB5", "V-Ray": "#2F6DB0", "Pixyz Studio": "#7A4FB5",
-               "가우시안 스플래팅": "#0F8A7E", "Photoshop": "#1F6FD1", "AI 3D": "#C2410C", "Cinema 4D": "#2457A6"}
+               "가우시안 스플래팅": "#0F8A7E", "Photoshop": "#1F6FD1", "AI 3D": "#C2410C", "Cinema 4D": "#2457A6", "3D 자동화 공정": "#0E7490"}
 
 
 def tool_attr(tool: str) -> str:
@@ -2496,6 +2497,8 @@ AISETUP_PAGES = [  # (주소, 분야 앞글자, 검색 제목, 설명) — 분�
      "블렌더·Three.js·언리얼 작업 요령을 AI에게 넣어 주는 스킬 파일을 난이도·라이선스와 함께 정리했어요."),
     ("local-ai-3d", "로컬", "로컬 AI 3D 생성 — 이미지 한 장으로 3D 모델 만드는 무료 프로그램",
      "내 PC 그래픽카드로 이미지·글을 3D 모델로 바꾸는 오픈소스(TRELLIS·Hunyuan3D 등)를 필요한 사양·라이선스(한국 제외 여부)와 함께 정리했어요."),
+    ("pipeline", "3D 자동화", "3D 자동화 공정 도구 모음 — CAD 변환·사진 복원·최적화·UV·베이크 오픈소스",
+     "CAD·BIM 변환, 사진으로 3D 복원, 메시 최적화, 자동 UV, 텍스처 베이크를 자동으로 이어 주는 오픈소스를 난이도·라이선스와 함께 정리했어요."),
     ("comfyui", "ComfyUI", "ComfyUI 3D 워크플로·노드 모음 — 텍스처·3D 생성",
      "ComfyUI에서 3D 모델·텍스처를 만드는 노드와 워크플로를 난이도·라이선스와 함께 정리했어요."),
     ("agents", "에이전트", "3D 작업 자동화 AI 에이전트 모음 — 여러 단계를 AI가 이어서",
@@ -2508,6 +2511,62 @@ def jsonld(data: dict) -> str:
     return f'<script type="application/ld+json">{js}</script>'
 
 
+
+
+def build_pipeline_map() -> int:
+    """3D 자동화 공정 지도 — 단계별 선택지(상용·오픈소스·연구) + 관련 한국어 가이드 + 정찰로 모인 저장소 (2026-12-13)."""
+    data = core._load_json(core.ROOT / "content" / "pipeline_map.json", {})
+    stages = data.get("stages") or []
+    if not stages:
+        return 0
+    import aisetup
+    import guides as _gd
+    import linkcheck
+    root = "../../"
+    by_doc: dict[str, list] = {}
+    for g in _gd.load_all():
+        if str(g.get("doc", "")).startswith("http"):
+            by_doc.setdefault(g["doc"].rstrip("/"), []).append(g)
+    found = [x for x in linkcheck.keep(aisetup.load()) if x["area"].startswith("3D 자동화")]
+    secs = ""
+    for st in stages:
+        rows, how = "", []
+        for t in st["tools"]:
+            gs = by_doc.get(t["url"].rstrip("/"), [])
+            how += [g for g in gs if g not in how]
+            g_link = "".join(f' <a href="{root}{learn_url(g)}">가이드</a>' for g in gs[:1])
+            rows += (f'<tr><th scope="row"><a href="{e(t["url"])}" target="_blank" rel="noopener">{e(t["name"])}</a>{g_link}</th>'
+                     f'<td>{e(t["type"])}</td><td>{e(t["auto"])}</td><td>{e(t.get("note", ""))}</td></tr>')
+        secs += (f'<section class="pm-st" id="{e(st["id"])}"><h2>{e(st["name"])}</h2><p>{e(st["desc"])}</p>'
+                 '<div class="lt-wrap"><table class="lt"><thead><tr><th scope="col">도구</th><th scope="col">종류·라이선스</th>'
+                 f'<th scope="col">자동화</th><th scope="col">메모</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+    extra = ""
+    if found:
+        extra = ('<section class="pm-st"><h2>새로 찾은 공정 도구 (GitHub 정찰, 주 2회)</h2><ul>'
+                 + "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["repo"])}</a> — {e(x.get("what", ""))}'
+                           + (f' <small>⚠️ {e(x["risk"])}</small>' if x.get("risk") else "") + '</li>' for x in found[:12]) + '</ul></section>')
+    css = ('<style>.lt-wrap{overflow-x:auto}.lt{width:100%;min-width:680px;border-collapse:collapse;font-size:.92rem}'
+           '.lt th,.lt td{padding:.55rem .5rem;border-bottom:1px solid var(--line,#e5e5e5);text-align:left;vertical-align:top}'
+           '.lt thead th{white-space:nowrap}.lt th[scope=row]{min-width:9rem}.lt th a+a{font-size:.8rem;font-weight:400}'
+           '.pm-st{margin:2rem 0}.pm-st>p{max-width:72ch}[id]{scroll-margin-top:130px}</style>')
+    nav = '<nav class="as-chips" aria-label="공정 단계">' + "".join(
+        f'<a class="as-chip" href="#{e(st["id"])}">{e(st["name"].split(" ", 1)[1].split(" —")[0])}</a>' for st in stages) + '</nav>'
+    title = "3D 자동화 공정 지도 — CAD·사진·스캔에서 게임용 3D까지 단계별 도구"
+    body = (f'<article class="as-page"><nav class="crumb"><a href="{root}ai-setup/">AI로 3D 작업 환경 만들기</a> › 3D 자동화 공정 지도</nav>'
+            '<div class="as-hero"><p class="as-eyebrow">3D 자동화</p><h1>3D 자동화 공정 지도</h1>'
+            '<p class="lead">설계 데이터·사진·스캔을 받아 최적화·UV·베이크를 거쳐 원하는 포맷으로 내보내기까지, 단계마다 쓸 수 있는 상용·오픈소스 도구를 나란히 정리했어요. '
+            '특정 도구 하나가 아니라 단계별 선택지를 비교하는 지도예요.</p></div>'
+            + css + nav + secs + extra
+            + f'<p class="k">{e(data.get("checked", ""))} 기준. “자동화”는 명령줄·스크립트로 부를 수 있는지예요. 유료 도구는 요금제에 따라 자동화 기능이 막혀 있을 수 있으니 확인하세요. '
+            '라이선스 비교는 <a href="' + root + 'ai-setup/license/">AI 3D 라이선스 한눈에 보기</a>.</p>'
+            + feedback_html() + '</article>')
+    d = OUT / "ai-setup" / "pipeline-map"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(page(
+        f"{title} - {SITE_TITLE}", body, root,
+        desc="CAD·BIM 변환, 사진 측량(RealityScan·COLMAP), 테셀레이션(Pixyz·Open CASCADE), 최적화, 자동 UV(RizomUV·xatlas), 베이크(Blender·Substance)까지 3D 자동화 공정 단계별 도구 비교.",
+        canonical=f"{BASE_URL}/ai-setup/pipeline-map/"), encoding="utf-8")
+    return sum(len(st["tools"]) for st in stages)
 
 def build_ai3d_license() -> int:
     """AI 3D 도구 라이선스 한눈에 보기 — 상업 사용·한국 적용·VRAM (content/ai3d_licenses.json, 원문 확인한 것만)."""
@@ -2635,7 +2694,7 @@ def build_aisetup() -> int:
              '<li><b>MCP 연결</b><span>지금 쓰는 3D 툴의 MCP를 AI 앱(Claude 등)에 연결하면 “의자 하나 만들어 줘”처럼 말로 시킬 수 있어요.</span></li>'
              '<li><b>스킬 넣기</b><span>AI가 3D 작업을 더 정확히 하도록 작업 요령을 담은 파일이에요. MCP와 같이 쓰면 결과가 좋아져요.</span></li>'
              '<li><b>로컬 AI 3D</b><span>이미지 한 장으로 3D 모델을 만들어요. 대부분 NVIDIA 그래픽카드가 필요하니 “필요한 것”부터 보세요.</span></li></ol>'
-             '<p class="k">난이도는 프로그래머가 아닌 3D 작업자 기준이에요. “주의”는 라이선스 원문을 자동으로 읽어 찾은 내용(한국 제외·비상업용·표시 없음)이니, 설치 전에 각 저장소 안내를 꼭 확인하세요. <a href="/ai-setup/license/">주요 AI 3D 도구 라이선스 한눈에 보기 →</a></p></section>')
+             '<p class="k">난이도는 프로그래머가 아닌 3D 작업자 기준이에요. “주의”는 라이선스 원문을 자동으로 읽어 찾은 내용(한국 제외·비상업용·표시 없음)이니, 설치 전에 각 저장소 안내를 꼭 확인하세요. <a href="/ai-setup/license/">주요 AI 3D 도구 라이선스 한눈에 보기 →</a> · <a href="/ai-setup/pipeline-map/">3D 자동화 공정 지도 →</a></p></section>')
     faq = [("MCP가 뭔가요?", "AI 앱이 블렌더·언리얼 같은 프로그램을 직접 조작할 수 있게 이어 주는 연결 방식이에요. 설치하면 말로 모델링·배치를 시킬 수 있어요."),
            ("그래픽카드가 없어도 되나요?", "MCP와 스킬은 일반 PC면 충분해요. 이미지로 3D를 만드는 로컬 AI는 대부분 NVIDIA 그래픽카드(VRAM 8GB 이상)가 필요해요."),
            ("회사 작업에 써도 되나요?", "저장소마다 라이선스가 달라요. 카드의 “주의” 표시(한국 제외·비상업용)를 먼저 보고, 원문 라이선스를 직접 확인하세요.")]
@@ -3157,6 +3216,7 @@ def build() -> dict:
     build_roadmaps()  # 도구별 독학 로드맵
     build_aisetup()  # AI로 3D 작업 환경 만들기
     build_ai3d_license()  # AI 3D 라이선스 한눈에 보기
+    build_pipeline_map()  # 3D 자동화 공정 지도
     build_events()  # 공모전·게임 잼
     build_radar()  # AI 3D 레이더
     write_llms_txt(learn_guides)  # AI 검색용 안내
