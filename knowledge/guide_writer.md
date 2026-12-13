@@ -55,3 +55,5 @@
 - README 의 설치 순서를 빠짐없이 옮긴다: 데모용 추가 설치(TRELLIS `. ./setup.sh --demo`), PyTorch 고정 버전 설치 명령(Hunyuan3D), setuptools 고정 버전(Stable Fast 3D).
 - VRAM 은 README 숫자 그대로 단계별로 적는다 (Hunyuan3D 모양 10GB·텍스처 21GB·합계 29GB, SF3D·TripoSR 약 6GB).
 - 웹 서비스(Meshy 등)는 버전 이름·메뉴 이름이 자주 바뀌므로 특정 버전(예: 'Meshy 7.5')을 단정하지 말고 '화면에서 확인'으로 쓴다.
+- 라이선스는 가이드 '자주 하는 실수'에 꼭 넣는다 (2026-12-13): Hunyuan3D 계열(Tencent Hunyuan 커뮤니티 라이선스)은 EU·영국·대한민국 제외, VGGT 기본 체크포인트는 비상업(상업용은 VGGT-1B-Commercial), 원조 3DGS(Inria)는 비상업, SPAR3D 는 Stability Community License.
+- git clone 은 SSH(git@github.com:) 대신 HTTPS 주소로 쓴다 — 초보자는 SSH 키가 없어 실패한다.
