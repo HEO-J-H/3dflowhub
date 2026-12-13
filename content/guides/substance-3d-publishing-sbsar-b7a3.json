@@ -5,18 +5,17 @@
   "group": "디자이너",
   "name": "Publishing SBSAR",
   "title": "SBSAR Export",
-  "summary": "Substance 3D Designer에서 제작한 절차적 머티리얼을 다른 3D Software와 게임 엔진에서 사용할 수 있도록 독립형 SBSAR 파일로 패키징하고 배포하는 기능입니다.",
+  "summary": "Substance 3D Designer에서 제작한 절차적 머티리얼을 독립형 SBSAR 파일로 패키징해 다른 3D Software와 게임 엔진에서 배포하는 기능입니다. 외부 Software에서 파라미터를 실시간으로 조절할 때 사용합니다.",
   "when": [
-    "Substance 3D Designer에서 만든 커스텀 머티리얼을 Substance 3D Painter나 Unreal Engine으로 가져갈 때",
-    "파라미터(컬러, 거칠기, 타일링 등)를 유지한 채 다른 아티스트와 머티리얼을 공유할 때",
-    "실시간으로 Resolution와 속성이 조절되는 동적 머티리얼 에셋을 빌드할 때"
+    "Designer에서 만든 커스텀 머티리얼을 Substance Painter나 Unreal Engine으로 가져갈 때",
+    "컬러와 거칠기 같은 파라미터를 유지한 채 다른 아티스트와 머티리얼을 공유할 때",
+    "Resolution와 속성이 실시간으로 조절되는 동적 머티리얼 에셋을 빌드할 때"
   ],
   "steps": [
-    "Substance 3D Designer에서 최종 패키징할 그래프(.sbs)를 엽니다.",
-    "Explorer 패널에서 해당 패키지를 우클릭하고 Export as SBSAR file...을 선택합니다.",
-    "저장할 경로와 파일 이름을 지정하고 저장 버튼을 누릅니다.",
-    "Export 설정 창에서 포함할 그래프와 리소스를 확인하고 확인을 누릅니다.",
-    "Viewport에서 생성된 .sbsar 파일이 정상적으로 패키징되었는지 확인합니다."
+    "Substance 3D Designer에서 패키징할 Graph 파일을 엽니다.",
+    "Explorer 패널에서 해당 Package를 우클릭하고 Export as SBSAR file...을 선택합니다.",
+    "파일을 저장할 경로와 이름을 지정합니다.",
+    "Export 설정 창에서 포함할 Graph와 리소스를 확인하고 저장합니다."
   ],
   "params": [
     {
@@ -41,22 +40,31 @@
       "title": "Unreal Engine용 절차적 벽돌 머티리얼 제작",
       "steps": [
         "Designer에서 벽돌 패턴 SBSAR을 내보냅니다.",
-        "Unreal Engine의 Content Browser로 파일을 드래그하여 임포트합니다.",
-        "Material Instance에서 노출된 파라미터로 벽돌 색상과 홈 깊이를 조절합니다."
+        "Unreal Engine의 Content Browser로 파일을 드래그해 임포트합니다.",
+        "Material Instance에서 노출된 파라미터로 벽돌 색상을 조절합니다."
       ]
     },
     {
-      "title": "Substance 3D Painter Smart 머티리얼 등록",
+      "title": "Substance Painter Smart 머티리얼 등록",
       "steps": [
-        "내보낸 SBSAR 파일을 Painter의 shelf 디렉토리에 넣습니다.",
-        "Painter를 실행하고 Painter Viewport의 Assets 패널에서 새 머티리얼을 확인합니다.",
-        "3D 모델 메시에 드래그하여 실시간으로 속성을 변경합니다."
+        "내보낸 SBSAR 파일을 Painter의 쉘프 디렉토리에 넣습니다.",
+        "Painter를 실행하고 에셋 패널에서 새 머티리얼을 확인합니다.",
+        "3D 모델에 드래그하여 속성을 변경합니다."
+      ]
+    },
+    {
+      "title": "Unity 엔진 파라미터 연동",
+      "steps": [
+        "SBSAR 파일을 Unity 프로젝트 에셋 폴더에 넣습니다.",
+        "머티리얼 인스펙터에서 노출된 슬라이더 값을 조절합니다.",
+        "실시간으로 반영되는 텍스처 결과를 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "노출(Exposed)되지 않은 파라미터가 외부에서 안 됨 → Designer 그래프에서 해당 파라미터의 Is Output/Exposed 체크를 확인",
-    "파일 용량이 너무 큼 → 불필요하게 높은 기본 해상도나 압축 설정 해제 여부 확인"
+    "파라미터가 외부에서 조절되지 않아요 → Designer Graph에서 해당 파라미터의 노출 여부를 확인한다",
+    "파일 용량이 너무 큼 → 기본 Resolution 설정이 지나치게 높지 않은지 확인한다",
+    "텍스처 깨짐 현상 발생 → Export 설정 창에서 포함된 맵 구성을 점검한다"
   ],
   "related": [
     "Substance 3D Designer",
@@ -80,5 +88,7 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-12T00:19:43.608051+00:00"
+  "at": "2026-11-12T00:19:43.608051+00:00",
+  "improved_at": "2026-12-13T07:25:04.738815+00:00",
+  "improve_note": "summary 길이 규격 준수, steps 4단계 정리, examples 3개 확보, mistakes 원인과 해결 형태로 보완"
 }
