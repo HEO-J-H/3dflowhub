@@ -4,26 +4,26 @@
   "tool": "Houdini",
   "error": "Error: Attribute wrangle sop: Syntax error in VEX code snippet",
   "title": "Error: Attribute wrangle sop: Syntax error in VEX code snippet 해결 방법",
-  "summary": "Houdini의 Attribute Wrangle 노드에서 VEX 코드 조각을 작성하는 동안 구문 오류(Syntax error)가 발생했을 때 출력되는 메시지입니다. 오타나 잘못된 기호 사용이 원인입니다.",
+  "summary": "Houdini의 Attribute Wrangle 노드 VEX 코드에서 문법 오류가 생길 때 발생하는 메시지입니다. 세미콜론 누락이나 오타가 원인이며, 파라미터 창에서 코드를 수정해 해결합니다.",
   "causes": [
-    "VEX 코드 작성 중 문장 끝에 세미콜론(;)을 누락한 경우",
-    "변수 이름이나 함수 호출 시 철자(Spelling)를 잘못 입력한 경우",
-    "괄호나 중괄호({})의 짝이 맞지 않는 경우"
+    "세미콜론 누락 — VEX 문장 끝에 세미콜론(;)이 빠졌는지 코드 우측이나 콘솔 창을 확인합니다.",
+    "철자 오류 — 함수 이름이나 변수명이 올바른지 파라미터 창의 VEX Snippet을 점검합니다.",
+    "괄호 짝 불일치 — 중괄호({})나 소괄호(())의 열고 닫기가 맞는지 확인합니다."
   ],
   "steps": [
     "네트워크 뷰(Network View)에서 문제가 발생한 Attribute Wrangle 노드를 선택합니다.",
-    "파라미터 창(Parameter Pane)의 VEX Snippet 입력란을 확인합니다.",
-    "빨간색 밑줄이나 에러 메시지가 가리키는 코드 줄 번호로 이동합니다.",
+    "파라미터 창(Parameter Pane)에서 VEX Snippet 입력란을 엽니다.",
+    "콘솔 창이나 VEX Snippet 에디터에 표시된 오류 줄 번호로 이동합니다.",
     "누락된 세미콜론(;)을 추가하거나 괄호의 짝을 맞춥니다.",
     "함수 이름과 변수 철자가 올바른지 확인하고 수정합니다."
   ],
   "check": [
-    "파라미터 창과 노드 상단에 빨간색 경고 아이콘이 사라지는지 확인합니다.",
-    "지오메트리 spreadsheet에서 어트리뷰트가 정상적으로 계산되는지 확인합니다."
+    "노드 상단과 파라미터 창에 빨간색 경고 아이콘이 사라지는지 확인합니다.",
+    "지오메트리 Spreadsheet에서 어트리뷰트 값이 정상적으로 갱신되는지 확인합니다."
   ],
   "prevent": [
     "VEX 코드를 작성할 때는 항상 문장 끝에 세미콜론(;)을 붙이는 습관을 들입니다.",
-    "코드가 길어질 경우 메모장이나 외부 에디터에서 작성 후 붙여넣어 문법을 검토합니다."
+    "코드가 길어질 경우 가독성이 좋은 외부 코드 에디터에서 작성한 뒤 붙여넣습니다."
   ],
   "keywords": [
     "Houdini VEX 에러",
@@ -47,5 +47,21 @@
       "author": "Mats Nyman"
     }
   ],
-  "visuals_at": "2026-12-13T05:06:11+00:00"
+  "visuals_at": "2026-12-13T05:06:11+00:00",
+  "improved_at": "2026-12-13T06:55:11+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Type mismatch error in VEX code → 함수에 전달된 데이터 타입(Vector, Float 등)이 맞는지 확인하고 캐스팅 함수를 사용합니다.",
+    "Undefined variable error → 선언되지 않은 변수를 호출했는지 확인하고 @ 프리픽스를 올바르게 붙였는지 점검합니다."
+  ],
+  "faq": [
+    {
+      "q": "VEX 코드에서 세미콜론을 빠뜨리면 어떻게 되나요?",
+      "a": "문장 끝에 세미콜론(;)이 없으면 Syntax error가 발생하며 Compile이 되지 않습니다."
+    },
+    {
+      "q": "오류가 난 줄 번호는 어디서 확인하나요?",
+      "a": "파라미터 창의 VEX Snippet 에디터 내부 또는 Houdini 콘솔 창에서 에러 메시지와 함께 줄 번호가 표시됩니다."
+    }
+  ]
 }

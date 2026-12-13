@@ -4,25 +4,26 @@
   "tool": "Houdini",
   "error": "Error: File cache sop: Output directory does not exist or lacks write permissions",
   "title": "Error: File cache sop: Output directory does not exist or lacks write permission",
-  "summary": "Houdini의 File Cache SOP 노드에서 캐시 파일을 저장할 출력 경로가 존재하지 않거나 쓰기 권한이 없을 때 발생하는 오류입니다.",
+  "summary": "Houdini의 File Cache SOP에서 출력 경로가 없거나 쓰기 권한이 없을 때 발생하는 오류입니다. 상위 폴더 부재나 권한 부족이 주원인이며, 파라미터에서 자동 생성 옵션을 켜서 해결합니다.",
   "causes": [
-    "저장 경로로 지정한 폴더가 디스크에 실제로 만들어지지 않았습니다.",
-    "네트워크 경로 또는 외부 드라이브에 대한 쓰기 권한이 부족합니다.",
-    "파일 경로에 유효하지 않은 특수문자나 잘못된 환경 변수가 포함되어 있습니다."
+    "저장 경로의 폴더 부재 — 파일 탐색기나 파라미터 창에서 해당 경로에 실제 폴더가 존재하는지 확인합니다.",
+    "쓰기 권한 부족 — 네트워크 드라이브나 보호된 시스템 폴더인지 디스크 권한 설정에서 확인합니다.",
+    "잘못된 환경 변수 — $HIP 등의 변수가 올바른 프로젝트 경로를 가리키고 있는지 파라미터 툴팁으로 확인합니다."
   ],
   "steps": [
-    "File Cache SOP 노드의 파라미터 창에서 File Path 항목을 확인합니다.",
-    "경로에 포함된 디렉토리가 실제로 존재하는지 탐색기에서 확인합니다.",
-    "경로 필드 우측의 Create Intermediate Directories 옵션이 켜져 있는지 확인합니다.",
-    "폴더가 없다면 직접 생성하거나 경로 권한을 확인합니다.",
-    "HIP 환경 변수가 올바른 프로젝트 디렉토리를 가리키고 있는지 확인합니다."
+    "네트워크 뷰(Network View)에서 문제가 발생한 File Cache SOP 노드를 선택합니다.",
+    "파라미터 창(Parameter Pane)에서 File Path 항목의 경로 문자열을 확인합니다.",
+    "File Path 필드 바로 아래에 있는 Create Intermediate Directories 옵션을 체크하여 상위 폴더가 없어도 자동으로 생성되도록 설정합니다.",
+    "경로에 한글이나 특수문자가 포함되어 있다면 영문 및 기본 기호로 수정합니다.",
+    "파라미터 창 하단의 Save to Disk 버튼을 눌러 캐시 저장을 다시 시도합니다."
   ],
   "check": [
-    "Save to Disk 버튼을 눌렀을 때 에러 메시지가 사라지고 캐시 파일이 정상적으로 생성되는지 확인합니다."
+    "Save to Disk 버튼을 클릭했을 때 디렉토리 관련 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "지정한 경로에 .bgeo.sc 등의 캐시 파일이 정상적으로 생성되는지 디스크 탐색기에서 확인합니다."
   ],
   "prevent": [
-    "캐시 노드를 설정할 때 Create Intermediate Directories 옵션을 활성화하여 상위 디렉토리가 자동으로 생성되도록 합니다.",
-    "저장 경로는 가급적 영문과 기본 기호로만 구성된 프로젝트 내부 경로를 사용합니다."
+    "File Cache SOP 노드를 생성할 때마다 Create Intermediate Directories 옵션을 기본으로 활성화합니다.",
+    "프로젝트 저장 경로는 가급적 영문 폴더명과 기본 기호 조합으로 구성합니다."
   ],
   "keywords": [
     "Houdini File Cache 에러",
@@ -45,5 +46,21 @@
       "author": "HowToExplained"
     }
   ],
-  "visuals_at": "2026-12-13T05:06:12+00:00"
+  "visuals_at": "2026-12-13T05:06:12+00:00",
+  "improved_at": "2026-12-13T06:55:08+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "디스크 용량 부족으로 캐시가 써지지 않을 때 → 드라이브 여유 공간을 확보하고 저장 경로를 변경합니다.",
+    "파일 이름이나 경로에 잘못된 환경 변수가 들어갔을 때 → $HIP 또는 커스텀 변수 정의를 Houdini Text레이아웃이나 Edit → Aliases and Environment에서 점검합니다."
+  ],
+  "faq": [
+    {
+      "q": "Create Intermediate Directories 옵션을 켜도 계속 에러가 나요.",
+      "a": "해당 드라이브나 폴더에 대한 운영체제 쓰기 권한이 차단되어 있을 수 있습니다. 운영체제 계정의 폴더 권한을 확인하거나 로컬 드라이브의 다른 경로로 저장 위치를 변경해 보세요."
+    },
+    {
+      "q": "경로에 $HIP를 쓰는데 왜 폴더를 못 찾나요?",
+      "a": "현재 Houdini 파일(.hip)이 아직 디스크에 저장되지 않은 상태라면 $HIP 변수가 올바른 경로를 인식하지 못합니다. 파일을 먼저 저장한 뒤 캐시를 구워 보세요."
+    }
+  ]
 }
