@@ -4,25 +4,26 @@
   "tool": "ZBrush",
   "error": "ZBrush: Divide button greyed out (cannot subdivide)",
   "title": "ZBrush Divide 가 비활성일 때",
-  "summary": "ZBrush에서 Divide 버튼이 회색으로 비활성화되어 서브디비전을 추가할 수 없는 상태를 해결하는 방법입니다.",
+  "summary": "ZBrush에서 Divide 버튼이 회색으로 변해 서브디비전을 추가할 수 없을 때 Mask를 지우거나 서브디비전 레벨을 최하단으로 옮겨 해결합니다.",
   "causes": [
-    "현재 선택한 SubTool에 마스크(Mask)가 칠해져 있는 경우",
-    "지오메트리에 다중 서브디비전 레벨이 이미 존재하며, 현재 최하위(Lowest)나 최상위(Highest) 레벨이 아닌 중간 레벨에 위치한 경우",
-    "ZRemesher 등으로 생성된 동적 부드러미(Dynamic Subdivision)나 폴그룹 구조의 제한이 있는 경우"
+    "Mask 적용 — 모델 일부에 Mask가 칠해져 있으면 서브디비전 연산이 제한됩니다. Viewport에서 모델이 어둡게 변했는지 확인합니다.",
+    "중간 레벨 위치 — SubTool에 이미 여러 서브디비전 레벨이 있을 때, 현재 레벨이 맨 아래(Lowest)나 맨 위가 아닌 중간 단계에 있으면 Divide를 누를 수 없습니다.",
+    "Dynamic Subdivision 켜짐 — Dynamic Subdiv가 활성화된 상태에서는 일반 Divide 버튼이 비활성화되거나 동작 방식이 달라집니다."
   ],
   "steps": [
-    "캔버스를 Ctrl + 드래그하여 마스크를 완전히 해제합니다.",
-    "Tool > Geometry > Lower Res 및 Higher Res 슬라이더를 확인하여 현재 레벨이 최하위인지 확인합니다.",
-    "Tool > Geometry > Divide 버튼을 누르기 전, 필요하다면 Reconstruct Subdiv를 실행해 기존 레벨을 복구합니다.",
-    "Tool > SubD > Dynamic Subdiv가 켜져 있다면 이를 끄거나 Apply를 눌러 정식 지오메트리로 변환합니다."
+    "캔버스 빈 공간을 Ctrl 키를 누른 채 드래그하여 모델 전체의 Mask를 지웁니다.",
+    "Tool > Geometry 탭을 열고 Lower Res와 Higher Res 슬라이더를 확인합니다.",
+    "현재 서브디비전 레벨이 최하위 레벨이 아니라면 Shift + D나 Lower Res 버튼을 눌러 가장 낮은 레벨로 이동합니다.",
+    "Tool > Geometry > Divide(Ctrl + D) 버튼을 클릭하여 폴리곤을 늘립니다.",
+    "만약 Dynamic Subdiv가 켜져 있다면 Tool > SubD > Dynamic Subdiv를 끄거나 Apply 버튼을 눌러 정식 지오메트리로 확정합니다."
   ],
   "check": [
     "Tool > Geometry > Divide 버튼이 활성화되어 클릭할 수 있는지 확인합니다.",
-    "PolyFrame(Shift + F)을 켜고 폴리곤 밀도가 정상적으로 증가하는지 확인합니다."
+    "Shift + F를 눌러 PolyFrame을 켜고 면의 분할 밀도가 정상적으로 올라갔는지 확인합니다."
   ],
   "prevent": [
-    "작업 중 실수로 마스크가 칠해지지 않았는지 Hotkey(Ctrl + A 또는 캔버스 드래그)로 자주 확인합니다.",
-    "새로운 세부 묘사를 시작하기 전에 Dynamic Subdivision 상태인지 표준 Subdivide 상태인지 파악합니다."
+    "작업 중 실수로 Mask가 칠해졌는지 캔버스 빈 곳을 Ctrl + 드래그하여 자주 해제합니다.",
+    "서브디비전을 올리기 전에 현재 레벨이 최하단인지 확인하는 습관을 들입니다."
   ],
   "keywords": [
     "ZBrush 다이브이드 비활성화",
@@ -46,5 +47,21 @@
       "author": "3D Tutorials by Alan Balodi"
     }
   ],
-  "visuals_at": "2026-11-02T14:27:41+00:00"
+  "visuals_at": "2026-11-02T14:27:41+00:00",
+  "improved_at": "2026-12-13T16:07:20+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "다이나믹 서브디비전 상태에서 밀도가 안 올라갈 때 → Tool > SubD > Dynamic Subdiv를 끄고 일반 Divide를 실행합니다.",
+    "고해상도에서 더 이상 Divide가 안 될 때 → PC 메모리 용량과 폴리곤 수를 확인하고 필요하면 Decimation Master로 줄입니다."
+  ],
+  "faq": [
+    {
+      "q": "Divide 버튼을 눌러도 폴리곤이 늘어나지 않아요.",
+      "a": "Mask가 칠해져 있거나 현재 서브디비전 레벨이 중간에 있을 때 발생합니다. Ctrl + 드래그로 Mask를 지우고 가장 낮은 레벨로 이동한 뒤 다시 시도해 보세요."
+    },
+    {
+      "q": "Dynamic Subdiv와 일반 Divide의 차이가 무엇인가요?",
+      "a": "Dynamic Subdiv는 가상으로 부드럽게 보여주는 기능이고, 일반 Divide는 실제로 폴리곤 면 수를 영구적으로 늘리는 기능입니다."
+    }
+  ]
 }
