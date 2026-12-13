@@ -1604,7 +1604,7 @@ def build_showcase() -> None:
                 f'<span class="n">👀 볼 포인트: {e(i["note"])}</span></figcaption></figure>')
 
     import guides as _gd
-    howto = {g["doc"]: g for g in _gd.load_all() if str(g.get("doc", "")).startswith("http")}  # 이 작품의 한국어 사용법 가이드
+    howto = {g["doc"]: g for g in visible_guides() if str(g.get("doc", "")).startswith("http")}  # 이 작품의 한국어 사용법 가이드
 
     def web_card(i: dict) -> str:
         g = howto.get(i["url"])
@@ -2216,7 +2216,7 @@ def post_html(p: dict, root: str, related: list[dict]) -> str:
         parts.append(f'<h2>💡 3dflowhub 해설</h2><blockquote>{e(p["insight"])}</blockquote>')
     if core.AI_SETUP_RE.search(f'{p.get("title", "")} {p.get("title_ko", "")}'):  # AI 작업 환경 소식 → 직접 해 보기 입구
         low = f'{p.get("title", "")} {p.get("title_ko", "")} {p.get("summary", "")}'.lower()
-        how = ([("블렌더 MCP 연결하기", "learn/blender-mcp-for-blender-connect-claude-7c1a/")] if "blender" in low or "블렌더" in low else [])             + ([("언리얼 MCP 연결하기", "learn/unreal-engine-enginewire-mcp-connect-4b2e/")] if "unreal" in low or "언리얼" in low else [])             + ([("내 PC에서 이미지로 3D 만들기", "learn/ai-3d-local-image-to-3d-gpu-guide-5d3f/")] if re.search(r"image.to.3d|이미지.{0,4}3d|modly|trellis|hunyuan", low) else [])
+        how = ([("블렌더 MCP 연결하기", "learn/blender-mcp-for-blender-connect-claude-7c1a/")] if "blender" in low or "블렌더" in low else [])             + ([("언리얼 MCP 연결하기", "learn/unreal-engine-enginewire-mcp-connect-4b2e/")] if "unreal" in low or "언리얼" in low else [])             + ([("이미지 한 장으로 3D 만들기 (TRELLIS)", "learn/ai-3d-trellis-image-to-3d-a5f7/")] if re.search(r"image.to.3d|이미지.{0,4}3d|modly|trellis|hunyuan", low) else [])
         parts.append('<aside class="callout"><b>🧩 직접 해 보려면</b><p>3D 작업에 AI를 붙이는 방법을 분야별·난이도별로 모아 두었어요.</p><p>'
                      + " · ".join(f'<a href="{root}{u}">{e(t)}</a>' for t, u in how + [("AI로 3D 작업 환경 만들기 전체", "ai-setup/")]) + "</p></aside>")
     bridge = ai_bridge_guides()
@@ -2513,6 +2513,13 @@ def jsonld(data: dict) -> str:
 
 
 
+
+def visible_guides() -> list[dict]:
+    """숨김(hide)이 아닌 기초 가이드만 — 숨긴 가이드로 링크를 걸면 내부 링크 검사가 배포를 막음 (2026-12-13)."""
+    import guides as _gd
+    cur = core.curation_state()
+    return [g for g in _gd.load_all() if cur.get("learn:" + g["id"]) != "hide"]
+
 def build_pipeline_map() -> int:
     """3D 자동화 공정 지도 — 단계별 선택지(상용·오픈소스·연구) + 관련 한국어 가이드 + 정찰로 모인 저장소 (2026-12-13)."""
     data = core._load_json(core.ROOT / "content" / "pipeline_map.json", {})
@@ -2524,7 +2531,7 @@ def build_pipeline_map() -> int:
     import linkcheck
     root = "../../"
     by_doc: dict[str, list] = {}
-    for g in _gd.load_all():
+    for g in visible_guides():
         if str(g.get("doc", "")).startswith("http"):
             by_doc.setdefault(g["doc"].rstrip("/"), []).append(g)
     found = [x for x in linkcheck.keep(aisetup.load()) if x["area"].startswith("3D 자동화")]
@@ -2576,7 +2583,7 @@ def build_ai3d_license() -> int:
         return 0
     import guides as _gd
     howto = {}
-    for g in _gd.load_all():
+    for g in visible_guides():
         if str(g.get("doc", "")).startswith("http") and g.get("tool") == "AI 3D":
             howto.setdefault(g["doc"].rstrip("/"), g)
     mark = {"yes": ("가능", "ok"), "limited": ("조건부", "mid"), "no": ("불가", "no"), "check": ("확인 필요", "mid")}
@@ -2630,7 +2637,7 @@ def build_aisetup() -> int:
     items = linkcheck.keep(aisetup.load())
     if not items:
         return 0
-    howto = {g["doc"].rstrip("/").lower(): g for g in _gd.load_all() if str(g.get("doc", "")).startswith("http")}
+    howto = {g["doc"].rstrip("/").lower(): g for g in visible_guides() if str(g.get("doc", "")).startswith("http")}
     for x in items:
         x["_g"] = howto.get(x["url"].rstrip("/").lower())
     items.sort(key=lambda x: (not x["_g"], -int(x.get("stars") or 0)))  # 한국어 사용법 있는 것 먼저, 그다음 인기순
