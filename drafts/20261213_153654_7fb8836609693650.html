@@ -1,0 +1,21 @@
+<!-- TITLE: NVIDIA CUDA 13.5 Tile 및 SIMT 라이브러리 연동 | TAGS: CUDA,NVIDIA,Tile,SIMT,GPU,업데이트·출시 | CATEGORY: AI 3D/NVIDIA Omniverse | NOTION:  -->
+<figure style="margin:0 0 16px;text-align:center;"><a href="https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/" target="_blank" rel="noopener nofollow"><img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/cuda-tile-simt-stanford-bunny-featured.gif" alt="NVIDIA CUDA 13.5 Tile 및 SIMT 라이브러리 연동" referrerpolicy="no-referrer" style="max-width:100%;height:auto;"/></a><figcaption style="color:var(--muted,#5E5E66);font-size:0.85em;margin-top:6px;">이미지 출처: <a href="https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/" target="_blank" rel="noopener nofollow">developer.nvidia.com</a> (원저작자에게 저작권이 있습니다)</figcaption></figure>
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — NVIDIA CUDA 13.5는 타일 커널이 지원되는 NVIDIA SIMT 라이브러리 장치 함수를 직접 호출할 수 있는 타일/SIMT 상호운용성 프리뷰를 도입합니다.</p>
+<p style="color:#888;">분류: AI 3D › NVIDIA Omniverse › 업데이트·출시</p>
+<h2>CUDA 13.5 타일 및 SIMT 상호운용성 프리뷰</h2>
+<p>CUDA 13.5는 타일 커널이 지원되는 NVIDIA SIMT 라이브러리의 장치 함수를 직접 호출할 수 있는 기능을 제공합니다. 이 기능을 통해 두 단계의 타일 코드 사이에서 글로벌 메모리를 거치며 중간 결과를 주고받던 방식을 피할 수 있습니다. 컴파일러는 타일 모양, 데이터 형식, 대상 GPU에 맞는 구현을 선택합니다.</p>
+<h2>tilelib 파일을 통한 컴파일러 연동</h2>
+<p>라이브러리와 함께 제공되는 .tilelib 확장자의 tilelib 파일은 타일 코드에 노출할 함수와 매개변수, 결과 형식을 나열합니다. 컴파일러는 커널의 각 호출마다 타일 모양, 데이터 형식, 타겟 GPU를 바탕으로 tilelib을 조회하여 적절한 SIMT 구현을 선택합니다. 각 구현은 실행 스레드 수, 스레드별 데이터 보유 형태, 공유 메모리 요구량, 동기화 방식을 정의합니다.</p>
+<h2>Python과 C++에서의 라이브러리 함수 호출</h2>
+<p>cuTile Python에서는 nvmath.tile.fft 모듈이나 cuda-tile-preview Package의 foreign_call을 통해 라이브러리 함수를 호출합니다. C++ 환경에서는 라이브러리 Tile 헤더를 포함하고 __tile_global__ 커널 내부에서 함수를 호출할 수 있습니다. 이를 통해 개발자는 단일 커널 안에서 타일 코드와 SIMT 라이브러리 호출을 결합할 수 있습니다.</p>
+<h2>3D FFT 및 표면 재구성 성능 개선 사례</h2>
+<p>분산 3D FFT 구현은 변환을 위한 cuFFTDx와 통신을 위한 NVSHMEM 타일 API를 결합하여 최대 64개 GPU 환경에서 cuFFTMp와 동등한 성능을 냅니다. 표면 재구성 예제에서는 cuTile Python Tensor Core 행렬 곱셈, Warp 레이캐스팅 및 공분산 조회, MathDx 삼각 방정식 해법과 숄레스키 분해를 단일 커널로 통합합니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">CUDA 13.5는 타일 커널 내에서 SIMT 라이브러리 함수 호출을 허용하여 글로벌 메모리를 거치는 중간 데이터 교환 단계를 없앱니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. CUDA 13.5의 타일/SIMT 상호운용성은 어떤 장점이 있나요?</b><br/>A. 타일 커널이 지원되는 NVIDIA SIMT 라이브러리 장치 함수를 직접 호출할 수 있게 되어, 글로벌 메모리를 거치는 중간 데이터 교환 단계를 없애고 실행 속도를 높입니다.</p>
+<p><b>Q. cuTile Python에서는 어떻게 라이브러리 함수를 호출하나요?</b><br/>A. nvmath.tile.fft 모듈이나 cuda-tile-preview Package의 foreign_call을 사용하여 라이브러리 함수를 호출할 수 있습니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-13-173dc41b4f6961ff.html">NVIDIA NIM AI 모델 추론 성능 2배 향상 분석</a></li><li><a href="https://3dflowhub.kr/p/2026-12-12-bc3116dc3ac1ff8a.html">NVIDIA Halos SAFE — 자율주행 시뮬레이션 검증 Framework</a></li><li><a href="https://3dflowhub.kr/p/2026-12-12-aef799911ce974c4.html">NVIDIA OptiX Toolkit MockOptix — GPU 없는 단위 테스트</a></li></ul>
+<hr/><p>원문:<a href="https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/" target="_blank" rel="noopener nofollow">Combine Tile Code and SIMT Library Calls in One Kernel with NVIDIA CUDA Tile</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>
