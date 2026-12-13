@@ -4,26 +4,26 @@
   "tool": "Maya",
   "error": "# Error: file: line X: Cannot delete history on referenced geometry",
   "title": "# Error: file: line X: Cannot delete history on referenced geometry 오류 해결 방법",
-  "summary": "Maya에서 레퍼런스로 불러온 지오메트리의 히스토리를 삭제하려 할 때 발생하는 오류입니다. 원본 파일이 잠겨 있거나 레퍼런스 권한 문제로 히스토리 수정이 차단될 때 나타납니다.",
+  "summary": "Maya에서 외부 레퍼런스 파일로 불러온 지오메트리의 히스토리를 직접 지우려 할 때 발생하는 오류입니다. 원본 파일이 잠겨 있거나 읽기 전용 상태일 때 나타나며, 원본 파일을 직접 수정하거나 레퍼런스를 해제하여 해결합니다.",
   "causes": [
-    "외부 파일에서 Reference로 가져온 지오메트리의 Construction History를 직접 지우려고 할 때",
-    "레퍼런스 에셋의 노드가 락(Lock) 상태이거나 상위 어셈블리 설정에 의해 보호되고 있을 때",
-    "히스토리를 포함한 상태로 레퍼런스를 로드하여 수정 권한이 없을 때"
+    "외부 파일에서 Reference로 가져온 지오메트리의 Construction History를 직접 지우려고 할 때 — Script Editor에서 해당 에러 메시지와 함께 작업이 중단되는지 확인합니다.",
+    "레퍼런스 에셋의 노드가 락(Lock) 상태이거나 상위 어셈블리 설정에 의해 보호되고 있을 때 — Outliner에서 노드 이름 옆에 잠금 아이콘이 표시되는지 확인합니다.",
+    "히스토리를 포함한 상태로 레퍼런스를 로드하여 수정 권한이 없을 때 — Reference Editor에서 해당 파일의 상태가 로드(Loaded)로 고정되어 있는지 확인합니다."
   ],
   "steps": [
     "메인 메뉴에서 File → Reference Editor를 엽니다.",
-    "문제가 되는 레퍼런스 파일을 선택하고 Mouse 우클릭 후 해당 에셋을 Unload 합니다.",
-    "원본 파일(.mb, .ma)을 직접 열어 히스토리를 정리한 후 저장합니다.",
-    "다시 Reference Editor에서 해당 파일을 Reload 합니다.",
-    "필요한 경우 Reference Editor에서 Lock Reference 옵션을 해제합니다."
+    "문제가 되는 레퍼런스 파일을 선택하고 Mouse 우클릭 후 Unload를 선택합니다.",
+    "원본 Maya 파일(.mb, .ma)을 직접 엽니다.",
+    "메인 메뉴에서 Edit → Delete by Type → History를 실행하여 히스토리를 삭제하고 저장합니다.",
+    "다시 원래 씬으로 돌아와 Reference Editor에서 해당 파일을 Reload 합니다."
   ],
   "check": [
-    "Reference Editor에서 파일을 로드한 상태로 Edit → Delete by Type → History를 실행했을 때 에러 메시지가 뜨지 않는지 확인합니다.",
-    "Script Editor에 빨간색 오류 출력 없이 히스토리가 정상적으로 삭제되는지 확인합니다."
+    "Reference Editor에서 파일을 다시 로드한 후 히스토리 삭제 시 에러 메시지가 뜨지 않는지 확인합니다.",
+    "Script Editor에 빨간색 오류 출력이 사라졌는지 확인합니다."
   ],
   "prevent": [
-    "레퍼런스 파일을 가져오기 전에 원본 파일에서 미리 불필요한 히스토리를 정리합니다.",
-    "씬 파일 간의 레퍼런스 구조를 설계할 때 수정이 필요한 파트는 Import를 통해 로컬 데이터로 전환합니다."
+    "레퍼런스 파일을 씬에 불러오기 전에 원본 파일에서 미리 불필요한 히스토리를 정리합니다.",
+    "씬 파일에서 직접 수정이 필요한 파트는 File → Reference Editor에서 Import 기능을 사용하여 로컬 데이터로 전환합니다."
   ],
   "keywords": [
     "Maya referenced geometry 히스토리 삭제 오류",
@@ -46,5 +46,21 @@
       "author": "NAMAN DO 3D"
     }
   ],
-  "visuals_at": "2026-12-07T08:58:20+00:00"
+  "visuals_at": "2026-12-07T08:58:20+00:00",
+  "improved_at": "2026-12-13T00:44:08+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Imported 에셋에서 히스토리 삭제가 안 될 때 → Outliner에서 잠긴 노드를 선택한 뒤 Channel Box에서 속성 잠금을 해제합니다.",
+    "네임스페이스 충돌로 레퍼런스 노드가 엉킬 때 → Reference Editor에서 Namespace 옵션을 확인하고 다시 로드합니다."
+  ],
+  "faq": [
+    {
+      "q": "레퍼런스 원본 파일을 건드리지 않고 해결할 수 없나요?",
+      "a": "Maya의 레퍼런스 구조상 외부 파일의 지오메트리 구조를 바꾸는 히스토리 삭제는 원본 파일에서 수행해야 합니다. 혹은 해당 에셋을 완전히 Import하여 로컬 오브젝트로 바꾼 뒤 삭제할 수 있습니다."
+    },
+    {
+      "q": "Delete by Type과 Delete All by Type의 차이가 무엇인가요?",
+      "a": "Delete by Type은 현재 선택한 오브젝트의 히스토리만 지우고, Delete All by Type은 씬 전체의 지정된 히스토리를 한꺼번에 지웁니다. 레퍼런스 지오메트리는 선택 후 개별 삭제를 시도해야 합니다."
+    }
+  ]
 }

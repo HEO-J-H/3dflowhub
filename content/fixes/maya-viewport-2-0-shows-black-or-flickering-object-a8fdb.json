@@ -4,22 +4,23 @@
   "tool": "Maya",
   "error": "Viewport 2.0 shows black or flickering objects",
   "title": "Viewport 2.0 검게·깜빡이게 보일 때",
-  "summary": "Maya의 Viewport 2.0에서 오브젝트가 검게 보이거나 깜빡이는 현상은 그래픽 카드 Driver 호환성이나 렌더링 엔진 설정 문제로 인해 발생합니다.",
+  "summary": "Maya의 Viewport 2.0에서 오브젝트가 검게 보이거나 깜빡이는 문제는 주로 그래픽 Driver 호환성이나 Viewport 렌더링 엔진 설정 충돌 때문에 발생합니다. 렌더링 엔진을 변경하거나 Driver를 최신 상태로 업데이트하여 해결합니다.",
   "causes": [
-    "구버전 또는 불안정한 GPU 그래픽 카드 Driver",
-    "Viewport 2.0의 렌더링 엔진 설정(DirectX 11, OpenGL, Vulkan) 부조화",
-    "씬 내부에 잘못된 머티리얼(Material)이나 Shader 손상",
-    "오래된 설정 파일(prefs)의 손상"
+    "구버전 또는 불안정한 GPU 그래픽 카드 Driver — Viewport 전환 시 화면이 깨지거나 검게 변함",
+    "Viewport 2.0 렌더링 엔진 설정 부조화 — DirectX 11과 OpenGL 간 호환 문제 발생",
+    "손상된 씬 내 머티리얼 또는 Shader — 특정 Shader가 Viewport 드로잉에 실패함",
+    "오래된 Maya 환경 설정(prefs) 파일 손상 — 캐시 충돌로 비정상적 표시 발생"
   ],
   "steps": [
-    "Maya 우측 하단의 Viewport 2.0 렌더링 엔진을 DirectX 11에서 OpenGL(또는 반대)로 변경해 봅니다.",
-    "Windows > Settings/Preferences > Preferences > Display 메뉴에서 Rendering engine을 변경합니다.",
-    "그래픽 카드 Driver를 최신 버전으로 클린 설치합니다.",
-    "메뉴에서 Renderer > Viewport 2.0 설정 아이콘을 열어 Hardware Fog나 Anti-aliasing 옵션을 조정합니다.",
-    "문제가 지속될 경우 Maya 환경 설정 폴더(prefs)를 초기화합니다."
+    "메인 메뉴에서 Windows > Settings/Preferences > Preferences 를 엽니다.",
+    "좌측 카테고리에서 Display 항목을 선택합니다.",
+    "Rendering engine 옵션을 기존 DirectX 11에서 OpenGL(또는 그 반대)로 변경합니다.",
+    "Save 버튼을 누른 후 Viewport 화면이 정상적으로 표시되는지 확인합니다.",
+    "문제가 지속되면 GPU 제조사 공식 사이트에서 그래픽 카드 Driver를 최신 버전으로 업데이트합니다.",
+    "필요시 documents 폴더 내 maya 환경 설정 폴더(prefs)를 백업 후 초기화합니다."
   ],
   "check": [
-    "뷰포트에서 오브젝트의 머티리얼과 텍스처가 검은색 없이 정상적으로 표시되는지 확인합니다.",
+    "Viewport에서 오브젝트의 머티리얼과 텍스처가 검은색 없이 정상적으로 표시되는지 확인합니다.",
     "카메라를 회전하거나 패닝할 때 화면이 깜빡이지 않는지 테스트합니다."
   ],
   "prevent": [
@@ -48,5 +49,21 @@
       "author": "Parveen 3D Artist "
     }
   ],
-  "visuals_at": "2026-11-02T14:27:25+00:00"
+  "visuals_at": "2026-11-02T14:27:25+00:00",
+  "improved_at": "2026-12-13T00:44:10+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "특정 오브젝트만 검게 보일 때 — 하이퍼셰이드에서 해당 머티리얼의 연결 상태를 확인하고 재적용합니다.",
+    "와이어프레임만 보이고 Shading이 안 될 때 — Viewport 메뉴에서 Shading > Smooth Shade All 옵션을 켭니다."
+  ],
+  "faq": [
+    {
+      "q": "DirectX 11과 OpenGL 중 어떤 렌더링 엔진을 선택해야 하나요?",
+      "a": "사용 중인 그래픽 카드와 운영체제에 따라 다릅니다. Windows 환경에서는 기본적으로 DirectX 11이 안정적이나, 그래픽 카드 호환성에 따라 OpenGL로 변경했을 때 문제가 해결되기도 합니다."
+    },
+    {
+      "q": "그래픽 드라이버를 업데이트했는데도 뷰포트 깜빡임이 계속됩니다.",
+      "a": "Maya 환경 설정(prefs) 폴더를 초기화하거나, Viewport 옵션에서 Hardware Fog 및 Multi-sample Anti-aliasing 설정을 낮추어 충돌을 줄여보세요."
+    }
+  ]
 }
