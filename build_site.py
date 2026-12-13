@@ -1770,7 +1770,7 @@ def ai_bridge_guides() -> list:
     global _BRIDGE
     if _BRIDGE is None:
         import guides
-        _BRIDGE = sorted((g for g in guides.load_all() if g.get("group") == guides.AI_BRIDGE), key=lambda g: (g.get("tool") != "Blender", next((i for i, k in enumerate(("import", "cleanup", "decimate", "bake")) if k in g["id"]), 9)))  # 작업 순서: 가져오기→정리→줄이기→굽기
+        _BRIDGE = sorted((g for g in visible_guides() if g.get("group") == guides.AI_BRIDGE), key=lambda g: (g.get("tool") != "Blender", next((i for i, k in enumerate(("import", "cleanup", "decimate", "bake")) if k in g["id"]), 9)))  # 작업 순서: 가져오기→정리→줄이기→굽기
     return _BRIDGE
 
 
@@ -1883,6 +1883,15 @@ def gaussian_splatting_home_module(guides_: list[dict], root: str) -> str:
     )
 
 
+INDEX_GUIDE_TOOLS = ("AI 3D", "3D 자동화 공정")
+
+
+def guide_indexed(g: dict) -> bool:
+    """검색에 내보낼 기초 가이드 (2026-12-13 Search Console: 크롤링된 '기능 하나 설명' 가이드 절반이 색인 거절).
+    다른 곳에 흔한 기능 설명은 사이트에는 두되 noindex — 고유 주제(AI 3D·자동화 공정)와 사람이·원문으로 확인한 것만 색인."""
+    return (g.get("tool") in INDEX_GUIDE_TOOLS or bool(g.get("checked_at") or g.get("reviewed") or g.get("by_operator")))
+
+
 def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
     """기초 가이드: 도구별 기본 기능(모디파이어·메뉴·노드)을 영상 + 단계별 사용법으로."""
     root_dir = OUT / "learn"
@@ -1966,7 +1975,8 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
         head = f'<script type="application/ld+json">{json.dumps(article, ensure_ascii=False)}</script>' +             f'<script type="application/ld+json">{json.dumps(how_to, ensure_ascii=False)}</script>' + (
             f'<script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>' if faq else "") + (
             f'<meta property="og:image" content="https://i.ytimg.com/vi/{e(vids[0]["id"])}/hqdefault.jpg">' if vids
-            else f'<meta property="og:image" content="{BASE_URL}/og/learn.png">')
+            else f'<meta property="og:image" content="{BASE_URL}/og/learn.png">') + (
+            "" if guide_indexed(g) else '<meta name="robots" content="noindex,follow">')
         (folder / "index.html").write_text(
             page(f"{g['title']} | {g['tool']} 기초 - {SITE_TITLE}", body, root, desc=g.get("summary", ""),
                  canonical=f"{BASE_URL}/{learn_url(g)}", extra_head=head), encoding="utf-8")
@@ -2102,7 +2112,7 @@ def indexnow_submit(hours: int = 3, full: bool = False) -> str:
                 return False
         urls = [f"{BASE_URL}/p/{p['id']}.html" for p in load_posts() if post_indexed(p) and recent(p.get("collected_at"))]
         import guides as _g
-        urls += [f"{BASE_URL}/{learn_url(g)}" for g in _g.load_all() if recent(g.get("at"))]
+        urls += [f"{BASE_URL}/{learn_url(g)}" for g in _g.load_all() if guide_indexed(g) and recent(g.get("at"))]
         if not urls:
             return "새 페이지 없음"
         urls += [f"{BASE_URL}/", f"{BASE_URL}/learn/"]
@@ -3361,7 +3371,7 @@ def build() -> dict:
                                   f"</description>{items}</channel></rss>", encoding="utf-8")
     urls = [f"{BASE_URL}/", f"{BASE_URL}/about/", f"{BASE_URL}/weekly/", f"{BASE_URL}/contact/", f"{BASE_URL}/privacy/"] + \
            [f"{BASE_URL}/weekly/{w}/" for w in sorted({w for w in (iso_week(p) for p in posts) if w})] + \
-           [f"{BASE_URL}/learn/"] + [f"{BASE_URL}/{learn_url(g)}" for g in learn_guides] + \
+           [f"{BASE_URL}/learn/"] + [f"{BASE_URL}/{learn_url(g)}" for g in learn_guides if guide_indexed(g)] + \
            [f"{BASE_URL}/guide/"] + [f"{BASE_URL}/{guide_url(r['domain'], r['tool'])}" for r in roundups] + \
            [f"{BASE_URL}/resources/"] + ([f"{BASE_URL}/showcase/"] if showcase_indexable() else []) + \
            ([f"{BASE_URL}/assets/"] if n_assets else []) + \
