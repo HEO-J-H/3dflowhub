@@ -5,19 +5,17 @@
   "group": "모디파이어",
   "name": "TurboSmooth modifier",
   "title": "TurboSmooth — 부드러운 서브디비전",
-  "summary": "TurboSmooth 모디파이어는 로우 폴리곤 모델의 폴리곤을 부드럽게 세분화하여 고품질의 스무딩된 표면을 만드는 필수 도구입니다.",
+  "summary": "3ds Max의 TurboSmooth Modifier로 로우 폴리곤 모델의 폴리곤을 부드럽게 세분화하여 고품질 스무딩 표면을 만드는 기능입니다. 하드 표면 모서리를 부드럽게 처리하거나 곡면 디테일을 살릴 때 씁니다.",
   "when": [
-    "하드 표면 모델링(Hard Surface Modeling)에서 모서리를 부드럽게 처리할 때",
-    "유기적인 캐릭터나 곡면 오브젝트의 폴리곤 Resolution를 높여 디테일을 살릴 때",
+    "하드 표면 모델링에서 모서리를 부드럽게 처리할 때",
+    "유기적인 캐릭터나 곡면 오브젝트의 폴리곤 Resolution를 높일 때",
     "렌더링 시 거친 폴리곤 면을 매끄럽게 보정해야 할 때"
   ],
   "steps": [
-    "Viewport에서 부드럽게 만들 대상 오브젝트를 선택합니다.",
-    "Command Panel의 Modify 탭으로 이동합니다.",
-    "Modifier List 드롭다운을 열고 'TurboSmooth'를 찾아 선택합니다.",
-    "Parameters 롤아웃에서 'Iterations' 값을 조절하여 세분화 단계를 높입니다.",
-    "필요에 따라 'Isoline Display'를 켜서 Viewport 와이어프레임을 깔끔하게 유지합니다.",
-    "Viewport 속도를 유지하려면 'Render Iterations'를 활성화하여 렌더링 단계만 따로 높입니다."
+    "Viewport에서 부드럽게 표현할 대상 오브젝트를 선택합니다.",
+    "Modify 패널 → Modifier List → TurboSmooth를 차례대로 선택합니다.",
+    "Parameters 롤아웃의 Iterations 값을 높여 메쉬를 세분화합니다.",
+    "Viewport 속도를 유지하려면 Render Iterations를 켜서 렌더링 단계만 따로 설정합니다."
   ],
   "params": [
     {
@@ -47,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "기계 부품 모서리 부드럽게 만들기",
+      "title": "기계 부품 모서리 정리",
       "steps": [
-        "박스 오브젝트를 생성하고 Chamfer Modifier로 모서리를 정리합니다.",
+        "박스 오브젝트를 만들고 모서리를 챔퍼 처리합니다.",
         "TurboSmooth Modifier를 적용합니다.",
-        "Iterations 값을 2로 설정하여 부드러운 베벨 느낌을 완성합니다."
+        "Iterations 값을 2로 설정해 부드러운 베벨을 만듭니다."
       ]
     },
     {
-      "title": "로우 폴리곤 캐릭터 스무딩",
+      "title": "캐릭터 메쉬 스무딩",
       "steps": [
         "로우 폴리곤 헤드 모델을 선택합니다.",
-        "TurboSmooth를 적용하고 Isoline Display를 체크합니다.",
-        "Render Iterations만 높여 Viewport 속도를 유지하며 고품질 렌더링을 준비합니다."
+        "TurboSmooth를 적용하고 Isoline Display를 켭니다.",
+        "Render Iterations를 높여 Viewport 속도를 지킵니다."
       ]
     },
     {
-      "title": "건축 외장 곡면 패널 부드럽게 표현",
+      "title": "건축 곡면 패널 표현",
       "steps": [
-        "간단한 박스 형태의 건축 매스를 준비합니다.",
-        "TurboSmooth를 적용하여 곡면 디테일을 살립니다.",
-        "Smooth Result 옵션을 조절해 모서리 각도를 유지합니다."
+        "박스 형태의 건축 매스를 준비합니다.",
+        "TurboSmooth를 적용해 곡면 디테일을 살립니다.",
+        "Smooth Result 옵션으로 모서리 각도를 정리합니다."
       ]
     }
   ],
   "mistakes": [
-    "Iterations 값을 무리하게 4 이상으로 높임 → Viewport가 멈추거나 메모리가 부족할 수 있으니 2~3 이하로 유지하고 Render Iterations를 활용하세요.",
-    "지지 엣지(Support Edge) 없이 TurboSmooth 적용 → 형태가 물렁하게 무너지므로, 엣지 컷(Connect/SwiftLoop)으로 형태선을 잡아주세요.",
-    "Modifier List 열기 전 대상 미선택 → 오브젝트가 선택되었는지 반드시 확인 후 Modifier를 적용하세요."
+    "Iterations 값을 4 이상으로 높임 → Viewport가 멈추거나 메모리가 부족할 수 있으니 2~3 이하로 유지하고 Render Iterations를 활용한다.",
+    "지지 엣지 없이 TurboSmooth 적용 → 형태가 무너지므로 엣지 컷으로 형태선을 잡는다.",
+    "대상 미선택 상태에서 Modifier 적용 → 오브젝트를 먼저 선택했는지 확인한다."
   ],
   "related": [
     "MeshSmooth",
@@ -109,6 +107,9 @@
     "defects": [],
     "fix_hint": "현재 구조를 유지하여 3ds Max의 주요 모디파이어 가이드를 계속 작성해 주세요."
   },
-  "improved_at": "2026-12-01T15:32:01.353048+00:00",
-  "improve_note": "Command Panel의 Modify 탭 경로를 명확히 수정하고, 실전 예시 3개와 실수 사례 3개를 표준 포맷에 맞게 보완함."
+  "improved_at": "2026-12-13T15:27:02.282538+00:00",
+  "improve_note": "메뉴 경로를 Modify 패널 형식으로 다듬고, 불필요한 반복 표현과 검색 가이드를 준수하도록 요약문을 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-13T15:27:02.282538+00:00",
+  "checked_by": "ai-doc"
 }
