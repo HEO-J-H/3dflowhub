@@ -4,23 +4,26 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The wire deformer has no base wire geometry assigned",
   "title": "# Error: file: line X: The wire deformer has no base wire geometry assigned 해결 방",
-  "summary": "Maya에서 Wire 디포머를 생성하거나 실행할 때 제어용 Base 와이어(Base Wire) 지오메트리가 지정되지 않아 계산을 수행할 수 없을 때 나타나는 오류입니다. 와이어로 사용할 커브가 누락되었거나 연결이 끊어졌을 때 발생합니다.",
+  "summary": "Maya에서 Wire 디포머 구동 시 제어용 Base 커브가 지정되지 않아 발생하는 오류입니다. 커브 누락이나 연결 끊김이 원인이며, 올바른 순서로 오브젝트를 다시 선택하고 Wire Tool을 재실행하여 해결합니다.",
   "causes": [
-    "디포머 생성 과정에서 Base가 될 커브(Base Curve 또는 Wire Curve)를 올바르게 선택하지 않고 실행했습니다.",
-    "Wire 도구를 실행한 후 대상 커브가 삭제되었거나 히스토리 연결이 끊어졌습니다."
+    "디포머 생성 과정에서 제어용 Base 커브를 누락하고 실행했습니다. — Outliner에서 와이어 디포머 노드의 입력 연결 상태를 확인합니다.",
+    "Wire 디포머 적용 후 대상 커브가 삭제되었거나 연결이 끊어졌습니다. — Channel Box나 Node Editor에서 wire 노드에 기본 커브가 연결되어 있는지 확인합니다.",
+    "여러 개의 커브를 선택하는 과정에서 선택 순서가 잘못되어 Base Wire로 인식되지 않았습니다. — 선택 대화상자나 Script Editor의 기록을 확인합니다."
   ],
   "steps": [
-    "오류가 발생한 메시와 연결된 와이어 디포머 노드를 Outliner에서 선택합니다.",
-    "변형할 대상 메시와 제어에 사용할 커브를 순서대로 다시 선택합니다.",
-    "메뉴에서 Deformers → Wire Tool 옵션을 엽니다.",
-    "옵션 창에서 Dropoff Distance 등을 설정한 뒤 Create Wire를 실행합니다."
+    "Viewport에서 변형할 메시 오브젝트와 제어용 커브가 올바르게 존재하는지 확인합니다.",
+    "Outliner를 열어 오류를 일으킨 와이어 디포머 노드(예: wire1)를 선택합니다.",
+    "메뉴 바에서 Deformers → (Create) Wire Tool 옶션 상자를 엽니다.",
+    "옵션에서 Dropoff Distance 값을 지정한 뒤, 메시와 커브를 다시 선택하고 Wire 생성 명령을 실행합니다.",
+    "Node Editor에서 Base Wire 입력 슬롯(baseWire[0])에 커브의 shape 노드가 올바르게 연결되어 있는지 확인합니다."
   ],
   "check": [
-    "Viewport에서 커브를 움직였을 때 메시가 정상적으로 변형되는지 확인합니다.",
-    "Script Editor에 더 이상 Error 메시지가 출력되지 않는지 확인합니다."
+    "Viewport에서 제어용 커브를 이동하거나 변형했을 때 메시가 정상적으로 따라 움직이는지 확인합니다.",
+    "Script Editor에 더 이상 Error: The wire deformer has no base wire geometry assigned 메시지가 출력되지 않는지 확인합니다."
   ],
   "prevent": [
-    "Wire 디포머를 생성할 때는 변형할 오브젝트와 제어용 커브를 동시에 올바르게 선택한 상태에서 실행합니다."
+    "Wire 디포머를 생성할 때는 변형할 메시와 제어용 커브를 올바른 순서로 함께 선택한 상태에서 실행합니다.",
+    "작업 중 제어용 커브를 임의로 삭제하거나 히스토리를 임의로 지우지 않도록 주의합니다."
   ],
   "keywords": [
     "Maya wire deformer 오류",
@@ -38,5 +41,21 @@
       "author": "Michael Banks"
     }
   ],
-  "visuals_at": "2026-12-13T01:54:17+00:00"
+  "visuals_at": "2026-12-13T01:54:17+00:00",
+  "improved_at": "2026-12-13T03:45:43+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "오류 메시지는 같지만 커브 대신 다른 지오메트리가 연결된 경우 — Node Editor에서 잘못 연결된 노드를 끊고 올바른 커브의 shape 노드를 다시 연결합니다.",
+    "Wire 디포머 적용 후 메시가 전혀 반응하지 않는 경우 — Dropoff Distance 값이 너무 작게 설정되어 있는지 확인하고 값을 늘립니다."
+  ],
+  "faq": [
+    {
+      "q": "Base 커브가 없다고 나오는데 어떤 커브를 선택해야 하나요?",
+      "a": "메시를 변형하는 데 사용할 NURBS 커브를 제어용으로 지정해야 합니다. 커브가 없다면 새로 생성한 뒤 다시 지정합니다."
+    },
+    {
+      "q": "Wire 디포머 연결 순서가 어떻게 되나요?",
+      "a": "일반적으로 변형할 오브젝트를 먼저 선택하고 제어용 커브를 나중에 선택한 상태에서 Wire Tool을 실행합니다."
+    }
+  ]
 }

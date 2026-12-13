@@ -4,25 +4,27 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The lattice deformer has no bound objects to evaluate",
   "title": "# Error: file: line X: The lattice deformer has no bound objects to evaluate 해결 ",
-  "summary": "Maya에서 Lattice 디포머를 실행하거나 연산할 때 연결된 바인드 오브젝트가 없어 계산을 수행할 수 없을 때 나타나는 오류입니다. 주로 Lattice 노드는 생성되었으나 변형할 지오메트리가 지정되지 않았을 때 발생합니다.",
+  "summary": "Maya에서 Lattice 디포머 실행 시 바인드된 오브젝트가 없어 계산할 수 없을 때 나타나는 오류입니다. 변형할 지오메트리를 선택하지 않은 채 Lattice를 만들었거나 연결이 끊어졌을 때 발생하며, 오브젝트를 다시 선택해 디포머를 바인딩하면 해결됩니다.",
   "causes": [
-    "오브젝트를 선택하지 않은 상태에서 빈 Lattice 디포머를 먼저 생성했습니다.",
-    "Lattice와 바인딩된 지오메트리가 삭제되었거나 히스토리 정리 과정에서 연결이 끊어졌습니다.",
-    "Lattice 세트(LatticeSet)에 변형할 오브젝트나 컴포넌트가 포함되지 않았습니다."
+    "오브젝트를 선택하지 않은 상태에서 빈 Lattice 디포머를 먼저 생성했습니다 — Outliner에서 Lattice 노드 아래에 자식 지오메트리가 없는지 확인합니다.",
+    "Lattice와 바인딩된 지오메트리가 삭제되었거나 히스토리 정리 과정에서 연결이 끊어졌습니다 — Node Editor나 Channel Box에서 입력 연결 상태를 확인합니다.",
+    "LatticeSet에 변형할 오브젝트나 컴포넌트가 포함되지 않았습니다 — Component Editor나 Outliner의 Set 멤버십을 통해 확인합니다."
   ],
   "steps": [
-    "Outliner 창을 엽니다.",
-    "오류를 일으키는 Lattice 노드를 선택합니다.",
-    "변형할 오브젝트를 선택하고, 애니메이션 메뉴셋에서 Deform → Lattice 옵션을 확인하거나 다시 바인딩합니다.",
-    "필요 없는 빈 Lattice 노드는 선택 후 Delete 키로 삭제합니다."
+    "메인 메뉴 상단의 메뉴셋 전환 키(F2)를 눌러 Animation 메뉴셋으로 전환합니다.",
+    "Outliner 창을 엽니다 (Windows → Outliner).",
+    "변형할 폴리곤 오브젝트와 Lattice 노드를 함께 선택하거나, 오브젝트를 먼저 선택한 후 Lattice를 다시 적용합니다.",
+    "메뉴바에서 Deform → (Lattice 옵션 박스)를 열어 기본 설정을 확인한 후 Create를 누릅니다.",
+    "필요 없는 빈 Lattice 노드는 Outliner에서 선택 후 Delete 키로 삭제합니다.",
+    "Viewport에서 Lattice 핸들을 조작하여 오브젝트가 정상적으로 변형되는지 확인합니다."
   ],
   "check": [
-    "Lattice를 이용해 오브젝트를 변형할 때 Script 에디터에 해당 에러가 더 이상 나타나지 않는지 확인합니다.",
-    "Channel Box에서 Lattice 노드와 지오메트리 간의 입력 연결이 정상적으로 맺혀 있는지 확인합니다."
+    "Script Editor에 The lattice deformer has no bound objects to evaluate 에러가 더 이상 나타나지 않는지 확인합니다.",
+    "Channel Box의 INPUTS 항목에서 Lattice 관련 노드가 올바르게 연결되어 있는지 확인합니다."
   ],
   "prevent": [
     "Lattice 디포머를 생성할 때는 반드시 변형할 오브젝트를 먼저 선택한 상태에서 실행합니다.",
-    "히스토리(Delete History)를 정리할 때 디포머 노드 연결이 끊어지지 않도록 주의합니다."
+    "Edit → Delete by Type → History를 실행할 때 디포머 연결이 끊어지지 않도록 주의합니다."
   ],
   "keywords": [
     "Maya Lattice 오류",
@@ -45,5 +47,21 @@
       "author": "Varoqa3D"
     }
   ],
-  "visuals_at": "2026-12-13T01:54:17+00:00"
+  "visuals_at": "2026-12-13T01:54:17+00:00",
+  "improved_at": "2026-12-13T03:45:54+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Lattice 변형이 Viewport에서 반영되지 않을 때 → Base Lattice와 Lattice 노드의 연결 상태 및 히스토리를 확인합니다.",
+    "Lattice 세부 분할 개수를 바꾸고 싶을 때 → Attribute Editor에서 Lattice 노드 탭의 Divisions (S, T, U) 값을 조정합니다."
+  ],
+  "faq": [
+    {
+      "q": "오브젝트를 선택하고 Lattice를 만들었는데도 이 에러가 계속 나옵니다.",
+      "a": "히스토리 정리 과정에서 바인딩이 끊어졌을 수 있습니다. 오브젝트를 선택하고 Deform → (Lattice 옵션)을 재적용하거나, 새 Lattice를 다시 생성하세요."
+    },
+    {
+      "q": "빈 Lattice 노드를 실수로 만들었습니다. 어떻게 지우나요?",
+      "a": "Outliner 창에서 해당 Lattice 노드를 선택한 후 Delete 키를 누르면 삭제됩니다. 불필요한 노드가 남으면 에러나 충돌의 원인이 됩니다."
+    }
+  ]
 }
