@@ -4,24 +4,25 @@
   "tool": "Blender",
   "error": "Python: Traceback ... KeyError: 'bpy_prop_collection[key]: key \"...\" not found'",
   "title": "Python: Traceback ... KeyError: 'bpy_prop_collection[key]' 오류 해결",
-  "summary": "Blender Python Script 실행 중 존재하지 않는 키 값을 딕셔너리 형태로 조회하려고 할 때 발생하는 KeyError입니다. 주로 씬에 없는 오브젝트 이름이나 데이터 블록을 직접 호출할 때 발생합니다.",
+  "summary": "Blender Python Script 실행 중 존재하지 않는 데이터를 대괄호로 조회할 때 발생하는 KeyError를 해결하는 방법입니다. 씬에 없는 이름이나 데이터 블록을 직접 호출할 때 발생하며, .get() 메서드와 예외 처리를 사용하여 해결합니다.",
   "causes": [
-    "bpy.data.objects['이름'] 등에서 오타나 삭제된 오브젝트 이름을 직접 지정한 경우",
-    "다른 파일에서 에셋을 가져오거나 이름을 변경한 후 Script의 하드코딩된 이름이 업데이트되지 않은 경우",
-    "존재 여부를 확인하지 않고 컬렉션에서 키를 바로 조회한 경우"
+    "bpy.data.objects['이름'] 등에서 오타나 삭제된 오브젝트 이름을 직접 지정한 경우 — Outliner 창과 Script의 이름을 대조해 봅니다.",
+    "다른 파일에서 에셋을 가져오거나 이름을 변경한 후 Script의 하드코딩된 이름이 업데이트되지 않은 경우 — 변경된 이름을 코드에 반영하거나 동적 참조로 수정합니다.",
+    "존재 여부를 확인하지 않고 컬렉션에서 키를 바로 조회한 경우 — 콘솔창의 Traceback 에러 라인에서 문제가 된 키 값을 확인합니다."
   ],
   "steps": [
-    "에러 메시지 Traceback에서 문제가 발생한 코드 라인과 찾지 못한 키('...') 이름을 확인합니다.",
-    "Blender Outliner 창에서 해당 이름의 오브젝트나 데이터 블록이 실제로 존재하는지 확인합니다.",
-    "직접 조회가 아닌 안전한 접근 방식을 사용합니다. 예: obj = bpy.data.objects.get('대상_이름')",
-    "obj가 None인지 확인하는 조건문(if obj is not None:)을 추가하여 에러를 방지합니다."
+    "Scripting 워크스페이스로 이동하여 에러 메시지 Traceback에서 문제가 발생한 코드 라인과 찾지 못한 키 이름을 확인합니다.",
+    "Blender 상단의 Outliner 창에서 해당 이름의 오브젝트나 데이터 블록이 실제로 존재하는지 검색하여 확인합니다.",
+    "Script에서 직접 조회가 아닌 안전한 접근 방식인 .get() 메서드를 사용합니다. 예: obj = bpy.data.objects.get('대상_이름')",
+    "가져온 변수 obj가 None인지 확인하는 조건문(if obj is not None:)을 추가하여 에러를 방지합니다.",
+    "Text Editor 창의 상단 실행 버튼(Run Script)을 눌러 코드를 다시 실행합니다."
   ],
   "check": [
-    "Script를 다시 실행했을 때 KeyError가 발생하지 않고 코드가 정상적으로 완료되는지 확인합니다.",
-    "존재하지 않는 이름일 때 예외 처리가 올바르게 동작하는지 콘솔창을 통해 확인합니다."
+    "Script를 다시 실행했을 때 콘솔창에 KeyError가 발생하지 않고 코드가 정상적으로 완료되는지 확인합니다.",
+    "존재하지 않는 이름일 때 예외 처리가 올바르게 동작하여 Script가 중단되지 않는지 확인합니다."
   ],
   "prevent": [
-    "하드코딩된 문자열 대신 변수나 선택된 오브젝트(bpy.context.active_object)를 활용하여 Script를 작성합니다.",
+    "하드코딩된 문자열 대신 변수나 현재 선택된 오브젝트(bpy.context.active_object)를 활용하여 Script를 작성합니다.",
     "컬렉션 접근 시 대괄호([]) 대신 .get() 메서드를 사용하여 예외 상황에 대비합니다."
   ],
   "keywords": [
@@ -46,5 +47,21 @@
       "author": "Babin Meitei"
     }
   ],
-  "visuals_at": "2026-11-09T08:16:09+00:00"
+  "visuals_at": "2026-11-09T08:16:09+00:00",
+  "improved_at": "2026-12-13T19:17:38+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "AttributeError: 'NoneType' object has no attribute '...': 존재하지 않는 오브젝트를 .get()으로 가져온 뒤 None 체크 없이 속성에 접근할 때 발생합니다. if 조건문으로 None 여부를 먼저 확인하세요.",
+    "IndexError: list index out of range: 컬렉션이 비어 있거나 존재하지 않는 인덱스 번호로 접근할 때 발생합니다. len() 함수로 리스트 길이를 확인한 뒤 접근하세요."
+  ],
+  "faq": [
+    {
+      "q": "KeyError가 왜 자꾸 발생하나요?",
+      "a": "Blender Python에서 존재하지 않는 오브젝트 이름이나 데이터 블록을 대괄호([])로 강제 조회하려고 할 때 발생합니다. 이름에 오타가 있거나 해당 오브젝트가 삭제된 경우에 주로 나타납니다."
+    },
+    {
+      "q": "에러를 방지하려면 코드를 어떻게 수정해야 하나요?",
+      "a": "대괄호 대신 .get() 메서드를 사용하면 오브젝트가 없을 때 에러 대신 None을 반환하므로 Script가 멈추는 것을 방지할 수 있습니다."
+    }
+  ]
 }
