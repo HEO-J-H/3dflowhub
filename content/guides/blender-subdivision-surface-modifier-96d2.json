@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Subdivision Surface modifier",
   "title": "Subdivision Surface — 부드러운 서브디비전",
-  "summary": "Subdivision Surface modifier(Subdiv)는 저정점 메시의 면을 분할하고 부드럽게 만들어 적은 데이터로 복잡하고 유기적인 곡선을 생성합니다.",
+  "summary": "Subdivision Surface Modifier는 저정점 메시의 면을 분할하고 부드럽게 만들어 적은 데이터로 복잡한 곡선을 생성할 때 사용합니다.",
   "when": [
-    "캐릭터나 유기적인 형태의 부드러운 곡선을 모델링할 때",
-    "적은 폴리곤(Low-vertex)을 유지하며 디테일을 높이고 싶을 때",
-    "Displacement 맵과 함께 사용하여 미세한 표면 굴곡을 표현할 때"
+    "적은 Vertex로 복잡하고 부드러운 유기적 곡선을 만들 때",
+    "캐릭터나 곡면 오브젝트의 Viewport 반응 속도를 유지하며 고품질 렌더링을 원할 때",
+    "디스플레이스먼트 맵과 함께 사용하여 세밀한 표면 디테일을 표현할 때"
   ],
   "steps": [
     "오브젝트를 선택합니다.",
-    "Hotkey Ctrl + 1, 2, 3 등을 눌러 Subdivision Surface Modifier를 즉시 추가하거나, Modifier 속성(Modifier Properties) 탭에서 직접 추가합니다.",
+    "Modifier Properties 탭에서 Add Modifier → Generate → Subdivision Surface를 선택합니다.",
     "Levels Viewport와 Levels Render 값을 조절하여 세분화 수준을 설정합니다.",
-    "메시의 각진 부분을 조절하려면 루프 컷(Ctrl + R)을 추가하거나 엣지 크리스(Shift + E)를 사용합니다."
+    "Edit Mode로 전환하여 Loop Cut(Ctrl + R)이나 Edge Crease(Shift + E)로 형태의 각진 정도를 조절합니다."
   ],
   "params": [
     {
@@ -47,29 +47,29 @@
     {
       "title": "로우폴리곤 캐릭터 얼굴 부드럽게 만들기",
       "steps": [
-        "캐릭터 메시 선택 후 Ctrl + 2를 눌러 Subdiv 적용",
-        "루프 컷(Ctrl + R)을 추가하여 눈과 입 주변의 각짐 조절"
+        "캐릭터 메시를 선택하고 Subdivision Surface Modifier를 추가합니다.",
+        "눈과 입 주변에 Loop Cut(Ctrl + R)을 추가하여 형태의 단단함을 조절합니다."
       ]
     },
     {
       "title": "기계 부품의 날카로운 모서리 표현",
       "steps": [
-        "Ctrl + 2로 Subdiv 추가",
-        "모서리 에지 선택 후 Shift + E로 Crease 값을 높여 각진 형태 유지"
+        "오브젝트에 Subdivision Surface를 추가하여 곡면을 만듭니다.",
+        "날카롭게 유지할 에지를 선택하고 Shift + E를 눌러 Crease 값을 높입니다."
       ]
     },
     {
-      "title": "하드서페이스 표면 디테일 추가",
+      "title": "디스플레이스먼트 맵 활용",
       "steps": [
-        "평평한 판 형태의 오브젝트에 Subdiv 적용",
-        "베벨(Ctrl + B)을 이용해 모서리 주변에 지오메트리를 확보하여 부드러운 하이라이트 생성"
+        "Simple 모드를 선택하여 표면 분할 Resolution를 높입니다.",
+        "Displacement 맵을 적용해 미세한 표면 굴곡을 표현합니다."
       ]
     }
   ],
   "mistakes": [
-    "Viewport 레벨을 Render 레벨보다 너무 높게 설정하는 경우 → 시스템 과부하를 방지하기 위해 Viewport 레벨은 낮게, Render 레벨은 같거나 높게 설정하세요.",
-    "모든 모서리가 지나치게 둥글게 변하는 경우 → Loop Cut(Ctrl + R)으로 지오메트리를 추가하거나 Edge Crease(Shift + E)를 사용해 형태를 단단하게 잡아주세요.",
-    "Modifier 적용 순서를 무시하는 경우 → 미러(Mirror)나 솔리디파이(Solidify) Modifier와 함께 사용할 때는 Subdiv Modifier를 올바른 순서(보통 하단)에 배치해야 왜곡을 방지할 수 있습니다."
+    "Viewport 레벨을 Render 레벨보다 높게 설정하는 경우 → Viewport 성능 저하를 막기 위해 Viewport 레벨은 낮게, Render 레벨은 같거나 높게 설정하세요.",
+    "모서리가 지나치게 둥글게 변하는 경우 → Loop Cut(Ctrl + R)을 추가하거나 Edge Crease(Shift + E)를 사용해 형태를 단단하게 잡으세요.",
+    "메모리가 부족한데 Subdivision 레벨을 너무 높게 올리는 경우 → 시스템 과부하나 충돌을 방지하기 위해 레벨 값을 낮추세요."
   ],
   "related": [
     "Multiresolution",
@@ -113,6 +113,9 @@
     }
   ],
   "menu_path": [],
-  "improved_at": "2026-12-01T15:31:58.872660+00:00",
-  "improve_note": "단계(Steps)에서 잘못된 메뉴 이동 설명 대신 올바른 모디파이어 추가 방법으로 수정하고, 예시(Examples) 3개와 실수(Mistakes) 3개를 기준에 맞게 보완함."
+  "improved_at": "2026-12-13T14:25:39.796673+00:00",
+  "improve_note": "공식 문서의 내용을 바탕으로 부정확한 단축키 안내를 정비하고, 단계와 실수를 실제 작업 기준에 맞게 보완함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-13T14:25:39.796673+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,3 +5,10 @@ def test_only_unique_or_checked_guides_indexed():
     assert b.guide_indexed({"id": "x", "tool": "AI 3D"})
     assert b.guide_indexed({"id": "x", "tool": "Maya", "checked_at": "2026-12-13"})
     assert not b.guide_indexed({"id": "x", "tool": "Maya"})
+
+
+def test_doc_url_reads_plain_string():
+    import guides
+    assert guides._doc_url({"doc": "https://docs.blender.org/x"}) == "https://docs.blender.org/x"
+    assert guides._doc_url({"doc": {"url": "https://a.b"}}) == "https://a.b"
+    assert guides._doc_url({"doc": ""}) is None

@@ -566,6 +566,12 @@ def backfill_visuals(force: bool = False) -> int:
 
 
 
+def _doc_url(g: dict) -> str | None:
+    d = g.get("doc")  # 가이드의 doc 은 주소 문자열 — 전엔 dict 로만 읽어 보강이 원문을 한 번도 못 봤음 (2026-12-13)
+    u = d.get("url") if isinstance(d, dict) else d
+    return u if isinstance(u, str) and u.startswith("http") else None
+
+
 def improve_order() -> list[dict]:
     """보강 순서: 실제로 본 가이드(조회수) → 검색 노출된 가이드 → 오래된 것. 이미 보강한 것은 30일 뒤 다시."""
     perf = core._load_json(core.ROOT / "memory" / "performance.json", {})
@@ -573,11 +579,13 @@ def improve_order() -> list[dict]:
     sc = core._load_json(core.ROOT / "memory" / "search_console.json", {})
     seen = {str(r.get("key", "")) for r in sc.get("pages") or []}
     cut = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
-    gs = [g for g in load_all() if (g.get("improved_at") or "") < cut]
+    cur = core.curation_state()
+    gs = [g for g in load_all() if ((g.get("improved_at") or "") < cut or (not g.get("doc_verdict") and _doc_url(g)))
+          and cur.get("learn:" + g["id"]) != "hide"]  # 원문 없이 보강만 됐던 것도 한 번은 대조
 
-    def score(g):
+    def score(g):  # 2026-12-13: 원문 대조 안 된 것(공식 문서 주소 있는 것) 먼저 — 확인되면 검색 색인 대상이 됨
         v = int((views.get(g["id"]) or {}).get("views", 0)) if isinstance(views.get(g["id"]), dict) else 0
-        return (-v, not any(g["id"] in u for u in seen), g.get("at", ""))
+        return (bool(g.get("checked_at")), not _doc_url(g), -v, not any(g["id"] in u for u in seen), g.get("at", ""))
     return sorted(gs, key=score)
 
 
@@ -588,7 +596,7 @@ def improve(max_n: int = 4) -> list[str]:
         return []
     done = []
     for g in improve_order()[:max_n]:
-        doc = _doc_text(g.get("doc", {}).get("url") if isinstance(g.get("doc"), dict) else None)
+        doc = _doc_text(_doc_url(g))
         prompt = (
             f"Improve this Korean 3D tool guide for {g['tool']} — {g['name']}. Keep facts conservative; "
             + (f"official documentation (ground truth):\n{doc[:5000]}\n" if doc else "only well-established facts.\n")
@@ -600,7 +608,9 @@ def improve(max_n: int = 4) -> list[str]:
               ' "mistakes": 3-4 strings "common mistake → how to fix",\n'
               ' "when": 3 strings,\n'
               ' "summary": 90-150 Korean chars for search results — what it does + when to use it, tool and feature names included,\n'
-              ' "checked": short Korean note of what you corrected (or "확인함 — 수정 없음")')
+              ' "checked": short Korean note of what you corrected (or "확인함 — 수정 없음"),\n'
+              ' "verdict": "ok" if the official documentation above confirms this feature, its menu path and steps (after your fixes), '
+              '"not_found" if the documentation does not mention this feature or contradicts it, "no_doc" if no documentation was given')
         try:
             out = core._parse_json(core.llm(prompt, system="You are a meticulous senior 3D instructor and editor."
                                             + core.playbook("seo_writing", "humanize_ko", limit=7000),
@@ -632,6 +642,13 @@ def improve(max_n: int = 4) -> list[str]:
             new["when"] = wh[:4]
         new["improved_at"] = datetime.now(timezone.utc).isoformat()
         new["improve_note"] = str(out.get("checked", ""))[:200]
+        verdict = str(out.get("verdict", "")).strip() if doc else "no_doc"
+        new["doc_verdict"] = verdict
+        if verdict == "ok":  # 공식 문서로 확인됨 → 검색 색인 대상 (build_site.guide_indexed)
+            new["checked_at"], new["checked_by"] = new["improved_at"], "ai-doc"
+            new.pop("check_flag", None)
+        elif verdict == "not_found":  # 자동 숨김은 안 함(문서 한 쪽만 봄) — 사람·관리자가 볼 목록
+            new["check_flag"] = "공식 문서에서 확인 안 됨"
         # 품질 기준(옵션 2개+·근거) 미달이던 옛 가이드도 보강은 저장 — 전에는 저장을 안 해서 같은 가이드가 매번 맨 앞에서
         # AI 만 쓰고 끝났음(2026-12-05). 단계가 4개 미만으로 망가진 결과만 버리되, 그때도 표시해서 다음엔 건너뜀
         if len(new.get("steps") or []) >= 4:

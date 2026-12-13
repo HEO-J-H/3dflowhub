@@ -5,18 +5,19 @@
   "group": "모디파이어",
   "name": "Bevel modifier",
   "title": "Bevel — 모서리 둥글게",
-  "summary": "메쉬의 모서리를 부드럽게 깎아내거나 둥글게 만들어 현실감을 더해주는 비파괴적 모디파이어입니다. 철사를 구부리듯 딱딱한 모서리를 자연스럽게 다듬을 때 사용합니다.",
+  "summary": "Blender Bevel Modifier로 메쉬 모서리를 깎아내고 부드럽게 만드는 방법을 안내합니다. 기계 부품 모델링이나 엣지 하이라이트 표현에서 비파괴 방식으로 모서리를 다듬을 때 씁니다.",
   "when": [
     "기계 부품이나 가구 모델링에서 날카로운 엣지를 부드럽게 만들 때",
-    "빛 반사가 예쁘게 맺히도록 하이라이트 라인을 추가할 때",
-    "Edit Mode의 Bevel 연산과 달리 언제든 수정 가능한 비파괴 방식으로 작업하고 싶을 때"
+    "빛 반사가 자연스럽게 맺히도록 모서리에 하이라이트를 추가할 때",
+    "Edit Mode 연산과 달리 언제든 수정 가능한 비파괴 방식으로 작업할 때"
   ],
   "steps": [
-    "오브젝트 모드에서 대상 메쉬를 선택합니다.",
-    "Properties 패널에서 Modifier 탭(파란색 렌치 아이콘)을 클릭합니다.",
-    "Add Modifier를 누르고 Generate 카테고리에서 Bevel을 선택합니다.",
-    "Limit Method를 Angle로 설정하여 일정 각도 이상의 날카로운 엣지를 자동으로 지정합니다.",
-    "Width 값을 조절해 베벨의 두께를 맞추고 Segments를 높여 부드러움을 더합니다."
+    "오브젝트 모드에서 메쉬 오브젝트를 선택합니다.",
+    "Properties 패널에서 Modifier Properties 탭을 엽니다.",
+    "Add Modifier를 클릭하고 Generate 카테고리에서 Bevel을 선택합니다.",
+    "Width 값을 조절해 베벨의 두께를 맞춥니다.",
+    "Segments 값을 높여 곡선의 부드러움을 조절합니다.",
+    "Limit Method를 Angle로 설정해 날카로운 엣지에만 베벨을 적용합니다."
   ],
   "params": [
     {
@@ -49,31 +50,30 @@
       "title": "책상 모서리 부드럽게 다듬기",
       "steps": [
         "책상 메쉬에 Bevel Modifier를 추가합니다.",
-        "Limit Method를 Angle로 설정하고 각도를 조절하여 각진 외곽만 선택되도록 합니다.",
-        "Segments를 2 또는 3으로 높여 렌더링 시 하이라이트가 부드럽게 맺히게 합니다."
+        "Limit Method를 Angle로 지정해 각진 외곽 모서리만 선택합니다.",
+        "Segments를 2 이상으로 높여 하이라이트 라인을 부드럽게 만듭니다."
       ]
     },
     {
       "title": "특정 엣지만 골라서 베벨 적용하기",
       "steps": [
-        "Tab 키를 눌러 Edit Mode로 진입한 뒤, 베벨을 적용할 엣지를 선택합니다.",
-        "우클릭 메뉴에서 Edge Bevel Weight를 선택하고 Mouse를 움직여 값을 1.0으로 설정합니다.",
-        "Object Mode로 돌아와 Modifier의 Limit Method를 Weight로 변경합니다."
+        "Edit Mode에서 베벨을 적용할 엣지를 선택합니다.",
+        "Edge Bevel Weight를 조절해 가중치를 설정합니다.",
+        "Object Mode로 돌아와 Limit Method를 Weight로 변경합니다."
       ]
     },
     {
       "title": "하드서페이스 모델링에 하이라이트 추가하기",
       "steps": [
         "기계 부품 오브젝트에 Bevel Modifier를 추가합니다.",
-        "Width를 아주 작게(예: 0.01m) 설정하고 Segments를 2로 올립니다.",
-        "Auto Smooth 기능을 켜거나 Shading을 Smooth로 설정해 금속 질감의 사실적인 빛 반사를 만듭니다."
+        "Width 값을 작게 입력하고 Segments를 2로 설정합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 스케일이 틀어져 베벨 두께가 한쪽으로 찌그러짐 → Object Mode에서 Ctrl+A를 누르고 Scale을 적용해 스케일을 (1, 1, 1)로 맞춥니다.",
-    "베벨이 의도치 않게 너무 넓거나 좁게 적용됨 → 오브젝트의 Scale이 적용되어 있는지 확인하고 Width 값을 재조절합니다.",
-    "모서리가 울퉁불퉁하고 꺾여 보임 → Segments가 너무 낮거나 노멀(Normals) 방향이 뒤집혀 있는지 확인하고 수정합니다."
+    "베벨 두께가 한쪽으로 찌그러짐 → Object Mode에서 Ctrl+A를 누르고 Scale을 적용해 스케일을 맞춘다.",
+    "베벨이 의도치 않게 넓게 적용됨 → 오브젝트의 Scale 적용 여부를 확인하고 Width 값을 재조절한다.",
+    "모서리가 꺾여 보임 → Segments 값이 너무 낮지 않은지 확인하고 높인다."
   ],
   "related": [
     "Subdivision Surface",
@@ -123,6 +123,9 @@
     "Generate",
     "Bevel"
   ],
-  "improved_at": "2026-12-01T15:31:56.345735+00:00",
-  "improve_note": "Add Modifier 메뉴 경로를 정확히 보완하고, 실제 활용 가능한 3가지 예시 구성 및 스케일 적용 관련 실수를 명확하게 다듬음."
+  "improved_at": "2026-12-13T14:25:17.198074+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 옵션 설정을 검토하고 자연스러운 한국어로 다듬음",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-13T14:25:17.198074+00:00",
+  "checked_by": "ai-doc"
 }
