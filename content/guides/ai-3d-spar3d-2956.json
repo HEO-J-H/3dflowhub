@@ -1,0 +1,94 @@
+{
+  "id": "ai-3d-spar3d-2956",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "AI 메시 생성",
+  "name": "SPAR3D",
+  "title": "SPAR3D(Stable Point Aware 3D) — 이미지에서 3D 만들고 포인트로 고치기",
+  "summary": "SPAR3D는 단 한 장의 2D 이미지에서 포인트 클라우드를 활용해 뒷면 디테일까지 정교한 3D 메시를 빠르게 복원하는 Stability AI의 오픈소스 모델입니다. Stable Fast 3D의 속도를 유지하면서 형태와 재질 예측 품질을 높였습니다.",
+  "when": [
+    "단 한 장의 캐릭터나 제품 사진으로 빠른 3D 에셋을 만들 때",
+    "기존 AI 3D 모델에서 뭉개지던 뒷면 형태를 포인트 클라우드로 보정하고 싶을 때",
+    "로컬 환경에서 Python 스크립트나 ComfyUI를 통해 오픈소스 3D 생성을 연동할 때"
+  ],
+  "steps": [
+    "Terminal을 열고 저장소를 클론한 뒤 Python 환경(Python >= 3.8, PyTorch, CUDA)을 준비합니다.",
+    "setuptools와 wheel을 최신 버전으로 맞춥니다: pip install -U setuptools==69.5.1 및 pip install wheel",
+    "필수 Package를 설치합니다: pip install -r requirements.txt (필요시 requirements-remesh.txt 추가)",
+    "Hugging Face에 로그인하고 접근 권한을 얻은 뒤 토큰을 설정합니다: huggingface-cli login",
+    "수동 추론 Script를 실행해 이미지에서 GLB 파일을 생성합니다: python run.py demo_files/examples/fish.png --output-dir output/",
+    "웹 UI로 테스트하려면 Gradio 앱을 실행합니다: python gradio_app.py"
+  ],
+  "params": [
+    {
+      "name": "SPAR3D_LOW_VRAM=1",
+      "desc": "VRAM 사용량을 약 10.5GB에서 7GB로 줄이지만 속도가 느려집니다."
+    },
+    {
+      "name": "--texture-resolution",
+      "desc": "출력되는 텍스처의 Resolution를 픽셀 단위로 지정합니다."
+    },
+    {
+      "name": "--remesh_option",
+      "desc": "메시 리메싱 방식을 선택합니다 (None, Triangle, Quad)."
+    },
+    {
+      "name": "SPAR3D_USE_CPU=1",
+      "desc": "GPU 대신 CPU 백엔드를 강제로 사용하여 실행합니다."
+    },
+    {
+      "name": "--output-dir",
+      "desc": "결과물 3D 모델이 저장될 폴더 경로를 지정합니다."
+    },
+    {
+      "name": "--device=cpu",
+      "desc": "명령줄에서 CPU 연산 장치를 직접 지정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "단일 이미지로 3D 물고기 에셋 만들기",
+      "steps": [
+        "Terminal에서 프로젝트 폴더로 이동합니다.",
+        "명령어 입력: python run.py demo_files/examples/fish.png --output-dir output/",
+        "output 폴더에서 생성된 GLB 파일의 3D 형태와 텍스처를 확인합니다."
+      ]
+    },
+    {
+      "title": "ComfyUI 커스텀 노드로 연동하기",
+      "steps": [
+        "ComfyUI/custom_nodes 폴더에서 저장소를 클론합니다: git clone https://github.com/Stability-AI/stable-point-aware-3d",
+        "디펜던시 Package를 설치합니다: pip install -r requirements.txt",
+        "ComfyUI를 재시작하고 SPAR3D 노드와 예제 워크플로우를 불러옵니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "VRAM 부족 오류 발생 → 환경 변수 SPAR3D_LOW_VRAM=1을 설정하거나 --low-vram-mode 플래그를 사용한다.",
+    "Hugging Face 인증 실패 → 허블 로그인 토큰(read 권한)이 정상 발급되었는지 확인하고 huggingface-cli login을 다시 실행한다.",
+    "Windows 환경에서 설치 실패 → Visual Studio 2022와 시스템에 맞는 PyTorch 및 CUDA 버전을 정확히 맞춘다."
+  ],
+  "related": [
+    "Stable Fast 3D",
+    "ComfyUI",
+    "Meshy",
+    "Blender"
+  ],
+  "videos": [
+    {
+      "id": "SY62QkN0kwY",
+      "title": "Open Source AI Showdown: TripoSR vs. Trellis vs. Spar3D – 2D to 3D Printing Face-Off!",
+      "author": "Create With Tech"
+    },
+    {
+      "id": "PBA8I-fltAA",
+      "title": "Install SPAR3D Locally - 3D Reconstruction from Single Image",
+      "author": "Fahd Mirza"
+    }
+  ],
+  "doc": "https://github.com/Stability-AI/stable-point-aware-3d",
+  "grounded": true,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-13T00:14:17.275065+00:00"
+}

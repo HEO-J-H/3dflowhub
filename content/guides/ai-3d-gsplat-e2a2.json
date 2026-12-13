@@ -1,0 +1,83 @@
+{
+  "id": "ai-3d-gsplat-e2a2",
+  "tool": "AI 3D",
+  "domain": "AI 3D",
+  "group": "가우시안 스플래팅",
+  "name": "gsplat",
+  "title": "gsplat — 상업 작업에도 쓸 수 있는 Gaussian Splatting 라이브러리",
+  "summary": "gsplat은 Python 바인딩과 CUDA 가속을 활용해 Gaussian Splatting을 초고속으로 렌더링하는 오픈소스 라이브러리입니다. 실시간 라디언스 필드(Radiance Fields) 처리를 메모리 효율적으로 수행할 때 씁니다.",
+  "when": [
+    "대규모 Gaussian Splatting 씬을 실시간으로 렌더링할 때",
+    "CUDA 기반 커스텀 래스터라이제이션 파이프라인을 구축할 때",
+    "다중 GPU 환경에서 분산 3DGS 학습 및 렌더링을 처리할 때"
+  ],
+  "steps": [
+    "PyTorch 공식 웹사이트에서 지원하는 PyTorch 버전을 먼저 설치합니다.",
+    "Terminal을 열고 명령어 `pip install gsplat`을 실행해 JIT 방식으로 Package를 설치합니다.",
+    "소스 코드를 직접 빌드하려면 `pip install git+https://github.com/nerfstudio-project/gsplat` 명령어를 입력합니다.",
+    "Python Script에서 `import gsplat`을 호출해 래스터라이제이션 함수를 로드합니다.",
+    "카메라 포즈와 3D Gaussian 텐서를 전달하여 렌더링을 실행합니다."
+  ],
+  "params": [
+    {
+      "name": "rasterize_gaussians",
+      "desc": "Gaussian 데이터를 화면에 고속으로 렌더링하는 핵심 함수입니다."
+    },
+    {
+      "name": "spherical_harmonics",
+      "desc": "시점 변화에 따른 색상 및 반사광 변화를 계산합니다."
+    },
+    {
+      "name": "densification",
+      "desc": "학습 과정에서 Gaussian 포인트를 생성하고 분할합니다."
+    },
+    {
+      "name": "MCMC",
+      "desc": "마르코프 체인 몬테카를로 방식을 이용해 Gaussian 위치를 최적화합니다."
+    },
+    {
+      "name": "camera_models",
+      "desc": "핀홀, 어안, LiDAR 등 다양한 센서 및 카메라 모델을 지원합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Python 환경에서 기본 렌더링 수행하기",
+      "steps": [
+        "PyTorch와 gsplat이 설치된 Python 환경을 실행합니다.",
+        "카메라 포즈와 Gaussian 텐서 데이터를 준비합니다.",
+        "rasterize_gaussians 함수를 호출해 이미지 결과물을 출력합니다."
+      ]
+    },
+    {
+      "title": "다중 GPU 분산 렌더링 설정",
+      "steps": [
+        "분산 처리를 지원하는 다중 GPU 하드웨어 환경을 구성합니다.",
+        "config 파일에서 분산 렌더링 옵션을 활성화합니다.",
+        "학습 및 렌더링 Script를 실행하여 처리 속도를 가속합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "PyTorch가 설치되지 않은 상태에서 설치 시도 → PyTorch를 먼저 설치한 후 gsplat을 설치한다.",
+    "CUDA 빌드 오류 발생 → 호환되는 CUDA 버전과 PyTorch 버전을 확인하고 재설치한다.",
+    "메모리 부족(OOM) 오류 → 배치 크기를 줄이거나 씬 데이터를 최적화한다."
+  ],
+  "related": [
+    "PyTorch",
+    "CUDA",
+    "Radiance Fields",
+    "3D Gaussian Splatting"
+  ],
+  "videos": [],
+  "doc": "https://github.com/nerfstudio-project/gsplat",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "PyTorch",
+    "Terminal",
+    "JIT",
+    "Package"
+  ],
+  "at": "2026-12-13T00:14:30.559201+00:00"
+}
