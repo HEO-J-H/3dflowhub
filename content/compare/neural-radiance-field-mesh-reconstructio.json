@@ -1,0 +1,82 @@
+{
+  "id": "neural-radiance-field-mesh-reconstructio",
+  "title": "신경 반사 필드(NeRF) 데이터 기반 고밀도 폴리곤 메시 복원",
+  "task": "Converting raw NeRF capture sets into optimized, textured production meshes with retopology workflows.",
+  "summary": "NeRF 캡처 데이터 세트를 리토폴로지와 텍스처 베이킹을 거쳐 최적화된 프로덕션 3D 메시로 변환하는 작업입니다. 각 DCC 및 엔진은 네이티브 포인트 클라우드 처리 기능과 메시 재구성 알고리즘의 유무에 따라 워크플로우에 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "File → Import → PLY / USD 및 Geometry Nodes / Remesh",
+      "how": "PLY 포인트 클라우드를 불러온 뒤 Geometry Nodes 또는 Remesh 모디파이어로 메시를 생성하고 Quad Remesh 에드온이나 수동 리토폴로지로 면을 정돈합니다.",
+      "strength": "무료 애드온과 강력한 지오메트리 노드를 활용한 유연한 리토폴로지",
+      "limit": "대규모 데이터셋 처리 시 메모리 최적화 설정이 필요함"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "File → Import → Point Cloud Object 및 Retopology Modifier",
+      "how": "포인트 클라우드 오브젝트를 가져와 표면을 생성한 뒤 Retopology Modifier를 적용하여 사각형 중심의 토폴로지를 자동으로 계산합니다.",
+      "strength": "직관적인 수정자 스택 구조와 강력한 리토폴로지 알고리즘 연동",
+      "limit": "고밀도 캡처 데이터에서 수동 폴리싱 작업이 추가로 소요됨"
+    },
+    {
+      "tool": "Maya",
+      "where": "File → Import 및 Modeling Toolkit → Quad Draw",
+      "how": "불러온 스캔 데이터를 라이브 서피스로 설정한 후 Modeling Toolkit의 Quad Draw를 이용해 토폴로지를 직접 재구성합니다.",
+      "strength": "정밀한 형태 유지가 필요한 캐릭터 및 하드서페이스 리토폴로지에 최적화",
+      "limit": "완전 자동화보다는 수동 작업 비중이 높음"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → File / VDB From Points / PolyReduce",
+      "how": "포인트 데이터를 VDB로 변환하여 볼륨 기반 메시를 생성하고 PolyReduce 및 Remesh 노드로 폴리곤 수를 최적화합니다.",
+      "strength": "대규모 데이터셋의 절차적 자동화와 강력한 VDB 연산 처리",
+      "limit": "노드 기반 파이프라인에 대한 숙련도가 필요함"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Import / Datasmith 및 Modeling Mode",
+      "how": "변환된 에셋을 임포트한 뒤 Modeling Mode의 Auto Generate Collision 및 Simplify 툴을 활용해 실시간 렌더링에 적합하도록 최적화합니다.",
+      "strength": "엔진 내에서 즉시 나나이트 에셋으로 전환 및 시각화 확인 가능",
+      "limit": "정교한 리토폴로지 수정 작업은 외부 DCC 병행이 권장됨"
+    }
+  ],
+  "pick": [
+    {
+      "case": "대규모 캡처 데이터를 노드 시스템으로 자동 처리할 때",
+      "tool": "Houdini",
+      "why": "VDB 변환과 PolyReduce 노드를 통해 수백만 개의 포인트와 폴리곤을 일괄적으로 정리할 수 있기 때문입니다."
+    },
+    {
+      "case": "빠른 자동 리토폴로지 후 세부 수정이 필요할 때",
+      "tool": "3ds Max",
+      "why": "Retopology Modifier와 Editable Poly 툴셋의 조합으로 신속하게 결과물을 다듬을 수 있기 때문입니다."
+    },
+    {
+      "case": "정밀한 수동 리토폴로지와 텍스처 투영이 중요할 때",
+      "tool": "Maya",
+      "why": "Quad Draw와 Live Surface 기능을 통해 원본 캡처 형태를 왜곡 없이 정확하게 재현할 수 있기 때문입니다."
+    },
+    {
+      "case": "추가 비용 없이 파이프라인을 구축할 때",
+      "tool": "Blender",
+      "why": "PLY 임포트부터 지오메트리 노드, UV 편집 및 텍스처 베이킹까지 무료로 수행할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "포인트 클라우드나 초기 메시를 내보낼 때는 축 방향(Z-up 또는 Y-up)이 일치하는지 FBX 또는 USD 포맷으로 확인합니다.",
+    "스캔 데이터의 실제 스케일이 밀리미터(mm) 또는 미터(m) 단위로 정확히 유지되도록 익스포트 전 단위를 통일합니다.",
+    "복잡한 서브오브젝트나 노드 히스토리는 지우고 단일 메시와 깔끔한 이름으로 정리하여 전달합니다.",
+    "텍스처 맵(알베도, 노멀)은 원본 캡처 해상도에 맞춰 PNG나 EXR 포맷으로 별도 패키징합니다."
+  ],
+  "apply": [
+    "Houdini로 대량의 숲이나 지형 스캔 데이터를 일괄 최적화한 뒤 언리얼 엔진의 Nanite 에셋으로 등록합니다.",
+    "Blender에서 NeRF 메시를 리토폴로지한 후 Substance 3D Painter로 넘겨 고품질 PBR 텍스처를 재구축합니다.",
+    "Maya에서 캐릭터 형태의 스캔본을 쿼드 드로우로 정리하고 리깅 및 애니메이션 파이프라인으로 연결합니다."
+  ],
+  "pitfalls": [
+    "스캔 데이터의 스케일이 비정상적으로 클 때 → 익스포트 시 단위(Scale Unit)를 1로 설정하고 적용(Apply Scale)을 수행합니다.",
+    "리토폴로지 결과가 원본 표면을 파고들 때 → 오프셋(Offset) 값을 살짝 높이거나 라이브 서피스 간격을 조정합니다.",
+    "노멀 방향이 뒤집혀 렌더링이 깨질 때 → Face Orientation을 확인하고 재계산(Recalculate Normals)을 실행합니다."
+  ],
+  "at": "2026-12-13T03:26:52+00:00"
+}
