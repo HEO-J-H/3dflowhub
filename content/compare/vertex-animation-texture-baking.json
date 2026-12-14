@@ -1,0 +1,84 @@
+{
+  "id": "vertex-animation-texture-baking",
+  "title": "버텍스 애니메이션 텍스처(VAT) 베이킹 및 셋업",
+  "task": "Encoding complex cloth or fluid simulation point caches into vertex animation textures for real-time performance optimization.",
+  "summary": "복잡한 천이나 유체 시뮬레이션의 포인트 캐시를 버텍스 애니메이션 텍스처(VAT)로 인코딩하여 실시간 엔진에서 가볍게 렌더링하는 작업입니다. 툴마다 시뮬레이션 데이터 추출 방식과 텍스처 패킹 구조가 달라서 파이프라인 구성에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Physics 패널 또는 Geometry Nodes → Compositor",
+      "how": "Geometry Nodes 또는 확장 기능을 사용하여 시뮬레이션의 포인트 위치와 회전 정보를 UV 공간에 베이킹하여 VAT 텍스처를 생성합니다.",
+      "strength": "오픈소스 확장 애드온과 노드 기반의 유연한 워크플로우를 제공합니다.",
+      "limit": "대규모 캐시 처리 시 복잡한 노드 셋업이 필요할 수 있습니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Utilities 패널 → MAXScript 또는 MaxToUnreal 계열 스크립트",
+      "how": "MAXScript를 활용해 포인트 캐시(PC2, Alembic) 데이터를 읽어들여 텍스처 좌표로 변환하고 VAT 맵으로 출력합니다.",
+      "strength": "기존 파이프라인과 연동되는 다양한 스크립트 생태계를 활용할 수 있습니다.",
+      "limit": "기본 내장된 VAT 툴셋이 부족해 외부 스크립트에 의존해야 합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Bifrost Graph Editor 또는 Arnold Render → Render to Texture",
+      "how": "Bifrost 시뮬레이션 결과를 노드 그래프 내에서 처리하거나 버텍스 컬러 및 UV 채널을 활용해 텍스처로 베이킹합니다.",
+      "strength": "Bifrost와 연동된 강력한 유체 및 파티클 데이터 추출 능력을 갖추고 있습니다.",
+      "limit": "셋업 과정이 복잡하고 렌더 투 텍스처 설정에 전문 지식이 필요합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Rop Output Driver → Labs Vertex Animation Textures 노드",
+      "how": "SideFX Labs의 전용 VAT 노드를 통해 천, 강체, 유체 시뮬레이션을 텍스처와 정점 데이터로 원클릭 내보내기합니다.",
+      "strength": "업계 표준 수준의 강력하고 안정적인 VAT 자동화 파이프라인을 제공합니다.",
+      "limit": "Houdini Labs 패키지 설치와 데이터 구조에 대한 이해가 필요합니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Material Editor (Custom Vertex Shaders)",
+      "how": "임포트된 VAT 텍스처와 전용 머티리얼 함수를 조합하여 버텍스 애니메이션을 실시간으로 구동합니다.",
+      "strength": "엔진 레벨에서 VAT 머티리얼 템플릿과 최적화된 셰이더를 기본 지원합니다.",
+      "limit": "텍스처 포맷(EXR 등)과 UV 채널 설정이 잘못되면 깨짐 현상이 발생합니다."
+    },
+    {
+      "tool": "Unity",
+      "where": "Project Window → Shader Graph",
+      "how": "VAT 텍스처 데이터를 샘플링하여 셰이더 그래프에서 버텍스 포지션을 오프셋하는 커스텀 셰이더를 구성합니다.",
+      "strength": "URP 및 HDRP 환경에 맞춘 커스텀 셰이더 그래프 확장성이 높습니다.",
+      "limit": "엔진 버전별 셰이더 그래프 노드 차이로 직접 수동 구현이 필요할 수 있습니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "대규모 천 시뮬레이션을 게임 엔진에 최적화하여 배치할 때",
+      "tool": "Houdini",
+      "why": "SideFX Labs VAT 노드가 정점 애니메이션과 유체 데이터를 가장 안정적으로 패키징하기 때문입니다."
+    },
+    {
+      "case": "블렌더 지오메트리 노드 기반으로 가벼운 이펙트를 제작할 때",
+      "tool": "Blender",
+      "why": "외부 스크립트 없이 노드 네트워크 내부에서 포인트 데이터를 직접 제어하고 베이킹할 수 있기 때문입니다."
+    },
+    {
+      "case": "언리얼 엔진에서 대량의 군중 천 애니메이션을 렌더링할 때",
+      "tool": "Unreal Engine",
+      "why": "엔진 내부의 VAT 머티리얼 함수와 연동하여 드로우 콜을 획기적으로 줄일 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "내보내기 시 축 설정은 Z-Up과 Y-Up 방향을 엔진에 맞춰 통일합니다.",
+    "버텍스 애니메이션 텍스처는 압축 없는 포맷(예: EXR 또는 16비트 PNG)을 유지합니다.",
+    "메시의 UV 채널 레이아웃이 베이킹 데이터와 일치하는지 반드시 확인합니다.",
+    "스케일 단위는 미터법으로 통일하여 엔진 간 크기 오차를 방지합니다."
+  ],
+  "apply": [
+    "바람에 휘날리는 대규모 천막이나 깃발 군중 연출에 적용합니다.",
+    "폭발로 흩어지는 파편이나 유체 파도의 반복 루프 애니메이션에 활용합니다.",
+    "스켈레톤 본 애니메이션 대신 버텍스 텍스처를 활용해 모바일 기기 성능을 최적화합니다."
+  ],
+  "pitfalls": [
+    "애니메이션이 깨져 보임 → VAT 텍스처 압축 형식을 비압축 또는 고정밀 포맷으로 변경합니다.",
+    "지오메트리가 찌그러짐 → 원본 메시의 UV 맵이 겹치지 않는지 확인합니다.",
+    "애니메이션 속도가 맞지 않음 → 프레임 레이트와 텍스처의 수평 해상도 설정을 일치시킵니다."
+  ],
+  "at": "2026-12-14T00:58:36+00:00"
+}

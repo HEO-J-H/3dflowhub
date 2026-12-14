@@ -1,0 +1,84 @@
+{
+  "id": "realtime-volumetric-cloud-setup",
+  "title": "실시간 볼륨트릭 구름 및 대기 렌더링 셋업",
+  "task": "Setting up real-time volumetric clouds and sky atmosphere using raymarching materials and directional light scattering.",
+  "summary": "레이마칭 머티리얼과 라이트 산란을 활용해 실시간 볼륨트릭 구름과 대기 환경을 셋업하는 작업입니다. 각 DCC 및 엔진마다 볼륨 데이터를 처리하는 셰이더 아키텍처와 렌더러 알고리즘에 차이가 있어 구현 방식이 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor > Principled Volume 노드",
+      "how": "Cube 오브젝트에 Principled Volume 노드를 Material Output의 Volume에 연결하고 Density와 Anisotropy를 조절합니다.",
+      "strength": "EEVEE Next와 Cycles에서모두 빠른 테스트 가능",
+      "limit": "대규모 대기 산란 시 복잡한 노드 셋업 필요"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Rendering > Environment > Environment Effects > Atmospheric Depth",
+      "how": "Environment 대화상자에서 Atmospheric 불륨 효과를 추가하거나 V-Ray Environment Fog를 적용해 안개와 구름 밀도를 잡습니다.",
+      "strength": "전통적인 아키텍처 및 시네마틱 렌더링에 최적화",
+      "limit": "실시간 뷰포트 인터랙션이 게임 엔진에 비해 제한적"
+    },
+    {
+      "tool": "Maya",
+      "where": "Arnold > Light > Skydome Light 또는 Atmosphere Volume",
+      "how": "AIAtmosphereVolume 노드를 Render Settings의 Environment 슬롯에 연결하여 볼륨 안개와 대기 산란을 생성합니다.",
+      "strength": "아놀드 렌더러와 완벽한 호환성",
+      "limit": "실시간 대기 렌더링보다는 오프라인 렌더링 중심"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View > VDB Volume 노드 및 Mantra / Karma XPU",
+      "how": "Volume VOP과 Smoke Sim을 통해 커스텀 볼륨 데이터(VDB)를 만들고 Karma 셰이더로 레이마칭 렌더링을 수행합니다.",
+      "strength": "절차적 볼륨 생성 및 시뮬레이션 제어에 압도적",
+      "limit": "가벼운 배경 구름 셋업에도 복잡한 노드 그래프 필요"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Place Actors > Volumetric Cloud & Sky Atmosphere",
+      "how": "Volumetric Cloud와 Sky Atmosphere 액터를 레벨에 배치하고 Directional Light의 Atmosphere Light 옵션을 활성화합니다.",
+      "strength": "실시간 레이마칭과 물리 기반 대기 산란의 표준",
+      "limit": "머티리얼 커스텀 레이마칭 시 셰이더 복잡도 관리 필요"
+    },
+    {
+      "tool": "Unity",
+      "where": "GameObject > Light > Directional Light 및 Volume Component",
+      "how": "URP 또는 HDRP 환경에서 Volumetric Fog 및 Cloud 구성 요소를 활성화하고 Global Volume을 셋업합니다.",
+      "strength": "모바일 및 중소규모 프로젝트에서 확장성 높음",
+      "limit": "엔진 버전별 렌더 파이프라인 설정 차이 큼"
+    }
+  ],
+  "pick": [
+    {
+      "case": "오픈월드 게임 제작 및 실시간 야외 배경",
+      "tool": "Unreal Engine",
+      "why": "Volumetric Cloud와 Sky Atmosphere가 기본 제공되어 즉시 사실적인 대기 산란을 구현할 수 있습니다."
+    },
+    {
+      "case": "시네마틱 애니메이션 및 절차적 구름 시뮬레이션",
+      "tool": "Houdini",
+      "why": "VDB 볼륨과 Karma XPU를 이용해 정교하고 거대한 폭풍 구름을 직접 시뮬레이션하고 렌더링할 수 있습니다."
+    },
+    {
+      "case": "빠른 프로토타이핑 및 룩개발",
+      "tool": "Blender",
+      "why": "Principled Volume 노드 하나로 EEVEE Next에서 실시간 볼륨 밀도를 가볍게 확인하며 작업할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "볼륨 데이터를 교환할 때는 OpenVDB 포맷을 사용해 밀도와 속도 그리드를 유지합니다.",
+    "엔진 간 스케일 차이를 방지하기 위해 1 유닛을 1 미터로 통일하여 임포트합니다.",
+    "Z-up(3ds Max, Blender)과 Y-up(Maya, Unreal) 축 변환 시 오리엔테이션 설정을 확인합니다.",
+    "머티리얼 파라미터 이름(Density, Phase Function 등)은 툴 간 이관 시 수동 재조정이 필요합니다."
+  ],
+  "apply": [
+    "언리얼 엔진의 Volumetric Cloud와 Directional Light를 연동해 시간에 따른 일출·일몰 대기 산란 연출",
+    "후디니에서 시뮬레이션한 VDB 구름을 언리얼 엔진의 Heterogeneous Volumes로 가져와 실시간 시네마틱 제작",
+    "블렌더 EEVEE Next에서 제작한 볼륨 머티리얼 노드 구조를 게임 엔진 셰이더 그래프로 이식"
+  ],
+  "pitfalls": [
+    "구름과 안개가 너무 투명하거나 보이지 않아요 -> Density 파라미터와 레이마칭 스텝 수를 높인다.",
+    "뷰포트가 심하게 끊기거나 멈춰요 -> Volumetric Cloud의 Shadow Sample Count나 Ray Marching Step Size를 줄인다.",
+    "빛이 구름을 통과하지 못해요 -> Directional Light의 Atmosphere Light 체크박스가 켜져 있는지 확인한다."
+  ],
+  "at": "2026-12-14T00:58:40+00:00"
+}

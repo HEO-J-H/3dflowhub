@@ -5,18 +5,17 @@
   "group": "노드",
   "name": "PolyExtrude SOP",
   "title": "PolyExtrude — 면 돌출",
-  "summary": "PolyExtrude SOP 노드는 선택한 폴리곤 면이나 엣지를 밀어내어 새로운 입체 구조나 두께를 만듭니다. 철사를 늘이거나 상자의 면을 뽑아내는 작업에 필수적입니다.",
+  "summary": "Houdini PolyExtrude SOP 노드로 폴리곤 면과 엣지를 돌출시켜 두께와 입체 구조를 만드는 방법을 다룹니다. 모델링에서 기둥을 만들거나 면을 안쪽으로 줄일 때 사용합니다.",
   "when": [
-    "상자나 평면에서 기둥이나 벽 같은 돌출 구조를 만들 때",
-    "면을 안쪽으로 밀어 넣거나(Inset) 회전시켜 디테일을 추가할 때",
-    "커브를 따라 파이프나 띠 모양의 형태를 연장할 때"
+    "상자나 평면 모델에서 기둥이나 벽 같은 돌출 구조를 만들 때",
+    "면을 안쪽이나 바깥쪽으로 줄이거나 늘려 디테일을 더할 때",
+    "지정한 커브 경로를 따라 파이프나 띠 형태를 연장할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누르고 Poly Extrude 노드를 검색하여 생성합니다.",
-    "Poly Extrude 노드를 지오메트리 스트림에 연결합니다.",
-    "파라미터 창의 Group 필드에서 돌출할 면이나 엣지 그룹을 지정합니다.",
-    "Distance 파라미터를 조절하여 돌출 거리를 설정합니다.",
-    "필요에 따라 Inset 또는 Divisions 값을 조절하여 디테일을 더합니다."
+    "Network View에서 Tab 키를 누르고 Poly Extrude 노드를 생성합니다.",
+    "돌출할 지오메트리를 Poly Extrude 노드의 첫 번째 입력에 연결합니다.",
+    "파라미터 창의 Group 필드에 돌출할 프리미티브나 엣지 그룹 이름을 입력합니다.",
+    "Distance 파라미터나 Viewport 핸들을 조절하여 돌출 거리를 설정합니다."
   ],
   "params": [
     {
@@ -46,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "건물 외벽 창틀 및 몰딩 제작",
+      "title": "건물 외벽 프레임 및 창문 홈 제작",
       "steps": [
         "건물 모델에서 창문이 될 폴리곤 면들을 선택합니다.",
         "Poly Extrude 노드를 적용하고 Inset 값을 주어 창틀 프레임 두께를 만듭니다.",
-        "Distance 값을 음수(-)로 설정하여 창문 안쪽으로 면을 파냅니다."
+        "Distance 값을 음수로 설정하여 창문 안쪽으로 면을 파냅니다."
       ]
     },
     {
-      "title": "커브를 따라 파이프 형태 연장하기",
+      "title": "외부 커브를 따라 파이프 형태 연장하기",
       "steps": [
-        "파이프가 지나갈 경로를 Curve SOP로 그립니다.",
-        "시작 단면을 Poly Extrude로 돌출시킵니다.",
+        "파이프가 지나갈 경로를 커브로 그립니다.",
+        "시작 단면을 Poly Extrude 노드로 돌출시킵니다.",
         "Spine Shape을 Curve From Second Input으로 설정하고 커브를 두 번째 입력에 연결합니다."
       ]
     },
     {
-      "title": "다단 계단 구조 만들기",
+      "title": "변환을 결합한 다단 돌출 만들기",
       "steps": [
-        "평면 지오메트리에 Poly Extrude 노드를 연결합니다.",
-        "Distance와 Inset 값을 조절하여 첫 번째 단을 만듭니다.",
-        "Divisions와 추가 파라미터를 활용해 계단 형태를 반복 확장합니다."
+        "지오메트리에 Poly Extrude 노드를 연결하고 Distance와 Inset을 조절합니다.",
+        "Transform Extruded Front 옵션을 켭니다.",
+        "이동과 회전 값을 주어 꺾이는 구조를 만듭니다."
       ]
     }
   ],
   "mistakes": [
     "그룹 선택 누락 → Group 필드에 올바른 프리미티브나 엣지 그룹이 지정되었는지 확인합니다.",
     "Distance가 0인 상태에서 변화가 없음 → Distance 값을 올려 돌출 거리를 확보합니다.",
-    "Transform 적용 시 엉뚱한 방향으로 변환됨 → Transform Extruded Front 옵션의 기준 축과 수치를 재확인합니다."
+    "Transform 적용 시 엉뚱한 방향으로 변환됨 → Transform Extruded Front 옵션을 켤 때 Distance와 Twist 값을 0으로 맞춥니다."
   ],
   "related": [
     "Bevel SOP",
@@ -98,6 +97,9 @@
   "at": "2026-10-18T13:27:11.966755+00:00",
   "images": [],
   "menu_path": [],
-  "improved_at": "2026-12-02T07:55:13.255449+00:00",
-  "improve_note": "실제 Houdini UI 및 조작 방식을 반영하여 스텝을 정돈하고, 예시 3개를 명확한 단계로 구성하였으며, 실수 항목의 내용을 자연스럽게 보완함."
+  "improved_at": "2026-12-14T00:58:17.249418+00:00",
+  "improve_note": "공식 문서의 Step 및 Parameter 내용을 반영하여 단계를 보완하고 오류 표현을 수정함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-14T00:58:17.249418+00:00",
+  "checked_by": "ai-doc"
 }
