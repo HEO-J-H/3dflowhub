@@ -1,0 +1,82 @@
+{
+  "id": "virtual-production-lens-distortion",
+  "title": "버추얼 프로덕션 카메라 렌즈 디스토션 캘리브레이션",
+  "task": "Calibrating and applying physical camera lens distortion data to virtual cameras for in-camera VFX and LED stage setups",
+  "summary": "가상 프로덕션과 인카메라 VFX 환경에서 실시간 렌더 정합성을 맞추기 위해 실제 카메라의 렌즈 왜곡과 수차 데이터를 가상 카메라에 적용하는 작업입니다. DCC와 실시간 엔진은 네이티브 렌즈 왜곡 노드와 외부 .lens 또는 .stmap 파일 지원 방식에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Movie Clip Editor → Solve Panel → Lens 혹은 Compositing → Lens Distortion 노드",
+      "how": "Movie Clip Editor에서 그리드 패턴 영상을 분석해 왜곡 계수(K1, K2)를 산출하거나, Compositing 노드에서 수치 값을 직접 입력해 렌즈 왜곡을 적용합니다.",
+      "strength": "무료 툴임에도 자체 캘리브레이션 솔버와 합성 노드를 기본 제공합니다.",
+      "limit": "고급 아나모픽 렌즈의 복잡한 비대칭 왜곡 처리에는 한계가 있습니다.",
+      "version": "최신 버전 기준"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Rendering → Environment → Camera Lens Shader 혹은 물리 카메라(Physical Camera)의 Distortion 패널",
+      "how": "Physical Camera 설정에서 Lens 코너의 Distortion 매개변수를 조정하거나 서드파티 렌더러의 전용 렌즈 셰이더를 할당합니다.",
+      "strength": "V-Ray 및 Arnold 등 주요 프로덕션 렌더러와 긴밀하게 연동됩니다.",
+      "limit": "실시간 엔진 레벨의 다이나믹 렌즈 왜곡 스트리밍에는 추가 플러그인이 필요합니다.",
+      "version": "최신 버전 기준"
+    },
+    {
+      "tool": "Maya",
+      "where": "Camera Shape 노드 → Film Back 및 Distortion 속성 혹은 Arnold 렌즈 노드",
+      "how": "카메라 어트리뷰트에서 렌즈 왜곡 계수를 직접 입력하거나, Arnold 렌즈 셰이더를 연결하여 물리적 왜곡을 렌더링에 반영합니다.",
+      "strength": "VFX 파이프라인 표준에 맞춰 외부 트래킹 데이터와 정밀하게 호환됩니다.",
+      "limit": "네이티브 뷰포트 실시간 피드백이 다소 제한적입니다.",
+      "version": "최신 버전 기준"
+    },
+    {
+      "tool": "Houdini",
+      "where": "LOPs / Solaris → Camera 프리미티브 속성 혹은 COPv2 왜곡 노드",
+      "how": "USD 기반 카메라 프리미티브의 커스텀 어트리뷰트로 렌즈 왜곡 데이터를 주입하거나 컴포지팅 네트워크에서 처리합니다.",
+      "strength": "USD 파이프라인을 통해 카메라 메타데이터와 왜곡 계수를 완벽하게 유지합니다.",
+      "limit": "아티스트 친화적인 인터랙티브 캘리브레이션 UI가 부족합니다.",
+      "version": "최신 버전 기준"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Cinematic → Camera Calibration 컴포넌트 혹은 Lens 파일(.lens) 에셋",
+      "how": "Camera Calibration 플러그인을 활성화하고 렌즈 파일 에셋을 가져와 실시간 카메라 컴포넌트에 적용합니다.",
+      "strength": "LED 월 버추얼 프로덕션과 nDisplay 환경에서 실시간으로 왜곡을 상쇄할 수 있습니다.",
+      "limit": "정밀한 캘리브레이션을 위해 전용 차트와 데이터 취득 절차가 필요합니다.",
+      "version": "최신 버전 기준"
+    }
+  ],
+  "pick": [
+    {
+      "case": "언리얼 엔진 기반 LED 월 버추얼 프로덕션 실시간 촬영",
+      "tool": "Unreal Engine",
+      "why": "Camera Calibration 컴포넌트와 .lens 파일 연동으로 실시간 카메라 트래픽과 왜곡 보정을 동시에 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "블렌더 내에서 트래킹 데이터와 왜곡 값을 빠르게 처리할 때",
+      "tool": "Blender",
+      "why": "Movie Clip Editor의 내장 솔버를 사용해 별도 서드파티 툴 없이 신속하게 렌즈 왜곡을 계산하고 컴포지팅에 적용할 수 있기 때문입니다."
+    },
+    {
+      "case": "후디니 USD 파이프라인에서 카메라 메타데이터를 통합 관리할 때",
+      "tool": "Houdini",
+      "why": "Solaris를 통해 렌즈 왜곡 파라미터를 USD 스테이지에 직접 기록하고 하위 DCC로 손실 없이 전달할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "카메라 축과 스케일: DCC 간 이동 시 센서 백(Sensor Back) 크기와 단위(mm)가 일치하는지 확인합니다.",
+    "파일 포맷: 렌즈 왜곡 데이터는 가능하면 표준 .lens 또는 .stmap 포맷으로 내보내 호환성을 높입니다.",
+    "네이밍 규칙: 카메라 노드와 렌즈 프로파일 이름에 Focal Length와 버전 정보를 명시합니다.",
+    "왜곡 방향: 툴 간 왜곡 적용(Distortion)과 왜곡 보정(Undistortion)의 방향이 반대로 적용되지 않도록 주의합니다."
+  ],
+  "apply": [
+    "실제 촬영 현장에서 획득한 그리드 챠트 영상으로 렌즈 프로파일을 생성해 CG 카메라에 적용합니다.",
+    "인카메라 VFX 핑크스크린 및 LED 월 정합 작업 시 왜곡 오차를 줄여 합성 경계면을 자연스럽게 만듭니다.",
+    "후반 작업 컴포지팅 단계에서 백플레이트와 CG 렌더러의 렌즈 왜곡 수치를 일치시켜 일관성을 유지합니다."
+  ],
+  "pitfalls": [
+    "왜곡 계수 불일치 → 촬영 당시의 실제 조리개 값과 초점 거리가 동일한지 확인합니다.",
+    "센서 사이즈 오차 → Camera Film Back 설정이 다르면 왜곡 패턴이 어긋나므로 반드시 일치시킵니다.",
+    "언리얼 렌즈 파일 오류 → 외부 캘리브레이션 툴에서导出한 .lens 파일의 버전과 엔진 플러그인 버전을 맞춥니다."
+  ],
+  "at": "2026-12-14T03:59:03+00:00"
+}
