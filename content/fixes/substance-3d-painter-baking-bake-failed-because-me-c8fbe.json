@@ -1,0 +1,37 @@
+{
+  "id": "substance-3d-painter-baking-bake-failed-because-me-c8fbe",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Painter: [Baking] Bake failed because mesh has no UV coordinates",
+  "title": "Painter: [Baking] Bake failed because mesh has no UV coordinates 오류 해결 방법",
+  "summary": "Substance 3D Painter에서 텍스처 Baking을 실행할 때 로우 폴리곤 모델에 UV 좌표가 전혀 존재하지 않아 계산이 중단되는 오류입니다. 3D DCC 프로그램에서 UV를 전개한 뒤 모델을 다시 내보내야 합니다.",
+  "causes": [
+    "로우 폴리곤 모델에 UV 언랩(Unwrap) 작업이 아예 수행되지 않음",
+    "FBX 또는 OBJ 파일 Export 시 UV 좌표(Texture Coordinates) 옵션이 누락됨",
+    "잘못된 오브젝트 파일이 Painter에 로드됨"
+  ],
+  "steps": [
+    "3D DCC 프로그램(Blender, Maya, 3ds Max 등)에서 해당 로우 폴리곤 모델을 엽니다.",
+    "모델에 UV가 제대로 펴져 있는지 확인하고, UV가 없다면 새로 언랩(Unwrap)을 수행합니다.",
+    "모델을 FBX 또는 OBJ 형식으로 다시 내보냅니다. 이때 Export 옵션에서 'UVs' 체크박스가 켜져 있는지 확인합니다.",
+    "Substance 3D Painter에서 File → Update Project 파일을 통해 수정된 모델로 교체하거나 새 프로젝트를 엽니다.",
+    "Texture Set Settings에서 Bake Mesh Maps를 다시 실행합니다."
+  ],
+  "check": [
+    "Baking을 다시 실행했을 때 오류 메시지가 사라지고 노멀 맵과 AO 맵이 정상적으로 생성되는지 확인합니다.",
+    "Texture Set List 아래의 UV 채널 뷰에서 UV 셸들이 올바르게 배치되어 있는지 확인합니다."
+  ],
+  "prevent": [
+    "DCC 프로그램에서 모델을 Export 전 항상 UV가 전개되어 있는지 검사하는 습관을 들입니다.",
+    "Export 설정에서 UV 옵션이 기본값으로 포함되어 있는지 확인합니다."
+  ],
+  "keywords": [
+    "Substance Painter UV 오류",
+    "Bake failed because mesh has no UV coordinates",
+    "Substance 3D 페인터 Baking 안됨",
+    "UV 좌표 없음 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-14T08:19:55+00:00"
+}
