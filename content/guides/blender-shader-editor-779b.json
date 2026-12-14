@@ -5,18 +5,18 @@
   "group": "에디터",
   "name": "Shader Editor",
   "title": "셰이더 에디터 — 노드로 재질 만들기",
-  "summary": "Shader Editor는 노드 기반으로 머티리얼을 시각적으로 연결하여 렌더링 결과물을 만드는 공간입니다. Cycles와 EEVEE 엔진에서 사용하는 재질을 정교하게 제어할 때 사용합니다.",
+  "summary": "Shader Editor는 3차원 오브젝트와 월드 배경의 머티리얼을 노드 트리로 편집하고 렌더링 결과물을 제어하는 공간입니다. Cycles와 EEVEE 렌더 엔진에서 정교한 재질을 만들 때 사용합니다.",
   "when": [
     "오브젝트에 고유한 텍스처와 질감을 노드 방식으로 적용할 때",
-    "월드(World) 배경의 HDRI 환경광이나 대기 효과를 설정할 때",
-    "Principled BSDF 등의 노드를 조합해 투명도, 거칠기 등 물리 기반 재질(PBR)을 표현할 때"
+    "월드 배경의 HDRI 환경광이나 대기 효과를 설정할 때",
+    "Principled BSDF 등의 노드를 조합해 PBR 재질을 표현할 때"
   ],
   "steps": [
-    "Blender 상단의 상단 탭에서 Shading 워크스페이스를 선택하거나, 에디터 타입 아이콘을 눌러 Shader Editor로 변경합니다.",
-    "머티리얼이 없는 오브젝트라면 Properties 패널의 Material탭에서 New 버튼을 눌러 기본 머티리얼을 생성합니다.",
-    "Shader Editor 상단 헤더에서 편집할 대상인 Object, World 중 선택하고, Object 모드일 경우 슬롯을 지정합니다.",
-    "Shift + A 키를 눌러 Add 메뉴를 열고, 원하는 Shader 노드(예: Principled BSDF, Image Texture 등)를 검색하여 생성합니다.",
-    "노드의 출력 소켓과 입력 소켓을 Mouse로 드래그하여 연결하고, 최종 결과를 Material Output 노드의 Surface에 연결합니다."
+    "Blender 상단의 Shading 워크스페이스 탭을 선택하거나 에디터 타입 아이콘을 눌러 Shader Editor를 엽니다.",
+    "Shader Editor 상단 헤더의 Shader Type에서 편집할 대상인 Object, World, Line Style 중 하나를 선택합니다.",
+    "Object 모드일 경우 Slot 메뉴에서 활성 머티리얼 슬롯을 지정하거나 머티리얼을 교체합니다.",
+    "키보드에서 Shift + A 키를 눌러 노드 메뉴를 열고 원하는 Shader 노드를 추가합니다.",
+    "노드의 출력 소켓과 입력 소켓을 드래그하여 연결하고, 최종 결과를 출력 노드에 연결합니다."
   ],
   "params": [
     {
@@ -40,31 +40,30 @@
     {
       "title": "기본 유리 머티리얼 만들기",
       "steps": [
-        "오브젝트를 선택하고 Shader Editor에서 Principled BSDF 노드의 Roughness(거칠기)를 낮추고 Transmission(투과) 값을 1로 올립니다.",
-        "Material Output 노드에 최종 결과가 올바르게 연결되었는지 확인하고 Viewport Shading을 Rendered 모드로 전환합니다."
+        "오브젝트를 선택하고 Shader Editor에서 Principled BSDF 노드의 Roughness 값을 낮추고 Transmission 값을 1로 올립니다.",
+        "출력 노드에 최종 결과가 올바르게 연결되었는지 확인하고 Viewport Shading을 렌더링 모드로 전환합니다."
       ]
     },
     {
       "title": "이미지 텍스처 매핑하기",
       "steps": [
-        "Shader Editor에서 Shift + A를 눌러 Image Texture 노드를 추가하고 Open 버튼으로 이미지 파일을 불러옵니다.",
-        "Image Texture의 Color 출력을 Principled BSDF의 Base Color 입력에 연결합니다.",
-        "텍스처 좌표 조절이 필요하다면 Mapping 노드와 Texture Coordinate 노드를 추가해 Vector에 연결합니다."
+        "Shader Editor에서 Shift + A 키를 눌러 Image Texture 노드를 추가하고 이미지 파일을 불러옵니다.",
+        "Image Texture의 Color 출력을 Principled BSDF의 Base Color 입력에 연결합니다."
       ]
     },
     {
       "title": "월드 배경에 HDRI 환경광 설정하기",
       "steps": [
-        "Shader Editor 상단 헤더의 Shader Type을 Object에서 World로 변경합니다.",
-        "Shift + A를 눌러 Environment Texture 노드를 추가하고 보유한 HDRI 이미지 파일을 불러옵니다.",
-        "Environment Texture의 Color를 Background 노드의 Color에 연결하고, Background는 World Output에 연결합니다."
+        "Shader Editor 상단 헤더의 Shader Type을 World로 변경합니다.",
+        "Shift + A 키를 눌러 Environment Texture 노드를 추가하고 HDRI 이미지 파일을 불러옵니다.",
+        "Environment Texture의 Color를 Background 노드의 Color에 연결하고 Background를 World Output에 연결합니다."
       ]
     }
   ],
   "mistakes": [
-    "다른 오브젝트를 클릭했는데 에디터 내용이 바뀌어 버림 → 핀(Pin) 아이콘을 클릭해 현재 머티리얼을 고정하지 않아서 발생합니다. Shader 에디터 헤더의 핀 아이콘을 켜서 고정하세요.",
-    "노드를 연결했는데 화면에 아무 변화가 없음 → Material Output 노드에 최종 노드가 올바르게 연결되지 않았거나 Viewport Shading 모드가 Material 또는 Rendered로 설정되지 않아서 발생합니다.",
-    "텍스처 이미지가 늘어나거나 이상하게 나옴 → UV 맵핑이 올바르게 되어 있지 않거나 Texture Coordinate 노드의 UV 출력을 연결하지 않아서 발생합니다. UV Unwrapping을 다시 수행하세요."
+    "다른 오브젝트를 클릭했는데 에디터 내용이 바뀌어 버림 → 핀 아이콘을 클릭해 현재 머티리얼을 고정하지 않아서 발생합니다. 헤더의 Pinned 아이콘을 켭니다.",
+    "노드를 연결했는데 화면에 아무 변화가 없음 → 출력 노드에 최종 노드가 올바르게 연결되지 않거나 Viewport Shading 모드가 잘못 설정되어서 발생합니다.",
+    "텍스처 이미지가 늘어나거나 이상하게 나옴 → UV 맵핑이 올바르게 되어 있지 않아서 발생합니다. UV 언랩을 다시 수행합니다."
   ],
   "related": [
     "Cycles",
@@ -134,6 +133,9 @@
     "defects": [],
     "fix_hint": "공식 문서의 내용을 충실히 반영하면서 실무적인 팁과 트러블슈팅을 명확하게 구성했습니다."
   },
-  "improved_at": "2026-12-03T07:50:34.515431+00:00",
-  "improve_note": "Blender의 표준적인 셰이더 에디터 사용법에 맞춰 단계를 5단계로 정리하고, 실현 가능성이 높은 예시와 실무적인 실수 해결법으로 수정함."
+  "improved_at": "2026-12-14T22:02:56.263657+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 용어를 다듬고, 불필요한 과장 표현을 정리함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-14T22:02:56.263657+00:00",
+  "checked_by": "ai-doc"
 }
