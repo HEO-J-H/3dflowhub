@@ -94,6 +94,8 @@ NOT_2D = ("2d",)  # 이름에 2D 가 없으면 2D 문서로 안 감 (Fixed Joint
 OTHER_SECTIONS = (("grease_pencil", "grease"), ("/addons/", "add-on"), ("compositing/", "composit"), ("geometry_nodes/", "geometry"),
                   ("armatures/", "bone"), ("video_editing/", "video"), ("movie_clip/", "track"))
 
+EXACT_ONLY = ("Unreal Engine",)
+
 INDEXES = {"Blender": blender, "Unity": unity, "Unreal Engine": unreal, "Houdini": houdini, "V-Ray": vray}
 
 
@@ -120,6 +122,8 @@ def best(tool: str, name: str) -> tuple[float, str, str] | None:
             continue  # 그리스 펜슬·애드온·컴포지터 등 다른 영역의 같은 이름 페이지 제외
         if "2d" in have and "2d" not in want:
             continue
+        if tool in EXACT_ONLY and (have != want or {"settings", "reference"} & set(title.lower().split())):
+            continue  # Unreal 주소는 'lumen-...-on-mobile' 처럼 하위 주제가 많아 이름이 정확히 같은 문서만 (12/14 오연결 10개)
         score = len(want) / len(have)  # 제목에 군더더기가 적을수록 (예: 'Array' > 'Array Modifier Examples')
         if not top or score > top[0]:
             top = (score, title, url)
