@@ -1,0 +1,83 @@
+{
+  "id": "real-time-subsurface-scattering-profile",
+  "title": "실시간 서브서페이스 스캐터링 프로파일 설정",
+  "task": "Setup advanced real-time subsurface scattering profiles for realistic skin and translucent materials in game engines.",
+  "summary": "게임 엔진과 3D 툴에서 실시간 서브서페이스 스캐터링(SSS) 프로파일을 설정하여 디지털 휴먼과 반투명 재질의 빛 투과 효과를 구현하는 작업입니다. 각 툴은 셰이더 아키텍처와 산란 반경 연산 방식이 달라 세팅 경로와 최적화 접근법에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Material → Principled BSDF 노드",
+      "how": "Principled BSDF 셰이더의 Subsurface Weight 값을 올리고 Subsurface Radius와 Subsurface Profile을 설정합니다.",
+      "strength": "EEVEE Next와 Cycles에서 노드 기반으로 직관적인 실시간 SSS 제어가 가능합니다.",
+      "limit": "실시간 엔진으로 내보낼 때 프로파일 호환성을 별도로 확인해야 합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Material Editor → Arnold Standard Surface 또는 V-RayMtl",
+      "how": "재질 슬롯에서 Subsurface Scattering 또는 Translucency 맵을 연결하고 산란 깊이와 반경 값을 조절합니다.",
+      "strength": "물리 기반 렌더러와 연동되어 실사에 가까운 피부 투과 결과를 제공합니다.",
+      "limit": "실시간 뷰포트에서는 최종 렌더링 결과와 차이가 날 수 있습니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade → AiStandardSurface 셰이더",
+      "how": "AiStandardSurface 노드의 Subsurface 항목에서 Weight와 Radius, Scatter Color를 설정합니다.",
+      "strength": "VFX 파이프라인 표준에 맞춘 정밀한 다층 산란 파라미터를 제공합니다.",
+      "limit": "실시간 게임 엔진 파이프라인으로 전환 시 셰이더 재설정이 필요합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Principled Shader VOP",
+      "how": "Principled Shader 노드 내부의 Subsurface 파라미터와 Scatter Distance를 조절하여 두께별 빛 투과를 제어합니다.",
+      "strength": "절차적 두께 맵과 연계하여 대규모 캐릭터 군집의 SSS를 일괄 처리할 수 있습니다.",
+      "limit": "실시간 렌더링보다는 오프라인 시뮬레이션과 렌더링에 최적화되어 있습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Material Editor → Shading Model을 Subsurface Profile로 설정",
+      "how": "메인 머티리얼 노드의 Shading Model을 Subsurface Profile로 바꾸고 Subsurface Color와 Profile 자산을 연결합니다.",
+      "strength": "실시간 성능을 유지하면서도 고품질 디지털 휴먼 피부 렌더링을 구현합니다.",
+      "limit": "프로파일 에셋 설정이 잘못되면 과도한 빛 번짐이나 광량 손실이 발생합니다."
+    },
+    {
+      "tool": "Unity",
+      "where": "Inspector → Universal Render Pipeline (URP) 또는 High Definition Render Pipeline (HDRP) Material",
+      "how": "Lit 머티리얼에서 Diffusion Profile 또는 Translucency 옵션을 활성화하고 산란 거리와 맵을 지정합니다.",
+      "strength": "모바일과 고성능 플랫폼별로 SSS 품질을 유연하게 조절할 수 있습니다.",
+      "limit": "URP와 HDRP 간의 SSS 셰이더 구조 차이로 인해 에셋 호환 시 재조정이 필요합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "실시간 게임 엔진에서 고품질 디지털 휴먼 피부를 구현할 때",
+      "tool": "Unreal Engine",
+      "why": "Subsurface Profile 셰이더 모델과 최적화된 실시간 산란 연산을 제공하기 때문입니다."
+    },
+    {
+      "case": "블렌더에서 빠르고 직관적으로 반투명 재질을 테스트할 때",
+      "tool": "Blender",
+      "why": "Principled BSDF 노드 하나로 Subsurface Weight와 Radius를 즉시 확인할 수 있기 때문입니다."
+    },
+    {
+      "case": "VFX 파이프라인에서 정밀한 물리 기반 피부 렌더링을 처리할 때",
+      "tool": "Maya",
+      "why": "AiStandardSurface의 세밀한 다층 산란 파라미터로 실사 영화 수준의 피부 표현이 가능하기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 USD로 내보낼 때 머티리얼의 SSS 관련 채널(두께 맵, 산란 컬러) 이름이 엔진에서 일치하는지 확인합니다.",
+    "툴 간 단위(Unit) 설정 차이로 인해 Subsurface Radius의 실제 물리적 크기가 달라질 수 있으므로 스케일을 1:1로 맞춥니다.",
+    "노멀 맵과 두께 맵은 감마 공간을 올바르게 유지하여 내보내야 산란 계산 시 왜곡이 없습니다."
+  ],
+  "apply": [
+    "캐릭터 피부의 귀나 콧볼 같은 얇은 부위에 두께 맵을 적용해 자연스러운 붉은 빛 투과를 연출합니다.",
+    "식물 잎사귀나 젤리 같은 반투명 오브젝트에 SSS를 적용하여 빛을 받았을 때의 사실감을 높입니다.",
+    "게임 엔진의 실시간 조명 변화에 따라 SSS 산란 반경이 동적으로 반응하도록 프로파일을 최적화합니다."
+  ],
+  "pitfalls": [
+    "Subsurface Radius 값이 너무 클 때 → 빛이 과도하게 번져 형체가 무너지므로 메시의 실제 크기에 맞춰 값을 낮춥니다.",
+    "두께 맵이 없을 때 → 모든 면이 균일하게 투과되어 플라스틱처럼 보이므로 곡률과 두께 맵을 베이킹하여 연결합니다.",
+    "실시간 엔진에서 SSS가 적용되지 않을 때 → 머티리얼의 셰이딩 모델이 Subsurface Profile로 올바르게 설정되었는지 확인합니다."
+  ],
+  "at": "2026-12-14T16:22:12+00:00"
+}
