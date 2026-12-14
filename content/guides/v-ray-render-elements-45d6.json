@@ -5,18 +5,18 @@
   "group": "렌더링 및 최적화",
   "name": "Render Elements",
   "title": "Render Elements — 합성(Compositing)을 위해 라이팅, 반사, 그림자 등을 패스별로 따",
-  "summary": "V-Ray Render Elements는 렌더 결과를 Diffuse, Specular, Reflection 등 개별 레이어로 분리해 합성에 활용할 수 있게 하는 기능입니다.",
+  "summary": "V-Ray Render Elements는 렌더 결과를 Diffuse, Specular, Reflection 등 개별 레이어로 분리해 합성에 활용할 수 있게 하는 기능입니다. 후반 작업 시 라이팅과 그림자를 독립적으로 제어할 때 씁니다.",
   "when": [
-    "후반 작업(Compositing) 시 라이팅, 반사, 그림자 등을 개별적으로 제어하고 싶을 때",
+    "후반 작업 시 라이팅, 반사, 그림자 등을 개별적으로 제어하고 싶을 때",
     "특정 오브젝트나 재질만 골라서 색감 및 밝기를 정밀하게 보정해야 할 때",
-    "다양한 렌더 요소(Element)를 레이어별로 나눠 효율적인 파이프라인을 구축할 때"
+    "다양한 렌더 요소를 레이어별로 나눠 효율적인 파이프라인을 구축할 때"
   ],
   "steps": [
-    "Render Setup (F10) 창을 엽니다.",
+    "Render Setup 창을 엽니다.",
     "V-Ray 탭으로 이동하여 Render Elements 항목을 펼칩니다.",
-    "Add 버튼을 클릭하여 원하는 Element(예: Diffuse, Reflection 등)를 선택합니다.",
-    "추가된 Element를 선택하고 옵션에서 Enabled가 켜져 있는지 확인한 후 렌더링을 실행합니다.",
-    "V-Ray Frame Buffer(VFB)의 드롭다운 메뉴에서 각 패스별 결과를 확인합니다."
+    "Add 버튼을 클릭하여 원하는 Element를 선택합니다.",
+    "추가된 Element를 선택하고 Enabled 옵션이 켜져 있는지 확인합니다.",
+    "렌더링을 실행한 뒤 VFB 드롭다운 메뉴에서 각 패스별 결과를 확인합니다."
   ],
   "params": [
     {
@@ -41,28 +41,28 @@
       "title": "Diffuse 패스를 활용한 부분 색보정",
       "steps": [
         "Diffuse Element를 추가하고 렌더링을 진행합니다.",
-        "VFB에서 Diffuse 패스를 별도의 이미지(예: EXR)로 저장합니다.",
-        "Photoshop 등의 합성 프로그램에서 해당 패스를 불러와 특정 오브젝트의 색상만 독립적으로 보정합니다."
+        "VFB에서 Diffuse 패스를 EXR 이미지로 저장합니다.",
+        "합성 프로그램에서 해당 패스를 불러와 특정 오브젝트의 색상을 보정합니다."
       ]
     },
     {
       "title": "Reflection 패스를 이용한 반사광 강조",
       "steps": [
         "Reflection Element를 추가하여 렌더링합니다.",
-        "합성 프로그램에서 Reflection 레이어의 블렌드 모드와 투명도를 조절하여 하이라이트와 반사광을 강하게 연출합니다."
+        "합성 프로그램에서 Reflection 레이어의 블렌드 모드와 투명도를 조절합니다."
       ]
     },
     {
       "title": "MultiMatte를 활용한 빠른 Mask 추출",
       "steps": [
         "MultiMatte Element를 추가하고 객체의 Material ID나 Object ID를 설정합니다.",
-        "렌더링 후 생성된 컬러 채널 Mask를 이용하여 원클릭으로 특정 객체만 선택하여 보정합니다."
+        "렌더링 후 생성된 컬러 채널 Mask를 이용하여 특정 객체만 선택하여 보정합니다."
       ]
     }
   ],
   "mistakes": [
-    "Element를 추가했으나 Enabled가 꺼져 있음 → Element 목록에서 해당 항목을 선택하고 Enabled 옵션을 체크한 후 재렌더링합니다.",
-    "별도 파일로 저장되지 않고 VFB에만 나타남 → Output File 경로를 미리 지정하여 EXR 등의 포맷으로 자동 저장되도록 설정합니다.",
+    "Element를 추가했으나 Enabled가 꺼져 있음 → Element 목록에서 해당 항목을 선택하고 Enabled 옵션을 체크한 뒤 재렌더링합니다.",
+    "별도 파일로 저장되지 않고 VFB에만 나타남 → Output File 경로를 지정하여 EXR 포맷으로 자동 저장되도록 설정합니다.",
     "알파 채널이나 Mask가 빗나감 → MultiMatte나 Object ID 설정 값이 올바르게 지정되었는지 확인합니다."
   ],
   "related": [
@@ -91,7 +91,8 @@
     "Render Setup"
   ],
   "at": "2026-11-17T01:48:00.165415+00:00",
-  "improved_at": "2026-12-05T10:00:40.949668+00:00",
-  "improve_note": "단계(steps)를 보다 명확하고 직관적인 4단계로 간소화하고, 실제 실무에서 자주 쓰이는 MultiMatte 예시를 추가하여 3가지 실용적인 예제로 보완함. 흔한 실수(mistakes) 항목도 원인과 해결책 구조로 정돈함.",
-  "doc_old": "https://www.google.com/search?q=V-Ray%20Render%20Elements"
+  "improved_at": "2026-12-14T18:51:42.879481+00:00",
+  "improve_note": "단계와 설명을 자연스러운 한국어로 다듬고 단문 위주로 재구성함",
+  "doc_old": "https://www.google.com/search?q=V-Ray%20Render%20Elements",
+  "doc_verdict": "no_doc"
 }

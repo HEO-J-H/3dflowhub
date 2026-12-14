@@ -5,18 +5,18 @@
   "group": "유틸리티 및 최적화",
   "name": "VRayVolumeGrid",
   "title": "VRayVolumeGrid — 불, 연기, 안개 및 VDB 볼륨 데이터를 렌더링하기 위한 Grid 도구",
-  "summary": "V-Ray의 VRayVolumeGrid는 OpenVDB, Field3D, Phoenix FD 등의 볼륨 캐시 데이터를 V-Ray 렌더러에서 직접 읽어와 연기, 불, 구름 등을 실시간으로 렌더링하는 볼륨 렌더링용 기하학적 오브젝트입니다.",
+  "summary": "V-Ray의 VRayVolumeGrid는 VDB, F3D, Phoenix FD 볼륨 캐시 데이터를 읽어와 연기, 불, 구름 등을 렌더링하는 볼륨 렌더링 도구이다. 시뮬레이션한 볼륨 캐시를 3ds Max나 Maya에서 렌더링할 때 쓴다.",
   "when": [
-    "Houdini나 EmberGen 등에서 시뮬레이션한 VDB 볼륨 캐시를 3ds Max나 Maya에서 렌더링할 때",
+    "Houdini 등에서 시뮬레이션한 VDB 볼륨 캐시를 3ds Max나 Maya에서 렌더링할 때",
     "폭발, 화재, 연기 등 복잡한 유체 효과를 고품질로 표현할 때",
     "구름, 안개, 대기 효과 등의 볼륨감 있는 환경 요소를 씬에 합성할 때"
   ],
   "steps": [
-    "3ds Max의 Create 패널 > Geometry > V-Ray 카테고리로 이동하거나, Maya의 Create > V-Ray 메뉴를 엽니다.",
-    "VRayVolumeGrid를 선택하고 Viewport에 드래그하여 생성합니다.",
-    "Modify 패널(또는 Attribute Editor)의 Input 롤아웃에서 File 경로를 찾아 렌더링할 VDB 또는 캐시 파일을 지정합니다.",
-    "Render Style을 Smoke 또는 Fire 등으로 설정하여 Viewport에서 볼륨의 형태를 확인합니다.",
-    "V-Ray IPR(Interactive Production Rendering)을 실행하여 밀도, 색상, 조명 반응을 실시간으로 조절합니다."
+    "Create 패널에서 Geometry 범주를 V-Ray로 바꾼다.",
+    "VRayVolumeGrid를 선택하여 Viewport에 배치한다.",
+    "Modify 패널의 Input 롤아웃에서 VDB 또는 캐시 파일 경로를 지정한다.",
+    "Render Style을 Smoke나 Fire로 설정하여 Viewport에서 볼륨 형태를 확인한다.",
+    "V-Ray IPR을 실행해 밀도와 조명 반응을 조절한다."
   ],
   "params": [
     {
@@ -48,32 +48,32 @@
     {
       "title": "VDB 연기 시뮬레이션 렌더링",
       "steps": [
-        "VRayVolumeGrid를 생성하고 Houdini에서 내보낸 연기 VDB 파일을 File 경로에 연결합니다.",
-        "Render Style을 Smoke로 설정하고 Smoke Opacity와 Scatter 그라디언트를 조절합니다.",
-        "씬에 V-Ray Light를 배치하여 연기 입체감과 그림자를 생성합니다."
+        "VRayVolumeGrid를 생성하고 연기 VDB 파일을 File 경로에 연결한다.",
+        "Render Style을 Smoke로 맞추고 Smoke Opacity와 Scatter를 조절한다.",
+        "V-Ray Light를 배치해 연기의 입체감과 그림자를 만든다."
       ]
     },
     {
       "title": "폭발 화재 표현",
       "steps": [
-        "VRayVolumeGrid를 생성한 뒤 폭발 시뮬레이션 VDB 캐시를 불러옵니다.",
-        "Render Style을 Fire로 지정하고 Fire Tint 및 강도를 높여 밝고 강렬한 화염을 연출합니다.",
-        "IPR을 켜고 화염의 발광 영역과 감쇠를 실시간으로 확인하며 다듬습니다."
+        "VRayVolumeGrid를 생성한 뒤 폭발 VDB 캐시를 불러온다.",
+        "Render Style을 Fire로 지정하고 Fire Tint와 강도를 높여 화염을 연출한다.",
+        "IPR을 켜고 화염의 발광 영역을 실시간으로 확인하며 다듬는다."
       ]
     },
     {
       "title": "대기 안개 및 구름 볼륨 연출",
       "steps": [
-        "넓은 영역을 덮는 대기 구름 VDB 캐시를 VRayVolumeGrid에 로드합니다.",
-        "Step Size와 Smoke Density를 조절하여 렌더링 부하를 줄이면서 부드러운 안개 느낌을 만듭니다.",
-        "Environment나 Directional Light와의 상호작용을 확인하며 자연스러운 대기 감성을 맞춥니다."
+        "구름 VDB 캐시를 VRayVolumeGrid에 로드한다.",
+        "Step Size와 Smoke Density를 조절해 렌더링 부하를 줄이면서 안개 느낌을 만든다.",
+        "Light와의 상호작용을 확인하며 대기 감성을 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "캐시 파일 경로를 찾지 못함 → 파일 경로 및 폴더명에 한글이나 특수문자가 포함되어 있는지 확인하고 영문 절대 경로로 다시 지정합니다.",
-    "렌더링 시 볼륨이 전혀 보이지 않음 → Step Size 값이 너무 크거나 씬 내에 볼륨을 비추는 V-Ray 조명이 누락되었는지 확인합니다.",
-    "렌더링 시간이 지나치게 오래 걸림 → Step Size 값을 높이거나 볼륨 산란 샘플링 옵션을 낮추어 최적화합니다."
+    "캐시 파일 경로를 찾지 못함 → 파일 경로에 한글이나 특수문자가 없는지 확인하고 영문 절대 경로로 다시 지정한다.",
+    "렌더링 시 볼륨이 보이지 않음 → Step Size 값이 너무 크거나 볼륨을 비추는 조명이 누락되었는지 확인한다.",
+    "렌더링 시간이 지나치게 오래 걸림 → Step Size 값을 높이거나 산란 샘플링 옵션을 낮춘다."
   ],
   "related": [
     "Phoenix FD",
@@ -105,7 +105,8 @@
     "Viewport"
   ],
   "at": "2026-11-23T16:28:04.008817+00:00",
-  "improved_at": "2026-12-03T01:38:56.317334+00:00",
-  "improve_note": "실제 작업 흐름에 맞게 3ds Max/Maya 생성 단계를 명확히 다듬고, 예시 3가지를 구체적인 유즈케이스로 재구성하였으며, 검증된 실수 및 해결법으로 보완함.",
-  "doc_old": "https://www.google.com/search?q=V-Ray%20VRayVolumeGrid"
+  "improved_at": "2026-12-14T18:51:48.688187+00:00",
+  "improve_note": "단계 문장을 간결한 단정형으로 고치고 불필요한 반복 표현과 조사 밀집을 정리함.",
+  "doc_old": "https://www.google.com/search?q=V-Ray%20VRayVolumeGrid",
+  "doc_verdict": "no_doc"
 }
