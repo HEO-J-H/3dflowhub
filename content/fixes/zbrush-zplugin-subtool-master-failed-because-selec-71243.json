@@ -4,17 +4,18 @@
   "tool": "ZBrush",
   "error": "Zplugin: SubTool master failed because selected subtools have different subdivision levels",
   "title": "Zplugin: SubTool master failed because selected subtools have different subdivis",
-  "summary": "ZBrush에서 SubTool Master 기능을 사용할 때, 선택된 서브툴(SubTool)들의 디비전 레벨 상태가 서로 달라서 연산을 진행할 수 없을 때 발생하는 오류입니다.",
+  "summary": "ZBrush에서 SubTool Master 실행 시 선택한 서브툴들의 디비전 레벨이 달라 발생하는 오류입니다. 각 서브툴의 디비전 단계를 확인하고 레벨을 통일하거나 삭제한 뒤 다시 시도합니다.",
   "causes": [
-    "병합이나 분할(Merge/Split)을 진행한 서브툴 간에 디비전 레벨(Subdivision Levels) 개수가 서로 다를 때",
-    "일부 서브툴만 디비전 레벨이 생성되어 있고, 나머지 서브툴은 Base 메쉬 상태로 남아 있을 때",
-    "Zplugin 내 SubTool Master 기능(예: Merge, Mirror 등)을 다중 서브툴에 동시에 적용하려고 할 때"
+    "디비전 레벨 불일치 — SubTool Palette에서 선택한 서브툴 간에 Subdivision Levels 개수나 상태가 다를 때 발생합니다.",
+    "Base 메쉬 혼재 — 일부 서브툴만 SDiv가 생성되어 있고 나머지는 Base 메쉬 상태로 남아 있을 때 발생합니다.",
+    "일괄 처리 제약 — SubTool Master의 Merge나 Mirror 등의 기능을 디비전 구조가 다른 다중 서브툴에 동시에 적용할 때 발생합니다."
   ],
   "steps": [
-    "SubTool Palette에서 문제가 되는 서브툴들을 하나씩 선택합니다.",
-    "Geometry 탭에서 각 서브툴의 디비전 레벨 상태(Lower/Higher, SDiv)를 확인합니다.",
-    "디비전 레벨이 다른 서브툴들의 레벨을 통일하거나, 필요한 경우 SDiv 버튼을 눌러 레벨을 삭제(Delete Lower 또는 Delete Higher)합니다.",
-    "모든 대상 서브툴의 디비전 구조가 동일해진 것을 확인한 뒤 SubTool Master 작업을 다시 실행합니다."
+    "Tool Palette에서 문제가 발생하는 서브툴들을 하나씩 선택합니다.",
+    "Tool 패널에서 Geometry 탭을 클릭하여 하위 메뉴를 엽니다.",
+    "각 서브툴의 SDiv 표시를 확인하고 디비전 레벨 구조가 다른지 점검합니다.",
+    "필요한 경우 Delete Lower 또는 Delete Higher 버튼을 눌러 레벨을 삭제하여 구조를 통일합니다.",
+    "모든 대상 서브툴의 디비전 레벨이 동일해진 것을 확인한 뒤 Zplugin → SubTool Master 기능을 다시 실행합니다."
   ],
   "check": [
     "SubTool Master 연산 실행 시 에러팝업 없이 정상적으로 작업이 완료되는지 확인합니다.",
@@ -46,5 +47,21 @@
       "author": "Iki Tendrio (GraphicApes)"
     }
   ],
-  "visuals_at": "2026-12-03T07:20:16+00:00"
+  "visuals_at": "2026-12-03T07:20:16+00:00",
+  "improved_at": "2026-12-14T20:11:57+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "동일한 디비전 레벨이지만 일부 서브툴에 Mask가 걸려 연산이 멈추는 경우 — Mask를 해제(Clear Mask)한 후 다시 실행합니다.",
+    "서브툴의 폴리그룹 정보가 달라서 SubTool Master 연산 후 경계면이 깨지는 경우 — 폴리그룹을 확인하고 정리한 뒤 실행합니다."
+  ],
+  "faq": [
+    {
+      "q": "모든 서브툴의 디비전 레벨을 일일이 지워야 하나요?",
+      "a": "SubTool Master를 실행하려는 기능의 조건에 따라 필요합니다. 레벨을 유지해야 한다면 SDiv 수준을 완전히 동일하게 맞추어야 합니다."
+    },
+    {
+      "q": "Delete Lower를 누르면 디테일이 사라지나요?",
+      "a": "현재 보고 있는 최고 레벨의 디테일이 사라지는 것은 아니며, 하위 디비전 레벨 데이터만 삭제되어 최하위 폴리곤 구조가 현재 상태로 고정됩니다."
+    }
+  ]
 }
