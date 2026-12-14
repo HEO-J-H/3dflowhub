@@ -1,0 +1,92 @@
+{
+  "id": "3d-ifcopenshell-255d",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "BIM 변환",
+  "name": "IfcOpenShell",
+  "title": "IfcOpenShell로 IFC(BIM)를 3D 메시로 변환하기",
+  "summary": "IfcOpenShell은 건축 표준 포맷인 IFC 파일을 파싱하고 정밀한 지오메트리로 변환하는 오픈소스 Software 라이브러리입니다. C++ 및 Python API와 함께 Blender 애드온인 Bonsai, 변환 도구 IfcConvert 등을 제공하여 건축 및 BIM 데이터를 3D Pipeline 활용할 수 있게 합니다.",
+  "when": [
+    "복잡한 건축 BIM(IFC) 데이터를 Blender나 게임 엔진에서 쓸 수 있는 3D 메시로 변환할 때",
+    "Python Script를 통해 대규모 건축 모델의 데이터를 자동 파싱하고 추출할 때",
+    "Blender 환경에서 오픈소스 BIM 제작 플랫폼인 Bonsai 애드온을 연동해 작업할 때"
+  ],
+  "steps": [
+    "IfcOpenShell 공식 저장소 또는 Python 환경에서 Package를 설치합니다.",
+    "IfcConvert 명령줄 도구를 활용해 IFC 파일을 OBJ, STEP, COLLADA 등 원하는 포맷으로 변환합니다.",
+    "Blender를 실행하고 Bonsai 애드온을 설치하여 Native IFC 저작 및 편집 환경을 구성합니다.",
+    "Python Script에서 ifcopenshell 라이브러리를 임포트하고 open() 함수로 IFC 모델을 로드합니다.",
+    "지오메트리 파싱 함수를 호출해 건축 요소의 메시 데이터를 추출하고 3D 뷰포트나 파이프라인으로 넘깁니다."
+  ],
+  "params": [
+    {
+      "name": "IfcConvert",
+      "desc": "IFC 모델을 다른 3D 파일 포맷으로 변환하는 명령줄(CLI) 애플리케이션입니다."
+    },
+    {
+      "name": "Bonsai",
+      "desc": "Blender에서 Native IFC 작성 및 편집을 지원하는 오픈소스 애드온입니다."
+    },
+    {
+      "name": "ifcopenshell-python",
+      "desc": "Python 환경에서 IFC 모델 구조를 직접 조작하고 파싱하는 라이브러리입니다."
+    },
+    {
+      "name": "ifcpatch",
+      "desc": "사전 패키지된 Script를 실행해 IFC 파일을 일괄 수정하거나 변환하는 유틸리티입니다."
+    },
+    {
+      "name": "ifcclash",
+      "desc": "건축 모델 간의 간섭(Clash)을 감지하고 분석하는 라이브러리 및 CLI 앱입니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "IfcConvert로 IFC를 폴리곤 메시로 일괄 변환",
+      "steps": [
+        "Terminal을 엽니다.",
+        "IfcConvert 명령어에 입력할 IFC 파일 경로와 출력할 메시 포맷을 지정합니다.",
+        "명령어를 실행해 수작업 없이 깨끗한 폴리곤 결과물을 얻습니다."
+      ]
+    },
+    {
+      "title": "Python Script로 IFC 데이터 파싱",
+      "steps": [
+        "Python 환경에서 import ifcopenshell을 실행합니다.",
+        "ifcopenshell.open(\"model.ifc\") 코드로 모델을 불러옵니다.",
+        "get_products() 함수 등을 이용해 특정 건축 자재 정보를 추출합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "지원하지 않는 IFC 스키마 버전 사용 → 파일 스키마에 맞는 IfcOpenShell 및 IfcConvert 최신 버전을 사용한다.",
+    "Python 환경 경로 설정 오류 → pip를 통해 ifcopenshell-python Package가 올바르게 설치되었는지 확인한다."
+  ],
+  "related": [
+    "IfcConvert",
+    "Bonsai",
+    "ifcpatch",
+    "ifcclash"
+  ],
+  "videos": [
+    {
+      "id": "GpnCiIMhWDo",
+      "title": "1 - How to Install Blender, BlenderBIM and IfcOpenShell python",
+      "author": "AECO DEV"
+    },
+    {
+      "id": "uxh6DkbqDNI",
+      "title": "Unlock BIM Automation With Free IfcOpenShell #shorts",
+      "author": "BIMvoice"
+    }
+  ],
+  "doc": "https://github.com/IfcOpenShell/IfcOpenShell",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "IfcOpenShell",
+    "Python",
+    "Package"
+  ],
+  "at": "2026-12-14T00:18:15.245088+00:00"
+}
