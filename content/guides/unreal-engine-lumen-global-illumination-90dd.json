@@ -5,17 +5,17 @@
   "group": "렌더링",
   "name": "Lumen global illumination",
   "title": "Lumen — 실시간 GI 설정",
-  "summary": "Unreal Engine의 실시간 전역 조명(Global Illumination) 및 반사 시스템으로, 별도의 베이크(Baking) 없이 빛의 상호 반사와 부드러운 간접광을 실시간으로 계산합니다.",
+  "summary": "Unreal Engine의 Lumen 기능으로 실시간 전역 조명과 반사를 설정하는 방법이다. Bake 없이 간접광을 계산하고 싶을 때 쓴다.",
   "when": [
     "라이트맵 Bake 시간을 줄이고 실시간으로 빛의 변화를 확인하고 싶을 때",
-    "실내와 실외를 자유롭게 오가는 오픈월드나 건축 시각화 작업을 할 때",
-    "메탈릭 표면이나 유리 등에 사실적인 실시간 반사(Reflection)를 표현하고 싶을 때"
+    "실내와 실외를 오가는 오픈월드나 건축 시각화 작업을 할 때",
+    "메탈릭 표면이나 유리 등에 사실적인 실시간 반사를 표현하고 싶을 때"
   ],
   "steps": [
-    "Unreal Engine 프로젝트를 열고 Viewport에 Directional Light와 Sky Light를 배치합니다.",
-    "Post Process Volume을 레벨에 배치하고 Details 패널에서 'Infinite Extent (Unbound)'를 체크합니다.",
-    "Post Process Volume의 Details 패널에서 'Global Illumination' 항목을 찾고 방식을 'Lumen'으로 설정합니다.",
-    "동일하게 Post Process Volume의 'Reflections' 항목에서 방식을 'Lumen'으로 변경하여 실시간 반사를 활성화합니다."
+    "Unreal Engine 프로젝트를 열고 Viewport에 Directional Light와 Sky Light를 배치한다.",
+    "Post Process Volume을 레벨에 배치하고 Details 패널에서 Infinite Extent (Unbound)를 체크한다.",
+    "Post Process Volume의 Details 패널에서 Global Illumination 항목을 찾고 방식을 Lumen으로 설정한다.",
+    "동일하게 Post Process Volume의 Reflections 항목에서 방식을 Lumen으로 변경하여 실시간 반사를 활성화한다."
   ],
   "params": [
     {
@@ -41,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "실내 창문으로 들어오는 자연광 연출",
+      "title": "실내 창문 자연광 연출",
       "steps": [
-        "실내 공간 메시를 배치하고 창문을 통해 빛이 들어오도록 구성합니다.",
-        "Directional Light의 각도를 조절하여 햇빛이 실내 내부로 유입되도록 합니다.",
-        "Lumen GI를 통해 바닥에 닿은 빛이 벽면을 부드럽게 채우는 간접광(Color Bleeding)을 확인합니다."
+        "실내 공간 메시를 배치하고 창문을 통해 빛이 들어오도록 구성한다.",
+        "Directional Light의 각도를 조절하여 햇빛이 실내 내부로 유입되도록 한다.",
+        "Lumen GI를 통해 바닥에 닿은 빛이 벽면을 부드럽게 채우는 간접광을 확인한다."
       ]
     },
     {
       "title": "야간 네온사인 간접광 표현",
       "steps": [
-        "어두운 골목 배경에 Point Light나 Rect Light를 배치합니다.",
-        "Light의 색상을 강한 네온 컬러로 설정합니다.",
-        "주변 벽면과 바닥에 빛이 반사되어 물들어가는 효과를 관찰합니다."
+        "어두운 골목 배경에 Point Light나 Rect Light를 배치한다.",
+        "Light의 색상을 강한 네온 컬러로 설정한다.",
+        "주변 벽면과 바닥에 빛이 반사되어 물들어가는 효과를 관찰한다."
       ]
     },
     {
-      "title": "대규모 도시 환경에서의 Lumen 활용",
+      "title": "대규모 도시 환경 활용",
       "steps": [
-        "고밀도 도시 에셋과 Nanite 지오메트리를 레벨에 배치합니다.",
-        "Lumen GI와 Reflections를 활성화하여 복잡한 도심 속 동적 간접광을 표현합니다.",
-        "렌더링 부하에 대비해 하드웨어/Software 레이 Tracing 옵션을 환경에 맞게 조절합니다."
+        "고밀도 도시 에셋과 Nanite 지오메트리를 레벨에 배치한다.",
+        "Lumen GI와 Reflections를 활성화하여 복잡한 도심 속 동적 간접광을 표현한다.",
+        "렌더링 부하에 대비해 하드웨어 또는 Software 레이 Tracing 옵션을 환경에 맞게 조절한다."
       ]
     }
   ],
   "mistakes": [
-    "Lumen이 켜져 있는데 실내가 너무 어둡거나 검게 나옴 → Post Process Volume이 없거나 Infinite Extent (Unbound)가 꺼져 있는지 확인합니다.",
-    "카메라가 빠르게 움직일 때 화면 잔상이나 빛의 지연이 발생함 → Project Settings에서 Lumen GI의 Temporal Accumulation 설정이나 Hardware Ray Tracing 활성화 여부를 점검합니다.",
-    "성능(FPS)이 급격히 떨어짐 → 하드웨어 레이 Tracing 대신 Software 레이 Tracing으로 변경하거나 Final Gather Quality를 낮춥니다."
+    "Lumen이 켜져 있는데 실내가 너무 어둡거나 검게 나옴 → Post Process Volume이 없거나 Infinite Extent (Unbound)가 꺼져 있는지 확인한다.",
+    "카메라가 빠르게 움직일 때 화면 잔상이나 빛의 지연이 발생함 → Project Settings에서 Lumen GI의 Temporal Accumulation 설정이나 Hardware Ray Tracing 활성화 여부를 점검한다.",
+    "성능이 급격히 떨어짐 → 하드웨어 레이 Tracing 대신 Software 레이 Tracing으로 변경하거나 Final Gather Quality를 낮춘다."
   ],
   "related": [
     "Nanite",
@@ -121,6 +121,7 @@
     "defects": [],
     "fix_hint": "공식 UI 명칭과 단계별 설정 경로를 정확하게 유지하고, 실무 예시와 트러블슈팅을 명확하게 서술합니다."
   },
-  "improved_at": "2026-12-03T09:31:58.406378+00:00",
-  "improve_note": "실행 단계(steps)의 중복 또는 불필요한 툴바 생성 과정을 간소화하고, 명확한 Post Process Volume 설정 순서로 다듬었습니다."
+  "improved_at": "2026-12-14T23:42:43.242130+00:00",
+  "improve_note": "문장 종결어미를 자연스러운 평서체로 통일하고 한국어 AI 말투 패턴을 정돈함.",
+  "doc_verdict": "no_doc"
 }

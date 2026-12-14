@@ -5,18 +5,18 @@
   "group": "에디터",
   "name": "Material Editor basics",
   "title": "머티리얼 에디터 기본",
-  "summary": "Unreal Engine의 Material Editor는 노드 기반으로 표면의 색상, 질감, 거칠기 등을 시각적으로 연결하여 3D 모델의 재질을 만드는 핵심 도구입니다.",
+  "summary": "Unreal Engine의 Material Editor는 노드 기반으로 표면의 색상과 질감을 시각적으로 연결하여 3D 모델의 재질을 만드는 기능입니다. 3D 모델에 고유의 질감을 입히고 싶을 때 씁니다.",
   "when": [
     "3D 모델에 나무, 금속, 유리 같은 고유의 질감과 색상을 입히고 싶을 때",
-    "표면이 빛에 반사되는 정도나 요철(Normal)을 실시간으로 조절하고 싶을 때",
+    "표면이 빛에 반사되는 정도나 요철을 실시간으로 조절하고 싶을 때",
     "움직이는 텍스처나 투명한 물결 같은 특수 효과를 구현하고 싶을 때"
   ],
   "steps": [
-    "콘텐츠 브라우저(Content Browser) 빈 공간에서 우클릭 후 'Material'을 선택하여 새 머티리얼을 생성합니다.",
-    "생성된 머티리얼 에셋을 더블 클릭하여 머티리얼 Graph 창을 엽니다.",
-    "Graph 창에서 우클릭 후 'Constant3Vector' 또는 'Texture Sample' 등 필요한 노드를 검색하여 추가합니다.",
-    "노드의 출력 핀을 드래그하여 Base Color, Roughness, Metallic 등 주 머티리얼 노드(Main Material Node)의 입력 핀에 연결합니다.",
-    "상단 툴바의 'Apply(적용)' 버튼을 눌러 변경 사항을 Compile 및 저장하고 에디터를 닫습니다."
+    "Content Browser 빈 공간에서 우클릭 후 Material을 선택하여 새 머티리얼을 생성합니다.",
+    "생성된 머티리얼 에셋을 더블클릭하여 Material Graph 창을 엽니다.",
+    "Graph 창에서 우클릭 후 필요한 노드를 검색하여 추가합니다.",
+    "노드의 출력 핀을 드래그하여 주 머티리얼 노드의 입력 핀에 연결합니다.",
+    "상단 툴바의 Apply 버튼을 눌러 변경 사항을 컴파일하고 저장합니다."
   ],
   "params": [
     {
@@ -48,31 +48,31 @@
     {
       "title": "기본 금속 재질 표현하기",
       "steps": [
-        "머티리얼 에디터를 열고 Constant3Vector 노드를 생성해 어두운 회색을 설정하고 Base Color에 연결합니다.",
+        "Material Editor를 열고 Constant3Vector 노드를 생성해 어두운 회색을 설정하고 Base Color에 연결합니다.",
         "Constant 노드를 추가하고 값을 1.0으로 설정한 뒤 Metallic에 연결합니다.",
-        "다른 Constant 노드 값을 0.2로 설정해 Roughness에 연결하여 매끄러운 금속 광택을 만듭니다."
+        "다른 Constant 노드 값을 0.2로 설정해 Roughness에 연결하여 매끄러운 광택을 만듭니다."
       ]
     },
     {
       "title": "텍스처 이미지 입히기",
       "steps": [
-        "텍스처 이미지 파일을 콘텐츠 브라우저에서 머티리얼 에디터 Graph 창으로 드래그 앤 드롭합니다.",
+        "텍스처 이미지 파일을 Content Browser에서 Material Graph 창으로 드래그 앤 드롭합니다.",
         "Texture Sample 노드의 RGB 출력 핀을 주 머티리얼 노드의 Base Color에 연결합니다.",
-        "상단의 'Apply'를 눌러 Viewport의 메시에 텍스처가 정상적으로 반영되었는지 확인합니다."
+        "상단의 Apply를 눌러 Viewport의 메시에 텍스처가 반영되었는지 확인합니다."
       ]
     },
     {
-      "title": "거칠기 맵(Roughness Map) 적용하기",
+      "title": "거칠기 맵 적용하기",
       "steps": [
-        "거칠기용 흑백 텍스처를 에디터 Graph로 드래그하여 Texture Sample 노드를 생성합니다.",
-        "Texture Sample의 빨간색(R) 출력 핀을 주 머티리얼 노드의 Roughness 입력 핀에 연결합니다.",
+        "거칠기용 흑백 텍스처를 Graph 창으로 드래그하여 Texture Sample 노드를 생성합니다.",
+        "Texture Sample의 빨간색 출력 핀을 주 머티리얼 노드의 Roughness 입력 핀에 연결합니다.",
         "표면의 부위별 반사 차이가 실시간으로 적용되는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "노드 연결 후 결과가 반영되지 않음 → 상단 툴바의 'Apply' 버튼을 눌러 저장 및 컴파일하지 않아서 발생합니다. 반드시 Apply를 누르세요.",
-    "반투명 머티리얼 뒤가 깨져 보임 → 디테일 패널의 Blend Mode가 Opaque로 설정되어 있어서 발생합니다. Translucent로 변경하세요.",
+    "노드 연결 후 결과가 반영되지 않음 → 상단 툴바의 Apply 버튼을 눌러 저장 및 컴파일하지 않아서 발생합니다.",
+    "반투명 머티리얼 뒤가 깨져 보임 → Details 패널의 Blend Mode가 Opaque로 설정되어 있어서 발생하므로 Translucent로 변경합니다.",
     "스태틱 메시의 텍스처가 늘어나 보임 → UV 언랩핑이 잘못되었거나 Texture Coordinate 노드의 Tiling 값이 너무 작아서 발생합니다."
   ],
   "related": [
@@ -101,6 +101,7 @@
     "Content Browser",
     "Material"
   ],
-  "improved_at": "2026-12-03T09:31:35.271348+00:00",
-  "improve_note": "스텝의 메뉴 경로 및 저장 과정을 언리얼 엔진 표준 용어(컴파일/저장, Apply)에 맞게 다듬고, 예시 3가지를 명확한 단계별로 재구성함."
+  "improved_at": "2026-12-14T23:42:37.902181+00:00",
+  "improve_note": "문서 내 영어 UI 명칭과 단계별 흐름을 자연스러운 한국어로 다듬고 불필요한 반복 표현을 정돈함.",
+  "doc_verdict": "no_doc"
 }
