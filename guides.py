@@ -597,6 +597,7 @@ def improve(max_n: int = 4) -> list[str]:
     done = []
     for g in improve_order()[:max_n]:
         doc = _doc_text(_doc_url(g))
+        doc = doc if len(doc.strip()) >= 400 else ""  # 검색 주소·JS 페이지는 빈 글(공백 1자) — 그걸 문서로 넘겨 AI가 문서 없이 '확인'을 줬음 (12/14)
         prompt = (
             f"Improve this Korean 3D tool guide for {g['tool']} — {g['name']}. Keep facts conservative; "
             + (f"official documentation (ground truth):\n{doc[:5000]}\n" if doc else "only well-established facts.\n")
@@ -609,7 +610,7 @@ def improve(max_n: int = 4) -> list[str]:
               ' "when": 3 strings,\n'
               ' "summary": 90-150 Korean chars for search results — what it does + when to use it, tool and feature names included,\n'
               ' "checked": short Korean note of what you corrected (or "확인함 — 수정 없음"),\n'
-              ' "verdict": "ok" if the official documentation above confirms this feature, its menu path and steps (after your fixes), '
+              ' "verdict": "ok" ONLY if the documentation text above itself names this feature and its menu/command names, and every step (after your fixes) agrees with it — general knowledge does not count, '
               '"not_found" if the documentation does not mention this feature or contradicts it, "no_doc" if no documentation was given')
         try:
             out = core._parse_json(core.llm(prompt, system="You are a meticulous senior 3D instructor and editor."

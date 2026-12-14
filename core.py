@@ -1252,6 +1252,12 @@ def rss_image(entry) -> str:
     return m.group(1) if m else ""
 
 
+# 2026-12-14: NVIDIA 개발자 블로그가 CUDA·통신·로봇 글로 하루 소식 상한 10개 중 7개를 채움 → 넓은 피드는 3D 관련어가 있을 때만
+BROAD_FEEDS = ("developer.nvidia.com", "blogs.nvidia.com/blog/category/generative-ai", "blogs.nvidia.com/blog/category/gaming")
+NEED_3D = re.compile(r"\b(3D|3-D|Omniverse|OpenUSD|USD|render\w*|ray[- ]?trac\w*|path[- ]?trac\w*|RTX|DLSS|Gaussian|splat\w*|NeRF|mesh\w*|"
+                     r"texture\w*|Blender|Unreal|Unity|Maya|Houdini|game\w*|graphics|digital twin|animation|avatar|CAD|point cloud)\b", re.I)
+
+
 def collect(domains: list[str], max_items: int, seen: set[str]) -> list[dict]:
     keywords = generate_keywords(domains)
     candidates: list[dict] = []
@@ -1287,6 +1293,9 @@ def collect(domains: list[str], max_items: int, seen: set[str]) -> list[dict]:
                 title = e.get("title", "").strip()
                 if not title or off_topic_reason(title):
                     RUN_ERRORS.append("prefiltered")
+                    continue
+                if any(b in src for b in BROAD_FEEDS) and not NEED_3D.search(f'{title} {e.get("summary", "")[:600]}'):
+                    RUN_ERRORS.append("prefiltered")  # 3D 와 무관한 글이 많은 넓은 피드 — 3D 관련어 있을 때만
                     continue
                 published = e.get("published_parsed") or e.get("updated_parsed")
                 if published and (time.time() - calendar.timegm(published)) > MAX_AGE_DAYS * 86400:
