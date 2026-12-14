@@ -4,25 +4,27 @@
   "tool": "Substance 3D",
   "error": "Designer: Cook error: Node has infinite loop in graph execution",
   "title": "Designer: Cook error: Node has infinite loop in graph execution 오류 해결",
-  "summary": "Substance 3D Designer에서 Cook error: Node has infinite loop in graph execution 오류는 노드 그래프 내에 순환 참조(Infinite Loop)가 발생하여 연산이 무한 루프에 빠졌을 때 나타납니다.",
+  "summary": "Substance 3D Designer에서 Cook error: Node has infinite loop in graph execution 오류는 Graph 내 순환 참조로 연산이 무한 반복될 때 발생합니다. 연결 선을 추적해 순환 고리를 끊고 반복 조건을 확인하여 해결합니다.",
   "causes": [
-    "노드의 출력(Output) 값이 직접 또는 간접적으로 자신의 입력(Input) 노드로 다시 연결된 경우",
-    "FX-Map이나 Iteration 노드 내부에서 조건문이나 카운터 설정 오류로 인해 탈출 조건이 사라진 경우",
-    "비효율적인 커스텀 노드(Custom Node) 내부 그라프 구성에서 발생한 논리적 오류"
+    "순환 참조 — 노드 출력값이 직접 또는 간접적으로 자신의 입력으로 연결되었는지 Graph View에서 선을 추적해 확인합니다.",
+    "반복 조건 오류 — FX-Map이나 Pixel Processor 내부에서 탈출 조건이 사라져 무한 루프가 도는지 내부 Graph를 열어 확인합니다.",
+    "커스텀 노드 논리 오류 — 사용자가 제작한 하위 Graph 내부의 잘못된 연결 구조로 인해 연산이 멈추지 않는지 점검합니다."
   ],
   "steps": [
-    "Graph View에서 최근에 수정했거나 연결을 바꾼 노드 주변을 확인합니다.",
-    "선(Connection Wire)을 추적하여 출력이 다시 이전 노드의 입력으로 들어가는 순환 고리를 찾습니다.",
-    "문제가 되는 잘못된 연결 선을 선택하고 Delete 키를 눌러 연결을 끊습니다.",
-    "필요한 경우 FX-Map이나 Pixel Processor 노드의 내부 그래프를 열어 반복(Iteration) 조건을 재검토합니다."
+    "Graph View에서 최근에 수정했거나 새로 연결한 노드 주변을 살펴봅니다.",
+    "연결 선(Connection Wire)을 따라가며 출력이 다시 이전 노드의 입력으로 들어가는 순환 고리를 찾습니다.",
+    "문제가 되는 연결 선을 Mouse로 선택하고 Delete 키를 눌러 연결을 끊습니다.",
+    "FX-Map이나 Pixel Processor 노드라면 더블클릭하여 내부 Graph를 엽니다.",
+    "내부 반복(Iteration) 노드의 탈출 조건과 카운터 설정이 올바르게 되어 있는지 검토합니다.",
+    "상단 툴바의 Compute Engine 또는 자동 연산 상태를 확인하고 Graph가 정상적으로 렌더링되는지 봅니다."
   ],
   "check": [
-    "상단 툴바나 Explorer 창에서 오류 표시(빨간색 경고 아이콘)가 사라지는지 확인합니다.",
-    "Graph가 정상적으로 Cook(연산)되어 2D View에 결과 텍스처가 올바르게 렌더링되는지 확인합니다."
+    "Explorer 창이나 Graph View에서 빨간색 경고 아이콘과 Cook error 메시지가 사라졌는지 확인합니다.",
+    "2D View에 텍스처 결과물이 정상적으로 렌더링되는지 확인합니다."
   ],
   "prevent": [
-    "노드 네트워크를 구성할 때 데이터의 흐름이 단방향(왼쪽에서 오른쪽)으로 유지되도록 정리합니다.",
-    "복잡한 반복 연산 노드를 만들 때는 항상 탈출 조건과 카운터가 올바르게 설정되었는지 테스트합니다."
+    "노드 네트워크를 구성할 때 데이터의 흐름이 왼쪽에서 오른쪽으로 단방향으로 유지되도록 정리합니다.",
+    "복잡한 반복 연산 노드를 만들 때는 항상 탈출 조건과 카운터가 올바르게 작동하는지 소규모 테스트를 거칩니다."
   ],
   "keywords": [
     "Substance Designer 무한 루프",
@@ -46,5 +48,21 @@
       "author": "Andrei Zelenco"
     }
   ],
-  "visuals_at": "2026-11-10T11:31:59+00:00"
+  "visuals_at": "2026-11-10T11:31:59+00:00",
+  "improved_at": "2026-12-14T17:01:54+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Cook error: Maximum recursion depth exceeded → 반복 노드의 최대 깊이 설정 초과로 발생하므로 Recursion Limit 값을 조정하거나 루프 구조를 간소화합니다.",
+    "Cook error: Division by zero → 수학 연산 노드에서 0으로 나누기 오류가 발생한 경우이므로 Input 값이나 Blend 노드의 Opacity를 점검합니다."
+  ],
+  "faq": [
+    {
+      "q": "순환 참조가 어디서 일어났는지 찾기 힘들 때는 어떻게 하나요?",
+      "a": "Graph View를 축소하여 전체 노드 흐름을 살펴보고, 최근에 추가한 노드부터 연결 선을 하나씩 분리하며 오류가 사라지는지 확인합니다."
+    },
+    {
+      "q": "FX-Map 내부 구조가 너무 복잡해서 탈출 조건을 찾기 어렵습니다.",
+      "a": "FX-Map 노드 내부의 Condition 혹은 Iteration 파라미터 패널에서 루프 횟수 제한(Iteration Count)이 올바르게 설정되어 있는지 먼저 확인합니다."
+    }
+  ]
 }
