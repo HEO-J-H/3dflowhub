@@ -4,26 +4,27 @@
   "tool": "Maya",
   "error": "# Error: file: line X: Found non-unique object name in namespace",
   "title": "# Error: file: line X: Found non-unique object name in namespace — 네임스페이스 중복 이름 ",
-  "summary": "Maya에서 네임스페이스 내에 중복된 이름을 가진 노드가 존재할 때 발생하는 오류입니다. MEL 스크립트나 Python 명령어가 대상을 특정하지 못해 멈출 때 나타납니다.",
+  "summary": "Maya에서 네임스페이스 내에 중복된 이름의 노드가 있을 때 발생하는 오류입니다. MEL 스크립트나 Python 명령어가 대상을 특정하지 못할 때 나타나며, Outliner에서 중복 노드 이름을 고유하게 바꾸거나 정리해 해결합니다.",
   "causes": [
-    "동일한 네임스페이스 내부에 이름이 완전히 같은 Transform 노드나 Shape 노드가 2개 이상 존재할 때",
-    "서로 다른 네임스페이스의 에셋을 Import하거나 Reference하는 과정에서 노드 이름이 충돌할 때",
-    "이전에 Script로 생성된 임시 노드나 중복 노드가 정리되지 않고 남아 있을 때"
+    "동일한 네임스페이스 내부에 이름이 완전히 같은 Transform 노드나 Shape 노드가 2개 이상 존재할 때 — Outliner에서 같은 이름의 노드가 겹쳐 있는지 확인합니다.",
+    "서로 다른 네임스페이스의 에셋을 Import하거나 Reference하는 과정에서 이름 충돌이 발생할 때 — Reference Editor에서 로드된 파일의 네임스페이스 구조를 확인합니다.",
+    "Script 실행 중 임시로 생성된 중복 노드가 정리되지 않고 남아 있을 때 — Script Editor나 Outliner 검색을 통해 불필요한 노드를 찾습니다."
   ],
   "steps": [
-    "오류 메시지의 Script 에디터에서 문제가 발생한 라인과 오브젝트 이름을 확인합니다.",
-    "Outliner에서 Display → Namespace를 선택해 네임스페이스 구조를 엽니다.",
-    "충돌이 발생한 네임스페이스 내부를 검색하여 중복된 이름을 가진 노드를 찾습니다.",
-    "중복 노드 중 불필요한 노드를 삭제하거나, Rename Tool을 사용해 이름을 고유하게 바꿉니다.",
-    "필요한 경우 네임스페이스 편집기(Namespace Editor)를 열어 충돌하는 네임스페이스를 정리하거나 재배치합니다."
+    "Script Editor를 열어 오류 메시지에 나타난 파일 경로와 라인 번호, 문제가 된 오브젝트 이름을 확인합니다.",
+    "Outliner 창 상단의 Display 메뉴에서 Display → Namespace를 선택해 네임스페이스 구조를 엽니다.",
+    "충돌이 발생한 네임스페이스 내부를 검색하거나 스크롤하여 중복된 이름을 가진 노드를 찾습니다.",
+    "중복 노드 중 불필요한 노드를 선택해 삭제하거나, 채널 박스나 하이퍼그래프에서 이름을 고유하게 바꿉니다.",
+    "필요한 경우 Windows → General Editors → Namespace Editor를 열어 충돌하는 네임스페이스를 정리하거나 병합합니다.",
+    "Script Editor에서 명령어를 다시 실행하여 오류가 사라졌는지 확인합니다."
   ],
   "check": [
-    "Script 에디터에서 해당 명령어를 다시 실행했을 때 더 이상 에러가 발생하지 않는지 확인합니다.",
+    "Script Editor에서 해당 명령어를 다시 실행했을 때 더 이상 에러가 발생하지 않는지 확인합니다.",
     "Outliner에서 동일한 네임스페이스 내에 중복된 이름의 노드가 없는지 확인합니다."
   ],
   "prevent": [
-    "에셋을 Import하거나 Reference하기 전에 네임스페이스 규칙을 철저히 관리합니다.",
-    "에셋 제작 단계에서 고유한 명명 규칙(Naming Convention)을 사용하여 이름 충돌 가능성을 줄입니다."
+    "에셋을 Import하거나 Reference하기 전에 네임스페이스 병합 및 충돌 방지 옵션을 확인합니다.",
+    "에셋 제작 단계에서 고유한 명명 규칙을 사용하여 이름 충돌 가능성을 줄입니다."
   ],
   "keywords": [
     "Maya 네임스페이스 오류",
@@ -47,5 +48,21 @@
       "author": "Elia Migliorini"
     }
   ],
-  "visuals_at": "2026-12-08T06:32:45+00:00"
+  "visuals_at": "2026-12-08T06:32:45+00:00",
+  "improved_at": "2026-12-14T10:50:28+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "네임스페이스가 꼬여서 참조된 에셋이 불러와지지 않을 때 — File → Reference Editor에서 해당 참조를 새로고침(Reload)하거나 네임스페이스를 수정합니다.",
+    "Script 실행 시 노드 이름을 찾지 못할 때 — 오브젝트의 전체 경로(Full Path)나 고유 노드 이름을 사용하도록 코드를 수정합니다."
+  ],
+  "faq": [
+    {
+      "q": "Namespace Editor는 어디서 열 수 있나요?",
+      "a": "상단 메뉴 바에서 Windows → General Editors → Namespace Editor 경로로 실행할 수 있습니다."
+    },
+    {
+      "q": "Outliner에서 네임스페이스가 보이지 않아요.",
+      "a": "Outliner 창 상단의 Display 메뉴에서 Display → Namespace 옵션이 체크되어 있는지 확인하세요."
+    }
+  ]
 }

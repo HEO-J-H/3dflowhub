@@ -4,16 +4,16 @@
   "tool": "NVIDIA Omniverse",
   "error": "Kit: [Error] [omni.hydra] Failed to render frame because USD stage has missing light prims",
   "title": "Kit: [Error] [omni.hydra] Failed to render frame because USD stage has missing l",
-  "summary": "NVIDIA Omniverse에서 렌더링을 수행할 때 USD 스테이지 내에 조명(Light) Primitive가 존재하지 않아 프레임을 렌더링하지 못할 때 발생하는 오류입니다. 스테이지에 유효한 광원이 하나도 없거나 조명 경로가 유실되었을 때 나타납니다.",
+  "summary": "NVIDIA Omniverse에서 USD 스테이지에 유효한 조명 Primitive가 없어 렌더링 프레임 생성이 실패할 때 발생하는 오류입니다. 스테이지에 광원이 없을 때 발생하며, Create 메뉴에서 광원을 추가해 해결합니다.",
   "causes": [
-    "새로운 USD 스테이지를 생성한 직후 Light를 추가하지 않은 상태로 렌더링을 시도한 경우",
-    "타 3D DCC(Maya, Blender 등)에서 USD를 내보낼 때 조명 데이터가 누락되었거나 포함되지 않은 경우",
-    "Stage 패널에서 실수로 Light Primitive를 삭제했거나 경로가 바뀐 경우"
+    "새로운 USD 스테이지를 생성한 직후 Light를 추가하지 않은 상태로 렌더링을 시도한 경우 — Stage 패널에서 광원 존재 여부 확인",
+    "타 3D DCC에서 USD를 내보낼 때 조명 데이터가 누락되었거나 포함되지 않은 경우 — 외부 파일 구조 확인",
+    "Stage 패널에서 실수로 Light Primitive를 삭제했거나 경로가 바뀐 경우 — 계층 구조 트리 확인"
   ],
   "steps": [
     "메뉴 바에서 Create 메뉴를 엽니다.",
-    "Light 항목으로 이동해 Distant Light나 Dome Light 등 필요한 광원을 생성합니다.",
-    "Stage 패널에서 새로 생성된 Light Primitive가 루트 경로 아래에 올바르게 배치되었는지 확인합니다.",
+    "Light 항목으로 이동해 Distant Light나 Dome Light 등 필요한 광원을 선택하여 생성합니다.",
+    "Stage 패널에서 새로 생성된 Light Primitive가 USD 스테이지 계층 구조 내에 올바르게 배치되었는지 확인합니다.",
     "Property 패널에서 Intensity와 Exposure 값을 조절해 렌더 Viewport에 빛이 정상적으로 들어오는지 확인합니다."
   ],
   "check": [
@@ -21,7 +21,7 @@
     "Stage 패널의 계층 구조에 최소 하나의 Light Primitive가 존재하는지 확인합니다."
   ],
   "prevent": [
-    "새로운 USD 씬을 구성할 때 기본 환경광이나 Directional Light를 먼저 배치하는 습관을 들입니다.",
+    "새로운 USD 씬을 구성할 때 기본 환경광이나 Distant Light를 먼저 배치하는 습관을 들입니다.",
     "외부 파일에서 USD를 가져올 때 조명 데이터가 포함되었는지 옵션을 확인합니다."
   ],
   "keywords": [
@@ -45,5 +45,21 @@
       "author": "CineUnreal"
     }
   ],
-  "visuals_at": "2026-12-12T01:30:28+00:00"
+  "visuals_at": "2026-12-12T01:30:28+00:00",
+  "improved_at": "2026-12-14T10:50:30+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "조명은 있으나 Intensity 값이 0이거나 너무 낮아 화면이 검게 나오는 경우 — Property 패널에서 Intensity와 Exposure 수치를 높입니다.",
+    "조명이 숨겨짐(Visibility) 상태로 설정된 경우 — Stage 패널에서 눈 아이콘을 켜서 활성화합니다."
+  ],
+  "faq": [
+    {
+      "q": "Stage 패널이 보이지 않아요.",
+      "a": "상단 메뉴 바의 Window에서 Stage 항목을 체크하면 패널이 활성화됩니다."
+    },
+    {
+      "q": "어떤 광원을 먼저 추가해야 하나요?",
+      "a": "전체적인 기본 조명을 위해 Distant Light나 Dome Light를 먼저 추가하는 것이 편리합니다."
+    }
+  ]
 }
