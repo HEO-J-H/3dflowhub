@@ -4,25 +4,26 @@
   "tool": "Houdini",
   "error": "Error: TopoBuild sop: Input geometry has no primitive normals",
   "title": "Error: TopoBuild sop: Input geometry has no primitive normals — 토포빌드 노드 노멀 누락 오류",
-  "summary": "Houdini에서 TopoBuild SOP 노드를 사용할 때 입력된 지오메트리에 폴리곤 면 법선(Primitive Normals) 데이터가 없어 Retopology 작업을 진행할 수 없을 때 발생하는 오류입니다.",
+  "summary": "Houdini에서 TopoBuild SOP 노드 사용 시 입력 지오메트리에 면 법선(Primitive Normals)이 없어 Retopology 작업을 진행할 수 없는 오류입니다. 노드 앞에 Normal 노드를 추가해 법선 속성을 생성하면 해결됩니다.",
   "causes": [
-    "입력 지오메트리가 법선(N) 속성이 없는 순수 점(Point) 데이터이거나 라인/커브 형태일 때",
-    "이전 노드 과정에서 애트리뷰트가 삭제되었거나 초기화되어 법선 정보가 손실되었을 때",
-    "폴리곤 면(Primitive)이 제대로 구성되지 않아 법선을 계산할 수 없는 상태일 때"
+    "입력 지오메트리에 법선(N) 속성이 없는 순수 점 데이터이거나 라인/커브 형태일 때 — Geometry Spreadsheet에서 N 속성이 비어 있는지 확인합니다.",
+    "이전 노드 과정에서 애트리뷰트가 삭제되어 법선 정보가 손실되었을 때 — Node Info 창에서 Primitive Attributes에 N이 존재하는지 살펴봅니다.",
+    "폴리곤 면이 제대로 구성되지 않아 법선을 계산할 수 없는 상태일 때 — Viewport에서 면이 뒤집혔거나 깨진 곳이 있는지 검토합니다."
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누르고 Normal 노드를 생성합니다.",
+    "네트워크 뷰(Network View)에서 Tab 키를 누르고 Normal 노드를 검색해 생성합니다.",
     "TopoBuild SOP 노드 바로 앞에 Normal 노드를 연결합니다.",
-    "Normal 노드의 파라미터 패널에서 Compute From을 Primitive로 설정하거나 기본값으로 둡니다.",
-    "또는 TopoBuild SOP 노드 입력 전에 Facet SOP 노드를 연결하고 Post-compute Normals 옵션을 켭니다."
+    "Normal 노드의 파라미터 패널에서 Compute From 설정을 확인하고 필요시 Primitive로 지정합니다.",
+    "대안으로 TopoBuild SOP 노드 입력 전에 Facet SOP 노드를 연결하고 파라미터에서 Post-compute Normals 옵션을 켭니다.",
+    "Viewport에서 TopoBuild 노드를 선택해 인터페이스가 활성화되는지 확인합니다."
   ],
   "check": [
-    "지오메트리 Spreadsheet에서 primitive 속성에 N(Normal) 벡터 데이터가 생성되었는지 확인합니다.",
-    "Viewport에서 TopoBuild 노드를 선택했을 때 오류 메시지가 사라지고 Retopology 인터페이스가 정상적으로 활성화되는지 확인합니다."
+    "Geometry Spreadsheet에서 primitive 속성에 N(Normal) 벡터 데이터가 생성되었는지 확인합니다.",
+    "Viewport에서 오류 메시지가 사라지고 Retopology 도구가 정상적으로 작동하는지 확인합니다."
   ],
   "prevent": [
-    "절차적 모델링 과정에서 커브나 포인트 데이터를 폴리곤 면으로 변환할 때는 항상 법선 생성 단계를 거칩니다.",
-    "불필요한 Delete나 Clean 노드에서 Normal 속성이 실수로 삭제되지 않도록 주의합니다."
+    "커브나 포인트 데이터를 폴리곤 면으로 변환할 때는 항상 법선 생성 단계를 거칩니다.",
+    "Delete나 Clean 노드 설정에서 Normal 속성이 실수로 삭제되지 않도록 주의합니다."
   ],
   "keywords": [
     "TopoBuild 오류",
@@ -46,5 +47,21 @@
       "author": "Houdini 123"
     }
   ],
-  "visuals_at": "2026-12-09T00:47:01+00:00"
+  "visuals_at": "2026-12-09T00:47:01+00:00",
+  "improved_at": "2026-12-14T01:28:56+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Point Normals Missing: 포인트 레벨의 법선만 있고 면 법선이 없을 때 → Normal 노드에서 Compute From을 Primitive로 설정합니다.",
+    "Zero-Length Normals: 법선 벡터의 길이가 0일 때 → Facet SOP 노드에서 Orient Polygons나 Reverse를 적용합니다."
+  ],
+  "faq": [
+    {
+      "q": "Geometry Spreadsheet에서 N 속성이 있는지 어떻게 확인하나요?",
+      "a": "상단 또는 우측 패널의 Geometry Spreadsheet를 열고 Primitive 탭을 선택한 뒤, 열 목록에 N 벡터 데이터가 있는지 확인합니다."
+    },
+    {
+      "q": "Normal 노드를 추가했는데도 TopoBuild 오류가 사라지지 않아요",
+      "a": "Normal 노드의 파라미터에서 Compute From이 올바르게 지정되었는지 확인하고, 입력 지오메트리에 열린 구멍이나 잘못된 폴리곤이 없는지 점검합니다."
+    }
+  ]
 }
