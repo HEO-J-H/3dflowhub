@@ -4,25 +4,26 @@
   "tool": "NVIDIA Omniverse",
   "error": "Stage Error: Failed to load stage because USD layer identifier is malformed",
   "title": "Stage Error: Failed to load stage because USD layer identifier is malformed 해결 방",
-  "summary": "NVIDIA Omniverse에서 USD 파일을 불러올 때 레이어 식별자(Identifier) 경로 문법이 잘못되었거나 특수문자 오류가 있을 때 발생하는 오류입니다.",
+  "summary": "NVIDIA Omniverse에서 USD 파일을 불러올 때 레이어 경로의 식별자 문법이나 URI 형식이 잘못되어 발생하는 오류입니다. 잘못된 경로 지정이나 특수문자 포함이 주원인이며, 경로를 수정하여 해결합니다.",
   "causes": [
-    "USD 파일 경로에 지원하지 않는 특수문자나 공백이 포함된 경우",
-    "상대 경로 또는 절대 경로 지정이 잘못된 경우",
-    "Nucleus 서버 주소나 파일 URI 형식이 손상된 경우"
+    "경로 내 특수문자 포함 — 파일 경로에 지원하지 않는 특수문자나 허용되지 않는 공백이 있는지 확인합니다.",
+    "잘못된 경로 지정 — 상대 경로 또는 절대 경로 설정이 올바르지 않은지 점검합니다.",
+    "Nucleus 서버 URI 손상 — 서버 주소나 파일 URI 형식이 올바른지 확인합니다."
   ],
   "steps": [
-    "Stage 패널에서 오류가 발생한 USD 레이어와 연결된 경로를 확인합니다.",
-    "File 경로에 허용되지 않는 특수문자나 잘못된 슬래시 방향이 있는지 점검합니다.",
-    "Property 패널에서 Asset Path를 수정하여 올바른 로컬 경로 또는 유효한 URL로 다시 지정합니다.",
+    "Omniverse Kit 앱을 실행하고 Stage 패널에서 오류가 발생한 USD 레이어를 찾습니다.",
+    "Stage 패널에서 해당 레이어와 연결된 파일 경로가 잘못되었는지 확인합니다.",
+    "Property 패널에서 Asset Path 항목을 선택합니다.",
+    "경로에 포함된 잘못된 슬래시 방향이나 특수문자를 수정합니다.",
     "파일을 다시 불러와서 Stage가 정상적으로 로드되는지 확인합니다."
   ],
   "check": [
-    "Stage 패널에서 해당 USD 레이어와 에셋이 빨간색 경고 없이 정상적으로 표시되는지 확인합니다.",
+    "Stage 패널에서 해당 USD 레이어와 에셋이 경고 없이 정상적으로 표시되는지 확인합니다.",
     "Viewport에 3D 모델과 씬 구성요소가 올바르게 로드되는지 확인합니다."
   ],
   "prevent": [
     "USD 파일 경로를 설정할 때 영문, 숫자, 표준 기호만 사용합니다.",
-    "외부 파일을 참조할 때는 절대 경로 대신 올바른 상대 경로 구조를 유지합니다."
+    "외부 파일을 참조할 때는 올바른 경로 구조를 유지합니다."
   ],
   "keywords": [
     "Omniverse 오류",
@@ -46,5 +47,21 @@
       "author": "NVIDIA Omniverse"
     }
   ],
-  "visuals_at": "2026-12-14T02:28:59+00:00"
+  "visuals_at": "2026-12-14T02:28:59+00:00",
+  "improved_at": "2026-12-14T04:39:51+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "서버 연결 끊김으로 인한 로드 실패 — Nucleus 서버 연결 상태를 확인하고 재로그인합니다.",
+    "권한 부족으로 인한 레이어 접근 오류 — 파일 권한을 확인하고 적절한 접근 권한을 부여합니다."
+  ],
+  "faq": [
+    {
+      "q": "Stage 패널은 어디에 있나요?",
+      "a": "Omniverse Kit 앱 기본 레이아웃의 우측 또는 좌측 패널 영역에서 Stage 탭을 선택하여 확인할 수 있습니다."
+    },
+    {
+      "q": "Asset Path는 어떻게 수정하나요?",
+      "a": "Stage 패널에서 레이어를 선택한 뒤, Property 패널의 Asset Path 항목에서 직접 텍스트를 편집하여 올바른 경로로 수정할 수 있습니다."
+    }
+  ]
 }

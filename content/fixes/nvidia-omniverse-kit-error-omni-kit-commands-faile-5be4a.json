@@ -4,24 +4,26 @@
   "tool": "NVIDIA Omniverse",
   "error": "Kit: [Error] [omni.kit.commands] Failed to execute command because target prim does not exist",
   "title": "Kit: [Error] [omni.kit.commands] Failed to execute command because target prim d",
-  "summary": "NVIDIA Omniverse에서 명령어(Command)를 실행할 때 대상 Prim이 존재하지 않아 발생하는 오류입니다. 삭제되었거나 경로가 바뀐 오브젝트를 대상으로 작업을 시도할 때 나타납니다.",
+  "summary": "NVIDIA Omniverse에서 대상 Prim이 존재하지 않아 명령어가 실패하는 오류입니다. Stage 패널에서 삭제되었거나 경로가 변경된 Prim을 참조할 때 발생하며, 경로를 다시 확인하거나 올바른 오브젝트를 선택해 해결합니다.",
   "causes": [
-    "편집 대상이던 Prim이 Stage 패널에서 삭제되었거나 이름이 변경됨",
-    "스크립트나 확장 프로그램이 잘못된 Prim Path를 참조함",
-    "선택된 오브젝트가 없는 상태에서 해당 오브젝트를 대상으로 하는 명령어가 실행됨"
+    "Prim 삭제 및 이름 변경 — Stage 패널에서 작업 대상이던 Prim이 삭제되었거나 이름이 바뀌어 경로가 일치하지 않습니다.",
+    "잘못된 Prim Path 참조 — 스크립트나 확장 프로그램이 존재하지 않는 경로를 인자로 호출합니다.",
+    "선택 오브젝트 부재 — 선택된 오브젝트가 없는 상태에서 해당 오브젝트를 대상으로 하는 명령어가 실행됩니다."
   ],
   "steps": [
-    "Stage 패널에서 명령어가 대상을 삼고 있는 Prim의 경로를 확인합니다.",
-    "Property 패널에서 Prim Path가 올바르게 입력되어 있는지 점검합니다.",
-    "삭제된 오브젝트라면 올바른 경로의 Prim을 다시 선택하거나 생성합니다.",
-    "스크립트나 익스텐션 코드를 사용하는 경우 target prim 인자값이 올바른지 수정합니다."
+    "Console 패널에서 오류 메시지와 함께 출력되는 대상 Prim Path를 확인합니다.",
+    "Stage 패널(USD 계층 구조)을 열어 해당 경로에 Prim이 실제로 존재하는지 찾습니다.",
+    "오브젝트가 삭제되었거나 이름이 변경되었다면 Property 패널에서 올바른 Prim Path를 확인하거나 다시 지정합니다.",
+    "선택 영역이 해제되어 있다면 대상 Prim을 다시 선택한 후 명령어를 실행합니다.",
+    "스크립트나 익스텐션 코드를 사용하는 경우 target_prim 인자값의 경로 문자열이 정확한지 수정합니다."
   ],
   "check": [
-    "Console 패널에서 더 이상 해당 에러 메시지가 출력되지 않는지 확인합니다.",
-    "Viewport에서 명령어가 정상적으로 적용되는지 확인합니다."
+    "Console 패널에서 [omni.kit.commands] 관련 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 명령어가 정상적으로 적용되어 오브젝트가 올바르게 수정되는지 확인합니다."
   ],
   "prevent": [
-    "Prim을 삭제하거나 이름을 바꿀 때 의존 관계가 있는 스크립트나 명령어가 있는지 먼저 확인합니다."
+    "Prim을 삭제하거나 이름을 바꿀 때는 해당 오브젝트를 참조하는 스크립트나 명령어가 있는지 먼저 확인합니다.",
+    "자동화 Script를 작성할 때 Prim 존재 여부를 확인하는 예외 처리를 추가합니다."
   ],
   "keywords": [
     "Omniverse 에러",
@@ -45,5 +47,21 @@
       "author": "Markom3D"
     }
   ],
-  "visuals_at": "2026-12-14T02:28:58+00:00"
+  "visuals_at": "2026-12-14T02:28:58+00:00",
+  "improved_at": "2026-12-14T04:39:49+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "다른 사용자가 USD 단계를 수정해 Prim 경로가 바뀐 경우 → Stage 패널에서 변경된 경로를 확인하고 스크립트나 속성을 갱신합니다.",
+    "참조(Reference)된 외부 USD 파일이 누락된 경우 → 파일 경로와 레이어 설정을 점검하여 누락된 파일을 다시 불러옵니다."
+  ],
+  "faq": [
+    {
+      "q": "Stage 패널에서 Prim Path는 어떻게 확인하나요?",
+      "a": "Stage 패널에서 원하는 오브젝트를 선택한 뒤, Property 패널 상단에서 해당 Prim의 전체 경로를 확인할 수 있습니다."
+    },
+    {
+      "q": "스크립트에서 target prim 오류가 계속 발생하면 어떻게 하나요?",
+      "a": "명령어를 실행하기 전에 해당 Prim이 실제로 존재하는지 확인하는 조건문을 추가하면 오류를 방지할 수 있습니다."
+    }
+  ]
 }
