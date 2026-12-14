@@ -1046,6 +1046,15 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
             log.warning("심화 매뉴얼 생성 실패: %s", e)
         strategy["manual_at"] = _now()
         core._save_json(core.STRATEGY_PATH, strategy)
+    if _due(strategy, "docmap_at", 7 * 86400):  # 검색 주소로 된 가이드 문서를 공식 목차에서 찾아 실제 문서로 (주 1회, AI 안 씀)
+        try:
+            import docmap
+            r = docmap.run(apply=True)
+            log.info("공식 문서 주소 찾기: %d개 바꿈, %d개 못 찾음", len(r["changed"]), len(r["missed"]))
+        except Exception as e:
+            log.warning("공식 문서 주소 찾기 실패: %s", e)
+        strategy["docmap_at"] = _now()
+        core._save_json(core.STRATEGY_PATH, strategy)
     if force or _due(strategy, "improve_at", 90 * 60):  # 기존 기초 가이드 보강: 1.5시간마다 6개 (남는 AI 여력)
         try:
             import guides as _g
