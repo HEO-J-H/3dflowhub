@@ -4,27 +4,26 @@
   "tool": "Unreal Engine",
   "error": "Shader compilation stuck (Compiling Shaders)",
   "title": "Shader 컴파일이 끝나지 않을 때",
-  "summary": "Unreal Engine에서 Shader 컴파일 작업이 무한 대기 상태에 빠지는 현상입니다. CPU 과부하 또는 Shader 캐시 손상으로 인해 발생합니다.",
+  "summary": "Unreal Engine에서 Shader Compile이 무한 대기 상태에 빠지는 현상으로, 주로 DerivedDataCache 폴더 손상이나 CPU 과부하로 발생합니다. 관련 프로세스를 종료하고 캐시 폴더를 삭제하여 해결합니다.",
   "causes": [
-    "CPU 코어 점유율 과다로 인한 시스템 멈춤 또는 백그라운드 프로세스 충돌",
-    "DerivedDataCache(DDC) 폴더의 손상",
-    "대형 에셋(고해상도 텍스처, 복잡한 Material 등)을 한 번에 임포트한 경우",
-    "비정상적인 Shader 코드로 인한 무한 루프 또는 컴파일러 락"
+    "CPU 코어 점유율 과다 — 작업 관리자에서 UnrealBuildTool.exe와 ShaderCompileWorker.exe 점유율이 0%로 멈춰 있는지 확인",
+    "DerivedDataCache 폴더 손상 — 프로젝트 폴더 내 DDC 폴더의 용량이 비정상적으로 크거나 파일 접근 오류가 발생하는지 확인",
+    "대형 에셋 일괄 Import — 한 번에 너무 많은 고해상도 텍스처나 복잡한 머티리얼을 가져와 Compile 큐가 막혔는지 출력 로그 확인"
   ],
   "steps": [
-    "Unreal Engine을 완전히 종료합니다.",
-    "프로젝트 폴더 내의 DerivedDataCache 폴더와 Intermediate 폴더를 삭제합니다.",
-    "작업 관리자(Ctrl+Shift+Esc)를 열어 UnrealBuildTool.exe 및 ShaderCompileWorker.exe 프로세스를 강제 종료합니다.",
-    "Unreal Engine을 다시 실행하여 Shader가 처음부터 다시 컴파일되도록 대기합니다.",
-    "문제가 지속되면, 에디터 환경 설정에서 Shader Compiler Worker의 프로세스 우선순위를 조정합니다."
+    "Unreal Engine 에디터를 완전히 종료합니다.",
+    "작업 관리자(Ctrl+Shift+Esc)를 열어 백그라운드에서 실행 중인 UnrealBuildTool.exe 및 ShaderCompileWorker.exe 프로세스를 강제 종료합니다.",
+    "프로젝트 폴더 경로로 이동하여 DerivedDataCache 폴더와 Intermediate 폴더를 삭제합니다.",
+    "Unreal Engine을 다시 실행하고, Shader가 처음부터 다시 컴파일되는 동안 충분히 대기합니다.",
+    "출력 로그(Output Log) 창을 열어 'Compiling shaders...' 진행률이 정상적으로 올라가는지 확인합니다."
   ],
   "check": [
-    "출력 로그(Output Log) 창에서 'Compiling shaders...' 메시지가 멈추지 않고 정상적으로 퍼센트가 올라가는지 확인합니다.",
-    "Viewport에 머티리얼이 깨지지 않고 정상적으로 렌더링되는지 확인합니다."
+    "출력 로그(Output Log)에서 Shader Compile 퍼센트가 멈추지 않고 증가하는지 확인합니다.",
+    "에디터 Viewport에서 머티리얼이 깨지지 않고 정상적으로 렌더링되는지 확인합니다."
   ],
   "prevent": [
     "무거운 에셋은 한 번에 너무 많이 임포트하지 않고 나누어 가져옵니다.",
-    "정기적으로 프로젝트의 Intermediate 및 DerivedDataCache 폴더를 정리합니다."
+    "프로젝트의 Intermediate 및 DerivedDataCache 폴더를 주기적으로 정리합니다."
   ],
   "keywords": [
     "Unreal Engine Shader 멈춤",
@@ -48,5 +47,21 @@
       "author": "TeknoBalta"
     }
   ],
-  "visuals_at": "2026-11-02T14:27:39+00:00"
+  "visuals_at": "2026-11-02T14:27:39+00:00",
+  "improved_at": "2026-12-14T13:53:12+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Shader Compile 중 엔진이 강제로 꺼지는 경우 — GPU Driver 버전 충돌 가능성이 있으므로 최신 Driver로 업데이트합니다.",
+    "특정 머티리얼만 열면 Compile이 멈추는 경우 — 해당 머티리얼 노드에 무한 루프나 잘못된 식이 있는지 확인하고 노드를 수정합니다."
+  ],
+  "faq": [
+    {
+      "q": "DerivedDataCache 폴더를 지워도 프로젝트가 망가지지 않나요?",
+      "a": "네, 안전합니다. DerivedDataCache 폴더는 엔진이 빌드 과정에서 생성하는 임시 캐시이므로 삭제해도 프로젝트를 다시 열 때 자동으로 재생성됩니다."
+    },
+    {
+      "q": "컴파일 속도를 높이려면 어떻게 해야 하나요?",
+      "a": "CPU 코어 수에 따라 컴파일러가 작동하므로 백그라운드 프로그램을 정리하여 CPU 자원을 확보하거나, 하드웨어 성능을 점검하는 것이 좋습니다."
+    }
+  ]
 }

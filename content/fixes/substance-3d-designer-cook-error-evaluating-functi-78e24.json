@@ -4,22 +4,22 @@
   "tool": "Substance 3D",
   "error": "Designer: [Cook] Error evaluating function in FX-Map node because input parameter is zero",
   "title": "Designer: [Cook] Error evaluating function in FX-Map node because input paramete",
-  "summary": "Substance 3D Designer에서 FX-Map 노드를 연산할 때 입력 파라미터 값이 0이어서 발생하는 오류입니다. 주로 나누기 연산이나 크기 조절 과정에서 0으로 나누는 상황이 생길 때 나타납니다.",
+  "summary": "Substance 3D Designer에서 FX-Map 노드 연산 중 입력 파라미터가 0이 되어 발생하는 오류입니다. 주로 함수 내 수식에서 분모가 0이 되거나 파라미터 값이 0으로 설정될 때 나타나며, 값을 0보다 크게 수정하여 해결합니다.",
   "causes": [
-    "FX-Map 노드 내부의 수식이나 함수에서 분모가 0이 되는 연산이 포함된 경우",
-    "입력으로 연결된 노드의 파라미터(예: Scale, Count, Size) 값이 0으로 설정된 경우",
-    "랜덤화 함수나 패턴 생성기에서 크기나 개수 값을 0으로 지정한 경우"
+    "FX-Map 내부 함수 — Division 연산의 분모에 0이 입력되는지 확인합니다.",
+    "입력 파라미터 값 — Scale이나 Count 속성이 0으로 설정되어 있는지 확인합니다.",
+    "패턴 생성기 — 크기나 개수 지정 슬라이더가 0으로 내려가 있는지 확인합니다."
   ],
   "steps": [
     "Graph 뷰에서 오류가 발생한 FX-Map 노드를 더블클릭해 내부로 들어갑니다.",
-    "FX-Map 에디터에서 사용 중인 함수(Function) 노드와 Graph 구조를 살펴봅니다.",
-    "수식 노드 중에서 Division이나 Scale 연산의 입력값으로 0이 들어가는 부분이 있는지 확인합니다.",
-    "입력 파라미터 값이나 슬라이더가 0으로 되어 있다면 최소값(1 또는 0.001 등)으로 수정합니다.",
+    "FX-Map 에디터에서 함수(Function) 노드와 Graph 구조를 살펴봅니다.",
+    "수식 노드에서 Division이나 Scale 연산의 입력값으로 0이 들어가는 부분이 있는지 찾습니다.",
+    "입력 파라미터나 슬라이더 값이 0으로 되어 있다면 최소값(1 또는 0.001 등)으로 수정합니다.",
     "필요한 경우 Clamp 노드를 추가해 파라미터 값이 0 이하로 떨어지지 않도록 방지합니다."
   ],
   "check": [
-    "Substance 3D Designer 상단 메뉴의 Edit → Recompute 또는 F5 키를 눌러 오류가 사라지는지 확인합니다.",
-    "Explorer 패널이나 2D View에서 해당 노드에 더 이상 빨간색 오류 아이콘이 표시되지 않는지 확인합니다."
+    "상단 메뉴 Edit → Recompute 또는 F5 키를 눌러 오류가 사라지는지 확인합니다.",
+    "Explorer 패널이나 2D View에서 해당 노드의 빨간색 오류 아이콘이 사라졌는지 확인합니다."
   ],
   "prevent": [
     "함수 노드를 작성할 때 분모가 0이 되는 상황에 대비해 안전 장치를 마련합니다.",
@@ -47,5 +47,21 @@
       "author": "Andrei Zelenco"
     }
   ],
-  "visuals_at": "2026-12-09T06:48:23+00:00"
+  "visuals_at": "2026-12-09T06:48:23+00:00",
+  "improved_at": "2026-12-14T13:53:09+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Division by zero 오류가 발생할 때 — 함수 노드 내에서 분모가 0이 되는지 수식을 점검합니다.",
+    "Pixel Processor에서 유사한 계산 오류가 날 때 — 입력 이미지나 수식의 범위를 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "FX-Map 내부로 어떻게 들어가나요?",
+      "a": "Graph 뷰에서 해당 FX-Map 노드를 더블클릭하면 내부 노드 Graph로 들어갈 수 있습니다."
+    },
+    {
+      "q": "파라미터가 자꾸 0으로 초기화되는데 어떻게 하나요?",
+      "a": "Inspector 패널에서 해당 파라미터의 Min 값을 0.001 같은 양수로 설정해 0이 입력되는 것을 방지합니다."
+    }
+  ]
 }

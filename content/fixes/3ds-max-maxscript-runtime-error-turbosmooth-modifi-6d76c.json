@@ -4,25 +4,26 @@
   "tool": "3ds Max",
   "error": "MAXScript: Runtime error: TurboSmooth modifier cannot process open mesh boundary",
   "title": "MAXScript: Runtime error: TurboSmooth modifier cannot process open mesh boundary",
-  "summary": "MAXScript 실행 중 메쉬에 열린 경계(Open Edge)가 있는 상태에서 TurboSmooth Modifier를 적용하려 할 때 발생하는 Runtime 오류입니다. TurboSmooth는 닫힌(Closed) 볼륨 형태의 메쉬만 처리할 수 있습니다.",
+  "summary": "메쉬에 뚫린 구멍이나 열린 경계가 있을 때 TurboSmooth를 적용하면 발생하는 MAXScript 오류입니다. Edit Poly 또는 Cap Holes Modifier로 열린 면을 닫은 뒤 다시 실행합니다.",
   "causes": [
-    "구멍이 뚫려 있거나 면이 지워진 열린 메쉬(Open Mesh)에 TurboSmooth Modifier를 Script로 적용한 경우",
-    "Edit Poly 또는 Editable Poly 상태에서 테두리(Border)에 열린 면이 남아 있는 경우",
-    "임포트한 CAD나 외부 파일에 미세한 틈새나 열린 에지가 포함되어 있는 경우"
+    "구멍이 뚫려 있거나 면이 지워진 열린 메쉬(Open Mesh)에 TurboSmooth Modifier를 Script로 적용한 경우 — Viewport나 Edge 서브오브젝트 모드에서 뚫린 경계선이 있는지 확인합니다.",
+    "Edit Poly 또는 Editable Poly 상태에서 테두리(Border)에 열린 면이 남아 있는 경우 — 수정자 패널의 Border 레벨에서 선택된 에지가 열려 있는지 확인합니다.",
+    "임포트한 CAD나 외부 파일에 미세한 틈새나 열린 에지가 포함되어 있는 경우 — 기하학적 메쉬의 끝단 경계가 연결되지 않은 상태를 점검합니다."
   ],
   "steps": [
-    "Command Panel의 Modify 탭에서 해당 오브젝트를 선택합니다.",
-    "Modifier List에서 Edit Poly 또는 Cap Holes Modifier를 추가합니다.",
-    "열린 경계(Open Edge)나 구멍이 있는 부위를 찾아 메쉬를 닫거나 Cap 명령을 실행합니다.",
-    "MAXScript 코드에서 TurboSmooth 적용 전에 해당 오브젝트가 닫힌 상태인지 확인하는 조건문을 추가합니다."
+    "Command Panel → Modify 탭에서 오류가 발생한 오브젝트를 선택합니다.",
+    "Modifier List에서 Cap Holes 또는 Edit Poly를 추가합니다.",
+    "열린 경계(Open Edge)가 있는 부위를 찾아 면을 닫거나 Cap 명령을 실행합니다.",
+    "Modifier List에서 TurboSmooth를 다시 추가하여 메쉬가 정상적으로 부드러워지는지 확인합니다.",
+    "MAXScript 코드에서 TurboSmooth를 적용하기 전에 오브젝트가 닫힌 상태인지 확인하는 예외 처리 구문을 추가합니다."
   ],
   "check": [
-    "Viewport에서 오브젝트의 모든 면이 끊김 없이 연결되어 있는지 확인합니다.",
+    "Viewport에서 오브젝트의 모든 면과 에지가 끊김 없이 닫혀 있는지 확인합니다.",
     "MAXScript Listener 창에서 오류 없이 TurboSmooth Modifier가 정상 적용되는지 확인합니다."
   ],
   "prevent": [
-    "TurboSmooth를 적용하기 전에 항상 메쉬의 캡 상태와 열린 경계 여부를 검사합니다.",
-    "Editable Poly 변환 전 Cap Holes나 Symmetrical 검사를 수행합니다."
+    "TurboSmooth를 적용하기 전에 Script 상에서 메쉬의 열린 경계 여부를 검사하는 조건을 넣습니다.",
+    "Editable Poly로 변환하거나 Script를 실행하기 전 Cap Holes 검사를 수행합니다."
   ],
   "keywords": [
     "TurboSmooth 오류",
@@ -46,5 +47,21 @@
       "author": "3DS CREATION"
     }
   ],
-  "visuals_at": "2026-12-12T01:30:25+00:00"
+  "visuals_at": "2026-12-12T01:30:25+00:00",
+  "improved_at": "2026-12-14T13:53:15+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "오브젝트에 서로 떨어진 별개의 요소(Element)가 섞여 있어 오류가 날 때 — Slice 또는 Attach 상태를 정리한 뒤 Script를 실행합니다.",
+    "복잡한 파라미터 구조로 인해 Script 실행 중 인덱스 충돌이 발생할 때 — 선택된 노드의 유효성을 먼저 검사하는 코드를 추가합니다."
+  ],
+  "faq": [
+    {
+      "q": "열린 경계가 어디에 있는지 어떻게 찾나요?",
+      "a": "Modifier List에서 Edit Poly를 추가한 뒤 3번(Border) 서브오브젝트 레벨로 전환하면 뚫린 경계선이 빨간색 윤곽선으로 표시됩니다."
+    },
+    {
+      "q": "스크립트에서 이 오류를 미리 방지하려면 어떻게 하나요?",
+      "a": "maxops.clonenodes 또는 서브오브젝트 처리 전 메쉬의 에지 상태나 표면 닫힘 여부를 조건문으로 확인하도록 코드를 수정합니다."
+    }
+  ]
 }

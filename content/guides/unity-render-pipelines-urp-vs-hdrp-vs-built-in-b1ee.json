@@ -5,15 +5,15 @@
   "group": "입문",
   "name": "Render pipelines (URP vs HDRP vs Built-in)",
   "title": "렌더 파이프라인 고르기 — URP·HDRP·Built-in",
-  "summary": "Unity의 렌더 파이프라인은 게임과 프로젝트의 그래픽 품질, 플랫폼 성능, 타겟 디바이스에 맞춰 렌더링 방식을 선택하는 핵심 시스템입니다. Unity 7부터는 기존 Built-in Render Pipeline이 공식 폐지되고 URP로 전면 전환되며, Surface Cache GI 기반의 실시간 간접광 연산 기능과 CoreCLR 전환에 따른 런타임 성능 개선이 추가되었습니다.",
+  "summary": "Unity의 렌더 파이프라인 URP, HDRP, Built-in을 비교하고 프로젝트에 맞는 렌더링 방식을 선택할 때 사용합니다. Unity 렌더 파이프라인 시스템과 설정 방법을 다룹니다.",
   "when": [
-    "모바일, PC, 콘솔을 아우르는 범용성과 최신 URP 그래픽 기능을 활용할 때",
-    "PC 및 콘솔 플랫폼에서 하이엔드 실사풍 그래픽과 물리 기반 실시간 라이팅을 구현할 때",
-    "기존 Built-in Render Pipeline 프로젝트를 URP 또는 HDRP로 마이그레이션할 때"
+    "모바일과 PC를 아우르는 범용성 높은 프로젝트에서 URP 그래픽 기능을 적용할 때",
+    "PC 및 콘솔 환경에서 고품질 실사풍 그래픽과 물리 기반 라이팅을 구현할 때",
+    "기존 Built-in Render Pipeline 프로젝트를 새로운 파이프라인으로 전환할 때"
   ],
   "steps": [
-    "Unity Hub를 실행하고 New Project를 눌러 원하는 렌더 파이프라인 Template(Universal 또는 High Definition)을 선택합니다.",
-    "프로젝트 창(Project Window)에서 우클릭 후 Create → Rendering 메뉴로 이동하여 렌더 파이프라인 에셋을 생성합니다.",
+    "Unity Hub를 열고 New Project를 눌러 원하는 렌더 파이프라인 Template을 선택합니다.",
+    "프로젝트 창에서 우클릭 후 Create → Rendering 메뉴로 이동하여 렌더 파이프라인 에셋을 생성합니다.",
     "Edit → Project Settings → Graphics 항목으로 이동합니다.",
     "Scriptable Render Pipeline Settings 슬롯에 생성한 Render Pipeline Asset을 드래그하여 적용합니다."
   ],
@@ -49,11 +49,11 @@
       ]
     },
     {
-      "title": "PC/콘솔 AAA급 실사풍 그래픽 구현 (HDRP)",
+      "title": "PC 및 콘솔 AAA급 실사풍 그래픽 구현 (HDRP)",
       "steps": [
         "High Definition RP Template으로 프로젝트를 시작합니다.",
-        "Volume 컴포넌트를 생성하여 글로벌 볼륨(Global Volume)에 할당합니다.",
-        "물리 기반 조명과 고도화된 반사 효과를 적용하여 실사풍 비주얼을 연출합니다."
+        "Volume 컴포넌트를 생성하여 글로벌 볼륨에 할당합니다.",
+        "물리 기반 조명과 고도화된 반사 효과를 적용하여 비주얼을 연출합니다."
       ]
     },
     {
@@ -66,9 +66,9 @@
     }
   ],
   "mistakes": [
-    "Built-in 파이프라인용 머티리얼을 URP나 HDRP 프로젝트에 그대로 가져다 쓴 경우 → Edit → Rendering 메뉴를 통해 URP 또는 HDRP용 Shader로 일괄 변환(Upgrade Materials)을 실행합니다.",
-    "URP 프로젝트에서 잘못된 렌더러 에셋을 참조한 경우 → Project Settings의 Graphics와 Quality 탭 양쪽에 올바른 Render Pipeline Asset 및 Renderer가 등록되어 있는지 확인합니다.",
-    "품질 설정 누락으로 모바일 기기에서 프레임 저하가 발생하는 경우 → Quality Settings에서 섀도우 거리와 렌더 스케일(Render Scale)을 낮추어 성능을 확보합니다."
+    "Built-in 파이프라인용 머티리얼을 URP나 HDRP 프로젝트에 그대로 가져다 쓴 경우 → Edit → Rendering 메뉴를 통해 URP 또는 HDRP용 Shader로 일괄 변환을 실행합니다.",
+    "URP 프로젝트에서 잘못된 렌더러 에셋을 참조한 경우 → Project Settings의 Graphics와 Quality 탭 양쪽에 올바른 Render Pipeline Asset이 등록되어 있는지 확인합니다.",
+    "품질 설정 누락으로 모바일 기기에서 프레임 저하가 발생하는 경우 → Quality Settings에서 섀도우 거리와 렌더 스케일을 낮추어 성능을 확보합니다."
   ],
   "related": [
     "Universal Render Pipeline",
@@ -141,12 +141,13 @@
       ]
     }
   ],
-  "improved_at": "2026-12-03T01:38:50.656680+00:00",
-  "improve_note": "Unity 7 관련 비공식/검증되지 않은 렌더링 기능 언급을 제거하고, 표준적인 URP/HDRP 설정 절차와 실무 중심의 실수 및 예시로 보완함.",
+  "improved_at": "2026-12-14T13:51:40.735552+00:00",
+  "improve_note": "한국어 윤문 지침에 맞춰 문장을 정돈하고 검색용 요약 및 단계를 다듬음",
   "qa_at": "2026-12-07T22:31:39+00:00",
   "qa": {
     "score": 9,
     "defects": [],
     "fix_hint": "공식 문서 및 로드맵 기준에 맞춘 렌더 파이프라인 설정 절차와 파라미터 설명을 유지합니다."
-  }
+  },
+  "doc_verdict": "no_doc"
 }
