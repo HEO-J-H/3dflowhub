@@ -1,0 +1,38 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-skin-modifier-cann-d2c54",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Skin modifier cannot influence zero vertices",
+  "title": "MAXScript: Runtime error: Skin modifier cannot influence zero vertices 오류 해결 방법",
+  "summary": "MAXScript로 Skin Modifier를 제어할 때 영향받는 Vertex가 없을 때 발생하는 오류입니다. 스킨의 엔벨롭 범위가 너무 작거나 본에 할당된 Vertex가 없을 때 발생합니다.",
+  "causes": [
+    "Skin Modifier에 등록된 본(Bone)이 있지만 어떤 Vertex에도 웨이트가 전혀 할당되지 않은 경우",
+    "Script로 엔벨롭(Envelope) 크기나 반경을 0 또는 너무 작게 설정해 Vertex가 포함되지 않은 경우",
+    "선택한 Vertex 그룹(Vertex Selection)이 비어 있는 상태에서 웨이트 관련 MAXScript 명령을 실행한 경우"
+  ],
+  "steps": [
+    "3ds Max에서 해당 오브젝트를 선택하고 Modifier Stack에서 Skin을 선택합니다.",
+    "Modifier 패널의 Parameters 롤아웃에서 Edit Envelopes를 켭니다.",
+    "Select 롤아웃에서 Vertices를 켜고 메시의 버텍스들이 본에 제대로 포함되어 있는지 확인합니다.",
+    "만약 웨이트가 없다면 Weight Table 또는 Paint Weights를 사용해 Vertex 웨이트를 지정합니다.",
+    "MAXScript로 제어하는 경우, Script 실행 전에 해당 본에 Vertex가 포함되어 있는지 검사하는 조건문을 추가합니다."
+  ],
+  "check": [
+    "MAXScript 리스너(F11)에서 에러 없이 코드가 실행되는지 확인합니다.",
+    "Viewport에서 본을 움직였을 때 메쉬가 정상적으로 따라 움직이는지 확인합니다."
+  ],
+  "prevent": [
+    "Script로 Skin Modifier를 자동화할 때 Vertex 웨이트나 본 할당 상태를 먼저 검사하는 예외 처리를 작성합니다.",
+    "엔벨롭 반경(Radius) 값을 설정할 때 0 이하의 값이 들어가지 않도록 최소값 제한을 둡니다."
+  ],
+  "keywords": [
+    "MAXScript Skin 에러",
+    "Skin modifier cannot influence zero vertices",
+    "3ds Max 스킨 오류",
+    "MAXScript 스킨 웨이트",
+    "Skin modifier zero vertices"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-14T05:19:20+00:00"
+}

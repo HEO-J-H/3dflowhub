@@ -1,0 +1,38 @@
+{
+  "id": "unreal-engine-logstaticmesh-warning-static-mesh-ha-56ae4",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogStaticMesh: Warning: Static mesh has zero triangle area",
+  "title": "LogStaticMesh: Warning: Static mesh has zero triangle area 오류 해결 방법",
+  "summary": "Unreal Engine에서 Static Mesh 에셋의 삼각형 면적이 0이거나 너무 작아 렌더링이나 충돌 계산을 할 수 없을 때 발생하는 경고 메시지입니다. 3D 모델의 폴리곤이 한 점이나 직선으로 무너져 있을 때 나타납니다.",
+  "causes": [
+    "3D DCC 툴에서 모델링 중 Vertex가 한 점이나 선으로 겹쳐 0 면적의 폴리곤이 생성된 경우",
+    "FBX Import 과정에서 스케일 설정 오류나 단위(Unit) 변환 문제로 메쉬가 납작해진 경우",
+    "디지털 스컬프팅이나 Retopology 작업 중 잘못 정리된 면이 포함된 경우"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 발생하는 Static Mesh 에셋을 더블클릭하여 Static Mesh Editor를 엽니다.",
+    "Details 패널에서 Build Settings 섹션을 찾습니다.",
+    "Build Settings 안의 Remove Degenerates 옵션이 체크되어 있는지 확인하고 켭니다.",
+    "상단 메뉴의 Apply Changes 버튼을 클릭하여 메쉬를 다시 빌드합니다.",
+    "여전히 경고가 발생한다면 Blender나 3ds Max 등 원본 3D DCC 툴에서 모델을 열고 Merge by Distance(Blender)나 Weld(3ds Max)를 실행해 겹친 Vertex를 정리합니다."
+  ],
+  "check": [
+    "Output Log에서 해당 Static Mesh에 대한 Warning 메시지가 사라졌는지 확인합니다.",
+    "Viewport에서 에셋이 깨지지 않고 정상적으로 렌더링되는지 확인합니다."
+  ],
+  "prevent": [
+    "3D DCC 툴에서 모델을 Export 전에 면적이 0인 폴리곤이나 겹친 Vertex가 없는지 정리합니다.",
+    "FBX Import 시 Import Uniform Scale 설정을 확인하여 모델 크기가 의도치 않게 압축되지 않도록 합니다."
+  ],
+  "keywords": [
+    "Static mesh has zero triangle area",
+    "Unreal 제로 삼각형 면적 경고",
+    "LogStaticMesh zero triangle",
+    "Unreal 메시 오류 해결",
+    "Static mesh degenerate 면적"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-14T05:19:25+00:00"
+}
