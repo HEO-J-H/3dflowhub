@@ -4,23 +4,26 @@
   "tool": "ZBrush",
   "error": "Zplugin: DynaMesh failed because mesh has open holes",
   "title": "Zplugin: DynaMesh failed because mesh has open holes 오류 해결 방법",
-  "summary": "ZBrush에서 DynaMesh를 실행할 때 메쉬에 뚫린 구멍(Open Holes)이 존재하여 볼륨을 계산할 수 없을 때 발생하는 오류입니다. 메쉬가 완전히 닫힌 볼륨 형태가 아닐 때 나타납니다.",
+  "summary": "ZBrush에서 DynaMesh 실행 시 메쉬에 열린 구멍이 있어 볼륨 계산이 안 되는 오류입니다. Tool ➔ Geometry ➔ Modify Topology의 Close Holes로 구멍을 막아 해결합니다.",
   "causes": [
-    "메쉬의 일부 면이 삭제되었거나 열려 있는 경우",
-    "두께가 없는 얇은 평면 구조에 DynaMesh를 실행한 경우",
-    "오픈된 경계(Open Boundary)가 포함된 오브젝트를 가져온 경우"
+    "메쉬의 일부 면이 삭제되었거나 열려 있는 경우 — Tool ➔ Geometry ➔ Modify Topology에서 구멍이 있는 경계선을 확인합니다.",
+    "두께가 없는 얇은 평면 구조에 DynaMesh를 실행한 경우 — Viewport에서 두께가 결여된 단일 면 형태인지 관찰합니다.",
+    "외부 파일(OBJ, FBX)을 임포트할 때 결합이 끊어진 경우 — 폴리그룹 경계나 열린 엣지(Open Edge) 상태를 확인합니다."
   ],
   "steps": [
-    "Tool → Geometry → Modify Topology 패널로 이동합니다.",
-    "Close Holes 버튼을 클릭하여 열린 구멍을 자동으로 막아줍니다.",
-    "구멍이 너무 크거나 자동으로 막히지 않으면 ZModeler 브러시나 Close Holes 기능으로 수동 정리합니다.",
-    "구멍을 모두 막은 뒤 다시 DynaMesh를 실행합니다."
+    "ZBrush 우측의 Tool Palette를 엽니다.",
+    "Geometry 탭을 클릭하여 하위 메뉴를 펼칩니다.",
+    "Modify Topology 패널을 엽니다.",
+    "Close Holes 버튼을 클릭하여 열린 구멍을 자동으로 막습니다.",
+    "구멍이 너무 크거나 자동으로 막히지 않으면 ZModeler 브러시(B키 누르고 Z, M)를 선택해 엣지를 수동으로 연결합니다.",
+    "구멍을 모두 막은 뒤 상단 DynaMesh 버튼을 다시 클릭합니다."
   ],
   "check": [
-    "Tool → Geometry 패널에서 DynaMesh를 다시 실행했을 때 에러 메시지 없이 볼륨이 재구성되는지 확인합니다."
+    "Tool ➔ Geometry 패널에서 DynaMesh를 재실행했을 때 에러 메시지 없이 폴리곤이 재구성되는지 확인합니다.",
+    "Viewport에서 모델의 열린 면이 완전히 닫혔는지 확인합니다."
   ],
   "prevent": [
-    "DynaMesh를 실행하기 전에 메쉬에 열린 면이 없는지 확인합니다.",
+    "DynaMesh를 실행하기 전에 메쉬에 열린 구멍이 없는지 확인합니다.",
     "외부 파일(OBJ, FBX)을 임포트할 때 면의 결합 상태를 점검합니다."
   ],
   "keywords": [
@@ -45,5 +48,21 @@
       "author": "Pablo Muñoz Gómez"
     }
   ],
-  "visuals_at": "2026-12-14T05:29:05+00:00"
+  "visuals_at": "2026-12-14T05:29:05+00:00",
+  "improved_at": "2026-12-14T07:49:20+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "메쉬가 서로 겹쳐서 DynaMesh가 뭉개질 경우 — Tool ➔ Geometry ➔ DynaMesh의 Resolution 값을 조정하거나 그룹을 분리합니다.",
+    "너무 낮은 폴리곤 밀도로 인해 구멍이 생기는 경우 — Geometry ➔ Divide로 폴리곤을 나눈 뒤 다시 시도합니다."
+  ],
+  "faq": [
+    {
+      "q": "Close Holes를 눌러도 구멍이 안 막혀요.",
+      "a": "구멍의 크기가 너무 크거나 엣지가 복잡하게 얽혀 있으면 자동 기능으로 막히지 않습니다. ZModeler 브러시의 Bridge나 Close 기능으로 직접 메쉬를 연결해야 합니다."
+    },
+    {
+      "q": "DynaMesh를 쓸 때 꼭 메쉬가 닫혀 있어야 하나요?",
+      "a": "그렇습니다. DynaMesh는 볼륨(부피)을 기준으로 폴리곤을 재구성하므로, 구멍이 뚫려 내부와 외부가 구분이 안 되면 연산에 실패합니다."
+    }
+  ]
 }
