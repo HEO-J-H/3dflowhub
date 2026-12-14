@@ -1,46 +1,56 @@
 {
-  "title_ko": "EmbodiChain Gaussian Splatting 기반 Physical AI 플랫폼",
+  "title_ko": "EmbodiChain — 물리 AI를 위한 생성형 시뮬레이션 플랫폼",
   "title": "EmbodiChain: Generative Simulation and Model Learning for Physical AI",
   "url": "https://arxiv.org/abs/2612.18550v1",
   "domain": "AI 3D",
   "category": "로보틱스·월드모델",
   "topic": "연구·논문",
   "tags": [
-    "Gaussian Splatting",
+    "EmbodiChain",
     "Physical AI",
-    "Real2Sim",
-    "DexSim",
-    "시뮬레이션"
+    "Gaussian Splatting",
+    "Simulation",
+    "DexForce"
   ],
-  "summary": "EmbodiChain은 실세계 재현과 가상 시뮬레이션을 연결하는 통합 플랫폼으로, 미분 가능한 3D Gaussian Splatting과 다중 물리 엔진을 통해 물리 AI 학습을 지원합니다.",
-  "insight": "이 논문은 3D Gaussian Splatting을 Robotics 시뮬레이션에 결합하여 실제 환경을 가상 세계로 빠르게 변환하고 역학 모델을 학습할 수 있는 방법을 제시합니다. 물리 기반 AI 에이전트의 시뮬레이션 환경 구축 주기를 단축하려는 연구자에게 유용합니다.",
-  "try_it": [],
+  "summary": "Real2Sim과 Gen2Sim을 통합하여 시뮬레이션 준비 완료된 월드를 구축하고, Neural Network 정책 및 동역학 모델 학습을 지원하는 통합 플랫폼입니다.",
+  "insight": "이 연구는 향후 3D 아티스트와 Technical Director가 AI 학습을 위한 대규모 합성 데이터와 물리적으로 정확한 시뮬레이션 환경을 구축할 때 중요한 기반이 될 수 있습니다. (가능성) 특히 복잡한 물리 상호작용과 렌더링을 시뮬레이션에서 미리 검증하고 파이프라인에 도입하는 데 기여할 수 있습니다.",
+  "try_it": [
+    "GitHub 저장소(github.com/DexForce/EmbodiChain)를 방문하여 소스 코드와 플랫폼 문서를 확인합니다."
+  ],
   "sections": [
     {
-      "heading": "EmbodiChain 플랫폼 구조와 핵심 목표",
-      "body": "Physical AI는 물리 세계가 어떻게 변화하고 로봇이 그 안에서 어떻게 상호작용하는지 학습해야 합니다. EmbodiChain은 생성 시뮬레이션과 Neural Network 정책, 그리고 동역학 모델 학습을 연결하는 통합 플랫폼입니다. 에셋, 장면, 로봇 모션의 구조화된 변형을 통해 시뮬레이션 환경의 범위를 확장합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "물리 AI(Physical AI)는 물리 세계가 진화하는 방식과 에이전트가 그 안에서 행동하는 방식을 모두 배워야 합니다. 하지만 하드웨어에서 물리적 조건을 재현하는 데 드는 시간과 비용, 그리고 수집된 궤적의 한계로 인해 필요한 규모의 경험을 수집하기 어렵습니다."
     },
     {
-      "heading": "DexSim을 활용한 고성능 멀티패스 시뮬레이션",
-      "body": "DexSim은 고성능 다중 물리 시뮬레이션과 높은 처리량의 다중 모달 배치 렌더링을 제공합니다. 여기에는 미분 가능한 3D Gaussian Splatting과 재조명이 가능한 Gaussian-mesh 렌더링 기능이 포함됩니다. 이를 통해 시각적 충실도가 높은 가상 환경을 구성하고 다양한 상호작용을 테스트할 수 있습니다."
+      "heading": "핵심 아이디어",
+      "body": "EmbodiChain은 생성형 시뮬레이션(Generative Simulation)과 Neural Network 정책(neural policy), 그리고 동역학 모델 학습을 연결하는 통합 플랫폼을 제시합니다. DexSim을 통한 고성능 물리 시뮬레이션과 렌더링, 공통 작업 실행 레이어를 결합합니다."
     },
     {
-      "heading": "DexUni Solver와 복합 물리 역학",
-      "body": "DexUni Solver는 강체, 관절체, 변형체, 유체 역학을 모두 지원합니다. 구성적이고 결합된 암시적 백엔드를 활용하여 복잡한 물리 현상을 정확하게 계산합니다. 이를 통해 다양한 물리적 상호작용을 시뮬레이션 내에서 일관되게 처리할 수 있습니다."
+      "heading": "방법 (단계)",
+      "body": "1) Real2Sim과 Gen2Sim을 통해 관측 및 시연에서 자산, 장면, 작업을 구축합니다. 2) DexSim 및 DexUni Solver를 통해 강체, 다관절, 변형체, 유체 역학을 시뮬레이션합니다. 3) Task Program을 통해 선언적 작업 명세로 로봇과 장면에 역할을 바인딩하고 실행합니다. 4) ODS 및 DAgger 등을 통해 모방 학습, 강화 학습, 동역학 모델 학습을 수행합니다."
     },
     {
-      "heading": "작업 실행 레이어와 모델 학습 연동",
-      "body": "공유 작업 실행 레이어는 선언적 로봇 작업 사양을 로봇과 장면에 바인딩합니다. 재사용 가능한 기술을 결합하고 물리적 결과를 평가하여 모방 학습, 강화 학습, 그리고 감독 동역학 모델링을 지원합니다. 수치 시뮬레이션과 학습된 동역학을 결합하여 모델 기반 예측과 계획을 가능하게 합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "논문에서는 시뮬레이션 성능과 충실도, 교차 embodiment 작업 실행, 경험 생성, 그리고 조작 및 보행을 위한 모델 학습을 벤치마크와 응용 연구를 통해 검토했습니다."
+    },
+    {
+      "heading": "아직 못 하는 것",
+      "body": "시뮬레이션과 실제 환경 간의 불일치(discrepancies)를 줄이고 하드웨어 피드백 루프를 통해 시뮬레이션과 학습을 지속적으로 정제하는 과정이 필요하며, 플랫폼 전체의 확장성과 복잡한 실제 환경 적응에는 지속적인 연구가 요구됩니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "EmbodiChain은 오픈소스로 공개되어 있으며, GitHub(github.com/DexForce/EmbodiChain)에서 확인할 수 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "EmbodiChain은 어떤 플랫폼인가요?",
-      "a": "생성 시뮬레이션과 Neural Network 정책, 동역학 모델 학습을 연결하여 물리 AI의 예측, 상호작용, 의사결정을 지원하는 통합 플랫폼입니다."
+      "q": "EmbodiChain은 어떤 문제를 해결하기 위한 플랫폼인가요?",
+      "a": "물리 AI를 위해 생성형 시뮬레이션과 Neural Network 정책 및 동역학 모델 학습을 연결하여, 다양한 물리적 경험과 예측·상호작용·의사결정을 지원하는 통합 플랫폼입니다."
     },
     {
-      "q": "DexSim의 주요 렌더링 특징은 무엇인가요?",
-      "a": "미분 가능한 3D Gaussian Splatting과 재조명이 가능한 Gaussian-mesh 렌더링을 통해 고성능 멀티패스 시뮬레이션과 배치 렌더링을 수행합니다."
+      "q": "소스 코드는 어디서 확인할 수 있나요?",
+      "a": "GitHub(github.com/DexForce/EmbodiChain)을 통해 오픈소스로 공개되어 있습니다."
     }
   ],
   "media": {
@@ -51,5 +61,17 @@
   "notion_id": "",
   "id": "2026-12-14-259d853ee9a2ff4d",
   "img_tried": true,
-  "img_ok": "2026-12-14T17:51:25+00:00"
+  "img_ok": "2026-12-14T17:51:25+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/DexForce/EmbodiChain",
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-14T18:01:21+00:00"
 }
