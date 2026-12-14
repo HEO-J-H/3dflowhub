@@ -1,0 +1,165 @@
+{
+  "id": "blender-geometry-nodes-a73f",
+  "guide_id": "blender-geometry-nodes-a73f",
+  "tool": "Blender",
+  "name": "Geometry Nodes",
+  "title": "Blender Geometry Nodes 기초 가이드",
+  "overview": "Blender의 Geometry Nodes는 볼륨과 메시를 포함한 다양한 지오메트리 데이터를 노드 기반으로 생성하고 변형하는 절차적 시스템입니다. 원본 메시를 직접 수정하지 않는 비파괴 방식으로 복잡한 에셋을 대량 배치하거나 실시간으로 형태를 바꿀 수 있습니다.",
+  "access": "3D Viewport 상단 워크스페이스 탭에서 Geometry Nodes를 선택하거나, 작업할 오브젝트를 고른 뒤 Properties 패널의 Modifier 탭에서 Add Modifier → Geometry Nodes를 누릅니다.",
+  "options": [
+    {
+      "name": "Group Input",
+      "value": "",
+      "effect": "외부 모디파이더 패널이나 다른 노드 그룹에서 데이터를 받아옵니다.",
+      "tip": "수치나 파라미터를 모디파이더 패널로 노출해 재사용성을 높입니다."
+    },
+    {
+      "name": "Group Output",
+      "value": "",
+      "effect": "편집된 최종 지오메트리 데이터를 Viewport로 내보냅니다.",
+      "tip": "반드시 최종 지오메트리 소켓이 출력 노드에 연결되어야 화면에 보입니다."
+    },
+    {
+      "name": "Set Position",
+      "value": "",
+      "effect": "선택된 지오메트리 점들의 위치나 오프셋을 이동시킵니다.",
+      "tip": "노이즈 텍스처를 연결해 표면을 울퉁불퉁하게 왜곡할 때 씁니다."
+    },
+    {
+      "name": "Position",
+      "value": "",
+      "effect": "메시를 구성하는 각 Vertex의 공간 좌표 데이터를 가져옵니다.",
+      "tip": "수치 계산이나 벡터 연산의 기준으로 활용합니다."
+    },
+    {
+      "name": "Index",
+      "value": "",
+      "effect": "각 Vertex, 에지, 면, Instance의 고유 번호(인덱스)를 반환합니다.",
+      "tip": "Modulo 노드와 결합해 규칙적인 패턴으로 요소를 선택합니다."
+    },
+    {
+      "name": "Selection",
+      "value": "",
+      "effect": "노드 효과가 적용될 영역이나 대상을 Mask 형태로 지정합니다.",
+      "tip": "특정 Vertex 그룹이나 조건식의 결과를 연결합니다."
+    },
+    {
+      "name": "Density",
+      "value": "",
+      "effect": "분산 노드에서 단위 면적당 생성되는 오브젝트의 밀도를 조절합니다.",
+      "tip": "텍스처를 연결해 밀도를 부분적으로 다르게 제어할 수 있습니다."
+    },
+    {
+      "name": "Scale",
+      "value": "",
+      "effect": "생성되거나 분산된 Instance 오브젝트의 크기를 조절합니다.",
+      "tip": "Random Value 노드를 연결해 크기에 무작위성을 부여합니다."
+    },
+    {
+      "name": "Seed",
+      "value": "",
+      "effect": "무작위 배치나 노이즈 효과의 난수 패턴을 변경합니다.",
+      "tip": "마음에 들지 않는 배치 결과가 나올 때 값을 바꿔 형태를 재조정합니다."
+    },
+    {
+      "name": "Bake",
+      "value": "",
+      "effect": "무거운 노드 연산 결과를 캐시하여 실시간 성능을 확보합니다.",
+      "tip": "시뮬레이션이나 복잡한 반복 연산 단계 뒤에 배치해 Viewport 속도를 높입니다."
+    },
+    {
+      "name": "Bounding Box",
+      "value": "",
+      "effect": "지오메트리를 감싸는 최소 크기의 직육면체 외곽 상자를 생성합니다.",
+      "tip": "오브젝트의 전체 크기나 중심점을 기준으로 다른 요소를 배치할 때 씁니다."
+    },
+    {
+      "name": "Convex Hull",
+      "value": "",
+      "effect": "오브젝트 외곽을 감싸는 매끄러운 볼록 껍질 형태를 만듭니다.",
+      "tip": "흩어진 점이나 복잡한 파편을 하나의 덩어리로 묶을 때 유용합니다."
+    },
+    {
+      "name": "Merge by Distance",
+      "value": "",
+      "effect": "설정한 거리 안에 있는 가까운 버텍스들을 하나로 병합합니다.",
+      "tip": "불필요하게 겹친 지오메트리를 정리하고 면을 합칠 때 씁니다."
+    },
+    {
+      "name": "Transform Geometry",
+      "value": "",
+      "effect": "지오메트리의 위치, 회전, 크기를 수치 입력으로 변환합니다.",
+      "tip": "노드 내부에서 특정 파츠만 따로 떼어내 위치를 옮길 때 사용합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Modifier Mode",
+      "desc": "일반 오브젝트에 모디파и더로 추가하여 절차적 수정 작업을 수행합니다."
+    },
+    {
+      "name": "Tool Mode",
+      "desc": "에디트 모드에서 선택한 요소를 직접 편집하는 절차적 도구로 활용합니다."
+    },
+    {
+      "name": "Scene Mode",
+      "desc": "씬 전체의 데이터를 다루며 월드 단위의 에셋 배치를 제어합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "노이즈를 활용한 지형 높낮이 변형",
+      "steps": [
+        "Grid 노드를 추가해 기본 평면 지오메트리를 생성합니다.",
+        "Set Position 노드를 Mesh 라인 중간에 연결합니다.",
+        "Noise Texture 노드의 Color 출력을 Set Position의 Offset 입력에 연결합니다.",
+        "Math 노드를 추가해 노이즈의 높이 값을 조절하고 최종 출력을 확인합니다."
+      ]
+    },
+    {
+      "title": "지형 표면에 무작위 나무 배치하기",
+      "steps": [
+        "배치 대상이 될 지형 오브젝트를 준비하고 Geometry Nodes 모디파이더를 추가합니다.",
+        "Distribute Points on Faces 노드를 연결해 지형 표면에 점을 뿌립니다.",
+        "Instance on Points 노드를 추가하고 생성할 나무 에셋을 연결합니다.",
+        "Random Value 노드를 Scale에 연결해 나무들의 크기를 다양하게 만듭니다."
+      ]
+    },
+    {
+      "title": "커브를 따라 늘어나는 파이프 제작",
+      "steps": [
+        "Curve 네비게이션에서 뱌지어 커브를 생성하고 노드 모디파이더를 지정합니다.",
+        "Curve to Mesh 노드를 추가하고 Profile Curve에 소형 원형 커브를 연결합니다.",
+        "Cap Ends 옵션을 켜서 파이프 양쪽 단면을 막아줍니다.",
+        "Viewport에서 커브 제어점을 움직여 실시간으로 파이프 형태를 수정합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "복잡한 반복 연산이나 Simulator 노드 뒤쪽에 Bake 노드를 추가하여 매 프레임 계산을 줄입니다.",
+    "Distribute Points on Faces 노드의 Density 값을 낮춰 Viewport 작업 중 폴리곤 부하를 줄입니다.",
+    "불필요한 고해상도 지오메트리는 노드 초반부에서 Bounding Box나 Decimate 노드로 간소화합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "노드 에디터에서 수정을 했는데 Viewport의 오브젝트가 아무 변화가 없습니다.",
+      "fix": "노드 네트워크의 마지막 출력이 Group Output 노드의 Geometry 소켓에 바르게 연결되어 있는지 확인합니다."
+    },
+    {
+      "symptom": "Instance on Points로 배치한 오브젝트가 보이지 않습니다.",
+      "fix": "Instance 소켓에 연결된 원본 에셋이 올바른지 확인하고, 콜렉션이나 오브젝트가 비어 있지 않은지 점검합니다."
+    },
+    {
+      "symptom": "Set Position 노드를 연결하자마자 모델이 한쪽으로 쏠리거나 사라집니다.",
+      "fix": "Offset 입력에 직접 큰 값이 들어갔는지 확인하고, Vector Math 노드를 중간에 넣어 값의 강도를 낮춥니다."
+    },
+    {
+      "symptom": "Modifier 패널에서 커스텀 파라미터 조절이 작동하지 않습니다.",
+      "fix": "Group Input 노드에서 해당 파라미터가 올바른 데이터 타입으로 우측 사이드바 패널에 노출되었는지 확인합니다."
+    }
+  ],
+  "versions": "Blender 버전마다 노드 인터페이스와 일부 노드 이름이 개편될 수 있으며, 최신 버전 기준 메뉴 경로와 입력 소켓 명칭을 우선 참조합니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/index.html",
+  "grounded": true,
+  "at": "2026-12-14T14:58:02+00:00"
+}
