@@ -1,0 +1,96 @@
+{
+  "id": "3d-open-cascade-mesh-8341",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "CAD 테셀레이션",
+  "name": "Open CASCADE mesh",
+  "title": "Open CASCADE로 CAD(STEP)를 정밀하게 메시로 바꾸기",
+  "summary": "Open CASCADE Technology(OCCT)의 BRepMesh_IncrementalMesh를 활용해 정밀한 엔지니어링 CAD 형상을 실시간 렌더링용 폴리곤 메시로 자동 변환합니다.",
+  "when": [
+    "복잡한 CAD(BRep) 데이터를 게임 엔진이나 3D DCC에서 다룰 수 있는 삼각형 메시로 바꿀 때",
+    "엔지니어링 모델을 신속하게 프로토타이핑용 STL 포맷으로 내보내야 할 때",
+    "C++ 코드 및 자동화 Pipeline 프로그래머틱하게 메시 생성 공정을 구축할 때"
+  ],
+  "steps": [
+    "C++ 개발 환경에서 Open CASCADE 헤더 파일(#include <BRepMesh_IncrementalMesh.hxx> 등)을 포함합니다.",
+    "BRepPrimAPI_MakeCylinder 등을 이용해 변환할 원본 BRep 형태의 TopoDS_Shape 객체를 정의합니다.",
+    "IMeshTools_Parameters 구조체를 생성하여 Deflection(선형 편차)과 Angle(각도 편차) 값을 설정합니다.",
+    "BRepMesh_IncrementalMesh 클래스 생성자에 형상 객체와 파라미터를 전달하여 메시 생성 객체를 초기화합니다.",
+    "GetStatusFlags() 메서드를 호출하여 메시 생성 상태 플래그를 확인하고 변환 성공 여부를 검증합니다."
+  ],
+  "params": [
+    {
+      "name": "Deflection",
+      "desc": "메시 표면이 원본 곡선과 벌어지는 최대 허용 거리(선형 편차)를 지정합니다."
+    },
+    {
+      "name": "Angle",
+      "desc": "인접 삼각형 사이의 최대 허용 각도 편차를 설정해 곡면의 부드러움을 조절합니다."
+    },
+    {
+      "name": "InParallel",
+      "desc": "멀티코어 CPU를 활용해 병렬 연산으로 메시 생성 속도를 높입니다."
+    },
+    {
+      "name": "Relative",
+      "desc": "편차 값에 모델 크기를 상대적으로 반영할지 여부를 결정합니다."
+    },
+    {
+      "name": "MinSize",
+      "desc": "메시 삼각형의 최소 크기 한계를 설정합니다."
+    },
+    {
+      "name": "ControlSurfaceDeflection",
+      "desc": "서피스 곡률에 따른 세밀한 편차 제어 모드를 활성화합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "실린더 CAD 형상의 Programming 방식 메시 변환",
+      "steps": [
+        "반경과 높이 값을 지정해 BRepPrimAPI_MakeCylinder로 원기둥 모델을 만듭니다.",
+        "Topods_Shape로 변환한 뒤 aMeshParams 구조체에 Deflection과 Angle 값을 입력합니다.",
+        "BRepMesh_IncrementalMesh Instance를 실행해 실린더 표면을 삼각형 메시로 분할합니다."
+      ]
+    },
+    {
+      "title": "병렬 처리를 이용한 대규모 조립품 메시 고속 생성",
+      "steps": [
+        "IMeshTools_Parameters의 InParallel 옵션을 true로 설정합니다.",
+        "대형 CAD 어셈블리 형상 객체를 대상 메셔에 전달합니다.",
+        "멀티스레드 연산으로 모든 부품의 메시 생성 상태를 일괄 검증합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Deflection 값을 지나치게 작게 설정함 → 삼각형 개수가 과도하게 늘어나 Viewport가 느려집니다. 용도에 맞는 적절한 편차 값을 지정하세요.",
+    "상태 플래그 검증 생략 → GetStatusFlags() 결과 에러를 확인하지 않으면 깨진 메시가 파이프라인 다음 단계로 넘어갑니다."
+  ],
+  "related": [
+    "BRepMesh_IncrementalMesh",
+    "IMeshTools_Parameters",
+    "CAD Processor",
+    "CAD Assistant"
+  ],
+  "videos": [
+    {
+      "id": "VMY379XnHQw",
+      "title": "Learn Open Cascade 3D Modeling",
+      "author": "IngentaCal"
+    },
+    {
+      "id": "AETm4xrkFt0",
+      "title": "3D Sweep feature in Open Cascade",
+      "author": "IngentaCal"
+    }
+  ],
+  "doc": "https://dev.opencascade.org/doc/overview/html/occt_user_guides__mesh.html",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "Open CASCADE",
+    "BRepMesh",
+    "IncrementalMesh"
+  ],
+  "at": "2026-12-14T00:08:50.196408+00:00"
+}

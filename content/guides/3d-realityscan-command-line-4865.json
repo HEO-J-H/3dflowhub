@@ -1,0 +1,92 @@
+{
+  "id": "3d-realityscan-command-line-4865",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "사진 복원",
+  "name": "RealityScan command line",
+  "title": "RealityScan 명령줄로 사진→3D 자동 처리하기",
+  "summary": "RealityScan CLI 명령줄 도구를 활용해 프로젝트 설정, 사진 정렬, 3D 모델 재구성 과정을 Terminal에서 자동화합니다.",
+  "when": [
+    "대량의 포토그래메트리 데이터셋을 반복 작업 없이 일괄 처리할 때",
+    "GUI를 숨긴 채 헤드리스 모드로 백그라운드에서 3D 모델을 생성할 때",
+    "CI/CD 파이프라인이나 커스텀 Script와 워크플로우를 연동할 때"
+  ],
+  "steps": [
+    "Terminal 창을 열고 RealityScan CLI 실행 파일을 지정합니다.",
+    "프로젝트 생성 및 이미지 Import 명령어를 입력해 작업 세션을 시작합니다.",
+    "Alignment Commands를 사용해 사진을 정렬하고 컴포넌트를 등록합니다.",
+    "Reconstruction Commands로 재구성 영역을 설정하고 메시를 생성합니다.",
+    "Model Tools를 통해 모델 텍스처 생성 및 컬러라이징 후처리를 실행합니다.",
+    "결과물을 확인하고 로그 파일에서 오류 여부를 점검합니다."
+  ],
+  "params": [
+    {
+      "name": "set",
+      "desc": "워크플로우 자동화에 필요한 키와 값을 설정합니다."
+    },
+    {
+      "name": "-writeProgress",
+      "desc": "프로세스 ID와 진행 상황을 로그로 출력합니다."
+    },
+    {
+      "name": "algId",
+      "desc": "실행 중인 프로세스의 식별 번호를 확인합니다."
+    },
+    {
+      "name": "Headless Mode",
+      "desc": "사용자 인터페이스를 숨기고 백그라운드에서 처리합니다."
+    },
+    {
+      "name": ".rscmd",
+      "desc": "명령어 모음 파일을 드래그 앤 드롭하거나 CLI로 실행합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "헤드리스 모드로 대량 이미지 자동 정렬",
+      "steps": [
+        "Terminal에서 RealityScan을 헤드리스 모드로 호출합니다.",
+        "이미지 경로를 지정하는 Import 명령을 실행합니다.",
+        "Alignment Commands로 사진 정렬 프로세스를 백그라운드에서 구동합니다."
+      ]
+    },
+    {
+      "title": "`.rscmd` 파일을 통한 일괄 모델 재구성",
+      "steps": [
+        "자주 쓰는 CLI 명령어를 모아 `.rscmd` 파일을 작성합니다.",
+        "작성한 파일을 RealityScan UI에 드래그 앤 드롭하거나 CLI로 실행합니다.",
+        "자동으로 메시 생성과 텍스처 처리가 완료될 때까지 대기합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "명령어 입력 시 키와 값의 형식이 틀림 → 공식 문서의 Keys and Values 형식을 다시 확인한다.",
+    "프로세스 도중 강제 종료됨 → -writeProgress와 algId로 프로세스 ID를 확인 후 재시작한다."
+  ],
+  "related": [
+    "RealityScan CLI",
+    "Command Delegation",
+    "Headless Mode",
+    "RSCMD Command File"
+  ],
+  "videos": [
+    {
+      "id": "4qFl4k37dDc",
+      "title": "Making a Complete Model in RealityScan | Tutorial",
+      "author": "RealityScan"
+    },
+    {
+      "id": "02LZTBVt8KU",
+      "title": "How to Get the Best Results in RealityScan – Full Workflow and Export",
+      "author": "Midgardr"
+    }
+  ],
+  "doc": "https://dev.epicgames.com/documentation/en-us/realityscan/command-line-operations",
+  "grounded": true,
+  "images": [],
+  "menu_path": [
+    "Terminal",
+    "RealityScan CLI"
+  ],
+  "at": "2026-12-14T00:08:33.306405+00:00"
+}
