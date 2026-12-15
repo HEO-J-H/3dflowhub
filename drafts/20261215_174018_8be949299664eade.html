@@ -1,0 +1,20 @@
+<!-- TITLE: Gaussian Splatting DAMN-GS — 외형과 모션 분리 | TAGS: DAMN-GS,Gaussian Splatting,동적 3D,NeRF,3D 연구,연구·논문 | CATEGORY: AI 3D/가우시안 스플래팅 | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — DAMN-GS는 비강체 Gaussian Splatting에서 변형 필드 쿼리 횟수를 획기적으로 줄이고 외형과 모션을 분리하여 렌더링 효율을 높이는 새로운 동적 씬 표현 방식입니다.</p>
+<p style="color:#888;">분류: AI 3D › 가우시안 스플래팅 › 연구·논문</p>
+<h2>쿼리 횟수를 줄이는 Quads 구조</h2>
+<p>DAMN-GS는 변형 가능한 직사각형 부모인 Quads와 그 내부에 중첩된 Gaussian으로 동적 씬을 구성합니다. 각 부모는 프레임당 단 한 번의 변형 필드 쿼리를 수행하며, 네 개의 학습된 코너 컨트롤이 국소적 와프(local warp)를 정의합니다. 이를 통해 디테일 프리미티브들이 컴팩트한 변형 모델을 공유할 수 있습니다.</p>
+<h2>재학습 없는 편집 기능</h2>
+<p>동일한 와프 메커니즘을 적용하면 학습된 씬을 별도의 재학습 없이도 자유롭게 편집할 수 있습니다. 특정 부품의 포즈를 수정하면 주변 Quads가 함께 움직이고, 각 Quad가 코너를 왜곡하여 잔여 비강체 모션을 흡수합니다. 결과적으로 표면이 늘어나거나 굽어질 때 기존 편집 방법보다 Artifact가 적게 발생합니다.</p>
+<h2>D-NeRF 벤치마크 성능</h2>
+<p>DAMN-GS는 D-NeRF 데이터셋에서 기존 최신 방법들과 비교해 평균 PSNR 성능을 뛰어넘으면서도 13.5배 적은 변형 필드를 사용합니다. 동일한 Gaussian 개수 조건에서는 모든 씬에서 더 빠른 렌더링 속도와 우수한 정확도를 보여줍니다.</p>
+<h2>B-Splines를 통한 경량 배포</h2>
+<p>학습 완료 후 변형 필드를 피팅된 cubic B-splines로 대체하여 모델을 컴팩트하게 배포할 수 있습니다. 피팅된 전역 궤적은 기존 변형 필드 대비 2.5배 적은 저장 공간을 차지하며, D-NeRF에서 평균 PSNR 하락은 0.36 dB에 불과합니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">기존 동적 Gaussian Splatting은 밀집된 가우시안마다 프레임별 변형 필드를 쿼리하여 연산 비용이 컸으나, DAMN-GS는 쿼리 횟수를 D-NeRF 기준 13.5배 줄이면서도 더 빠른 렌더링과 높은 PSNR을 달성합니다. 씬 구조 주변에 쿼리를 조직하는 방식을 채택하는 실무 연구자라면 동적 씬 재구성 Pipeline 연산 병목을 해소할 대안으로 검토해 볼 만합니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. DAMN-GS는 기존 동적 Gaussian Splatting과 무엇이 다른가요?</b><br/>A. 가우시안마다 매 프레임 변형 필드를 쿼리하는 대신, 사각형 부모(Quads) 구조를 도입하여 다수의 디테일 Primitive가 컴팩트한 변형 모델을 공유하도록 외형과 모션을 분리했습니다.</p>
+<p><b>Q. 학습 후 모델을 수정하거나 용량을 줄일 수 있나요?</b><br/>A. 네, 학습된 씬을 재학습 없이 재포징할 수 있으며, 학습 완료 후 변형 필드를 cubic B-splines로 교체하여 저장 공간을 2.5배 줄일 수 있습니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-15-846faf7c08c03bce.html">Gaussian Splatting 4D 분류 모델 MambaSplat-4D 논문</a></li><li><a href="https://3dflowhub.kr/p/2026-12-15-08447f2cb42d77cf.html">Gaussian Splatting 기반 단일 이미지 빗줄기 제거 논문</a></li><li><a href="https://3dflowhub.kr/p/2026-11-30-55151ed3a8f186f2.html">Narrow-Baseline 3DGS(NBGS): 좁은 베이스라인에서 3DGS 복원 실패 해결</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2612.22321v1" target="_blank" rel="noopener nofollow">DAMN-GS: Decoupled Appearance and Motion for Non-rigid Gaussian Splatting</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>
