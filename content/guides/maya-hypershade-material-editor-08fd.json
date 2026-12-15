@@ -5,18 +5,18 @@
   "group": "에디터",
   "name": "Hypershade material editor",
   "title": "Hypershade — 재질 만들기",
-  "summary": "Hypershade는 Maya의 노드 기반 머티리얼 에디터로, 텍스처와 Shader를 연결하여 복잡한 재질을 시각적으로 구성합니다.",
+  "summary": "Hypershade는 Maya의 노드 기반 머티리얼 에디터로, 텍스처와 Shader를 연결하여 복잡한 재질을 시각적으로 구성할 때 사용합니다.",
   "when": [
-    "유리, 금속, 피부 등 정교한 PBR Shader를 직접 제작하고 연결할 때",
-    "여러 오브젝트에 동일한 머티리얼을 할당하거나 관리할 때",
-    "텍스처 노드, 2D Placement, 유틸리티 노드를 조합해 독특한 효과를 만들 때"
+    "유리나 금속 같은 정교한 PBR Shader를 직접 제작하고 연결할 때",
+    "여러 오브젝트에 동일한 머티리얼을 한꺼번에 할당하거나 관리할 때",
+    "텍스처 노드와 유틸리티 노드를 조합해 독특한 효과를 만들 때"
   ],
   "steps": [
     "상단 메뉴바에서 Windows → Rendering Editors → Hypershade를 실행합니다.",
-    "Hypershade 창 좌측의 Create 탭에서 원하는 Shader(예: Ai Standard Surface)를 클릭하여 생성합니다.",
-    "작업 영역(Graph Editor)에서 탭(Tab) 키를 누르고 필요한 텍스처나 노드 이름을 검색하여 추가합니다.",
-    "노드의 출력 포트(Out)와 입력 포트(In)를 Mouse로 드래그하여 연결합니다.",
-    "Viewport에서 오브젝트를 우클릭하고 'Assign Material to Selection'을 선택하여 머티리얼을 적용합니다."
+    "Hypershade 창 좌측의 Create 탭에서 사용할 Shader를 클릭해 생성합니다.",
+    "작업 영역에서 Tab 키를 누르고 노드 이름을 검색해 추가합니다.",
+    "출력 포트와 입력 포트를 드래그해 노드를 서로 연결합니다.",
+    "Viewport에서 오브젝트를 우클릭하고 Assign Material to Selection을 골라 재질을 적용합니다."
   ],
   "params": [
     {
@@ -48,32 +48,32 @@
     {
       "title": "금속 재질 만들기",
       "steps": [
-        "Hypershade에서 Ai Standard Surface Shader를 생성합니다.",
-        "Property Editor에서 Metalness 값을 1.0으로 설정합니다.",
-        "Base Color를 원하는 금속 색상으로 조절합니다."
+        "Hypershade에서 Ai Standard Surface Shader를 만듭니다.",
+        "Property Editor에서 Metalness를 1.0으로 올립니다.",
+        "Base Color를 원하는 색상으로 맞춥니다."
       ]
     },
     {
       "title": "투명 유리 컵 제작",
       "steps": [
-        "Ai Standard Surface Shader를 생성하고 적용합니다.",
-        "Transmission Weight 값을 1.0으로 올려 투명하게 만듭니다.",
-        "IOR(굴절률) 값을 유리 표준인 1.5로 설정합니다."
+        "Ai Standard Surface Shader를 생성하고 오브젝트에 적용합니다.",
+        "Transmission Weight를 1.0으로 설정해 투명하게 만듭니다.",
+        "IOR 값을 유리 표준인 1.5로 입력합니다."
       ]
     },
     {
       "title": "텍스처 입힌 나무 재질 만들기",
       "steps": [
         "Ai Standard Surface Shader를 생성합니다.",
-        "File 노드를 만들어 나무 목문양 텍스처 이미지를 불러옵니다.",
+        "File 노드를 추가해 나무 텍스처 이미지를 불러옵니다.",
         "File 노드의 Out Color를 Shader의 Base Color에 연결합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처가 Viewport에 보이지 않음 → Viewport 상단 메뉴에서 Shading 메뉴(6번 키 또는 Textured 접합)가 활성화되어 있는지 확인",
-    "렌더링 시 머티리얼이 검게 나옴 → 사용 중인 렌더러(예: Arnold)에 호환되지 않는 Maya 기본 Shader를 사용했는지 확인하고 전용 Shader로 교체",
-    "텍스처 반복이 안 됨 → 텍스처 노드에 연결된 Place2dTexture 노드의 Repeat UV 수치 조절"
+    "텍스처가 Viewport에 보이지 않음 → Viewport 상단 메뉴에서 텍스처 표시 옵션이 켜져 있는지 확인합니다.",
+    "렌더링할 때 머티리얼이 검게 나옴 → 사용하는 렌더러에 호환되는 전용 Shader를 사용 중인지 확인합니다.",
+    "텍스처 반복이 되지 않음 → Place2dTexture 노드의 Repeat UV 수치를 조절합니다."
   ],
   "related": [
     "Node Editor",
@@ -102,6 +102,7 @@
     "Hypershade"
   ],
   "at": "2026-10-19T11:31:09.892033+00:00",
-  "improved_at": "2026-12-03T17:23:45.381702+00:00",
-  "improve_note": "스텝 내 메뉴 경로와 단축키(Tab 검색)를 정확하게 다듬고, 실무 예시 3가지와 구체적인 문제 해결(mistakes) 항목을 보완함."
+  "improved_at": "2026-12-15T04:34:28.697615+00:00",
+  "improve_note": "문단 형식을 다듬고 한국어 표현을 자연스럽게 수정함",
+  "doc_verdict": "no_doc"
 }
