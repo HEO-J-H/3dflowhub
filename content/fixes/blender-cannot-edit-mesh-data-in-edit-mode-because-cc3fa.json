@@ -4,24 +4,26 @@
   "tool": "Blender",
   "error": "Cannot edit mesh data in edit mode because it has shape keys",
   "title": "Cannot edit mesh data in edit mode because it has shape keys 오류 해결",
-  "summary": "Cannot edit mesh data in edit mode because it has shape keys 메시지는 Blender에서 Shape Keys가 존재하는 메쉬 오브젝트를 에디트 모드(Edit Mode)에서 Topology 변경이나 Vertex 추가/삭제 등으로 편집하려고 할 때 발생하는 오류입니다.",
+  "summary": "Blender에서 Shape Keys가 설정된 메쉬를 Edit Mode에서 수정하려 할 때 발생하는 오류입니다. 메쉬의 구조(Topology) 변경이 제한되기 때문에 발생하며, Shape Keys를 삭제하거나 수정 범위를 제한해 해결합니다.",
   "causes": [
-    "Shape Keys가 설정된 메쉬 오브젝트의 Topology(Vertex, Edge, Face의 수나 연결 구조)를 변경하려고 시도함",
-    "Basis 셰이프 외에 다른 Shape Key가 활성화되어 있거나 메쉬 구조가 잠긴 상태에서 편집을 시도함"
+    "Shape Keys가 설정된 메쉬 오브젝트의 정점이나 면 구조를 변경하려 함 — Properties 패널의 Object Data Properties에서 Shape Keys 목록이 있는지 확인",
+    "Basis 외의 다른 Shape Key가 활성화된 상태에서 Topology를 수정하려 함 — Shape Keys 패널에서 선택된 키 확인",
+    "메쉬의 버텍스나 페이스 개수가 달라지는 편집 작업을 시도함 — Edit Mode에서 Vertex 추가나 삭제 시도 시 발생"
   ],
   "steps": [
-    "Properties 패널에서 Object Data Properties(초록색 삼각형 아이콘) 탭으로 이동합니다.",
-    "Shape Keys 패널에서 등록된 모든 Shape Key를 확인합니다.",
-    "Topology를 반드시 수정해야 하는 경우, 기존 Shape Keys 목록을 '-' 버튼을 눌러 모두 삭제하거나 초기화합니다.",
-    "또는 메쉬의 형태를 유지한 채 수정하려면, Shape Keys를 보존한 상태에서 스디비전(Subdivision)이나 위치 이동 등 허용되는 작업만 수행합니다."
+    "메쉬 오브젝트를 선택하고 Properties 패널에서 Object Data Properties(초록색 삼각형 아이콘) 탭으로 이동합니다.",
+    "Shape Keys 패널을 열어 등록된 셰이프 키 목록을 확인합니다.",
+    "Topology를 반드시 수정해야 하는 경우, 목록 아래의 '-' 버튼을 눌러 Shape Keys를 모두 제거합니다.",
+    "또는 수정 작업이 끝난 뒤 Shape Keys를 다시 생성하는 방식으로 작업 순서를 조정합니다.",
+    "Tab 키를 눌러 Edit Mode로 진입하여 오류 메시지가 사라졌는지 확인합니다."
   ],
   "check": [
-    "Tab 키를 눌러 Edit Mode로 진입했을 때 경고 메시지가 더 이상 나타나지 않는지 확인합니다.",
-    "Vertex나 Edge를 정상적으로 선택하고 조작할 수 있는지 Viewport에서 확인합니다."
+    "Tab 키를 눌러 Edit Mode로 전환할 때 오류 경고가 더 이상 나타나지 않는지 확인합니다.",
+    "메쉬의 Vertex, Edge, Face를 정상적으로 선택하고 편집할 수 있는지 Viewport에서 확인합니다."
   ],
   "prevent": [
-    "메쉬의 기본 Topology 수정 작업은 Shape Keys를 생성하기 전에 완료합니다.",
-    "Shape Keys 작업이 필요한 메쉬는 최종 지오메트리 확정 후에 진행합니다."
+    "메쉬의 기본 지오메트리와 Topology 수정 작업은 Shape Keys를 만들기 전에 모두 완료합니다.",
+    "애니메이션을 위한 Shape Keys 작업은 모델링이 완전히 끝난 최종 단계에서 진행합니다."
   ],
   "keywords": [
     "Blender Shape Keys 에러",
@@ -44,5 +46,21 @@
       "author": "Royal Skies"
     }
   ],
-  "visuals_at": "2026-11-09T08:16:08+00:00"
+  "visuals_at": "2026-11-09T08:16:08+00:00",
+  "improved_at": "2026-12-15T22:29:36+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Modifier가 적용된 상태에서 수정이 안 될 때 → Viewport에서 Modifier를 잠시 끄거나 Apply 후 Edit Mode 진입",
+    "Multiresolution 레벨이 높아서 편집이 느리거나 막힐 때 → Object Data Properties에서 Multiresolution 레벨을 낮춘 뒤 편집"
+  ],
+  "faq": [
+    {
+      "q": "Shape Keys를 유지하면서 메쉬 모양을 바꿀 방법은 없나요?",
+      "a": "Topology(Vertex, 엣지, 페이스의 수와 연결)를 바꾸는 작업은 Shape Keys와 함께 사용할 수 없습니다. 위치 이동이나 스케일 조절 등 일부 허용되는 작업만 가능합니다."
+    },
+    {
+      "q": "꼭 토폴로지를 수정해야 하는데 셰이프 키를 지우기 아깝습니다.",
+      "a": "현재 메쉬를 듀플리케이트(Shift+D)하여 복사본을 만든 뒤, 복사본에서 Topology를 수정하고 나중에 Shape Keys를 다시 작업하는 방식을 권장합니다."
+    }
+  ]
 }
