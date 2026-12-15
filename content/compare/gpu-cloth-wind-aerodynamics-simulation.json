@@ -1,0 +1,77 @@
+{
+  "id": "gpu-cloth-wind-aerodynamics-simulation",
+  "title": "GPU 기반 풍동 실험실 천 공기역학 시뮬레이션",
+  "task": "Simulate real-time cloth aerodynamics and wind tunnel reactions using GPU solvers.",
+  "summary": "GPU 솔루션을 이용해 복잡한 의상 자산에 고속 공기역학적 바람 상호작용과 풍동 실험실 수준의 유체 반응을 시뮬레이션하는 작업입니다. 툴별로 내장된 물리 엔진의 연산 방식과 공력 컴포넌트 구조가 달라 고속 유동 반영과 성능 최적화에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Physics 탭 → Cloth 및 Force Field",
+      "how": "Properties 패널의 Physics 탭에서 Cloth를 활성화하고 Pressure 및 Aerodynamics 설정을 조정합니다. 이후 Force Field에서 Wind 및 Turbulence를 추가해 바람 상호작용을 구현합니다.",
+      "strength": "오픈소스 환경에서 별도 추가 비용 없이 직관적인 GPU 가속 클로스 시뮬레이션 가능",
+      "limit": "초고속 풍동 조건의 정밀한 공기역학적 난류 분석에는 수동 세팅이 다소 필요"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Modify 탭 → Cloth 모디파이어 및 Forces",
+      "how": "Modify 패널에서 Cloth 모디파이어를 적용한 후 Object Properties에서 압력과 에어로다이내믹스 속성을 설정합니다. Space Warps에서 Wind와 Vortex를 생성해 시뮬레이션에 바인딩합니다.",
+      "strength": "오랫동안 검증된 대중적인 의상 및 바람 상호작용 파이프라인 제공",
+      "limit": "실시간 GPU 솔버 중심의 최신 유체 결합 작업에서는 외부 플러그인 의존도가 높음"
+    },
+    {
+      "tool": "Maya",
+      "where": "nCloth 메뉴 세트 → nDynamics → Create nCloth 및 Nucleus",
+      "how": "nCloth 노드를 생성하고 Nucleus 솔버 속성에서 바람의 세기와 공기 밀도(Air Density)를 조절합니다. 뷰포트에서 nCache를 구동해 인터랙티브한 반응을 확인합니다.",
+      "strength": "정밀한 공기 저항 및 질량 계산이 가능한 안정적인 Nucleus 프레임워크",
+      "limit": "대규모 복잡 자산 연산 시 실시간 GPU 처리 속도가 상대적으로 무거움"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Vellum Solver 및 Wind Force 노드",
+      "how": "geometry 레벨에서 Vellum Cloth 노드를 배치하고 Vellum Solver 네트워크 내부에서 Wind 및 Drag 노드를 연결합니다. OpenCL 기반 GPU 가속을 통해 고속 유동을 연산합니다.",
+      "strength": "OpenCL GPU 가속을 활용한 압도적인 대규모 공기역학 및 풍동 시뮬레이션 성능",
+      "limit": "노드 기반 파이프라인의 가파른 학습 곡선"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Details 패널 → Chaos Cloth 컴포넌트 및 Wind Directional Source",
+      "how": "스켈레탈 메시 컴포넌트에 Chaos Cloth 데이터를 적용하고 물리셋(Physics Asset)에서 바람 반응 파라미터를 설정합니다. 레벨에 Wind Directional Source를 배치해 실시간 바람을 적용합니다.",
+      "strength": "게임 엔진 내부에서 곧바로 구동되는 초고속 실시간 GPU 클로스 및 바람 인터랙션",
+      "limit": "DCC 툴 수준의 정밀한 오프라인 공기역학 베이킹 및 시뮬레이션 제어에는 한계"
+    }
+  ],
+  "pick": [
+    {
+      "case": "대규모 데이터와 초고속 공기역학적 풍동 유동을 OpenCL GPU로 정밀하게 시뮬레이션할 때",
+      "tool": "Houdini",
+      "why": "Vellum Solver와 OpenCL 가속을 통해 복잡한 바람 상호작용과 천의 물리를 가장 강력하게 처리할 수 있습니다."
+    },
+    {
+      "case": "게임 엔진 환경에서 캐릭터 의상의 실시간 바람 반응과 최적화된 퍼포먼스를 확보할 때",
+      "tool": "Unreal Engine",
+      "why": "Chaos Cloth와 Wind Directional Source 조합으로 실시간 인터랙션과 가벼운 연산 속도를 동시에 챙길 수 있습니다."
+    },
+    {
+      "case": "빠른 에셋 제작과 직관적인 물리 세팅으로 풍동 상호작용을 테스트할 때",
+      "tool": "Blender",
+      "why": "가벼운 인터페이스와 Physics 탭의 Cloth 및 Force Field 설정만으로 즉각적인 결과를 확인할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "서로 다른 DCC 및 엔진 간 이동 시 에셋의 실세계 크기(Scale)와 단위(Unit)를 통일해야 공기역학적 수치 왜곡을 방지할 수 있습니다.",
+    "내보내기 시 Z-up 또는 Y-up 축 방향 차이를 확인하고 FBX 또는 USD 포맷으로 변환합니다.",
+    "천 메시의 노멀(Normal) 방향과 두께(Thickness) 값이 유실되지 않도록 베이크 상태를 점검합니다.",
+    "모디파이어 스택이나 시뮬레이션 캐시(Alembic 등)는 사전에 구조를 정리한 후 전달합니다."
+  ],
+  "apply": [
+    "Houdini에서 고속 공기역학 풍동 시뮬레이션을 정밀하게 베이킹한 뒤 Alembic 캐시로 Unreal Engine에 가져와 실시간 렌더링에 활용합니다.",
+    "Blender와 3ds Max에서 기본 의상 에셋의 질감과 패널 세팅을 맞춘 후 게임 엔진 파이프라인으로 일괄 내보냅니다.",
+    "Unreal Engine의 Chaos Cloth와 Wind 컴포넌트를 연동해 시네마틱 컷신에서 역동적인 의상 바람 연출을 구현합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '바람을 주었으나 천이 전혀 움직이지 않거나 굳어 있는 현상', 'fix': '클로스 컴포넌트의 Pin 머티리얼 맵이나 고정 웨이트(Mass/Pinned vertices) 설정을 확인하고 Force Field 연결 상태를 점검합니다.'}",
+    "{'mistake': '시뮬레이션 도중 천이 지나치게 찢어지거나 폭발하는 현상', 'fix': '서브스텝(Sub-steps) 수치를 높이고 벤딩(Bending) 및 스트레치(Stretch) 강성 값을 조정합니다.'}",
+    "{'mistake': '툴 간 이동 시 바람의 방향이나 세기가 다르게 적용되는 현상', 'fix': '각 툴의 공기 밀도(Air Density)와 단위계 기준을 일치시키고 스케일 값을 1.0으로 초기화한 뒤 다시 내보냅니다.'}"
+  ],
+  "at": "2026-12-15T13:06:15+00:00"
+}

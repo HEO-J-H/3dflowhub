@@ -5,18 +5,17 @@
   "group": "기본 조작",
   "name": "3D Cursor",
   "title": "3D 커서 — 오브젝트를 원하는 위치로",
-  "summary": "3D 공간에서 위치와 회전값을 모두 저장하는 임시 기준점입니다. 새로운 오브젝트 생성 위치나 회전/크기 조절의 피벗으로 사용합니다.",
+  "summary": "Blender의 3D Cursor는 위치와 회전값을 저장하는 3D 공간의 임시 기준점입니다. 새로운 오브젝트 생성 위치를 지정하거나 변형 피벗으로 활용할 때 씁니다.",
   "when": [
-    "새로운 오브젝트를 원하는 위치에 바로 생성하고 싶을 때",
-    "선택한 오브젝트나 Vertex 기준으로 회전 중심을 변경하고 싶을 때",
-    "정밀한 위치에 오브젝트나 Viewport 시점을 맞추고 싶을 때"
+    "새로운 오브젝트나 카메라를 원하는 위치에 바로 생성하고 싶을 때",
+    "지정한 위치나 선택한 요소를 기준으로 회전 및 크기 조절 피벗을 변경하고 싶을 때",
+    "스냅 기능을 사용해 3D 공간의 특정 지점으로 기준점을 정밀하게 이동하고 싶을 때"
   ],
   "steps": [
-    "툴바(Toolbar)에서 3D 커서(Cursor) 도구를 선택하거나 Shift + 우클릭(RMB)을 눌러 원하는 위치에 배치합니다.",
-    "정밀한 배치를 위해 Numpad 7(탑 뷰), Numpad 1(프론트 뷰) 등 직교 뷰를 활용합니다.",
-    "N 키를 눌러 활성화되는 사이드바(Sidebar)의 View 탭 내 3D Cursor 패널에서 Location과 Rotation 값을 수치로 직접 입력합니다.",
-    "Shift + S 를 눌러 스냅(Snapping) 메뉴를 열고 'Cursor to Selected' 등으로 정확히 정렬합니다.",
-    "상단 헤더의 Transform Pivot Point를 3D Cursor로 설정하여 편집 기준점으로 활용합니다."
+    "툴바(Toolbar)에서 Cursor 도구를 선택하거나 Shift + RMB 를 눌러 3D Viewport에서 원하는 위치를 클릭합니다.",
+    "Sidebar → View → 3D Cursor 패널에서 Location과 Rotation 값을 수치로 직접 입력하여 정밀하게 배치합니다.",
+    "Shift + S 를 눌러 스냅 메뉴를 열고 Cursor to Selected 또는 Cursor to World Origin 등을 실행해 정렬합니다.",
+    "상단 헤더의 Transform Pivot Point를 3D Cursor로 변경하여 회전 및 크기 조절의 기준으로 활용합니다."
   ],
   "params": [
     {
@@ -48,32 +47,32 @@
     {
       "title": "원하는 위치에 새 오브젝트 생성하기",
       "steps": [
-        "Shift + 우클릭(RMB)으로 3D 커서를 원하는 위치에 놓습니다.",
-        "Shift + A 를 눌러 Add 메뉴를 엽니다.",
-        "원하는 메시 오브젝트를 추가하면 3D 커서 위치에 생성됩니다."
+        "Shift + RMB 를 눌러 3D 커서를 새 오브젝트를 놓을 위치에 배치합니다.",
+        "Shift + A 를 눌러 원하는 오브젝트를 추가합니다.",
+        "오브젝트가 3D 커서의 위치에 생성되는지 확인합니다."
       ]
     },
     {
-      "title": "3D 커서 기준으로 회전축 변경하기",
+      "title": "3D 커서를 변형 기준점으로 사용하기",
       "steps": [
-        "회전의 기준으로 삼을 위치에 3D 커서를 배치합니다.",
-        "상단 헤더의 Transform Pivot Point를 3D Cursor로 변경합니다.",
-        "R 키를 눌러 오브젝트를 회전하면 3D 커서 중심으로 회전합니다."
+        "회전의 기준으로 삼을 위치에 3D 커서를 이동합니다.",
+        "상단 헤더의 Transform Pivot Point를 3D Cursor로 설정합니다.",
+        "R 키를 눌러 오브젝트를 회전합니다."
       ]
     },
     {
-      "title": "선택한 오브젝트 중앙으로 커서 이동하기",
+      "title": "스냅 메뉴로 3D 커서 정렬하기",
       "steps": [
-        "기준으로 삼을 오브젝트나 요소를 선택합니다.",
-        "Shift + S 를 눌러 Snap 메뉴를 엽니다.",
-        "'Cursor to Selected'를 선택하여 오브젝트의 원점(Origin) 위치로 3D 커서를 이동합니다."
+        "기준이 될 오브젝트나 Vertex를 선택합니다.",
+        "Shift + S 를 눌러 스냅 메뉴를 엽니다.",
+        "Cursor to Selected를 선택해 커서를 선택한 요소의 위치로 보냅니다."
       ]
     }
   ],
   "mistakes": [
-    "원하지 않는 곳에 커서가 찍혀 엉뚱한 곳에 오브젝트가 생성됨 → Shift + S 를 누르고 'Cursor to World Origin' 을 실행하여 원점으로 복구하거나 원하는 위치에 다시 배치합니다.",
-    "피벗 포인트를 변경했음에도 커서 기준으로 회전되지 않음 → 상단 헤더의 Transform Pivot Point가 정확히 '3D Cursor'로 설정되어 있는지 확인합니다.",
-    "측면이나 윗면에서 볼 때 3D 커서가 엉뚱한 깊이(Depth)에 찍힘 → Viewport의 시점을 직교 뷰(Orthographic View)로 전환한 뒤 배치하거나 수치 입력 패널(Sidebar)을 활용합니다."
+    "커서가 엉뚱한 깊이에 찍힘 → Numpad 7이나 Numpad 1 등 직교 뷰를 활용해 두 축을 맞추며 배치하거나 Sidebar에서 수치로 입력한다.",
+    "피벗 포인트를 바꿨는데도 오브젝트가 커서 기준으로 회전하지 않음 → 상단 헤더의 Transform Pivot Point가 3D Cursor로 설정되어 있는지 확인한다.",
+    "새로 만든 오브젝트가 엉뚱한 위치에 나타남 → 3D 커서가 이전 작업 위치에 남아 있는지 확인하고 Shift + S 로 월드 원점으로 되돌린다."
   ],
   "related": [
     "Transform Pivot Point",
@@ -122,12 +121,15 @@
     "D Cursor"
   ],
   "at": "2026-10-19T13:32:30.776474+00:00",
-  "improved_at": "2026-12-03T23:45:25.164565+00:00",
-  "improve_note": "단계(steps) 및 예시(examples)의 단축키 표현을 다듬고 실무 활용에 맞게 구체화함.",
+  "improved_at": "2026-12-15T13:02:10.903336+00:00",
+  "improve_note": "공식 문서의 툴 이름(Cursor), 단축키(Shift - RMB, Shift - S), 사이드바 경로(Sidebar → View → 3D Cursor)를 실제 UI에 맞게 반영하고 번역 투를 정돈했습니다.",
   "qa_at": "2026-12-07T04:17:26+00:00",
   "qa": {
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 3D Cursor 기능 및 단축키, 스냅 옵션을 정확하게 반영하여 실무 활용 가이드를 작성합니다."
-  }
+  },
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-15T13:02:10.903336+00:00",
+  "checked_by": "ai-doc"
 }

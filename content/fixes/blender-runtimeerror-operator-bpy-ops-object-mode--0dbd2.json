@@ -4,22 +4,22 @@
   "tool": "Blender",
   "error": "RuntimeError: Operator bpy.ops.object.mode_set.poll() Context missing active object",
   "title": "mode_set.poll() Context missing active object — 편집 모드 전환이 안 될 때",
-  "summary": "Blender Python Script 실행 중 활성화된 오브젝트가 없는 상태에서 모드 전환 연산을 호출할 때 발생하는 오류입니다.",
+  "summary": "Blender Script 실행 중 활성 오브젝트가 지정되지 않아 모드 전환에 실패할 때 발생하는 오류입니다. 활성 오브젝트를 먼저 지정하거나 데이터 블록 수준에서 처리하여 해결합니다.",
   "causes": [
-    "모든 오브젝트의 선택이 해제되어 활성 오브젝트(Active Object)가 존재하지 않습니다.",
-    "헤드리스(Headless) 모드나 백그라운드 Script 실행 시 뷰 레이어의 컨텍스트가 올바르게 설정되지 않았습니다.",
-    "bpy.ops.object.mode_set() 연산이 요구하는 컨텍스트 조건을 만족하지 못했습니다."
+    "모든 오브젝트의 선택이 해제되어 활성 오브젝트가 존재하지 않습니다 — Outliner 패널에서 노란색 윤곽선이 없는 상태인지 확인합니다.",
+    "백그라운드 Script 실행 시 뷰 레이어의 컨텍스트가 설정되지 않았습니다 — 콘솔 출력의 에러 메시지에서 맥락 누락 여부를 확인합니다.",
+    "bpy.ops.object.mode_set() 연산이 요구하는 Viewport 컨텍스트 조건을 만족하지 못했습니다 — 연산 호출 전 3차원 Viewport의 선택 상태를 확인합니다."
   ],
   "steps": [
     "작업할 대상 오브젝트를 bpy.data.objects에서 불러옵니다.",
-    "bpy.context.view_layer.objects.active 속성에 해당 오브젝트를 할당하여 활성 오브젝트로 지정합니다.",
+    "bpy.context.view_layer.objects.active 속성에 대상 오브젝트를 할당하여 활성 오브젝트로 지정합니다.",
     "select_set(True) 메서드를 사용해 해당 오브젝트를 선택 상태로 만듭니다.",
     "이후 bpy.ops.object.mode_set(mode='EDIT')를 호출하여 편집 모드로 진입합니다.",
-    "필요시 작업 완료 후 bpy.ops.object.mode_set(mode='OBJECT')를 호출해 오브젝트 모드로 복귀합니다."
+    "작업 완료 후 bpy.ops.object.mode_set(mode='OBJECT')를 호출해 오브젝트 모드로 복귀합니다."
   ],
   "check": [
-    "Script 실행 시 RuntimeError가 발생하지 않고 모드가 정상적으로 전환되는지 확인합니다.",
-    "bpy.context.active_object가 올바른 오브젝트를 가리키고 있는지 출력해 확인합니다."
+    "Script 실행 시 RuntimeError가 발생하지 않고 모드가 정상적으로 전환되는지 Viewport에서 확인합니다.",
+    "bpy.context.active_object가 올바른 오브젝트를 가리키고 있는지 콘솔에 출력해 확인합니다."
   ],
   "prevent": [
     "bpy.ops 연산 호출 전 항상 활성 오브젝트가 지정되어 있는지 조건문으로 확인합니다.",
@@ -61,5 +61,21 @@
     "score": 9,
     "defects": [],
     "fix_hint": "오류 해결 가이드는 에러 메시지와 재현 코드, 그리고 정확한 파이썬 해결 코드를 구조화하여 제공합니다."
-  }
+  },
+  "improved_at": "2026-12-15T13:06:03+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "오브젝트는 선택되었으나 활성 상태가 아닐 때 → bpy.context.view_layer.objects.active에 해당 오브젝트를 직접 지정합니다.",
+    "백그라운드 모드에서 연산을 수행할 때 → Viewport 컨텍스트를 요구하는 bpy.ops 대신 데이터 API를 직접 호출합니다."
+  ],
+  "faq": [
+    {
+      "q": "왜 스크립트에서만 이 오류가 발생하나요?",
+      "a": "Mouse로 클릭할 때는 Blender가 자동으로 활성 오브젝트를 지정해주지만, Script에서는 수동으로 지정해야 합니다."
+    },
+    {
+      "q": "bpy.ops 대신 사용할 수 있는 방법이 있나요?",
+      "a": "메시 데이터를 직접 제어하는 BMesh API나 데이터 블록 속성 직접 수정을 사용하면 컨텍스트 오류를 피할 수 있습니다."
+    }
+  ]
 }

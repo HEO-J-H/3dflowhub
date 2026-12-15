@@ -1,0 +1,83 @@
+{
+  "id": "subsurface-scattering-skin-shader-setup",
+  "title": "서브서페이스 스캐터링(SSS) 캐릭터 피부 셰이더 설정",
+  "task": "Configure multi-layer subsurface scattering shaders and maps for photorealistic character skin.",
+  "summary": "디지털 휴먼의 피부나 반투명 재질을 사실적으로 표현하려면 다층 서브서피스 산란과 산란 반경을 정밀하게 제어해야 합니다. 툴마다 셰이더 아키텍처와 맵 채널 처리 방식이 달라 세팅 경로와 최적화 접근법에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Material → Principled BSDF 노드",
+      "how": "Principled BSDF 노드의 Subsurface Weight와 Radius 값을 조절하고, 세부 맵을 연결하여 다층 산란을 구현합니다.",
+      "strength": "노드 기반의 직관적인 제어",
+      "limit": "실시간 렌더링 시 물리 정확도 한계"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Material Editor → Arnold Standard Surface 또는 V-RayMtl",
+      "how": "재질 편집기에서 SSS 맵 슬롯에 곡률 및 두께 맵을 연결하고, Scattering Depth와 Radius 값을 설정합니다.",
+      "strength": "업계 표준 렌더러와의 높은 호환성",
+      "limit": "복잡한 노드 트리 구성 필요"
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade → Arnold AiStandardSurface 또는 V-RayMtl",
+      "how": "AiStandardSurface 노드의 Subsurface 속성에서 Weight와 Radius를 설정하고, 피부 맵을 채널별로 연결합니다.",
+      "strength": "시네마틱 파이프라인에 최적화된 정밀도",
+      "limit": "무거운 연산으로 인한 뷰포트 지연"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Principled Shader 또는 Karma Material",
+      "how": "Karma 및 Mantra 셰이더 네트워크에서 SSS 파라미터를 활성화하고, 볼륨 산란 밀도를 조절합니다.",
+      "strength": "대규모 데이터 및 절차적 맵 제어",
+      "limit": "실시간 피드백 확인의 어려움"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Material Editor → Shading Model을 Subsurface Profile로 설정",
+      "how": "머티리얼 세부 정보에서 Shading Model을 변경하고, Subsurface Profile 에셋을 생성하여 투과 색상과 반경을 정의합니다.",
+      "strength": "실시간 게임 및 시네마틱 퍼포먼스",
+      "limit": "프로파일 별도 빌드 및 관리 필요"
+    },
+    {
+      "tool": "Substance Painter",
+      "where": "Texture Set Settings → Additional Maps 채널 추가",
+      "how": "Mesh Is Volume 및 Thickness 맵을 베이킹하여 피부 깊이 정보를 생성하고 익스포트합니다.",
+      "strength": "정밀한 두께 및 곡률 맵 베이킹",
+      "limit": "최종 렌더링 툴과 셰이더 연동 필요"
+    }
+  ],
+  "pick": [
+    {
+      "case": "실시간 게임 엔진 내 디지털 휴먼 구현",
+      "tool": "Unreal Engine",
+      "why": "Subsurface Profile을 통해 실시간 성능 저하 없이 사실적인 피부 빛 투과 효과를 제공하기 때문입니다."
+    },
+    {
+      "case": "오프라인 시네마틱 렌더링",
+      "tool": "Maya",
+      "why": "Arnold 렌더러의 정밀한 다층 SSS 연산으로 영화급 피부 질감을 표현할 수 있기 때문입니다."
+    },
+    {
+      "case": "에셋 제작 및 텍스처 베이킹",
+      "tool": "Substance Painter",
+      "why": "표면 두께와 곡률을 반영한 SSS 전용 맵을 가장 정확하게 베이킹할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 스케일 단위(Unit Scale)를 통일하여 SSS 산란 반경(Radius) 값이 왜곡되지 않도록 합니다.",
+    "FBX 또는 USD 익스포트 시 UV 세트와 법선(Normal) 정보가 유실되지 않도록 확인합니다.",
+    "두께(Thickness) 맵과 곡률(Curvature) 맵은 16비트 포맷으로 내보내 계단 현상을 방지합니다."
+  ],
+  "apply": [
+    "Substance Painter에서 베이킹한 두께 맵을 각 DCC 툴의 SSS 깊이 슬롯에 연결하여 일관된 투과율을 유지합니다.",
+    "Unreal Engine으로 에셋을 옮기기 전, 머티리얼 인스턴스를 활용해 Subsurface Profile의 산란 색상을 실시간으로 조절합니다.",
+    "Blender와 Maya 간 룩데브(Look Development) 비교 시 동일한 HDRI 환경 광원을 사용하여 산란 차이를 검증합니다."
+  ],
+  "pitfalls": [
+    "산란 반경(Radius) 값이 지나치게 클 경우 → 물체 내부가 플라스틱처럼 투명해지므로 스케일에 맞춰 값을 낮춘다.",
+    "두께 맵이 누락된 경우 → 피부 얇은 부위(코, 귀)의 빛 투과가 사라지므로 반드시 두께 맵을 베이킹하여 연결한다.",
+    "노멀 맵 방향이 뒤집힌 경우 → SSS 계산에 오류가 생겨 어색한 그림자가 생기므로 노멀 맵의 그린 채널을 반전해 확인한다."
+  ],
+  "at": "2026-12-15T13:07:47+00:00"
+}
