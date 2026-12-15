@@ -1,0 +1,76 @@
+{
+  "id": "facial-motion-capture-cleaning",
+  "title": "얼굴 모션캡처 데이터 정화 및 솔빙",
+  "task": "Clean and retarget raw facial motion capture marker or video data onto a custom character rig.",
+  "summary": "얼굴 표정 모션캡처 마커나 영상 데이터를 캐릭터 리그에 이식하고 정리하는 작업입니다. 각 3D DCC와 엔진은 고유한 셰이프 키, 본 기반 얼굴 셋, 그리고 리타게팅 알고리즘을 사용합니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Object Data Properties → Shape Keys 및 Animation Editors → Drivers / NLA Editor",
+      "how": "Import 한 페이셜 데이터를 셰이프 키나 본 애니메이션으로 연결하고, Drivers를 통해 커스텀 본 리그와 블렌드셰이프를 연동합니다.",
+      "strength": "무료 애드온 연동이 쉽고 가벼운 셰이프 키 편집이 가능합니다.",
+      "limit": "고급 복합 페이셜 솔루션은 외부 애드온(Faceit 등)에 의존합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Motion Panel 및 Animation → Morpher Modifier",
+      "how": "Morpher 모디파이어를 적용하여 타겟 림프나 마커 애니메이션 채널을 연결하고, Curve Editor에서 노이즈를 필터링합니다.",
+      "strength": "전통적인 맥스 파이프라인과 완벽하게 호환되며 익숙한 채널 제어가 가능합니다.",
+      "limit": "최신 비디오 기반 AI 페이셜 캡처를 위한 기본 네이티브 솔루션이 부족합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Animation Editors → Graph Editor 및 Rigging → Blend Shape",
+      "how": "Blend Shape 노드를 생성하고 Connect Editor를 활용해 마커 드라이버와 페이셜 컨트롤러를 직접 매핑합니다.",
+      "strength": "VFX 및 애니메이션 스튜디오 표준인 정밀한 채널 연결과 Evaluator 성능이 뛰어납니다.",
+      "limit": "초기 셋업에 복잡한 노드 연결과 수동 작업이 많이 필요합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Labs Facial Capture 혹은 CHOPs (Channel Operators)",
+      "how": "CHOP 네트워크에서 페이셜 애니메이션 채널 데이터를 필터링하고, VEX나 Attribute VOP으로 커스텀 캐릭터의 본 트랜스폼에 반영합니다.",
+      "strength": "대규모 채널 데이터 처리와 절차적 노이즈 제거 및 후처리에 압도적입니다.",
+      "limit": "아티스트 친화적인 직관적 페이셜 리깅 인터페이스 구축에 학습 곡선이 높습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Control Rig 및 MetaHuman / Live Link Face",
+      "how": "Control Rig 뷰에서 페이셜 본이나 셰이프 키에 매핑 노드를 구성하고, Live Link 소스를 연결하여 실시간 또는 베이크된 애니메이션을 구동합니다.",
+      "strength": "실시간 엔진 안에서 완성된 페이셜 애니메이션을 즉시 시각화하고 조정할 수 있습니다.",
+      "limit": "복잡한 마커 데이터 정리는 DCC에서 미리 마친 후 가져와야 합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "정밀한 마커 데이터 노이즈 제거와 채널 필터링",
+      "tool": "Houdini",
+      "why": "CHOP 네트워크를 이용해 수많은 페이셜 채널의 떨림을 절차적으로 한 번에 정제할 수 있기 때문입니다."
+    },
+    {
+      "case": "언리얼 엔진 메타인간과의 실시간 연동 및 최종 테스트",
+      "tool": "Unreal Engine",
+      "why": "Control Rig와 Live Link 시스템을 통해 엔진 내부에서 곧바로 페이셜 리타게팅 결과를 확인하고 수정할 수 있기 때문입니다."
+    },
+    {
+      "case": "표준적인 블렌드셰이프 기반 캐릭터 페이셜 셋업",
+      "tool": "Maya",
+      "why": "안정적인 Blend Shape 노드 구조와 Connect Editor를 통해 정확한 매핑을 구축할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 USD 포맷으로 내보낼 때 페이셜 셰이프 키(Blend Shape) 채널 이름이 타겟 캐릭터와 정확히 일치하는지 확인합니다.",
+    "소스 캐릭터와 타겟 캐릭터의 기본 표정(Rest Pose) 대칭과 스케일 단위를 동일하게 맞춘 뒤 익스포트합니다.",
+    "회전 축(Axis) 불일치로 인한 왜곡을 방지하기 위해 Z-up 또는 Y-up 축 설정을 툴 간 이동 시 통일합니다."
+  ],
+  "apply": [
+    "AI 비디오 페이셜 캡처 결과물을 Houdini CHOPs로 정제한 뒤 Maya로 가져와 세부 애니메이션을 다듬기",
+    "Blender에서 셰이프 키를 정리한 모델을 FBX로 내보내 Unreal Engine Control Rig에 연결하기",
+    "Unreal Engine Live Link Face로 실시간 녹화한 데이터를 에디터 내에서 Control Rig로 베이크하여 게임플레이용 애니메이션으로 전환하기"
+  ],
+  "pitfalls": [
+    "채널 이름 불일치 → 익스포트 전 소스와 타겟의 셰이프 키 및 본 명명 규칙(Naming Convention)을 대소문자까지 동일하게 맞춘다.",
+    "과도한 데이터 떨림(Jitter) → Graph Editor나 CHOPs에서 적절한 스무딩 필터를 거치지 않고 바로 리타게팅하면 표정이 떨리므로 반드시 노이즈를 제거한다.",
+    "기본 포즈(Rest Pose) 오차 → 소스와 타겟의 입 다린 상태나 눈 깜빡임 기본값이 다를 때 발생하는 왜곡은 베이스 포즈 매칭 단계에서 보정한다."
+  ],
+  "at": "2026-12-15T04:54:04+00:00"
+}
