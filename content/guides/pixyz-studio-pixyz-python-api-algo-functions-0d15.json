@@ -1,0 +1,89 @@
+{
+  "id": "pixyz-studio-pixyz-python-api-algo-functions-0d15",
+  "tool": "Pixyz Studio",
+  "domain": "3D DCC",
+  "group": "Python 자동화",
+  "name": "Pixyz Python API algo functions",
+  "title": "Pixyz Python API로 테셀레이션·최적화 자동화하기",
+  "summary": "Asset Transformer Studio(구 Pixyz Studio)의 algo Python API 함수들을 활용하여 복잡한 CAD 어셈블리를 Programming 방식으로 조립하고 최적화합니다. 반복적인 데이터 정제 작업을 자동화할 때 사용합니다.",
+  "when": [
+    "수백 개의 CAD 파츠를 일괄적으로 조립하거나 정제할 때",
+    "Python Script를 통해 반복적인 데이터 최적화 워크플로를 구축할 때",
+    "UI 수동 조작 없이 대규모 어셈블리의 면 결합 및 속성 제어가 필요할 때"
+  ],
+  "steps": [
+    "Asset Transformer Studio를 실행하고 메뉴 바의 Windows 메뉴에서 Script 패널을 엽니다.",
+    "Script 패널의 Python 편집 환경에서 algo 모듈을 임포트합니다 (import pxz).",
+    "대상 오커런스(Occurrences)를 지정하고 원하는 algo 함수(예: algo.assembleCAD)를 작성합니다.",
+    "파라미터 값(예: tolerance, removeDuplicatedFaces)을 설정합니다.",
+    "Script를 실행하여 Viewport에서 결과가 적용되는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "occurrences",
+      "desc": "조립 또는 처리할 컴포넌트의 오커런스 리스트"
+    },
+    {
+      "name": "tolerance",
+      "desc": "면들을 결합할 때 적용하는 허용 오차 거리 값"
+    },
+    {
+      "name": "removeDuplicatedFaces",
+      "desc": "조립 과정에서 중복된 면을 제거할지 여부"
+    },
+    {
+      "name": "resolution",
+      "desc": "Baking 및 텍스처 생성 시 사용할 Resolution 값"
+    },
+    {
+      "name": "padding",
+      "desc": "텍스처 아일랜드 간의 여백(패딩) 픽셀 수"
+    }
+  ],
+  "examples": [
+    {
+      "title": "CAD 파츠 어셈블리 자동 조립",
+      "steps": [
+        "Script 패널에서 algo.assembleCAD 함수를 호출합니다.",
+        "처리할 컴포넌트 오커런스 변수를 입력합니다.",
+        "tolerance를 0.1로 설정하고 removeDuplicatedFaces를 True로 지정합니다.",
+        "Script를 실행해 분산된 CAD 면들을 하나로 조립합니다."
+      ]
+    },
+    {
+      "title": "테셀레이션 모델을 초기 BRep로 복원",
+      "steps": [
+        "테셀레이션된 메시 오커런스를 준비합니다.",
+        "algo.backToInitialBRep 함수에 해당 오커런스를 전달합니다.",
+        "함수를 실행하여 수학적 곡면 데이터로 되돌립니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "오커런스 인자가 올바르지 않음 → Product Structure 트리에서 선택된 올바른 오브젝트 경로를 전달한다",
+    "tolerance 값이 너무 큼 → CAD 모델의 정밀도에 맞춰 허용 오차를 작게 조절한다"
+  ],
+  "related": [
+    "assembleCAD",
+    "backToInitialBRep",
+    "tessellate",
+    "repairCAD"
+  ],
+  "videos": [
+    {
+      "id": "MswbKJv_2fo",
+      "title": "PiXYZ Studio - Getting Started and Optimizing Your CAD Workflow",
+      "author": "Cam Ayres"
+    },
+    {
+      "id": "xqd9fZUdNt8",
+      "title": "002. Supported File Formats For Import in pixyz studio",
+      "author": "TutorialCells "
+    }
+  ],
+  "doc": "https://docs.unity.com/en-us/asset-transformer-studio/2026.5.0/api/python/algo_functions",
+  "grounded": true,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-15T00:13:03.310276+00:00"
+}
