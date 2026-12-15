@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Extrude along normals",
   "title": "Extrude Along Normals — 노멀 방향 돌출",
-  "summary": "Blender의 Extrude along Normals은 선택한 면들이 각자 지닌 법선(Normal) 방향으로 돌출되는 기능입니다. 뾰족한 가시를 만들거나 두께감이 있는 장갑을 제작할 때 유용합니다.",
+  "summary": "Blender의 Extrude Faces Along Normals 기능은 선택한 면들이 각자의 법선 방향으로 돌출되도록 할 때 쓴다. 다수의 면을 개별 법선 기준으로 균일하게 밀어낼 때 활용한다.",
   "when": [
-    "동일한 평면이 아닌 여러 방향으로 향한 면들을 각각의 법선 방향으로 동시에 돌출시킬 때",
-    "건물 외벽에 창틀이나 입체적인 장식 패널을 균일한 두께로 뽑아낼 때",
-    "캐릭터의 갑옷이나 기계 표면에 돋아난 돌기, 스파이크 구조를 만들 때"
+    "서로 다른 방향을 향한 면들을 각자 고유한 법선 방향으로 동시에 밀어낼 때",
+    "돌출된 면의 두께를 균일하게 맞추면서 입체적인 요소를 추가할 때",
+    "복잡한 곡면이나 다면체에서 표면을 따라 일정한 간격으로 요철을 만들 때"
   ],
   "steps": [
-    "Object Mode에서 대상 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
-    "Face Select 모드(숫자 3 키)로 전환한 뒤, 돌출시킬 면들을 선택합니다.",
-    "Alt+E Hotkey를 눌러 Context Menu를 호출합니다.",
-    "메뉴에서 'Extrude Faces Along Normals'를 선택합니다.",
-    "Mouse를 드래그하여 돌출 거리를 조절하고, 필요 시 화면 좌측 하단(또는 F9)의 Adjust Last Operation 패널에서 세부 옵션을 수정합니다."
+    "Tab 키를 눌러 Edit Mode로 전환합니다.",
+    "돌출시킬 면들을 선택합니다.",
+    "Alt+E를 누르고 Extrude 메뉴를 호출합니다.",
+    "메뉴에서 Extrude Faces Along Normals를 선택합니다.",
+    "Mouse를 움직여 돌출 거리를 조절합니다."
   ],
   "params": [
     {
@@ -34,31 +34,33 @@
   ],
   "examples": [
     {
-      "title": "SF 장갑판 패널라인 제작",
+      "title": "돌출된 패널 구조 만들기",
       "steps": [
-        "큐브를 생성하고 Edit Mode로 진입하여 원하는 면들을 선택합니다.",
-        "Alt+E를 누르고 Extrude Faces Along Normals를 실행한 뒤, 안쪽으로 Mouse를 드래그하여 홈을 파냅니다."
+        "오브젝트를 Edit Mode로 전환하고 원하는 면들을 선택합니다.",
+        "Alt+E를 누르고 Extrude Faces Along Normals를 실행합니다.",
+        "Mouse를 드래그하여 바깥쪽으로 밀어냅니다."
       ]
     },
     {
-      "title": "고슴도치 가시 스파이크 만들기",
+      "title": "균일한 두께의 오프셋 적용",
       "steps": [
-        "구체(UV Sphere)를 생성하고 Edit Mode로 전환하여 전체 면(A키)을 선택합니다.",
-        "Alt+E > Extrude Faces Along Normals를 실행하고 바깥쪽으로 드래그하여 뾰족한 돌기를 만듭니다."
+        "면을 선택한 상태에서 Extrude Faces Along Normals를 실행합니다.",
+        "Adjust Last Operation 패널에서 Offset Even을 켭니다.",
+        "두께가 일정하게 유지되는지 확인합니다."
       ]
     },
     {
-      "title": "입체 건축물 창틀 프레임 제작",
+      "title": "Hotkey로 모드 전환하기",
       "steps": [
-        "건물 매체의 외벽 면들을 선택하고 Alt+E를 실행합니다.",
-        "Offset Even 옵션을 켜고 바깥쪽으로 살짝 돌출시켜 균일한 두께의 창틀 입체감을 부여합니다."
+        "돌출 도중 S 키를 누릅니다.",
+        "오프셋 균일화 옵션이 토글되는 것을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 스케일이 1.0이 아닌 상태에서 사용 시 돌출 두께가 비정상적으로 됨 → Object Mode에서 Ctrl+A > Scale을 적용한 뒤 다시 시도합니다.",
-    "법선(Normal) 방향이 뒤집혀 안쪽으로 돌출됨 → Shift+N을 눌러 Normal을 재계산합니다.",
-    "Hotkey 오인으로 일반 Extrude가 실행됨 → E키 대신 Alt+E를 눌러야 정상적인 Extrude Faces Along Normals 메뉴가 호출됩니다."
+    "Hotkey 실수로 일반 돌출이 됨 → E 키 대신 Alt+E를 눌러 메뉴를 연다.",
+    "돌출된 면의 두께가 고르지 않음 → Adjust Last Operation 패널에서 Offset Even을 켠다.",
+    "면이 의도와 다른 방향으로 뒤집힘 → Face Orientation 오버레이를 켜고 Flip Normals를 확인한다."
   ],
   "related": [
     "Extrude Region",
@@ -90,7 +92,10 @@
     "Extrude Faces Along Normals"
   ],
   "at": "2026-10-27T00:05:20.664188+00:00",
-  "improved_at": "2026-12-04T14:16:56.585852+00:00",
-  "improve_note": "단축키 및 메뉴 호출 방식을 정교화하고, 실무 예시 3개와 실수 사례 3개를 기준에 맞춰 명확하게 보완함.",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Extrude%20along%20normals"
+  "improved_at": "2026-12-15T19:39:29.349358+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 파라미터와 메뉴 경로를 수정하고, 단계와 실수를 문서 기준에 맞게 다듬었습니다.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Extrude%20along%20normals",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-15T19:39:29.349358+00:00",
+  "checked_by": "ai-doc"
 }
