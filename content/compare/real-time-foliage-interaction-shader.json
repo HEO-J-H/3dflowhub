@@ -1,0 +1,84 @@
+{
+  "id": "real-time-foliage-interaction-shader",
+  "title": "캐릭터 이동에 반응하는 실시간 풀 및 식생 인터랙션 셰이더",
+  "task": "Develop real-time interactive foliage shaders that react to character movement and wind forces.",
+  "summary": "캐릭터 이동과 바람에 반응하는 실시간 풀 및 식생 인터랙션 셰이더를 설정하는 작업입니다. 각 DCC와 엔진의 월드 포지션 오프셋(WPO) 처리 방식, 텍스처 버텍스 애니메이션 지원 여부, 충돌 데이터 전달 구조의 차이로 인해 세팅 절차가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor 및 Geometry Nodes",
+      "how": "Shader Editor에서 Object Info 노드의 Location을 활용해 월드 포지션 오프셋(WPO)을 계산하거나, Geometry Nodes에서 시뮬레이션 존과 근접성(Proximity) 노드로 버텍스를 밀어냅니다.",
+      "strength": "추가 플러그인 없이 노드 기반으로 자유로운 커스텀 인터랙션 구현 가능",
+      "limit": "대규모 식생에서 복잡한 물리 연산 시 뷰포트 성능 저하 발생"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Slate Material Editor 및 Vertex Paint / Max Creation Graph",
+      "how": "Material Editor에서 Vertex Color 채널에 캐릭터의 접촉 정보를 베이크하거나 월드 포지션 오프셋 공식을 작성하여 바람과 밀림 효과를 부여합니다.",
+      "strength": "기존 건축 및 게임용 식생 파이프라인과 완벽한 호환성",
+      "limit": "실시간 충돌 데이터 연동을 위해 별도의 맥로스크립트나 엔진 전용 셰이더 셋업 필요"
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade 및 Bifrost / MASH",
+      "how": "Hypershade에서 Remap Value와 Sampler 노드를 조합해 버텍스 변위를 제어하거나 MASH 네트워크의 Proximity 노드로 캐릭터의 접근을 감지합니다.",
+      "strength": "정교한 노드 네트워크를 통한 다층적 바람 및 인터랙션 제어",
+      "limit": "실시간 게임 엔진으로 내보낼 때 노드 구조 재작성 필요"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View SOP (VOPs) 및 Labs Vegetation 애니메이션 노드",
+      "how": "VOP 네트워크에서 오브젝트의 P(Position)와 캐릭터의 위치 거리를 계산해 버텍스 어트리뷰트를 변형한 뒤, USD나 FBX로 내보냅니다.",
+      "strength": "수백만 개의 식생을 다루는 방대한 절차적 물리 시뮬레이션 및 데이터 베이크",
+      "limit": "실시간 셰이더 연동보다 오프라인 캐시 및 베이크 작업에 집중됨"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Material Graph (World Position Offset) 및 Blueprint Collision",
+      "how": "Material Editor의 World Position Offset 핀에 커스텀 퍼블릭 함수 노드를 연결해 바람과 캐릭터 위치 기반 버텍스 변위를 실시간 연산합니다.",
+      "strength": "Nanite 및 Lumen과 완벽하게 연동되며, 블루프린트와 연동된 강력한 실시간 충돌 처리",
+      "limit": "머티리얼 셰이더 복잡도가 높아지면 렌더링 비용 증가"
+    },
+    {
+      "tool": "Unity",
+      "where": "Shader Graph (Vertex Position) 및 C# Script Interaction",
+      "how": "Shader Graph의 Position 노드와 Custom Function을 활용해 월드 좌표계 변위를 구현하고, C# 스크립트로 캐릭터 위치를 전역 변수로 전달합니다.",
+      "strength": "URP와 HDRP 전용 경량 셰이더 그래프로 모바일 및 PC 플랫폼 최적화 용이",
+      "limit": "글로벌 셰이더 프로퍼티(Global Shader Properties) 설정 스크립트 작성 필요"
+    }
+  ],
+  "pick": [
+    {
+      "case": "오픈월드 게임에서 수만 그루의 풀이 캐릭터와 바람에 동시 반응해야 할 때",
+      "tool": "Unreal Engine",
+      "why": "머티리얼의 월드 포지션 오프셋과 블루프린트 파라미터 컬렉션을 이용해 GPU 부하를 최소화하면서 실시간 인터랙션을 구현할 수 있습니다."
+    },
+    {
+      "case": "스타일라이즈드 렌더링에서 애니메이션 풍의 부드러운 풀 흔들림을 만들 때",
+      "tool": "Blender",
+      "why": "Geometry Nodes와 Shader Editor를 결합해 직관적으로 파형을 만들고 뷰포트에서 즉시 결과를 확인할 수 있습니다."
+    },
+    {
+      "case": "모바일 게임용 최적화 식생 셰이더를 가볍게 제작할 때",
+      "tool": "Unity",
+      "why": "URP Shader Graph를 통해 버텍스 컬러 기반의 간단한 윈드 애니메이션과 경량 상호작용을 구현하기에 가장 직관적입니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 USD로 내보낼 때 메시의 Pivot Point가 풀뿌리(밑면)에 정확히 위치하는지 확인합니다.",
+    "정점 컬러(Vertex Color) 채널에 바람의 영향력(Red 채널)이나 고정 영역(Green 채널)을 미리 베이크해서 전달합니다.",
+    "언리얼 엔진이나 유니티로 가져갈 때 Z-Up 축 설정을 대상 엔진의 좌표계에 맞춰 올바르게 변환합니다.",
+    "스케일 값은 반드시 1.0으로 Apply Scale(Blender) 또는 Freeze Transformations(Maya)를 거친 뒤 내보냅니다."
+  ],
+  "apply": [
+    "캐릭터의 이동 속도와 크기에 따라 풀이 휘어지는 정도를 동적으로 조절하는 블루프린트 파라미터 연동",
+    "바람의 세기와 난류 노이즈를 텍스처로 베이크하여 셰이더 연산 비용을 줄이는 최적화 파이프라인 구축",
+    "폭발이나 마법 효과 등 플레이어의 특수 스킬 범위에 맞춰 주변 식생이 사방으로 퍼져나가는 인터랙션 확장"
+  ],
+  "pitfalls": [
+    "풀이 전혀 움직이지 않아요 → 버텍스 컬러나 UV 채널 데이터가 내보내기 과정에서 누락되었는지 확인하고 셰이더의 WPO 연결 상태를 점검합니다.",
+    "캐릭터와 충돌할 때 풀이 꺾이지 않고 한쪽으로만 쏠려요 → 캐릭터의 월드 좌표를 전역 머티리얼 파라미터(Global Scalar/Vector Parameter)로 정상 전달하고 있는지 스크립트를 확인합니다.",
+    "원거리에서 풀이 심하게 깜빡이거나 깨져요 → 머티리얼 셰이더의 원거리 컬링(Distance Culling) 설정과 밉맵 거리를 조정합니다."
+  ],
+  "at": "2026-12-15T07:54:44+00:00"
+}
