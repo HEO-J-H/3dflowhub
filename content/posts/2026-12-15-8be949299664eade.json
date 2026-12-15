@@ -1,46 +1,56 @@
 {
-  "title_ko": "Gaussian Splatting DAMN-GS — 외형과 모션 분리",
+  "title_ko": "DAMN-GS: 비강성 Gaussian Splatting의 분리형 표현",
   "title": "DAMN-GS: Decoupled Appearance and Motion for Non-rigid Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.22321v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
-    "DAMN-GS",
     "Gaussian Splatting",
-    "동적 3D",
-    "NeRF",
-    "3D 연구"
+    "Dynamic 3D",
+    "Deformation Field",
+    "Quad Primitives",
+    "Neural Rendering"
   ],
-  "summary": "DAMN-GS는 비강체 Gaussian Splatting에서 변형 필드 쿼리 횟수를 획기적으로 줄이고 외형과 모션을 분리하여 렌더링 효율을 높이는 새로운 동적 씬 표현 방식입니다.",
-  "insight": "기존 동적 Gaussian Splatting은 밀집된 가우시안마다 프레임별 변형 필드를 쿼리하여 연산 비용이 컸으나, DAMN-GS는 쿼리 횟수를 D-NeRF 기준 13.5배 줄이면서도 더 빠른 렌더링과 높은 PSNR을 달성합니다. 씬 구조 주변에 쿼리를 조직하는 방식을 채택하는 실무 연구자라면 동적 씬 재구성 Pipeline 연산 병목을 해소할 대안으로 검토해 볼 만합니다.",
-  "try_it": [],
+  "summary": "DAMN-GS는 사각형 부모 Primitive와 그 안의 가우스들을 결합한 Quad 구조를 통해, 복잡한 동적 장르의 모션 계산 비용을 줄이면서도 미세한 외형 디테일을 유지하는 새로운 동적 씬 표현법입니다.",
+  "insight": "이 기술이 상용화되면 복잡한 캐릭터 애니메이션이나 옷감 시뮬레이션 데이터를 렌더링할 때 계산 부하를 대폭 낮추면서도 미세한 텍스처 디테일을 실시간으로 유지할 수 있는 가능성이 열립니다. 특히 편집 단계에서 부분적인 포즈 수정이 주변 영역으로 자연스럽게 전파되므로, 아티스트가 동적 3D 자산을 직접 조작하고 수정하는 워크플로우에 유용하게 응용될 수 있습니다. 네트워크 없는 재생(network-free playback) 기능은 경량화된 배포 환경에서도 강점을 보일 수 있습니다.",
+  "try_it": [
+    "공식 프로젝트 페이지 방문하여 데모 및 결과 확인하기 https://mahtaabdn.github.io/damn-gs-page/"
+  ],
   "sections": [
     {
-      "heading": "쿼리 횟수를 줄이는 Quads 구조",
-      "body": "DAMN-GS는 변형 가능한 직사각형 부모인 Quads와 그 내부에 중첩된 Gaussian으로 동적 씬을 구성합니다. 각 부모는 프레임당 단 한 번의 변형 필드 쿼리를 수행하며, 네 개의 학습된 코너 컨트롤이 국소적 와프(local warp)를 정의합니다. 이를 통해 디테일 프리미티브들이 컴팩트한 변형 모델을 공유할 수 있습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존 동적 3D Gaussian Splatting(3DGS) 방식들은 모든 Gauss(Gaussian)에 대해 프레임마다 변형 필드를 쿼리하기 때문에, 외형 밀도가 높아질수록 모션 계산량이 선형적으로 증가합니다. 인접한 가우스들이 비슷하게 움직이면서도 텍스처와 지형 디테일은 다를 수 있는데, 각각 별도로 쿼리하면 동일 영역에서 모션 계산이 반복되는 문제가 발생합니다. Grid4D의 측정 결과에 따르면 변형 필드 평가가 D-NeRF 프레임 렌더링 시간의 약 58%를 차지합니다."
     },
     {
-      "heading": "재학습 없는 편집 기능",
-      "body": "동일한 와프 메커니즘을 적용하면 학습된 씬을 별도의 재학습 없이도 자유롭게 편집할 수 있습니다. 특정 부품의 포즈를 수정하면 주변 Quads가 함께 움직이고, 각 Quad가 코너를 왜곡하여 잔여 비강체 모션을 흡수합니다. 결과적으로 표면이 늘어나거나 굽어질 때 기존 편집 방법보다 Artifact가 적게 발생합니다."
+      "heading": "핵심 아이디어",
+      "body": "모션을 장면 구조를 중심으로 조직하여, 많은 디테일 Primitive가 컴팩트한 변형 모델을 공유하도록 합니다. Quad라는 계층적 Primitive를 도입하여, 변형 가능한 직사각형 부모(parent)와 그 안에 중첩된 Gauss(children)들로 동적 영역을 표현합니다. 부모는 전체적인 강체 모션과 비강성 변형 가이드를 담당하고, 안에 있는 가우스들은 부모의 로컬 좌표계에서 이 변형을 분석적으로 따르므로 추가적인 변형 필드 쿼리 없이 외형 디테일을 표현할 수 있습니다."
     },
     {
-      "heading": "D-NeRF 벤치마크 성능",
-      "body": "DAMN-GS는 D-NeRF 데이터셋에서 기존 최신 방법들과 비교해 평균 PSNR 성능을 뛰어넘으면서도 13.5배 적은 변형 필드를 사용합니다. 동일한 Gaussian 개수 조건에서는 모든 씬에서 더 빠른 렌더링 속도와 우수한 정확도를 보여줍니다."
+      "heading": "방법 (단계)",
+      "body": "1단계로 부모 프리미티브들을 BBSplat 방식의 텍스처드 빌보드로 먼저 최적화하여 거친 지형, 외형, 모션을 학습합니다. 2단계로 각 부모의 텍스처로부터 내부에 중첩된 Gauss(자식)들을 로컬 Grid에 초기화합니다. 학습 후에는 훈련된 전역 변형 필드를 피팅된 큐빅 B-스플라인(cubic B-splines)으로 교체하여 네트워크 없이도 재생과 보간이 가능하도록 변환합니다."
     },
     {
-      "heading": "B-Splines를 통한 경량 배포",
-      "body": "학습 완료 후 변형 필드를 피팅된 cubic B-splines로 대체하여 모델을 컴팩트하게 배포할 수 있습니다. 피팅된 전역 궤적은 기존 변형 필드 대비 2.5배 적은 저장 공간을 차지하며, D-NeRF에서 평균 PSNR 하락은 0.36 dB에 불과합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "D-NeRF에서 DAMN-GS는 Grid4D보다 13.5배 적은 변형 필드 쿼리로 평균 PSNR에서 기존 SOTA 방법들을 능가합니다. 동일한 Gauss 개수 조건에서 모든 씬에서 더 빠르게 렌더링되며 평균 정확도도 더 높습니다. 또한 피팅된 큐빅 B-스플라인은 교체된 변형 필드보다 2.5배 적은 저장 공간을 차지하며 D-NeRF에서 평균 PSNR 감소폭은 0.36 dB에 그칩니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "본 논문에서는 Quads 구조를 통한 모션 공유와 큐빅 B-스플라인 변환을 다루었으나, 복잡한 위상 변화나 극단적인 비강성 Topology 변형에서의 한계점 및 실시간 대규모 상호작용에서의 구체적인 제약 조건에 대해서는 추가적인 연구가 필요합니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "프로젝트 페이지(https://mahtaabdn.github.io/damn-gs-page/)가 공개되어 있으며, 관련 리포지토리 및 소스 코드는 논문과 연계된 공식 페이지를 통해 접근할 수 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "DAMN-GS는 기존 동적 Gaussian Splatting과 무엇이 다른가요?",
-      "a": "가우시안마다 매 프레임 변형 필드를 쿼리하는 대신, 사각형 부모(Quads) 구조를 도입하여 다수의 디테일 Primitive가 컴팩트한 변형 모델을 공유하도록 외형과 모션을 분리했습니다."
+      "q": "DAMN-GS는 모션과 외형 계산을 어떻게 분리하나요?",
+      "a": "부모(Quad parent)가 프레임당 단 한 번의 변형 필드 쿼리로 거친 강체 모션과 코너 제어에 따른 국소 웜프(local warp)를 처리하고, 내부에 중첩된 Gauss(children)들은 이 변형을 분석적으로 따라가며 외형 디테일만 담당하도록 분리합니다."
     },
     {
-      "q": "학습 후 모델을 수정하거나 용량을 줄일 수 있나요?",
-      "a": "네, 학습된 씬을 재학습 없이 재포징할 수 있으며, 학습 완료 후 변형 필드를 cubic B-splines로 교체하여 저장 공간을 2.5배 줄일 수 있습니다."
+      "q": "훈련 후 변형 필드를 무엇으로 교체하나요?",
+      "a": "훈련된 전역 변형 필드를 글로벌 부모 변환을 샘플링하여 피팅한 큐빅 B-스플라인(cubic B-splines)으로 교체하여 저장 공간을 줄이고 네트워크 없는 렌더링을 지원합니다."
     }
   ],
   "media": {
@@ -50,5 +60,17 @@
   "collected_at": "2026-12-15T17:40:18.883349+00:00",
   "notion_id": "",
   "id": "2026-12-15-8be949299664eade",
-  "img_tried": true
+  "img_tried": true,
+  "img_ok": "2026-12-15T17:58:42+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-15T17:58:51+00:00"
 }
