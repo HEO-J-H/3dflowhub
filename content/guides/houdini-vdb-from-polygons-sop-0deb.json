@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "VDB from Polygons SOP",
   "title": "VDB from Polygons — 볼륨으로 변환",
-  "summary": "폴리곤 표면이나 어트리뷰트를 OpenVDB 볼륨 Primitive로 변환하는 노드입니다. 복셀 구조를 활용해 고해상도 볼륨을 효율적으로 생성합니다.",
+  "summary": "Houdini VDB from Polygons 노드로 폴리곤 지오메트리를 OpenVDB 볼륨 Primitive로 변환할 때 사용합니다. 복셀 구조를 활용해 효율적으로 고해상도 거리 필드(SDF)나 안개 볼륨을 생성합니다.",
   "when": [
     "폴리곤 지오메트리를 VDB 거리 필드(SDF)나 안개(Fog) 볼륨으로 변환할 때",
     "복잡한 모델을 기반으로 시뮬레이션의 충돌체나 소스를 만들 때",
     "지오메트리 표면의 어트리뷰트를 볼륨 데이터로 옮겨 담을 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
+    "네트워크 뷰에서 Tab 키를 누릅니다.",
     "vdb from polygons를 입력하고 엔터를 눌러 노드를 생성합니다.",
-    "첫 번째 입력(Input 1)에 변환할 폴리곤 메시를 연결합니다.",
-    "파라미터 창(Parameter Pane)에서 Voxel Size 값을 조절하여 볼륨의 Resolution를 설정합니다.",
-    "Conversion 방식을 Distance VDB 또는 Fog VDB로 설정하여 원하는 볼륨 타입을 생성합니다."
+    "첫 번째 입력에 변환할 폴리곤 메시를 연결합니다.",
+    "파라미터 창에서 Voxel Size 값을 조절하여 볼륨의 Resolution를 설정합니다.",
+    "Distance VDB 또는 Fog VDB 파라미터를 켜서 원하는 볼륨 타입을 생성합니다."
   ],
   "params": [
     {
@@ -49,7 +49,7 @@
       "title": "SDF를 이용한 볼륨 Effect 소스 만들기",
       "steps": [
         "Test Geometry: Bunny 노드를 생성합니다.",
-        "VDB from Polygons 노드를 연결하고 Distance VDB를 활성화합니다.",
+        "VDB from Polygons 노드를 연결하고 Distance VDB를 켭니다.",
         "Voxel Size를 조절하여 적절한 볼륨 디테일을 확보합니다."
       ]
     },
@@ -62,18 +62,18 @@
       ]
     },
     {
-      "title": "내부가 채워진 충돌체(Collision) 볼륨 만들기",
+      "title": "내부가 채워진 충돌체 볼륨 만들기",
       "steps": [
         "Sphere 노드를 생성하여 기본 구 모델을 준비합니다.",
-        "VDB from Polygons 노드를 연결하고 Distance VDB를 선택합니다.",
+        "VDB from Polygons 노드를 연결하고 Distance VDB를 켭니다.",
         "Fill Interior 옵션을 켜서 내부까지 단단하게 채워진 볼륨을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "입력 지오메트리가 N-gon인 경우 → 자동으로 처리되나 예상치 못한 형태가 될 수 있으므로 사전에 Divide 노드 등으로 정리하세요.",
+    "입력 지오메트리가 사각형이나 삼각형이 아닌 경우 → 자동으로 변환되나 원하지 않는 형태가 될 수 있으므로 사전에 폴리곤을 정리하세요.",
     "Voxel Size를 너무 작게 설정한 경우 → 메모리 사용량이 급증하고 연산이 느려지므로 작업 초기에는 넉넉한 값으로 시작하세요.",
-    "닫히지 않은(Non-airtight) 모델에서 Fill Interior를 켠 경우 → 내부 판정이 정확히 되지 않으므로 Unsigned Distance Field를 사용하거나 모델의 구멍을 메우세요."
+    "닫히지 않은 모델에서 Fill Interior를 켠 경우 → 내부 판정이 정확히 되지 않으므로 Unsigned Distance Field를 사용하거나 모델의 구멍을 메우세요."
   ],
   "related": [
     "VDB",
@@ -98,6 +98,9 @@
   "images": [],
   "menu_path": [],
   "at": "2026-10-19T11:00:43.500234+00:00",
-  "improved_at": "2026-12-03T14:22:06.424176+00:00",
-  "improve_note": "예시 항목을 3개로 맞추고 파라미터 명칭 및 설명의 정확도를 검수함"
+  "improved_at": "2026-12-15T02:53:36.993387+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 단계와 파라미터 설명을 정비하고, 한국어 표현을 자연스럽게 다듬었습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-15T02:53:36.993387+00:00",
+  "checked_by": "ai-doc"
 }

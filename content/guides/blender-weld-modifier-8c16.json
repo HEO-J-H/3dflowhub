@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Weld modifier",
   "title": "Weld — 겹친 정점 합치기",
-  "summary": "Weld modifier는 설정된 거리 내에 있는 버텍스들을 찾아 하나로 병합하고 주변 지오메트리를 정리하는 기능입니다. 마치 찢어진 천이나 떨어진 면을 자연스럽게 이어붙이는 철사와 같습니다.",
+  "summary": "Blender Weld Modifier로 설정된 거리 내 Vertex를 병합하고 주변 지오메트리를 정리하는 기능이다. 흩어진 정점을 하나로 합칠 때 쓴다.",
   "when": [
-    "임포트한 3D 모델의 떨어진 버텍스나 중복 Vertex를 하나로 합칠 때",
-    "미러(Mirror) Modifier 사용 시 중앙 경계면의 Vertex가 겹쳐서 떨어져 있을 때",
+    "임포트한 3D 모델의 떨어진 버텍스나 중복 정점을 하나로 합칠 때",
+    "미러 Modifier 사용 시 중앙 경계면의 Vertex가 겹쳐 떨어져 있을 때",
     "불필요하게 쪼개진 지오메트리나 느슨한 요소를 정리할 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Properties 패널에서 Modifier(렌치 아이콘) 탭을 엽니다.",
-    "Add Modifier 버튼을 누르고 Generate 카테고리에서 Weld를 선택합니다.",
-    "Distance 값을 조절하여 병합할 Vertex 간의 최대 거리를 설정합니다.",
-    "Mode를 All 또는 Connected 중 상황에 맞게 변경하여 병합 범위를 지정합니다.",
-    "필요시 Vertex Group을 지정하여 특정 영역만 병합되도록 제한합니다."
+    "오브젝트를 선택하고 Properties 패널에서 Modifier 탭을 엽니다.",
+    "Add Modifier를 누르고 Weld를 선택합니다.",
+    "Distance 값을 조절하여 병합할 거리 임계값을 설정합니다.",
+    "Mode를 All 또는 Connected로 변경하여 병합 범위를 지정합니다.",
+    "필요시 Vertex Group을 지정하여 특정 영역만 병합합니다."
   ],
   "params": [
     {
@@ -44,29 +44,29 @@
     {
       "title": "미러 Modifier 중앙 봉합",
       "steps": [
-        "Mirror Modifier 하단에 Weld Modifier를 추가합니다.",
-        "Distance 값을 미세하게 높여 중앙 접합부의 벌어진 버텍스들이 자연스럽게 붙도록 조정합니다."
+        "Mirror Modifier 아래에 Weld Modifier를 배치합니다.",
+        "Distance 값을 높여 중앙 접합부의 벌어진 Vertex를 붙입니다."
       ]
     },
     {
       "title": "Import 모델의 중복 Vertex 정리",
       "steps": [
-        "타 3D 프로그램에서 가져온 모델을 Object 모드에서 선택합니다.",
-        "Weld Modifier를 추가하고 기본 설정(All 모드)으로 겹쳐진 정점을 하나로 합칩니다."
+        "타 프로그램에서 가져온 모델을 Object 모드에서 선택합니다.",
+        "Weld Modifier를 추가하고 기본 All 모드로 정점을 합칩니다."
       ]
     },
     {
       "title": "특정 영역만 선택적 병합",
       "steps": [
-        "Edit 모드에서 병합을 적용할 부위의 Vertex를 선택하고 Vertex Group을 생성합니다.",
-        "Weld Modifier의 Vertex Group 항목에 해당 그룹을 지정하여 특정 부위만 병합이 일어나도록 제한합니다."
+        "Edit 모드에서 병합할 부위의 Vertex 그룹을 생성합니다.",
+        "Weld Modifier의 Vertex Group에 해당 그룹을 지정합니다."
       ]
     }
   ],
   "mistakes": [
-    "Distance 값이 너무 큼 → 모델의 형태가 무너지거나 불필요한 면이 찌그러집니다. 값을 아주 작은 단위부터 서서히 올리세요.",
-    "스케일 미적용 (Unapplied Scale) → 오브젝트의 Scale 값이 1이 아닐 경우 Distance 거리가 왜곡됩니다. Object 모드에서 Ctrl+A를 눌러 Scale을 먼저 적용하세요.",
-    "Modifier 순서 오류 (미러 Modifier와의 관계) → Mirror 모디파이어보다 Weld Modifier가 위에 있을 경우 중앙 접합이 제대로 되지 않으므로 순서를 아래로 배치하세요."
+    "Distance 값이 너무 큼 → 모델 형태가 무너지거나 면이 찌그러지므로 값을 작게 설정한 뒤 서서히 올린다.",
+    "스케일 미적용 → 오브젝트 Scale 값이 1이 아니면 거리가 왜곡되므로 Ctrl+A를 눌러 Scale을 적용한다.",
+    "Modifier 순서 오류 → Mirror 모디파이어보다 위에 있으면 중앙이 붙지 않으므로 아래에 배치한다."
   ],
   "related": [
     "Mirror",
@@ -104,6 +104,9 @@
     "Weld"
   ],
   "at": "2026-10-19T10:50:53.029295+00:00",
-  "improved_at": "2026-12-03T14:21:54.360105+00:00",
-  "improve_note": "Add Modifier 메뉴 분류(Generate) 확인, 단계 내 불필요한 단축키 언급 정정, 예시를 3개로 확장 및 구체화함."
+  "improved_at": "2026-12-15T02:53:26.216366+00:00",
+  "improve_note": "문서에 없는 과장된 비유를 삭제하고 메뉴 경로와 단계를 문서 내용에 맞게 정돈함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-15T02:53:26.216366+00:00",
+  "checked_by": "ai-doc"
 }
