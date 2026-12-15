@@ -1,0 +1,36 @@
+{
+  "id": "houdini-error-polyreduce-sop-target-polygon-count--3c72b",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: PolyReduce sop: Target polygon count is greater than input",
+  "title": "Error: PolyReduce sop: Target polygon count is greater than input 오류 해결 방법",
+  "summary": "Houdini의 PolyReduce SOP 노드에서 목표 폴리곤 수(Target Polygon Count)가 입력 지오메트리의 실제 폴리곤 수보다 높게 설정되어 더 이상 줄일 수 없을 때 발생하는 오류입니다. 원본 모델의 폴리곤 개수보다 많은 수치를 유지하려 할 때 나타납니다.",
+  "causes": [
+    "Target Count 모드에서 목표 폴리곤 수를 원본 지오메트리의 폴리곤 수보다 높게 입력한 경우",
+    "이전 단계에서 지오메트리가 크게 줄어들었으나 PolyReduce 노드의 수치가 그대로 유지된 경우",
+    "애니메이션이나 시뮬레이션 과정에서 프레임별 폴리곤 수가 감소하여 목표치보다 낮아진 경우"
+  ],
+  "steps": [
+    "네트워크 뷰에서 문제가 발생하는 PolyReduce SOP 노드를 선택합니다.",
+    "파라미터 창에서 Reduce By 옵션을 Target Percentage 또는 Target Polygon Count로 확인합니다.",
+    "Target Count 모드인 경우 Target Polygon Count 값을 입력 지오메트리의 폴리곤 수보다 낮게 조정합니다.",
+    "또는 Dropdown 메뉴에서 Target Percentage로 변경한 뒤 0에서 100 사이의 비율 값으로 설정합니다."
+  ],
+  "check": [
+    "네트워크 뷰의 PolyReduce 노드에 표시되던 빨간색 오류 아이콘이 사라지는지 확인합니다.",
+    "Viewport에서 지오메트리가 정상적으로 감축되어 출력되는지 확인합니다."
+  ],
+  "prevent": [
+    "폴리곤 수를 직접 입력하는 Count 모드 대신 비율을 조정하는 Percentage 모드를 사용합니다.",
+    "입력 지오메트리의 폴리곤 수가 동적으로 변하는 경우 상위 노드의 지오메트리 변화를 주시합니다."
+  ],
+  "keywords": [
+    "Houdini PolyReduce 오류",
+    "Target polygon count is greater than input",
+    "Houdini 폴리곤 리듀스 에러",
+    "PolyReduce SOP 오류 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-15T05:43:44+00:00"
+}

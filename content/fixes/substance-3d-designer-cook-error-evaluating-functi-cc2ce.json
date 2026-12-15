@@ -1,0 +1,38 @@
+{
+  "id": "substance-3d-designer-cook-error-evaluating-functi-cc2ce",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Designer: [Cook] Error evaluating function in Blend node because alpha channel is missing",
+  "title": "Designer: [Cook] Error evaluating function in Blend node because alpha channel i",
+  "summary": "Substance 3D Designer에서 'Designer: [Cook] Error evaluating function in Blend node because alpha channel is missing' 오류는 Blend 노드에 입력된 이미지나 채널에 알파 채널이 없어 합성을 처리하지 못할 때 발생합니다.",
+  "causes": [
+    "Blend 노드의 배경이나 전경 입력에 연결된 노드 출력에 알파 채널이 포함되어 있지 않습니다.",
+    "Grayscale 또는 RGB 포맷의 이미지를 알파 채널을 요구하는 슬롯에 직접 연결했습니다.",
+    "이전 노드에서 채널 구성(Channel Swizzle) 설정이 잘못되어 알파 채널이 누락되었습니다."
+  ],
+  "steps": [
+    "Graph 뷰에서 오류가 발생하는 Blend 노드를 선택합니다.",
+    "Inspector 패널에서 Inputs 항목을 확인하여 배경(Background)과 전경(Foreground)에 연결된 노드를 찾습니다.",
+    "연결된 노드의 출력이 RGBA 또는 올바른 알파 채널을 포함하고 있는지 확인합니다.",
+    "필요한 경우 Blend 노드 앞에 Pixel Processor나 Channel Swizzle 노드를 추가해 알파 채널을 생성하거나 복사합니다.",
+    "Grayscale 이미지를 사용하는 경우, Grayscale to RGBA 노드를 거쳐 알파 채널을 부여합니다."
+  ],
+  "check": [
+    "Graph 뷰에서 Blend 노드 주변의 빨간색 오류 표시와 경고 메시지가 사라지는지 확인합니다.",
+    "2D View에서 Blend 노드를 선택하고 알파 채널 보기(A 키)를 눌러 정상적인 Mask가 출력되는지 확인합니다."
+  ],
+  "prevent": [
+    "Blend 노드에 이미지를 연결할 때는 항상 대상 포맷의 채널 구성(RGBA 여부)을 먼저 확인합니다.",
+    "Grayscale 데이터를 합성할 때는 미리 알파 채널을 포함한 포맷으로 변환하는 습관을 들입니다."
+  ],
+  "keywords": [
+    "Substance Designer 오류",
+    "Blend 노드 알파 채널",
+    "alpha channel is missing",
+    "Designer Cook Error",
+    "Substance 3D Designer 블렌드 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-15T05:43:47+00:00"
+}
