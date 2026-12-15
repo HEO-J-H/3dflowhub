@@ -1,0 +1,22 @@
+<!-- TITLE: Unity 얕은 물 시뮬레이션 구현 — GPU Shader 기반 수면 효과 | TAGS: Unity,Water Simulation,Shader,GPU,C#,유니티,튜토리얼·팁 | CATEGORY: Game Engine/Unity | NOTION:  -->
+<figure style="margin:0 0 16px;text-align:center;"><a href="https://80.lv/articles/how-to-implement-basic-shallow-water-simulation-in-unity/" target="_blank" rel="noopener nofollow"><img src="https://cdn.80.lv/api/upload/meta/51480/images/6b2145e710b4c/contain_1200x630.jpg" alt="Unity 얕은 물 시뮬레이션 구현 — GPU Shader 기반 수면 효과" referrerpolicy="no-referrer" style="max-width:100%;height:auto;"/></a><figcaption style="color:var(--muted,#5E5E66);font-size:0.85em;margin-top:6px;">이미지 출처: <a href="https://80.lv/articles/how-to-implement-basic-shallow-water-simulation-in-unity/" target="_blank" rel="noopener nofollow">80.lv</a> (원저작자에게 저작권이 있습니다)</figcaption></figure>
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — Graphics 프로그래머 Jan Mróz가 Unity에서 GPU 기반의 가볍고 안정적인 얕은 물(Shallow Water) 시뮬레이션을 구현하는 단계를 공개했습니다.</p>
+<p style="color:#888;">분류: Game Engine › Unity › 튜토리얼·팁</p>
+<h2>파이프 흐름 물리 방식을 활용한 수면 데이터 저장</h2>
+<p>모든 물 데이터는 단일 텍스처에 저장되며 각 픽셀은 물의 기둥을 나타냅니다. 물의 높이는 셀의 중앙에 저장되고 속도는 인접한 셀을 연결하는 파이프의 가장자리에 저장됩니다. 이 구조 덕분에 파이프 흐름 물리 방식을 사용하여 복잡한 연산 없이 시뮬레이션을 단순화할 수 있습니다.</p>
+<h2>3단계 프레임별 시뮬레이션 파이프라인</h2>
+<p>매 프레임마다 물 수송(Water Transport), 높이 압력 솔버(Height Pressure Solver), 그리고 애드벡션(Advection)의 세 가지 간단한 단계를 거쳐 물이 이동합니다. 물 수송 단계는 물의 생성과 소실 없이 파이프를 통해 물을 이동시키며, 압력 솔버는 높은 곳에서 낮은 곳으로 흐르도록 속도를 갱신합니다. 마지막으로 애드벡션은 물과 함께 속도를 운반하여 소용돌이와 전류 패턴을 만들어냅니다.</p>
+<h2>C# Framework와 4개의 Shader 구성</h2>
+<p>전체 시스템은 단 4개의 작은 프래그먼트 Shader와 단일 C# 컴포넌트로 구성됩니다. Jan Mróz의 기법은 지형 충돌이나 수면 밖으로 물이 넘치는 기능은 제외한 기초적인 형태이지만, 고급 물 시스템을 구축하기 위한 훌륭한 출발점이 됩니다.</p>
+<h2>GTX 1650에서의 측정 성능과 활용 방안</h2>
+<p>GTX 1650 그래픽카드에서 128×128 텍스처 기반의 풀 시뮬레이션을 구동했을 때 단 0.054ms의 연산 속도를 기록했습니다. 이 가볍고 효율적인 구조는 상호작용하는 수면 레이어, 리플, 흐르는 강, 보트와의 상호작용 효과를 구현하는 데 유용합니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">GTX 1650 환경에서 128×128 텍스처 기준 단 0.054ms의 연산 시간만 소모하여 모바일이나 최적화가 중요한 프로젝트에 곧바로 도입할 수 있습니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. 이 시뮬레이션은 어떤 방식으로 수면 데이터를 처리하나요?</b><br/>A. 모든 물 데이터는 단일 텍스처에 저장되며, 픽셀마다 물의 높이와 인접 셀을 잇는 파이프의 속도를 기록하여 파이프 흐름 물리 기반으로 연산합니다.</p>
+<p><b>Q. 구현에 필요한 구성 요소는 무엇인가요?</b><br/>A. 단 하나의 C# 컴포넌트와 4개의 가벼운 프래그먼트 Shader로 구성되며, Inspector 창에서 머티리얼을 설정해 각 단계를 실행합니다.</p>
+<p><b>Q. 성능 부담은 어느 정도인가요?</b><br/>A. 128×128 텍스처 Resolution 기준으로 GTX 1650에서 프레임당 0.054ms가 소요되어 매우 가볍게 동작합니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-12-a9f50e3423c1378e.html">Unity 게임 개발 수익화 전략 — 비과금 유저 광고 수익 모델</a></li><li><a href="https://3dflowhub.kr/p/2026-12-10-6b2297905d0f53bc.html">Unity 게임 Complexia 흑백 그래픽 핵앤슬래시 출시</a></li><li><a href="https://3dflowhub.kr/p/2026-11-30-bcc17376f6c19c91.html">Unity 기반 SHIFT Simulator로 LiDAR 센서 배치 검증하기</a></li></ul>
+<hr/><p>원문:<a href="https://80.lv/articles/how-to-implement-basic-shallow-water-simulation-in-unity/" target="_blank" rel="noopener nofollow">How To Implement Basic Shallow Water Simulation In Unity</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>
