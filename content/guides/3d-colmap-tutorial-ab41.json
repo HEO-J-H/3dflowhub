@@ -5,18 +5,18 @@
   "group": "사진 복원",
   "name": "COLMAP tutorial",
   "title": "COLMAP으로 사진에서 카메라 위치·점구름 만들기",
-  "summary": "COLMAP는 여러 장의 사진에서 카메라 위치와 3D 구조를 자동으로 복원하는 오픈소스 포토그래메트리(Photogrammetry) 소프트웨어입니다. Structure-from-Motion과 Multi-View Stereo 파이프라인을 거쳐 정밀한 스파스 및 덴스 3D 모델을 생성합니다.",
+  "summary": "COLMAP의 Automatic Reconstruction 기능을 사용해 여러 장의 사진에서 카메라 위치와 스파스 및 덴스 3D 모델을 자동으로 생성하는 방법을 설명합니다.",
   "when": [
-    "다양한 각도에서 촬영한 사진으로 실제 객체나 공간을 3D 메쉬로 만들 때",
-    "Gaussian Splatting이나 NeRF 학습용 카메라 파라미터와 점구름을 추출할 때",
-    "드론 촬영 영상이나 캡처 데이터에서 대규모 3D 지형 및 모델을 재구성할 때"
+    "여러 각도에서 촬영한 사진으로 객체의 3D 스파스 및 덴스 모델을 만들 때",
+    "GUI 또는 명령줄 인터페이스에서 자동 재구성 파이프라인을 실행할 때",
+    "생성된 포인트 클라우드나 메쉬 파일을 작업 폴더에서 확인하고 활용할 때"
   ],
   "steps": [
-    "COLMAP 프로그램을 실행하고 GUI 화면을 엽니다.",
+    "COLMAP 그래픽 사용자 인터페이스를 실행합니다.",
     "상단 메뉴에서 Reconstruction > Automatic Reconstruction을 클릭합니다.",
-    "Workspace 폴더 경로와 입력 이미지가 들어 있는 Images 폴더 경로를 지정합니다.",
-    "필요한 품질 옵션을 선택한 뒤 Start 버튼을 눌러 자동 재구성 프로세스를 실행합니다.",
-    "작업이 완료되면 Workspace 내 sparse 및 dense 폴더에서 결과 파일을 확인합니다."
+    "작업 폴더 경로와 입력 이미지가 들어 있는 폴더 경로를 지정합니다.",
+    "필요한 옵션을 설정하고 실행하여 workspace 폴더에 결과가 저장되도록 합니다.",
+    "sparse 및 dense 폴더에서 생성된 3D 모델과 포인트 클라우드 파일을 확인합니다."
   ],
   "params": [
     {
@@ -38,26 +38,34 @@
   ],
   "examples": [
     {
-      "title": "객체 사진으로 3D 포인트 클라우드 만들기",
+      "title": "GUI를 통한 자동 3D 재구성 실행",
       "steps": [
-        "촬영한 사진들을 하나의 폴더에 모읍니다.",
-        "Automatic Reconstruction 실행 창에서 이미지 폴더를 지정합니다.",
-        "생성된 workspace/sparse/0/points3D.bin 파일을 확인합니다."
+        "COLMAP 그래픽 사용자 인터페이스를 실행합니다.",
+        "Reconstruction > Automatic Reconstruction 메뉴를 엽니다.",
+        "workspace_path와 image_path를 지정한 뒤 실행합니다."
       ]
     },
     {
-      "title": "명령줄(CLI)로 자동 재구성 실행하기",
+      "title": "명령줄 인터페이스(CLI)로 자동 재구성 실행",
       "steps": [
         "Terminal 또는 명령 Prompt를 엽니다.",
-        "colmap automatic_reconstructor --workspace_path 경로 --image_path 경로 명령어를 입력합니다.",
-        "처리가 완료될 때까지 대기한 뒤 dense 폴더의 fused.ply 파일을 확인합니다."
+        "colmap automatic_reconstructor 명령어를 입력합니다.",
+        "workspace_path와 image_path 인자를 지정해 실행합니다."
+      ]
+    },
+    {
+      "title": "생성된 3D 결과물 확인 및 가져오기",
+      "steps": [
+        "workspace/dense 폴더로 이동합니다.",
+        "fused.ply 점구름 파일을 COLMAP의 File > Import from 메뉴로 가져옵니다.",
+        "메쉬 파일은 Meshlab 같은 외부 뷰어로 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처가 없는 하얀 벽이나 단색 책상 촬영 → 특징점 추출 실패로 이어지므로 배경에 포스터나 패턴을 배치한다",
-    "카메라 위치를 고정하고 제자리에서 회전만 함 → 시차(Parallax)가 발생하지 않아 SfM 계산이 안 되므로 여러 위치에서 이동하며 촬영한다",
-    "조명 조건이 급격히 변함 → 그림자나 반사광 때문에 매칭이 깨지므로 균일한 조명 아래서 촬영한다"
+    "텍스처가 없는 하얀 벽이나 단색 표면 촬영 → 특징점 추출과 매칭이 실패하므로 텍스처가 있는 환경에서 촬영한다",
+    "그래픽 인터페이스 대신 명령줄을 쓰려는데 실행 경로가 잘못됨 → 명령어와 경로 인자를 정확히 입력하여 실행한다",
+    "밀집 모델 메쉬 파일이 COLMAP에서 열리지 않음 → 메쉬 파일은 Meshlab 같은 외부 뷰어를 사용하여 시각화한다"
   ],
   "related": [
     "Structure-from-Motion",
@@ -84,5 +92,10 @@
     "COLMAP",
     "GUI"
   ],
-  "at": "2026-12-14T00:08:45.175893+00:00"
+  "at": "2026-12-14T00:08:45.175893+00:00",
+  "improved_at": "2026-12-15T06:13:43.816281+00:00",
+  "improve_note": "문서에 명시된 Automatic Reconstruction의 GUI 메뉴 경로와 명령줄 실행 방식을 반영하여 단계를 수정함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-15T06:13:43.816281+00:00",
+  "checked_by": "ai-doc"
 }
