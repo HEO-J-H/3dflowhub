@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Smooth modifier",
   "title": "Smooth — 스무딩 그룹 자동 지정",
-  "summary": "Smooth modifier는 모델링의 폴리곤 면들을 부드럽게 보이도록 노멀(Normal)을 재계산해 주는 기능입니다. 물리적인 지오메트리를 추가하지 않고도 매끄러운 곡면 표현이 가능합니다.",
+  "summary": "Smooth Modifier는 폴리곤 면들의 노멀을 재계산해 부드럽게 보이도록 만드는 기능입니다. 하드 표면 모델링에서 각진 모서리를 매끄럽게 처리할 때 씁니다.",
   "when": [
     "하드 표면 모델링에서 각진 모서리를 시각적으로 부드럽게 처리하고 싶을 때",
     "CAD나 외부에서 임포트한 데이터의 깨진 노멀과 면 정렬을 빠르게 정리할 때",
-    "TurboSmooth나 MeshSmooth를 쓰기 전 단계에서 가볍게 면 흐름을 제어하고 싶을 때"
+    "TurboSmooth나 MeshSmooth를 적용하기 전 단계에서 면 흐름을 제어하고 싶을 때"
   ],
   "steps": [
-    "Viewport에서 부드럽게 표현할 3D 오브젝트를 선택합니다.",
-    "우측 Command Panel에서 Modify 탭으로 이동합니다.",
-    "Modifier List를 열고 목록에서 Smooth를 찾아 클릭하여 적용합니다.",
-    "Parameters 롤아웃에서 Auto Smooth 옵션을 체크합니다.",
-    "Threshold 값을 조절하여 부드럽게 처리될 각도의 임계값을 맞춥니다."
+    "부드럽게 표현할 3D 오브젝트를 Viewport에서 선택합니다.",
+    "Modify 패널로 이동합니다.",
+    "Modifier List를 열고 Smooth를 선택합니다.",
+    "Parameters 롤아웃에서 Auto Smooth를 켭니다.",
+    "Threshold 값을 조절해 부드럽게 처리할 각도를 맞춥니다."
   ],
   "params": [
     {
@@ -36,32 +36,32 @@
     {
       "title": "로우폴리곤 기계 부품 부드럽게 처리하기",
       "steps": [
-        "각진 실린더 형태의 기계 부품 모델을 선택합니다.",
-        "Modify 탭의 Modifier List에서 Smooth를 적용합니다.",
+        "기계 부품 모델을 선택합니다.",
+        "Smooth Modifier를 적용합니다.",
         "Auto Smooth를 켜고 Threshold 값을 높여가며 모서리 각도를 조절합니다."
       ]
     },
     {
       "title": "임포트한 CAD 데이터의 깨진 면 정돈하기",
       "steps": [
-        "외부에서 불러온 각진 CAD 모델을 선택합니다.",
-        "Smooth modifier를 추가합니다.",
-        "Threshold를 낮게 설정하여 칼로 자른 듯한 날카로운 엣지는 유지하고 평면만 부드럽게 만듭니다."
+        "외부에서 불러온 CAD 모델을 선택합니다.",
+        "Smooth Modifier를 추가합니다.",
+        "Threshold를 낮게 설정해 날카로운 엣지는 유지하고 평면만 부드럽게 만듭니다."
       ]
     },
     {
-      "title": "기계적 하드서페이스의 날카로운 엣지 유지하기",
+      "title": "HardSurface의 날카로운 엣지 유지하기",
       "steps": [
-        "각이 살아있어야 하는 하드서페이스 모델을 선택합니다.",
-        "Smooth modifier를 적용하고 Auto Smooth를 켭니다.",
-        "Threshold 값을 낮게(예: 15도 이하) 설정하여 면이 뭉개지지 않고 경계가 유지되도록 조정합니다."
+        "각이 살아있어야 하는 HardSurface 모델을 선택합니다.",
+        "Smooth Modifier를 적용하고 Auto Smooth를 켭니다.",
+        "Threshold 값을 낮게 설정해 면이 뭉개지지 않고 경계가 유지되도록 조정합니다."
       ]
     }
   ],
   "mistakes": [
-    "Threshold 값이 너무 높음 → 평평해야 할 모서리까지 뭉개져서 보입니다. Threshold 각도를 낮추세요.",
-    "Edit Poly의 Smoothing Groups와 충돌 → 이미 스무딩 그룹이 설정된 상태에서 Smooth를 중복 적용하면 예상치 못한 결과가 나옵니다. Editable Poly 레벨에서 먼저 Clear All을 해주세요.",
-    "불필요한 Modifier 중복 사용 → 이미 Edit Poly 내에서 스무딩 그룹이 완벽히 정리된 오브젝트에 Smooth Modifier를 또 적용하면 관리가 복잡해집니다. 필요한 경우에만 단일로 적용하세요."
+    "Threshold 값이 너무 높음 → 평평해야 할 모서리까지 뭉개져 보인다. Threshold 각도를 낮춘다.",
+    "스무딩 그룹 충돌 → 이미 스무딩 그룹이 설정된 상태에서 Smooth를 중복 적용하면 예상치 못한 결과가 나온다. Editable Poly 레벨에서 먼저 Clear All을 실행한다.",
+    "Modifier 중복 사용 → Edit Poly 내에서 스무딩 그룹이 이미 정리된 오브젝트에 Smooth를 또 적용하면 관리가 복잡해진다."
   ],
   "related": [
     "TurboSmooth",
@@ -98,6 +98,7 @@
     "defects": [],
     "fix_hint": ""
   },
-  "improved_at": "2026-12-04T19:18:08.185445+00:00",
-  "improve_note": "단계(steps)를 5단계로 세분화하고 메뉴 접근 경로를 명확히 다듬었으며, 실무 예시(examples)를 3개로 보강하고 흔한 실수(mistakes) 항목을 4개로 확장하여 자연스러운 한국어 가이드로 수정함."
+  "improved_at": "2026-12-15T21:19:24.388813+00:00",
+  "improve_note": "메뉴 경로를 Modify 패널과 Modifier List 조합으로 정돈하고 한국어 AI 말투를 다듬음.",
+  "doc_verdict": "no_doc"
 }

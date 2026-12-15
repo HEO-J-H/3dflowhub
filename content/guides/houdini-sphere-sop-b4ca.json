@@ -5,17 +5,17 @@
   "group": "노드",
   "name": "Sphere SOP",
   "title": "Sphere — 구 만들기",
-  "summary": "Sphere SOP는 Houdini에서 기본 구(Sphere) 형태의 폴리곤 지오메트리를 생성하는 가장 기본적인 노드입니다. 복잡한 절차적 모델링이나 Particle 발생의 기준이 되는 뼈대 역할을 합니다.",
+  "summary": "Houdini에서 Sphere SOP 노드로 구와 타원체 지오메트리를 생성하고 크기와 위도·경도 분할을 조절하는 방법을 설명합니다.",
   "when": [
-    "VFX 시뮬레이션에서 Particle이나 볼륨의 생성 영역(Emitter)을 만들 때",
-    "절차적 모델링의 테스트용 Base 지오메트리가 필요할 때",
-    "구 형태의 프랍이나 환경 소스를 빠르게 생성해야 할 때"
+    "절차적 모델링에서 구 형태의 기본 Base 지오메트리가 필요할 때",
+    "Particle 시뮬레이션의 에미터 영역을 구성할 때",
+    "입력 지오메트리의 바운딩 크기에 맞춰 구를 배치할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "검색창에 sphere를 입력하고 Sphere 노드를 선택하여 생성합니다.",
-    "노드 우측의 디스플레이 플래그(Display Flag)와 렌더 플래그를 확인하여 Viewport에 구가 표시되도록 합니다.",
-    "파라미터 창(Parameter Pane)에서 Primitive Type과 Radius를 조절하여 원하는 형태를 만듭니다."
+    "탭 메뉴에서 Sphere 노드를 검색해 생성하거나 툴바의 Create 탭에서 Sphere를 클릭합니다.",
+    "씬 뷰를 클릭해 구를 배치하거나 Enter 키를 눌러 원점에 생성합니다.",
+    "Alt 키를 누른 채 클릭하면 건설 평면(Construction Plane)에서 구를 분리하여 배치할 수 있습니다.",
+    "파라미터 창에서 Primitive Type과 Radius 값을 조절하여 구의 형태를 변경합니다."
   ],
   "params": [
     {
@@ -48,7 +48,7 @@
       "title": "Particle 이미터용 구체 배치하기",
       "steps": [
         "Sphere 노드를 생성하고 파라미터에서 크기를 적절히 조절합니다.",
-        "POP Network 내부에서 Source 노드의 SOP Path에 해당 Sphere 노드를 지정하여 Particle 생성 영역으로 활용합니다."
+        "POP Network 내부에서 Source 노드의 SOP Path에 해당 Sphere 노드를 지정해 Particle 생성 영역으로 활용합니다."
       ]
     },
     {
@@ -69,9 +69,9 @@
     }
   ],
   "mistakes": [
-    "세그먼트(Rows/Columns)가 너무 낮아 디테일이 깨짐 → Rows와 Columns 값을 높여 면의 분할을 늘립니다.",
-    "폴리곤 기반의 후속 노드 작업에서 에러가 발생함 → Primitive Type을 Polygon으로 변경합니다.",
-    "구 내부로 잘못 진입하여 상위 레벨을 잃어버림 → 네트워크 뷰 배경을 우클릭하거나 'u' 키를 눌러 상위 지오메트리 레벨로 빠져나옵니다."
+    "구의 디테일이 너무 낮아 면이 깨져 보임 → Rows와 Columns 값을 높여 분할을 늘립니다.",
+    "Alt 키를 누르지 않아 건설 평면에 구가 고정됨 → Alt 키를 누른 채 클릭하여 뷰어에서 자유롭게 배치합니다.",
+    "지오메트리 레벨 조작 중 핸들이 보이지 않음 → 지오메트리 레벨로 이동하여 스케일 핸들을 드래그합니다."
   ],
   "related": [
     "Box SOP",
@@ -99,7 +99,10 @@
     "Sphere"
   ],
   "at": "2026-10-27T00:33:04.742089+00:00",
-  "improved_at": "2026-12-04T20:58:09.883574+00:00",
-  "improve_note": "스텝 내 잘못된 진입 설명(더블클릭 관련)을 수정하고, 실무 예시 3개 및 흔한 실수 3개 항목 기준에 맞게 보완함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Sphere%20SOP"
+  "improved_at": "2026-12-15T21:19:50.921678+00:00",
+  "improve_note": "공식 문서의 뷰어 배치 방법과 Alt 키 동작을 반영하여 단계를 수정하고, 한국어 가이드라인에 맞게 윤문했습니다.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Sphere%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-15T21:19:50.921678+00:00",
+  "checked_by": "ai-doc"
 }

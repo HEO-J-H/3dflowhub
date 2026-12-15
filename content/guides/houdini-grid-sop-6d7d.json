@@ -5,18 +5,17 @@
   "group": "노드",
   "name": "Grid SOP",
   "title": "Grid — 평면 격자",
-  "summary": "Grid SOP은 3차원 공간에 사각형 평면 폴리곤 지오메트리를 생성하는 가장 기본적인 노드입니다. 바닥, 지형, 텍스처 투영의 기준 면을 만들 때 사용합니다.",
+  "summary": "Grid SOP은 Houdini에서 평면 지오메트리를 생성하는 노드입니다. 바닥이나 Particle 소스, 텍스처 투영의 기준 면을 만들 때 사용합니다.",
   "when": [
-    "캐릭터나 오브젝트가 배치될 평평한 바닥(Ground)을 만들 때",
-    "지형(Terrain) 생성을 위한 Base 폴리곤 메쉬가 필요할 때",
-    "텍스처 투영이나 카드형 2차원 요소를 배치할 때"
+    "Particle 소스나 지오메트리의 기준이 되는 평면 바닥을 만들 때",
+    "폴리곤 메쉬나 NURBS 표면의 기본 형태를 배치할 때",
+    "다양한 원시 타입과 연결 방식으로 지오메트리를 테스트할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "검색창에 grid를 입력하고 Grid 노드를 선택해 생성합니다.",
-    "Grid 노드 우측의 Display/Render 플래그(파란색 및 노란색 원형 버튼)를 켜서 Viewport에서 평면을 확인합니다.",
-    "파라미터 창(Parameters)에서 Size와 Rows, Columns 값을 조절하여 크기와 폴리곤 분할 밀도를 설정합니다.",
-    "Orientation 파라미터에서 평면이 생성될 축 방향을 지정합니다."
+    "Create 탭에서 Grid 도구를 클릭하여 씬에 배치합니다.",
+    "Alt 키를 누르고 씬 뷰를 클릭해 건설 평면에서 격자를 분리하거나, Enter 키를 눌러 원점에 배치합니다.",
+    "네트워크 에디터에서 Grid 노드를 더블 클릭해 지오메트리 레벨로 이동합니다.",
+    "씬 뷰의 핸들을 드래그하거나 파라미터 에디터에서 크기를 조절합니다."
   ],
   "params": [
     {
@@ -42,32 +41,31 @@
   ],
   "examples": [
     {
-      "title": "바닥 지형 Base 만들기",
+      "title": "Particle 소스 평면 배치",
       "steps": [
-        "Grid SOP을 생성하고 Size를 적절히 키워줍니다.",
-        "Rows와 Columns 값을 높여 충분한 폴리곤 밀도를 확보합니다.",
-        "Noise SOP을 연결하여 울퉁불퉁한 지형 형태를 만듭니다."
+        "Create 탭에서 Grid 도구를 클릭해 씬 뷰에 배치합니다.",
+        "파라미터 에디터에서 Size와 Rows 및 Columns 값을 조절해 밀도를 설정합니다."
       ]
     },
     {
-      "title": "벽면 월(Wall) 배치하기",
+      "title": "지오메트리 레벨 핸들 크기 조절",
       "steps": [
-        "Grid SOP을 생성합니다.",
-        "Orientation 파라미터를 XY Plane으로 변경하여 세로 방향 평면으로 전환합니다."
+        "네트워크 에디터에서 Grid 노드를 더블 클릭하여 지오메트리 레벨로 이동합니다.",
+        "씬 뷰에 표시되는 특수 핸들을 드래그하여 Grid를 확대하거나 축소합니다."
       ]
     },
     {
-      "title": "UV 텍스처 테스트 평면 만들기",
+      "title": "원점에 Grid 배치",
       "steps": [
-        "기본 Grid SOP을 생성합니다.",
-        "UV Quick Shade 등의 노드를 연결하여 텍스처 매핑 상태를 빠르게 확인합니다."
+        "셸프의 Grid 도구에서 Ctrl 키를 누른 채 클릭합니다.",
+        "클릭 없이 Enter 키를 눌러 Grid를 원점에 생성합니다."
       ]
     }
   ],
   "mistakes": [
-    "폴리곤 분할 부족(Rows/Columns가 너무 낮음) → 노이즈나 디폴메이션 적용 시 디테일이 깨지므로 Rows와 Columns 값을 높여줍니다.",
-    "축 방향 오류(바닥에 깔려야 할 평면이 세워져 있음) → Orientation 파라미터에서 올바른 축(ZX Plane 등)을 선택했는지 확인합니다.",
-    "중심점 위치 문제(원점에 걸쳐 있음) → Center 파라미터를 조절하여 원하는 위치를 기준으로 정렬되도록 수정합니다."
+    "Grid가 원하지 않는 위치에 생성돼요 → Alt 키를 누르고 클릭하거나 Enter 키를 눌러 원점에 배치합니다.",
+    "Grid 크기가 안 바뀌어요 → 지오메트리 레벨로 이동해 씬 뷰의 핸들을 드래그하거나 파라미터 에디터를 수정합니다.",
+    "포인트만 생성되고 면이 안 보여요 → Primitive Type을 Points가 아닌 다른 타입으로 변경합니다."
   ],
   "related": [
     "Subnet",
@@ -95,7 +93,10 @@
     "Grid"
   ],
   "at": "2026-10-27T00:22:35.429524+00:00",
-  "improved_at": "2026-12-04T17:39:43.872658+00:00",
-  "improve_note": "단계(steps)를 정확한 Houdini UI 용어(Display/Render 플래그)에 맞춰 5단계로 수정하고, 실무 예시(examples) 3가지 및 실수 방지(mistakes) 3가지를 보완함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Grid%20SOP"
+  "improved_at": "2026-12-15T21:19:20.292552+00:00",
+  "improve_note": "문서에 맞게 Create 탭 사용법과 Alt/Enter 배치, 지오메트리 레벨 핸들 조작 과정으로 단계를 수정함.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Grid%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-15T21:19:20.292552+00:00",
+  "checked_by": "ai-doc"
 }
