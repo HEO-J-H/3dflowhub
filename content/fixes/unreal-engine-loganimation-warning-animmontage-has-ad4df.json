@@ -4,18 +4,18 @@
   "tool": "Unreal Engine",
   "error": "LogAnimation: Warning: AnimMontage has invalid section hierarchy",
   "title": "LogAnimation: Warning: AnimMontage has invalid section hierarchy 오류 해결 방법",
-  "summary": "Unreal Engine에서 AnimMontage의 섹션 계층 구조나 연결 순서가 잘못되었을 때 발생하는 경고 메시지입니다. 몽타주 에디터에서 섹션 루프, 잘못된 분기 설정, 끊어진 연결을 정리하여 해결합니다.",
+  "summary": "Unreal Engine에서 AnimMontage 섹션 연결 순서나 분기 설정이 잘못되어 몽타주 에디터 경고가 발생할 때, Montage Sections 패널과 Section Track에서 잘못된 루프와 끊어진 섹션을 재정치해 해결합니다.",
   "causes": [
-    "AnimMontage 에디터의 섹션 트랙에서 연결된 순서가 끊어졌거나 잘못 지정된 경우",
-    "존재하지 않는 섹션 이름을 가리키는 점프(Jump)나 루프 설정이 남아 있는 경우",
-    "상위 섹션과 하위 섹션 간의 계층 관계가 꼬인 경우"
+    "AnimMontage — Montage Sections 패널의 섹션 연결 순서가 끊어졌거나 잘못 지정된 경우",
+    "Jump — 존재하지 않는 섹션 이름을 가리키는 점프나 루프 설정이 남아 있는 경우",
+    "Section Track — 상위 섹션과 하위 섹션 간의 계층 관계나 타이밍이 꼬인 경우"
   ],
   "steps": [
-    "Content Browser에서 문제가 발생하는 AnimMontage 파일을 더블클릭해 엽니다.",
+    "Content Browser에서 문제가 발생하는 AnimMontage 자산을 더블클릭해 엽니다.",
     "Montage Sections 패널에서 각 섹션의 연결 순서와 그룹 설정을 확인합니다.",
-    "잘못 연결된 섹션을 삭제하거나 다시 올바른 순서로 재배치합니다.",
+    "잘못 연결된 섹션을 삭제하거나 드래그하여 올바른 순서로 재배치합니다.",
     "Section Track에서 루프 구간이 올바른 시작과 끝을 가리키는지 검토합니다.",
-    "툴바의 Save 버튼을 눌러 변경 사항을 저장합니다."
+    "에디터 상단 툴바의 Save 버튼을 눌러 변경 사항을 저장합니다."
   ],
   "check": [
     "출력 로그(Output Log)에서 LogAnimation 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
@@ -23,7 +23,7 @@
   ],
   "prevent": [
     "AnimMontage에서 새 섹션을 추가하거나 삭제할 때는 항상 연결 순서를 다시 확인합니다.",
-    "불필요하게 복잡한 섹션 분기나 루프 대신 컴포넌트 상태 기반 제어를 활용합니다."
+    "복잡한 섹션 분기나 루프 대신 애니메이션 Blueprint의 스테이트 기계 기반 제어를 활용합니다."
   ],
   "keywords": [
     "AnimMontage 섹션 오류",
@@ -46,5 +46,21 @@
       "author": "Unreal Blender DIY"
     }
   ],
-  "visuals_at": "2026-12-15T02:43:09+00:00"
+  "visuals_at": "2026-12-15T02:43:09+00:00",
+  "improved_at": "2026-12-15T05:23:59+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "AnimMontage 재생 중 섹션이 무한 루프에 빠질 때 — Section Track의 루프 설정과 Next Section 연결을 확인합니다.",
+    "블렌드 아웃(Blend Out) 시점이 꼬일 때 — Montage 자산 세부 정보(Details) 패널의 슬롯과 블렌드 타임을 재조정합니다."
+  ],
+  "faq": [
+    {
+      "q": "AnimMontage 몽타주 세션이 에디터에서 자꾸 사라집니다",
+      "a": "Montage Sections 패널 창이 닫혀 있을 수 있습니다. 에디터 상단 메뉴의 Window에서 해당 패널을 다시 켭니다."
+    },
+    {
+      "q": "섹션 이름을 바꿨는데 경고가 계속 납니다",
+      "a": "이전 이름을 가리키는 점프(Jump) 노드나 에디터 내 다른 분기 설정이 남아 있는지 확인합니다."
+    }
+  ]
 }

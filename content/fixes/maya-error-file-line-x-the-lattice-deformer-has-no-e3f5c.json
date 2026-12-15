@@ -4,25 +4,26 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The lattice deformer has no influence points",
   "title": "# Error: file: line X: The lattice deformer has no influence points 오류 해결 방법",
-  "summary": "Maya에서 Lattice 디포머를 편집하거나 애니메이션을 재생할 때 발생하는 오류로, 래티스에 연결된 제어 포인트(Influence Points) 데이터가 유실되었거나 손상되어 계산을 수행할 수 없을 때 나타납니다.",
+  "summary": "Maya에서 Lattice 디포머를 편집할 때 발생하는 오류로, 래티스와 오브젝트 간의 연결 정보가 끊어져 계산할 수 없을 때 나타납니다. Deform 메뉴를 통해 멤버십을 다시 설정하거나 래티스를 재생성해 해결합니다.",
   "causes": [
-    "Lattice 생성 시 지오메트리가 제대로 선택되지 않았거나 내부 연결이 끊어진 경우",
-    "히스토리 삭제 과정에서 latticeShape과 baseShape의 필수 노드가 손실된 경우",
-    "오래된 씬 파일을 열거나 다른 형식으로 내보내는 과정에서 디포머 세트가 손상된 경우"
+    "Lattice 생성 시 지오메트리 연결 누락 — Outliner나 Node Editor에서 latticeShape과 오브젝트 간의 shape 연결이 비어 있는지 확인합니다.",
+    "불필요한 히스토리 삭제로 인한 노드 손실 — Edit → Delete by Type → History 실행 후 Script Editor에 경고가 뜨는지 확인합니다.",
+    "외형 변형 중 그룹 계층(Hierarchy) 변경 — Group 상태에서 오브젝트를 이동하여 디포머와 지오메트리의 위치 관계가 틀어졌는지 확인합니다."
   ],
   "steps": [
-    "문제가 발생하는 Lattice와 대상 오브젝트를 Viewport에서 선택합니다.",
-    "메뉴에서 Deform → Edit Membership Tool 을 실행합니다.",
-    "Outliner나 Viewport에서 변형할 지오메트리를 다시 클릭해 Lattice에 연결합니다.",
-    "문제가 지속되면 디포머 히스토리를 삭제(Delete History)한 뒤 Lattice를 다시 생성합니다."
+    "문제가 발생하는 Lattice와 대상 지오메트리를 Viewport에서 함께 선택합니다.",
+    "상단 메뉴바에서 Modeling 또는 Rigging 메뉴셋으로 전환한 뒤 Deform → Edit Membership Tool 을 실행합니다.",
+    "Viewport나 Outliner에서 변형할 지오메트리를 클릭하여 Lattice에 다시 연결합니다.",
+    "연결 후 Lattice의 제어점(Lattice Points)을 드래그하여 오브젝트가 정상적으로 반응하는지 확인합니다.",
+    "문제가 지속될 경우, 오브젝트를 선택하고 Edit → Delete by Type → History 를 실행해 깨진 히스토리를 정리한 후 Lattice를 다시 적용합니다."
   ],
   "check": [
-    "Error 메시지가 더 이상 출력되지 않는지 Script Editor를 확인합니다.",
-    "Lattice의 제어점을 움직였을 때 오브젝트가 정상적으로 변형되는지 확인합니다."
+    "Script Editor에서 해당 Error 문구가 더 이상 출력되지 않는지 확인합니다.",
+    "Lattice의 래티스 포인트(Lattice Point)를 이동할 때 대상 오브젝트의 Vertex가 실시간으로 변형되는지 확인합니다."
   ],
   "prevent": [
-    "Lattice를 생성하기 전에 반드시 변형할 지오메트리를 먼저 선택합니다.",
-    "작업 중 불필요한 히스토리를 정리할 때 디포머 노드가 손실되지 않도록 주의합니다."
+    "Lattice를 생성할 때는 반드시 대상 지오메트리를 먼저 선택한 후 Create Deformers → Lattice를 실행합니다.",
+    "작업 중 히스토리를 정리할 때는 디포머 노드가 함께 삭제되지 않도록 Outliner에서 구조를 확인합니다."
   ],
   "keywords": [
     "Maya lattice deformer has no influence points",
@@ -46,5 +47,21 @@
       "author": "MayaFuel"
     }
   ],
-  "visuals_at": "2026-12-15T02:43:09+00:00"
+  "visuals_at": "2026-12-15T02:43:09+00:00",
+  "improved_at": "2026-12-15T05:23:56+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Error: Cannot find procedure latticeShape — 래티스 플러그인이 로드되지 않았거나 파일이 손상된 경우, Plug-in Manager에서 lattice.mll이 로드되어 있는지 확인합니다.",
+    "The deformer set is empty 오류 — 디포머 세트 멤버십이 비어 있는 경우, Component Editor를 열어 웨이트 값이 모두 0으로 설정되어 있는지 확인하고 다시 할당합니다."
+  ],
+  "faq": [
+    {
+      "q": "Edit Membership Tool을 실행했는데 지오메트리가 선택되지 않아요.",
+      "a": "오브젝트가 락(Lock)되어 있거나 레이어에서 참조(Reference) 상태인지 확인하세요. Outliner에서 오브젝트를 직접 클릭해 선택 상태로 만든 후 도구를 다시 실행합니다."
+    },
+    {
+      "q": "히스토리를 지웠더니 래티스가 사라졌어요.",
+      "a": "Delete History는 디포머 노드까지 함께 제거합니다. Lattice 효과를 유지하려면 히스토리를 지우기 전에 Edit → Delete Non-Deformer History를 사용해 디포머 관련 노드를 보호해야 합니다."
+    }
+  ]
 }

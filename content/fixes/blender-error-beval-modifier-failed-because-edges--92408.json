@@ -4,23 +4,27 @@
   "tool": "Blender",
   "error": "Error: Beval modifier failed because edges are zero length",
   "title": "Error: Beval modifier failed because edges are zero length 오류 해결 방법",
-  "summary": "Blender에서 Bevel 모디파이를 적용할 때 길이가 0인 선(제로렝스 엣지)이 존재하여 모따기 연산을 수행하지 못할 때 발생하는 오류입니다.",
+  "summary": "Blender에서 Bevel Modifier를 적용할 때 길이가 0인 엣지가 존재하여 연산에 실패하는 오류입니다. 겹친 정점을 합치는 Merge by Distance 기능으로 해결합니다.",
   "causes": [
-    "메쉬에 길이가 0인 짧은 엣지가 포함되어 있습니다.",
-    "정점들이 같은 위치에 겹쳐 있습니다."
+    "제로렝스 엣지 — 메쉬에 길이가 0인 짧은 엣지가 포함되어 있습니다.",
+    "중복 정점 — 정점들이 동일한 좌표에 겹쳐 있습니다.",
+    "스케일 미적용 — 오브젝트 스케일이 1.0이 아닌 상태로 모델링되었습니다."
   ],
   "steps": [
     "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
     "A 키를 눌러 전체 메쉬를 선택합니다.",
     "상단 메뉴에서 Mesh → Clean Up → Merge by Distance를 선택합니다.",
-    "하단 팝업 패널에서 Merge Distance 값을 확인하고 겹친 정점들을 정리합니다."
+    "하단 팝업 패널(Operator Panel)에서 Merge Distance 값을 확인하고 겹친 정점들을 정리합니다.",
+    "Object Mode로 돌아와서 Ctrl+A → All Transforms를 실행해 스케일을 적용합니다.",
+    "Modifier Properties 탭에서 Bevel 모디파이를 다시 활성화합니다."
   ],
   "check": [
-    "모디파이 패널에서 Bevel 모디파이를 다시 활성화합니다.",
-    "Viewport에서 모따기 효과가 정상적으로 적용되는지 확인합니다."
+    "Viewport에서 Bevel 효과가 에러 없이 정상적으로 적용되는지 확인합니다.",
+    "Mesh → Clean Up → Delete Loose로 남은 독립 정점을 정리합니다."
   ],
   "prevent": [
-    "모델링 과정에서 불필요한 중복 정점이 생기지 않도록 관리합니다."
+    "모델링 과정에서 불필요한 중복 정점이 생기지 않도록 관리합니다.",
+    "오브젝트 크기를 변경한 뒤에는 반드시 스케일을 적용합니다."
   ],
   "keywords": [
     "Blender Bevel 오류",
@@ -44,5 +48,21 @@
       "author": "BlenderVitals"
     }
   ],
-  "visuals_at": "2026-12-15T02:43:08+00:00"
+  "visuals_at": "2026-12-15T02:43:08+00:00",
+  "improved_at": "2026-12-15T05:23:51+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "정상적인 엣지인데 Bevel이 찌그러져요 → Normal 방향이 뒤집혔는지 확인하고 Mesh → Normals → Recalculate Outside를 실행합니다.",
+    "특정 모서리만 Bevel이 안 먹혀요 → Crease 값이 들어가 있는지 Edge Data에서 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Merge by Distance를 실행했는데도 에러가 안 사라져요",
+      "a": "Merge Distance 값이 너무 작으면 겹친 정점이 합쳐지지 않습니다. 팝업 패널에서 값을 조금씩 높여보세요."
+    },
+    {
+      "q": "Blender 버전마다 메뉴 위치가 다르나요?",
+      "a": "Blender 4.x 및 최신 버전 기준 상단 Mesh 메뉴의 Clean Up 하위 항목에 있습니다."
+    }
+  ]
 }
