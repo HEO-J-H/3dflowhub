@@ -4,20 +4,21 @@
   "tool": "Substance 3D",
   "error": "Designer: [Cook] Error evaluating function in Noise node because random seed is invalid",
   "title": "Designer: [Cook] Error evaluating function in Noise node because random seed is ",
-  "summary": "Substance 3D Designer에서 'Designer: [Cook] Error evaluating function in Noise node because random seed is invalid' 오류는 Noise 노드의 무작위 시드 값이 잘못 입력되었을 때 발생합니다.",
+  "summary": "Substance 3D Designer에서 발생하는 [Cook] Error evaluating function in Noise node because random seed is invalid 오류는 Noise 노드의 무작위 시드 값이 잘못 입력되었을 때 발생하며, Properties 패널에서 Random Seed 값을 올바른 정수로 수정하여 해결합니다.",
   "causes": [
-    "Noise 노드의 Random Seed 속성에 정수가 아닌 문자나 허용되지 않는 특수문자가 입력된 경우",
-    "Random Seed 값이 0 미만 또는 허용 범위를 벗어난 비정상적인 숫자로 설정된 경우",
-    "Graph 연결 오류나 외부 파라미터 노드의 잘못된 입력값으로 인해 손상된 데이터가 전달된 경우"
+    "Noise 노드의 Random Seed 속성에 정수가 아닌 문자나 허용되지 않는 특수문자가 입력된 경우 — Properties 패널에서 해당 입력란을 확인합니다.",
+    "Random Seed 값이 0 미만 또는 허용 범위를 벗어난 비정상적인 숫자로 설정된 경우 — 입력된 숫자의 범위를 검토합니다.",
+    "Graph 연결 오류나 외부 파라미터 노드의 잘못된 입력값으로 인해 손상된 데이터가 전달된 경우 — 연결된 노드와 데이터 타입을 점검합니다."
   ],
   "steps": [
-    "문제가 발생한 Noise 노드를 더블클릭하여 노드 속성(Properties) 패널을 엽니다.",
+    "문제가 발생한 노드를 더블클릭하여 Properties 패널을 엽니다.",
     "Properties 패널에서 Random Seed 속성 입력란을 찾습니다.",
     "입력란에 0 또는 올바른 양의 정수 값을 직접 입력합니다.",
-    "만약 외부 변수(Integer)나 Graph 노드와 연결되어 있다면, 연결된 입력 노드의 출력 값이 올바른 정수형인지 확인합니다."
+    "만약 외부 변수나 Graph 노드와 연결되어 있다면, 연결된 입력 노드의 출력 값이 올바른 정수형인지 확인합니다.",
+    "Viewport 창에서 노드 결과가 정상적으로 렌더링되는지 확인합니다."
   ],
   "check": [
-    "속성 값을 올바른 정수로 수정한 뒤 Viewport(2D/3D View)에 노드 결과가 정상적으로 렌더링되는지 확인합니다.",
+    "속성 값을 올바른 정수로 수정한 뒤 Viewport에 노드 결과가 정상적으로 렌더링되는지 확인합니다.",
     "Explorer 패널이나 Log 창에서 [Cook] 오류 메시지가 더 이상 출력되지 않는지 확인합니다."
   ],
   "prevent": [
@@ -46,5 +47,21 @@
       "author": "Future Material Artists"
     }
   ],
-  "visuals_at": "2026-12-07T02:47:22+00:00"
+  "visuals_at": "2026-12-07T02:47:22+00:00",
+  "improved_at": "2026-12-15T02:23:16+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "노드 연산 중 데이터 타입 불일치로 인한 Cook 오류 발생 시 — 입력 포트의 데이터 타입을 확인하고 올바른 타입으로 변경합니다.",
+    "외부 Graph 연결 끊김으로 인한 파라미터 오류 발생 시 — 연결된 노드를 재조정하거나 기본값으로 재설정합니다."
+  ],
+  "faq": [
+    {
+      "q": "Noise 노드 외의 다른 노드에서도 이 오류가 발생하나요?",
+      "a": "주로 무작위 값이나 시드를 받는 제너레이터 계열 노드에서 유사한 시드 값 오류가 발생할 수 있습니다."
+    },
+    {
+      "q": "Properties 패널이 보이지 않을 때는 어떻게 해야 하나요?",
+      "a": "상단 메뉴에서 Window > Panels > Properties를 선택하거나 기본 레이아웃을 초기화하여 패널을 다시 엽니다."
+    }
+  ]
 }

@@ -4,27 +4,26 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The deformer set has no members to evaluate",
   "title": "# Error: file: line X: The deformer set has no members to evaluate - Maya 디포머 웨이트 ",
-  "summary": "Maya에서 디포머를 실행할 때 연결된 컴포넌트 세트가 비어 있어 계산을 수행할 수 없을 때 나타나는 오류입니다. 주로 디포머 노드는 생성되었으나 제어할 오브젝트나 Vertex가 지정되지 않았을 때 발생합니다.",
+  "summary": "Maya에서 디포머 실행 시 연결된 컴포넌트 세트가 비어 있을 때 발생하는 오류입니다. 대상 오브젝트를 선택하지 않은 채 디포머를 생성해 생기며, Edit Membership Tool로 오브젝트나 Vertex를 다시 지정해 해결합니다.",
   "causes": [
-    "오브젝트를 선택하지 않은 상태에서 빈 디포머 노드를 먼저 생성한 경우",
-    "디포머 세트(Deformer Set)와 메시 간의 컴포넌트 연결(Membership)이 끊어진 경우",
-    "스크립트나 플러그인 실행 중 잘못된 인자로 인해 빈 세트가 생성된 경우"
+    "오브젝트를 선택하지 않은 상태에서 빈 디포머 노드를 먼저 생성한 경우 — Outliner에서 디포머 노드를 선택하고 Attribute Editor에서 연결 상태를 확인합니다.",
+    "디포머 세트(Deformer Set)와 메시 간의 컴포넌트 연결이 끊어진 경우 — Hypergraph나 Node Editor에서 geometrySet 노드와 메시 간의 링크를 확인합니다.",
+    "스크립트나 플러그인 실행 중 잘못된 인자로 인해 빈 세트가 생성된 경우 — Script Editor의 에러 로그에서 실행된 MEL 또는 Python 명령어를 확인합니다."
   ],
   "steps": [
-    "Outliner에서 문제가 되는 디포머 노드(예: cluster1, nonLinear1 등)를 선택합니다.",
-    "Hypergraph나 Node Editor를 열어 디포머 노드와 연결된 geometrySet 노드를 확인합니다.",
-    "컴포넌트 세트가 비어 있다면, 변형할 오브젝트나 Vertex를 다시 선택합니다.",
-    "메뉴에서 Edit Deformers → Edit Membership Tool을 실행합니다.",
-    "오브젝트를 Mouse로 클릭하거나 Vertex를 드래그하여 디포머 세트에 다시 포함시킵니다.",
-    "필요 없는 빈 디포머 노드라면 Outliner에서 선택 후 Delete 키로 삭제합니다."
+    "Outliner에서 문제가 되는 디포머 노드를 선택합니다.",
+    "메뉴에서 Modeling 또는 Animation 세트 선택 후 Deform → (옵션이 있는 경우) 또는 대화상자에서 Edit Membership Tool을 실행합니다.",
+    "변형할 오브젝트나 컴포넌트(Vertex 등)를 다시 선택합니다.",
+    "Mouse로 오브젝트를 클릭하거나 Vertex를 드래그하여 디포머 세트에 다시 포함시킵니다.",
+    "불필요한 빈 디포머 노드라면 Outliner에서 선택한 뒤 Delete 키로 삭제합니다."
   ],
   "check": [
-    "Script 에디터에서 오류 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "Viewport에서 컨트롤러나 핸들을 움직였을 때 오브젝트가 정상적으로 변형되는지 확인합니다."
+    "Script Editor에서 오류 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 디포머 핸들을 움직였을 때 오브젝트가 정상적으로 변형되는지 확인합니다."
   ],
   "prevent": [
     "디포머를 적용할 때는 반드시 대상 오브젝트나 컴포넌트를 먼저 선택한 뒤 실행합니다.",
-    "불필요한 빈 디포머 노드가 생성되지 않도록 작업 내역을 수시로 정리합니다."
+    "불필요한 빈 디포머 노드가 생성되지 않도록 Outliner의 작업 내역을 수시로 정리합니다."
   ],
   "keywords": [
     "Maya 디포머 오류",
@@ -48,5 +47,21 @@
       "author": "Abe Leal 3D Clips"
     }
   ],
-  "visuals_at": "2026-12-10T01:01:14+00:00"
+  "visuals_at": "2026-12-10T01:01:14+00:00",
+  "improved_at": "2026-12-15T02:23:18+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "디포머가 특정 Vertex에만 적용되지 않는 경우 — Component Editor를 열어 해당 Vertex의 웨이트 값이 0으로 설정되어 있는지 확인하고 값을 높입니다.",
+    "히스토리 삭제 후 디포머가 깨지는 경우 — Edit → Delete by Type → History 실행 시 필요한 디포머 노드가 함께 삭제되었는지 Outliner에서 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "디포머를 적용했는데 왜 이 에러가 뜨나요?",
+      "a": "대상을 지정하지 않고 클러스터나 BlendShape 등의 디포머를 만들었을 때, 연결된 메시 정보가 비어 있어서 발생합니다. 대상을 먼저 선택하고 다시 적용해 보세요."
+    },
+    {
+      "q": "Edit Membership Tool이 안 보입니다. 어디에 있나요?",
+      "a": "Maya 상단 메뉴 세트를 Animation이나 Rigging으로 바꾼 뒤 Deform 메뉴 아래에서 찾을 수 있습니다. 버전에 따라 메뉴 위치가 다를 수 있습니다."
+    }
+  ]
 }
