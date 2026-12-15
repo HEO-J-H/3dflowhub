@@ -1,0 +1,84 @@
+{
+  "id": "rigidbody-destruction-fracture-constrain",
+  "title": "리지드바디 파괴 시뮬레이션 및 제약 조건 셋업",
+  "task": "Configure rigid body destruction simulations with complex fracture patterns and stress-based constraints.",
+  "summary": "복잡한 파괴 패턴과 응력 기반 제약 조건을 활용한 리지드바디 파괴 시뮬레이션 설정 방법입니다. 각 DCC 툴마다 내장된 보로노이 분해 알고리즘과 물리 솔버의 연산 방식, 그리고 실시간 처리 수준에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Fracture (또는 Cell Fracture 애드온)",
+      "how": "오브젝트를 선택한 뒤 Cell Fracture 애드온이나 분해 모디파이어를 적용하여 조각을 나누고, Rigid Body 시뮬레이션과 연동합니다.",
+      "strength": "무료 환경에서 빠른 볼륨 분해 가능",
+      "limit": "대규모 응력 기반 제약 조건은 추가 애드온이나 노드 작업 필요"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Geometry → TyFlow 또는 MassFX",
+      "how": "MassFX를 활용해 기본 강체 충돌을 처리하거나 tyFlow를 이용해 절차적 파괴와 응력 기반 파편 제어를 설정합니다.",
+      "strength": "tyFlow를 통한 강력하고 직관적인 파괴 제어",
+      "limit": "기본 MassFX만으로는 복잡한 응력 시뮬레이션에 한계"
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴셋 → Effects → Bullet 또는 Bifrost",
+      "how": "Bullet Physics를 통해 강체 파괴 시뮬레이션을 설정하거나 Bifrost 그래프를 활용해 절차적 파괴 패턴을 구성합니다.",
+      "strength": "표준 Bullet 솔버를 통한 안정적인 강체 연산",
+      "limit": "세밀한 응력 기반 파괴 연출 시 설정 과정이 복잡함"
+    },
+    {
+      "tool": "Houdini",
+      "where": "네트워크 뷰 → Tab → RBD Material Fracture 노드",
+      "how": "RBD Material Fracture 노드로 재질별 파괴 패턴을 만들고, RBD Bullet Solver를 연결해 응력 기반 제약 조건을 계산합니다.",
+      "strength": "업계 최고 수준의 세밀한 응력 제어와 대규모 파괴 시뮬레이션",
+      "limit": "가장 가파른 학습 곡선"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Geometry Collection 생성 후 Chaos Physics 설정",
+      "how": "지오메트리 콜렉션을 생성하여 Voronoi 방식으로 파편을 나누고, Chaos Destruction 패널에서 응력 임계값을 조절합니다.",
+      "strength": "게임 엔진 내에서 실시간 파괴와 최적화 동시 처리",
+      "limit": "에디터 내에서 정교한 초기 분해 형태를 잡기 번거로움"
+    },
+    {
+      "tool": "Cinema 4D",
+      "where": "Simulation 메뉴 → Voronoi Fracture",
+      "how": "Voronoi Fracture 오브젝트 하위에 대상 모델을 넣고, Rigid Body 태그와 커넥터(Connector)를 추가해 응력에 따른 파괴를 설정합니다.",
+      "strength": "직관적인 UI와 빠른 Voronoi 분해 설정",
+      "limit": "매우 복잡한 대규모 군집 파괴 시 연산 속도 저하"
+    }
+  ],
+  "pick": [
+    {
+      "case": "영화 및 VFX 수준의 정밀한 응력 기반 콘크리트 파괴",
+      "tool": "Houdini",
+      "why": "RBD Material Fracture와 응력 임계값 제어를 통해 실제 재질의 파괴 양상을 가장 사실적으로 구현할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 실시간으로 작동하는 구조물 파괴",
+      "tool": "Unreal Engine",
+      "why": "Chaos Destruction 시스템을 활용해 런타임 중에 물리 충돌과 응력에 따른 파괴를 즉시 처리할 수 있기 때문입니다."
+    },
+    {
+      "case": "빠른 작업 속도가 필요한 모션 그래픽 및 건축 시각화",
+      "tool": "Cinema 4D",
+      "why": "Voronoi Fracture와 모디파이어를 결합하여 짧은 시간 안에 시각적으로 훌륭한 파괴 연출을 만들 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 파편 데이터를 넘길 때는 애니메이션 캐시(Alembic, USD) 포맷을 사용하여 토폴로지와 피벗 위치가 틀어지지 않도록 합니다.",
+    "서로 다른 툴을 오갈 때는 기본 단위(Unit Scale)를 미터(Meter) 기준으로 통일하여 물리 솔버의 오차를 줄입니다.",
+    "Z축이 위를 향하는지(Z-up) Y축이 위를 향하는지(Y-up) 축 방향 설정을 확인하여 내보내기와 가져오기 시 회전 뒤틀림을 방지합니다.",
+    "파편 오브젝트들의 이름(Naming Convention)을 규칙적으로 정렬하여 엔진이나 타 툴에서 머티리얼과 콜리전을 쉽게 연결합니다."
+  ],
+  "apply": [
+    "Houdini에서 정교한 응력 기반 파괴 데이터를 생성한 뒤 Alembic으로 내보내어 Unreal Engine에서 게임 내 실시간 파괴로 활용합니다.",
+    "Blender에서 Cell Fracture로 1차 분해를 마친 모델을 3ds Max로 가져와 세부 파편 비산 효과를 보완합니다.",
+    "Cinema 4D의 모이어션 시스템과 Voronoi Fracture를 결합해 타이포그래피가 충돌하며 조각나는 독창적인 인트로 영상을 만듭니다."
+  ],
+  "pitfalls": [
+    "{'case': '파괴 시뮬레이션 시작 시 조각들이 사방으로 터져 나옴', 'fix': '오브젝트의 스케일(Scale)이 적용(Apply)되었는지 확인하고, 초기 충돌 감지(Collision Margin) 값을 너무 좁게 설정하지 않았는지 점검합니다.'}",
+    "{'case': '응력 제어 값을 높였는데도 구조물이 너무 쉽게 부서짐', 'fix': '질량(Mass) 설정과 파괴 임계값(Break Threshold) 단위를 재질 특성에 맞게 높이고, 제약 조건(Constraints)의 강도를 재조정합니다.'}",
+    "{'case': '파편 개수가 지나치게 많아 뷰포트가 멈추거나 렌더링이 안 됨', 'fix': '초기 Voronoi 분해의 점(Point) 개수를 줄이고, 카메라에 보이지 않는 원거리 파편은 시뮬레이션에서 제외하거나 비활성화합니다.'}"
+  ],
+  "at": "2026-12-15T01:43:10+00:00"
+}
