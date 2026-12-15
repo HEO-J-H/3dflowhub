@@ -4,26 +4,26 @@
   "tool": "ZBrush",
   "error": "Zplugin: UV Master failed because model has multiple visible subtools",
   "title": "Zplugin: UV Master failed because model has multiple visible subtools 오류 해결 방법",
-  "summary": "ZBrush에서 UV Master 플러그인을 실행할 때 화면에 여러 개의 가시성(Visible) 서브툴이 켜져 있어서 UV를 한 번에 생성할 수 없을 때 발생하는 오류입니다.",
+  "summary": "ZBrush에서 UV Master 실행 시 여러 서브툴이 켜져 있어 발생하는 오류입니다. 대상 서브툴 외의 눈 아이콘을 끄거나 단일 서브툴만 활성화한 상태에서 다시 UV를 생성하면 해결됩니다.",
   "causes": [
-    "SubTool Palette에서 대상 모델 외에 다른 서브툴들의 눈 아이콘(Visibility)이 켜져 있는 상태",
-    "여러 서브툴을 동시에 선택하거나 멀티셀렉트(Multi-select) 상태로 유지한 채 플러그인을 실행한 경우",
-    "멀티 서브툴(Multi SubTool) 일괄 처리를 지원하지 않는 구버전 플러그인 환경"
+    "SubTool Palette에서 대상 모델 외에 다른 서브툴들의 눈 아이콘(Visibility)이 켜져 있는 상태 — 서브툴 목록에서 여러 개의 눈이 열려 있는지 확인합니다.",
+    "여러 서브툴을 동시에 선택하거나 멀티셀렉트(Multi-select) 상태인 경우 — 서브툴 선택 영역의 활성 상태를 확인합니다.",
+    "일괄 처리를 지원하지 않는 버전의 UV Master 환경 — 플러그인 버전과 단일 모델 상태를 점검합니다."
   ],
   "steps": [
-    "SubTool Palette에서 작업할 단일 서브툴만 선택합니다.",
-    "대상 서브툴을 제외한 나머지 서브툴의 눈(Visibility) 아이콘을 클릭하여 모두 끕니다.",
-    "편리하게 하려면 Zplugin 메뉴의 UV Master 하단에 있는 'MultiSelect' 옵션이 켜져 있다면 해제합니다.",
-    "메뉴 경로: Zplugin > UV Master에서 필요한 옵션(Unwrap 등)을 다시 클릭합니다.",
-    "단일 서브툴만 활성화된 상태에서 UV Master 연산이 완료되는지 확인합니다."
+    "오른쪽 셰프 또는 Palette에서 SubTool 패널을 엽니다.",
+    "작업할 단일 서브툴만 남기고 나머지 서브툴의 눈(Visibility) 아이콘을 클릭하여 모두 끕니다.",
+    "메뉴 경로: Zplugin > UV Master로 이동합니다.",
+    "필요한 옵션을 설정한 뒤 Unwrap 버튼을 클릭합니다.",
+    "Viewport에서 단일 서브툴만 활성화된 상태로 UV Master 연산이 완료되는지 확인합니다."
   ],
   "check": [
-    "오류팝업창 없이 UV Master 연산이 정상적으로 진행되고 UV가 생성됩니다.",
+    "오류 팝업 없이 UV Master 연산이 정상적으로 진행되고 UV가 생성됩니다.",
     "Tool > UV Map 메뉴에서 생성된 UV 체계가 Viewport에 올바르게 반영되었는지 확인합니다."
   ],
   "prevent": [
     "UV Master를 실행하기 전에는 항상 작업할 서브툴 하나의 가시성만 켠 상태를 유지합니다.",
-    "여러 서브툴의 UV를 한 번에 펴야 할 때는 UV Master의 폴리그룹(Polygroups) 기능을 활용하거나 순차적으로 진행합니다."
+    "여러 서브툴의 UV를 한 번에 처리해야 할 때는 SubTool 마스터 등의 기능을 활용하거나 순차적으로 진행합니다."
   ],
   "keywords": [
     "ZBrush UV Master 오류",
@@ -47,5 +47,21 @@
       "author": "Mr. Nunez"
     }
   ],
-  "visuals_at": "2026-11-30T06:45:44+00:00"
+  "visuals_at": "2026-11-30T06:45:44+00:00",
+  "improved_at": "2026-12-15T19:22:09+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "메시가 분리되지 않은 단일 서브툴에서 UV Master가 멈추는 경우 — 폴리그룹을 먼저 나눈 뒤 UV Master를 실행합니다.",
+    "서브툴의 폴리곤 밀도가 너무 높아 UV 연산이 실패하는 경우 — Decimation Master로 폴리곤 수를 줄인 후 UV를 폅니다."
+  ],
+  "faq": [
+    {
+      "q": "왜 다른 서브툴이 켜져 있으면 UV Master를 쓸 수 없나요?",
+      "a": "UV Master는 기본적으로 한 번에 하나의 서브툴 대상만 언랩 연산을 수행하도록 설계되었기 때문입니다."
+    },
+    {
+      "q": "눈 아이콘을 다 끄지 않고 한 번에 UV를 펴는 방법은 없나요?",
+      "a": "서브툴을 하나씩 순차적으로 진행하거나, 멀티 서브툴 처리를 지원하는 상위 플러그인 또는 외부 유틸리티를 검토할 수 있습니다."
+    }
+  ]
 }

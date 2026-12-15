@@ -4,17 +4,17 @@
   "tool": "3ds Max",
   "error": "MAXScript: Runtime error: Matrix3 not invertible",
   "title": "MAXScript: Runtime error: Matrix3 not invertible 오류 해결법",
-  "summary": "MAXScript: Runtime error: Matrix3 not invertible 오류는 3ds Max에서 스케일 값이 0이거나 행렬의 역행렬을 계산할 수 없는 잘못된 Matrix3 데이터가 연산에 사용될 때 발생하는 Runtime 오류입니다.",
+  "summary": "3ds Max에서 0 스케일이나 잘못된 좌표값으로 역행렬 연산이 불가능할 때 발생하는 Runtime error: Matrix3 not invertible 오류의 원인과 해결 방법을 안내합니다.",
   "causes": [
-    "오브젝트나 뼈대의 특정 축 스케일 값이 0으로 설정되어 역행렬을 구할 수 없는 경우",
-    "Script 내에서 유효하지 않은 좌표나 회전 값이 담긴 행렬(Matrix3)을 생성하여 전달한 경우",
-    "부모-자식 트랜스폼 연산 중 붕괴된 행렬 데이터가 누적된 경우"
+    "오브젝트나 뼈대의 특정 축 스케일이 0으로 설정된 경우 — Command Panel의 Hierarchy나 Transform 값에서 스케일 수치를 확인합니다.",
+    "MAXScript 내에서 비정상적인 회전이나 위치가 담긴 Matrix3를 생성한 경우 — Listener 창(F11)의 오류 스택을 살펴봅니다.",
+    "부모-자식 구조에서 붕괴된 트랜스폼 행렬이 누적된 경우 — Scene Explorer에서 계층 구조와 변환 값을 대조합니다."
   ],
   "steps": [
-    "MAXScript Listener(F11)를 열어 오류가 발생한 정확한 코드 라인과 변수 상태를 확인합니다.",
-    "문제가 되는 오브젝트를 선택하고 Command Panel -> Utilities 탭 -> Reset XForm을 실행하거나 스케일 값이 0인지 확인합니다.",
-    "코드 내에서 Matrix3 생성 시 스케일 요소가 0이 되지 않도록 예외 처리 코드를 추가합니다.",
-    "행렬 연산 전 해당 Matrix3 값이 invertible 한지 검사하는 조건을 Script에 포함합니다."
+    "MAXScript Listener(F11)를 열어 오류가 발생한 코드 라인과 변수 상태를 확인합니다.",
+    "문제가 되는 오브젝트를 선택하고 Command Panel -> Modify 탭 -> Modifier List 에서 Reset XForm을 적용하거나 스케일 값이 0인지 확인합니다.",
+    "MAXScript 코드 내에서 Matrix3 생성 시 스케일 요소가 0이 되지 않도록 예외 처리 코드를 추가합니다.",
+    "행렬 연산 전 해당 Matrix3 값이 invertible 한지 검사하는 조건문을 Script에 포함합니다."
   ],
   "check": [
     "MAXScript 코드를 다시 실행했을 때 Listener 창에 더 이상 Runtime error가 발생하지 않는지 확인합니다.",
@@ -46,5 +46,21 @@
       "author": "Apademy Company"
     }
   ],
-  "visuals_at": "2026-11-23T08:15:20+00:00"
+  "visuals_at": "2026-11-23T08:15:20+00:00",
+  "improved_at": "2026-12-15T19:21:58+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "스케일은 0이 아닌데 유사한 행렬 오류가 날 때 → 오브젝트에 비등방성 스케일이나 셰이프 왜곡이 있는지 확인하고 Reset XForm을 실행합니다.",
+    "스키닝이나 본(Bone) 구조에서 오류가 발생할 때 → 뼈대의 길이 값이 0이거나 잘못된 축 정렬이 되어 있는지 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Matrix3 not invertible 오류는 왜 발생하나요?",
+      "a": "수학적으로 역행렬을 구할 수 없는 행렬(예: 스케일이 0인 축이 존재하여 면이나 부피가 붕괴된 상태)을 Script에서 연산하려고 할 때 발생합니다."
+    },
+    {
+      "q": "스크립트에서 이 오류를 예방하려면 어떻게 하나요?",
+      "a": "행렬 연산 직전에 해당 행렬의 determinant를 구하거나 스케일 성분이 0인지 검사하는 조건문을 추가하여 예외 처리를 구현합니다."
+    }
+  ]
 }
