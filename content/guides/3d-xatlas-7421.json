@@ -1,0 +1,88 @@
+{
+  "id": "3d-xatlas-7421",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "UV",
+  "name": "xatlas",
+  "title": "xatlas로 UV 자동 펴기·패킹",
+  "summary": "xatlas는 C++ 기반의 독립형 UV 언래핑 및 텍스처 아틀라스 생성 라이브러리입니다. 외부 의존성 없이 메쉬를 차트로 분할하고 파라미터화하여 고유한 UV 좌표를 자동으로 만듭니다.",
+  "when": [
+    "게임 엔진이나 렌더러에 사용할 라이트맵 UV를 자동으로 생성할 때",
+    "커스텀 3D 툴이나 에디터 파이프라인에 자동 UV 언랩 기능을 통합할 때",
+    "수많은 오브젝트의 텍스처 아틀라스 패킹 작업을 코드로 일괄 처리할 때"
+  ],
+  "steps": [
+    "1. source/ 폴더에서 xatlas.cpp와 xatlas.h 파일을 프로젝트에 추가합니다.",
+    "2. xatlas::Create() 함수로 빈 아틀라스 Instance를 생성합니다.",
+    "3. xatlas::AddMesh() 함수를 호출하여 처리할 메쉬 데이터를 하나 이상 등록합니다.",
+    "4. xatlas::Generate() 함수를 호출하여 차트 분할, Parameterization, 패킹을 한 번에 실행합니다.",
+    "5. 결과 아틀라스 Instance에서 새롭게 생성된 UV 채널 데이터를 가져와 활용합니다.",
+    "6. 작업이 끝나면 xatlas::Destroy() 함수를 호출해 메모리를 정리합니다."
+  ],
+  "params": [
+    {
+      "name": "xatlas::Create",
+      "desc": "빈 아틀라스 Instance를 생성합니다."
+    },
+    {
+      "name": "xatlas::AddMesh",
+      "desc": "언랩할 입력 메쉬를 아틀라스에 추가합니다."
+    },
+    {
+      "name": "xatlas::Generate",
+      "desc": "차트 분할부터 패킹까지의 과정을 자동으로 실행합니다."
+    },
+    {
+      "name": "xatlas::ComputeCharts",
+      "desc": "메쉬를 차트로 쪼개고 파라미터화하는 단계를 수행합니다."
+    },
+    {
+      "name": "xatlas::PackCharts",
+      "desc": "분할된 차트들을 아틀라스 공간에 효율적으로 배치합니다."
+    },
+    {
+      "name": "xatlas::Destroy",
+      "desc": "사용이 끝난 아틀라스 메모리 Instance를 해제합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "라이트맵 UV 자동 생성",
+      "steps": [
+        "xatlas::Create로 빈 아틀라스를 만듭니다.",
+        "라이트맵을 구울 3D 모델 메쉬를 AddMesh로 등록합니다.",
+        "Generate 함수를 호출해 겹치지 않는 라이트맵 UV 채널을 생성합니다."
+      ]
+    },
+    {
+      "title": "에디터 통합 API 활용",
+      "steps": [
+        "ComputeCharts를 호출해 메쉬를 조각(차트)으로 나눕니다.",
+        "PackCharts를 여러 번 호출해 텍셀 스케일과 Resolution 옵션을 조절합니다.",
+        "최적의 패킹 결과가 나오면 에디터 메쉬 데이터에 적용합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Debug 빌드로 실행 성능 저하 발생 → 빌드 구성을 Release로 변경해 실행합니다.",
+    "비정상적 메쉬 구조 포함 → 넌매니폴드(Non-manifold) 요소를 먼저 정리한 뒤에 메쉬를 추가합니다."
+  ],
+  "related": [
+    "thekla_atlas",
+    "Microsoft's UVAtlas",
+    "seamoptimizer",
+    "simpleuv"
+  ],
+  "videos": [
+    {
+      "id": "cB6kaEPf5qw",
+      "title": "How to pack tileable materials into a texture atlas in Unreal Engine 5 – XAtlas",
+      "author": "Alexandros Demetriades"
+    }
+  ],
+  "doc": "https://github.com/jpcy/xatlas",
+  "grounded": true,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-15T00:03:52.307909+00:00"
+}
