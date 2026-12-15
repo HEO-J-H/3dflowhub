@@ -1,0 +1,36 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-symmetry-modifier--44a40",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Symmetry modifier axis vector is zero",
+  "title": "MAXScript: Runtime error: Symmetry modifier axis vector is zero 오류 해결 방법",
+  "summary": "MAXScript로 Symmetry Modifier를 제어할 때 대칭 축의 벡터 값이 영(0)으로 설정되어 발생하는 Runtime 오류입니다. 축 방향 벡터가 지정되지 않아 3ds Max가 대칭 기준면을 계산할 수 없을 때 나타납니다.",
+  "causes": [
+    "스마트폰이나 Script 연산 과정에서 Symmetry Modifier의 축 벡터(.axis 또는 관련 파라미터)에 0, 0, 0 값이 입력됨",
+    "대칭 축을 결정하는 파라미터가 초기화되지 않은 상태에서 Script가 실행됨"
+  ],
+  "steps": [
+    "Modify 패널에서 오류가 발생한 Symmetry Modifier를 선택합니다.",
+    "MAXScript Listener(F11)를 열어 Script에서 축 벡터를 올바른 값(예: [1,0,0] 등)으로 지정하는 코드를 추가합니다.",
+    "예시 코드: $.modifiers[#Symmetry].axis = [1,0,0]",
+    "파라미터 값이 0이 아닌 유효한 단위 벡터로 설정되었는지 확인하고 Script를 다시 실행합니다."
+  ],
+  "check": [
+    "MAXScript Listener에 Runtime 오류가 더 이상 표시되지 않는지 확인합니다.",
+    "Viewport에서 Symmetry Modifier가 정상적으로 메쉬를 대칭 복사하는지 확인합니다."
+  ],
+  "prevent": [
+    "Script로 Modifier를 생성하거나 제어할 때 축 벡터 파라미터에 빈 값이 들어가지 않도록 기본값을 지정합니다.",
+    "조건문을 사용하여 축 벡터를 할당하기 전에 값이 유효한지 검사하는 로직을 추가합니다."
+  ],
+  "keywords": [
+    "MAXScript 오류",
+    "Symmetry modifier axis vector is zero",
+    "3ds Max MacroScript 에러",
+    "Symmetry 대칭 축 오류",
+    "스마트폰 Runtime 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-15T02:33:08+00:00"
+}
