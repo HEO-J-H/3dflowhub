@@ -4,24 +4,27 @@
   "tool": "ZBrush",
   "error": "Zplugin: ZRemesher failed because curve stroke density is too high",
   "title": "Zplugin: ZRemesher failed because curve stroke density is too high 오류 해결 방법",
-  "summary": "ZBrush에서 ZRemesher를 실행할 때 커브 스트로크 밀도가 너무 높아 Retopology 연산을 처리하지 못할 때 발생하는 오류입니다. 지정한 곡선 간격이 메쉬 Resolution에 비해 지나치게 촘촘할 때 나타납니다.",
+  "summary": "ZBrush에서 ZRemesher 실행 시 커브 밀도가 높아 연산에 실패하는 오류입니다. 곡선 간격이 너무 촘촘하거나 Curve Strength가 과도할 때 발생하며, Curve 밀도를 낮추거나 불필요한 스트로크를 정리해 해결합니다.",
   "causes": [
-    "Curve Strength나 Density 설정이 메쉬 디테일에 비해 너무 높게 설정된 경우",
-    "너무 짧은 간격으로 불필요한 Curve 스트로크를 과도하게 많이 그린 경우"
+    "Curve Density 설정 과다 — Curve 패널의 밀도 값이 현재 메쉬 Resolution에 비해 너무 높게 설정되어 있습니다.",
+    "불필요한 곡선 스트로크 남발 — 메쉬 전반에 너무 짧고 촘촘한 간격으로 Curve 브러크가 그려져 있습니다.",
+    "Curve Strength 가중치 과다 — ZRemesher 패널의 곡선 영향력 값이 너무 높게 잡혀 있습니다."
   ],
   "steps": [
-    "Stroke Palette의 Curve 패널을 엽니다.",
-    "Curve Density 값을 낮추거나 브러시로 불필요한 곡선 스트로크를 지웁니다.",
-    "ZRemesher Palette에서 Curve Strength 값을 낮춰 곡선 가중치를 줄입니다.",
-    "Geometry 패널에서 Divide를 실행하거나 메쉬 Resolution를 먼저 정리합니다.",
-    "ZRemesher 버튼을 다시 눌러 Retopology를 실행합니다."
+    "Stroke Palette를 열고 Curve 패널을 확장합니다.",
+    "Curve Density 값을 낮추어 곡선 밀도를 줄입니다.",
+    "ZRemesher Palette에서 Curve Strength 값을 낮춰 곡선 가중치를 조절합니다.",
+    "필요 없는 곡선 스트로크는 Alt 키를 누른 채 브러시로 드래그하여 지웁니다.",
+    "Geometry Palette에서 Divide를 실행하거나 메쉬 Resolution를 먼저 정리합니다.",
+    "ZRemesher 버튼을 다시 눌러 Retopology 연산을 실행합니다."
   ],
   "check": [
-    "오류 메시지 없이 ZRemesher가 정상적으로 실행되고 폴리폴로우가 생성됩니다."
+    "오류 메시지 창이 뜨지 않고 ZRemesher 연산이 정상적으로 완료됩니다.",
+    "설정한 곡선 흐름을 따라 폴리플로우가 깔끔하게 재정렬됩니다."
   ],
   "prevent": [
     "Curve 스트로크를 그릴 때 간격을 너무 촘촘하게 만들지 않습니다.",
-    "필요한 주요 윤곽선에만 곡선을 적용합니다."
+    "모델의 주요 윤곽선이나 특징적인 부분에만 곡선을 적용합니다."
   ],
   "keywords": [
     "ZRemesher 오류",
@@ -44,5 +47,21 @@
       "author": "Jared Chavez"
     }
   ],
-  "visuals_at": "2026-12-15T05:53:13+00:00"
+  "visuals_at": "2026-12-15T05:53:13+00:00",
+  "improved_at": "2026-12-15T08:33:53+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "메쉬 Resolution가 너무 낮아 ZRemesher가 실패하는 경우 → Geometry 패널에서 Divide를 실행해 폴리곤 수를 늘린 뒤 다시 시도합니다.",
+    "열린 홀이나 비정상적인 면이 포함된 경우 → Geometry 패널의 Modify Topology에서 Close Holes를 실행한 후 ZRemesher를 진행합니다."
+  ],
+  "faq": [
+    {
+      "q": "그려놓은 곡선 스트로크를 한 번에 모두 지우려면 어떻게 하나요?",
+      "a": "Stroke 패널의 Curve 하단에 있는 Delete Curves 버튼을 누르면 화면에 그려진 모든 곡선 스트로크가 한 번에 삭제됩니다."
+    },
+    {
+      "q": "ZRemesher가 자꾸 멈추거나 튕깁니다.",
+      "a": "폴리곤 수가 너무 많거나 비정상적인오픈 에지가 있을 때 발생합니다. 낮은 서브디비전 레벨에서 실행하거나 Dynamesh로 한번 정돈한 뒤 시도해 보세요."
+    }
+  ]
 }

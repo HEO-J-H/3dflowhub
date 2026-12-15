@@ -4,24 +4,26 @@
   "tool": "3ds Max",
   "error": "MAXScript: Runtime error: Symmetry modifier axis vector is zero",
   "title": "MAXScript: Runtime error: Symmetry modifier axis vector is zero 오류 해결 방법",
-  "summary": "MAXScript로 Symmetry Modifier를 제어할 때 대칭 축의 벡터 값이 영(0)으로 설정되어 발생하는 Runtime 오류입니다. 축 방향 벡터가 지정되지 않아 3ds Max가 대칭 기준면을 계산할 수 없을 때 나타납니다.",
+  "summary": "3ds Max에서 Symmetry Modifier를 Script로 제어할 때 대칭 축 벡터가 0으로 지정되어 발생하는 Runtime 오류입니다. Script 연산 중 축 벡터 파라미터가 초기화되지 않아 발생하며, 올바른 단위 벡터를 할당해 해결합니다.",
   "causes": [
-    "스마트폰이나 Script 연산 과정에서 Symmetry Modifier의 축 벡터(.axis 또는 관련 파라미터)에 0, 0, 0 값이 입력됨",
-    "대칭 축을 결정하는 파라미터가 초기화되지 않은 상태에서 Script가 실행됨"
+    "Script 연산 과정에서 Symmetry Modifier의 axis 파라미터에 [0,0,0] 값이 입력됨 — MAXScript Listener에서 파라미터 값을 확인하여 0인지 검사합니다.",
+    "대칭 축을 결정하는 속성이 초기화되지 않은 채 Script가 실행됨 — Script 실행 전 해당 오브젝트의 수정자 스택 상태를 확인합니다.",
+    "외부에서 불러온 데이터나 MacroScript에서 축 지정 코드가 누락됨 — Script 소스 코드에서 Symmetry 속성 할당 부분을 대조합니다."
   ],
   "steps": [
-    "Modify 패널에서 오류가 발생한 Symmetry Modifier를 선택합니다.",
-    "MAXScript Listener(F11)를 열어 Script에서 축 벡터를 올바른 값(예: [1,0,0] 등)으로 지정하는 코드를 추가합니다.",
-    "예시 코드: $.modifiers[#Symmetry].axis = [1,0,0]",
-    "파라미터 값이 0이 아닌 유효한 단위 벡터로 설정되었는지 확인하고 Script를 다시 실행합니다."
+    "오류가 발생한 오브젝트를 선택하고 Command Panel → Modify 탭에서 Symmetry Modifier를 선택합니다.",
+    "F11 키를 눌러 MAXScript Listener를 엽니다.",
+    "오류를 일으킨 Script 코드에서 축 벡터 파라미터(.axis)에 유효한 단위 벡터를 지정하도록 수정합니다. 예: $.modifiers[#Symmetry].axis = [1,0,0]",
+    "파라미터 값이 0이 아닌 값으로 설정되었는지 확인한 뒤 Script를 다시 실행합니다.",
+    "Viewport에서 Symmetry Modifier가 메쉬를 정상적으로 대칭 복사하는지 확인합니다."
   ],
   "check": [
-    "MAXScript Listener에 Runtime 오류가 더 이상 표시되지 않는지 확인합니다.",
-    "Viewport에서 Symmetry Modifier가 정상적으로 메쉬를 대칭 복사하는지 확인합니다."
+    "MAXScript Listener에 Runtime error가 더 이상 표시되지 않는지 확인합니다.",
+    "Viewport에서 Symmetry 기준면이 올바른 위치와 방향으로 잡혀 있는지 확인합니다."
   ],
   "prevent": [
-    "Script로 Modifier를 생성하거나 제어할 때 축 벡터 파라미터에 빈 값이 들어가지 않도록 기본값을 지정합니다.",
-    "조건문을 사용하여 축 벡터를 할당하기 전에 값이 유효한지 검사하는 로직을 추가합니다."
+    "Script로 수정자를 생성하거나 제어할 때 축 벡터 파라미터에 빈 값이 들어가지 않도록 기본값을 지정합니다.",
+    "조건문을 사용하여 축 벡터를 할당하기 전에 값이 [0,0,0]인지 검사하는 예외 처리 로직을 추가합니다."
   ],
   "keywords": [
     "MAXScript 오류",
@@ -45,5 +47,21 @@
       "author": "Kory Bieg"
     }
   ],
-  "visuals_at": "2026-12-15T02:43:07+00:00"
+  "visuals_at": "2026-12-15T02:43:07+00:00",
+  "improved_at": "2026-12-15T08:33:56+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Symmetry Modifier가 적용되었으나 대칭축이 엉뚱한 방향을 향할 때 — Modify 패널에서 Mirror Axis를 다른 축(X, Y, Z)으로 변경하거나 Gizmo를 이동합니다.",
+    "Script 실행 시 수정자를 찾을 수 없다는 오류가 날 때 — 수정자 이름이나 스택 인덱스가 올바른지 확인하고 Script의 대상 오브젝트 선언을 점검합니다."
+  ],
+  "faq": [
+    {
+      "q": "축 벡터가 영(0)이라는 오류는 왜 나오나요?",
+      "a": "Script로 Symmetry Modifier를 제어할 때 대칭 기준 방향을 정하는 벡터 값(.axis)이 비어 있거나 [0,0,0]으로 설정되어 3ds Max가 계산을 못 할 때 발생합니다."
+    },
+    {
+      "q": "스크립트 없이 수동으로 수정하면 안 되나요?",
+      "a": "Modify 패널에서 Symmetry Modifier를 직접 추가하고 X, Y, Z 축을 선택하면 이 오류가 발생하지 않습니다. 주로 자동화 Script를 작성할 때 발생합니다."
+    }
+  ]
 }
