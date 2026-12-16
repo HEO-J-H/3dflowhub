@@ -5,17 +5,17 @@
   "group": "노드",
   "name": "Line SOP",
   "title": "Line — 직선",
-  "summary": "Line SOP은 공간 상에 시작점과 끝점을 연결하는 직선 프로시듀얼 지오메트리를 생성하는 기본 노드입니다. 복잡한 모션 그래픽이나 곡선 가이드의 뼈대를 만들 때 유용하게 쓰입니다.",
+  "summary": "Line SOP은 위치, 방향, 길이를 바탕으로 폴리곤이나 NURBS 직선 지오메트리를 생성하는 기본 노드입니다. 복잡한 모션 그래픽이나 곡선 가이드의 뼈대를 만들 때 유용하게 쓰입니다.",
   "when": [
     "케이블, 로프, 전깃줄 등 직선 기반의 뼈대 모델링을 시작할 때",
-    "모션 그래픽에서 포인트(점)들을 일정한 간격으로 정렬시키고 싶을 때",
+    "모션 그래픽에서 포인트들을 일정한 간격으로 정렬시키고 싶을 때",
     "지형이나 커브를 생성하기 위한 기준 가이드라인이 필요할 때"
   ],
   "steps": [
-    "지오메트리 네트워크(SOP 레벨)에서 Tab 키를 누릅니다.",
+    "지오메트리 네트워크에서 Tab 키를 누릅니다.",
     "검색창에 Line을 입력하고 Enter를 눌러 Line 노드를 생성합니다.",
-    "Line 노드의 우측 디스플레이 플래그(파란색 원)를 켜서 Viewport에서 선을 확인합니다.",
-    "파라미터 창(Parameter Pane)에서 Direction과 Distance를 조절하여 선의 방향과 길이를 설정합니다.",
+    "Line 노드의 Display이 플래그를 켜서 Viewport에서 선을 확인합니다.",
+    "파라미터 창에서 Direction과 Length를 조절하여 선의 방향과 길이를 설정합니다.",
     "Points 파라미터를 조절하여 선을 구성하는 포인트 개수를 설정합니다."
   ],
   "params": [
@@ -48,24 +48,23 @@
     {
       "title": "포인트를 이용한 계단 구조물 복제",
       "steps": [
-        "Line SOP의 Direction을 Y축으로 설정하고 Distance와 Points를 조절합니다.",
+        "Line SOP의 Direction을 Y축으로 설정하고 Length와 Points를 조절합니다.",
         "Copy to Points SOP을 연결합니다.",
-        "계단 메쉬 지오메트리를 Copy to Points의 두 번째 입력에 연결하여 각 포인트마다 계단을 배치합니다."
+        "계단 지오메트리를 Copy to Points의 두 번째 입력에 연결하여 각 포인트마다 배치를 완료합니다."
       ]
     },
     {
-      "title": "Particle 이스미터용 가이드라인 생성",
+      "title": "Particle 이미터용 가이드라인 생성",
       "steps": [
         "Line SOP을 생성하여 Particle이 발생할 시작 위치와 방향을 잡습니다.",
-        "Points 개수를 조절하여 Particle 소스가 될 포인트 간격을 맞춥니다.",
-        "POP Network 내부에서 Source SOP을 통해 해당 포인트를 Particle 방출 지점으로 활용합니다."
+        "Points 개수를 조절하여 Particle 소스가 될 포인트 간격을 맞춥니다."
       ]
     }
   ],
   "mistakes": [
-    "포인트 개수가 부족해 곡선이 꺾여 보임 → Line SOP의 Points 값을 늘리거나 Resample SOP을 추가하세요.",
-    "원하는 방향으로 선이 뻗지 않음 → Direction 파라미터의 X, Y, Z 축 값을 확인하고 수정하세요.",
-    "선이 너무 짧거나 보이지 않음 → Distance 파라미터의 값이 너무 작게 설정되어 있는지 확인하세요."
+    "포인트 개수가 부족해 곡선이 꺾여 보임 → Line SOP의 Points 값을 늘린다.",
+    "원하는 방향으로 선이 뻗지 않음 → Direction 파라미터의 X, Y, Z 축 값을 수정한다.",
+    "선이 너무 짧거나 보이지 않음 → Length 파라미터의 값이 작게 설정되었는지 확인한다."
   ],
   "related": [
     "Resample SOP",
@@ -93,7 +92,10 @@
     "Line"
   ],
   "at": "2026-10-28T00:36:44.767155+00:00",
-  "improved_at": "2026-12-05T05:09:53.858294+00:00",
-  "improve_note": "스텝의 메뉴 경로 및 UI 용어를 정확하게 다듬고, 실무 예시를 3개로 확장하였으며 자주 발생하는 실수를 보완했습니다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Line%20SOP"
+  "improved_at": "2026-12-16T00:42:49.639768+00:00",
+  "improve_note": "파라미터명 Distance를 공식 문서 기준인 Length로 수정하고 가이드를 정돈함.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Line%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-16T00:42:49.639768+00:00",
+  "checked_by": "ai-doc"
 }
