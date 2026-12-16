@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Shear",
   "title": "Shear — 기울이기",
-  "summary": "Blender의 Shear 기능으로 메쉬를 기준축을 중심으로 평행하게 기울여 비스듬한 형태의 왜곡을 만드는 방법입니다. 건축물 모델링이나 로고 디자인에 사선을 더할 때 유용합니다.",
+  "summary": "Blender의 Shear 기능으로 선택한 지오메트리를 기준점 기준으로 평행하게 밀어 비스듬한 왜곡을 만드는 방법입니다. 건축 모델링에서 외벽을 사선으로 기울이거나 메쉬 형태를 정밀하게 변형할 때 사용합니다.",
   "when": [
-    "건축물이나 박스 형태의 모델링을 사선 방향으로 왜곡할 때",
-    "타이포그래피나 로고 디자인에 속도감과 기울기를 더할 때",
-    "오브젝트의 특정 부분을 기준축에 맞춰 평행하게 밀어낼 때"
+    "메쉬나 커브의 Vertex를 기준점 기준으로 평행하게 밀어내어 비스듬한 형태로 왜곡할 때",
+    "수직 에지만 대각선으로 기울이고 수평 에지는 유지한 채 형태를 변형할 때",
+    "작업 직후 F9 패널에서 Angle과 Axis 옵션을 정밀하게 제어해야 할 때"
   ],
   "steps": [
-    "Blender에서 편집할 오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
-    "변형을 적용할 Vertex, 에지, 또는 페이스를 선택합니다.",
-    "상단 Viewport 메뉴에서 Mesh -> Transform -> Shear 를 클릭하거나, Hotkey를 이용해 실행합니다.",
-    "Mouse를 움직여 기울기 값을 조절하고 클릭하여 확정합니다.",
-    "F9 키를 눌러 Adjust Last Operation 패널을 열고 기준축과 정확한 수치를 세부 조정합니다."
+    "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+    "변형할 Vertex, 에지, 페이스를 선택합니다.",
+    "상단 메뉴에서 Object/Mesh/Curve/Surface → Transform → Shear 를 클릭하거나 Shift + Ctrl + Alt + S Hotkey를 누릅니다.",
+    "Mouse를 좌우로 움직여 전단 변형 정도를 조절한 뒤 Mouse 왼쪽 버튼을 클릭해 확정합니다.",
+    "필요시 F9 키나 하단 Adjust Last Operation 패널에서 Angle, Axis, Axis Ortho 등의 옵션을 세부 조정합니다."
   ],
   "params": [
     {
@@ -34,34 +34,34 @@
   ],
   "examples": [
     {
-      "title": "건물 외벽을 사선으로 기울이기",
+      "title": "직육면체 메쉬를 비스듬하게 기울이기",
       "steps": [
-        "직육면체 오브젝트를 만들고 Edit Mode에서 상단 페이스를 선택합니다.",
-        "Mesh 메뉴의 Transform에서 Shear를 실행합니다.",
-        "축을 설정하고 Mouse를 밀어 건물을 비스듬하게 변형합니다."
+        "직육면체를 생성하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "상단 버텍스들을 선택하고 Shift + Ctrl + Alt + S Hotkey로 Shear를 실행합니다.",
+        "Mouse를 좌우로 드래그하여 원하는 만큼 기울인 뒤 클릭하여 확정합니다."
       ]
     },
     {
-      "title": "텍스트 로고에 속도감 더하기",
+      "title": "커브 오브젝트에 전단 변형 적용하기",
       "steps": [
-        "텍스트를 메쉬로 변환하고 Edit Mode로 진입해 전체를 선택합니다.",
-        "Shear 도구를 실행하고 수평 방향으로 Mouse를 움직입니다.",
-        "Factor 값을 입력해 글자에 일정한 기울기를 부여합니다."
+        "커브 오브젝트를 선택하고 Edit Mode로 진입해 제어점을 선택합니다.",
+        "메뉴 경로 Object/Mesh/Curve/Surface → Transform → Shear 를 통해 도구를 실행합니다.",
+        "Viewport에서 Mouse를 움직여 형태를 왜곡합니다."
       ]
     },
     {
-      "title": "책이 꽂힌 장식장 비스듬히 표현하기",
+      "title": "조정 패널에서 축과 각도 세부 설정하기",
       "steps": [
-        "책 모양의 박스 메쉬들을 선택하고 Edit Mode를 켭니다.",
-        "Shear 기능을 켜고 측면 방향으로 밀어냅니다.",
-        "Adjust Last Operation 패널에서 정확한 각도로 맞춥니다."
+        "Shear 연산을 완료한 직후 F9 키를 눌러 Adjust Last Operation 패널을 엽니다.",
+        "Angle 항목에서 수치를 직접 입력해 회전 각도를 맞춥니다.",
+        "Axis와 Axis Ortho 옵션을 변경해 변형 기준 축을 재설정합니다."
       ]
     }
   ],
   "mistakes": [
-    "Object Mode에서 실행함 → 반드시 Tab 키를 눌러 Edit Mode로 진입한 뒤 메쉬를 선택하고 실행한다.",
-    "기울기가 한쪽으로 치우침 → Adjust Last Operation 패널에서 Axis 설정을 변경해 올바른 기준축을 지정한다.",
-    "변형이 균일하지 않음 → Object Mode에서 Ctrl + A를 누르고 Scale을 먼저 적용한 뒤 다시 시도한다."
+    "Object Mode에서 Shear 실행이 안 됨 → Tab 키를 눌러 Edit Mode로 진입한 뒤 메쉬나 곡선을 선택하고 다시 시도한다.",
+    "원하는 방향으로 굽혀지지 않음 → Adjust Last Operation 패널에서 Axis와 Axis Ortho 옵션을 변경하여 기준 축을 바로잡는다.",
+    "대칭 위치의 지점이 함께 변형되지 않음 → Mirror Editing 옵션을 켜기 전에 Mesh Symmetry가 활성화되어 있는지 확인한다."
   ],
   "related": [
     "Proportional Editing",
@@ -90,7 +90,10 @@
     "Shear"
   ],
   "at": "2026-10-29T11:02:58.098290+00:00",
-  "improved_at": "2026-12-05T13:21:05.178339+00:00",
-  "improve_note": "Alt + S 단축키의 충돌 오류를 바로잡고 실제 메뉴 경로인 Mesh -> Transform -> Shear로 수정했으며, 잘못된 파라미터 설명을 정돈함",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Shear"
+  "improved_at": "2026-12-16T04:01:53.340404+00:00",
+  "improve_note": "단축키를 Shear 공식 문서에 명시된 Shift - Ctrl - Alt - S로 수정하고, 메뉴 경로에 Object/Mesh/Curve/Surface를 반영함. F9 옵션 설정을 공식 문서 내용에 맞게 보완함.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Shear",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-16T04:01:53.340404+00:00",
+  "checked_by": "ai-doc"
 }

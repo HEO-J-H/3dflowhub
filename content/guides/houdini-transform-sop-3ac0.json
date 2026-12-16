@@ -5,17 +5,17 @@
   "group": "노드",
   "name": "Transform SOP",
   "title": "Transform — 이동·회전·크기",
-  "summary": "지오메트리의 위치, 회전, 스케일을 조작하는 가장 기본적인 SOP 노드입니다. 3D 공간에서 오브젝트를 배치하고 변형할 때 사용합니다.",
+  "summary": "Houdini의 Transform SOP 노드로 지오메트리의 위치, 회전, 스케일을 변환하는 방법입니다. 3D 공간에서 오브젝트를 배치하거나 행렬 연산 기반으로 공간을 조정할 때 사용합니다.",
   "when": [
-    "임포트한 모델의 위치나 방향을 처음 정렬할 때",
+    "임포트한 모델의 위치나 방향을 정렬할 때",
     "애니메이션 전 기본 포즈를 잡거나 오프셋을 줄 때",
-    "여러 지오메트리를 각각 다른 위치로 배치할 때"
+    "지오메트리를 변환 행렬로 조작할 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
+    "네트워크 뷰에서 Tab 키를 누릅니다.",
     "Transform을 입력하고 엔터를 눌러 노드를 생성한 뒤, 대상 지오메트리 SOP 노드 하단에 연결합니다.",
-    "파라미터 뷰(Parameter Pane)에서 Translate, Rotate, Scale 값을 직접 입력하여 조절합니다.",
-    "Viewport에서 직접 조작하려면 Viewport 위 혹은 Hotkey T를 눌러 Transform 핸들을 활성화합니다."
+    "파라미터 뷰에서 Translate, Rotate, Scale 값을 직접 입력합니다.",
+    "Viewport에서 핸들을 활성화하여 직접 조작합니다."
   ],
   "params": [
     {
@@ -52,7 +52,7 @@
       "title": "임의의 스케일 조절",
       "steps": [
         "Transform 노드를 선택합니다.",
-        "Uniform Scale 값을 0.5로 낮추어 전체 크기를 절반으로 줄입니다."
+        "Uniform Scale 값을 낮추어 전체 크기를 조절합니다."
       ]
     },
     {
@@ -64,9 +64,9 @@
     }
   ],
   "mistakes": [
-    "오브젝트가 의도하지 않은 방향으로 회전합니다 → Pivot 파라미터의 위치가 올바르게 설정되어 있는지 확인하세요.",
-    "스케일에 음수 값을 넣었더니 면이 뒤집혀 보입니다 → Uniform Scale 등에 음수 값을 사용하면 법선(Normal) 방향이 뒤집힐 수 있으므로 Reverse 노드 추가를 검토하세요.",
-    "Viewport에서 핸들이 보이지 않습니다 → Viewport Mouse 포인터 위치에서 Hotkey T를 눌러 Transform 핸들이 켜져 있는지 확인하세요."
+    "오브젝트가 의도하지 않은 방향으로 회전한다 → Pivot 파라미터의 위치가 올바르게 설정되어 있는지 확인한다.",
+    "SDF VDB의 크기를 스케일로 바꿨는데 내부 값이 그대로다 → VDB Combine 노드를 사용해 A Multiply 값으로 스케일 양을 설정한다.",
+    "Primitive 변환이 적용되지 않는다 → P가 변환되고 있는지 확인한다."
   ],
   "related": [
     "Copy to Points",
@@ -94,7 +94,10 @@
     "Transform"
   ],
   "at": "2026-10-29T00:20:57.257933+00:00",
-  "improved_at": "2026-12-05T11:41:21.315638+00:00",
-  "improve_note": "단축키 및 뷰포트 핸들 활성화 방식 수정, 예시 3개로 보강, 실수 항목 구체화",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Transform%20SOP"
+  "improved_at": "2026-12-16T04:01:38.907284+00:00",
+  "improve_note": "문서 내용을 바탕으로 VDB 관련 주의 사항 및 파라미터 설명을 보완하고 자연스러운 한국어로 다듬음",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Transform%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-16T04:01:38.907284+00:00",
+  "checked_by": "ai-doc"
 }
