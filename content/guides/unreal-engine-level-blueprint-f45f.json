@@ -5,77 +5,66 @@
   "group": "블루프린트",
   "name": "Level Blueprint",
   "title": "Level Blueprint",
-  "summary": "Unreal Engine의 Level Blueprint는 특정 레벨 전용의 글로벌 로직을 처리하는 시각적 Script 시스템입니다. 맵에 배치된 특정 액터나 컷씬, 사운드 트리거 등 해당 맵에서만 작동하는 이벤트를 제어할 때 사용합니다.",
+  "summary": "Unreal Engine의 Level Blueprint는 특정 맵 전용의 글로벌 로직을 처리하는 시각적 Script 시스템입니다. 레벨에 배치된 액터나 컷씬 트리거 등 해당 맵에서만 작동하는 이벤트를 제어할 때 씁니다.",
   "when": [
-    "플레이어가 특정 구역에 진입할 때 컷씬이나 카메라 전환을 실행할 때",
-    "레벨이 시작될 때 배경음악을 재생하거나 안내 메시지를 띄울 때",
-    "레벨 내의 여러 고유 오브젝트를 연결하여 일회성 이벤트를 제어할 때"
+    "특정 레벨이 시작될 때 배경음악을 재생하거나 컷씬을 트리거할 때",
+    "맵에 배치된 특정 액터를 직접 참조해 이벤트를 제어할 때",
+    "레벨 단위로만 유지되는 간단한 게임 규칙이나 트리거 박스 상호작용을 만들 때"
   ],
   "steps": [
     "Unreal Engine 에디터 상단 툴바에서 Blueprints 버튼을 클릭합니다.",
-    "드롭다운 메뉴에서 Open Level Blueprint를 선택하여 에디터 창을 엽니다.",
-    "Graph 뷰의 빈 공간에서 우클릭한 뒤 원하는 Event를 검색해 추가합니다.",
-    "노드 실행 핀을 드래그하여 실행할 기능을 가진 노드와 연결합니다.",
-    "Compile 버튼을 누르고 레벨을 플레이하여 정상 작동하는지 확인합니다."
+    "드롭다운 메뉴에서 Open Level Blueprint를 선택해 에디터를 엽니다.",
+    "Event Graph 창의 빈 공간에서 우클릭 후 원하는 Event 노드(예: Event BeginPlay)를 검색해 추가합니다.",
+    "노드의 실행 핀(Execution Pin)을 드래그해 원하는 기능 노드와 연결합니다.",
+    "Compile 버튼을 누르고 Viewport에서 Play를 눌러 결과를 확인합니다."
   ],
   "params": [
     {
       "name": "Event BeginPlay",
-      "desc": "레벨이 시작되거나 플레이가 켜지는 순간 단 한 번 실행되는 시작점 노드입니다."
+      "desc": "레벨이 시작되는 순간 단 한 번 실행되는 시작점 노드"
     },
     {
-      "name": "Event Actor Begin Overlap",
-      "desc": "지정된 Trigger Volume 영역에 플레이어나 액터가 들어올 때 이벤트를 발생시킵니다."
+      "name": "Event Tick",
+      "desc": "매 프레임마다 연속으로 실행되는 업데이트 노드"
     },
     {
-      "name": "Get All Actors Of Class",
-      "desc": "현재 레벨에 배치된 특정 클래스의 모든 액터들을 배열 형태로 가져옵니다."
+      "name": "Cast To",
+      "desc": "범용 액터를 특정 클래스로 형변환하여 고유 변수나 함수에 접근"
     },
     {
-      "name": "Create Level Sequence Player",
-      "desc": "레벨에 배치된 시네마틱 컷씬(Level Sequence)을 재생하기 위한 플레이어를 생성합니다."
+      "name": "Get Actor of Class",
+      "desc": "현재 레벨에 배치된 특정 클래스의 첫 번째 액터를 찾아오는 노드"
     }
   ],
   "examples": [
     {
-      "title": "플레이어 진입 시 문 자동 열기",
-      "steps": [
-        "레벨에 Trigger Box를 배치하고 크기를 조절합니다.",
-        "Level Blueprint를 열고 Viewport에서 Trigger Box를 우클릭해 이벤트 노드를 추가합니다.",
-        "열고자 하는 문 액터의 레퍼런스를 Graph로 드래그해 가져옵니다.",
-        "애니메이션 재생 노드와 연결하여 문이 열리는 로직을 완성합니다."
-      ]
-    },
-    {
-      "title": "레벨 시작 시 화면에 자막 띄우기",
+      "title": "레벨 진입 시 사운드 재생",
       "steps": [
         "Level Blueprint를 엽니다.",
-        "Event BeginPlay 노드에 Print String 노드를 연결합니다.",
-        "Print String의 In String 칸에 출력할 안내 문구를 입력합니다.",
-        "플레이를 눌러 화면에 문구가 뜨는지 확인합니다."
+        "Event BeginPlay 노드를 배치합니다.",
+        "Play Sound 2D 노드를 추가하고 BeginPlay와 연결합니다.",
+        "Sound 슬롯에서 재생할 Audio 에셋을 선택합니다."
       ]
     },
     {
-      "title": "특정 구역 진입 시 배경음악 재생",
+      "title": "트리거 박스로 문 열기 이벤트",
       "steps": [
-        "레벨에 Trigger Box를 배치합니다.",
-        "Level Blueprint에서 Trigger Box의 OnActorBeginOverlap 이벤트를 추가합니다.",
-        "Play Sound 2D 노드를 생성하고 Audio 자산을 지정합니다.",
-        "이벤트 노드의 실행 핀을 Play Sound 2D 노드와 연결합니다."
+        "레벨에 Trigger Box를 배치한 상태에서 Level Blueprint를 엽니다.",
+        "Viewport에서 Trigger Box를 우클릭하고 Add Event → Collision → Add OnActorBeginOverlap을 선택합니다.",
+        "출력 핀에서 Cast To 노드를 연결해 캐릭터를 판별합니다.",
+        "목표 액터의 커스텀 이벤트나 함수를 호출해 동작을 실행합니다."
       ]
     }
   ],
   "mistakes": [
-    "레벨 고유 오브젝트를 Blueprint에 직접 참조하려 할 때 → Viewport에서 해당 오브젝트를 선택한 뒤 Level Blueprint 빈 공간을 우클릭하여 레퍼런스를 생성한다.",
-    "다른 레벨에서도 계속 유지되어야 하는 로직을 Level Blueprint에 짤 때 → 글로벌 게임 규칙은 Level Blueprint 대신 GameInstance나 GameMode Blueprint를 사용한다.",
-    "에디터에서 선택한 액터가 레퍼런스 메뉴에 안 뜰 때 → Viewport에서 해당 액터를 다시 정확히 선택한 후 Blueprint 창을 연다.",
-    "노드 연결 후 결과가 반영되지 않을 때 → 상단의 Compile 버튼을 눌러 Blueprint를 컴파일한다."
+    "레벨이 바뀔 때 로직이 유지되지 않아요 → Level Blueprint는 다른 맵으로 이동하면 사라지므로, 재사용할 로직은 Blueprint Actor로 만듭니다.",
+    "배치된 액터를 참조할 수 없어요 → 레벨 Viewport에서 해당 액터를 먼저 선택한 뒤 Level Blueprint 우클릭 메뉴에서 Create Reference를 선택합니다."
   ],
   "related": [
     "Blueprint Actor",
-    "Spawn Actor",
+    "Event Graph",
     "Level Sequence",
-    "Trigger Volume"
+    "Trigger Box"
   ],
   "videos": [
     {
@@ -84,12 +73,12 @@
       "author": "Captain Pacific"
     },
     {
-      "id": "6iUwVrEdOio",
-      "title": "Unreal 5 Tutor: Essential Blueprints 01: Level Blueprint",
-      "author": "Dan's Game Dev Channel"
+      "id": "opyV7rhKSFc",
+      "title": "Learn Blueprints in Unreal Engine 5 - Beginner Tutorial",
+      "author": "Cobra Code"
     }
   ],
-  "doc": "https://dev.epicgames.com/documentation/en-us/unreal-engine/level-blueprint-in-unreal-engine",
+  "doc": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Level%20Blueprint",
   "grounded": false,
   "images": [],
   "menu_path": [
@@ -97,47 +86,5 @@
     "Blueprints",
     "Open Level Blueprint"
   ],
-  "at": "2026-11-07T01:47:50.119752+00:00",
-  "qa": {
-    "score": 4,
-    "defects": [
-      "Unreal Engine 6에서 Blueprint가 폐기된다는 내용은 공식적 사실이 아니며 루머나 잘못된 정보입니다.",
-      "상단 툴바의 'Blueprints' 버튼을 통해 레벨 블루프린트를 여는 방식은 언리얼 엔진의 실제 UI 경로와 다릅니다.",
-      "문서 내에 '열고자 하는 门(Door) 액터'처럼 한자가 섞인 오타가 포함되어 있습니다."
-    ],
-    "fix_hint": "확인되지 않은 엔진 버전 개편 루머나 오타를 배제하고, 실제 공식 에디터의 정확한 메뉴 경로와 검증된 사실만 작성하세요."
-  },
-  "updates": [
-    {
-      "at": "2026-11-28T17:49:47+00:00",
-      "what": "Unreal Engine 6에서의 Blueprint 및 Actor 시스템 개편·제거 관련 최신 업계 동향과 주의 사항을 요약에 반영했습니다.",
-      "sources": [
-        {
-          "title": "Unreal Engine 6 Blueprint 제거 소식과 방향성",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNaHE4NEpueXRWcklXV01WOV9kNFB5MTdHT2ZQakpINWtWdk9kdkR0UmxTN3lTMkpzRF9ZdHlEU2ZhM3hyY1gtMHJDTUVsTXNHTzluZFQ0YmdPbm84aFBvc01xT2xQeWtteTdlVVVQQ0g0ZzBPNHdzdk04UHhYSVVvQjNLNGxlaG8teF9WalFR?oc=5"
-        }
-      ],
-      "source_keys": [
-        "p:2026-11-28-3587015fcccbde02"
-      ]
-    },
-    {
-      "at": "2026-11-28T20:51:54+00:00",
-      "what": "Unreal Engine 6의 2027년 출시 계획 및 Blueprint 폐기 루머, Epic Games의 AI 코드 개발 도입 관련 최신 동향을 요약 문구에 반영했습니다.",
-      "sources": [
-        {
-          "title": "Unreal Engine 6 출시와 Blueprint 폐기 루머의 진실",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQi1EX1R1WlQ1WjJscVlRTExlZEdWcWFxZGNyamlnQWVJUkc1cERvVGpzOERIb2RvN3BiekVqb0pBVm5KcFlPQmtuTnkyUGlsbFFqZHFwUll2cllZQW8yZWM3T3VXQ1pib040S1RXTkdMd0FTNVNTY3U1NGZ1bFNtak9WUmZTTk1zLVNtcGpIWk5XZGdIY2Q1OUZuWXZYeXZBeHk4OS1vMzBVM0c0WDhIV3ktd0c?oc=5"
-        }
-      ],
-      "source_keys": [
-        "p:2026-11-26-fe746eada60a0aa8"
-      ]
-    }
-  ],
-  "improved_at": "2026-12-10T03:21:50.719480+00:00",
-  "improve_note": "실제 언리얼 엔진 워크플로우에 맞추어 메뉴 경로와 실수를 정비하고, 예시 3개를 구성했습니다.",
-  "qa_at": "2026-12-14T05:19:15+00:00",
-  "qa_redo": true,
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Level%20Blueprint"
+  "at": "2026-12-16T00:21:34.703880+00:00"
 }
