@@ -4,25 +4,27 @@
   "tool": "Unreal Engine",
   "error": "LogSkeleton: Warning: Bone transform is missing or invalid in animation track",
   "title": "LogSkeleton: Warning: Bone transform is missing or invalid in animation track - ",
-  "summary": "Unreal Engine에서 애니메이션 시퀀스를 재생할 때 특정 본의 트랜스폼 데이터가 누락되거나 손상되어 발생하는 경고입니다. 스켈레톤 에셋과 애니메이션 데이터 간의 본 구조 불일치가 주된 원인입니다.",
+  "summary": "Unreal Engine에서 애니메이션 재생 시 본 트랜스폼 데이터가 누락되거나 손상되어 발생하는 경고입니다. 스켈레톤 구조 불일치가 원인이며, DCC 툴에서 FBX를 다시 익스포트하여 해결합니다.",
   "causes": [
-    "임포트한 애니메이션의 본 이름이나 계층 구조가 타겟 스켈레톤과 일치하지 않을 때",
-    "FBX 애니메이션 파일 내에 유효하지 않은 본 트랜스폼 값이 포함되어 있을 때",
-    "리타게팅 과정에서 필수 본 트랙이 누락되었을 때"
+    "애니메이션의 본 이름이나 계층 구조가 타겟 스켈레톤과 일치하지 않을 때 — Output Log와 Skeleton Tree에서 본 누락 여부 확인",
+    "FBX 파일 내에 유효하지 않은 트랜스폼 값이 포함되어 있을 때 — 원본 DCC 툴의 본 변환 값 확인",
+    "리타게팅 과정에서 필수 본 트랙이 누락되었을 때 — Animation Editor의 본 매핑 상태 확인"
   ],
   "steps": [
     "Content Browser에서 문제가 발생하는 Animation Sequence를 더블클릭해 엽니다.",
-    "Skeleton Tree 패널에서 경고와 관련된 본의 존재 여부와 이름을 확인합니다.",
-    "Animation Editor 상단의 Retarget Manager 또는 Project Settings에서 본 매핑이 올바르게 되었는지 확인합니다.",
-    "필요한 경우 3D DCC 툴(Blender, Maya 등)에서 스켈레톤 구조를 정리한 후 FBX 파일을 다시 export 하여 재임포트합니다."
+    "상단 또는 좌측의 Skeleton Tree 패널에서 경고와 관련된 본의 존재 여부와 이름을 확인합니다.",
+    "원인 본이 누락되었거나 이름이 다르면, 3D DCC 툴(Blender, Maya 등)에서 스켈레톤 구조를 타겟과 일치하도록 수정합니다.",
+    "DCC 툴에서 FBX 파일을 다시 export 합니다.",
+    "Unreal Engine의 Content Browser에서 기존 애니메이션을 우클릭하고 Reimport 합니다.",
+    "Viewport에서 애니메이션을 재생해 왜곡 없이 정상 동작하는지 확인합니다."
   ],
   "check": [
-    "애니메이션 시퀀스를 다시 열었을 때 Output Log에 해당 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "애니메이션 시퀀스를 다시 열었을 때 Output Log에 해당 경고 메시지가 출력되지 않는지 확인합니다.",
     "Viewport에서 캐릭터 애니메이션이 왜곡이나 튀는 현상 없이 정상적으로 재생되는지 확인합니다."
   ],
   "prevent": [
-    "애니메이션을 export 할 때는 항상 동일한 기본 스켈레톤(Reference Skeleton)을 사용합니다.",
-    "소스 툴과 Unreal Engine 간의 본 계층 구조(Hierarchy)와 본 이름을 일치시킵니다."
+    "애니메이션을 export 할 때는 항상 동일한 Reference Skeleton을 사용합니다.",
+    "소스 툴과 Unreal Engine 간의 본 계층 구조와 이름을 엄격히 일치시킵니다."
   ],
   "keywords": [
     "LogSkeleton Warning",
@@ -33,5 +35,34 @@
   ],
   "repro": null,
   "verified": null,
-  "at": "2026-12-16T04:21:38+00:00"
+  "at": "2026-12-16T04:21:38+00:00",
+  "videos": [
+    {
+      "id": "rQx-dfMXts8",
+      "title": "Reimporting Character Skeletons To Unreal (Solving Common Issues) - Unreal Engine Tutorial",
+      "author": "MatthewPymAnimations"
+    },
+    {
+      "id": "C9nHSpxhqpk",
+      "title": "UE5 Transform(Modify) Bone Animation Editing Tool",
+      "author": "Ian Walsh"
+    }
+  ],
+  "visuals_at": "2026-12-16T04:31:35+00:00",
+  "improved_at": "2026-12-16T04:31:50+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "메시와 스켈레톤이 바인딩되지 않아 발생하는 에러 — Mesh와 Skeleton 어셋 연결 상태 확인 후 재지정",
+    "Import 스케일 불일치로 인한 변환 오류 — FBX Import Options에서 Import Uniform Scale 값 조정"
+  ],
+  "faq": [
+    {
+      "q": "이 경고가 뜨면 게임이 멈추거나 크래시가 나나요?",
+      "a": "대부분 경고(Warning) 수준이므로 크래시로 이어지지 않으나, 해당 본의 애니메이션이 누락되거나 꺾이는 등 시각적 오류가 발생할 수 있습니다."
+    },
+    {
+      "q": "Reimport를 했는데도 경고가 계속 사라지지 않아요.",
+      "a": "FBX 원본 파일 자체에 잘못된 트랜스폼 데이터가 남아있는 경우입니다. 3D DCC 툴에서 본의 회전값이나 스케일을 초기화(Apply Transform)한 뒤 다시 export 해야 합니다."
+    }
+  ]
 }
