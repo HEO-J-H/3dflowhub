@@ -1,0 +1,38 @@
+{
+  "id": "unreal-engine-logtexture-warning-texture-size-exce-4f315",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogTexture: Warning: Texture size exceeds maximum allowed dimension for platform",
+  "title": "LogTexture: Warning: Texture size exceeds maximum allowed dimension for platform",
+  "summary": "Unreal Engine에서 타겟 플랫폼의 하드웨어 제한을 초과하는 고해상도 텍스처를 임포트하거나 사용할 때 발생하는 경고 메시지입니다. 모바일이나 특정 그래픽 API가 지원하는 최대 텍스처 크기보다 큰 이미지를 처리하려고 할 때 나타납니다.",
+  "causes": [
+    "모바일 또는 구형 플랫폼 제한을 초과하는 8K 이상의 고해상도 텍스처 Import",
+    "텍스처 에디터의 Maximum Texture Size 설정이 플랫폼 허용치보다 높게 지정된 경우",
+    "절차적 생성이나 렌더 타겟(Render Target) 생성 시 실수로 과도한 Resolution가 설정된 경우"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 발생하는 텍스처 에셋을 더블 클릭해 엽니다.",
+    "Details 패널의 Level of Detail 항목에서 Max Texture Size 값을 타겟 플랫폼 제한(예: 모바일 2048 또는 4096)에 맞게 낮춥니다.",
+    "혹은 이미지 편집 프로그램에서 원본 소스의 Resolution를 플랫폼 지원 크기 이하로 리사이즈하여 다시 임포트합니다.",
+    "Render Target을 사용하는 경우 1080p 또는 4K 등 적절한 Resolution로 크기를 수정합니다.",
+    "File → Save All을 눌러 변경 사항을 저장합니다."
+  ],
+  "check": [
+    "Output Log에서 해당 텍스처 관련 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport와 빌드 후 타겟 기기에서 텍스처가 깨짐 없이 정상적으로 렌더링되는지 확인합니다."
+  ],
+  "prevent": [
+    "타겟 플랫폼(모바일, PC, VR 등)의 하드웨어 텍스처 크기 제한을 사전에 파악하고 소스 이미지를 제작합니다.",
+    "Import 시 불필요하게 높은 8K 이상의 소스 대신 2K 또는 4K 텍스처를 기본으로 사용합니다."
+  ],
+  "keywords": [
+    "Unreal Engine 텍스처 크기 초과",
+    "Texture size exceeds maximum allowed dimension",
+    "모바일 텍스처 경고",
+    "Max Texture Size 설정",
+    "Unreal 에러 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-16T04:21:35+00:00"
+}

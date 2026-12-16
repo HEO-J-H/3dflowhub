@@ -1,0 +1,37 @@
+{
+  "id": "unreal-engine-logskeleton-warning-bone-transform-i-c9023",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogSkeleton: Warning: Bone transform is missing or invalid in animation track",
+  "title": "LogSkeleton: Warning: Bone transform is missing or invalid in animation track - ",
+  "summary": "Unreal Engine에서 애니메이션 시퀀스를 재생할 때 특정 본의 트랜스폼 데이터가 누락되거나 손상되어 발생하는 경고입니다. 스켈레톤 에셋과 애니메이션 데이터 간의 본 구조 불일치가 주된 원인입니다.",
+  "causes": [
+    "임포트한 애니메이션의 본 이름이나 계층 구조가 타겟 스켈레톤과 일치하지 않을 때",
+    "FBX 애니메이션 파일 내에 유효하지 않은 본 트랜스폼 값이 포함되어 있을 때",
+    "리타게팅 과정에서 필수 본 트랙이 누락되었을 때"
+  ],
+  "steps": [
+    "Content Browser에서 문제가 발생하는 Animation Sequence를 더블클릭해 엽니다.",
+    "Skeleton Tree 패널에서 경고와 관련된 본의 존재 여부와 이름을 확인합니다.",
+    "Animation Editor 상단의 Retarget Manager 또는 Project Settings에서 본 매핑이 올바르게 되었는지 확인합니다.",
+    "필요한 경우 3D DCC 툴(Blender, Maya 등)에서 스켈레톤 구조를 정리한 후 FBX 파일을 다시 export 하여 재임포트합니다."
+  ],
+  "check": [
+    "애니메이션 시퀀스를 다시 열었을 때 Output Log에 해당 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 캐릭터 애니메이션이 왜곡이나 튀는 현상 없이 정상적으로 재생되는지 확인합니다."
+  ],
+  "prevent": [
+    "애니메이션을 export 할 때는 항상 동일한 기본 스켈레톤(Reference Skeleton)을 사용합니다.",
+    "소스 툴과 Unreal Engine 간의 본 계층 구조(Hierarchy)와 본 이름을 일치시킵니다."
+  ],
+  "keywords": [
+    "LogSkeleton Warning",
+    "Bone transform is missing",
+    "Unreal 애니메이션 본 경고",
+    "애니메이션 트랙 오류",
+    "스켈레톤 불일치 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-16T04:21:38+00:00"
+}
