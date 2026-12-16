@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Wireframe modifier",
   "title": "Wireframe — 엣지를 기둥으로",
-  "summary": "Blender Wireframe Modifier로 메시 엣지를 따라 입체적인 뼈대 구조를 실시간 생성합니다. 철골 프레임이나 하드서페이스 패널 라인을 만들 때 씁니다.",
+  "summary": "Blender Wireframe Modifier로 메시 엣지를 따라 입체적인 뼈대 구조를 실시간 생성합니다. 건축 철골 프레임이나 HardSurface 패널 라인을 만들 때 씁니다.",
   "when": [
-    "건축 시각화에서 철골 구조물이나 유리창 프레임을 만들 때",
-    "SF 장르의 로봇 외장이나 하드서페이스 모델에 패널 라인 및 보강재를 넣을 때",
-    "로우폴리곤 모델에 기하학적인 입체감을 주어 독특한 스타일을 연출할 때"
+    "메시의 면을 기반으로 입체적인 뼈대나 프레임 구조를 만들 때",
+    "HardSurface 모델 표면에 패널 라인이나 보강재 형태를 얹을 때",
+    "로우폴리곤 모델에 기하학적인 입체감을 더해 독특한 스타일을 연출할 때"
   ],
   "steps": [
-    "3D Viewport에서 와이어프레임을 적용할 오브젝트를 선택합니다.",
-    "Properties 패널에서 Modifier 탭을 엽니다.",
+    "메시 오브젝트를 선택한 상태에서 Properties 패널의 Modifier Properties 탭을 엽니다.",
     "Add Modifier 메뉴에서 Generate 분류의 Wireframe을 선택합니다.",
-    "Thickness 값을 조절하여 와이어의 두께를 설정합니다.",
-    "Offset 값을 조절하여 두께가 생성되는 방향을 맞춥니다."
+    "Thickness 값을 조절하여 와이어프레임 구조물의 두께를 설정합니다.",
+    "Offset 값을 조정해 원본 메시 안쪽이나 바깥쪽으로 두께가 생성되는 위치를 맞춥니다.",
+    "Replace Original 옵션을 켜서 원본 메시를 대체하거나 끈 상태로 유지하여 겹쳐서 배치합니다."
   ],
   "params": [
     {
@@ -46,34 +46,34 @@
   ],
   "examples": [
     {
-      "title": "건축물 유리 온실 프레임 제작",
+      "title": "철골 구조물 프레임 제작",
       "steps": [
-        "Plane 또는 Cube를 생성해 온실의 기본 형태를 만듭니다.",
-        "Wireframe Modifier를 추가하고 Thickness를 조절해 프레임 두께를 잡습니다.",
-        "투명 머티리얼을 적용해 유리면을 표현합니다."
+        "평면이나 상자 형태의 메시 오브젝트를 준비합니다.",
+        "Modifier Properties에서 Wireframe Modifier를 추가합니다.",
+        "Thickness와 Offset을 조절하여 금속 파이프 형태의 뼈대를 만듭니다."
       ]
     },
     {
-      "title": "SF Sci-Fi 장갑판 패널 라인",
+      "title": "SF 장갑판 패널 라인 표현",
       "steps": [
-        "하드서페이스 모델의 표면을 컷팅하여 면을 분할합니다.",
-        "Wireframe Modifier를 적용하고 Thickness를 얇게 설정합니다.",
-        "Replace Original 옵션을 끄고 두께를 조정해 패널 느낌을 냅니다."
+        "HardSurface 모델 표면에 Wireframe Modifier를 적용합니다.",
+        "Replace Original을 끈 상태로 설정하여 원본 표면 위에 프레임을 얹습니다.",
+        "Thickness 값을 얇게 맞추고 Material Offset으로 다른 재질을 지정합니다."
       ]
     },
     {
-      "title": "로우폴리곤 결정형 입체 조형",
+      "title": "로우폴리곤 조형물 뼈대 생성",
       "steps": [
-        "Icosphere를 생성하여 삼각 면이 많은 Low-Poly 오브젝트를 준비합니다.",
-        "Wireframe Modifier를 적용해 엣지마다 철제 뼈대를 생성합니다.",
-        "Base Color를 조절해 금속 질감을 줍니다."
+        "삼각 면이 많은 로우폴리곤 오브젝트를 생성합니다.",
+        "Wireframe Modifier를 추가하고 Even Thickness를 켜서 모서리 두께를 정리합니다.",
+        "Crease Edges 옵션을 켜서 Subdivision Surface 적용 시 형태가 무너지지 않도록 고정합니다."
       ]
     }
   ],
   "mistakes": [
-    "와이어 두께가 비정상적으로 크거나 작음 → 오브젝트의 Scale 값이 적용되지 않았기 때문이며, Object 모드에서 Ctrl+A를 누른 뒤 Scale을 적용하여 해결합니다.",
-    "모서리가 찌그러지거나 두께가 일정하지 않음 → Even Thickness 옵션을 체크하거나 모델링의 Topology 흐름을 정돈하여 해결합니다.",
-    "오픈된 구멍 테두리에 와이어가 생기지 않음 → Wireframe 설정 패널에서 Boundary 옵션을 체크하여 열린 경계면에도 프레임이 생성되도록 유도합니다."
+    "와이어프레임이 생성되지 않음 → 메시 오브젝트에 면이 존재하지 않기 때문이며, 최소한 면을 구성한 상태에서 Modifier를 적용합니다.",
+    "날카로운 코너에서 스파이크처럼 뾰족하게 튀어나옴 → Even Thickness 옵션을 켜거나 지나치게 좁은 각도의 지오메트리를 수정하여 해결합니다.",
+    "정점 그룹을 지정했는데 두께가 모두 동일함 → Factor 값이 1.0으로 설정되어 가중치가 무시된 상태이므로 값을 낮추어 적용합니다."
   ],
   "related": [
     "Solidify",
@@ -111,7 +111,10 @@
     "defects": [],
     "fix_hint": "공식 문서의 기능 설명, 단계별 절차, 주요 파라미터, 응용 사례 및 문제 해결 방법이 모두 정확하게 포함되어 있습니다."
   },
-  "improved_at": "2026-12-05T22:52:31.258452+00:00",
-  "improve_note": "summary 길이 기준 충족 및 예시 3개 구성, 메뉴 경로 표준화",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Wireframe%20modifier"
+  "improved_at": "2026-12-16T13:53:23.635556+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 모디파이어 적용 경로, 주요 옵션(Even Thickness, Crease Edges, Vertex Group 등)의 설명과 실수 해결법을 다듬음",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Wireframe%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-16T13:53:23.635556+00:00",
+  "checked_by": "ai-doc"
 }

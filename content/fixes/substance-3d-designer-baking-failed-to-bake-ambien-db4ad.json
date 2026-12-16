@@ -4,25 +4,26 @@
   "tool": "Substance 3D",
   "error": "Designer: [Baking] Failed to bake ambient occlusion because ray-tracing device is missing",
   "title": "Designer: [Baking] Failed to bake ambient occlusion because ray-tracing device i",
-  "summary": "Substance 3D Designer에서 Ambient Occlusion 메시 맵을 베이킹할 때 하드웨어 레이 Tracing을 처리할 장치나 Driver를 찾지 못해 계산을 진행하지 못할 때 발생하는 오류입니다.",
+  "summary": "Substance 3D Designer에서 Ambient Occlusion Baking 중 레이 Tracing 장치를 찾지 못할 때 발생하는 오류입니다. 그래픽 카드 Driver 구버전이나 내장 그래픽 구동이 원인이며, 최신 Driver 설치와 외장 GPU 지정으로 해결합니다.",
   "causes": [
-    "GPU 또는 그래픽 카드 Driver가 하드웨어 레이 Tracing을 지원하지 않거나 구버전인 경우",
-    "GPU Driver 손상 또는 운영체제 그래픽 API 설정 문제로 레이 Tracing 디바이스 초기화에 실패한 경우",
-    "외장 GPU 환경에서 Substance 3D Designer가 내장 그래픽(iGPU)으로 실행되고 있는 경우"
+    "그래픽 카드 Driver 미지원 또는 구버전 — 장치 관리자나 제조사 Software에서 Driver 날짜를 확인합니다.",
+    "외장 GPU 대신 내장 그래픽으로 구동 중 — 작업 관리자 성능 탭에서 Designer가 사용하는 GPU를 확인합니다.",
+    "그래픽 API 초기화 실패 — 시스템 로그나 Designer 로그 창에서 디바이스 초기화 오류 메시지를 확인합니다."
   ],
   "steps": [
-    "NVIDIA GeForce Driver 또는 AMD Radeon Driver를 최신 버전으로 클린 설치합니다.",
-    "Substance 3D Designer를 완전히 종료한 후 재실행합니다.",
-    "Baker 설정 창에서 Ray Tracing 관련 옵션이 활성화되어 있다면, 하드웨어 호환에 맞춰 GPU 가속 설정이나 Driver 상태를 점검합니다.",
-    "Windows 그래픽 설정에서 Substance 3D Designer의 실행 GPU를 고성능 외장 그래픽(High Performance GPU)으로 수동 지정합니다."
+    "NVIDIA GeForce Driver 또는 AMD Radeon Driver를 최신 버전으로 내려받아 클린 설치합니다.",
+    "Windows 설정 → 시스템 → Display이 → 그래픽 설정에서 Substance 3D Designer 실행 파일을 추가합니다.",
+    "그래픽 기본값을 고성능 외장 그래픽으로 변경하고 Designer를 재실행합니다.",
+    "Baker 창을 열고 Ambient Occlusion 맵 설정을 다시 확인합니다.",
+    "Baking을 다시 시도하여 오류가 사라졌는지 확인합니다."
   ],
   "check": [
-    "Ambient Occlusion Baking을 다시 시도했을 때 오류 메시지 없이 Baking이 정상 완료되는지 확인합니다.",
-    "로그 창(Log)에 레이 Tracing 디바이스 관련 에러가 더 이상 출력되지 않는지 확인합니다."
+    "Ambient Occlusion Baking을 다시 실행했을 때 에러 없이 결과물이 나오는지 확인합니다.",
+    "Log 창에 레이 Tracing 디바이스 관련 경고나 에러가 더 이상 출력되지 않는지 확인합니다."
   ],
   "prevent": [
     "그래픽 카드 Driver를 주기적으로 최신 상태로 유지합니다.",
-    "작업용 PC의 그래픽 전원 관리 옵션을 최고 성능 선호로 설정합니다."
+    "외장 그래픽 전원 관리 옵션을 최고 성능 선호로 설정합니다."
   ],
   "keywords": [
     "Substance Designer AO Baking 오류",
@@ -46,5 +47,21 @@
       "author": "zarus.m"
     }
   ],
-  "visuals_at": "2026-11-19T08:29:47+00:00"
+  "visuals_at": "2026-11-19T08:29:47+00:00",
+  "improved_at": "2026-12-16T13:54:03+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Driver는 최신이지만 특정 프로젝트에서만 Baking이 멈추는 경우 → 모델의 복잡도와 High-poly 폴리곤 수를 낮추어 시도합니다.",
+    "VRAM 부족으로 Baking이 실패하는 경우 → Output Size를 낮추고 다시 베이킹합니다."
+  ],
+  "faq": [
+    {
+      "q": "내장 그래픽만 있는 노트북에서도 베이킹할 수 있나요?",
+      "a": "하드웨어 레이 Tracing을 지원하지 않는 내장 그래픽 환경에서는 이 오류가 발생할 수 있으며, 일부 옵션을 Software 모드로 전환해야 할 수 있습니다."
+    },
+    {
+      "q": "드라이버를 업데이트했는데도 오류가 계속 나타납니다.",
+      "a": "Substance 3D Designer를 완전히 종료한 후 관리자 권한으로 실행하고, PC를 재부팅하여 그래픽 API를 초기화해 보세요."
+    }
+  ]
 }

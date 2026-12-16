@@ -4,25 +4,26 @@
   "tool": "Maya",
   "error": "# Error: file: line X: Invalid parent / object",
   "title": "# Error: file: line X: Invalid parent / object 해결 방법",
-  "summary": "Maya에서 부모-자식 관계(Parent-Child)를 맺거나 그룹을 지정할 때, 대상 오브젝트가 존재하지 않거나 경로가 잘못되어 발생장하는 에러입니다.",
+  "summary": "Maya에서 부모-자식 관계 설정이나 Script 실행 중 지정한 오브젝트나 경로를 찾지 못할 때 발생하는 오류입니다. 노드 이름이나 DAG 경로가 잘못되었는지 확인하고 수정하여 해결합니다.",
   "causes": [
-    "MEL 스크립트나 Python 코드를 실행할 때 지정한 오브젝트 이름이나 경로(Path)가 잘못되었습니다.",
-    "참조(Reference)된 파일이나 네임스페이스(Namespace) 변경으로 인해 대상 노드를 찾을 수 없습니다.",
-    "히스토리나 씬 정리 중 노드가 실수로 삭제되었습니다."
+    "오브젝트 이름 불일치 — Outliner에서 노드 이름이나 대소문자가 Script 지정 값과 다릅니다.",
+    "DAG 경로 오류 — 계층 구조 속 노드의 전체 경로(Full Path)가 변경되었습니다.",
+    "참조 파일 문제 — Referenced 파일이 언로드되었거나 네임스페이스가 바뀌었습니다."
   ],
   "steps": [
-    "Outliner에서 에러 메시지에 언급된 오브젝트 이름과 실제 씬의 노드 이름이 정확히 일치하는지 확인합니다.",
-    "Script 에디터(Script Editor)나mel 코드를 사용할 경우, 대소문자 및 정확한 DAG 패스(예: |group1|pCube1)를 사용했는지 확인합니다.",
-    "참조된 파일(Reference Files)을 사용 중이라면 Reference Editor에서 파일이 정상적으로 로드되었는지 확인합니다.",
-    "필요한 경우 올바른 노드 이름을 선택한 후 수동으로 부모 관계를 재설정합니다(Outliner에서 Mouse 드래그 앤 드롭 또는 Edit > Parent 실행)."
+    "Outliner를 열어 에러 메시지에 언급된 오브젝트 이름이 실제 씬에 존재하는지 확인합니다.",
+    "메뉴바에서 Windows > General Editors > Script Editor를 열어 에러가 발생한 코드를 확인합니다.",
+    "MEL이나 Python 코드에서 오브젝트를 지정할 때 정확한 DAG 패스(예: |group1|pCube1)를 사용했는지 검토합니다.",
+    "참조 파일을 사용 중이라면 File > Reference Editor를 열어 파일이 정상 로드 상태인지 확인합니다.",
+    "문제가 되는 노드를 다시 선택한 후 Outliner에서 드래그하여 부모 관계를 재설정하거나 Edit > Parent를 실행합니다."
   ],
   "check": [
-    "Script 실행 시 더 이상 'Invalid parent / object' 에러가 발생하지 않습니다.",
-    "Outliner에서 계층 구조가 의도한 대로 올바르게 정렬되었는지 확인합니다."
+    "Script Editor에서 Script를 재실행했을 때 'Invalid parent / object' 에러가 나오지 않습니다.",
+    "Outliner에서 오브젝트의 계층 구조가 의도한 부모-자식 관계로 정렬되었는지 확인합니다."
   ],
   "prevent": [
-    "하드코딩된 오브젝트 이름 대신 변수(ls -selection 등)를 사용하여 Script를 작성합니다.",
-    "네임스페이스를 사용할 때는 풀 네임(Full Path) 또는 네임스페이스를 포함한 정확한 경로를 지정합니다."
+    "Script 작성 시 하드코딩된 이름 대신 ls -selection 명령 등으로 선택된 노드를 동적으로 가져옵니다.",
+    "네임스페이스를 다룰 때는 풀 네임이나 정확한 네임스페이스 접두사를 포함해 경로를 지정합니다."
   ],
   "keywords": [
     "Maya Invalid parent",
@@ -46,5 +47,21 @@
       "author": "SkiMaskenTutroials"
     }
   ],
-  "visuals_at": "2026-11-04T11:28:44+00:00"
+  "visuals_at": "2026-11-04T11:28:44+00:00",
+  "improved_at": "2026-12-16T13:54:23+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "지정한 부모 오브젝트가 도형 형태가 아닐 때 발생할 수 있는 Shape 노드 지정 오류 — Transform 노드를 부모로 지정했는지 확인합니다.",
+    "다른 파일에서 가져온 참조 노드에 부모를 걸려 할 때 발생하는 잠금(Lock) 오류 — Reference Editor에서 해제 가능 여부를 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "스크립트를 실행하지 않았는데 이 에러가 왜 나오나요?",
+      "a": "오토캐드나 다른 포맷을 임포트하는 과정에서 자동 생성된 스크립트나 씬 내의 Expression, 립스틱(Script 노드)이 잘못된 노드 경로를 참조할 때 발생할 수 있습니다."
+    },
+    {
+      "q": "DAG 패스는 어떻게 확인하나요?",
+      "a": "Script Editor 하단 입력창에 ls -long 명령을 입력하고 실행하면 씬 내 모든 오브젝트의 전체 경로를 볼 수 있습니다."
+    }
+  ]
 }
