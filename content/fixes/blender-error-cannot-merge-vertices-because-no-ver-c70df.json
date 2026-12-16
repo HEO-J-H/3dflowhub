@@ -4,26 +4,26 @@
   "tool": "Blender",
   "error": "Error: Cannot merge vertices because no vertices are selected",
   "title": "Error: Cannot merge vertices because no vertices are selected 해결 방법",
-  "summary": "Blender에서 정점 병합(Merge) 명령을 실행했으나 편집 모드에서 선택된 정점이 전혀 없을 때 발생하는 오류입니다. 메시의 요소를 지정하지 않고 Hotkey를 눌러 명령을 호출하면 나타납니다.",
+  "summary": "Blender 편집 모드에서 선택된 정점이 없을 때 Merge 명령을 실행하면 나타나는 오류입니다. 대상 요소를 선택하지 않고 Hotkey를 누를 때 발생하며, 정점을 지정한 뒤 다시 명령을 실행하면 해결됩니다.",
   "causes": [
-    "Edit Mode에서 정점, 엣지, 면이 아무것도 선택되지 않은 상태에서 병합 Hotkey(M 키)를 누른 경우",
-    "이전 작업 후 선택 해제(Alt + A)된 상태를 인지하지 못한 채 병합을 시도한 경우",
-    "Mesh 데이터가 비어 있거나 오브젝트 모드(Object Mode)에서 잘못 명령을 입력한 경우"
+    "Edit Mode에서 정점, 엣지, 면이 선택되지 않은 상태에서 병합 Hotkey(M 키)를 누른 경우",
+    "이전 작업 후 전체 선택 해제(Alt + A)된 상태를 인지하지 못한 채 병합을 시도한 경우",
+    "Object Mode에서 편집 명령을 잘못 입력했거나 Mesh 데이터가 비어 있는 경우"
   ],
   "steps": [
-    "Tab 키를 눌러 오브젝트 모드에서 Edit Mode로 진입합니다.",
+    "Tab 키를 눌러 Object Mode에서 Edit Mode로 진입합니다.",
     "키보드 상단의 1, 2, 3 키를 눌러 각각 Vertex, Edge, Face 셀렉션 모드 중 하나로 전환합니다.",
-    "Viewport에서 병합하려는 대상 정점들을 Mouse 드래그나 Box Select(B 키), Circle Select(C 키)로 정확히 선택합니다.",
-    "선택된 정점이 붉은색(기본 설정 기준 활성화 상태)으로 변했는지 확인합니다.",
+    "Viewport에서 병합하려는 대상 정점들을 Mouse 드래그나 Box Select(B 키), Circle Select(C 키)로 선택합니다.",
+    "선택된 정점이 주황색(기본 설정 기준 활성화 상태)으로 변했는지 확인합니다.",
     "다시 M 키를 누르고 원하는 병합 옵션(At Center, At Cursor, Collapse 등)을 선택합니다."
   ],
   "check": [
-    "M 키를 눌렀을 때 'Merge' 메뉴 팝업이 정상적으로 뜨고 작업이 수행되는지 확인합니다.",
-    "Viewport에서 정점들이 지정한 위치로 깔끔하게 합쳐지는지 확인합니다."
+    "M 키를 눌렀을 때 Merge 메뉴 팝업이 정상적으로 뜨고 작업이 수행되는지 확인합니다.",
+    "Viewport에서 정점들이 지정한 위치로 합쳐지는지 확인합니다."
   ],
   "prevent": [
-    "병합 명령을 실행하기 전 Viewport에서 선택된 정점 개수(Viewport 상단 통계 정보)를 습관적으로 확인합니다.",
-    "Hotkey 입력 전 항상 대상 메시 요소가 올바르게 하이라이트 되었는지 체크합니다."
+    "병합 명령을 실행하기 전 Viewport 상단 통계 정보에서 선택된 정점 개수를 확인합니다.",
+    "Hotkey 입력 전 대상 메시 요소가 올바르게 하이라이트 되었는지 체크합니다."
   ],
   "keywords": [
     "Blender 정점 병합 오류",
@@ -47,5 +47,21 @@
       "author": "The Blender Launchpad"
     }
   ],
-  "visuals_at": "2026-11-19T14:38:29+00:00"
+  "visuals_at": "2026-11-19T14:38:29+00:00",
+  "improved_at": "2026-12-16T17:03:30+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "정점이 1개만 선택되어 병합이 안 되는 경우 → 최소 2개 이상의 정점을 선택한 뒤 M 키를 누릅니다.",
+    "다른 오브젝트의 정점이 선택되지 않는 경우 → Tab 키로 해당 오브젝트의 Edit Mode에 진입했는지 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "정점을 선택했는데도 자꾸 이 오류가 떠요.",
+      "a": "Object Mode 상태인지 확인하세요. Tab 키를 눌러 Edit Mode로 전환한 뒤 정점을 선택해야 합니다."
+    },
+    {
+      "q": "M 키를 눌렀는데 Merge 메뉴 대신 다른 창이 떠요.",
+      "a": "키보드 레이아웃 설정이나 다른 애드온 Hotkey와 충돌했을 수 있습니다. 메뉴 바에서 Mesh → Merge 로 직접 실행해 보세요."
+    }
+  ]
 }
