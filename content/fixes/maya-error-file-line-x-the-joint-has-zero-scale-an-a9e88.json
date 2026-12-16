@@ -4,26 +4,27 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The joint has zero scale and cannot be oriented",
   "title": "# Error: file: line X: The joint has zero scale and cannot be oriented 오류 해결법",
-  "summary": "Maya에서 스케일 값이 0인 조인트를 오리엔트(Joint Orient)하려고 할 때 발생하는 오류입니다. 영(0)의 스케일 때문에 회전 축 계산이 불가능하여 스크립트나 명령어가 중단됩니다.",
+  "summary": "Maya에서 스케일이 0인 조인트를 오리엔트(Joint Orient)할 때 발생하는 오류입니다. 영의 스케일로 인해 축 계산이 멈추며, Channel Box에서 Scale 값을 1로 수정하고 Freeze Transformations를 실행해 해결합니다.",
   "causes": [
-    "조인트를 생성하거나 스케일링하는 과정에서 특정 축의 Scale 값이 실수로 0으로 설정된 경우",
-    "다른 오브젝트나 그룹을 언패어런트(Unparent)하거나 스케일을 조절하다가 조인트 계층에 0 스케일이 상속된 경우",
-    "임포트한 FBX나 외부 파일에서 손상된 트랜스폼(Transform) 데이터가 포함되어 있는 경우"
+    "조인트 스케일 오류 — Channel Box에서 Scale X·Y·Z 값이 0으로 설정되어 있는지 확인합니다.",
+    "계층 구조 상속 문제 — 상위 그룹이나 조인트의 0 스케일이 하위 조인트에 그대로 전달되었는지 확인합니다.",
+    "외부 파일 손상 — FBX Import 과정에서 트랜스폼 데이터가 깨져 스케일이 비정상적으로 변했는지 확인합니다."
   ],
   "steps": [
-    "Channel Box 또는 Attribute Editor에서 문제가 발생한 조인트를 선택합니다.",
-    "Transform 속성의 Scale X, Scale Y, Scale Z 값이 0으로 되어 있는지 확인합니다.",
-    "0으로 설정된 Scale 값을 1로 변경합니다 (필요한 경우 세 축 모두 1로 설정).",
-    "스케일 값을 고정하려면 Modify 메뉴에서 Freeze Transformations를 실행합니다.",
-    "MEL 또는 Python Script로 일괄 처리 중이라면, 스케일이 0인 조인트를 건너뛰거나 스케일을 1로 초기화하는 예외 처리를 추가합니다."
+    "Outliner 또는 Viewport에서 문제가 발생한 조인트를 선택합니다.",
+    "Channel Box 또는 Attribute Editor에서 Transform 속성의 Scale X, Scale Y, Scale Z 값이 0인지 확인합니다.",
+    "0으로 된 Scale 값을 모두 1로 입력하여 수정합니다.",
+    "Modify 메뉴 → Freeze Transformations 옵션 상자를 엽니다.",
+    "옵션에서 Scale이 켜져 있는지 확인하고 Freeze 버튼을 클릭합니다.",
+    "Skeleton 메뉴 → Orient Joint를 다시 실행하여 오류가 사라졌는지 확인합니다."
   ],
   "check": [
-    "조인트의 Scale 값이 모두 1로 정상 설정되었는지 확인합니다.",
-    "Joint Orient 명령어나 Script를 다시 실행했을 때 오류 메시지 없이 정상 작동하는지 확인합니다."
+    "모든 조인트의 Scale 값이 1로 고정되었는지 Channel Box에서 확인합니다.",
+    "Orient Joint 명령어를 다시 실행했을 때 Script 에러가 발생하지 않는지 확인합니다."
   ],
   "prevent": [
-    "조인트를 편집할 때는 실수로 Scale 채널을 건드리지 않도록 주의합니다.",
-    "리깅 에셋을 Export 전에 모든 조인트의 Freeze Transformations를 습관화합니다."
+    "조인트 계층을 조작할 때는 Scale 채널이 변경되지 않도록 주의합니다.",
+    "리깅 데이터를 Export 전에는 반드시 Freeze Transformations를 실행합니다."
   ],
   "keywords": [
     "Maya 조인트 오류",
@@ -47,5 +48,21 @@
       "author": "Animatic Academy"
     }
   ],
-  "visuals_at": "2026-11-23T11:18:20+00:00"
+  "visuals_at": "2026-11-23T11:18:20+00:00",
+  "improved_at": "2026-12-16T10:44:14+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "특정 축의 스케일만 음수(-)로 뒤집혀 오리엔트가 틀어지는 경우 — Absolute Scale을 확인하고 스케일을 1로 맞춘 뒤 Joint Orient를 재적용합니다.",
+    "스키닝된 상태에서 조인트 스케일을 바꿀 때 메시가 찌그러지는 경우 — Animation 또는 Rigging 메뉴셋에서 Skin → Unbind Skin으로 바인딩을 해제한 후 스케일을 수정합니다."
+  ],
+  "faq": [
+    {
+      "q": "스케일을 1로 고쳤는데도 계속 0으로 돌아갑니다.",
+      "a": "상위 그룹(Group)의 Scale 값이 0으로 설정되어 하위 조인트에 계속 영향을 주는 경우입니다. Outliner에서 부모 노드를 선택하고 Scale을 1로 변경하세요."
+    },
+    {
+      "q": "수많은 조인트 중 어떤 조인트가 0 스케일을 가졌는지 어떻게 찾나요?",
+      "a": "Script Editor에 Python 코드를 작성해 s[0] == 0인 조인트를 검색하거나, Outliner에서 계층을 펼쳐 Channel Box를 확인합니다."
+    }
+  ]
 }
