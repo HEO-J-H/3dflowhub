@@ -5,16 +5,17 @@
   "group": "OpenUSD",
   "name": "USD kinds and model hierarchy",
   "title": "Kind — 자산 계층 정리",
-  "summary": "NVIDIA Omniverse에서 USD(Universal Scene Description)의 Kind 메타데이터와 모델 계층 구조를 설정해 대규모 3D 씬을 효율적으로 관리하는 방법입니다.",
+  "summary": "NVIDIA Omniverse에서 USD Kind 메타데이터와 모델 계층 구조를 설정해 대규모 3D 씬을 효율적으로 관리하는 방법입니다.",
   "when": [
     "수천 개의 에셋이 포함된 대규모 가상 프로덕션이나 건축 시각화 씬을 구성할 때",
     "팀원들과 함께 하나의 USD 스테이지에서 파트별로 협업 작업을 진행할 때",
     "참조와 페이로드를 활용해 씬 로딩 속도와 메모리를 최적화할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 앱을 실행하고 새 스테이지를 생성합니다.",
-    "Stage 창에서 루트 프림을 선택하고 Mouse 우클릭으로 Scope 또는 Xform을 생성합니다.",
-    "Details 패널의 Metadata 영역에서 Kind 속성을 찾아 목적에 맞게 지정합니다.",
+    "NVIDIA Omniverse 앱을 실행하고 Stage 창을 엽니다.",
+    "루트 프림을 선택하고 Mouse 우클릭으로 Xform 또는 Scope를 만듭니다.",
+    "Details 패널의 Metadata 영역에서 Kind 항목을 찾습니다.",
+    "드롭다운 메뉴에서 model, assembly, group 중 알맞은 값을 지정합니다.",
     "Layer 창에서 서브 레이어를 추가해 부서별 데이터를 분리합니다."
   ],
   "params": [
@@ -58,13 +59,13 @@
       "title": "소품 라이브러리 구성",
       "steps": [
         "Prop_Collection 프림에 assembly 종류를 부여합니다.",
-        "하위 개별 프롭들에 model 메타데이터를 적용해 에셋 브라우저에서 인식을 돕습니다."
+        "하위 개별 프롭들에 model 메타데이터를 적용해 에셋 브라우저 인식을 돕습니다."
       ]
     }
   ],
   "mistakes": [
     "모든 프림에 Kind를 지정하지 않음 → 계층 순회 시 씬 파서가 모델을 인식하지 못하므로 최상위에 model 또는 assembly를 지정한다.",
-    "그룹 프림에 모델 레벨의 메타데이터를 부여함 → 렌더러에서 불필요한 연산 오류가 발생하므로 단순 정리용은 group으로 설정한다.",
+    "그룹 프림에 모델 레벨 메타데이터를 부여함 → 렌더러에서 불필요한 연산 오류가 발생하므로 단순 정리용은 group으로 설정한다.",
     "잘못된 상위 계층 구조 설정 → 어셈블리 내부에 모델 계층을 올바르게 배치하여 Viewport 컬링 성능을 유지한다."
   ],
   "related": [
@@ -100,6 +101,7 @@
     "defects": [],
     "fix_hint": "USD Kind 개념과 계층 구조, 실무 예시가 명확하게 작성되어 있어 아티스트가 바로 따라 할 수 있습니다."
   },
-  "improved_at": "2026-12-05T21:12:18.874809+00:00",
-  "improve_note": "summary 글자 수를 90~150자 범위에 맞추고 mistakes 항목을 3개로 정리함."
+  "improved_at": "2026-12-16T12:21:23.123060+00:00",
+  "improve_note": "단계(steps)를 5단계로 구체화하고 검색 가이드라인에 맞게 한국어 문체를 정돈했습니다.",
+  "doc_verdict": "no_doc"
 }
