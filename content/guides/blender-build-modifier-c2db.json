@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Build modifier",
   "title": "Build — 면이 하나씩 생기는 애니메이션",
-  "summary": "Blender의 Build Modifier로 메시 오브젝트가 순서대로 나타나거나 사라지는 애니메이션을 자동으로 생성하는 기능입니다. 3D 프린팅 시뮬레이션이나 부품이 조립되는 연출을 만들 때 씁니다.",
+  "summary": "Blender의 Build Modifier로 메시 오브젝트의 면이 시간에 따라 순서대로 나타나거나 사라지게 만드는 기능입니다. 오브젝트가 차례대로 생성되거나 분해되는 연출을 만들 때 씁니다.",
   "when": [
-    "3D 프린터로 출력이 쌓아 올려지는 과정을 시각화할 때",
-    "부품들이 순서대로 조립되거나 완성되는 모션 그래픽을 만들 때",
-    "오브젝트가 차례대로 나타나는 등장 연출을 만들 때"
+    "메시 오브젝트의 면이 순서대로 나타나는 등장 연출을 만들 때",
+    "오브젝트가 역순으로 사라지는 해체 효과를 줄 때",
+    "인스턴싱 오브젝트가 무작위로 점진적으로 나타나게 만들 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Properties 패널에서 Modifier Properties 탭을 클릭한다.",
-    "Add Modifier를 누르고 Generate 분류에서 Build를 선택한다.",
-    "Timeline 패널에서 재생 버튼이나 스페이스바를 눌러 오브젝트가 생성되는 애니메이션을 확인한다.",
-    "Modifier 패널에서 Start Frame과 Frame Duration 값을 조절해 등장 속도와 시점을 맞춘다."
+    "오브젝트를 선택하고 Modifier Properties 탭으로 이동한다.",
+    "Add Modifier를 클릭하고 Build를 선택한다.",
+    "Start Frame과 Length 값을 조절해 애니메이션 시점과 재생 길이를 맞춘다.",
+    "스페이스바를 눌러 Timeline을 재생하며 면이 생성되는 과정을 확인한다."
   ],
   "params": [
     {
@@ -41,27 +41,26 @@
   ],
   "examples": [
     {
-      "title": "3D 프린팅 출력 효과",
+      "title": "점진적 등장 효과",
       "steps": [
-        "수직으로 긴 오브젝트에 Build Modifier를 추가한다.",
-        "Frame Duration 값을 조절해 천천히 위로 쌓이는 속도를 맞춘다.",
-        "카메라를 고정하고 애니메이션을 렌더링한다."
+        "오브젝트에 Build Modifier를 추가한다.",
+        "Length 값을 조절해 나타나는 속도를 맞춘다.",
+        "Timeline을 재생해 모션을 확인한다."
       ]
     },
     {
-      "title": "흩어져서 모이는 조립 연출",
-      "steps": [
-        "Build Modifier를 추가하고 Randomize 옵션을 체크한다.",
-        "정점 인덱스에 따라 생성되는 순서를 확인하며 시드 값을 바꾼다.",
-        "Timeline에서 프레임을 이동하며 조립되는 모션을 확인한다."
-      ]
-    },
-    {
-      "title": "역순으로 사라지는 소멸 효과",
+      "title": "역순 해체 효과",
       "steps": [
         "오브젝트에 Build Modifier를 넣는다.",
-        "Reverse 옵션을 켜서 완성된 상태에서 면이 사라지도록 만든다.",
+        "Reversed 옵션을 켜서 완성된 상태에서 면이 사라지도록 만든다.",
         "Start Frame을 조절해 소멸 시점을 맞춘다."
+      ]
+    },
+    {
+      "title": "무작위 생성 순서 지정",
+      "steps": [
+        "Build Modifier 설정에서 Randomize를 체크한다.",
+        "Seed 값을 변경해 원하는 무작위 패턴을 만든다."
       ]
     }
   ],
@@ -99,7 +98,10 @@
     "Build"
   ],
   "at": "2026-10-31T01:29:51.679998+00:00",
-  "improved_at": "2026-12-06T08:14:19.867278+00:00",
-  "improve_note": "summary 글자 수를 90~150자 범위로 맞추고, steps와 examples의 문체를 단정형으로 통일했으며, 실수를 3개로 정리함",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Build%20modifier"
+  "improved_at": "2026-12-16T23:53:59.772075+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 파라미터 이름(Length, Reversed)과 편집 모드 정렬 기능을 바로잡고, 문맥에 맞지 않는 뉘앙스를 수정함.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Build%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-16T23:53:59.772075+00:00",
+  "checked_by": "ai-doc"
 }

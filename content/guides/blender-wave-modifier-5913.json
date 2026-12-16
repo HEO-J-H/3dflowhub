@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Wave modifier",
   "title": "Wave — 물결",
-  "summary": "Blender의 Wave Modifier는 오브젝트의 지오메트리를 주기적인 파동 형태로 변형하는 기능입니다. 잔잔한 수면의 물결이나 바람에 날리는 깃발을 절차적으로 표현할 때 씁니다.",
+  "summary": "Blender의 Wave Modifier는 오브젝트 지오메트리에 잔물결 같은 주기적 변형을 주는 기능입니다. 수면이나 깃발처럼 출렁이는 모션을 줄 때 씁니다.",
   "when": [
-    "잔잔한 바다나 수변의 출렁이는 지형을 표현할 때",
-    "깃발이나 커튼이 바람에 흔들리는 모습을 만들 때",
-    "SF적인 에너지 파동이나 음파 시각화 효과를 낼 때"
+    "수면의 출렁이는 물결 형태를 표현할 때",
+    "오브젝트 표면에 주기적인 파동을 줄 때",
+    "애니메이션을 통해 파동의 전파를 만들 때"
   ],
   "steps": [
-    "충분한 Resolution를 가진 Plane 또는 Grid 오브젝트를 생성합니다.",
-    "Properties 패널에서 Modifier 탭을 엽니다.",
-    "Add Modifier 메뉴에서 Deform 분류의 Wave를 선택합니다.",
-    "Time 파라미터를 조절하거나 애니메이션 키를 넣어 파동이 움직이도록 설정합니다."
+    "메쉬, 커브, 서피스 등 변형할 오브젝트를 준비합니다.",
+    "Properties 패널 → Modifier Properties → Add Modifier → Deform 분류에서 Wave를 선택합니다.",
+    "Start Position 및 Motion 옵션에서 파동이 퍼져나갈 축과 기준점을 설정합니다.",
+    "Height, Width, Speed 등의 파라미터를 조절해 파동의 형태와 속도를 맞춥니다."
   ],
   "params": [
     {
@@ -45,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "잔잔한 수면 만들기",
+      "title": "원형 수면파 표현",
       "steps": [
-        "Subdivide를 여러 번 실행해 충분히 나뉜 Plane을 준비합니다.",
-        "Wave Modifier를 추가하고 Height를 낮게 조절합니다.",
-        "Time 값에 Driver를 입력해 잔물결이 계속 흐르도록 만듭니다."
+        "분할이 충분한 Plane 오브젝트를 생성합니다.",
+        "Wave Modifier를 추가하고 X와 Y축을 모두 활성화합니다.",
+        "Height를 낮게 설정해 잔잔한 수면 효과를 만듭니다."
       ]
     },
     {
-      "title": "바람에 흔들리는 깃발",
+      "title": "직선 파동 만들기",
       "steps": [
-        "세로 방향의 깃발 메쉬를 생성합니다.",
-        "깃대가 고정될 좌측 영역을 Vertex Group으로 지정합니다.",
-        "Wave Modifier 설정에서 해당 Vertex Group을 연결합니다."
+        "Grid 오브젝트를 준비합니다.",
+        "Wave Modifier 설정에서 X축 또는 Y축 중 하나만 활성화합니다.",
+        "Speed 값을 주어 한쪽 방향으로 흐르는 파동을 만듭니다."
       ]
     },
     {
-      "title": "음파 및 에너지 파동 표현",
+      "title": "Vertex 그룹으로 영역 제한",
       "steps": [
-        "중앙이 촘촘한 Grid 오브젝트를 배치합니다.",
-        "Width와 Narrowness 값을 조절해 파동의 간격을 좁게 맞춥니다.",
-        "Speed 값을 높여 빠른 전파 효과를 줍니다."
+        "Mesh 오브젝트의 특정 영역을 Vertex Group으로 지정합니다.",
+        "Wave Modifier의 Vertex Group 필드에 해당 그룹을 입력합니다.",
+        "Invert를 켜서 효과가 적용될 영역을 반전합니다."
       ]
     }
   ],
   "mistakes": [
-    "메쉬가 너무 적어 물결이 꺾이는 현상 → Edit Mode로 전환해 Subdivide를 실행하거나 세그먼트를 늘립니다.",
-    "스케일 차이로 파동이 타원형으로 찌그러지는 현상 → Object 모드에서 Ctrl+A를 누르고 Scale을 적용합니다.",
-    "파동이 전체 오브젝트에 균일하게 적용되지 않는 현상 → 메쉬의 원점이 중심에 있는지 확인합니다."
+    "메쉬가 뻣뻣하게 꺾여요 → 오브젝트의 면 분할이 부족한 상태이므로 지오메트리를 더 나눕니다.",
+    "파동 크기가 오브젝트 스케일과 안 맞아요 → Modifier의 값들은 로컬 스페이스 기준이므로 오브젝트 스케일을 적용합니다.",
+    "파동이 원하지 않는 방향으로 퍼져요 → Motion 설정에서 X, Y 및 Along Normals 옵션을 확인합니다."
   ],
   "related": [
     "Displace",
@@ -104,7 +104,10 @@
     "Deform"
   ],
   "at": "2026-10-31T01:19:34.803113+00:00",
-  "improved_at": "2026-12-06T08:14:12.055218+00:00",
-  "improve_note": "메뉴 경로를 표준 표기로 다듬고, 실전 예시 3개와 실수 해결 3가지를 보강함.",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Wave%20modifier"
+  "improved_at": "2026-12-16T23:53:54.260472+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로를 바로잡고 파라미터 설명을 보완함",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Wave%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-16T23:53:54.260472+00:00",
+  "checked_by": "ai-doc"
 }
