@@ -1,0 +1,77 @@
+{
+  "id": "gpu-fluid-and-smoke-simulation",
+  "title": "GPU 기반 유체 및 볼륨 연기 캐시 연동",
+  "task": "Simulating and caching GPU-based fluid and smoke volumes for real-time engines",
+  "summary": "대규모 불과 연기 볼륨을 GPU 기반 솔버로 시뮬레이션하고 OpenVDB 캐시로 내보내 DCC와 실시간 엔진 간에 공유하는 작업입니다. 각 소프트웨어의 네이티브 솔버와 전용 외장 솔버는 연산 속도와 VDB 캐시 처리 방식에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties > Physics > Fluid (Domain) 또는 Add > Volume",
+      "how": "Domain 타입을 Gas로 설정하여 불과 연기를 시뮬레이션하고, Cache 설정을 OpenVDB로 지정해 디스크에 캐시를 저장합니다.",
+      "strength": "오픈소스 환경에서 가벼운 볼륨 렌더링과 노드 기반 제어가 용이합니다.",
+      "limit": "대규모 고밀도 화재 시뮬레이션에서는 전용 외장 솔버에 비해 연산 속도가 느립니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel > Create > Geometry > Phoenix 또는 Arnold Volume",
+      "how": "Phoenix FD 같은 전용 플러그인을 활용해 GPU 가속으로 화재와 연기를 시뮬레이션하고 OpenVDB 포맷으로 캐시를 추출합니다.",
+      "strength": "건축 시각화 및 게임 프로덕션에서 안정적인 표준 파이프라인을 제공합니다.",
+      "limit": "네이티브 유체 솔버의 기능이 제한적이어서 주로 상용 외장 플러그인에 의존합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴 세트 > Bifrost > Create Fluid 또는 OpenVDB Cache",
+      "how": "Bifrost 그래프를 통해 GPU 가속 볼륨 시뮬레이션을 구성하고, VDB 포맷으로 캐시를 구워 다른 DCC로 넘깁니다.",
+      "strength": "복잡한 복셀 기반 시뮬레이션과 노드 그래프 편집 기능이 강력합니다.",
+      "limit": "그래프 세팅의 학습 곡선이 높고 뷰포트 실시간 피드백이 무거울 수 있습니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View > Tab > Pyro Solver 또는 Sparse Pyro",
+      "how": "Houdini의 업계 표준 Sparse Pyro 솔버로 고성능 GPU 시뮬레이션을 수행한 후 File Cache 노드로 OpenVDB를 내보냅니다.",
+      "strength": "업계 최고 수준의 시뮬레이션 디테일과 VDB 캐시 최적화 성능을 자랑합니다.",
+      "limit": "라이선스 비용이 높고 툴 익히기에 진입 장벽이 큽니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser > OpenVDB Volume Import 또는 Niagara Fluid",
+      "how": "외부에서 제작한 OpenVDB 캐시를 임포트하여 Niagara 시스템이나 볼륨 텍스처로 실시간 렌더링합니다.",
+      "strength": "실시간 렌더링 환경에서 고품질 볼륨 이펙트를 곧바로 확인할 수 있습니다.",
+      "limit": "실시간 성능 유지를 위해 볼륨 해상도와 샘플링 타협이 필요합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "영화 및 VFX 수준의 고밀도 화재와 폭발 시뮬레이션",
+      "tool": "Houdini",
+      "why": "Sparse Pyro GPU 솔버와 OpenVDB 캐시 파이프라인이 가장 강력하고 정교하기 때문입니다."
+    },
+    {
+      "case": "빠른 프로토타이핑과 인디 게임 제작",
+      "tool": "Blender",
+      "why": "추가 비용 없이 자체 Physics 시스템과 Geometry Nodes로 신속하게 VDB 캐시를 만들 수 있기 때문입니다."
+    },
+    {
+      "case": "실시간 게임 엔진 내 최적화된 볼륨 연출",
+      "tool": "Unreal Engine",
+      "why": "임포트한 OpenVDB를 Niagara 시스템과 연동해 실시간 인터랙션과 라이팅을 처리할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 단위를 일치시킵니다(미터 단위 기준 1유닛 = 1미터 확인).",
+    "축 방향(Y-up 또는 Z-up)이 일치하는지 확인하고 VDB 내보내기 시 축 변환 옵션을 설정합니다.",
+    "OpenVDB 캐시 파일명에 영문과 숫자만 사용하고 특수문자나 공백을 제외합니다.",
+    "프레임 패딩과 타임라인 스케일(FPS)을 동일하게 맞춰 캐시 어긋남을 방지합니다."
+  ],
+  "apply": [
+    "Houdini에서 시뮬레이션한 대규모 폭발 VDB를 Unreal Engine으로 가져와 시네마틱 배경에 배치합니다.",
+    "Blender에서 제작한 연기 볼륨을 3ds Max로 넘겨 아놀드 렌더러로 최종 합성합니다.",
+    "Maya Bifrost로 생성한 유체 캐시를 게임 엔진에 연동해 실시간 파괴 이펙트로 활용합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': 'OpenVDB 캐시 용량이 너무 커서 실시간 엔진이 멈추거나 로딩에 실패함', 'fix': 'Voxel Size를 조절하거나 VDB 압축(Compression) 옵션을 활성화하여 파일 크기를 최적화합니다.'}",
+    "{'mistake': '언리얼 엔진에서 임포트한 볼륨의 축이 90도 돌아가거나 뒤집힘', 'fix': '내보내기 시 Coordinate System 설정을 Z-up 또는 Y-up으로 올바르게 지정했는지 확인합니다.'}",
+    "{'mistake': '시뮬레이션 프레임과 캐시 프레임이 맞지 않아 애니메이션이 끊김', 'fix': '시작 프레임(Start Frame)과 서브스텝(Substeps) 설정을 내보내기와 불러오기 양쪽에서 일치시킵니다.'}"
+  ],
+  "at": "2026-12-16T01:31:38+00:00"
+}

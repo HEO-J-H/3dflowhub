@@ -4,26 +4,26 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The wrap deformer has no driver geometry",
   "title": "# Error: file: line X: The wrap deformer has no driver geometry - 랩 디포머 타겟 누락 오류",
-  "summary": "Maya에서 Wrap 디포머를 실행할 때 Driver로 사용할 외부 오브젝트(지오메트리)가 지정되지 않아 발생하는 오류입니다. 빈 랩 노드가 방치되었거나 소스 메시 선택 순서가 잘못된 것이 주원인입니다.",
+  "summary": "Maya에서 Wrap 디포머 생성 시 기준이 되는 Driver 지오메트리가 지정되지 않아 발생하는 오류입니다. 잘못된 선택 순서나 끊긴 링크가 원인이며, 타겟과 Driver를 올바른 순서로 다시 선택해 디포머를 재생성하여 해결합니다.",
   "causes": [
-    "Driver 오브젝트(Driver Geometry)를 선택하지 않은 채 Wrap 디포머를 생성했습니다.",
-    "오브젝트 선택 순서가 잘못되어 Driver와 타겟 지정이 바꼈습니다.",
-    "기존에 연결된 Driver 지오메트리가 삭제되었거나 히스토리 정리 과정에서 링크가 끊겼습니다."
+    "Driver 지오메트리를 지정하지 않은 채 빈 상태로 Wrap 디포머를 생성했습니다 — Outliner에서 불필요한 wrap 노드가 남아 있는지 확인합니다.",
+    "선택 순서가 잘못되어 Driver와 타겟 지정이 반대로 적용되었습니다 — 선택 영역의 하이어라키와 노드 에디터 연결 상태를 점검합니다.",
+    "연결되어 있던 Driver 지오메트리가 삭제되었거나 히스토리 정리 과정에서 링크가 끊겼습니다 — Node Editor에서 input 커넥션이 유실되었는지 확인합니다."
   ],
   "steps": [
-    "오류가 발생한 빈 Wrap 디포머 노드를 Outliner에서 선택해 삭제합니다.",
-    "변형을 당할 타겟 오브젝트를 먼저 선택합니다.",
-    "변형을 주도할 Driver(소스) 오브젝트를 다중 선택합니다.",
-    "메뉴바에서 Create Deformers → Wrap 항목의 옵션 박스를 엽니다.",
-    "설정 창에서 Dropoff, Exclusive Bind 등의 옵션을 확인하고 Create Wrap을 실행합니다."
+    "Outliner에서 오류를 유발하는 빈 wrap 노드를 선택하여 삭제합니다.",
+    "변형을 적용받을 타겟 오브젝트를 먼저 선택합니다.",
+    "변형을 주도할 Driver(소스) 오브젝트를 Shift 키를 눌러 다중 선택합니다.",
+    "상단 메뉴바에서 Create Deformers → Wrap 항목의 옵션 박스를 엽니다.",
+    "필요한 설정 값을 확인한 후 Create Wrap 버튼을 클릭합니다."
   ],
   "check": [
-    "Driver 오브젝트를 이동하거나 변형했을 때 타겟 오브젝트가 정상적으로 따라 움직이는지 확인합니다.",
-    "Channel Box 또는 Node Editor에서 Wrap 노드에 올바른 Driver 커넥션이 연결되었는지 점검합니다."
+    "Driver 오브젝트를 변형했을 때 타겟 오브젝트가 정상적으로 따라 움직이는지 확인합니다.",
+    "Node Editor에서 wrap 노드에 Driver 메시의 커넥션이 올바르게 연결되었는지 점검합니다."
   ],
   "prevent": [
-    "Wrap 디포머를 생성할 때는 반드시 타겟과 Driver 오브젝트를 올바른 순서로 함께 선택한 상태에서 실행합니다.",
-    "디포머 생성 직전 Driver 메시의 오브젝트 이름과 히스토리를 정리해 연결 오류를 방지합니다."
+    "Wrap 디포머를 생성할 때는 타겟과 Driver 오브젝트를 올바른 순서로 동시에 선택한 상태에서 실행합니다.",
+    "디포머 생성 전에 메시의 이름과 히스토리를 정리하여 링크 유실을 방지합니다."
   ],
   "keywords": [
     "Maya wrap deformer error",
@@ -47,5 +47,21 @@
       "author": "Rees3D"
     }
   ],
-  "visuals_at": "2026-12-16T01:21:19+00:00"
+  "visuals_at": "2026-12-16T01:21:19+00:00",
+  "improved_at": "2026-12-16T01:31:10+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Wrap 디포머 적용 후 메시가 튀거나 비정상적으로 일그러지는 현상 → Driver와 타겟의 초기 스케일과 트랜스폼 값이 일치하는지 확인하고 Freeze Transformations를 실행합니다.",
+    "인플루언스가 전혀 전달되지 않는 문제 → Driver 메시에 히스토리가 과도하게 남아 있거나 non-manifold 지오메트리가 포함되어 있는지 점검합니다."
+  ],
+  "faq": [
+    {
+      "q": "Wrap 디포머를 만들 때 올바른 오브젝트 선택 순서가 어떻게 되나요?",
+      "a": "변형을 당하는 타겟 오브젝트를 먼저 선택한 뒤, 변형을 주도하는 Driver 오브젝트를 나중에 선택해야 합니다."
+    },
+    {
+      "q": "Node Editor에서 Wrap 노드가 끊어졌는지 어떻게 확인하나요?",
+      "a": "Node Editor를 열고 wrap 노드를 검색한 뒤, driver 메시의 worldMesh 출력 속성이 wrap 노드의 drivergeometry 입력 속성과 올바르게 연결되어 있는지 확인합니다."
+    }
+  ]
 }

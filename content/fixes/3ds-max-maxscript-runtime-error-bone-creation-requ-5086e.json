@@ -4,25 +4,26 @@
   "tool": "3ds Max",
   "error": "MAXScript: Runtime error: Bone creation requires active viewport selection",
   "title": "MAXScript: Runtime error: Bone creation requires active viewport selection - 본 생",
-  "summary": "MAXScript를 사용하여 뼈대(Bone)를 생성하는 도중 활성화된 Viewport(Active Viewport)가 지정되지 않았거나 선택되지 않아 발생하는 Runtime 오류입니다. Script 실행 전 대상 Viewport를 명확히 지정하면 해결됩니다.",
+  "summary": "MAXScript 실행 중 활성화된 Viewport가 없어 발생하는 오류입니다. 작업 중인 Viewport를 Mouse로 클릭해 포커스를 맞추거나 코드에 Viewport 활성화 구문을 추가해 해결합니다.",
   "causes": [
-    "Script 실행 시점에 작업 중인 Viewport가 활성화 상태가 아님",
-    "백그라운드 모드나 UI가 렌더링되지 않는 상태에서 본 생성 코드가 실행됨",
-    "다중 Viewport 환경에서 포커스가 다른 패널에 가 있음"
+    "Viewport 미선택 — Script가 실행되는 순간 Mouse 포커스가 Viewport가 아닌 다른 UI 패널에 가 있습니다.",
+    "백그라운드 실행 — Viewport가 렌더링되지 않거나 비활성화된 상태에서 본 생성 코드가 실행되었습니다.",
+    "다중 Viewport 환경 — 여러 Viewport 중 활성 대상이 명확히 지정되지 않았습니다."
   ],
   "steps": [
-    "오류가 발생한 Viewport 창을 Mouse로 클릭하여 활성화 상태로 만듭니다.",
-    "MAXScript 코드 내에 뼈대를 생성하기 전 Viewport 선택 명령이나 Viewport 활성화 구문이 포함되어 있는지 확인합니다.",
-    "Script 실행 코드에 viewsize 또는 viewport 관련 갱신 명령이 누락된 경우 해당 구문을 추가합니다.",
-    "맥스(3ds Max)를 재시작한 후 Script를 다시 실행하여 Viewport 포커스를 유지합니다."
+    "오류가 발생한 Viewport 창을 Mouse로 클릭하여 활성화(Active) 상태로 만듭니다.",
+    "MAXScript Editor 또는 MAXScript Listener(F11)를 엽니다.",
+    "Script 실행 전 특정 Viewport를 지정하려면 Viewport 관련 활성화 코드가 포함되어 있는지 확인합니다.",
+    "필요한 경우 Viewport를 강제로 갱신하거나 포커스를 주는 구문을 Script에 추가합니다.",
+    "3ds Max 메인 툴바에서 Script를 다시 실행하여 Bone이 정상 생성되는지 확인합니다."
   ],
   "check": [
-    "Viewport가 활성화된 상태에서 Script를 실행했을 때 에러 메시지 없이 Bone이 정상적으로 생성되는지 확인합니다.",
-    "씬(Scene) 내에 지정한 위치와 계층 구조로 Bone 오브젝트가 나타나는지 확인합니다."
+    "Viewport를 클릭해 활성화한 후 Script를 재실행했을 때 에러 메시지가 사라지는지 확인합니다.",
+    "Scene 내에 Bone 오브젝트가 올바른 계층 구조로 생성되었는지 확인합니다."
   ],
   "prevent": [
-    "자동화 Script를 작성할 때 Viewport 활성화 상태에 의존하는 명령 대신 노드 생성 메서드를 직접 사용합니다.",
-    "Script 실행 전 Viewport 포커스를 강제로 지정하는 예외 처리 코드를 포함합니다."
+    "자동화 Script를 작성할 때 Viewport 포커스에 의존하는 대신 노드 생성 메서드를 직접 사용합니다.",
+    "Script 실행 전 Viewport 활성화 상태를 점검하는 예외 처리 코드를 포함합니다."
   ],
   "keywords": [
     "MAXScript Bone creation error",
@@ -46,5 +47,21 @@
       "author": "ad3dguide"
     }
   ],
-  "visuals_at": "2026-12-16T01:21:17+00:00"
+  "visuals_at": "2026-12-16T01:21:17+00:00",
+  "improved_at": "2026-12-16T01:31:12+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "뼈대 생성 후 축 방향이 어긋나는 경우 — Bone 방향 옵션과 축 정렬 설정을 확인합니다.",
+    "Script 실행 중 오브젝트 선택 오류가 나는 경우 — 대상 오브젝트의 이름을 정확히 지정했는지 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "뷰포트가 활성화되어 있는데도 계속 이 에러가 납니다.",
+      "a": "Mouse 클릭으로 Viewport 창의 테두리가 활성화 색상으로 바뀌었는지 확인한 뒤 Script를 다시 실행해 보세요."
+    },
+    {
+      "q": "맥스 스크립트 리스너는 어떻게 여나요?",
+      "a": "3ds Max 하단 좌측의 MAXScript Mini-Listener를 클릭하거나 키보드 F11을 눌러 열 수 있습니다."
+    }
+  ]
 }

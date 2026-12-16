@@ -4,24 +4,24 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The softMod deformer has no falloff curve assigned",
   "title": "# Error: file: line X: The softMod deformer has no falloff curve assigned - Maya 소",
-  "summary": "Maya에서 Soft Modification(softMod) 디포머를 적용하거나 조작할 때 falloff(감쇠) 커브가 올바르게 지정되지 않아 발생하는 오류입니다. 디포머 생성 과정에서 커브 연결이 누락되거나 손상되었을 때 나타납니다.",
+  "summary": "Maya에서 Soft Modification 디포머를 적용할 때 falloff 커브가 지정되지 않아 발생하는 에러입니다. 제어용 핸들 커브가 누락되었을 때 발생하며, 디포머를 삭제 후 다시 생성하거나 Node Editor에서 커브 연결을 복구해 해결합니다.",
   "causes": [
-    "Soft Modification 디포머 생성 중 falloff 커브 연결 누락",
-    "하이퍼그래프나 아웃라이너에서 제어용 falloff 커브가 실수로 삭제됨",
-    "스크립트나 플러그인으로 softMod 노드 생성 시 필수 속성 누락"
+    "Soft Modification 디포머 생성 중 falloff 커브 연결 누락 — Outliner에서 연관된 핸들 커브가 보이지 않습니다.",
+    "제어용 falloff 커브가 실수로 삭제됨 — Outliner나 Viewport에서 softModHandle 관련 노드가 사라졌는지 확인합니다.",
+    "스크립트나 플러그인으로 softMod 노드 생성 시 필수 속성 누락 — Attribute Editor에서 연결 상태가 끊어져 있습니다."
   ],
   "steps": [
-    "Outliner에서 softMod 노드와 연결된 falloff 커브(softModHandle 등)가 존재하는지 확인합니다.",
-    "커브가 삭제되었다면 기존 softMod 디포머를 삭제합니다.",
-    "오브젝트를 다시 선택하고 Deformation 메뉴에서 Soft Modification을 올바른 순서로 재생성합니다.",
-    "Node Editor나 Attribute Editor에서 softMod 노드의 Falloff Curve 속성에 커브 노드가 정상적으로 연결되어 있는지 확인합니다."
+    "Outliner를 열어 softMod 노드와 연결된 falloff 커브(softModHandle 등)가 존재하는지 확인합니다.",
+    "커브가 삭제되어 복구가 어렵다면 기존 softMod 디포머 노드를 선택해 삭제합니다.",
+    "메뉴 경로를 따라 Rigging 메뉴 세트로 전환한 뒤, Deform → Soft Modification을 실행하여 디포머를 다시 생성합니다.",
+    "Node Editor 또는 Attribute Editor에서 softMod 노드의 Falloff Curve 속성에 제어 커브 노드가 정상적으로 연결되었는지 확인합니다."
   ],
   "check": [
-    "에러 메시지 없이 Soft Modification 핸들을 이용해 정점을 부드럽게 이동할 수 있습니다.",
+    "에러 메시지 없이 Soft Modification 핸들을 이용해 정점을 부드럽게 변형할 수 있습니다.",
     "Attribute Editor의 softMod 탭에서 Falloff Curve Graph가 정상적으로 표시됩니다."
   ],
   "prevent": [
-    "디포머와 연관된 제어용 커브나 핸들 오브젝트는 임의로 삭제하지 않습니다.",
+    "디포머와 연관된 제어용 커브나 핸들 오브젝트는 Outliner에서 임의로 삭제하지 않습니다.",
     "Script로 디포머를 생성할 때 필수 파라미터가 누락되지 않았는지 점검합니다."
   ],
   "keywords": [
@@ -45,5 +45,21 @@
       "author": "Cosmic B33"
     }
   ],
-  "visuals_at": "2026-12-16T01:21:18+00:00"
+  "visuals_at": "2026-12-16T01:21:18+00:00",
+  "improved_at": "2026-12-16T01:31:03+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "다른 디포머에서 가중치 연결이 끊어진 경우 — Attribute Editor의 Deformer Sets나 Connection Editor에서 연결을 복구합니다.",
+    "히스토리 삭제 중 연관 노드가 유실된 경우 — 히스토리를 지우기 전에 필요한 디포머 노드를 분리하거나 보존합니다."
+  ],
+  "faq": [
+    {
+      "q": "softModHandle 커브를 실수로 지웠는데 어떻게 하나요?",
+      "a": "기존 softMod 노드를 삭제하고 오브젝트를 다시 선택한 뒤 Rigging 메뉴 세트의 Deform → Soft Modification을 실행해 새로 생성하는 것이 가장 안전합니다."
+    },
+    {
+      "q": "Node Editor에서 Falloff Curve를 연결하려면 어떻게 하나요?",
+      "a": "Node Editor를 열고 제어 커브의 output 속성을 softMod 노드의 input 커브 속성에 Mouse 드래그로 연결합니다. 버전이나 노드 구조에 따라 경로가 다를 수 있습니다."
+    }
+  ]
 }
