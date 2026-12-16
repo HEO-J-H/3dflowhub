@@ -5,17 +5,19 @@
   "group": "모디파이어",
   "name": "Data Transfer modifier",
   "title": "Data Transfer — 노멀·UV 옮기기",
-  "summary": "Blender의 Data Transfer Modifier로 한 오브젝트의 노멀과 UV 데이터를 다른 오브젝트에 복사하거나 투영합니다. 로우 폴리곤 메쉬에 하이 폴리곤의 디테일을 입힐 때 유용합니다.",
+  "summary": "Blender의 Data Transfer Modifier로 한 메쉬의 UV나 커스텀 노멀 등의 데이터를 다른 메쉬에 복사합니다. 로우 폴리곤에 하이 폴리곤의 디테일을 전달할 때 씁니다.",
   "when": [
-    "로우 폴리곤 게임 모델에 하이 폴리곤의 스무딩 노멀을 전달할 때",
-    "복잡한 메쉬의 Vertex 데이터를 인접한 다른 오브젝트로 일괄 전송할 때",
-    "별도의 Baking 과정 없이 실시간으로 부드러운 음영을 구현할 때"
+    "로우 폴리곤 메쉬에 하이 폴리곤의 UV나 커스텀 노멀을 전달할 때",
+    "두 오브젝트 간에 정점 그룹이나 컬러 속성을 복사할 때",
+    "메쉬 구조가 유사한 대상에 기존 데이터를 일괄 적용할 때"
   ],
   "steps": [
-    "대상 오브젝트를 선택한 뒤 Properties 패널에서 Modifier 속성 탭을 엽니다.",
-    "Add Modifier 목록에서 Modify 분류에 있는 Data Transfer를 선택합니다.",
+    "데이터를 받을 대상을 선택하고 Modify 패널의 Modifier 속성 탭으로 이동합니다.",
+    "Modifier List에서 Modify 분류 아래에 있는 Data Transfer를 추가합니다.",
     "Source 필드에서 데이터를 가져올 원본 오브젝트를 지정합니다.",
-    "복사할 데이터 종류 항목을 활성화하고 Mapping 방식을 설정합니다."
+    "Custom Normals나 UVs 등 전송할 데이터 유형을 활성화합니다.",
+    "Layer Selection에서 복사할 특정 레이어를 고르고, 대상에 해당 레이어가 없으면 Generate Data Layers를 누릅니다.",
+    "Mapping 방식을 설정해 원본과 대상의 요소를 연결합니다."
   ],
   "params": [
     {
@@ -45,34 +47,34 @@
   ],
   "examples": [
     {
-      "title": "로우 폴리곤 건물에 하이 폴리곤 노멀 투영하기",
+      "title": "로우 폴리곤 메쉬에 UV 맵 전달하기",
       "steps": [
-        "로우 폴리곤 건물 메쉬에 Data Transfer Modifier를 추가합니다.",
-        "Source에 디테일이 살아있는 하이 폴리곤 건물을 지정합니다.",
-        "Custom Normals를 켜고 Nearest Face interpolated 방식을 선택합니다."
+        "대상 메쉬에 Data Transfer Modifier를 추가합니다.",
+        "Source에 복사할 UV가 있는 원본 메쉬를 지정합니다.",
+        "데이터 유형에서 UVs를 켜고 Layer Selection에서 대상 레이어를 맞춘 뒤 전송합니다."
       ]
     },
     {
-      "title": "각진 파이프의 음영 부드럽게 다듬기",
+      "title": "하이 폴리곤의 커스텀 노멀 복사하기",
       "steps": [
-        "부드러운 원형 실린더를 Source 오브젝트로 준비합니다.",
-        "각진 파이프에 Modifier를 넣고 Source에 실린더를 지정합니다.",
-        "Max Distance를 조절해 지정한 영역에만 노멀이 복사되도록 맞춥니다."
+        "각진 대상 오브젝트에 Data Transfer Modifier를 넣습니다.",
+        "Source 필드에 디테일이 있는 원본 오브젝트를 지정합니다.",
+        "Custom Normals를 활성화하고 Mapping 옵션을 맞춰 부드러운 음영을 옮깁니다."
       ]
     },
     {
-      "title": "캐릭터 갑옷 파츠 간 Vertex 컬러 공유하기",
+      "title": "Vertex 그룹 데이터 일괄 전송하기",
       "steps": [
-        "기준이 되는 원본 갑옷 메쉬를 Source에 지정합니다.",
-        "대상 갑옷 메쉬에 Data Transfer Modifier를 추가합니다.",
-        "Vertex Data 항목에서 Vertex 컬러 옵션을 활성화합니다."
+        "대상 메쉬에 Data Transfer Modifier를 추가하고 Source를 연결합니다.",
+        "데이터 유형에서 Vertex Groups를 켭니다.",
+        "대상에 레이어가 없으면 Generate Data Layers를 눌러 생성한 뒤 결과를 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 스케일이 틀어져 노멀이 깨진다 → Object 모드에서 Ctrl+A를 눌러 Scale을 적용한다.",
-    "Source 오브젝트가 비어 있다 → Source 필드에 원본 메쉬가 올바르게 지정되었는지 확인한다.",
-    "노멀 전송 범위가 너무 넓다 → Max Distance 값을 줄여 필요한 영역만 제한한다."
+    "데이터가 전송되지 않아요 → 대상 메쉬에 해당 레이어가 없으면 Generate Data Layers를 눌러 레이어를 먼저 생성한다.",
+    "두 오브젝트의 위치가 달라 이상하게 섞여요 → 월드 공간 위치가 다를 때 Object Transform 옵션이 꺼져 있는지 확인한다.",
+    "노멀이나 UV가 엉뚱하게 섞여요 → Mapping 방식과 Layer Selection 설정을 원본 구조에 맞게 다시 지정한다."
   ],
   "related": [
     "Weighted Normal",
@@ -103,7 +105,10 @@
     "Data Transfer"
   ],
   "at": "2026-10-31T00:59:22.173162+00:00",
-  "improved_at": "2026-12-06T06:43:43.298971+00:00",
-  "improve_note": "단계와 사례를 다듬고, 불필요한 번역투 표현과 이중 피동을 정돈함.",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Data%20Transfer%20modifier"
+  "improved_at": "2026-12-16T22:14:13.697362+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 파라미터 설정을 수정함.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Data%20Transfer%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-16T22:14:13.697362+00:00",
+  "checked_by": "ai-doc"
 }
