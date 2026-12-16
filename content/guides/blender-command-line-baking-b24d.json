@@ -1,0 +1,88 @@
+{
+  "id": "blender-command-line-baking-b24d",
+  "tool": "Blender",
+  "domain": "3D DCC",
+  "group": "자동화",
+  "name": "Command line baking",
+  "title": "Blender를 화면 없이 실행해 PBR 맵 자동 베이크하기",
+  "summary": "Blender 명령줄(Command Line)을 사용해 GUI 인터페이스 없이 백그라운드에서 텍스처 Baking 작업을 자동화하는 기능입니다. 대량의 모델링 텍스처를 일괄 처리하거나 파이프라인 자동화에 유용합니다.",
+  "when": [
+    "수십 개 이상의 오브젝트 텍스처를 서버나 로컬에서 일괄 베이킹할 때",
+    "GUI를 띄우지 않고 시스템 자원을 아끼며 렌더링 작업을 수행할 때",
+    "CI/CD 파이프라인이나 Python Script와 연동해 자동화 공정을 구축할 때"
+  ],
+  "steps": [
+    "Terminal 또는 명령 Prompt(CMD)를 엽니다.",
+    "Blender 실행 파일 경로를 입력하고 -b 옵션을 붙여 백그라운드 모드를 활성화합니다.",
+    "베이킹할 .blend 파일 경로를 인자로 전달합니다.",
+    "-P 옵션을 사용해 Baking을 수행할 Python Script(bpy.ops.object.bake)를 불러옵니다.",
+    "명령어를 실행하여 GUI 없이 Terminal에서 Baking을 완료합니다."
+  ],
+  "params": [
+    {
+      "name": "Bake Type",
+      "desc": "Normal, Diffuse, Ambient Occlusion 등 추출할 맵의 종류를 선택합니다."
+    },
+    {
+      "name": "Selected to Active",
+      "desc": "하이폴리 모델의 디테일을 Low-Poly 모델의 활성 오브젝트로 전송합니다."
+    },
+    {
+      "name": "Margin",
+      "desc": "UV 이음새 부분에 픽셀 여백을 주어 텍스처 깨짐을 방지합니다."
+    },
+    {
+      "name": "Max Ray Distance",
+      "desc": "Selected to Active Baking 시 레이가 닿는 최대 거리를 조절합니다."
+    },
+    {
+      "name": "Samples",
+      "desc": "Cycles 렌더 엔진의 샘플 수로 Baking 품질과 노이즈를 제어합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Terminal에서 배치 파일로 노멀 맵 일괄 Baking",
+      "steps": [
+        "Baking 설정이 저장된 blend 파일을 준비합니다.",
+        "Python Script에 bake 연산 코드를 작성합니다.",
+        "명령줄에서 blender -b file.blend -P bake_script.py 명령을 입력해 실행합니다."
+      ]
+    },
+    {
+      "title": "서버 환경에서 앰비언트 오클루전(AO) 자동 추출",
+      "steps": [
+        "월드 패널에서 AO 설정을 구성한 뒤 파일을 저장합니다.",
+        "백그라운드 인수로 렌더 샘플 값을 지정합니다.",
+        "명령줄을 실행하여 Viewport 없이 이미지 파일을 출력합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "UV 맵이 없는 상태에서 명령줄 Baking 실행 → 오브젝트에 올바른 UV 맵을 먼저 생성하고 저장해야 합니다.",
+    "명령어 경로 오타로 실행 실패 → Blender 설치 경로와 .blend 파일 경로를 정확히 확인합니다."
+  ],
+  "related": [
+    "Render Baking",
+    "Geometry Nodes",
+    "Command Line Arguments",
+    "Python API (bpy)"
+  ],
+  "videos": [
+    {
+      "id": "S2A8DIPhz7k",
+      "title": "Blender - How To Use Command Line Rendering",
+      "author": "Blender Rookie"
+    },
+    {
+      "id": "InmY5MwfzNQ",
+      "title": "Blender Batch Rendering Tutorial | Command Line Method",
+      "author": "ilisho"
+    }
+  ],
+  "doc": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html",
+  "grounded": true,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-16T00:10:49.026911+00:00"
+}

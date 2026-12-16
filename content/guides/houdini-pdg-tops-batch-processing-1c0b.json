@@ -1,0 +1,88 @@
+{
+  "id": "houdini-pdg-tops-batch-processing-1c0b",
+  "tool": "Houdini",
+  "domain": "3D DCC",
+  "group": "자동화",
+  "name": "PDG TOPs batch processing",
+  "title": "Houdini PDG(TOPs)로 대량 부품 자동 처리 공정 만들기",
+  "summary": "Houdini의 PDG(Procedural Dependency Graph)와 TOPs를 사용해 복잡한 파이프라인 작업을 자동화하고 일괄 처리(Batch Processing)할 수 있습니다.",
+  "when": [
+    "수백 장의 시퀀스 이미지나 3D 에셋을 일괄 변환·렌더링할 때",
+    "외부 렌더 팜이나 로컬 머신에서 작업을 분산 처리할 때",
+    "파라미터 조합별로 여러 버전을 한 번에 생성(Wedging)할 때"
+  ],
+  "steps": [
+    "Houdini 네트워크 뷰에서 Tab 키를 누릅니다.",
+    "검색창에 TOP Network 노드를 입력하고 생성하여 들어갑니다.",
+    "네트워크 내부에서 Tab 키를 눌러 필요한 TOP 노드(예: Wedge, ROP Fetch 등)를 생성합니다.",
+    "노드들을 연결하여 데이터 흐름과 의존성(Dependencies)을 정의합니다.",
+    "상단 또는 파라미터 창의 Cook 버튼을 눌러 작업을 실행하고 진행 상황을 모니터링합니다."
+  ],
+  "params": [
+    {
+      "name": "Work Items",
+      "desc": "데이터가 변환되어 생성된 개별 작업 단위입니다."
+    },
+    {
+      "name": "Scheduler",
+      "desc": "로컬 머신이나 렌더 팜에서 작업을 실행하는 방식을 지정합니다."
+    },
+    {
+      "name": "Wedge",
+      "desc": "지정한 속성의 변화값에 따라 여러 개의 작업 아이템을 만듭니다."
+    },
+    {
+      "name": "File Tags",
+      "desc": "출력되는 파일의 형식을 지정하고 후속 노드에 전달합니다."
+    },
+    {
+      "name": "Services",
+      "desc": "상시 실행되는 세션 풀을 사용해 작업 아이템의 로딩 시간을 줄입니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "여러 버전의 3D 에셋 일괄 Wedging",
+      "steps": [
+        "Wedge 노드를 생성하여 테스트할 파라미터 범위를 설정합니다.",
+        "하위 노드에 지오메트리 생성 및 Export 노드를 연결합니다.",
+        "Cook을 실행하여 각 옵션별 결과물을 자동으로 일괄 출력합니다."
+      ]
+    },
+    {
+      "title": "시퀀스 이미지 일괄 변환 처리",
+      "steps": [
+        "File Find 노드로 입력 이미지 경로를 수집합니다.",
+        "Image Processor TOP 노드를 연결해 해상도나 포맷을 변경합니다.",
+        "작업이 완료되면 지정된 폴더에서 결과물을 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "업스트림 노드가 끝나지 않았는데 하위 노드가 실행됨 → 노드 간 화살표 연결 상태와 의존성(Dependencies)을 다시 확인합니다.",
+    "파일 경로를 잘못 지정해 결과물이 저장되지 않음 → TOP 네트워크 내 파일 경로 변수 문법을 확인하고 절대 경로 대신 상대 경로 변수를 사용합니다."
+  ],
+  "related": [
+    "Geometry Nodes",
+    "VEX",
+    "ROP Fetch",
+    "USD"
+  ],
+  "videos": [
+    {
+      "id": "8SD1cePr16o",
+      "title": "How TOPs Actually Work in Houdini (PDG) | Procedural Dependency Graph | Image Manipulation Tutorial",
+      "author": "Charles Zhang"
+    },
+    {
+      "id": "7n6rlw9Sp7E",
+      "title": "Authoring USD Variants with PDG (TOPs) | Houdini & Solaris Tutorial",
+      "author": "Josh Baldaro VFX"
+    }
+  ],
+  "doc": "https://www.sidefx.com/docs/houdini/tops/index.html",
+  "grounded": true,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-16T00:10:53.051095+00:00"
+}
