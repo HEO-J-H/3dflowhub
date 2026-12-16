@@ -4,25 +4,26 @@
   "tool": "Maya",
   "error": "Maya command error: Object 'pSphere1' not found.",
   "title": "Maya command error: Object 'pSphere1' not found. – Maya 오브젝트 찾기 오류 처리",
-  "summary": "Maya에서 MEL이나 Python Script를 실행할 때 'pSphere1'이라는 이름의 오브젝트를 찾지 못해 발생하는 에러입니다. 주로 Script 실행 시점에 해당 노드가 존재하지 않거나 이름이 변경되었을 때 나타납니다.",
+  "summary": "Maya에서 MEL이나 Python Script를 실행할 때 지정한 이름의 오브젝트를 찾지 못하는 에러입니다. Outliner에서 노드 존재 여부와 이름을 확인하고, Script 내 하드코딩된 이름을 수정하거나 조건문을 추가하여 해결합니다.",
   "causes": [
-    "씬(Scene) 내에 지정된 이름의 오브젝트가 존재하지 않음",
-    "오브젝트의 이름이 변경되었거나 네임스페이스(Namespace)가 포함되어 있음",
-    "Script가 너무 빨리 실행되어 생성 중인 오브젝트를 찾지 못함"
+    "노드 누락 — 씬 내에 에러 메시지에 명시된 이름의 오브젝트가 존재하지 않습니다.",
+    "이름 변경 — 오브젝트의 이름이 바뀌었거나 대소문자나 오타가 코드와 일치하지 않습니다.",
+    "네임스페이스 충돌 — Reference 파일이나 네임스페이스가 포함되어 전체 경로를 인식하지 못합니다."
   ],
   "steps": [
-    "Outliner 창을 열어 에러 메시지에 나온 오브젝트 이름(예: pSphere1)이 실제로 존재하는지 확인합니다.",
-    "오브젝트가 존재한다면 대소문자나 오타가 없는지 Script 코드를 다시 검토합니다.",
-    "참조(Reference) 파일이나 네임스페이스가 사용된 경우, 전체 경로(예: referenceRN:pSphere1)를 포함하여 호출하거나 네임스페이스를 확인합니다.",
-    "mel 또는 python Script 실행 전에 해당 오브젝트를 선택(Select)하거나 존재 여부를 확인하는 조건문(if `obj.exists('pSphere1'):`)을 추가합니다."
+    "Outliner 창을 엽니다. 메뉴 경로: Windows → Outliner.",
+    "에러 메시지에 나온 오브젝트 이름(예: pSphere1)이 Outliner 목록에 실제로 존재하는지 확인합니다.",
+    "오브젝트 이름이 다르다면 Script 코드를 열어 해당 이름을 올바르게 수정합니다.",
+    "참조(Reference) 파일이나 네임스페이스가 사용된 경우, 전체 경로(예: namespace:pSphere1)를 포함하여 코드를 작성합니다.",
+    "Python Script 실행 전 오브젝트 존재 여부를 확인하는 조건문을 추가합니다. (예: cmds.objExists('pSphere1'))"
   ],
   "check": [
     "Script Editor에서 Script를 다시 실행했을 때 해당 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "Viewport와 Outliner에서 대상 오브젝트가 정상적으로 조작되는지 확인합니다."
+    "Viewport와 Outliner에서 대상 오브젝트가 정상적으로 선택되고 조작되는지 확인합니다."
   ],
   "prevent": [
-    "하드코딩된 이름 대신 변수(`ls(selection=True)`)를 사용하여 오브젝트를 동적으로 지정합니다.",
-    "Script 작성 시 명명 규칙(Naming Convention)을 통일하여 이름 충돌을 방지합니다."
+    "하드코딩된 이름 대신 선택된 오브젝트를 변수로 받는 방식(cmds.ls(selection=True))을 사용하여 동적으로 지정합니다.",
+    "씬 내부 오브젝트의 명명 규칙(Naming Convention)을 통일하여 이름 충돌을 방지합니다."
   ],
   "keywords": [
     "Maya 에러 Object not found",
@@ -46,5 +47,21 @@
       "author": "Pixil Graphics"
     }
   ],
-  "visuals_at": "2026-11-07T08:18:46+00:00"
+  "visuals_at": "2026-11-07T08:18:46+00:00",
+  "improved_at": "2026-12-16T20:15:09+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "지정한 이름의 컴포넌트(Vertex, Edge 등)를 찾지 못할 때 → 컴포넌트 이름과 인덱스 번호가 올바른지 확인합니다.",
+    "참조된 오브젝트를 Script로 수정하려 할 때 → Reference 편집 권한이 잠겨 있는지 확인하고 필요시 File → Reference Editor에서 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "스크립트에서 오브젝트 이름을 직접 지정하지 않고 현재 선택한 것을 제어하려면 어떻게 하나요?",
+      "a": "Python에서 cmds.ls(selection=True)를 사용하여 현재 선택된 오브젝트를 변수에 담아 제어하면 이름이 달라도 에러를 방지할 수 있습니다."
+    },
+    {
+      "q": "Reference 파일 안의 오브젝트를 찾지 못할 때는 어떻게 해야 하나요?",
+      "a": "네임스페이스가 포함된 전체 경로를 사용해야 합니다. 씬의 네임스페이스 설정을 확인하거나 Script에서 네임스페이스를 포함한 경로로 호출합니다."
+    }
+  ]
 }

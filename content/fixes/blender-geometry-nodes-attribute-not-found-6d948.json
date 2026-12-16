@@ -4,28 +4,26 @@
   "tool": "Blender",
   "error": "Geometry Nodes: Attribute not found",
   "title": "Geometry Nodes: Attribute not found 오류와 어트리뷰트 이름 확인법",
-  "summary": "Geometry Nodes에서 지정한 Attribute가 존재하지 않을 때 표시되는 오류 메시지입니다.",
+  "summary": "Blender Geometry Nodes에서 존재하지 않는 어트리뷰트 이름을 참조할 때 발생하는 오류입니다. 이름 오타나 대소문자 차이가 주된 원인이며, 노드 트리에서 Store Named Attribute 노드의 이름을 확인하여 해결합니다.",
   "causes": [
-    "Attribute 이름을 오타로 입력했거나 대소문자를 잘못 사용함",
-    "Attribute가 아직 생성되지 않았거나 이전 노드에서 삭제됨",
-    "Attribute가 다른 데이터 타입(예: Float vs Vector)으로 선언되어 있음",
-    "Attribute를 읽는 노드가 Attribute를 쓰는 노드보다 먼저 실행됨"
+    "Attribute 이름을 오타로 입력했거나 대소문자를 잘못 사용함 — Named Attribute 노드와 Store Named Attribute 노드의 이름 문자열을 대조합니다",
+    "Attribute가 아직 생성되지 않았거나 이전 노드에서 삭제됨 — 스프레드시트 에디터에서 Point나 Face Domain에 해당 이름의 어트리뷰트가 존재하는지 확인합니다",
+    "Attribute가 다른 데이터 타입으로 선언되어 있음 — 노드 입력 소켓의 색상(Float은 회색, Vector는 보라색)을 확인하여 타입을 맞춥니다"
   ],
   "steps": [
-    "Attribute 이름을 정확히 확인하고 대소문자를 그대로 입력합니다",
-    "Attribute를 생성하는 노드(예: Store Named Attribute, Set Named Attribute)가 그래프에 포함되어 있는지 확인합니다",
-    "Attribute를 생성하는 노드가 Attribute를 읽는 노드보다 앞에 배치되도록 노드 순서를 조정합니다",
-    "필요한 경우 Convert Attribute 노드 등을 사용해 Attribute 타입을 일치시킵니다",
-    "노드 그래프를 업데이트하고 3D 뷰에서 Geometry Nodes Modifier를 다시 적용합니다"
+    "상단 헤더에서 Spreadsheet 에디터를 열고 Domain을 Point 또는 Face로 전환하여 어트리뷰트 목록을 확인합니다",
+    "Geometry Nodes Modifier가 적용된 오브젝트를 선택하고, 노드 에디터에서 해당 오류를 발생시키는 Named Attribute 노드를 선택합니다",
+    "Named Attribute 노드의 Name 필드에 입력된 문자열의 오타와 대소문자를 Store Named Attribute 노드의 이름과 일치시킵니다",
+    "데이터 흐름을 확인하여 어트리뷰트를 생성(Store)하는 노드가 읽는(Named Attribute) 노드보다 실행 순서상 앞에 오도록 연결을 조정합니다",
+    "노드 에디터 빈 곳을 클릭해 Graph를 갱신하고 Viewport에서 오류가 사라졌는지 확인합니다"
   ],
   "check": [
-    "오류 메시지가 사라지고 노드가 정상적으로 프리뷰를 표시하는지 확인합니다",
-    "Attribute를 사용하는 노드에서 기대한 값(예: 색상, 위치)이 올바르게 출력되는지 확인합니다"
+    "노드 에디터에서 빨간색 경고 아이콘이나 오류 메시지가 사라졌는지 확인합니다",
+    "Spreadsheet 에디터에서 지정한 어트리뷰트 값이 정상적으로 표시되는지 확인합니다"
   ],
   "prevent": [
-    "Attribute 이름을 정의할 때 일관된 표기법을 사용하고 노드 순서를 논리적으로 배치합니다",
-    "새로운 Attribute를 만들 때 Store/Set 노드를 먼저 추가하고 이름을 변수로 관리합니다",
-    "복잡한 그래프에서는 Attribute 리스트를 노드 그룹 외부에 주석으로 기록합니다"
+    "어트리뷰트 이름을 정할 때 표준 명명 규칙을 사용하고 복사 및 붙여넣기를 통해 오타를 방지합니다",
+    "복잡한 노드 그룹에서는 Group Input이나 Description을 활용해 어트리뷰트 이름을 문서화합니다"
   ],
   "keywords": [
     "Blender Geometry Nodes 속성 찾을 수 없음",
@@ -49,5 +47,21 @@
       "author": "Digitalfix"
     }
   ],
-  "visuals_at": "2026-11-02T14:26:56+00:00"
+  "visuals_at": "2026-11-02T14:26:56+00:00",
+  "improved_at": "2026-12-16T20:15:12+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "이전 버전의 Blender 파일을 열었을 때 Attribute 이름이 누락된 경우 → Spreadsheet 에디터에서 새 Store Named Attribute 노드로 어트리뷰트를 다시 생성합니다",
+    "머티리얼에서 어트리뷰트를 읽지 못하는 경우 → Attribute 노드의 Name 필드에 Geometry Nodes에서 지정한 이름이 정확히 입력되었는지 확인합니다"
+  ],
+  "faq": [
+    {
+      "q": "Attribute 이름을 똑같이 썼는데도 계속 오류가 나요.",
+      "a": "대소문자와 공백을 확인해보세요. 대소문자가 다르거나 앞뒤에 보이지 않는 공백이 포함되면 Blender는 서로 다른 이름으로 인식합니다."
+    },
+    {
+      "q": "어트리뷰트가 생성되었는지 어떻게 확인하나요?",
+      "a": "Blender 창 상단의 Editor Type을 Spreadsheet로 바꾸고 Attribute 탭을 선택하면 현재 오브젝트에 존재하는 모든 어트리뷰트 목록과 데이터 타입을 볼 수 있습니다."
+    }
+  ]
 }

@@ -4,20 +4,21 @@
   "tool": "Houdini",
   "error": "Warning: Constraint target geometry has no points",
   "title": "Warning: Constraint target geometry has no points",
-  "summary": "Houdini에서 Constraint SOP 또는 관련 제약(Constraint) 노드를 사용할 때, 타겟으로 지정한 지오메트리에 포인트가 존재하지 않아 제약을 걸 수 없을 때 발생하는 경고 메시지입니다.",
+  "summary": "Houdini에서 제약 노드의 타겟 지오메트리에 포인트가 없어 제약을 걸 수 없을 때 발생하는 경고입니다. 타겟 입력에 연결된 노드의 데이터가 비었거나 포인트가 삭제되었을 때 발생하며, 상위 노드 연결을 확인하고 포인트를 생성하여 해결합니다.",
   "causes": [
-    "제약(Constraint) 노드의 두 번째 입력(Target geometry)에 연결된 노드에 점(Point)이 전혀 생성되지 않았거나 비어 있는 경우",
-    "네트워크 연결이 끊어져 있거나 잘못된 노드가 타겟 입력에 연결된 경우",
-    "이전 노드 단계에서 Delete SOP 등으로 모든 포인트가 삭제된 경우"
+    "제약 노드의 타겟 입력에 연결된 노드에 포인트가 전혀 생성되지 않았거나 비어 있는 경우 — 네트워크 뷰에서 타겟 입력 단자에 연결된 노드를 확인합니다.",
+    "네트워크 연결이 끊어져 있거나 잘못된 노드가 타겟 입력에 지정된 경우 — 노드 간 연결 선과 파라미터 경로를 살펴봅니다.",
+    "이전 노드 단계에서 Delete SOP 등으로 모든 포인트가 삭제된 경우 — 상위 노드의 Display이 플래그를 켜서 Viewport에서 포인트 존재 여부를 확인합니다."
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 문제가 발생하는 Constraint 노드를 더블클릭하여 안쪽을 확인하거나 파라미터 창을 엽니다.",
-    "Constraint 노드의 두 번째 입력단자(Target)에 Mouse를 올려 연결된 노드를 확인합니다.",
-    "타겟 입력에 연결된 노드의 디스플레이 플래그(Display Flag)를 켜서 뷰포트에 지오메트리와 포인트가 실제로 존재하는지 확인합니다.",
+    "네트워크 뷰(Network View)에서 경고가 발생하는 제약 노드를 선택합니다.",
+    "파라미터 창(Parameter Pane)을 열거나 노드 안쪽의 네트워크 구조를 확인합니다.",
+    "제약 노드의 두 번째 입력 단자(Target input)에 Mouse를 올려 연결된 노드를 파악합니다.",
+    "타겟 입력에 연결된 노드의 Display이 플래그(Display Flag)를 켜서 Viewport에 지오메트리와 포인트가 실제로 존재하는지 확인합니다.",
     "만약 타겟 지오메트리가 비어 있다면, 상위 노드에서 포인트가 생성되도록 수정하거나 올바른 오브젝트 노드를 다시 연결합니다."
   ],
   "check": [
-    "뷰포트에서 지오메트리 위에 포인트(Point Numbers)가 정상적으로 표시되는지 확인합니다.",
+    "Viewport에서 지오메트리 위에 포인트(Point Numbers)가 정상적으로 표시되는지 확인합니다.",
     "Houdini 하단 상태창이나 노드에 표시되던 Warning 경고 아이콘이 사라졌는지 확인합니다."
   ],
   "prevent": [
@@ -45,5 +46,21 @@
       "author": "Pixel Fondue"
     }
   ],
-  "visuals_at": "2026-11-08T11:13:17+00:00"
+  "visuals_at": "2026-11-08T11:13:17+00:00",
+  "improved_at": "2026-12-16T20:15:06+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Constraint node has no input geometry — 타겟 입력 자체가 비어 있는 경우, 올바른 Geometry Nodes를 연결합니다.",
+    "Constraint target primitive has no valid topology — 포인트는 있으나 폴리곤이나 프레미티브가 없는 경우, Add SOP 등으로 포인트를 정리합니다."
+  ],
+  "faq": [
+    {
+      "q": "타겟 지오메트리에 포인트를 어떻게 추가하나요?",
+      "a": "Add SOP 노드를 사용하거나 Scatter SOP 노드를 연결하여 대상 지오메트리에 포인트를 생성할 수 있습니다."
+    },
+    {
+      "q": "경고가 떠도 시뮬레이션이 정상 작동하나요?",
+      "a": "경고가 지속되면 제약이 올바르게 적용되지 않아 시뮬레이션이 튕기거나 예상치 못한 결과가 나올 수 있으므로 원인을 해결하는 것이 좋습니다."
+    }
+  ]
 }
