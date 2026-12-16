@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Curve modifier",
   "title": "Curve — 커브 따라 휘기",
-  "summary": "Blender의 Curve Modifier로 오브젝트를 곡선 경로를 따라 자연스럽게 구부리고 늘리는 방법을 살펴본다. 도로, 케이블, 곡선 텍스트를 제작할 때 유용하다.",
+  "summary": "Blender의 Curve Modifier로 메쉬 오브젝트를 커브 경로를 따라 구부리고 이동하는 방법을 살펴본다. 도로, 케이블, 파이프 형태를 제작할 때 쓴다.",
   "when": [
-    "도로나 케이블 같은 긴 구조물을 곡선 경로를 따라 배치할 때",
-    "텍스트를 원형이나 곡선에 맞춰 자연스럽게 휘게 만들 때",
-    "파이프나 넝쿨 형태의 오브젝트를 구부러진 형태로 만들 때"
+    "도로나 케이블 같은 긴 구조물을 커브 경로를 따라 배치할 때",
+    "파이프나 넝쿨 형태의 오브젝트를 구부러진 형태로 만들 때",
+    "오브젝트를 특정 곡선 경로를 따라 이동시키거나 변형할 때"
   ],
   "steps": [
-    "Shift+A 키를 눌러 곡선 경로로 사용할 Curve 오브젝트를 생성한다.",
-    "휘게 만들 Mesh 오브젝트를 선택하고 Properties 패널에서 Modifier 탭을 연다.",
-    "Add Modifier 메뉴에서 Deform 분류에 있는 Curve를 선택한다.",
-    "Modifier 설정창의 Curve Object 항목에서 방금 만든 Curve를 지정한다.",
-    "메쉬의 변형 축(Deform Axis)을 확인하고 오브젝트가 곡선을 따라 바르게 정렬되도록 축 방향을 맞춘다."
+    "Shift+A 키를 눌러 경로로 사용할 Curve 오브젝트를 생성한다.",
+    "변형할 Mesh 오브젝트를 선택하고 Modifier 속성 탭을 연다.",
+    "Add Modifier 메뉴의 Deform 분류에서 Curve Modifier를 선택한다.",
+    "Curve Object 항목에서 생성한 Curve를 지정한다.",
+    "Deform Axis 설정을 조절해 메쉬가 변형될 축 방향을 맞춘다."
   ],
   "params": [
     {
@@ -34,30 +34,30 @@
       "steps": [
         "Cylinder 메쉬와 Bezier Curve를 생성한다.",
         "Cylinder에 Curve Modifier를 추가하고 Curve Object로 지정한다.",
-        "Curve 모양을 편집하여 파이프의 꺾임 형태를 만든다."
-      ]
-    },
-    {
-      "title": "원형 경로를 따라 배치된 텍스트",
-      "steps": [
-        "Text 오브젝트와 Circle 형태의 Curve를 준비한다.",
-        "Text에 Curve Modifier를 적용하고 Circle을 지정한다.",
-        "텍스트가 원형 경로를 따라 배치되는 것을 확인한다."
+        "Curve 형태를 수정해 파이프 모양을 바꾼다."
       ]
     },
     {
       "title": "케이블 선 배치",
       "steps": [
-        "가늘고 긴 Cylinder 메쉬와 Path 형태의 Curve를 생성한다.",
+        "긴 Cylinder 메쉬와 Path 형태의 Curve를 준비한다.",
         "Cylinder에 Curve Modifier를 적용해 Path를 지정한다.",
         "Deform Axis를 조절하여 케이블이 경로를 따라 뻗어나가게 맞춘다."
+      ]
+    },
+    {
+      "title": "경로를 따라 이동하는 오브젝트",
+      "steps": [
+        "메쉬 오브젝트와 Path Curve를 생성한다.",
+        "메쉬에 Curve Modifier를 추가하고 Curve Object를 지정한다.",
+        "메쉬를 지정된 축 방향으로 이동해 경로를 따라 움직이게 만든다."
       ]
     }
   ],
   "mistakes": [
-    "메쉬가 엉뚱한 위치로 튀는 현상 → 오브젝트와 Curve의 Origin 위치를 맞춘다.",
-    "곡선 구간이 꺾이는 현상 → Mesh 오브젝트의 세그먼트를 늘린다.",
-    "오브젝트가 이상하게 늘어나는 현상 → Object 모드에서 Ctrl+A 키를 눌러 Scale 값을 1.0으로 적용한다."
+    "메쉬가 엉뚱한 위치로 튀는 현상 → 오브젝트와 Curve의 Origin 위치를 월드 원점 또는 같은 위치로 맞춘다.",
+    "오브젝트가 이상하게 늘어나는 현상 → Object 모드에서 Ctrl+A 키를 눌러 Scale 값을 1.0으로 적용한다.",
+    "곡선 구간이 꺾이는 현상 → Mesh 오브젝트의 세그먼트와 엣지 개수를 늘린다."
   ],
   "related": [
     "Array",
@@ -85,7 +85,10 @@
     "Bezier Curve"
   ],
   "at": "2026-10-30T02:15:41.564783+00:00",
-  "improved_at": "2026-12-06T01:53:17.651133+00:00",
-  "improve_note": "단계와 설명을 자연스러운 한국어로 다듬고 불필요한 번역투 표현을 수정함",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Curve%20modifier"
+  "improved_at": "2026-12-16T17:16:33.914306+00:00",
+  "improve_note": "Properties 패널 표기를 Modifier 속성 탭으로 다듬고, 공식 문서 내용에 맞춰 원점 정렬 및 축 설정을 정돈함",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Curve%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-16T17:16:33.914306+00:00",
+  "checked_by": "ai-doc"
 }
