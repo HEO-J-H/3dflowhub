@@ -1,58 +1,97 @@
 {
-  "title_ko": "Scene2Flow 논문 — 3D Gaussian Splatting 기반 자율주행 평가",
+  "title_ko": "Scene2Flow: 자율주행의 주변 교통 영향 평가 Framework",
   "title": "Scene2Flow: Evaluating End-to-End Autonomous Driving Beyond the Ego Vehicle",
   "url": "https://arxiv.org/abs/2612.24753v1",
   "domain": "AI 3D",
   "category": "로보틱스·월드모델",
   "topic": "연구·논문",
   "tags": [
-    "Gaussian Splatting",
-    "자율주행",
-    "Simulator",
-    "연구"
+    "Scene2Flow",
+    "3D Gaussian Splatting",
+    "Autonomous Driving",
+    "Closed-Loop Evaluation",
+    "Traffic Impact Analysis"
   ],
-  "summary": "3D Gaussian Splatting Simulator를 활용해 주변 교통 흐름과 자율주행 시스템의 상호작용을 평가하는 Scene2Flow Framework를 제안합니다.",
-  "insight": "기존의 자율주행 평가는 자차의 과업 완료 여부와 안전성에만 집중했습니다. 하지만 Scene2Flow는 3D Gaussian Splatting 환경에서 엔드투엔드 시스템이 주변 차량의 속도 변동이나 교통 흐름에 미치는 영향을 함께 측정합니다. 이를 통해 차량 간 동역학적 반응과 충돌 이후의 교통 부담까지 통합적으로 분석할 수 있습니다.",
-  "try_it": [
-    "arXiv:2612.24753 논문 원문을 통해 Scene2Flow 프레임워크의 상세한 위상 인식 분석 프로토콜 구조를 확인합니다.",
-    "3D Gaussian Splatting 환경에서 반응형 배경 교통과 엔드투엔드 자율주행 시스템을 연동하는 방식을 검토합니다."
-  ],
+  "summary": "Scene2Flow는 3D Gaussian Splatting Simulator를 기반으로 자율주행 시스템이 주변 교통 흐름과 주변 차량에 미치는 영향을 다중 스케일로 평가하는 프레임워크입니다.",
+  "insight": "['본 논문의 3D Gaussian Splatting(3DGS) 기반 시뮬레이션 및 교통 분석 Framework는 향후 디지털 튜윈 및 대규모 도시 시각화 작업에서 주변 환경과의 상호작용을 검증하는 데 유용한 참고 자료가 될 수 있습니다. (가능성)', '자율주행 시각화뿐만 아니라 복잡한 다중 에이전트 애니메이션이나 교통 시뮬레이션 데이터를 분석하는 파이프라인 구축 시 응용될 수 있습니다. (가능성)']",
+  "try_it": [],
   "sections": [
     {
-      "heading": "Scene2Flow Framework 개요",
-      "body": "기존 자율주행 벤치마크는 자차 중심의 과업 완료와 안전성에 집중해 주변 교통에 미치는 영향을 간과했습니다. Scene2Flow는 시각적 정책 실행과 다중 스케일 교통 영향 분석을 연결하는 트래픽 인식 폐루프 평가 프레임워크입니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존 자율주행 평가는 자차(ego vehicle) 중심의 작업 완료도, 안전성, 편안함에만 집중하여 주변 교통 효율성, 운동학적 변동, 방해 요소 진화 등 주변 교통에 미치는 영향이 충분히 다뤄지지 않았습니다. 본 논문은 시각적 정책 실행과 다중 스케일 교통 영향 분석을 연결하는 교통 인지형 폐쇄 루프(closed-loop) 평가 프레임워크인 Scene2Flow를 제시합니다."
     },
     {
-      "heading": "3D Gaussian Splatting 기반 Simulator",
-      "body": "이 프레임워크는 고충실도 3D Gaussian Splatting Simulator를 기반으로 구축되었습니다. 작동 검증된 반응형 배경 교통과 이종 자율주행 시스템의 통합 실행, 위상 인식 분석 프로토콜을 결합합니다. 이를 통해 실제 주행 환경에 가까운 시각적 재현과 반응을 이끌어냅니다."
+      "heading": "핵심 아이디어",
+      "body": "고충실도 3D Gaussian Splatting(3DGS) Simulator를 기반으로 작동하며, 운영상 검증된 반응형 배경 교통, 이종 엔드투엔드(end-to-end) 시스템의 통합 실행, 그리고 일치된 위상 인식(phase-aware) 분석 프로토콜을 결합합니다. 이를 통해 배경 차량 식별자와 관측 Windows를 정렬하여 국소 추종 응답, 군집 동역학, 노출 정규화된 속도 진동 등을 정량화합니다."
     },
     {
-      "heading": "분석 프로토콜과 검증",
-      "body": "배경 차량의 정체성과 관측 윈도우를 일치시켜 국지적 추종 반응과 군집 동역학을 측정합니다. 노출 정규화된 속도 진동과 충돌 후 교통 부담까지 수치화할 수 있습니다. 5개 도로 클래스, 3단계 교통 압력, 2개 종방향 반응 모델에 걸친 10개 장면에서 5개의 엔드투엔드 시스템을 시험했습니다."
+      "heading": "방법 (단계)",
+      "body": "먼저 저장된 초기 교통 상태에서 각 엔드투엔드 정책과 규칙 기준(rule reference)이 별도의 동기식 롤아웃을 수행합니다. 정책 어댑터는 모델별 센서 및 이력 입력을 제공하고, 공유 변환기(traj2control)는 계획된 궤적을 공통 가속도 및 조향각 명령으로 매핑합니다. 배경 액터는 IDM 또는 Krauss 모델을 통해 반응하며, 모든 궤적과 제어, 이벤트는 일치된 분석을 위해 기록됩니다."
     },
     {
-      "heading": "실험 결과와 정책 비교",
-      "body": "테스트된 정책은 규칙 기반 레퍼런스에 비해 더 높은 배경 가속도 및 저크 변동을 보였습니다. 자차 변경과 후속 차량의 반응률이 높게 나타났으며, 충돌 후 분석에서는 주변 차량이 겪는 저속 주행 및 정차 시간이 추가로 누적되었습니다. 엔드투엔드 자율주행이 주변 교통 흐름에 유발하는 부작용을 체계적으로 진단합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "5개 도로 클래스, 3가지 교통 압력 수준, 2가지 종방향 응답 모델을 아우르는 10개 장면에 걸쳐 5개의 엔드투엔드 시스템을 1,800회의 제어된 롤아웃으로 평가했습니다. 테스트된 정책들은 일치된 규칙 기반 참조에 비해 더 높은 자차 변경/추종자 응답률, 더 큰 배경 가속도 및 저크(jerk) 변동, 더 높은 노출 정규화 속도 진동 후보율을 보였습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "시뮬레이션 환경에 기반하므로 실제 도로 상의 무한하고 복잡한 모든 돌발 변수를 완벽히 재현하기에는 한계가 있으며, 평가된 배포 구성의 특성에 따라 결과가 달라질 수 있습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문 내에 GitHub 이슈 리포트 링크(https://github.com/arXiv/html_feedback 등)가 언급되어 있으며, 평가에 사용된 HUGSIM 및 관련 오픈소스 3DGS Simulator 파이프라인을 기반으로 합니다."
     }
   ],
   "faq": [
     {
-      "q": "Scene2Flow는 어떤 환경에서 실행되나요?",
-      "a": "고충실도 3D Gaussian Splatting Simulator를 기반으로 작동합니다."
+      "q": "Scene2Flow는 어떤 Simulator를 기반으로 구축되었나요?",
+      "a": "고충실도 3D Gaussian Splatting(3DGS) Simulator(HUGSIM 등)를 기반으로 구축되었습니다."
     },
     {
-      "q": "이 연구가 기존 벤치마크와 다른 점은 무엇인가요?",
-      "a": "자차 중심의 측정에서 벗어나 주변 교통 효율, 운동학적 변동, 충돌 후 교통 부담 등 주변 차량에 미치는 영향을 함께 평가합니다."
+      "q": "본 연구에서는 총 몇 개의 엔드투엔드 시스템을 평가했나요?",
+      "a": "총 5개의 엔드투엔드 시스템을 평가했습니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2612.24753v1/research_comparison.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.24753v1/research_comparison.png",
+        "caption": "Figure 1: Comparison of existing evaluation paradigms and Scene2Flow. Fixed-log benchmarks lack action-conditioned feedback, closed-loop benchmarks primarily evaluate ego outcomes, and traffic-flow analyses omit the visual perception–planning loop. Scene2Flow connects photorealistic closed-loop exec",
+        "caption_ko": "그림 1: 기존 평가 패러다임과 Scene2Flow의 비교. 고정 로그 벤치마크, 폐쇄 루프 벤치마크, 교통류 분석의 특징과 Scene2Flow의 통합 지점을 보여줍니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.24753v1/method_overview.png",
+        "caption": "Figure 2: Scene2Flow overview. Traffic configuration supplies scene, routes, pressure, and reactive actors. Visual closed-loop execution generates trajectory/control/event records. Matched observations support following, fleet, oscillation, and post-collision analyses.",
+        "caption_ko": "그림 2: Scene2Flow 개요. 교통 구성, 시각적 폐쇄 루프 실행 및 일치된 다중 스케일 분석 파이프라인을 나타냅니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.24753v1/live_example.png",
+        "caption": "Figure 3: Synchronized camera views and BEV. (a) Front and (b) rear cameras share the same frame as (c) BEV: scene 0064, WA-JEPA, IDM, high pressure, t = 2 t=2 s.",
+        "caption_ko": "그림 3: 동기화된 카메라 뷰 및 BEV(Bird's Eye View). (a) 전면, (b) 후면 카메라와 (c) BEV 프레임을 보여줍니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.24753v1/fleet_windows.png",
+        "caption": "Figure 7: Time-phase check of the fleet response. Paired background jerk-RMS differences over common observation windows. Dots denote matched runs, half violins density, boxes median/interquartile range, and diamonds means. Seed intervals appear in Table 4 .",
+        "caption_ko": "그림 4(원문 그림 7): 군집 응답의 시간-위상 확인. 공통 관측 윈도우에서의 페어링된 배경 저크 RMS 차이 분포를 나타냅니다."
+      }
+    ]
   },
   "collected_at": "2026-12-16T17:23:19.440597+00:00",
   "notion_id": "",
   "id": "2026-12-16-a6e381bb969b898a",
   "img_tried": true,
   "enriched": "2026-12-16",
-  "img_ok": "2026-12-16T17:34:04+00:00"
+  "img_ok": "2026-12-16T17:34:04+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-16T18:12:59+00:00"
 }
