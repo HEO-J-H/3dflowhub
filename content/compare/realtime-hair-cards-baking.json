@@ -1,0 +1,75 @@
+{
+  "id": "realtime-hair-cards-baking",
+  "title": "실시간 게임용 헤어 카드 베이킹 및 최적화",
+  "task": "Baking and optimizing real-time hair cards for game characters from groom splines",
+  "summary": "게임 캐릭터 제작에서 고밀도 헤어 스트랜드를 실시간 최적화된 헤어 카드로 베이킹하는 작업입니다. 각 3D DCC와 엔진은 네이티브 모디파이어, 노드 아키텍처, 또는 전용 플러그인의 지원 방식에 따라 파이프라인과 최적화 능력이 다릅니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Curve / Modifier Properties (Geometry Nodes 및 Hair Curves)",
+      "how": "Hair Curves로 가이드를 그루밍하고 Geometry Nodes를 활용해 헤어 카드로 변환하거나 Cycles 엔진으로 노멀 및 알파 맵을 베이킹합니다.",
+      "strength": "무료 환경에서 지오메트리 노드를 활용한 프로시저럴 파이프라인 구축이 가능합니다.",
+      "limit": "대규모 프로덕션 환경의 복잡한 헤어 물리 시뮬레이션 및 상용 플러그인 연동은 전문 툴에 비해 제한적입니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Modifier List → Ornatrix 또는 XGen / Render Setup (Arnold 또는 V-Ray)",
+      "how": "Ornatrix나 XGen을 통해 헤어를 생성하고 투명도, 노멀, 알파 맵을 포함한 텍스처 아틀라스로 베이킹합니다.",
+      "strength": "게임 업계 표준인 Ornatrix와 XGen을 통해 고품질 가이드 그루밍과 베이킹을 안정적으로 수행합니다.",
+      "limit": "상용 플러그인 라이선스 비용이 발생하며, 맥스 기본 모디파이어만으로는 복잡한 실시간 헤어 카드 워크플로가 부족합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "XGen Interactive Grooming / Render Setup (Arnold)",
+      "how": "XGen 인터랙티브 그루밍으로 헤어 스트랜드를 만들고 아놀드 렌더러를 통해 헤어 카드 텍스처를 베이킹합니다.",
+      "strength": "대형 VFX 및 게임 스튜디오의 표준 파이프라인과 완벽하게 호환되며 강력한 그루밍 툴셋을 제공합니다.",
+      "limit": "초기 학습 곡선이 매우 가파르며 노드 네트워크와 셰이더 설정이 복잡합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Hair Generate / Vellum Hair / Bake Texture 노드",
+      "how": "Vellum으로 헤어 시뮬레이션을 거친 뒤 프로시저럴 노드 네트워크를 통해 헤어 카드를 생성하고 텍스처를 추출합니다.",
+      "strength": "완벽한 절차적(Procedural) 제어와 대규모 헤어 군집 및 베이킹 자동화에 압도적인 성능을 보입니다.",
+      "limit": "단순한 캐릭터 헤어 제작에는 과도하게 복잡하며 툴 숙련도 요구치가 높습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Groom Component / Content Browser → Create Physics Asset / Groom Binding",
+      "how": "타 툴에서 가져온 Groom 자산을 임포트하고 바인딩하여 실시간 헤어렌더링과 시뮬레이션을 구동합니다.",
+      "strength": "Strands 기반 실시간 렌더링(Strands Hair) 및 나이트/루멘 환경과의 우수한 통합성을 제공합니다.",
+      "limit": "복잡한 헤어 카드 텍스처 베이킹 자체를 수행하는 툴이 아니라 렌더링 및 엔진 최적화용입니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "외주 및 인디 프로젝트에서 추가 비용 없이 프로시저럴 헤어 카드를 만들 때",
+      "tool": "Blender",
+      "why": "추가 비용 없이 지오메트리 노드와 헤어 커브만으로 빠른 프로토타이핑과 베이킹을 마칠 수 있습니다."
+    },
+    {
+      "case": "AAA 게임 스튜디오 파이프라인에서 검증된 표준 가이드 그루밍이 필요할 때",
+      "tool": "3ds Max",
+      "why": "Ornatrix 플러그인을 활용한 업계 표준 헤어 카드 베이킹 파이프라인이 가장 잘 갖추어져 있습니다."
+    },
+    {
+      "case": "대규모 헤어 시뮬레이션과 절차적 카드 배치를 자동화하고 싶을 때",
+      "tool": "Houdini",
+      "why": "노드 기반으로 수만 개의 헤어 스트랜드와 카드를 규칙에 따라 한 번에 베이킹하고 정렬할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 Alembic(.abc) 포맷으로 익스포트할 때 스케일 단위(Scale Unit)와 축 방향(Axis)을 게임 엔진 기준에 맞게 통일합니다.",
+    "헤어 카드 텍스처 아틀라스 익스포트 시 알파 채널과 노멀 맵의 탄젠트 공간(Tangent Space) 설정이 왜곡되지 않도록 확인합니다.",
+    "오브젝트의 Transform 값(Scale, Rotation)을 반드시 Apply(Freeze)한 후 내보내야 베이킹 시 비례 오류를 막을 수 있습니다."
+  ],
+  "apply": [
+    "헤어 카드 밀도를 캐릭터의 시선이 집중되는 얼굴 주변은 조밀하게, 후면은 성글게 배치하여 폴리곤 예산을 최적화합니다.",
+    "알파 맵과 함께 플로우 맵(Flow Map)을 베이킹하여 실시간 엔진에서 이물감 없는 헤어 이방성 반사(Anisotropic Specular)를 구현합니다.",
+    "로우폴리 머리 캡(Hair Cap) 메시에 노멀 맵을 구운 헤어 카드를 부착하여 실시간 게임 프레임을 방어합니다."
+  ],
+  "pitfalls": [
+    "{' mistake': '헤어 카드 베이킹 후 뷰포트에서 투명한 면이 깨지거나 투명도가 반대로 나올 때', 'fix': '머티리얼 블렌드 모드를 Masked(Translucent)로 변경하고 알파 클립(Alpha Clip) 임계값을 조절합니다.'}",
+    "{'mistake': '익스포트한 헤어 스트랜드나 카드가 게임 엔진에서 엄청나게 크거나 작게 나타날 때', 'fix': '각 DCC 툴의 시스템 유닛(System Units)을 미터나 센티미터로 정확히 맞춘 뒤 재추출합니다.'}"
+  ],
+  "at": "2026-12-16T23:24:29+00:00"
+}

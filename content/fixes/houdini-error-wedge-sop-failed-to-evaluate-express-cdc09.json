@@ -4,26 +4,27 @@
   "tool": "Houdini",
   "error": "Error: Wedge sop: Failed to evaluate expression for variable",
   "title": "Error: Wedge sop: Failed to evaluate expression for variable 오류 해결",
-  "summary": "Houdini에서 Wedge SOP 노드가 파라미터나 변수를 평가하는 도중 유효하지 않은 식이나 누락된 레퍼런스를 만나 계산에 실패했을 때 발생하는 오류입니다. 잘못된 변수 이름이나 문법 오류가 주된 원인입니다.",
+  "summary": "Houdini Wedge SOP에서 파라미터나 변수를 평가하다가 잘못된 식이나 누락된 레퍼런스로 계산에 실패하는 오류입니다. Hscript나 VEX 문법 오류와 존재하지 않는 변수 참조가 주된 원인입니다.",
   "causes": [
-    "Wedge SOP의 Wedge Parms에 입력한 Hscript 또는 VEX 표현식에 오타나 문법 오류가 있음",
-    "표현식에서 참조하는 변수($CH 등)나 어트리뷰트가 해당 노드의 컨텍스트에 존재하지 않음",
-    "외부 파일 경로를 동적으로 생성할 때 잘못된 경로 변수나 문법을 사용함"
+    "Wedge Parms에 입력한 표현식 오타 — Wedge SOP 노드 파라미터 창에서 Hscript 또는 VEX 문법을 확인합니다.",
+    "존재하지 않는 변수 참조 — 파라미터나 식에서 부르는 변수나 어트리뷰트가 상위 노드 컨텍스트에 있는지 확인합니다.",
+    "동적 경로 변수 오류 — 외부 파일 경로를 만들 때 쓰는 경로 문자열이나 변수 형식이 올바른지 검토합니다."
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 문제가 발생한 Wedge SOP 노드를 더블 클릭하여 파라미터 인터페이스를 엽니다.",
-    "Wedge Parms 탭에서 각 Wedge 항목에 입력된 표현식과 변수 이름을 검토합니다.",
-    "Textport 또는 Hscript/VEX 표현식 내부에 누락된 달러사인($)이나 괄호가 있는지 확인합니다.",
-    "Alt + E를 눌러 식 편집기(Expression Editor)를 열고 문법 오류를 수정합니다.",
-    "수정 완료 후 Wedge SOP 노드를 우클릭하고 Cook Selected를 눌러 재시작합니다."
+    "네트워크 뷰(Network View)에서 문제가 발생한 Wedge SOP 노드를 선택하여 파라미터 창(Parameters Pane)을 엽니다.",
+    "Wedge Parms 탭에서 각 항목에 입력된 표현식과 변수 이름을 확인합니다.",
+    "수정이 필요한 파라미터 위에서 Alt + E를 눌러 식 편집기(Expression Editor)를 엽니다.",
+    "식 편집기에서 누락된 괄호나 달러사인($) 등 문법 오류를 수정합니다.",
+    "파라미터 창 아래의 Accept 버튼을 눌러 저장합니다.",
+    "Wedge SOP 노드를 우클릭하고 Cook Selected를 실행해 계산을 다시 수행합니다."
   ],
   "check": [
-    "노드 하단의 상태 표시줄에 빨간색 오류 메시지가 사라지고 초록색 성공 상태로 바뀝니다.",
-    "Geometry Spreadsheet에서 Wedge 결과에 따라 어트리뷰트가 정상적으로 생성되었는지 확인합니다."
+    "노드 하단에 빨간색 경고 표시와 오류 문구가 사라지는지 확인합니다.",
+    "지오메트리 스프레드시트(Geometry Spreadsheet)를 열어 웨지(Wedge) 결과에 따른 어트리뷰트가 정상 생성되었는지 확인합니다."
   ],
   "prevent": [
-    "복잡한 표현식을 작성할 때는 Textport나 파라미터 팝업 창에서 먼저 단일 값으로 테스트합니다.",
-    "노드 경로와 어트리뷰트 이름을 직접 입력하는 대신 드래그 앤 드롭을 활용해 오타를 방지합니다."
+    "복잡한 식을 쓸 때는 파라미터 팝업 창이나 Textport에서 단일 값으로 먼저 테스트합니다.",
+    "노드 경로와 어트리뷰트 이름을 직접 타이핑하는 대신 드래그 앤 드롭을 활용해 오타를 방지합니다."
   ],
   "keywords": [
     "Houdini 웨지 오류",
@@ -42,5 +43,21 @@
       "author": "Eusebi Jucglà"
     }
   ],
-  "visuals_at": "2026-11-10T08:21:00+00:00"
+  "visuals_at": "2026-11-10T08:21:00+00:00",
+  "improved_at": "2026-12-16T23:23:49+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Wedge SOP에서 범위를 넘어서는 값으로 반복할 때 → Wedge Type과 Count 설정을 점검합니다.",
+    "멀티뜨레드 환경에서 외부 파일을 동시에 쓸 때 발생하는 충돌 → 파일 경로에 고유한 wedge index 변수가 포함되었는지 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Wedge SOP에서 변수($CH 등)를 쓸 때 자꾸 평가 오류가 나요.",
+      "a": "참조하려는 채널이나 파라미터 경로가 올바른지, 대상 노드가 실제로 존재하는지 확인하세요. 상대 경로 대신 절대 경로를 입력해 테스트할 수 있습니다."
+    },
+    {
+      "q": "식 편집기(Expression Editor)는 어떻게 열나요?",
+      "a": "파라미터 입력 칸 위에 Mouse를 올리고 Alt + E를 누르거나, 파라미터 명을 우클릭하여 Expression Editor를 선택하면 넓은 창에서 코드를 고칠 수 있습니다."
+    }
+  ]
 }

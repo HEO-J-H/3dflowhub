@@ -4,25 +4,26 @@
   "tool": "Houdini",
   "error": "Error: Vop network: Shader compilation failed because surface output is missing",
   "title": "Error: Vop network: Shader compilation failed because surface output is missing ",
-  "summary": "Houdini에서 렌더 Shader를 컴파일할 때 필수적인 Surface 출력 노드가 누락되어 발생하는 오류입니다. Material Builder나 VOP 네트워크 안에 아웃풋 노드가 없거나 연결이 끊어졌을 때 나타납니다.",
+  "summary": "Houdini 렌더 Shader Compile 시 Surface 출력 노드가 누락되거나 연결이 끊어져 발생하는 오류입니다. Material Builder 내부를 열어 Output 노드를 확인하고 연결합니다.",
   "causes": [
-    "VOP 네트워크(예: Material Builder) 내부에 Surface 출력 노드(Output)가 존재하지 않는 경우",
-    "Surface 출력 노드의 'surface' 입력 포트에 Shader 결과물 노드가 연결되지 않은 경우",
-    "네트워크를 복사하거나 병합하는 과정 실수로 출력 연결이 유실된 경우"
+    "VOP 네트워크 내부에 Surface 출력 노드(Output)가 존재하지 않는 경우 — 네트워크 뷰에서 Output 노드의 유무를 확인합니다.",
+    "Surface 출력 노드의 surface 입력 포트에 Shader 결과물이 연결되지 않은 경우 — 노드 간 선 연결 상태를 살펴봅니다.",
+    "네트워크를 복사하거나 병합하는 과정에서 출력 연결이 유실된 경우 — 상위 레벨로 나와 오류 메시지 변화를 확인합니다."
   ],
   "steps": [
-    "문제가 발생한 VOP 네트워크(예: Material Builder) 내부로 더블 클릭하여 들어갑니다.",
-    "네트워크 뷰(Network View)에서 Tab 키를 누르고 'Output' 노드를 검색하여 생성합니다.",
-    "기존에 작성된 Shader Graph(예: Principled Shader 등)의 출력 포트를 새로 만든 Output 노드의 'surface' 입력 포트에 연결합니다.",
-    "네트워크 상위 레벨로 나와서 Shader Compile 오류가 사라졌는지 확인합니다."
+    "문제가 발생한 VOP 네트워크(예: Material Builder)를 더블 클릭하여 내부로 들어갑니다.",
+    "네트워크 뷰(Network View) 빈 곳에 Mouse를 올리고 Tab 키를 누릅니다.",
+    "검색창에 Output을 입력하고 Output 노드를 생성합니다.",
+    "작성 중인 Shader 노드의 출력 포트를 새로 만든 Output 노드의 surface 입력 포트에 드래그하여 연결합니다.",
+    "상위 레벨로 나와 Shader Compile 오류가 사라졌는지 확인합니다."
   ],
   "check": [
     "네트워크 뷰에 더 이상 빨간색 오류 경고 아이콘이 표시되지 않는지 확인합니다.",
-    "Karma 또는 Mantra 렌더러로 오브젝트를 렌더링했을 때 Shader가 정상적으로 적용되는지 확인합니다."
+    "Karma 또는 Mantra 렌더러로 오브젝트를 렌더링하여 Shader가 정상 적용되는지 확인합니다."
   ],
   "prevent": [
-    "새로운 VOP Shader 네트워크를 만들 때 항상 기본으로 생성되는 Output 노드를 삭제하지 않고 유지합니다.",
-    "커스텀 Material Builder를 구성할 때는 최종 출력 노드와 연결 상태를 먼저 확인한 후 파라미터를 조절합니다."
+    "새로운 VOP Shader 네트워크를 만들 때 기본으로 생성되는 Output 노드를 삭제하지 않고 유지합니다.",
+    "커스텀 Material Builder를 구성할 때는 최종 출력 노드와의 연결 상태를 먼저 확인합니다."
   ],
   "keywords": [
     "Houdini Shader Compile 오류",
@@ -46,5 +47,21 @@
       "author": "Rexus HD"
     }
   ],
-  "visuals_at": "2026-12-04T04:34:24+00:00"
+  "visuals_at": "2026-12-04T04:34:24+00:00",
+  "improved_at": "2026-12-16T23:23:43+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Displacement 출력 누락으로 인한 Compile 실패 — Output 노드의 displacement 입력 포트에 변위 Shader를 연결합니다.",
+    "Volume 출력 누락으로 인한 Compile 실패 — VDB 볼륨 Shader 사용 시 Output 노드의 volume 입력 포트를 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Output 노드를 지웠는데 어떻게 다시 만드나요?",
+      "a": "네트워크 뷰에서 Tab 키를 누르고 'Output'을 검색하여 생성한 뒤 surface 포트에 연결하면 됩니다."
+    },
+    {
+      "q": "연결을 다 했는데도 빨간 줄이 안 없어져요.",
+      "a": "상위 네트워크 레벨로 빠져나왔다가 다시 들어가서 갱신되거나 재컴파일되는지 확인하세요."
+    }
+  ]
 }
