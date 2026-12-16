@@ -1,0 +1,37 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-bone-creation-requ-5086e",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Bone creation requires active viewport selection",
+  "title": "MAXScript: Runtime error: Bone creation requires active viewport selection - 본 생",
+  "summary": "MAXScript를 사용하여 뼈대(Bone)를 생성하는 도중 활성화된 Viewport(Active Viewport)가 지정되지 않았거나 선택되지 않아 발생하는 Runtime 오류입니다. Script 실행 전 대상 Viewport를 명확히 지정하면 해결됩니다.",
+  "causes": [
+    "Script 실행 시점에 작업 중인 Viewport가 활성화 상태가 아님",
+    "백그라운드 모드나 UI가 렌더링되지 않는 상태에서 본 생성 코드가 실행됨",
+    "다중 Viewport 환경에서 포커스가 다른 패널에 가 있음"
+  ],
+  "steps": [
+    "오류가 발생한 Viewport 창을 Mouse로 클릭하여 활성화 상태로 만듭니다.",
+    "MAXScript 코드 내에 뼈대를 생성하기 전 Viewport 선택 명령이나 Viewport 활성화 구문이 포함되어 있는지 확인합니다.",
+    "Script 실행 코드에 viewsize 또는 viewport 관련 갱신 명령이 누락된 경우 해당 구문을 추가합니다.",
+    "맥스(3ds Max)를 재시작한 후 Script를 다시 실행하여 Viewport 포커스를 유지합니다."
+  ],
+  "check": [
+    "Viewport가 활성화된 상태에서 Script를 실행했을 때 에러 메시지 없이 Bone이 정상적으로 생성되는지 확인합니다.",
+    "씬(Scene) 내에 지정한 위치와 계층 구조로 Bone 오브젝트가 나타나는지 확인합니다."
+  ],
+  "prevent": [
+    "자동화 Script를 작성할 때 Viewport 활성화 상태에 의존하는 명령 대신 노드 생성 메서드를 직접 사용합니다.",
+    "Script 실행 전 Viewport 포커스를 강제로 지정하는 예외 처리 코드를 포함합니다."
+  ],
+  "keywords": [
+    "MAXScript Bone creation error",
+    "Bone creation requires active viewport selection",
+    "3ds Max 본 생성 오류",
+    "MAXScript Viewport 오류",
+    "맥스 뼈대 생성 Runtime 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-16T01:12:13+00:00"
+}

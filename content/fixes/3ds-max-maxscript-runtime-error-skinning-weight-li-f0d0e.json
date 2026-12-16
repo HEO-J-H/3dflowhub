@@ -1,0 +1,38 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-skinning-weight-li-f0d0e",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Skinning weight limit exceeded for vertex",
+  "title": "MAXScript: Runtime error: Skinning weight limit exceeded for vertex - 스킨 웨이트 한계 ",
+  "summary": "3ds Max에서 스킨 웨이트를 Script로 제어하거나 조절할 때, 단일 Vertex에 허용된 최대 본 개수 제한을 초과하여 발생하는 오류입니다. 주로 복잡한 리깅 구조나 자동 웨이트 할당 후 발생합니다.",
+  "causes": [
+    "단일 Vertex에 영향을 주는 본(Bone) 개수가 3ds Max의 기본 제한값(보통 4개 또는 설정값)을 초과했습니다.",
+    "MAXScript를 통해 웨이트를 일괄 할당하거나 정규화하는 과정에서 허용 범위를 넘는 데이터가 입력되었습니다.",
+    "불필요하게 많은 본이 하나의 Vertex에 미세한 웨이트 값으로 중복 등록되었습니다."
+  ],
+  "steps": [
+    "Command Panel에서 Modify 탭으로 이동한 뒤 Skin Modifier를 선택합니다.",
+    "Modifier 패널의 Advanced Parameters 롤아웃을 엽니다.",
+    "Bone Limit 값을 기존보다 높은 수치(예: 8 또는 그 이상)로 늘립니다.",
+    "또는 Weight Table을 열어 불필요한 본의 웨이트 값을 0으로 정리합니다.",
+    "MAXScript로 제어하는 경우 Script 내에서 본 할당 개수가 제한을 넘지 않도록 코드를 수정합니다."
+  ],
+  "check": [
+    "Viewport에서 해당 Vertex를 포함한 모델을 움직였을 때 오류 메시지 없이 정상적으로 변형되는지 확인합니다.",
+    "Skin Table이나 Weight Tool에서 버텍스당 할당된 본 개수가 설정한 제한 이내인지 확인합니다."
+  ],
+  "prevent": [
+    "자동 스킨(Auto Skin) 작업 전 불필요한 본을 미리 숨기거나 제외합니다.",
+    "MAXScript로 웨이트를 부여할 때 버텍스당 최대 본 개수를 제한하는 예외 처리를 추가합니다."
+  ],
+  "keywords": [
+    "Skinning weight limit exceeded",
+    "3ds Max Skin 오류",
+    "MAXScript 웨이트 제한",
+    "Skin modifier Vertex 오류",
+    "Bone limit 초과"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-16T01:12:19+00:00"
+}
