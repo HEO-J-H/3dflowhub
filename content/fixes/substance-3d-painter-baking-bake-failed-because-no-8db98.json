@@ -1,0 +1,38 @@
+{
+  "id": "substance-3d-painter-baking-bake-failed-because-no-8db98",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Painter: [Baking] Bake failed because Normal map projection cage is missing",
+  "title": "Painter: [Baking] Bake failed because Normal map projection cage is missing - 노멀",
+  "summary": "Substance 3D Painter에서 Baking을 진행할 때 Normal Map 채널의 세팅이 외부 케이지(Cage)를 사용하도록 지정되어 있으나, 지정된 케이지 파일이나 메시 데이터가 누락되어 발생하는 오류입니다.",
+  "causes": [
+    "Texture Baker 세팅에서 Cage 옵션을 켜두었으나 케이지용 3D 오브젝트가 연결되지 않았습니다.",
+    "FBX 또는 OBJ 파일로 메스를 재임포트하는 과정에서 케이지 메시 데이터가 유실되었습니다.",
+    "하이 폴리곤 메시 매칭 설정 중 Cage 파일 경로가 잘못 지정되었거나 삭제되었습니다."
+  ],
+  "steps": [
+    "오른쪽 Texture Set Settings 패널에서 Bake Mesh Maps 버튼을 클릭하여 Baker 창을 엽니다.",
+    "Normal 탭으로 이동합니다.",
+    "Cage 옵션이 체크되어 있는지 확인합니다.",
+    "케이지를 사용하지 않는다면 Use Cage 체크박스를 해제하여 기본 Max Front/Back 방식을 사용합니다.",
+    "케이지를 반드시 사용해야 한다면 Select File 버튼을 눌러 올바른 케이지 3D 메스를 다시 지정합니다."
+  ],
+  "check": [
+    "Baker 창에서 에러 메시지가 사라지는지 확인합니다.",
+    "Bake 버튼을 눌렀을 때 Baking이 정상적으로 완료되는지 확인합니다."
+  ],
+  "prevent": [
+    "메시 파일을 내보내거나 임포트할 때 케이지용 오브젝트가 함께 포함되어 있는지 확인합니다.",
+    "메시 구조가 변경되면 Baking 세팅의 파일 경로를 다시 확인합니다."
+  ],
+  "keywords": [
+    "Substance Painter Baking 에러",
+    "Normal map projection cage is missing",
+    "케이지 메시 오류",
+    "페인터 Bake 실패",
+    "Normal 맵 Baking 설정"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-17T01:44:47+00:00"
+}

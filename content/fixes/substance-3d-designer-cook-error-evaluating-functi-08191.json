@@ -1,0 +1,37 @@
+{
+  "id": "substance-3d-designer-cook-error-evaluating-functi-08191",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Designer: [Cook] Error evaluating function in Perlin Noise node because scale parameter is negative",
+  "title": "Designer: [Cook] Error evaluating function in Perlin Noise node because scale pa",
+  "summary": "Substance 3D Designer에서 Perlin Noise 노드의 scale 파라미터가 음수(-)로 설정되어 함수 연산이 실패할 때 발생하는 오류입니다. 주로 노드 속성에서 scale 값을 실수로 0 미만으로 입력했거나 함수 Graph(Function Graph) 내에서 0보다 작은 값이 계산될 때 나타납니다.",
+  "causes": [
+    "노드의 Properties 패널에서 Scale 파라미터가 0 미만의 음수 값으로 직접 입력된 경우",
+    "Function Graph 내에서 계산된 출력값이 음수가 되어 Perlin Noise 노드의 scale 입력으로 전달된 경우",
+    "다른 노드의 출력을 부적절하게 참조하여 스케일 값에 음수 연산이 적용된 경우"
+  ],
+  "steps": [
+    "문제가 발생하는 Perlin Noise 노드를 클릭하여 선택합니다.",
+    "화면 우측의 Properties 패널에서 Scale 파라미터 입력 필드를 찾습니다.",
+    "Scale 값을 0보다 큰 양수(예: 1.0 이상)로 수정합니다.",
+    "만약 Function Graph를 사용 중이라면, 노드 연결을 확인하고 Scale 입력단에 전달되는 수식 결과가 음수가 되지 않는지 점검합니다."
+  ],
+  "check": [
+    "Properties 패널에서 Scale 값이 양수로 변경된 즉시 Viewport의 텍스처가 정상적으로 렌더링되는지 확인합니다.",
+    "Explorer 패널이나 2D View에서 노드 아이콘의 오류 표시가 사라졌는지 확인합니다."
+  ],
+  "prevent": [
+    "파라미터 입력 시 입력 필드의 허용 범위를 확인하고 음수 값이 들어가지 않도록 주의합니다.",
+    "Function Graph를 작성할 때 Min/Max 노드나 Clamp 노드를 사용하여 수식 결과가 항상 유효한 양수 범위를 유지하도록 제한합니다."
+  ],
+  "keywords": [
+    "Substance Designer Perlin Noise 오류",
+    "scale parameter is negative",
+    "Cook Error evaluating function",
+    "Perlin Noise 펄린 노이즈 음수",
+    "Designer 스케일 파라미터 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-17T01:44:52+00:00"
+}
