@@ -1,0 +1,76 @@
+{
+  "id": "procedural-road-network",
+  "title": "프로시저럴 도로 네트워크 생성",
+  "task": "Generating interconnected road networks with customizable lanes, sidewalks, and intersections using procedural node graphs.",
+  "summary": "노드 그래프를 활용해 차선, 보도, 교차로가 포함된 도로 네트워크를 프로시저럴로 생성하는 작업입니다. 각 3D DCC와 엔진은 고유의 노드 아키텍처, 스플라인 처리 방식, 데이터 전파 구조 차이로 인해 워크플로우가 다릅니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Geometry Nodes",
+      "how": "Curve 노드로 도로 경로를 그리고, Curve to Mesh 노드와 Profile Curve를 연결해 차선과 보도를 생성합니다.",
+      "strength": "오픈소스 환경에서 무료로 노드 기반 프로시저럴 도로망 구축 가능",
+      "limit": "대규모 복잡한 교차로 및 동적 트래픽 연결 시 수동 노드 설계가 복잡함"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Shapes → Line 또는 Spline 기반 서드파티 플러그인",
+      "how": "스플라인 경로를 기준으로 프로시저럴 도로 생성 모디파이어를 적용하거나 Civil View를 활용해 차선과 연석을 배치합니다.",
+      "strength": "건축 및 토목 캐드 데이터를 연동한 직관적인 스플라인 편집 워크플로우",
+      "limit": "네이티브 노드 시스템만으로는 복잡한 동적 교차로 자동 생성이 제한적"
+    },
+    {
+      "tool": "Maya",
+      "where": "Create → Curve Tools 및 Bifrost Graph Editor",
+      "how": "Bifrost 노드 네트워크를 구성해 커브 입력값에 따라 도로 프로파일을 밀어내고 교차로 영역을 정렬합니다.",
+      "strength": "Bifrost를 통한 강력한 절차적 데이터 처리와 커스텀 노드 확장성",
+      "limit": "도로 전용으로 최적화된 네이티브 툴셋이 부족해 초기 설정에 시간이 소모됨"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Curve 노드 및 SOP 네트웍크",
+      "how": "Curve 노드와 PolyExtrude, Carve, Copy to Points 노드를 조합해 차선, 보도, 복잡한 교차로 토폴로지를 생성합니다.",
+      "strength": "업계 최고 수준의 프로시저럴 노드 제어력과 파라메트릭 교차로 자동화",
+      "limit": "학습 곡선이 가파르고 실무 파이프라인 연동에 전문 지식이 필요함"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Spline Mesh Component 또는 PCG(Procedural Content Generation) 프레임워크",
+      "how": "Spline Component와 Blueprint를 연동해 에디터 뷰포트에서 도로망을 그리며 실시간으로 차선과 메시를 생성합니다.",
+      "strength": "게임 엔진 내에서 지형에 맞춘 실시간 도로망 배치와 나나이트 연동",
+      "limit": "복잡한 교차로 토폴로지 생성과 세부 차선 마킹 제어는 전용 에디터 구축 필요"
+    }
+  ],
+  "pick": [
+    {
+      "case": "오픈소스 환경에서 가볍고 유연한 노드 기반 도로망 블록아웃을 만들 때",
+      "tool": "Blender",
+      "why": "Geometry Nodes의 강력한 곡선 처리 기능으로 차선과 보도를 직관적으로 생성할 수 있기 때문입니다."
+    },
+    {
+      "case": "대규모 도시 생성 파이프라인에서 복잡한 교차로와 파라메트릭 도로망을 구축할 때",
+      "tool": "Houdini",
+      "why": "강력한 프로시저럴 Sops와 노드 네트워킹을 통해 대규모 도로 데이터를 완벽하게 자동 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 지형과 실시간으로 상호작용하는 도로망을 구성할 때",
+      "tool": "Unreal Engine",
+      "why": "PCG 프레임워크와 Spline Mesh를 활용해 지형 높낮이에 맞춘 동적 도로 배치가 가능하기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 스플라인 곡선 데이터 전송 시 축 방향(Z-up 대 Y-up)과 미터 단위 스케일을 통일합니다.",
+    "도로망 메시 내보내기 시 FBX 또는 USD 포맷을 사용하며, 교차로 영역의 법선(Normal)이 뒤집히지 않도록 확인합니다.",
+    "차선, 보도, 가로등 등 서로 다른 머티리얼 ID는 서브 오브젝트나 별도 그룹으로 분리하여 내보냅니다."
+  ],
+  "apply": [
+    "도시 배경 게임 레벨 디자인을 위한 모듈식 도로망 블록아웃 파이프라인 구축",
+    "건축 시각화 프로젝트에서 대지 경계선에 맞춘 커스텀 인도와 차선 실시간 배치",
+    "오픈월드 게임 지형 데이터와 연동되는 자동 교차로 및 도로 네트워크 생성 시스템 개발"
+  ],
+  "pitfalls": [
+    "{'mistake': '스플라인 곡선의 스케일이 적용되지 않아(Unapplied Scale) 도로 프로파일이 왜곡되는 현상', 'fix': '오브젝트 모드에서 Ctrl+A를 눌러 Scale을 1.의 값으로 적용(Apply)한 뒤 노드를 연결합니다.'}",
+    "{'mistake': '교차로 영역에서 법선(Normal)이 꼬여 렌더링 시 검게 깨지는 현상', 'fix': '노드 네트워크 내에서 Normal Recompute 노드를 추가하거나 뷰포트에서 Face Orientation을 확인해 법선 방향을 정리합니다.'}",
+    "{'mistake': '곡선 세그먼트 수가 부족해 커브 구간의 도로가 각져 보이는 현상', 'fix': 'Curve Resample 노드나 스플라인 보간 옵션에서 Resolution 및 Segment 값을 높여 부드러운 곡선을 확보합니다.'}"
+  ],
+  "at": "2026-12-17T05:35:36+00:00"
+}
