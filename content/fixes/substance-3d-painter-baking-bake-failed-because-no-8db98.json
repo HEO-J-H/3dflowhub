@@ -4,26 +4,27 @@
   "tool": "Substance 3D",
   "error": "Painter: [Baking] Bake failed because Normal map projection cage is missing",
   "title": "Painter: [Baking] Bake failed because Normal map projection cage is missing - 노멀",
-  "summary": "Substance 3D Painter에서 Baking을 진행할 때 Normal Map 채널의 세팅이 외부 케이지(Cage)를 사용하도록 지정되어 있으나, 지정된 케이지 파일이나 메시 데이터가 누락되어 발생하는 오류입니다.",
+  "summary": "Substance 3D Painter Baking 중 노멀맵 케이지 누락으로 실패할 때, Textures 세팅에서 외부 케이지 옵션을 끄거나 올바른 메시 파일을 다시 연결해 해결합니다.",
   "causes": [
-    "Texture Baker 세팅에서 Cage 옵션을 켜두었으나 케이지용 3D 오브젝트가 연결되지 않았습니다.",
-    "FBX 또는 OBJ 파일로 메스를 재임포트하는 과정에서 케이지 메시 데이터가 유실되었습니다.",
-    "하이 폴리곤 메시 매칭 설정 중 Cage 파일 경로가 잘못 지정되었거나 삭제되었습니다."
+    "Texture Set Settings의 Baker 창에서 Cage 옵션을 켜두었으나 연결된 케이지 메시 오브젝트가 없습니다.",
+    "FBX 또는 OBJ 파일을 재임포트하는 과정에서 케이지로 지정했던 3D 메시 데이터가 유실되었습니다.",
+    "하이 폴리곤 메시 매칭 설정에서 Cage 파일 경로가 잘못 지정되었거나 파일이 삭제되었습니다."
   ],
   "steps": [
     "오른쪽 Texture Set Settings 패널에서 Bake Mesh Maps 버튼을 클릭하여 Baker 창을 엽니다.",
-    "Normal 탭으로 이동합니다.",
-    "Cage 옵션이 체크되어 있는지 확인합니다.",
-    "케이지를 사용하지 않는다면 Use Cage 체크박스를 해제하여 기본 Max Front/Back 방식을 사용합니다.",
-    "케이지를 반드시 사용해야 한다면 Select File 버튼을 눌러 올바른 케이지 3D 메스를 다시 지정합니다."
+    "Baker 창 왼쪽 목록에서 Normal 탭을 클릭하여 선택합니다.",
+    "Normal 설정 항목에서 Use Cage 옵션이 켜져 있는지 확인합니다.",
+    "케이지를 쓰지 않는다면 Use Cage 체크박스를 해제하여 기본 Max Front/Back 방식으로 바꿉니다.",
+    "케이지를 반드시 써야 한다면 Select File 버튼을 눌러 올바른 케이지 3D 메시 파일을 다시 지정합니다.",
+    "아래쪽 Bake 버튼을 눌러 Baking이 정상적으로 진행되는지 확인합니다."
   ],
   "check": [
-    "Baker 창에서 에러 메시지가 사라지는지 확인합니다.",
-    "Bake 버튼을 눌렀을 때 Baking이 정상적으로 완료되는지 확인합니다."
+    "Baker 창에서 Normal map projection cage is missing 경고 메시지가 사라지는지 확인합니다.",
+    "Bake 버튼을 눌렀을 때 오류 없이 Baking이 완료되는지 확인합니다."
   ],
   "prevent": [
     "메시 파일을 내보내거나 임포트할 때 케이지용 오브젝트가 함께 포함되어 있는지 확인합니다.",
-    "메시 구조가 변경되면 Baking 세팅의 파일 경로를 다시 확인합니다."
+    "메시 구조가 변경되면 Baking 설정의 파일 경로를 다시 확인합니다."
   ],
   "keywords": [
     "Substance Painter Baking 에러",
@@ -47,5 +48,21 @@
       "author": "Vertex School"
     }
   ],
-  "visuals_at": "2026-12-17T01:54:05+00:00"
+  "visuals_at": "2026-12-17T01:54:05+00:00",
+  "improved_at": "2026-12-17T02:24:16+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "하이 폴리곤 메시 이름이 로우 폴리곤과 달라서 매칭에 실패할 때 → Match 옵션을 By Mesh Name으로 바꾸고 Match prefix를 확인합니다.",
+    "노멀맵 Baking 중 일부 면이 깨져서 나올 때 → Max Front/Back 값을 조정하거나 별도의 케이지 메스를 적용합니다."
+  ],
+  "faq": [
+    {
+      "q": "Use Cage 옵션은 언제 켜야 하나요?",
+      "a": "로우 폴리곤 메시의 외곽을 감싸는 별도의 케이지(Cage) 3D 모델을 따로 제작해서 노멀 프로젝션 범위를 정밀하게 제어하고 싶을 때 켭니다."
+    },
+    {
+      "q": "케이지 파일이 없는데 베이킹을 하려면 어떻게 하나요?",
+      "a": "Baker 창의 Normal 탭에서 Use Cage 체크박스를 해제하면, 기본 설정인 Max Front/Back 거리 값으로 케이지 없이 노멀맵을 베이킹할 수 있습니다."
+    }
+  ]
 }
