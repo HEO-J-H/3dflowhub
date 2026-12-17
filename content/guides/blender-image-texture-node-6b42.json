@@ -5,17 +5,17 @@
   "group": "재질",
   "name": "Image Texture node",
   "title": "Image Texture — 이미지 텍스처 연결",
-  "summary": "Blender Image Texture 노드는 이미지 파일을 텍스처로 불러와 머티리얼의 색상과 디스플레이스먼트를 적용할 때 씁니다. 사진이나 맵 소스를 쉐이더에 연결하는 핵심 기능입니다.",
+  "summary": "Blender Image Texture 노드는 이미지 파일을 3D 메쉬 표면에 텍스처로 입힐 때 씁니다. UV 맵이나 좌표에 사진과 그림을 투영하여 색상과 투명도를 출력할 때 사용합니다.",
   "when": [
-    "UV가 펼쳐진 메쉬에 사진이나 그림을 입히고 싶을 때",
-    "노멀 맵이나 높이 맵을 사용해 표면 질감을 세밀하게 표현할 때",
-    "프로시저 텍스처와 사진 파일을 섞어 사실적인 재질을 만들 때"
+    "UV가 펼쳐진 메쉬에 사진 파일을 불러와 머티리얼 색상으로 적용할 때",
+    "Box 투영 방식을 써서 건축물 모델에 타일이나 목재 이미지를 입힐 때",
+    "Repeat이나 Extend 옵션으로 텍스처 경계 외곽 영역을 처리할 때"
   ],
   "steps": [
-    "Shader Editor에서 Shift+A 키를 누른다",
-    "Texture 메뉴에서 Image Texture 노드를 추가한다",
-    "Open 단추를 눌러 이미지 파일을 불러온다",
-    "Image Texture 노드의 Color 출력을 쉐이더의 입력 소켓에 연결한다"
+    "Shader Editor에서 Shift + A 키를 누른다.",
+    "Texture 메뉴에서 Image Texture 노드를 추가한다.",
+    "Open 단추를 눌러 적용할 이미지 파일을 선택한다.",
+    "Image Texture 노드의 Color 출력을 쉐이더의 입력 소켓에 연결한다."
   ],
   "params": [
     {
@@ -45,34 +45,32 @@
   ],
   "examples": [
     {
-      "title": "벽면 모델에 목재 질감 입히기",
+      "title": "기본 이미지 텍스처 연결하기",
       "steps": [
-        "Unwrap 명령으로 UV를 펼친다",
-        "Image Texture 노드에 목재 사진 파일을 연다",
-        "Color 출력을 Principled BSDF의 Base Color에 연결한다"
+        "Shader Editor에서 Image Texture 노드를 추가한다.",
+        "Open 단추를 눌러 텍스처로 사용할 이미지를 연다.",
+        "Image Texture 노드의 Color 출력을 Principled BSDF의 Base Color에 연결한다."
       ]
     },
     {
-      "title": "노멀 맵으로 표면 요철 표현하기",
+      "title": "건축 모델에 Box 투영 적용하기",
       "steps": [
-        "Image Texture 노드에 노멀 맵 이미지를 불러온다",
-        "Color Space를 Non-Color로 바꾼다",
-        "Normal Map 노드를 거쳐 Principled BSDF의 Normal 소켓에 연결한다"
+        "Image Texture 노드의 Projection 방식을 Box로 변경한다.",
+        "Blend 값을 조절해 모서리 부근의 투영 경계를 부드럽게 섞는다."
       ]
     },
     {
-      "title": "Mapping 노드로 텍스처 크기 조절하기",
+      "title": "타일 반복을 위해 Extension 설정 변경하기",
       "steps": [
-        "Texture Coordinate 노드의 UV 출력을 Mapping 노드의 Vector에 연결한다",
-        "Mapping 노드의 Vector 출력을 Image Texture 노드의 Vector에 연결한다",
-        "Mapping 노드의 Scale 값을 수정해 반복 횟수를 바꾼다"
+        "Image Texture 노드의 Extension 설정을 Repeat으로 고른다.",
+        "Mapping 노드를 거쳐 Vector 좌표를 조절해 텍스처를 반복 배치한다."
       ]
     }
   ],
   "mistakes": [
-    "이미지가 회색조로 보이고 색감이 이상하다 → Color Space 설정을 Non-Color에서 sRGB로 바꾼다",
-    "텍스처가 메쉬 한쪽에만 쏠린다 → UV가 올바르게 펼쳐지지 않은 상태이므로 UV 에디터에서 다시 언랩한다",
-    "텍스처 경계가 반복되지 않고 끊긴다 → Image Texture 노드의 Extension 설정을 Clip에서 Repeat으로 변경한다"
+    "텍스처가 메쉬 한쪽에만 쏠린다 → UV 맵이 없거나 연결된 Vector 좌표가 올바르지 않은 상태이므로 Texture Coordinate 노드를 확인한다.",
+    "영상 텍스처가 의도한 속도보다 빠르게 재생된다 → 씬 프레임 레이트와 영상 프레임 레이트가 일치하는지 확인하고 Driver를 설정한다.",
+    "픽셀 아트가 흐리게 보인다 → Interpolation 설정을 Linear에서 Closest로 변경한다."
   ],
   "related": [
     "UV Map",
@@ -101,7 +99,10 @@
     "Shader Editor"
   ],
   "at": "2026-11-02T01:58:29.016708+00:00",
-  "improved_at": "2026-12-07T09:38:25.035180+00:00",
-  "improve_note": "메뉴 경로와 단축키를 다듬고, 자주 하는 실수와 활용 예시를 구체적인 절차로 보완함",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Image%20Texture%20node"
+  "improved_at": "2026-12-17T22:28:38.334571+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 Image Texture 노드의 입력 소켓, Projection, Interpolation, Extension 속성 설명을 정확히 반영하고 불필요한 번역투를 다듬었습니다.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Image%20Texture%20node",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-17T22:28:38.334571+00:00",
+  "checked_by": "ai-doc"
 }
