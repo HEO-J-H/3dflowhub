@@ -4,25 +4,26 @@
   "tool": "3ds Max",
   "error": "MAXScript: Runtime error: Attach operation failed because target geometry is locked",
   "title": "MAXScript: Runtime error: Attach operation failed because target geometry is loc",
-  "summary": "MAXScript를 사용하여 오브젝트를 Attach하는 도중 대상 지오메트리가 잠겨 있어 연산을 처리하지 못하고 발생하는 Runtime 오류입니다.",
+  "summary": "3ds Max에서 MAXScript로 오브젝트를 Attach할 때 대상 지오메트리가 잠겨 있어 발생하는 Runtime 오류입니다. 오브젝트나 레이어의 잠금 상태를 해제하여 해결합니다.",
   "causes": [
-    "대상 오브젝트가 레이어 또는 그룹에서 잠겨(Locked) 있는 경우",
-    "오브젝트의 Transform 컨트롤러나 속성에 잠금(Lock)이 설정된 경우",
-    "다른 스크립트나 외부 프로세스가 해당 오브젝트를 독점 참조 중인 경우"
+    "대상 오브젝트가 레이어 또는 그룹에서 잠겨 있는 경우 — Layer Manager나 씬에서 자물쇠 아이콘이 켜져 있는지 확인합니다.",
+    "오브젝트의 Transform 컨트롤러나 속성에 잠금이 설정된 경우 — Command Panel의 Hierarchy 탭 Link Info에서 Locks 항목을 확인합니다.",
+    "오브젝트가 프로즈(Freeze) 상태인 경우 — Viewport에서 Mouse 우클릭 후 Unfreeze All을 실행해 확인합니다."
   ],
   "steps": [
     "씬에서 Attach 대상이 되는 메인 오브젝트를 선택합니다.",
-    "상단 메뉴 Bar에서 Edit → Hold 를 실행하여 현재 상태를 백업합니다.",
+    "상단 메뉴에서 Edit → Hold 를 실행하여 현재 상태를 백업합니다.",
     "Command Panel → Hierarchy 탭 → Link Info 버튼을 클릭합니다.",
     "Locks 항목에서 위치(Position), 회전(Rotation), 크기(Scale)에 체크된 잠금을 해제합니다.",
-    "오브젝트가 레이어에 의해 잠겨 있다면 Layer Manager를 열고 해당 레이어의 잠금(Lock) 아이콘을 해제합니다."
+    "오브젝트가 레이어에 의해 잠겨 있다면 Layer Manager를 열고 해당 레이어의 잠금 아이콘을 해제합니다.",
+    "MAXScript 리스너 창에서 Attach 명령을 다시 실행합니다."
   ],
   "check": [
     "MAXScript Listener 창에서 Attach 명령을 다시 실행했을 때 Runtime 오류가 발생하지 않는지 확인합니다.",
     "Viewport에서 대상 오브젝트가 정상적으로 하나의 메쉬로 결합되었는지 확인합니다."
   ],
   "prevent": [
-    "Script 실행 전 대상 오브젝트의 잠금 상태를 코드(예: $.isFrozen 또는 잠금 속성)로 먼저 확인하는 구문을 추가합니다.",
+    "Script 실행 전 대상 오브젝트의 잠금 상태를 코드로 먼저 확인하는 구문을 추가합니다.",
     "작업 중인 레이어나 오브젝트에 불필요한 잠금이 설정되어 있는지 정기적으로 점검합니다."
   ],
   "keywords": [
@@ -47,5 +48,21 @@
       "author": "dentankuong"
     }
   ],
-  "visuals_at": "2026-12-17T05:04:31+00:00"
+  "visuals_at": "2026-12-17T05:04:31+00:00",
+  "improved_at": "2026-12-17T05:26:35+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "오브젝트가 그룹에 속해 있어 Attach가 거부되는 경우 — 그룹을 닫거나 Open/Ungroup을 수행한 뒤 Attach를 실행합니다.",
+    "에디터블 폴리 상태가 아니라서 오류가 나는 경우 — 대상을 Editable Poly로 변환(Collapse to)한 뒤 Attach를 실행합니다."
+  ],
+  "faq": [
+    {
+      "q": "잠금을 해제했는데도 계속 Attach 오류가 납니다.",
+      "a": "오브젝트가 속한 레이어 전체가 잠겨 있거나 엑스참(XRef) 참조 파일일 수 있습니다. 레이어 관리자에서 상위 레이어 잠금을 확인하거나 XRef 바인딩 상태를 확인하세요."
+    },
+    {
+      "q": "스크립트로 잠금을 강제 해제할 수 있나요?",
+      "a": "네, MAXScript에서 오브젝트의 변환 잠금 속성을 코드로 제어하여 해제할 수 있습니다."
+    }
+  ]
 }

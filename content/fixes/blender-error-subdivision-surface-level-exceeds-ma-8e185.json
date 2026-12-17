@@ -4,14 +4,14 @@
   "tool": "Blender",
   "error": "Error: Subdivision Surface level exceeds maximum limit",
   "title": "Error: Subdivision Surface level exceeds maximum limit 오류 해결 방법",
-  "summary": "Blender에서 Subdivision Surface Modifier의 Viewport 또는 렌더 레벨 값이 허용된 최대 단계를 초과할 때 발생하는 오류입니다. 성능 저하를 방지하기 위해 과도하게 높은 값을 낮추어 해결합니다.",
+  "summary": "Blender에서 Subdivision Surface Modifier의 뷰포트나 렌더 레벨 값이 허용 한도를 초과할 때 발생하는 오류입니다. Properties 패널의 Modifier 탭에서 해당 값을 낮추어 해결합니다.",
   "causes": [
-    "Subdivision Surface Modifier의 Levels Viewport 또는 Render 값이 엔진 허용 범위를 넘음",
-    "키보드 Hotkey(Ctrl+1~5) 입력 실수로 레벨 값이 의도치 않게 높아짐",
-    "외부 파일 Import 과정에서 Modifier 설정 값이 과도하게 지정됨"
+    "Subdivision Surface Modifier의 Levels Viewport 또는 Render 값이 Blender 내부 허용 범위를 초과함 — Properties 패널의 Modifier 설정에서 수치가 지나치게 높게 설정되어 있는지 확인합니다.",
+    "Hotkey Ctrl+1~6 입력 실수로 레벨 값이 의도치 않게 높아짐 — Viewport에서 오브젝트를 선택한 뒤 Modifier 패널의 수치를 직접 확인합니다.",
+    "외부 파일 Import 과정에서 과도하게 높은 수치가 지정된 Modifier가 딸려 옴 — 오브젝트의 Modifier 목록을 열어 설정 값을 점검합니다."
   ],
   "steps": [
-    "Properties 패널에서 Modifier(렌치) 아이콘을 클릭합니다.",
+    "오브젝트를 선택한 후 Properties 패널에서 Modifier(렌치) 아이콘을 클릭합니다.",
     "Subdivision Surface Modifier 설정을 찾습니다.",
     "Levels Viewport 값을 2~3 이하의 안전한 값으로 낮춥니다.",
     "Render 값 역시 Viewport 값과 비슷하거나 낮게 조정합니다.",
@@ -23,7 +23,7 @@
   ],
   "prevent": [
     "Hotkey 사용 시 레벨 값을 과도하게 높이지 않도록 주의합니다.",
-    "최종 렌더링을 제외하고는 Viewport 레벨을 낮게 유지합니다."
+    "최종 렌더링을 제외하고는 Viewport 레벨을 낮게 유지하여 성능 저하를 막습니다."
   ],
   "keywords": [
     "Blender 서브디비전 오류",
@@ -47,5 +47,21 @@
       "author": "BlenderVitals"
     }
   ],
-  "visuals_at": "2026-12-17T05:04:34+00:00"
+  "visuals_at": "2026-12-17T05:04:34+00:00",
+  "improved_at": "2026-12-17T05:26:33+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Viewport 성능이 급격히 저하되는 경우 → Subdivision Surface 대신 Simplify 기능을 켜거나 Viewport 레벨을 낮춥니다.",
+    "파일을 열 때마다 Blender가 멈추는 경우 → 명령줄에서 --factory-startup 옵션으로 실행하거나 임시 파일을 정리합니다."
+  ],
+  "faq": [
+    {
+      "q": "Subdivision Surface 레벨은 보통 몇으로 설정해야 안전한가요?",
+      "a": "작업 중인 Viewport에서는 1~2 정도로 낮게 유지하고, 최종 렌더링 시에만 3 이하로 설정하는 것이 시스템 부하를 줄이는 데 좋습니다."
+    },
+    {
+      "q": "단축키로 레벨을 조절하려면 어떻게 하나요?",
+      "a": "오브젝트 모드에서 Ctrl+0부터 Ctrl+5까지의 키를 누르면 Subdivision Surface Modifier의 Viewport 레벨이 해당 숫자로 바로 변경됩니다."
+    }
+  ]
 }
