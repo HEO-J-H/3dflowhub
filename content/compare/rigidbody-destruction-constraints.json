@@ -1,0 +1,77 @@
+{
+  "id": "rigidbody-destruction-constraints",
+  "title": "리지드바디 파괴 시뮬레이션 및 제약 조건 셋업",
+  "task": "Setting up fracture pieces, glue constraints, and impulse forces for realistic rigid body destruction dynamics.",
+  "summary": "구조물 파괴 시뮬레이션은 Voronoi 기반 파편 분해와 접착 제약 조건(Glue Constraints), 그리고 충격량(Impulse Force)을 설정하여 현실적인 파괴 역학을 만드는 작업입니다. 각 툴마다 내장된 물리 솔버와 연산 방식에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Object → Quick Effects → Cell Fracture 또는 Physics 속성",
+      "how": "Cell Fracture로 오브젝트를 조각낸 뒤 Rigid Body World와 Rigid Body Constraint를 추가해 접착 상태를 구현합니다.",
+      "strength": "추가 애드온 없이 빠른 조각화 가능",
+      "limit": "대규모 복잡한 응력 계산에는 한계"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Geometry → TyFlow 또는 MassFX",
+      "how": "TyFlow 파티클 오퍼레이터를 사용해 Voronoi Fracture와 Find Target, Physics Bind로 접착 제약 조건을 구성합니다.",
+      "strength": "TyFlow를 통한 정밀하고 강력한 파괴 제어",
+      "limit": "기본 MassFX만으로는 복잡한 제약 설정이 번거로움"
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴셋 → Mash 또는 Bullet Physics",
+      "how": "Bullet Solver를 활성화하고 Rigid Body Set을 지정한 뒤, Constraint를 연결해 파편 사이의 결합력을 부여합니다.",
+      "strength": "마야 내장 Bullet 솔버로 직관적인 강체 시뮬레이션 가능",
+      "limit": "상세한 응력 기반 파괴 연산은 서드파티 플러그인 필요"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Voronoi Fracture SOP / RBD Bullet Solver DOP",
+      "how": "SOP 레벨에서 Voronoi Fracture로 조각을 나누고, DOP 네트워크에서 RBD Glue Constraint로 파편 결합과 파괴 임계값을 제어합니다.",
+      "strength": "업계 표준 수준의 압도적인 물리 연산과 노드 제어",
+      "limit": "가파른 학습 곡선"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Geometry Collection / Chaos Physics",
+      "how": "Fracture 모드에서 Voronoi Voronoi Voronoi 방식을 적용하고 Chaos Physics 리졸버로 충격량과 제약 조건을 설정합니다.",
+      "strength": "실시간 게임 엔진 환경에서 즉시 시뮬레이션 확인 가능",
+      "limit": "엔진 내부에서 정밀한 조각 편집이 DCC보다 제한적"
+    }
+  ],
+  "pick": [
+    {
+      "case": "빠른 프로토타이핑과 에셋 제작",
+      "tool": "Blender",
+      "why": "Cell Fracture와 내장 Rigid Body로 별도의 플러그인 없이 즉시 결과를 만들 수 있기 때문입니다."
+    },
+    {
+      "case": "영화급 대규모 구조물 파괴",
+      "tool": "Houdini",
+      "why": "RBD Material Fracture와 강력한 DOP 솔버로 수만 개의 파편과 응력 전파를 가장 정밀하게 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내 실시간 상호작용 파괴",
+      "tool": "Unreal Engine",
+      "why": "Chaos Physics와 Geometry Collection을 활용해 런타임에서 곧바로 파괴 효과를 처리할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 이동 시 스케일 단위(Unit)를 통일하여 물리 솔버의 중력과 충돌 크기 오차를 방지합니다.",
+    "FBX 또는 Alembic 포맷으로 익스포트할 때 애니메이션 베이크와 계층 구조를 확인합니다.",
+    "USD 포맷을 활용하면 Houdini와 다른 DCC 간의 파괴 데이터 및 포인트 속성을 원활하게 전달할 수 있습니다.",
+    "파편의 피봇 포인트와 중심점(Origin)이 어긋나지 않도록 사전에 트랜스폼을 적용(Apply Transform)합니다."
+  ],
+  "apply": [
+    "Houdini에서 정밀하게 파괴된 에셋을 FBX로 내보내 Unreal Engine의 Chaos Physics로 불러와 게임에 적용합니다.",
+    "Blender에서 제작한 파편 메시에 TyFlow(3ds Max) 스타일의 파티클 제약을 결합해 연출 디테일을 높입니다.",
+    "외곽 구조물은 단단하게 유지하고 내부 코어만 파괴되도록 임계값(Threshold)을 조절하여 리소스 부하를 줄입니다."
+  ],
+  "pitfalls": [
+    "파편 간의 간격이 너무 좁으면 초기 프레임에서 폭발하듯 튀어 오릅니다 → 파편 사이에 미세한 간격을 두고 콜리전 쉘을 확인합니다.",
+    "접착 제약(Glue Constraint) 임계값이 너무 낮으면 충돌하기도 전에 무너집니다 → Threshold 값을 높여 충격량에만 반응하도록 설정합니다.",
+    "스케일 값이 적용되지 않은 상태에서 시뮬레이션을 돌리면 중력이 다르게 작용합니다 → Transform을 반드시 Apply한 뒤 시뮬레이션을 실행합니다."
+  ],
+  "at": "2026-12-17T08:37:29+00:00"
+}

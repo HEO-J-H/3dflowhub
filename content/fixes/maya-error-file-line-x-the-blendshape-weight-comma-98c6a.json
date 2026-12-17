@@ -4,25 +4,26 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The blendShape weight command failed because target index is out of range",
   "title": "# Error: file: line X: The blendShape weight command failed because target index",
-  "summary": "Maya에서 blendShape 명령어로 가중치를 조절하거나 Script를 실행할 때 존재하지 않는 타겟 인덱스를 지정하여 발생하는 오류입니다. 주로 삭제되었거나 잘못된 번호의 타겟을 호출할 때 나타납니다.",
+  "summary": "Maya에서 blendShape 가중치를 조절하거나 Script를 실행할 때 존재하지 않는 타겟 인덱스를 호출해 발생하는 오류입니다. 삭제된 타겟 번호를 스크립트나 애니메이션이 참조할 때 나타나며, Shape Editor에서 타겟을 다시 연결하거나 잘못된 인덱스 참조를 수정하여 해결합니다.",
   "causes": [
-    "이미 삭제되거나 누락된 타겟 셰이프의 인덱스 번호를 스크립트나 애니메이션 커브가 참조할 때",
-    "MEL 또는 Python Script에서 target index 범위를 벗어난 숫자를 입력했을 때",
-    "Shape Editor에서 타겟을 삭제한 후 연결이 꼬인 상태에서 가중치를 조절할 때"
+    "이미 삭제된 타겟 셰이프의 인덱스 번호를 애니메이션 커브나 Script가 계속 참조할 때 — Script Editor나 Channel Box에서 연결된 노드 확인",
+    "MEL 또는 Python Script에서 유효 범위를 벗어난 타겟 인덱스 번호를 직접 입력했을 때 — 코드 내 target index 값 검토",
+    "Shape Editor에서 타겟을 삭제한 후 노드 연결 관계가 꼬인 상태에서 가중치 명령을 실행할 때 — 아웃라이너와 Node Editor에서 연결 상태 점검"
   ],
   "steps": [
-    "Attribute Editor에서 해당 blendShape 노드를 선택합니다.",
-    "Weight List 및 Input Target 항목에서 비어 있거나 잘못 연결된 타겟 속성을 확인합니다.",
-    "Script 에디터에서 에러가 발생한 라인을 확인하고, 지정된 타겟 인덱스가 실제 존재하는지 검토합니다.",
-    "불필요하게 꼬인 노드는 삭제하고, Shape Editor를 통해 타겟을 다시 정확하게 등록합니다."
+    "상단 메뉴에서 Windows → General Editors → Script Editor 를 열어 에러가 발생한 정확한 라인 번호와 노드 이름을 확인합니다.",
+    "문제가 되는 메시 노드를 선택한 뒤, Attribute Editor에서 blendShape 노드 탭으로 이동합니다.",
+    "Weight List 및 Input Target 항목에서 비어 있거나 잘못 연결된 타겟 속성 번호가 있는지 확인합니다.",
+    "상단 메뉴에서 Windows → Animation Editors → Shape Editor 를 열어 현재 등록된 타겟 목록과 인덱스 순서를 검토합니다.",
+    "필요한 경우 잘못된 연결을 끊거나, Shape Editor를 통해 타겟을 다시 정확하게 등록합니다."
   ],
   "check": [
-    "Script 에디터에서 해당 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "Channel Box나 Shape Editor에서 슬라이더를 조절할 때오류 없이 정상적으로 변형되는지 확인합니다."
+    "Script Editor에서 해당 blendShape weight 명령어 에러가 더 이상 출력되지 않는지 확인합니다.",
+    "Channel Box나 Shape Editor에서 슬라이더를 조절할 때오류 메시지 없이 Viewport에서 정상적으로 변형되는지 확인합니다."
   ],
   "prevent": [
-    "타겟을 삭제할 때는 Script 연결이 끊어지지 않았는지 먼저 확인합니다.",
-    "자동화 Script를 작성할 때 blendShape 타겟 개수 범위를 확인하는 조건문을 포함합니다."
+    "타겟을 삭제하기 전에 스크립트나 애니메이션 커브와의 연결이 끊어지지 않았는지 먼저 확인합니다.",
+    "자동화 Script를 작성할 때 blendShape의 실제 타겟 개수 범위를 확인하는 조건문을 포함합니다."
   ],
   "keywords": [
     "Maya blendShape target index 오류",
@@ -45,5 +46,21 @@
       "author": "kalei99"
     }
   ],
-  "visuals_at": "2026-12-17T08:05:15+00:00"
+  "visuals_at": "2026-12-17T08:05:15+00:00",
+  "improved_at": "2026-12-17T08:37:08+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "blendShape 가중치가 0과 1 사이로 고정되지 않고 튀는 현상 — 아웃라이너에서 불필요한 입력 노드 정리 및 스케일 초기화(Freeze Transformations)",
+    "타겟을 추가했는데 Shape Editor에서 슬라이더가 작동하지 않는 경우 — History 노드 순서 확인 및 에디터 새로고침"
+  ],
+  "faq": [
+    {
+      "q": "타겟 인덱스 범위를 어떻게 확인하나요?",
+      "a": "Script Editor나 Attribute Editor의 blendShape 노드 속성에서 현재 활성화된 입력 타겟의 개수와 인덱스 번호 목록을 직접 확인할 수 있습니다."
+    },
+    {
+      "q": "에러가 난 스크립트는 어떻게 고치나요?",
+      "a": "참조하려는 타겟의 인덱스 번호가 실제 셰이프의 총 개수보다 크거나 존재하지 않는 번호인지 확인하고 Script의 숫자를 수정합니다."
+    }
+  ]
 }

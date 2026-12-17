@@ -4,23 +4,25 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The polySeparate node has no valid components to separate",
   "title": "# Error: file: line X: The polySeparate node has no valid components to separate",
-  "summary": "Maya에서 폴리곤 오브젝트를 분리하려 할 때 선택된 구성 요소가 없어 나타나는 오류입니다. 오브젝트 전체가 아닌 빈 상태로 polySeparate 노드가 실행되었을 때 발생합니다.",
+  "summary": "Maya에서 Mesh -> Separate 실행 시 선택된 컴포넌트나 유효한 지오메트리가 없어 발생하는 오류입니다. 분리할 대상을 지정하지 않았거나 히스토리가 손상되었을 때 나타나며, 대상을 다시 선택하고 히스토리를 정리해 해결합니다.",
   "causes": [
-    "폴리곤 면이나 엣지 등 분리할 요소를 선택하지 않은 상태에서 Mesh -> Separate를 실행한 경우",
-    "이전 작업의 히스토리 손상으로 인해 입력 지오메트리 연결이 끊어진 경우"
+    "컴포넌트 미선택 — 폴리곤 면이나 엣지를 지정하지 않고 Mesh -> Separate를 실행한 경우",
+    "히스토리 손상 — 이전 편집 내역이 꼬여 polySeparate 노드가 입력 지오메트리를 잃어버린 경우",
+    "그룹 노드 실행 — 지오메트리가 없는 Transform 그룹이나 빈 셸을 대상으로 분리를 시도한 경우"
   ],
   "steps": [
-    "오브젝트 모드에서 해당 폴리곤 오브젝트를 다시 선택합니다.",
-    "Face나 Edge 서브오브젝트 모드로 전환하여 분리할 영역을 직접 지정합니다.",
-    "Edit -> Delete by Type -> History를 실행하여 불필요한 히스토리를 정리합니다.",
-    "Mesh -> Separate를 다시 실행합니다."
+    "Object 모드에서 대상 폴리곤 오브젝트를 다시 선택합니다.",
+    "F8 키를 눌러 Object/Component 모드를 전환하거나, Mouse 우클릭 후 Face나 Edge를 선택해 분리할 요소를 지정합니다.",
+    "메인 메뉴에서 Edit -> Delete by Type -> History를 실행하여 손상된 노드 히스토리를 정리합니다.",
+    "Mesh -> Separate를 다시 실행하여 오브젝트가 개별 파츠로 나뉘는지 확인합니다."
   ],
   "check": [
-    "Channel Box나 Attribute Editor에서 polySeparate 노드가 정상적으로 생성되었는지 확인합니다.",
-    "Viewport에서 오브젝트가 올바르게 개별 파츠로 분리되는지 확인합니다."
+    "Channel Box나 Attribute Editor의 INPUTS 목록에서 polySeparate 노드가 정상적으로 연결되었는지 확인합니다.",
+    "Viewport에서 오브젝트가 독립된 피벗과 셸 단위로 분리되는지 확인합니다."
   ],
   "prevent": [
-    "분리 작업을 수행하기 전에 대상 오브젝트의 컴포넌트가 올바르게 선택되었는지 확인합니다."
+    "폴리곤 분리 작업을 수행하기 전에 대상을 Object 모드가 아닌 명확한 Component 상태로 선택하는 습관을 들입니다.",
+    "복잡한 모델링 작업 중간에 불필요한 히스토리를 주기적으로 삭제합니다."
   ],
   "keywords": [
     "Maya polySeparate 오류",
@@ -43,5 +45,21 @@
       "author": "Tina O'Hailey"
     }
   ],
-  "visuals_at": "2026-12-17T08:05:16+00:00"
+  "visuals_at": "2026-12-17T08:05:16+00:00",
+  "improved_at": "2026-12-17T08:35:37+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "컴포넌트는 선택했으나 오브젝트가 하나의 셸로 묶여 있어 분리되지 않는 경우 → Mesh -> Separate 대신 Edit Mesh -> Detach를 사용합니다.",
+    "히스토리 오류로 노드가 붉은색으로 깨진 경우 → 해당 노드를 삭제하고 씬을 새로고침합니다."
+  ],
+  "faq": [
+    {
+      "q": "Mesh -> Separate를 눌렀는데 아무 변화가 없고 이 오류 메시지가 뜹니다.",
+      "a": "오브젝트 전체가 선택된 오브젝트 모드 상태에서 실행했기 때문입니다. 면이나 엣지를 직접 선택한 후 다시 시도해 보세요."
+    },
+    {
+      "q": "히스토리를 지워도 계속 같은 오류가 발생합니다.",
+      "a": "지오메트리 자체에 면이 뒤집히거나(Normals) 비정상적인 넌매니폴드(Non-manifold) 구조가 있을 수 있습니다. Mesh -> Clean Up 기능을 먼저 실행해 보세요."
+    }
+  ]
 }

@@ -1,0 +1,90 @@
+{
+  "id": "vdb-volumetric-smoke-rendering",
+  "title": "VDB 볼륨 캐시 및 연기 렌더링",
+  "task": "Importing OpenVDB cache files from fluid simulations and shading volumetric smoke and fire for cinematic rendering.",
+  "summary": "유체 시뮬레이션 결과물인 OpenVDB 캐시 파일을 각 DCC와 엔진으로 불러와 불, 연기, 구름 등의 볼륨 데이터를 렌더링하는 작업입니다. 소프트웨어별 내장 볼륨 프리미티브 구조와 렌더러의 빛 산란 계산 방식 차이로 인해 셰이딩 설정과 렌더링 속도에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Add 메뉴 > Volume 또는 Properties 패널 > Physics 탭",
+      "how": "Add > Volume으로 OpenVDB 파일을 임포트하거나, Domain 오브젝트의 Physics 패널에서 캐시 경로를 연결합니다. Principled Volume 2 노드를 통해 밀도와 색상을 조절합니다.",
+      "strength": "Cycles 엔진을 통한 고품질 볼륨 패스 렌더링이 직관적입니다.",
+      "limit": "대규모 VDB 시뮬레이션 로딩 시 메모리 사용량이 급증합니다.",
+      "link": null
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Create 패널 > Geometry > V-Ray / Phoenix FD 그리드 또는 Arnold Volume",
+      "how": "V-Ray Volume Grid나 Arnold Volume 오브젝트를 생성한 뒤 경로에 OpenVDB 파일을 지정합니다. 뷰포트 디스플레이 모드를 조절해 작업 속도를 유지합니다.",
+      "strength": "Phoenix FD 및 타사 렌더러와 강력하게 연동됩니다.",
+      "limit": "기본 스탠다드 렌더러만으로는 고품질 볼륨 산란 표현이 어렵습니다.",
+      "link": null
+    },
+    {
+      "tool": "Maya",
+      "where": "Create > Arnold > Volume 또는 Bifrost 셰이프",
+      "how": "Arnold Volume 노드를 생성하고 Filename 경로에 VDB 파일을 입력합니다. Standard Surface나 aiVolume 셰이더를 할당하여 산란(Scattering)과 흡수(Absorption) 값을 설정합니다.",
+      "strength": "Arnold 렌더러와 완벽히 호환되어 대규모 VFX 컷에 유리합니다.",
+      "limit": "노드 네트워크 구조가 복잡해 세팅 과정이 길어집니다.",
+      "link": null
+    },
+    {
+      "tool": "Houdini",
+      "where": "Tab 메뉴 > File Cache 또는 VDB Volume 노드",
+      "how": "File 노드나 VDB Import 노드를 통해 캐시를 읽어옵니다. Mantra나 Karma 렌더러의 Principled Shader VOP 내부에서 볼륨 채널을 연결합니다.",
+      "strength": "VDB 데이터의 직접 편집과 정밀한 채널 조작 능력이 최고 수준입니다.",
+      "limit": "러닝 커브가 높아 초보자가 접근하기 어렵습니다.",
+      "link": null
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser > Import / Volumetric Fog",
+      "how": "OpenVDB 파일을 볼륨 텍스처(Volume Texture)로 임포트하거나 Heterogeneous Volumes 플러그인을 활성화하여 레벨에 배치합니다. 루멘과 볼륨 섀도우를 통해 실시간으로 렌더링합니다.",
+      "strength": "시뮬레이션 결과를 실시간 엔진 환경에서 빠르게 확인할 수 있습니다.",
+      "limit": "엔진 버전과 플러그인 설정에 따라 지원하는 VDB 압축 방식이 제한됩니다.",
+      "link": null
+    },
+    {
+      "tool": "Cinema 4D",
+      "where": "Create > Volume > Volume Grid 또는 Redshift Volume",
+      "how": "Volume Grid 오브젝트를 생성하고 파일 경로에 VDB를 불러옵니다. Redshift 렌더러를 사용할 때는 Redshift Volume Material을 적용해 밀도와 불꽃 온도를 매핑합니다.",
+      "strength": "모션 그래픽 워크플로우와 결합하여 볼륨을 자유롭게 변형할 수 있습니다.",
+      "limit": "대용량 캐시 처리 시 뷰포트 반응 속도가 느려질 수 있습니다.",
+      "link": null
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 연기 시뮬레이션을 정밀하게 가공하고 파이프라인 전반에 전달할 때",
+      "tool": "Houdini",
+      "why": "VDB 네이티브 구조를 활용해 필요한 채널만 추출하고 최적화된 캐시를 만들 수 있습니다."
+    },
+    {
+      "case": "시네마틱 퀄리티의 불과 연기 컷을 영화 제작 표준 파이프라인으로 렌더링할 때",
+      "tool": "Maya",
+      "why": "Arnold 렌더러의 물리적으로 정확한 볼륨 산란 알고리즘이 대규모 스케일에 유리합니다."
+    },
+    {
+      "case": "실시간 가상 제작이나 게임 배경에 연기 효과를 빠르게 배치할 때",
+      "tool": "Unreal Engine",
+      "why": "실시간 렌더링을 통해 조명 변화와 볼륨 반응을 즉시 보며 작업할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 이동 시 축 방향(Y-Up 대 Z-Up) 차이를 확인하고 내보내기 단계에서 좌표계를 일치시킵니다.",
+    "실제 미터법(Scale) 단위를 맞춰서 임포트해야 렌더러의 산란 밀도 값이 틀어지지 않습니다.",
+    "VDB 내부의 채널 이름(density, temperature, velocity 등)이 대상 툴의 셰이더 입력 이름과 일치하는지 확인합니다.",
+    "대용량 시퀀스 캐시는 프레임 번호 패딩 규칙이 깨지지 않도록 동일한 명명 규칙을 유지합니다."
+  ],
+  "apply": [
+    "Houdini에서 시뮬레이션한 화염 VDB를 Unreal Engine으로 가져와 실시간 게임 배경의 폭발 효과로 활용합니다.",
+    "Blender에서 제작한 구름 VDB 캐시를 Maya와 Arnold로 넘겨 영화 스케일의 스카이 라인 렌더링을 완성합니다.",
+    "3ds Max의 Phoenix FD 연기 시뮬레이션을 OpenVDB로 내보낸 뒤 각기 다른 렌더러(V-Ray, Redshift)의 결과물을 비교 검증합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': 'VDB 파일을 불러왔는데 뷰포트에 아무것도 보이지 않아요', 'fix': '볼륨 캐시의 스케일 값이 너무 작거나 카메라 클립 평면 밖에 위치한 경우이므로 줌투셀렉션과 스케일 값을 조정합니다.'}",
+    "{'mistake': '렌더링할 때 연기가 너무 투명하거나 까맣게 나옵니다', 'fix': '셰이더의 밀도(Density) 승수나 산란(Scattering) 계수 값이 너무 낮기 때문이므로 값을 높이거나 채널 매핑을 다시 확인합니다.'}",
+    "{'mistake': '프레임 시퀀스 VDB가 애니메이션되지 않고 첫 프레임만 유지됩니다', 'fix': '파일 경로 설정에서 프레임 번호 대신 고정 파일명이 지정되었거나 시퀀스 옵션(Use Sequence)이 꺼져 있는지 확인합니다.'}"
+  ],
+  "at": "2026-12-17T08:37:20+00:00"
+}
