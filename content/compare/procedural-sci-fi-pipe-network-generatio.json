@@ -1,0 +1,76 @@
+{
+  "id": "procedural-sci-fi-pipe-network-generatio",
+  "title": "프로시저럴 SF 파이프 네트워크 생성",
+  "task": "Construct complex modular pipe and cable networks automatically using node-based geometry systems across DCC tools.",
+  "summary": "노드 기반 지오메트리 시스템을 활용해 복잡한 모듈형 파이프와 케이블 네트워크를 자동으로 생성하는 작업입니다. 각 DCC와 엔진은 스플라인 처리 방식, 인스턴싱 아키텍처, 데이터 전파 구조의 차이로 인해 워크플로우와 실시간 제어 방식이 다릅니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Geometry Nodes",
+      "how": "Curve 노드로 경로를 정의하고 Curve to Mesh 노드와 프로파일 곡선을 연결해 파이프를 생성합니다. Instance on Points 노드로 피팅이나 클램프를 배치합니다.",
+      "strength": "내장 지오메트리 노드로 별도의 플러그인 없이 유연한 프로시저럴 파이프 제작 가능",
+      "limit": "복잡한 네트워크 간 자동 충돌 방지나 다중 분기 최적화는 별도 노드 로직 구축 필요"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Shapes → Spline 및 Modify → Path Deform / Sweep",
+      "how": "스플라인 경로를 그린 뒤 Sweep 모디파이어로 단면을 밀어내어 파이프를 만들고, Spacing Tool이나 프로시저럴 모디파이어로 서포터를 배치합니다.",
+      "strength": "직관적인 스플라인 편집과 스위프 제어로 실무 파이프라인에서 빠른 형태 수정 가능",
+      "limit": "완전한 노드 기반 자동 네트워크 생성은 Max Creation Graph(MCG)나 외부 플러그인 의존"
+    },
+    {
+      "tool": "Maya",
+      "where": "Create → Curve Tools 및 Arnold / Bifrost Graph",
+      "how": "NURBS 커브나 베지어 커브를 기반으로 Extrude 기능을 사용하거나 Bifrost 그래프를 통해 프로시저럴 케이블 및 파이프 클러스터를 생성합니다.",
+      "strength": "Bifrost를 통한 강력한 절차적 곡선 및 인스턴스 분산 처리 능력",
+      "limit": "전통적인 폴리곤 워크플로우와 Bifrost 노드 네트워크 간 학습 곡선이 높음"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Add / Curve / PolyWire / Copy to Points",
+      "how": "Curve 노드나 스플라인 데이터로 선을 그리고 PolyWire 노드로 두께를 주며, Resample과 Copy to Points로 케이블 클립을 자동 배치합니다.",
+      "strength": "업계 최고 수준의 절차적 네트워크 제어, 분기 자동화, 대규모 케이블 번들링 최적화",
+      "limit": "노드 그래프 설계 구조를 이해해야 하므로 초기 진입 장벽이 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Blueprint / PCG (Procedural Content Generation)",
+      "how": "PCG 프레임워크나 스플라인 기반 블루프린트를 활용해 런타임 또는 에디터 상에서 지형을 따라 파이프와 케이블 네트워크를 자동 생성합니다.",
+      "strength": "게임 엔진 내에서 실시간으로 파이프 네트워크를 생성하고 레벨 디자인에 즉시 반영 가능",
+      "limit": "복잡한 프로시저럴 로직은 블루프린트나 PCG 그래프 작성이 필수적임"
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 공장 내부의 대규모 배관 및 케이블 트레이를 절차적으로 자동 생성할 때",
+      "tool": "Houdini",
+      "why": "수백 개의 분기점과 복잡한 충돌 처리를 노드 규칙 하나로 일괄 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "블렌더 환경에서 에셋 제작과 파이프 배치를 한 번에 해결하고 싶을 때",
+      "tool": "Blender",
+      "why": "지오메트리 노드를 통해 커브 데이터만 수정해도 파이프 직경과 서포터가 실시간으로 연동되기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 레벨에서 지형 곡선에 맞춰 실시간으로 케이블을 늘어뜨리고 싶을 때",
+      "tool": "Unreal Engine",
+      "why": "스플라인 블루프린트와 PCG를 결합해 레벨에 맞춘 동적 케이블 배치와 최적화가 가능하기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 곡선 데이터(Curve)를 주고받을 때는 축 시스템(Y-Up vs Z-Up)과 스케일 단위를 통일해야 왜곡이 없습니다.",
+    "FBX 또는 USD 포맷으로 내보낼 때 프로시저럴 지오메트리는 사전에 에디터블 폴리(Editable Poly)로 베이크하거나 히스토리를 정리해야 합니다.",
+    "인스턴스화된 파이프 클립이나 피팅은 내보내기 시 개별 메시로 병합(Merge)할지 인스턴스를 유지할지 파이프라인에 맞춰 결정합니다."
+  ],
+  "apply": [
+    "SF 영화 세트나 우주선 내부 복도에 수많은 전선과 파이프를 지오메트리 노드로 순식간에 채웁니다.",
+    "산업용 플랜트 시각화 프로젝트에서 배관 라우팅 변경 시 노드 값만 조정해 전체 설계를 일괄 수정합니다.",
+    "게임 배경 속 무너진 콘크리트 구조물 사이로 늘어진 철근과 케이블 네트워크를 엔진 내에서 실시간 생성합니다."
+  ],
+  "pitfalls": [
+    "파이프가 꺾이는 지점에 세그먼트가 부족해 면이 깨져 보입니다 → 곡선 분할 수(Resolution/Segments)를 높여 부드러운 단면을 만듭니다.",
+    "지오메트리 노드나 스위프 적용 후 노멀이 안쪽을 향해 어둡게 나옵니다 → 노멀 방향 뒤집힘(Flip Normals)을 확인하고 재계산합니다.",
+    "익스포트 후 파이프 크기가 비정상적으로 큽니다 → 각 DCC의 단위(Unit Scale) 설정이 미적용된 상태인지 확인하고 스케일을 적용(Apply Scale)합니다."
+  ],
+  "at": "2026-12-17T11:48:00+00:00"
+}

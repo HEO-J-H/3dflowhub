@@ -4,25 +4,26 @@
   "tool": "Maya",
   "error": "Error: Skin cluster evaluation failed. Check dependency graph.",
   "title": "Error: Skin cluster evaluation failed. Check dependency graph. 오류 해결 방법",
-  "summary": "Maya에서 스킨 클러스터(Skin Cluster) 연산 중 문제가 발생했을 때 출력되는 오류 메시지입니다. 주로 뼈대와 지오메트리 간의 데이터 처리 오류나 디펜던시 그래프(Dependency Graph) 상의 연결 문제로 인해 발생합니다.",
+  "summary": "Maya에서 뼈대와 메시를 잇는 스킨 Cluster 연산이 깨질 때 발생하는 오류입니다. 히스토리 꼬임이나 정점 개수 변경이 주원인이며, 히스토리 삭제와 재바인딩으로 해결합니다.",
   "causes": [
-    "지오메트리에 히스토리(History)가 꼬였거나 불필요한 노드가 얽혀 있는 경우",
-    "바인드 포즈(Bind Pose)가 손상되었거나 메시의 Vertex 번호/개수가 변경된 경우",
-    "다른 플러그인이나 커스텀 노드와의 충돌로 인해 평가(Evaluation)가 실패한 경우"
+    "히스토리 꼬임 — 메시에 불필요한 노드가 얽혀 디펜던시 Graph 평가가 실패할 때 발생하며, Outliner에서 확인할 수 있습니다.",
+    "바인드 포즈 손상 — 스킨이 묶인 후 정점 번호나 Topology가 임의로 바뀌어 데이터가 어긋날 때 발생합니다.",
+    "노드 충돌 — 외부 플러그인이나 커스텀 노드가 평가 단계에서 충돌을 일으킬 때 발생하며, Script Editor 로그로 파악합니다."
   ],
   "steps": [
-    "메인 메뉴에서 Edit > Delete by Type > History를 실행하여 불필요한 노드 히스토리를 정리합니다.",
-    "Outliner나 Node Editor를 열어 skinCluster 노드와 연관된 왜곡된 연결이나 끊어진 노드를 확인합니다.",
-    "문제가 지속될 경우, 기존 스킨을 언바인드(Unbind Skin)한 후 올바른 바인드 포즈 상태에서 다시 스킨을 적용합니다.",
-    "Script Editor를 열어 오류 발생 시 구체적으로 어떤 노드와 메시에서 실패했는지 에러 로그를 확인합니다."
+    "메인 메뉴에서 Edit > Delete by Type > History를 실행하여 지오메트리의 불필요한 노드 히스토리를 정리합니다.",
+    "Windows > Outliner 또는 Windows > Node Editor를 열어 skinCluster 노드와 연관된 왜곡된 연결을 확인합니다.",
+    "메뉴에서 Skin > Unbind Skin을 실행하여 기존 스킨을 해제합니다. (버전에 따라 메뉴 위치가 다를 수 있습니다.)",
+    "초기 바인드 포즈 상태를 확인한 후, Skin > Bind Skin을 다시 실행하여 올바르게 스킨을 적용합니다.",
+    "Windows > General Editors > Script Editor를 열어 오류 발생 시 구체적으로 실패한 노드와 메시를 확인합니다."
   ],
   "check": [
-    "Viewport에서 캐릭터의 뼈대를 움직였을 때 메시가 깨짐 없이 정상적으로 따라오는지 확인합니다.",
-    "Script Editor에 더 이상 'Skin cluster evaluation failed' 관련 에러가 출력되지 않는지 확인합니다."
+    "Viewport에서 뼈대를 움직였을 때 메시가 깨짐 없이 정상적으로 따라오는지 확인합니다.",
+    "Script Editor에 'Skin cluster evaluation failed' 에러가 더 이상 출력되지 않는지 확인합니다."
   ],
   "prevent": [
-    "스킨 작업 완료 후 불필요한 히스토리를 정리하기 전에 반드시 백업 파일을 남깁니다.",
-    "웨이트 수정 작업 중에는 지오메트리의 Vertex 구조나 Topology를 임의로 변경하지 않습니다."
+    "스킨 작업 완료 후 히스토리를 정리하기 전에 반드시 백업 파일을 남깁니다.",
+    "웨이트 작업 중에는 지오메트리의 Vertex 구조나 Topology를 임의로 변경하지 않습니다."
   ],
   "keywords": [
     "Maya 스킨 에러",
@@ -46,5 +47,21 @@
       "author": "CloudNativeWorks"
     }
   ],
-  "visuals_at": "2026-11-13T02:49:58+00:00"
+  "visuals_at": "2026-11-13T02:49:58+00:00",
+  "improved_at": "2026-12-17T11:46:21+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "히스토리 삭제 후에도 에러가 지속될 때 → Node Editor에서 끊어진 노드 연결을 수동으로 정리합니다.",
+    "다른 파일로 가져오기(Import) 후 스킨이 깨질 때 → 네임스페이스 충돌을 확인하고 네임스페이스를 정리한 뒤 다시 바인드합니다."
+  ],
+  "faq": [
+    {
+      "q": "스킨을 다시 바인드하면 기존에 공들여 칠한 웨이트가 다 날아가나요?",
+      "a": "네, 일반적인 Unbind 후 Bind를 거치면 웨이트가 초기화됩니다. 웨이트를 보존하려면 Unbind Skin 옵션에서 Keep History를 켜거나, 고정된 웨이트를 맵 파일(Weights Import/Export)로 미리 백업해 두어야 합니다."
+    },
+    {
+      "q": "Script Editor에서 어떤 내용을 확인해야 하나요?",
+      "a": "오류 메시지 라인에 함께 출력되는 특정 노드 이름이나 메시의 Transform 이름을 확인하여, 문제가 발생한 부위가 캐릭터의 어느 파츠인지 특정할 수 있습니다."
+    }
+  ]
 }
