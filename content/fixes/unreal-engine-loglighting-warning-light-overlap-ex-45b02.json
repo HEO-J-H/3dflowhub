@@ -4,21 +4,21 @@
   "tool": "Unreal Engine",
   "error": "LogLighting: Warning: Light overlap exceeds maximum allowed limit for mobile preview",
   "title": "LogLighting: Warning: Light overlap exceeds maximum allowed limit for mobile pre",
-  "summary": "Unreal Engine 모바일 프리뷰에서 허용된 최대 겹침 개수를 초과하는 실시간 Light가 겹칠 때 발생하는 경고 메시지입니다. 모바일 플랫폼의 성능 한계로 인해 과도한 Light 오버랩이 발생하면 렌더링 부하가 커지고 시각적 결함이 생길 수 있습니다.",
+  "summary": "Unreal Engine 모바일 Preview에서 허용된 최대 겹침 개수를 초과하는 실시간 Light가 겹칠 때 발생하는 경고입니다. 다수의 실시간 Light 영향 반경이 겹칠 때 발생하며, Details 패널에서 Attenuation Radius를 줄이거나 Mobility를 Static으로 변경해 해결합니다.",
   "causes": [
-    "모바일 프리뷰 모드에서 허용된 제한 개수를 초과하는 다수의 실시간 Light가 서로 겹쳐 있을 때",
-    "모바일 프로젝트에서 고가의 스태틱 Light 대신 다이내믹 Light를 과도하게 배치했을 때",
-    "Light의 영향 반경(Attenuation Radius)이 지나치게 넓어 인접한 라이트들과 불필요하게 겹칠 때"
+    "모바일 Preview 모드에서 허용된 제한 개수를 초과하는 다수의 실시간 Light가 서로 겹쳐 있을 때 — Viewport 통계와 Output Log를 통해 경고와 프레임 드랍으로 확인",
+    "모바일 프로젝트에서 비용이 큰 다이내믹 Light를 과도하게 배치했을 때 — Light 컴포넌트의 Mobility 설정으로 확인",
+    "Light의 영향 반경(Attenuation Radius)이 지나치게 넓어 인접한 라이트들과 불필요하게 겹칠 때 — Viewport에서 Light의 와이어프레임 구체 크기로 확인"
   ],
   "steps": [
-    "Viewport 상단 모드 메뉴에서 Preview Rendering Level을 확인하여 모바일 프리뷰 환경이 맞는지 점검합니다.",
+    "Viewport 상단 모드 메뉴에서 Preview Rendering Level을 확인하여 모바일 Preview 환경이 맞는지 점검합니다.",
     "문제의 Light를 선택하고 Details 패널에서 Attenuation Radius 값을 줄여 Light 간 겹침 범위를 축소합니다.",
     "Details 패널의 Mobility 설정을 Static으로 변경하여 모바일에서 비용이 큰 다이내믹 연산을 줄입니다.",
     "불필요하게 밀집된 Light를 삭제하거나 통합하여 Light 겹침 허용 한도 내로 조정합니다."
   ],
   "check": [
     "Output Log에서 해당 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "모바일 프리뷰 화면에서 Light 겹침으로 인한 과도한 밝기나 렌더링 깨짐 현상이 사라졌는지 확인합니다."
+    "모바일 Preview 화면에서 Light 겹침으로 인한 과도한 밝기나 렌더링 깨짐 현상이 사라졌는지 확인합니다."
   ],
   "prevent": [
     "모바일 플랫폼 타겟 프로젝트에서는 Light 배치 시 영향 반경이 서로 겹치지 않도록 간격을 유지합니다.",
@@ -46,5 +46,21 @@
       "author": "3D Dreamer"
     }
   ],
-  "visuals_at": "2026-12-12T04:41:02+00:00"
+  "visuals_at": "2026-12-12T04:41:02+00:00",
+  "improved_at": "2026-12-17T18:07:28+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "모바일 빌드에서 조명 밀도 한도 초과로 성능 저하가 발생할 때 — Shader Complexity 뷰모드를 확인하고 Light 개수 최적화",
+    "PC Preview에서는 정상이나 모바일 패키징 후 빛이 깨질 때 — Project Settings에서 모바일 최대 동적 Light 제한 값 조정"
+  ],
+  "faq": [
+    {
+      "q": "모바일 프리뷰에서 왜 이런 경고가 발생하나요?",
+      "a": "모바일 기기는 GPU 성능과 실시간 연산 가능한 Light 개수에 엄격한 하드웨어 제한이 있어, Light가 많이 겹치면 렌더링 부하와 시각적 오류를 막기 위해 엔진이 경고를 출력합니다."
+    },
+    {
+      "q": "Mobility를 Static으로 바꾸면 어떤 점이 달라지나요?",
+      "a": "Static으로 설정된 Light는 Runtime에 실시간 연산을 하지 않고 Lightmass를 통해 미리 구워지므로 모바일 환경에서 렌더링 부하를 크게 줄일 수 있습니다."
+    }
+  ]
 }

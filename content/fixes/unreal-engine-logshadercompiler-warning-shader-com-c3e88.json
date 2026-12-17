@@ -4,17 +4,17 @@
   "tool": "Unreal Engine",
   "error": "LogShaderCompiler: Warning: Shader compilation failed because HLSL syntax error",
   "title": "LogShaderCompiler: Warning: Shader compilation failed because HLSL syntax error ",
-  "summary": "Unreal Engine에서 커스텀 머티리얼 노드나 Shader 코드를 컴파일할 때 HLSL 문법에 오류가 있어 빌드에 실패했음을 알리는 경고 및 오류 메시지입니다. 주로 괄호 누락, 오타, 잘못된 변수 선언 등으로 인해 발생합니다.",
+  "summary": "Unreal Engine에서 커스텀 머티리얼 노드의 HLSL 문법 오류로 Shader Compile이 실패하는 현상입니다. 괄호나 세미콜론 누락이 원인이며, Material Editor의 Custom 노드 코드를 수정해 해결합니다.",
   "causes": [
-    "Custom Material Node 내부의 HLSL 코드에 오타나 구문 오류가 있는 경우",
-    "지원되지 않는 HLSL 함수나 잘못된 데이터 타입(Type)을 사용한 경우",
-    "세미콜론(;)이나 중괄호({}) 등 필수 문법 요소가 누락된 경우"
+    "Custom 노드 코드 오타 — Material Editor의 Custom 노드 Details 패널 Code 입력창에서 빨간색 Compile 에러 라인과 코드 구문을 대조해 확인합니다.",
+    "데이터 타입 불일치 — HLSL 함수 인자와 변수 선언부가 언어 규격에 맞는지 Output Log 패널의 에러 메시지로 파악합니다.",
+    "필수 기호 누락 — 중괄호나 세미콜론이 빠졌는지 코드 전체를 검토합니다."
   ],
   "steps": [
-    "Output Log 패널에서 빨간색으로 표시된 Compile 실패 라인과 오류 코드를 확인합니다.",
+    "Window → Developer Tools → Output Log 패널을 열어 빨간색으로 표시된 Compile 실패 라인과 오류 코드를 확인합니다.",
     "Content Browser에서 문제가 발생한 Material 에셋을 더블 클릭하여 Material Editor를 엽니다.",
-    "Custom 노드를 선택하고 Details 패널의 Code 입력창에서 HLSL 코드를 검토합니다.",
-    "오류가 발생한 줄의 문법(세미콜론 누락, 괄호 짝, 변수명 오타 등)을 수정합니다.",
+    "Custom 노드를 Mouse로 클릭하여 선택합니다.",
+    "Details 패널의 Code 입력창에서 문제가 된 줄의 세미콜론, 괄호 짝, 변수명 오타를 수정합니다.",
     "Material Editor 상단의 Apply 버튼을 눌러 Shader를 다시 컴파일합니다."
   ],
   "check": [
@@ -23,7 +23,7 @@
   ],
   "prevent": [
     "복잡한 커스텀 HLSL 코드는 외부 코드 에디터에서 문법을 먼저 검증한 뒤 붙여넣습니다.",
-    "HLSL 작성 시 변수 타입과 함수 인자 규격이 Unreal Engine의 Shader 환경과 일치하는지 확인합니다."
+    "HLSL 작성 시 변수 타입과 함수 인자 규격이 Unreal Engine Shader 환경과 일치하는지 확인합니다."
   ],
   "keywords": [
     "Unreal Engine HLSL syntax error",
@@ -47,5 +47,21 @@
       "author": "Andras Gregori"
     }
   ],
-  "visuals_at": "2026-12-09T00:47:04+00:00"
+  "visuals_at": "2026-12-09T00:47:04+00:00",
+  "improved_at": "2026-12-17T18:07:08+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Shader 모델 버전 불일치로 Compile이 실패할 때 → Project Settings → Rendering에서 지원하는 Shader Model 설정을 확인합니다.",
+    "include 파일 경로 오류로 빌드가 멈출 때 → Custom 노드 내부의 #include 경로와 가상 디렉터리 설정을 점검합니다."
+  ],
+  "faq": [
+    {
+      "q": "Custom 노드에서 어떤 에디터를 써서 코드를 작성해야 하나요?",
+      "a": "Unreal Engine 기본 Details 패널의 Code 입력창 외에도, Visual Studio Code 같은 외부 텍스트 에디터에서 HLSL 문법 검사를 거친 뒤 붙여넣는 방식을 권장합니다."
+    },
+    {
+      "q": "Apply를 눌러도 컴파일 에러가 사라지지 않아요.",
+      "a": "Output Log를 참조해 에러가 발생한 정확한 줄 번호로 이동한 뒤, 세미콜론(;)이나 괄호 닫기 누락 여부를 다시 확인하고 Apply를 누릅니다."
+    }
+  ]
 }

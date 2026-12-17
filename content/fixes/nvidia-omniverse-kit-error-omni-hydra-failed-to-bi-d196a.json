@@ -4,17 +4,18 @@
   "tool": "NVIDIA Omniverse",
   "error": "Kit: [Error] [omni.hydra] Failed to bind material because USD shader path is invalid",
   "title": "Kit: [Error] [omni.hydra] Failed to bind material because USD shader path is inv",
-  "summary": "NVIDIA Omniverse에서 USD 머티리얼을 오브젝트에 바인딩(Bind)할 때, 지정한 USD Shader Primitive의 경로(Path)가 잘못되었거나 존재하지 않아 발생하는 오류입니다.",
+  "summary": "NVIDIA Omniverse에서 USD 머티리얼을 바인딩할 때 지정한 Shader 경로가 잘못되어 발생하는 오류입니다. Stage 패널에서 경로를 확인하고 다시 지정하여 해결합니다.",
   "causes": [
-    "Stage 내에서 머티리얼 또는 Shader 프라이머의 경로(Path)가 이름 변경이나 이동으로 인해 변경되었음",
-    "USD 파일 외부 참조(Reference)나 서브레이어(Sublayer)에서 대상 Shader 경로를 찾지 못함",
-    "Python 스크립트나 USD API를 통한 바인딩 중 잘못된 문자열 경로(Path)를 입력함"
+    "Stage 내 프라이머(Prim) 경로 변경 — Stage 패널에서 머티리얼이나 Shader의 이름이 바뀌었는지 확인합니다.",
+    "외부 참조(Reference) 파일 유실 — Layers 패널에서 소스 파일 경로와 내부 구조를 점검합니다.",
+    "잘못된 USD API 경로 입력 — Python Script 실행 시 지정한 문자열 경로를 검토합니다."
   ],
   "steps": [
-    "Stage 패널을 열어 바인딩하려는 머티리얼과 Shader의 실제 경로(Prim Path)가 올바른지 확인합니다.",
-    "오류 메시지에 언급된 경로와 실제 Stage 계층 구조의 경로가 일치하는지 비교합니다.",
-    "경로가 변경되었다면 Material Binding API 또는 속성(Property) 창에서 올바른 Shader Primitive를 다시 지정합니다.",
-    "외신 참조(Reference)된 파일이라면 레이어(Layers) 패널에서 소스 파일 경로와 내부 프라이브 구조를 점검합니다."
+    "Stage 패널을 엽니다.",
+    "바인딩하려는 머티리얼과 Shader의 실제 Prim Path가 올바른지 확인합니다.",
+    "오류 메시지에 나온 경로와 Stage 계층 구조의 경로가 일치하는지 비교합니다.",
+    "Property 패널에서 Material Binding API를 통해 올바른 Shader Primitive를 다시 지정합니다.",
+    "Layers 패널에서 참조된 파일의 소스 경로와 내부 프라이프 구조를 점검합니다."
   ],
   "check": [
     "콘솔 창에서 [omni.hydra] 관련 Material Bind 오류 메시지가 더 이상 출력되지 않는지 확인합니다.",
@@ -22,7 +23,7 @@
   ],
   "prevent": [
     "Stage 내에서 프라이머(Prim)의 이름을 변경할 때는 바인딩된 관계(Relationship)가 끊어지지 않도록 주의합니다.",
-    "상대 경로 또는 USD API를 사용할 때는 경로 유효성 검증 로직을 포함합니다."
+    "USD API를 사용할 때는 경로 유효성 검증 로직을 포함합니다."
   ],
   "keywords": [
     "Omniverse 오류",
@@ -46,5 +47,21 @@
       "author": "TechLover"
     }
   ],
-  "visuals_at": "2026-11-28T08:49:51+00:00"
+  "visuals_at": "2026-11-28T08:49:51+00:00",
+  "improved_at": "2026-12-17T18:06:58+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "참조된 외부 USD 파일의 경로가 바뀐 경우 → Layers 패널에서 경로를 재지정합니다.",
+    "Python Script 실행 중 오타가 난 경우 → 코드 내 Prim Path 문자열을 수정합니다."
+  ],
+  "faq": [
+    {
+      "q": "Stage 패널은 어디에서 열 수 있나요?",
+      "a": "상단 메뉴 Window 패널 목록에서 Stage를 선택해 열 수 있습니다."
+    },
+    {
+      "q": "머티리얼 바인딩이 계속 풀리는 이유는 무엇인가요?",
+      "a": "Prim 이름이 변경되었거나 외부 레퍼런스 파일이 올바르게 로드되지 않았을 때 발생합니다."
+    }
+  ]
 }
