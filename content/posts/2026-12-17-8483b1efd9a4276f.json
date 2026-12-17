@@ -35,6 +35,16 @@
     {
       "heading": "Software 및 하드웨어 사전 요구 사항",
       "body": "동작을 위해서는 NVIDIA Blackwell 또는 Ada Lovelace 아키텍처 기반 RTX GPU와 최신 NVIDIA Driver R620 U4가 필요합니다. 참고로 NVFP4는 Ada Lovelace 아키텍처를 지원하지 않으므로 FP8 튜토리얼만 적용할 수 있습니다. Python 3.11 이상, CUDA 13용으로 빌드된 PyTorch 2.x, TensorRT-RTX 1.7 이상 버전이 요구됩니다."
+    },
+    {
+      "heading": "Torch-TensorRT-RTX를 활용한 FLUX 디노이징 트랜스포머 Compile 워크플로",
+      "body": "NVIDIA TensorRT RTX를 이용해 디퓨전 모델의 추론 속도를 높이려면 먼저 torch.export를 통해 디노이징 트랜스포머를 내보내야 합니다. 그 후 Torch-TensorRT-RTX를 사용하여 TensorRT RTX 엔진으로 사전 Compile 과정을 거칩니다. 완성된 엔진은 표준 Hugging Face Diffusers 파이프라인에 그대로 교체하여 사용할 수 있으며, ONNX를 직접 작성하거나 복잡한 새로운 Runtime API를 배울 필요 없이 기존 파이프라인 구조를 그대로 유지하면서 성능 최적화를 적용할 수 있습니다.",
+      "added": true
+    },
+    {
+      "heading": "NVIDIA RTX GPU 환경에서의 하드웨어 및 Software 요구 사항",
+      "body": "해당 최적화 워크플로를 원활하게 구동하기 위해서는 NVIDIA Blackwell 또는 Ada Lovelace 아키텍처 기반의 RTX GPU와 최신 NVIDIA Driver R620 U4가 필수적입니다. 주의할 점으로 NVFP4 정밀도는 Ada Lovelace 아키텍처를 지원하지 않으므로 FP8 튜토리얼만 적용 가능합니다. 개발 환경 측면에서는 Python 3.11 이상 버전과 CUDA 13용으로 빌드된 PyTorch 2.x, 그리고 TensorRT-RTX 1.7 이상 버전이 요구됩니다.",
+      "added": true
     }
   ],
   "faq": [
@@ -45,6 +55,14 @@
     {
       "q": "이 워크플로를 사용하려면 Hugging Face Diffusers 파이프라인을 완전히 갈아엎어야 하나요?",
       "a": "아니오. 사전 컴파일된 TensorRT RTX 엔진을 표준 Hugging Face Diffusers 파이프라인에 그대로 집어넣는 방식이므로 파이프라인을 재구성할 필요가 없습니다."
+    },
+    {
+      "q": "PyTorch eager 방식과 비교했을 때 TensorRT RTX 적용 시 속도와 메모리 개선 효과는 어느 정도인가요?",
+      "a": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition 환경에서 FLUX.2 Klein 4B와 FLUX 3 Image Klein 모델을 테스트한 결과, PyTorch eager 방식보다 최대 3.30배 빠른 이미지 생성 속도를 기록했습니다. 동시에 피크 GPU 메모리 사용량도 약 4분의 1가량 줄어드는 성능 및 메모리 최적화 효과를 보여줍니다."
+    },
+    {
+      "q": "기본 PyTorch Inductor Compile과 비교했을 때 TensorRT RTX의 차이점은 무엇인가요?",
+      "a": "기본 PyTorch Inductor Compile은 FP8 FLUX 모델에서 eager 방식 대비 약 1.1배 속도 향상에 그치는 반면, NVIDIA TensorRT RTX와 torch.export를 조합하면 이 한계를 뛰어넘어 최대 3.3배에 달하는 추론 가속 성능을 끌어낼 수 있습니다."
     }
   ],
   "media": {
@@ -54,5 +72,23 @@
   "collected_at": "2026-12-17T16:57:13.684419+00:00",
   "notion_id": "",
   "id": "2026-12-17-8483b1efd9a4276f",
-  "img_ok": "2026-12-17T16:57:13+00:00"
+  "img_ok": "2026-12-17T16:57:13+00:00",
+  "refs": [],
+  "videos": [
+    {
+      "id": "t2HYd5MF5b4",
+      "title": "Build an RTX USD Viewer With NVIDIA Omniverse and One AI Agent Prompt",
+      "author": "NVIDIA Omniverse"
+    },
+    {
+      "id": "Ol-bCNBgyFw",
+      "title": "How to Install NVIDIA Omniverse",
+      "author": "JSFILMZ"
+    }
+  ],
+  "enriched_at": "2026-12-17T18:39:17+00:00",
+  "quality": {
+    "before": 1056,
+    "after": 1633
+  }
 }
