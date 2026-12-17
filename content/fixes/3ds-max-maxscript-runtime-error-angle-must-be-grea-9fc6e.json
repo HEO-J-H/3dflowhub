@@ -4,20 +4,21 @@
   "tool": "3ds Max",
   "error": "MAXScript: Runtime error: Angle must be greater than zero",
   "title": "MAXScript: Runtime error: Angle must be greater than zero 오류 해결",
-  "summary": "MAXScript 실행 중 각도를 요구하는 파라미터나 함수에 0 또는 음수 값이 전달되어 발생하는 런타임 오류입니다. 주로 회전값이나 각도를 설정하는 Script 연산에서 허용되지 않는 범위의 숫자가 입력될 때 나타납니다.",
+  "summary": "MAXScript 실행 중 각도 파라미터나 함수에 0 또는 음수가 전달되어 발생하는 Runtime 오류입니다. 회전 계산이나 UI 입력값 범위를 검토하고 조건문을 추가해 해결합니다.",
   "causes": [
-    "Script 변수 계산 결과로 각도가 0도 이하로 떨어진 경우",
-    "사용자 입력 UI(Spinner 등)에서 0 이하의 값이 잘못 전달된 경우",
-    "회전 관련 함수(예: rotate, angle 등)의 인자값 누락 또는 잘못된 데이터 타입 지정"
+    "Script 변수 계산 결과 — 각도가 0도 이하로 떨어진 경우 MAXScript Listener 창의 에러 메시지 라인을 확인합니다.",
+    "사용자 입력 UI 스피너 값 — 0 이하의 값이 잘못 전달된 경우 해당 Script의 range 속성을 검토합니다.",
+    "회전 관련 함수 인자값 누락 — angle이나 rotation 파라미터에 허용되지 않는 숫자가 지정되었는지 코드를 확인합니다."
   ],
   "steps": [
-    "Script Editor(MAXScript Listener)를 열어 오류가 발생한 코드 라인을 확인합니다.",
-    "각도를 지정하는 변수나 파라미터(예: angle, rotation 등)에 전달되는 값이 0보다 큰지 확인하는 조건문(if expression)을 추가합니다.",
-    "UI 스피너(Spinner)나 슬라이더의 레인지(range) 속성에서 최솟값이 0.001 또는 0보다 크게 설정되어 있는지 검토합니다.",
-    "필요한 경우 max() 함수를 사용하여 입력값이 항상 최소값 이상을 유지하도록 수정합니다 (예: angle = amin 0.01 current_angle)."
+    "MAXScript 메뉴(Scripting → MAXScript Listener)를 열어 오류가 발생한 코드 라인을 확인합니다.",
+    "Script 코드에서 각도를 지정하는 변수나 파라미터에 전달되는 값이 0보다 큰지 검사하는 조건문(if expression)을 추가합니다.",
+    "UI 스피너(Spinner)나 슬라이더 정의부의 range 속성에서 최솟값이 0보다 크게 설정되어 있는지 검토합니다.",
+    "필요한 경우 amin 함수나 조건식을 사용하여 입력값이 항상 최소값 이상을 유지하도록 수정합니다.",
+    "수정된 Script를 다시 실행하고 Viewport에서 오브젝트가 정상적으로 회전하는지 확인합니다."
   ],
   "check": [
-    "수정된 MAXScript 코드를 다시 실행했을 때 Listener 창에 런타임 오류가 더 이상 표시되지 않는지 확인합니다.",
+    "수정된 MAXScript 코드를 다시 실행했을 때 Listener 창에 Runtime 오류가 더 이상 표시되지 않는지 확인합니다.",
     "Viewport에서 대상 오브젝트나 뼈대가 정상적으로 회전 및 생성되는지 확인합니다."
   ],
   "prevent": [
@@ -52,5 +53,21 @@
     "score": 10,
     "defects": [],
     "fix_hint": "MAXScript 런타임 오류 해결 가이드의 원인과 해결 절차가 정확하며 공식 영문 UI 명칭이 잘 반영되어 있습니다."
-  }
+  },
+  "improved_at": "2026-12-17T14:58:15+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "스케일 값에 0이 입력되어 발생하는 Runtime error: Scale must be non-zero — 스케일 변수나 UI 레인지의 최솟값을 0보다 크게 수정합니다.",
+    "음수 반경으로 인해 발생하는 Runtime error: Radius must be greater than zero — 생성 Script의 파라미터 유효성 검사 조건문을 보완합니다."
+  ],
+  "faq": [
+    {
+      "q": "MAXScript Listener 창은 어떻게 여나요?",
+      "a": "상단 메뉴 바에서 Scripting → MAXScript Listener를 선택하거나 키보드의 F11을 누르면 열립니다."
+    },
+    {
+      "q": "코드에서 값이 0 이하인지 어떻게 확인하나요?",
+      "a": "if 변수 <= 0 이라는 조건문을 추가하여 값이 0 이하일 때 기본값을 할당하거나 오류를 방지하는 방식으로 코드를 작성합니다."
+    }
+  ]
 }
