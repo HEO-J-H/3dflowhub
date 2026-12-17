@@ -1,0 +1,36 @@
+{
+  "id": "maya-error-file-line-x-the-blendshape-weight-comma-98c6a",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The blendShape weight command failed because target index is out of range",
+  "title": "# Error: file: line X: The blendShape weight command failed because target index",
+  "summary": "Maya에서 blendShape 명령어로 가중치를 조절하거나 Script를 실행할 때 존재하지 않는 타겟 인덱스를 지정하여 발생하는 오류입니다. 주로 삭제되었거나 잘못된 번호의 타겟을 호출할 때 나타납니다.",
+  "causes": [
+    "이미 삭제되거나 누락된 타겟 셰이프의 인덱스 번호를 스크립트나 애니메이션 커브가 참조할 때",
+    "MEL 또는 Python Script에서 target index 범위를 벗어난 숫자를 입력했을 때",
+    "Shape Editor에서 타겟을 삭제한 후 연결이 꼬인 상태에서 가중치를 조절할 때"
+  ],
+  "steps": [
+    "Attribute Editor에서 해당 blendShape 노드를 선택합니다.",
+    "Weight List 및 Input Target 항목에서 비어 있거나 잘못 연결된 타겟 속성을 확인합니다.",
+    "Script 에디터에서 에러가 발생한 라인을 확인하고, 지정된 타겟 인덱스가 실제 존재하는지 검토합니다.",
+    "불필요하게 꼬인 노드는 삭제하고, Shape Editor를 통해 타겟을 다시 정확하게 등록합니다."
+  ],
+  "check": [
+    "Script 에디터에서 해당 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Channel Box나 Shape Editor에서 슬라이더를 조절할 때오류 없이 정상적으로 변형되는지 확인합니다."
+  ],
+  "prevent": [
+    "타겟을 삭제할 때는 Script 연결이 끊어지지 않았는지 먼저 확인합니다.",
+    "자동화 Script를 작성할 때 blendShape 타겟 개수 범위를 확인하는 조건문을 포함합니다."
+  ],
+  "keywords": [
+    "Maya blendShape target index 오류",
+    "blendShape weight command failed",
+    "Maya BlendShape 인덱스 에러",
+    "target index out of range Maya"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-17T07:54:55+00:00"
+}
