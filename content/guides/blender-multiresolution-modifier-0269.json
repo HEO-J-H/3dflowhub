@@ -5,18 +5,18 @@
   "group": "스컬프트",
   "name": "Multiresolution modifier",
   "title": "Multires — 단계별 조각",
-  "summary": "Blender의 Multiresolution Modifier는 클레이를 빚듯 모델의 세밀한 주름과 피부 질감을 단계별로 조각할 수 있는 도구이며, 캐릭터 스컬프팅과 하이폴리곤 세부 디테일을 관리할 때 쓴다.",
+  "summary": "Blender의 Multiresolution Modifier는 Subdivision Surface와 유사하게 메쉬를 세분화하면서 Sculpt Mode에서 직접 세부 단계를 조각할 때 쓰는 기능이다.",
   "when": [
-    "캐릭터의 얼굴 주름이나 피부 텍스처를 스컬프팅할 때",
-    "하이폴리곤 오브젝트의 세부 디테일을 단계별로 나누어 관리하고 싶을 때",
-    "Baking을 위해 고해상도 메쉬의 디테일 데이터가 필요할 때"
+    "서브디비전 서피스처럼 메쉬를 세분화하면서 스컬프팅 모드에서 세부 단계를 직접 조각할 때",
+    "고해상도 스컬프팅 데이터를 외부 .btx 파일로 저장하거나 Base 메쉬 형태로 정렬할 때",
+    "Baking 기능을 통해 고해상도 디테일 데이터를 저해상도 메쉬나 텍스처로 옮길 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Properties 패널에서 Modifier 속성 탭을 엽니다.",
-    "Add Modifier 메뉴에서 Generate 항목 아래의 Multiresolution을 선택합니다.",
-    "모드 전환 메뉴에서 Sculpt Mode로 진입합니다.",
-    "Modifier 패널에서 Subdivide 버튼을 눌러 분할 단계를 높입니다.",
-    "스컬프팅 브러시로 메쉬 표면에 세부 디테일을 조각합니다."
+    "오브젝트를 선택하고 Properties 패널에서 Modify 또는 Generate 패널의 Add Modifier 메뉴를 엽니다.",
+    "Modifier List에서 Multiresolution을 선택해 추가합니다.",
+    "Alt + 1 또는 Alt + 2 단축키나 모드 전환 메뉴를 사용해 Sculpt Mode로 진입합니다.",
+    "Modifier 패널에서 Subdivide 버튼을 눌러 세분화 단계를 높입니다.",
+    "스컬프팅 브러시로 메쉬 표면을 조각합니다."
   ],
   "params": [
     {
@@ -46,34 +46,33 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 얼굴 주름 표현",
+      "title": "캐릭터 얼굴 디테일 조각",
       "steps": [
-        "기본 두상 모델에 Multiresolution Modifier를 추가한다.",
-        "Subdivide를 3단계 이상 높여 메쉬 Resolution를 확보한다.",
-        "Sculpt Mode에서 Crease 브러시로 눈가와 입가 주름을 그린다."
+        "기본 모델에 Multiresolution Modifier를 추가한다.",
+        "Subdivide를 눌러 분할 단계를 높인다.",
+        "Sculpt Mode에서 브러시로 세부 주름을 조각한다."
       ]
     },
     {
-      "title": "갑옷 표면 흠집 작업",
+      "title": "외부 파일로 Display이스먼트 저장",
       "steps": [
-        "갑옷 메쉬에 Multiresolution을 적용한다.",
-        "면을 충분히 늘린 뒤 Scrape 브러시를 선택한다.",
-        "금속이 찍히고 긁힌 자국을 스컬프팅한다."
+        "하이폴리곤 스컬프팅 데이터를 만든다.",
+        "Advanced 항목에서 Save External을 선택한다.",
+        "Display이스먼트 데이터를 .btx 외부 파일로 저장한다."
       ]
     },
     {
-      "title": "옷감 질감과 주름 묘사",
+      "title": "Base 메쉬와 고해상도 형태 정렬",
       "steps": [
-        "의류 모델에 Multiresolution Modifier를 추가한다.",
-        "Levels Viewport를 적절히 낮춰 작업 속도를 유지한다.",
-        "Draw와 Inflate 브러시로 천이 접히는 볼륨감을 만든다."
+        "세분화된 상태에서 Shape 항목의 Conform Base를 실행한다.",
+        "Base 메쉬의 Vertex 위치를 세분화된 형태와 일치시킨다."
       ]
     }
   ],
   "mistakes": [
-    "낮은 단계에서 과도한 디테일 조각 → Subdivide 단계를 충분히 올린 뒤 세부 조각을 진행한다.",
-    "Viewport와 렌더 단계 설정 혼동 → 컴퓨터 사양에 맞춰 Levels Viewport와 Render 값을 다르게 조절한다.",
-    "스케일 값 미적용 → Modifier 추가 전 Object 모드에서 Ctrl+A를 눌러 스케일을 적용한다."
+    "지오메트리를 바꾸는 모디파이어보다 위에 배치하려고 할 때 → Multiresolution은 지오메트리를 변경하는 모디파이어보다 스택 위로 배치할 수 없다.",
+    "낮은 단계에서 세부 묘사를 할 때 → Subdivide 단계를 높여 고해상도 레벨에서 조각한다.",
+    "스컬프팅 Hotkey가 안 먹힐 때 → Sculpt 모드에서 Alt + 1 또는 Alt + 2를 눌러 단계를 조절한다."
   ],
   "related": [
     "Subdivision Surface",
@@ -104,7 +103,10 @@
     "Multiresolution"
   ],
   "at": "2026-10-31T01:59:47.810012+00:00",
-  "improved_at": "2026-12-06T11:34:41.552895+00:00",
-  "improve_note": "메뉴 경로 수정, 예시 3개 및 실수 항목 정비",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Multiresolution%20modifier"
+  "improved_at": "2026-12-17T01:24:47.177873+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 단축키(Alt-1, Alt-2)를 바로잡고, 모디파이어 스택 제약 사항과 외부 저장 및 형태 정렬 옵션을 반영함.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Multiresolution%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-17T01:24:47.177873+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,18 +5,17 @@
   "group": "스컬프트",
   "name": "Dyntopo",
   "title": "Dyntopo — 동적 토폴로지",
-  "summary": "Blender Dyntopo(Dynamic Topology)는 브러시가 닿는 부분에만 실시간으로 폴리곤을 생성하고 정리하는 스컬프팅 기능입니다. 세그먼트 밀도를 미리 정하지 않고 인체나 크리처의 형태를 자유롭게 빚을 때 씁니다.",
+  "summary": "Blender Dyntopo(Dynamic Topology)는 브러시 스트로크에 맞춰 실시간으로 폴리곤을 쪼개고 정리하는 스컬프팅 기능입니다. 세그먼트 밀도를 미리 정하지 않고 자유롭게 형태를 빚을 때 씁니다.",
   "when": [
-    "컨셉 아트 단계에서 인체나 크리처의 형태를 자유롭게 스케치하듯 잡을 때",
-    "디테일한 주름이나 뿔 같은 돌출부를 기존 면의 부족함 없이 파고들고 싶을 때",
-    "Blockout 이후 디테일 스컬프팅으로 넘어가는 과도기 과정에서"
+    "브러시 스트로크에 맞춰 실시간으로 폴리곤을 쪼개며 형태를 빚을 때",
+    "오브젝트 전체의 디테일 밀도를 균일하게 채우고 싶을 때",
+    "카메라와의 거리에 따라 상대적인 디테일 크기를 조절하며 스컬프팅할 때"
   ],
   "steps": [
-    "스컬프팅할 오브젝트를 선택하고 모드 메뉴에서 Sculpt Mode로 전환합니다.",
-    "상단 헤더 메뉴의 Dyntopo 체크박스를 클릭해 활성화합니다.",
-    "Dyntopo 드롭다운 메뉴에서 Detail Type과 크기를 설정합니다.",
-    "브러시 크기(F)와 Detail Size를 조정한 뒤 Viewport에서 메시를 드래그합니다.",
-    "Flood Fill 버튼을 눌러 전체 메시의 디테일을 균일하게 정리합니다."
+    "Sculpt Mode로 전환합니다.",
+    "Sidebar의 Tool 패널에서 Dyntopo 체크박스를 클릭해 활성화합니다.",
+    "Detail Type을 선택하고 Detail Size를 설정합니다.",
+    "브러시로 메시를 스트로크하여 Topology를 실시간으로 수정합니다."
   ],
   "params": [
     {
@@ -38,34 +37,31 @@
   ],
   "examples": [
     {
-      "title": "몬스터의 뿔이나 돌출부 만들기",
+      "title": "뿔이나 돌출부 형태 잡기",
       "steps": [
-        "기본 구체에서 Dyntopo를 켜고 Draw 브러시로 뿔의 위치를 당겨냅니다.",
-        "Detail Size를 낮추어 뾰족한 끝부분의 폴리곤 밀도를 높입니다.",
-        "Snake Hook 브러시로 뿔을 길게 늘리며 세부 형태를 잡습니다."
+        "기본 구체에서 Dyntopo를 켭니다.",
+        "Draw 브러시로 뿔을 당겨냅니다."
       ]
     },
     {
-      "title": "얼굴 표정과 피부 주름 스컬프팅",
+      "title": "일정한 디테일 유지하기",
       "steps": [
-        "기본 인체 모델의 Sculpt Mode에서 Dyntopo를 활성화합니다.",
-        "Crease 브러시를 이용해 눈가와 입가 주변에 선을 긋습니다.",
-        "Inflate 브러시로 광대나 볼의 볼륨감을 유기적으로 살려냅니다."
+        "Constant Detail을 선택합니다.",
+        "스포이트 아이콘으로 특정 영역의 디테일 값을 샘플링합니다."
       ]
     },
     {
-      "title": "갑옷의 거친 질감 표현하기",
+      "title": "전체 메시 디테일 재배치하기",
       "steps": [
-        "갑옷 오브젝트의 디테일할 영역에 Dyntopo를 켭니다.",
-        "Scrape이나 Clay 브러시로 표면을 깎아내며 금속 질감을 냅니다.",
-        "Collapse 연산으로 불필요하게 뭉친 폴리곤을 정리합니다."
+        "Constant 또는 Manual Detailing을 선택합니다.",
+        "Detail Flood Fill(Ctrl-R)을 눌러 전체 오브젝트의 밀도를 균일하게 채웁니다."
       ]
     }
   ],
   "mistakes": [
-    "Detail Size를 너무 작게 설정해 폴리곤이 과도하게 늘어남 → Detail Size 값을 높여 적정 수준으로 유지하거나 Simplify 브러시 사용",
-    "스컬프팅 후 UV 전개나 애니메이션 리깅이 깨짐 → Dyntopo는 고밀도 비정형 메시를 만들므로 반드시 Retopology 작업 후 진행",
-    "오브젝트 전체 폴리곤이 너무 무거워져 Blender가 멈춤 → Viewport에서 부분적으로 영역을 나누어 스컬프팅 진행"
+    "Detail Size를 너무 작게 설정해 폴리곤이 과도하게 늘어남 → Detail Size 값을 높여 적정 수준으로 유지",
+    "Topology가 너무 촘촘해짐 → Refine Method를 Collapse Edges로 설정해 면 정리",
+    "전체 메시의 디테일이 불균일함 → Constant Detail 설정 후 Detail Flood Fill 실행"
   ],
   "related": [
     "Multiresolution",
@@ -99,7 +95,10 @@
     "defects": [],
     "fix_hint": "공식 문서의 Dyntopo 기능과 관련 단축키, 주요 메뉴 경로가 정확하게 반영되었는지 확인하고 지금처럼 명확한 순서로 작성합니다."
   },
-  "improved_at": "2026-12-06T09:54:43.673138+00:00",
-  "improve_note": "summary 글자 수를 검색 최적화 기준에 맞추고 예시 개수를 3개로 맞췄으며, 단계와 실수를 자연스러운 한국어로 다듬었습니다.",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Dyntopo"
+  "improved_at": "2026-12-17T01:24:36.769574+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 단축키를 수정하고 번역투를 다듬음",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Dyntopo",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-17T01:24:36.769574+00:00",
+  "checked_by": "ai-doc"
 }
