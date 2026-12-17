@@ -1,0 +1,58 @@
+{
+  "title_ko": "Gaussian Splatting 렌더링 속도를 높이는 Ω-GS 연구",
+  "title": "Ω-GS: Learned Directional Culling for 3D Gaussian Splatting",
+  "url": "https://arxiv.org/abs/2612.26984v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "3D Gaussian Splatting",
+    "Gaussian Splatting",
+    "렌더링 속도",
+    "연구 논문",
+    "시야 컬링"
+  ],
+  "summary": "구면 조화 함수 기반의 시야 방향 게이트를 통해 3D Gaussian Splatting의 불필요한 연산을 줄이고 렌더링 성능을 높이는 Ω-GS 연구가 발표되었습니다.",
+  "insight": "기존 모델 대비 1.50배에서 최대 11.9배까지 속도를 끌어올리면서도 PSNR 손실을 최소화해 대규모 장면의 실시간 렌더링 효율을 높입니다.",
+  "try_it": [
+    "Omega-GS 연구 논문과 공식 소스 코드를 확인합니다.",
+    "기존 3D Gaussian Splatting 프로젝트 데이터셋에 적용해 렌더링 속도와 화질 변화를 비교합니다.",
+    "타일 가중치 페널티 설정을 조정하여 프레임 타임과 품질의 균형을 테스트합니다."
+  ],
+  "sections": [
+    {
+      "heading": "개별 시야 컬링을 통한 연산 최적화",
+      "body": "전역 가지치기는 모든 시점에서 공유되는 Primitive를 줄여 3D Gaussian Splatting 속도를 높이지만 한 시점에서 유용한 요소가 다른 시점에서는 불필요할 수 있습니다. Ω-GS는 시점별 컬링을 통해 화질 손실을 제한하면서도 기여도가 낮은 Primitive를 건너뛰는 방식을 취합니다."
+    },
+    {
+      "heading": "구면 조화 함수 기반 게이트 도입",
+      "body": "모든 Primitive에 1차 구면 조화 함수 게이트를 부여해 시야 방향의 원뿔 영역을 정의합니다. 방향이 원뿔을 벗어날 경우 투사 단계 전에 해당 Primitive를 건너뛰어 불필요한 연산을 방지합니다."
+    },
+    {
+      "heading": "소프트 게이트와 하드 게이트 학습 단계",
+      "body": "가지치기된 모델에서 출발해 소프트 게이트와 Gaussian 속성을 동시에 학습시킨 뒤 타일 가중치 페널티로 게이트를 닫습니다. 이후 하드 게이트로 전환하고 파라미터를 고정한 채 Gaussian 속성을 정밀하게 조정합니다."
+    },
+    {
+      "heading": "실제 렌더링 성능과 속도 향상 결과",
+      "body": "투사 커널에서 게이트는 미리 준비된 서브셋을 렌더링할 때보다 프레임 타임에 0.4~2.5%만 추가됩니다. 13개 장면에 대한 평가 Resolution 기준 1.50배의 평균 속도 향상과 0.50 dB 높은 평균 PSNR을 달성했습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ω-GS는 3D Gaussian Splatting에서 어떤 역할을 하나요?",
+      "a": "시야 방향에 따른 1차 구면 조화 함수 게이트를 이용해 불필요한 Primitive 투사를 건너뛰어 화질 저하를 최소화하면서 렌더링 속도를 높입니다."
+    },
+    {
+      "q": "기존 모델과 비교해 어느 정도의 속도 향상이 있나요?",
+      "a": "평가 Resolution 기준 기존 미세 조정 모델 대비 평균 1.50배 속도 향상을 보이며, 전역 프루닝 및 HiGS와 결합 시 unpruned 3DGS 대비 최대 11.9배까지 빨라집니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.26984v1/teaser.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-17T17:17:05.259500+00:00",
+  "notion_id": "",
+  "id": "2026-12-17-6d2c29e99d63b4da",
+  "img_tried": true
+}
