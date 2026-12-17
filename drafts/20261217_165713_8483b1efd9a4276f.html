@@ -1,0 +1,21 @@
+<!-- TITLE: NVIDIA TensorRT RTX로 디퓨전 모델 추론 속도 3.3배 높이기 | TAGS: TensorRT-RTX,FLUX,PyTorch,NVIDIA,GPU,튜토리얼·팁 | CATEGORY: AI 3D/NVIDIA Omniverse | NOTION:  -->
+<figure style="margin:0 0 16px;text-align:center;"><a href="https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/" target="_blank" rel="noopener nofollow"><img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/torch-tensorrt-rtx-diffusion-featured.webp" alt="NVIDIA TensorRT RTX로 디퓨전 모델 추론 속도 3.3배 높이기" referrerpolicy="no-referrer" style="max-width:100%;height:auto;"/></a><figcaption style="color:var(--muted,#5E5E66);font-size:0.85em;margin-top:6px;">이미지 출처: <a href="https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/" target="_blank" rel="noopener nofollow">developer.nvidia.com</a> (원저작자에게 저작권이 있습니다)</figcaption></figure>
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — NVIDIA TensorRT RTX와 torch.export를 활용하여 RTX GPU에서 FP8 디퓨전 모델의 추론 속도를 최대 3.3배 높이고 메모리 사용량을 줄이는 방법을 설명합니다.</p>
+<p style="color:#888;">분류: AI 3D › NVIDIA Omniverse › 튜토리얼·팁</p>
+<h2>TensorRT-RTX를 통한 디퓨전 추론 가속</h2>
+<p>텍스트 투 이미지나 영상 복원 같은 생성형 AI Application에서 디퓨전 모델은 멀티 빌론 파라미터 트랜스포머를 반복 통과하므로 추론 지연 시간이 성능을 좌우합니다. 기본 PyTorch Inductor Compile은 FP8 FLUX 모델에서 eager 대비 약 1.1배 속도 향상에 그쳐 성능적 여유를 남겨둡니다. NVIDIA TensorRT RTX와 torch.export를 조합하면 이 한계를 넘어서는 성능을 끌어낼 수 있습니다.</p>
+<h2>FLUX 모델 성능 및 메모리 최적화 결과</h2>
+<p>NVIDIA RTX PRO 6000 Blackwell Workstation Edition 환경에서 테스트한 결과 FLUX.2 Klein 4B와 FLUX 3 Image Klein 모델은 PyTorch eager 방식보다 최대 3.30배 빠르게 이미지를 생성합니다. 동시에 피크 GPU 메모리 사용량은 약 4분의 1가량 줄어듭니다. Torch-TensorRT-RTX는 모든 테스트 모델과 정밀도에서 PyTorch eager와 Inductor를 상회하는 성능을 기록했습니다.</p>
+<h2>실행 워크플로 및 적용 방법</h2>
+<p>우선 torch.export로 디노이징 트랜스포머를 내보낸 뒤, Torch-TensorRT-RTX를 통해 TensorRT RTX 엔진으로 사전 컴파일합니다. 이후 완성된 엔진을 표준 Hugging Face Diffusers 파이프라인에 그대로 교체하여 투입하면 됩니다. ONNX를 직접 작성하거나 새로운 Runtime API를 배울 필요 없이 기존 파이프라인 구조를 그대로 유지합니다.</p>
+<h2>Software 및 하드웨어 사전 요구 사항</h2>
+<p>동작을 위해서는 NVIDIA Blackwell 또는 Ada Lovelace 아키텍처 기반 RTX GPU와 최신 NVIDIA Driver R620 U4가 필요합니다. 참고로 NVFP4는 Ada Lovelace 아키텍처를 지원하지 않으므로 FP8 튜토리얼만 적용할 수 있습니다. Python 3.11 이상, CUDA 13용으로 빌드된 PyTorch 2.x, TensorRT-RTX 1.7 이상 버전이 요구됩니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">FLUX.2 Klein 4B 모델 기준 기존 PyTorch eager 방식 대비 최대 3.30배 빠른 생성 속도와 약 25% 감소된 피크 GPU 메모리를 보여줍니다. Hugging Face Diffusers 파이프라인에 곧바로 엔진을 통합할 수 있어 개발자가 별도의 Runtime API를 배울 필요가 없습니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. 기존 PyTorch Compile 방식과 Torch-TensorRT-RTX의 속도 차이는 얼마나 나나요?</b><br/>A. 기본 PyTorch Inductor 백엔드를 사용한 Compile은 eager 대비 약 1.1배 빨라지는 데 반해, Torch-TensorRT-RTX는 최대 3.30배 빠른 속도와 약 25% 감소된 피크 메모리를 보여줍니다.</p>
+<p><b>Q. 이 워크플로를 사용하려면 Hugging Face Diffusers 파이프라인을 완전히 갈아엎어야 하나요?</b><br/>A. 아니오. 사전 컴파일된 TensorRT RTX 엔진을 표준 Hugging Face Diffusers 파이프라인에 그대로 집어넣는 방식이므로 파이프라인을 재구성할 필요가 없습니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-13-ed60d4891512b205.html">NVIDIA Nemotron 3.5 Super VL 에이전트 학습</a></li><li><a href="https://3dflowhub.kr/p/2026-12-13-49f1c76ba4385c28.html">NVIDIA Reference Architecture for Data Processing 공개</a></li><li><a href="https://3dflowhub.kr/p/2026-12-13-4d3e067e5b7054c5.html">NVIDIA Aerial Sense: 셀룰러 네트워크 기반 고정밀 센싱 플랫폼</a></li></ul>
+<hr/><p>원문:<a href="https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/" target="_blank" rel="noopener nofollow">Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>
