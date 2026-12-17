@@ -1,0 +1,82 @@
+{
+  "id": "neural-radiance-fields-mesh",
+  "title": "신경 반사 필드(NeRF) 데이터 기반 고밀도 폴리곤 메시 복원",
+  "task": "Reconstructing high-density polygon meshes from Neural Radiance Fields (NeRF)",
+  "summary": "신경 반사 필드(NeRF) 캡처 데이터를 리토폴로지와 텍스처 베이킹을 거쳐 최적화된 프로덕션 3D 메시로 변환하는 작업입니다. 각 DCC 및 엔진은 네이티브 포인트 클라우드 처리 기능과 메시 재구성 알고리즘의 유무에 따라 워크플로우에 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "File → Import → PLY / USD 및 Geometry Nodes / Remesh modifier",
+      "how": "PLY 형식의 NeRF 메시나 포인트 클라우드를 불러온 뒤, Remesh modifier 또는 Geometry Nodes를 사용해 고밀도 폴리곤 메시로 재구성합니다.",
+      "strength": "애드온 생태계가 넓고 지오메트리 노드를 통한 절차적 리토폴로지 처리가 유연합니다.",
+      "limit": "대규모 원시 NeRF 덤프 데이터를 직접 처리할 때는 메모리 최적화 설정이 필수적입니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "File → Import → Point Cloud Object (포인트 클라우드 오브젝트) 및 Retopology Modifier",
+      "how": "포인트 클라우드 객체로 NeRF 소스를 가져온 뒤, Retopology Modifier를 적용하여 사각형 폴리곤 기반의 메시를 생성합니다.",
+      "strength": "자동 리토폴로지 도구가 안정적이며 건축 및 제품 시각화 파이프라인에 빠르게 통합됩니다.",
+      "limit": "포인트 클라우드 밀도가 지나치게 높으면 계산 시간이 길어집니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "File → Import 및 Modeling Toolkit → Quad Draw / Retopologize",
+      "how": "불러온 메시 데이터에 Retopologize 기능을 적용하거나 Quad Draw를 이용해 프로덕션 수준의 토폴로지를 수동으로 정돈합니다.",
+      "strength": "VFX 파이프라인에 최적화된 정밀한 토폴로지 편집 도구를 제공합니다.",
+      "limit": "네이티브 NeRF 뷰어 기능이 없어 외부에서 메시로 변환한 뒤 가져와야 합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "File → Import (USD/PLY) 및 VDB From Polygons / IsoOffset",
+      "how": "포인트 데이터를 VDB 볼륨으로 변환한 뒤 Polygonize 노드를 거쳐 고밀도 메시를 생성하고 최적화합니다.",
+      "strength": "대규모 포인트 데이터와 메시 재구성 과정을 절차적으로 강력하게 제어할 수 있습니다.",
+      "limit": "노드 기반 워크플로우에 대한 높은 이해도가 필요합니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Import / Datasmith 및 Nanite Virtualized Geometry",
+      "how": "외부에서 변환된 고밀도 FBX/USD 메시를 임포트한 뒤 Nanite를 활성화하여 실시간 렌더링에 활용합니다.",
+      "strength": "수백만 폴리곤의 NeRF 결과물을 성능 저하 없이 실시간으로 렌더링할 수 있습니다.",
+      "limit": "엔진 내부에서 직접 NeRF 원본 포인트 데이터를 메시화하는 전용 알고리즘은 제한적입니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "오픈소스 애드온과 노드 기반으로 자유로운 실험을 원할 때",
+      "tool": "Blender",
+      "why": "Geometry Nodes와 다양한 PLY 임포트 애드온을 조합해 파이프라인을 자유롭게 구성할 수 있습니다."
+    },
+    {
+      "case": "건축 및 제품 스캔 데이터를 빠르고 안정적으로 리토폴로지할 때",
+      "tool": "3ds Max",
+      "why": "Retopology Modifier가 포인트 및 메시 소스를 깔끔한 사각형 폴리곤 구조로 정돈해 줍니다."
+    },
+    {
+      "case": "대규모 환경 데이터를 절차적으로 정밀하게 재구성할 때",
+      "tool": "Houdini",
+      "why": "VDB 변환 노드를 통해 노이즈가 많은 스캔 데이터도 수백만 폴리곤 메시로 안정적으로 복원할 수 있습니다."
+    },
+    {
+      "case": "스캔된 자산을 게임 엔진 환경에서 실시간으로 구동할 때",
+      "tool": "Unreal Engine",
+      "why": "Nanite를 적용해 고밀도 메시의 리토폴로지 부담 없이 원본 디테일을 그대로 유지할 수 있습니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 이동 시 축 시스템(Z-up vs Y-up) 차이를 확인하고 내보내기 설정에서 축을 맞춥니다.",
+    "대규모 NeRF 데이터를 내보낼 때는 실무 호환성이 높은 FBX 또는 USD 형식을 사용합니다.",
+    "스케일 단위가 어긋나지 않도록 최초 임포트 시 미터법(Meter) 단위를 기준으로 고정합니다.",
+    "텍스처가 포함된 경우 경로가 깨지지 않도록 상대 경로로 에셋을 패키징합니다."
+  ],
+  "apply": [
+    "NeRF로 캡처한 문화재 원본을 3ds Max와 Blender에서 리토폴로지하여 실시간 엔진용 에셋으로 전환합니다.",
+    "도시 규모의 스캔 데이터를 Houdini VDB 파이프라인으로 처리해 배경 로케이션 레벨로 활용합니다.",
+    "실내 스캔 결과를 Unreal Engine Nanite 에셋으로 올려 가상 제작(Virtual Production) 배경으로 사용합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '네이티브 임포트 시 대용량 PLY 파일로 인해 툴이 멈추거나 꺼지는 현상', 'fix': '임포트 단계에서 포인트를 간소화하거나 다운샘플링 옵션을 적용한 뒤 불러옵니다.'}",
+    "{'mistake': '자동 리토폴로지 후 메시 표면이 울퉁불퉁하거나 디테일이 무너지는 현상', 'fix': '원본 메시의 노이즈를 먼저 정리하고 리토폴로지 모디파이어의 타겟 폴리곤 수를 높입니다.'}",
+    "{'mistake': '스케일이 비정상적으로 크거나 작게 들어오는 현상', 'fix': '각 DCC의 단위 설정(Unit Setup)을 확인하고 임포트 시 스케일 팩터를 1.0으로 맞춥니다.'}"
+  ],
+  "at": "2026-12-17T02:34:21+00:00"
+}
