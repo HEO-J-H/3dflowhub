@@ -1,0 +1,38 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-material-assignmen-05796",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Material assignment failed because node has no material library",
+  "title": "MAXScript: Runtime error: Material assignment failed because node has no materia",
+  "summary": "MAXScript 실행 중 노드에 재질 라이브러리가 연결되어 있지 않아 재질 할당에 실패할 때 발생하는 오류입니다. Script에서 참조하려는 라이브러리가 비어 있거나 올바르게 로드되지 않았을 때 나타납니다.",
+  "causes": [
+    "Script 실행 전 지정한 재질 라이브러리(.mat)가 경로에 존재하지 않거나 로드되지 않음",
+    "변수에 담긴 재질 라이브러리 객체가 undefined 상태이거나 잘못 참조됨",
+    "대상 오브젝트(Node)가 유효하지 않거나 삭제된 상태에서 재질 할당을 시도함"
+  ],
+  "steps": [
+    "MAXScript Listener 창에서 재질 라이브러리를 불러오는 경로와 파일명을 확인합니다.",
+    "재질 라이브러리를 직접 불러오는 코드를 점검합니다. 예: mtlLib = loadMaterialLibrary \"경로/파일.mat\"",
+    "로드된 라이브러리가 undefined 가 아닌지 확인하는 예외 처리 코드를 추가합니다. 예: if mtlLib != undefined do (...)",
+    "재질을 할당할 대상 노드가 실제로 존재하는지 선택 상태를 점검합니다.",
+    "Script를 다시 실행하여 재질 라이브러리가 정상적으로 적용되는지 확인합니다."
+  ],
+  "check": [
+    "MAXScript Listener 창에 더 이상 Runtime error가 출력되지 않는지 확인합니다.",
+    "Material Editor나 Viewport에서 오브젝트에 재질이 올바르게 적용되었는지 확인합니다."
+  ],
+  "prevent": [
+    "재질 라이브러리 파일 경로를 하드코딩하기보다 상대 경로를 사용하거나 존재 여부를 확인하는 코드를 작성합니다.",
+    "Script 실행 전에 필요한 재질 라이브러리가 메모리에 로드되어 있는지 점검하는 단계를 포함합니다."
+  ],
+  "keywords": [
+    "3ds Max MAXScript 오류",
+    "Material assignment failed",
+    "재질 라이브러리 에러",
+    "MAXScript Runtime error",
+    "맥스 재질 할당 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-17T04:54:42+00:00"
+}
