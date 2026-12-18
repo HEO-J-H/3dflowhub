@@ -5,17 +5,17 @@
   "group": "자동화",
   "name": "Filter expressions",
   "title": "Filter expression — 조건으로 골라내기",
-  "summary": "Pixyz Studio의 필터 표현식(Filter Expressions)은 복잡한 CAD 데이터에서 반복문 없이 조건에 맞는 요소를 빠르게 검색하고 제어할 때 사용합니다.",
+  "summary": "Pixyz Studio의 필터 표현식(Filter Expressions)은 복잡한 CAD 구조에서 반복문 없이 단 한 번의 Python 호출로 여러 속성을 검색하고 제어할 때 사용합니다.",
   "when": [
-    "수만 개의 CAD 파츠 중 특정 이름이나 속성을 가진 오브젝트를 일괄 선택할 때",
-    "선택되지 않은 불필요한 파츠들의 가시성을 한 번에 숨길 때",
-    "부모 파츠의 재질 이름이나 속성 조건을 만족하는 하위 요소를 정밀하게 필터링할 때"
+    "반복문 없이 한 번의 Python 호출로 여러 오커런스를 처리할 때",
+    "속성 조건과 정규 표현식으로 특정 파츠를 정밀하게 검색할 때",
+    "부모와 자식 관계를 탐색하며 데이터를 필터링할 때"
   ],
   "steps": [
-    "Pixyz Studio를 실행하고 CAD 데이터를 불러옵니다.",
-    "Python 콘솔이나 Script 에디터를 엽니다.",
-    "scene.getFilteredOccurrences(filter) 함수에 필터 표현식 문자열을 작성합니다.",
-    "반환된 오커런스 리스트를 scene.select(occs)로 Viewport에서 선택합니다."
+    "Pixyz Studio에서 Python Script 에디터나 콘솔을 엽니다.",
+    "scene.evaluateExpressionOnSubTree나 scene.getFilteredOccurrences 메서드를 호출할 준비를 합니다.",
+    "필터 문자열 내에서 Property나 Parent 같은 표현식 함수를 조합해 조건을 작성합니다.",
+    "작성한 필터 표현식을 인자로 전달해 Script를 실행합니다."
   ],
   "params": [
     {
@@ -45,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "이름에 특정 텍스트가 포함된 파츠 선택",
+      "title": "이름에 Hello가 포함된 오커런스 필터링",
       "steps": [
-        "필터 문자열에 Property('Name').Matches('.*Bolt.*')를 작성합니다.",
-        "scene.getFilteredOccurrences(filter)를 호출해 볼트 파츠를 검색합니다.",
-        "scene.select(occs)로 검색된 파츠를 선택합니다."
+        "필터 표현식 문자열을 준비합니다.",
+        "Property('Name').Matches('.*Hello.*')를 입력합니다.",
+        "scene.evaluateExpressionOnSubTree 또는 getFilteredOccurrences에 전달해 실행합니다."
       ]
     },
     {
-      "title": "부모 재질 이름을 기준으로 하위 파츠 검색",
+      "title": "부모 재질 이름으로 하위 오커런스 찾기",
       "steps": [
-        "필터식 Parent().Property('Material').Property('Name').Matches('.*Steel.*')을 정의합니다.",
-        "scene.getFilteredOccurrences(filter) 함수에 필터를 전달합니다.",
-        "조건에 부합하는 하위 오커런스를 씬에서 선택합니다."
+        "필터 문자열에 Parent().Property('Material').Property('Name').Matches('.*8.*')를 작성합니다.",
+        "scene.getFilteredOccurrences 메서드에 해당 필터를 전달합니다.",
+        "조건에 맞는 오커런스 목록을 반환받아 선택합니다."
       ]
     },
     {
-      "title": "특정 속성 값을 가진 오커런스 일괄 변경",
+      "title": "선택된 오커런스의 가시성 일괄 제어",
       "steps": [
-        "필터식 Property('Category').Matches('.*Bracket.*')을 입력합니다.",
-        "검색된 오커런스에 SetProperty 함수를 적용합니다.",
-        "속성 값이 변경되었는지 확인합니다."
+        "scene.getSelectedOccurrences로 대상 목록을 가져옵니다.",
+        "scene.evaluateExpressionOnOccurrences 메서드를 호출합니다.",
+        "SetProperty 식을 적용해 가시성 속성을 변경합니다."
       ]
     }
   ],
   "mistakes": [
-    "정규 표현식 문법 오류 → 검색 결과가 비어있을 경우 .* 패턴과 대소문자를 확인합니다.",
-    "잘못된 속성 이름 지정 → CAD 메타데이터의 대소문자와 속성 키 이름을 정확히 일치시킵니다.",
-    "오커런스가 아닌 컴포넌트 레벨에 오커런스 전용 함수 적용 → 함수가 적용되는 대상 엔티티 타입을 확인합니다."
+    "정규 표현식 문법 오류 → 검색 결과가 비어있을 경우 .* 패턴과 문자열 일치 여부를 확인합니다.",
+    "잘못된 속성 이름 지정 → CAD 메타데이터의 속성 키 이름을 정확히 입력합니다.",
+    "지원하지 않는 타입 적용 → 함수가 요구하는 엔티티와 반환 타입이 일치하는지 점검합니다."
   ],
   "related": [
     "Scene Tree",
@@ -104,6 +104,9 @@
     "FilteredOccurrences"
   ],
   "at": "2026-11-03T12:04:32.836101+00:00",
-  "improved_at": "2026-12-08T00:24:30.546735+00:00",
-  "improve_note": "summary 글자 수와 steps 개수를 맞추고, examples를 3개로 확장했습니다."
+  "improved_at": "2026-12-18T15:02:23.327674+00:00",
+  "improve_note": "제공된 Pixyz Studio 공식 문서를 바탕으로 Python 필터 표현식 함수와 예시를 검증하고 자연스러운 한국어로 다듬음",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T15:02:23.327674+00:00",
+  "checked_by": "ai-doc"
 }
