@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Blast SOP",
   "title": "Blast — 선택 부분 지우기",
-  "summary": "Blast SOP 노드로 지오메트리 네트워크에서 특정 폴리곤과 포인트를 삭제하는 방법을 다룹니다. 모델의 불필요한 파츠를 잘라내거나 특정 영역만 남길 때 씁니다.",
+  "summary": "Houdini Blast SOP 노드로 지오메트리 네트워크에서 프리미티브나 포인트를 삭제하는 방법을 다룹니다. Viewport에서 요소를 대화형으로 골라내거나 특정 영역만 남길 때 씁니다.",
   "when": [
-    "시뮬레이션 영역에서 불필요한 파츠를 미리 잘라내고 싶을 때",
-    "모델링 중간에 숨겨진 폴리곤이나 잘못 생성된 면을 제거할 때",
-    "특정 그룹이나 포인트 번호 기준으로 오브젝트를 분리할 때"
+    "시뮬레이션 영역에서 불필요한 파츠를 대화형으로 잘라내고 싶을 때",
+    "모델링 중간에 특정 그룹이나 번호 기준으로 요소를 제거할 때",
+    "지오메트리를 삭제한 뒤 구멍을 메우거나 노멀을 다시 계산할 때"
   ],
   "steps": [
-    "Network View에서 Tab 키를 누릅니다.",
+    "Geometry 레벨에서 Tab 키를 누릅니다.",
     "Blast를 입력하고 Blast SOP 노드를 생성합니다.",
-    "첫 번째 입력에 지오메트리를 연결합니다.",
-    "Parameter Pane의 Group 필드에 삭제할 번호를 입력하거나 Viewport에서 직접 선택합니다.",
-    "Operation 또는 Delete Non Selected 옵션으로 선택 영역을 지울지 남길지 결정합니다."
+    "Blast 노드를 지오메트리 네트워크에 연결합니다.",
+    "Parameter 패널의 Group 필드에 삭제할 그룹이나 번호를 입력합니다.",
+    "Delete Non Selected를 켜서 선택 영역만 남깁니다."
   ],
   "params": [
     {
@@ -34,34 +34,32 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 모델에서 불필요한 파츠 지우기",
+      "title": "Viewport에서 직접 선택해 불필요한 면 지우기",
       "steps": [
         "Blast 노드를 지오메트리 뒤에 연결합니다.",
-        "Datatype을 Primitives로 설정합니다.",
-        "Group 필드에 삭제할 파츠의 Primitive 번호를 입력합니다."
+        "Viewport에서 지울 영역을 대화형으로 선택합니다.",
+        "필요에 따라 Delete Non Selected를 켜서 선택 영역만 남깁니다."
       ]
     },
     {
-      "title": "특정 영역만 남기고 나머지 정리하기",
+      "title": "지오메트리 그룹 기준으로 요소 삭제하기",
       "steps": [
-        "Blast 노드를 연결하고 남기고 싶은 영역을 Viewport에서 선택합니다.",
-        "파라미터 창에서 Delete Non Selected 옵션을 켭니다.",
-        "선택한 영역 외의 나머지 지오메트리가 지워지는지 확인합니다."
+        "Group 필드에 미리 정의된 그룹 이름을 입력합니다.",
+        "Group Type을 일치하는 유형으로 설정합니다."
       ]
     },
     {
-      "title": "포인트 단위로 특정 Vertex 정리하기",
+      "title": "구멍이 난 메쉬의 홀 메우기",
       "steps": [
-        "Datatype을 Points로 변경합니다.",
-        "Group 필드에 특정 포인트 번호를 입력합니다.",
-        "해당 포인트가 포함된 구조가 잘 제거되었는지 확인합니다."
+        "포인트 그룹을 기준으로 불필요한 요소를 삭제합니다.",
+        "Fill Simple Holes 옵션을 켜서 삭제로 발생한 구멍을 막습니다."
       ]
     }
   ],
   "mistakes": [
-    "Points와 Primitives 단위를 잘못 설정함 → Datatype을 원하는 단위로 변경합니다.",
-    "Delete Non Selected를 켜서 반대로 지워짐 → Operation 및 Delete Non Selected 옵션을 토글합니다.",
-    "그룹 번호가 입력되지 않음 → Viewport에서 요소를 다시 선택하거나 올바른 번호를 입력합니다."
+    "Delete Non Selected가 켜져서 원하는 영역과 반대로 지워짐 → 파라미터에서 해당 옵션을 끕니다.",
+    "Group Type이 맞지 않아 그룹이 인식되지 않음 → Group Type을 수동으로 지정하거나 Guess from group으로 설정합니다.",
+    "Fill Simple Holes 옵션이 활성화되지 않음 → 포인트 그룹을 사용해 삭제하고 있는지 확인합니다."
   ],
   "related": [
     "Delete SOP",
@@ -90,7 +88,10 @@
     "Blast SOP"
   ],
   "at": "2026-11-04T11:49:24.018680+00:00",
-  "improved_at": "2026-12-08T05:14:08.580542+00:00",
-  "improve_note": "요약문 글자수를 90~150자로 맞추고 에러 해결 형태의 실수 안내와 구체적인 예시 3가지를 정리했습니다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Blast%20SOP"
+  "improved_at": "2026-12-18T18:16:53.010743+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Blast SOP의 Group, Group Type, Delete Non Selected, Fill Simple Holes 파라미터와 단계 및 실수를 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Blast%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T18:16:53.010743+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,18 +5,17 @@
   "group": "렌더링",
   "name": "View Layers and passes",
   "title": "View Layer·렌더 패스",
-  "summary": "Blender의 View Layers와 Render Passes는 씬의 렌더링 데이터를 여러 레이어와 채널로 분리하는 기능입니다. 캐릭터와 배경을 따로 뽑거나 후보정에서 조명을 수정할 때 씁니다.",
+  "summary": "Blender의 View Layers와 Render Passes로 렌더링 데이터를 분리합니다. 캐릭터와 배경을 따로 뽑거나 후보정에서 조명을 수정할 때 씁니다.",
   "when": [
     "캐릭터와 배경을 따로 렌더링하여 합성하고 싶을 때",
     "그림자나 반사 패스를 따로 추출하여 후보정할 때",
     "무거운 씬의 렌더링 부하를 관리할 때"
   ],
   "steps": [
-    "Properties 패널에서 View Layer 탭을 엽니다.",
-    "새 뷰 레이어를 추가하고 이름을 지정합니다.",
-    "Properties 패널의 View Layer 탭에서 필요한 Render Passes를 체크합니다.",
+    "Properties 패널 → View Layer 탭을 엽니다.",
+    "필요한 Render Passes 항목을 체크하여 활성화합니다.",
     "Compositing 워크스페이스로 이동하여 Use Nodes를 켭니다.",
-    "Render Layers 노드의 각 패스 소켓을 확인하여 합성 작업을 진행합니다."
+    "Render Layers 노드의 소켓을 활용해 합성 작업을 진행합니다."
   ],
   "params": [
     {
@@ -48,31 +47,31 @@
     {
       "title": "캐릭터와 배경 분리 렌더링",
       "steps": [
-        "Outliner에서 캐릭터와 배경 오브젝트를 각각 다른 Collection으로 분류합니다.",
-        "새 View Layer를 만들고 특정 레이어에서 배경 Collection의 가시성을 끕니다.",
-        "각 패스를 렌더하여 Compositor에서 합성합니다."
+        "Outliner에서 캐릭터와 배경을 다른 Collection으로 나눕니다.",
+        "새 View Layer를 만들고 특정 컬렉션의 가시성을 끕니다.",
+        "각 레이어를 따로 렌더해 Compositor에서 합칩니다."
       ]
     },
     {
       "title": "Z 패스를 이용한 깊이감 표현",
       "steps": [
-        "Render Passes 설정에서 Z 패스를 활성화합니다.",
-        "Compositor에서 Render Layers 노드의 Z 소켓을 Map Value 노드에 연결합니다.",
-        "원본 이미지와 깊이 정보를 섞어 원경 흐림을 만듭니다."
+        "Render Passes 설정에서 Z 패스를 체크합니다.",
+        "Compositor에서 Z 소켓을 Map Value 노드에 연결합니다.",
+        "깊이 정보를 활용해 원경 흐림 효과를 만듭니다."
       ]
     },
     {
       "title": "그림자 패스를 활용한 명암 조절",
       "steps": [
-        "Render Passes에서 Shadow 패스를 체크합니다.",
-        "Compositor에서 Shadow 패스를 별도의 컬러 그레이딩 노드에 연결합니다.",
-        "그림자 영역의 밝기나 색상을 독립적으로 조절합니다."
+        "Render Passes에서 Shadow 패스를 활성화합니다.",
+        "Compositor에서 Shadow 패스를 컬러 Grading 노드에 연결합니다.",
+        "그림자 영역의 밝기를 독립적으로 조절합니다."
       ]
     }
   ],
   "mistakes": [
-    "패스를 체크했는데 합성이 안 됨 → Compositor 탭에서 Use Nodes가 꺼져 있는지 확인하고 Render Layers 노드를 점검합니다.",
-    "Z 패스 값이 하얗게 타오름 → Z 패스는 거리에 따라 수치가 커지므로 Map Value 노드를 거쳐 수치를 낮춥니다.",
+    "패스를 체크했는데 합성이 안 됨 → Compositor에서 Use Nodes가 켜져 있는지 확인하고 Render Layers 노드를 점검합니다.",
+    "Z 패스 값이 하얗게 타오름 → 거리에 따라 수치가 커지므로 Map Value 노드를 거쳐 수치를 낮춥니다.",
     "뷰 레이어가 적용되지 않음 → Outliner에서 컬렉션별 뷰 레이어 가시성 설정을 다시 확인합니다."
   ],
   "related": [
@@ -101,7 +100,8 @@
     "View Layer"
   ],
   "at": "2026-11-04T11:29:00.638366+00:00",
-  "improved_at": "2026-12-08T03:34:36.985837+00:00",
-  "improve_note": "단계 수를 5단계로 조정하고 구체적인 활용 예시 3개를 작성함",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20View%20Layers%20and%20passes"
+  "improved_at": "2026-12-18T18:14:10.877586+00:00",
+  "improve_note": "문단 산문 형태 통합 및 불필요한 조사 반복을 정리하고 한국어 자연스럽게 다듬음",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20View%20Layers%20and%20passes",
+  "doc_verdict": "no_doc"
 }

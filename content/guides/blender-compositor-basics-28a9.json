@@ -5,18 +5,17 @@
   "group": "렌더링",
   "name": "Compositor basics",
   "title": "컴포지터 기초",
-  "summary": "Blender Compositor 컴포지터는 렌더링된 이미지에 다양한 노드를 연결해 색보정과 시각적 효과를 더하는 노드 기반 후가공 작업 공간입니다. 렌더링 결과물의 색감을 보정하거나 빛 번짐 효과를 추가할 때 사용합니다.",
+  "summary": "Blender Compositor 컴포지터는 노드 기반으로 이미지를 처리하고 합성하는 작업 공간입니다. 렌더링 결과물의 색보정이나 시각 효과를 더할 때 사용합니다.",
   "when": [
-    "3D 렌더링 결과물의 색감과 대비를 정밀하게 보정할 때",
-    "빛 번짐(Glare)이나 피사계 심도 같은 카메라 효과를 더할 때",
-    "전경과 배경을 분리하여 합성할 때"
+    "렌더링된 이미지의 색감을 정밀하게 보정할 때",
+    "노드 기반 효과를 비디오 시퀀서 작업에 통합할 때",
+    "컴포지터 노드 그룹으로 이미지 효과를 처리할 때"
   ],
   "steps": [
-    "상단 탭에서 Compositing 탭을 클릭하여 작업 공간을 전환합니다.",
-    "상단 메뉴의 Use Nodes 체크박스를 활성화합니다.",
-    "Shift+A 키를 눌러 Add 메뉴를 열고 필요한 노드를 추가합니다.",
-    "Render Layers 노드의 출력을 원하는 노드와 Composite 노드에 연결합니다.",
-    "F12 키를 눌러 렌더링을 실행하여 결과를 확인합니다."
+    "상단 메뉴에서 Compositing을 선택하여 컴포지터 편집기를 엽니다.",
+    "Use Nodes를 활성화하여 노드 기반 작업 환경을 켭니다.",
+    "Shift+A 키를 눌러 Add 메뉴에서 필요한 노드를 추가합니다.",
+    "노드 출력 소켓을 다른 노드나 Viewer Node에 연결합니다."
   ],
   "params": [
     {
@@ -46,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "렌더링 이미지에 글로우 효과 주기",
+      "title": "노드 기즈모로 속성 조절하기",
       "steps": [
-        "Compositor 화면에서 Shift+A를 눌러 Glare 노드를 추가합니다.",
-        "Render Layers 노드의 Image와 Glare 노드의 Image를 연결합니다.",
-        "Glare 노드 유형을 Fog Glow로 설정하여 빛 번짐 강도를 조절합니다."
+        "컴포지터 기즈모 팝오버에서 Active Node를 활성화합니다.",
+        "노드를 Viewer Node에 연결하거나 활성 뷰어로 지정합니다.",
+        "화면에 나타난 기즈모를 직접 드래그하여 값을 조절합니다."
       ]
     },
     {
-      "title": "Color Correction으로 전체 톤 보정하기",
+      "title": "비디오 시퀀서에서 컴포지터 스트립 사용하기",
       "steps": [
-        "Shift+A를 눌러 Color Correction 노드를 추가합니다.",
-        "Render Layers 노드와 Composite 노드 사이에 해당 노드를 삽입합니다.",
-        "Saturation과 Contrast 값을 조절해 색동감과 대비를 높입니다."
+        "Video Sequencer에서 컴포지터 노드 그룹을 적용할 스트립을 선택합니다.",
+        "컴포지터 스트립을 생성하여 Timeline에 추가합니다.",
+        "노드 그룹을 통해 효과를 처리합니다."
       ]
     },
     {
-      "title": "Viewer 노드로 실시간 미리보기 확인하기",
+      "title": "컴포지터 Modifier 적용하기",
       "steps": [
-        "Shift+A를 눌러 Viewer 노드를 추가합니다.",
-        "효과를 적용한 노드의 Image 출력을 Viewer 노드에 연결합니다.",
-        "배경에 나타나는 미리보기를 보며 노드 값을 미세 조정합니다."
+        "기존 시퀀서 스트립에 컴포지터 Modifier를 추가합니다.",
+        "원하는 노드 그룹을 Modifier에 연결합니다.",
+        "스트립 자체에서 효과가 반영되는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Use Nodes를 켜지 않아 노드를 연결해도 렌더링에 반영되지 않는 실수 → Compositing 창 상단의 Use Nodes 체크박스를 켭니다.",
-    "Viewer 노드가 없거나 최종 Composite 노드에 연결되지 않아 화면이 안 나오는 실수 → 최종 출력을 Composite 노드의 Image 입력에 연결합니다.",
-    "렌더링 후 Compositing 결과가 보이지 않는 실수 → Render Layers 노드의 Image 포트가 올바르게 연결되었는지 확인합니다."
+    "노드 기즈모가 보이지 않는 실수 → gizmo 팝오버에서 Active Node를 활성화한다.",
+    "컴포지터 스트립의 페이드가 작동하지 않는 실수 → Float 입력 소켓이 포함된 노드 구성을 확인한다.",
+    "첫 번째 노드 그룹 출력 소켓 타입이 맞지 않는 실수 → 첫 번째 출력 소켓을 Color 타입으로 설정한다."
   ],
   "related": [
     "Render Layers",
@@ -98,7 +97,10 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-04T11:39:03.517499+00:00",
-  "improved_at": "2026-12-08T05:13:34.681664+00:00",
-  "improve_note": "summary 글자 수를 90~150자로 조정하고 steps와 examples 구성을 가이드라인에 맞게 정비했습니다.",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Compositor%20basics"
+  "improved_at": "2026-12-18T18:15:52.967547+00:00",
+  "improve_note": "공식 문서의 Compositor, Node Gizmos, Video Sequence Strips 내용에 맞춰 단계를 수정하고 실제 문서 기반 사례와 실수를 반영했습니다.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Compositor%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T18:15:52.967547+00:00",
+  "checked_by": "ai-doc"
 }
