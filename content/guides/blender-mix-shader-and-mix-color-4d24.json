@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "Mix Shader and Mix Color",
   "title": "Mix — 재질·색 섞기",
-  "summary": "Blender의 Mix Shader와 Mix Color 노드로 두 개의 셰이더나 색상을 블렌드하여 복합 재질과 텍스처 효과를 만드는 방법을 다룹니다. 두 재질을 전환하거나 Mask로 특정 영역을 조절할 때 씁니다.",
+  "summary": "Blender의 Mix Shader와 Mix Color 노드로 두 셰이더나 색상을 블렌드하여 복합 재질과 텍스처를 만드는 방법을 다룹니다. 두 재질을 전환하거나 팩터로 영역을 조절할 때 씁니다.",
   "when": [
     "두 가지 이상의 Shader를 부드럽게 섞어 복합 재질을 만들 때",
     "흑백 텍스처 Mask로 특정 위치에만 다른 색상이나 텍스처를 입힐 때",
     "오브젝트 표면의 거칠기나 반사율을 구역별로 다르게 제어할 때"
   ],
   "steps": [
-    "Shader Editor 열기: 에디터 타입 메뉴 → Shader Editor 선택",
-    "Shift+A Hotkey를 눌러 검색 창 열기",
-    "Mix Shader 또는 Mix(Color) 노드를 검색해 추가",
+    "Shader Editor 열기: 에디터 타입 메뉴에서 Shader Editor 선택",
+    "Shift+A 키를 눌러 검색 창 열기",
+    "Mix Shader 또는 Mix 노드를 검색해 추가",
     "첫 번째 입력 소스와 두 번째 입력 소스를 각각의 소켓에 연결",
-    "Fac(Factor) 슬롯에 Mask 텍스처나 수치 값을 연결해 블렌드 영역 조절"
+    "Fac 슬롯에 Mask 텍스처나 수치 값을 연결해 블렌드 영역 조절"
   ],
   "params": [
     {
@@ -52,9 +52,9 @@
     {
       "title": "텍스처 색상 블렌드하기",
       "steps": [
-        "Mix(Color) 노드를 Base Color 경로에 배치",
+        "Mix 노드를 Base Color 경로에 배치",
         "첫 번째 입력에 기본 이미지를, 두 번째 입력에 단색이나 패턴을 연결",
-        "Blend 모드를 Multiply나 Mix로 설정해 색감을 조정"
+        "블렌드 모드를 Multiply나 Mix로 설정해 색감을 조정"
       ]
     },
     {
@@ -62,14 +62,14 @@
       "steps": [
         "Image Texture 노드로 흑백 Mask 준비",
         "Mix Shader 노드의 Fac 슬롯에 Mask의 Color 출력 연결",
-        "Mask의 흰색과 검은색 영역에 따라 두 재질이 나뉘어 렌더링되는지 확인"
+        "Mask 영역에 따라 두 재질이 나뉘어 렌더링되는지 확인"
       ]
     }
   ],
   "mistakes": [
-    "Fac 값이 의도와 반대로 적용됨 → Factor 입력에 연결한 텍스처나 노드의 상하 반전 혹은 ColorRamp 노드로 값 반전",
+    "Fac 값이 의도와 반대로 적용됨 → Factor 입력에 연결한 텍스처나 노드를 반전하거나 ColorRamp 노드로 값 조절",
     "텍스처 좌표가 어긋나 Mask가 늘어남 → Texture Coordinate 노드의 UV 출력을 텍스처 벡터에 연결",
-    "색상 블렌드가 칙칙하게 렌더링됨 → Mix(Color) 노드의 모드를 검토하고 필요시 Clamp 활성화"
+    "색상 블렌드가 칙칙하게 렌더링됨 → Mix 노드의 블렌드 모드를 검토하고 필요시 Clamp 활성화"
   ],
   "related": [
     "Shader Mix",
@@ -109,6 +109,7 @@
     ],
     "fix_hint": "최신 블렌더 버전에 맞춘 정확한 노드 명칭(Mix 노드 등)을 사용하고, 단계별 가이드를 더 명확히 작성하세요."
   },
-  "improved_at": "2026-12-07T11:09:57.472234+00:00",
-  "improve_note": "summary 글자 수를 90~150자로 조정하고 steps 메뉴 경로를 표준 명칭으로 교정했으며, mistakes와 examples 항목을 규격에 맞게 보완했습니다."
+  "improved_at": "2026-12-18T01:48:37.499603+00:00",
+  "improve_note": "에디터 열기 경로와 단축키 표기를 정돈하고, 자연스러운 한국어 문체로 다듬었습니다.",
+  "doc_verdict": "no_doc"
 }
