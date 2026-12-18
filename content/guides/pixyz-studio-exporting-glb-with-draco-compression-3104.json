@@ -5,18 +5,18 @@
   "group": "내보내기",
   "name": "Exporting GLB with Draco compression",
   "title": "GLB + Draco 압축 — 웹용 경량화",
-  "summary": "Pixyz Studio에서 glTF 파일(.glb)을 내보낼 때 Draco 메시 압축을 적용하여 파일 용량을 크게 줄이고 웹 로딩 속도를 최적화하는 기능입니다.",
+  "summary": "Pixyz Studio에서 glTF(.glb) 파일을 내보낼 때 Draco 메시 압축을 적용하여 파일 용량을 줄이고 웹 전송 속도를 높이는 기능입니다. 웹 뷰어에 모델을 가볍게 배포할 때 씁니다.",
   "when": [
     "웹 브라우저 기반 3D 뷰어에 모델을 가볍게 올려야 할 때",
     "대용량 CAD 데이터를 모바일이나 웹 환경으로 배포해야 할 때",
     "복잡한 지오메트리 구조의 파일 크기를 줄여 네트워크 전송 시간을 단축하고 싶을 때"
   ],
   "steps": [
-    "상단 메뉴에서 Edit → Preferences를 선택해 설정 창을 엽니다.",
-    "좌측 트리 메뉴에서 IO → Export → GLTF 항목으로 이동합니다.",
-    "ExportGLTFDraco 파라미터를 찾아 체크하여 활성화합니다.",
-    "하단의 압축 및 양자화 세부 파라미터 값을 필요에 맞게 조정합니다.",
-    "File → Export를 선택하여 .glb 형식으로 파일을 내보냅니다."
+    "Edit → Preferences(F9) 메뉴를 선택해 설정 창을 엽니다.",
+    "좌측 트리에서 IO → Export → GLTF 경로로 이동합니다.",
+    "ExportGLTFDraco 파라미터를 활성화합니다.",
+    "필요에 따라 고급 파라미터 값을 조정하여 압축을 세부 설정합니다.",
+    "File → Export로 이동하여 .glb 형식으로 파일을 내보냅니다."
   ],
   "params": [
     {
@@ -45,14 +45,14 @@
       "title": "웹 쇼핑몰용 3D 제품 시각화",
       "steps": [
         "Pixyz Studio에서 CAD 제품 모델링 데이터를 불러옵니다.",
-        "Preferences에서 ExportGLTFDraco 옵션을 활성화합니다.",
+        "Preferences에서 ExportGLTFDraco 옵션을 켭니다.",
         "웹 브라우저 로딩 속도가 개선된 .glb 파일로 내보냅니다."
       ]
     },
     {
       "title": "모바일 증강현실(AR)용 에셋 준비",
       "steps": [
-        "모바일 환경에 맞게 폴리곤 최적화 및 Decimate 작업을 완료합니다.",
+        "모바일 환경에 맞게 폴리곤 최적화를 거칩니다.",
         "Draco 압축을 켜고 .glb 포맷으로 익스포트합니다.",
         "웹 및 모바일 AR 뷰어에 가볍게 탑재합니다."
       ]
@@ -61,15 +61,15 @@
       "title": "웹용 대형 건축물 3D 모델 배포",
       "steps": [
         "대형 건축 CAD 데이터를 Pixyz Studio로 임포트합니다.",
-        "GLTF 설정에서 Draco 압축 레벨을 높여 파일 크기를 줄입니다.",
+        "GLTF 설정에서 Draco 압축 옵션을 활성화합니다.",
         "웹 뷰어에 올려 실시간으로 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "압축률을 무리하게 높여 모델 외형이 깨짐 → Quantization 및 압축 레벨 값을 낮춰서 재시도",
-    "Pixyz Studio 내에서 압축된 glb를 다시 불러오려고 함 → Pixyz는 Draco 압축 해제 기능을 지원하지 않으므로 외부 뷰어에서 확인",
-    "Hotkey로 Preferences 창을 열려고 함 → F9 키 대신 Edit 메뉴에서 진입"
+    "압축된 GLB 파일을 Pixyz Studio로 다시 불러오려고 함 → Pixyz는 Draco 압축 해제 기능을 지원하지 않으므로 외부 뷰어에서 확인",
+    "F9 Hotkey 대신 메뉴를 찾느라 헤맴 → Preferences 진입 시 F9 키를 사용",
+    "Script 명령어를 잘못 입력함 → core.setModuleProperty(\"IO\", \"ExportGLTFDraco\", \"True\") 구문 사용"
   ],
   "related": [
     "Exporting files from Pixyz Studio",
@@ -94,6 +94,9 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-03T11:33:49.084800+00:00",
-  "improved_at": "2026-12-08T00:24:04.792169+00:00",
-  "improve_note": "Preferences 진입 경로 수정 (F9 단축키 제거 및 Edit 메뉴 경로 반영), 사례 3개로 보완, 실수를 3가지로 정비함."
+  "improved_at": "2026-12-18T13:21:18.734300+00:00",
+  "improve_note": "Preferences 단축키 F9와 메뉴 경로 Edit > Preferences를 문서 내용에 맞게 바로잡고, 스크립트 명령어 검증을 거침",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T13:21:18.734300+00:00",
+  "checked_by": "ai-doc"
 }
