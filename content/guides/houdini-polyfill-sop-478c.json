@@ -5,17 +5,18 @@
   "group": "노드",
   "name": "PolyFill SOP",
   "title": "PolyFill — 구멍 막기",
-  "summary": "Houdini PolyFill SOP 노드로 열린 폴리곤 메시의 구멍이나 끊어진 면을 자동으로 메우는 방법을 다룬다. 절차적 모델링에서 구멍 난 단면을 평면이나 사각형 Grid로 깔끔하게 채울 때 쓴다.",
+  "summary": "Houdini PolyFill SOP 노드로 폴리곤 메시의 구멍을 채우는 방법을 다룬다. 절차적 모델링에서 열린 단면을 사각형 패치나 삼각 폴리곤으로 깔끔하게 메울 때 쓴다.",
   "when": [
-    "구멍이 뚫린 복잡한 3D 오브젝트의 단면을 막을 때",
-    "불규칙한 N-gon 형태의 면을 사각형 Grid로 채울 때",
-    "Procedural 모델링 Pipeline 동적으로 생성된 구멍을 메울 때"
+    "구멍이 뚫린 폴리곤 메시의 단면을 막을 때",
+    "불규칙한 구멍을 사각형 Grid 형태로 채울 때",
+    "절차적 모델링 Pipeline 끊어진 면을 메울 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누르고 PolyFill을 입력하여 노드를 생성하고 기존 지오메트리 뒤에 연결한다.",
-    "파라미터 창의 Operation 메뉴에서 구멍을 메울 방식을 선택한다.",
-    "Group 입력란에 구멍 테두리 엣지나 포인트를 지정해 특정 영역만 선택한다.",
-    "Viewport에서 면이 올바르게 생성되었는지 확인한다."
+    "구멍의 각 테두리에서 엣지를 최소 하나 이상 선택한다.",
+    "Polygon 탭에서 PolyFill 노드를 클릭하거나 네트워크 뷰에서 노드를 생성한다.",
+    "Fill Mode 파라미터에서 구멍을 채울 알고리즘을 선택한다.",
+    "Boundary Group 파라미터에 테두리 엣지 그룹을 지정해 채울 구멍을 한정한다.",
+    "Viewport에서 생성된 패치가 올바른지 확인한다."
   ],
   "params": [
     {
@@ -37,31 +38,31 @@
   ],
   "examples": [
     {
-      "title": "끊어진 튜브 단면 막기",
+      "title": "단순한 구멍 평면으로 막기",
       "steps": [
-        "튜브 지오메트리 뒤에 PolyFill 노드를 연결한다.",
-        "Operation을 Single Polygon으로 설정하여 열린 끝단을 평면으로 막는다."
+        "지오메트리 뒤에 PolyFill 노드를 연결한다.",
+        "Fill Mode를 Single Polygon으로 설정해 열린 단면을 하나의 폴리곤으로 채운다."
       ]
     },
     {
       "title": "사각형 Grid로 구멍 채우기",
       "steps": [
-        "구멍이 난 메시 뒤에 PolyFill 노드를 연결한다.",
-        "Operation을 Quadrangulate로 설정하여 사각형 중심의 Topology로 채운다."
+        "구멍 테두리 엣지를 선택한 뒤 PolyFill 노드를 연결한다.",
+        "Fill Mode를 Quadrilateral Grid 또는 Quadrilaterals로 설정해 사각형 구조로 채운다."
       ]
     },
     {
-      "title": "특정 영역만 골라서 메우기",
+      "title": "정리된 지오메트리에 패치 적용하기",
       "steps": [
-        "Group 파라미터에 구멍 테두리 엣지 그룹 이름을 입력한다.",
-        "선택된 구멍만 개별적으로 채워지는지 확인한다."
+        "투영 평면 법선이 잡히지 않으면 Clean 노드로 포인트를 병합한다.",
+        "PolyFill 노드를 연결하고 Smooth 파라미터로 위치를 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "그룹 지정이 잘못되어 빈 공간이 메워지지 않음 → Group 파라미터에 올바른 엣지나 포인트가 입력되었는지 확인한다.",
-    "비만오폴 구조로 면이 꼬임 → 입력 메시에 중복된 포인트가 있는지 Clean 노드로 정리한다.",
-    "원하는 형태와 다른 패턴으로 채워짐 → Operation 파라미터의 방식을 다른 옵션으로 변경한다."
+    "구멍이 제대로 메워지지 않음 → Boundary Group에 올바른 엣지가 지정되었는지 확인한다.",
+    "투영 평면 법선 오류가 발생함 → Clean 노드를 먼저 추가해 포인트를 정리한다.",
+    "원하는 형태의 쿼드가 나오지 않음 → 구멍 크기를 줄이거나 Fill Mode를 변경한다."
   ],
   "related": [
     "PolyBridge SOP",
@@ -89,7 +90,10 @@
     "PolyFill"
   ],
   "at": "2026-11-04T13:19:52.531135+00:00",
-  "improved_at": "2026-12-08T10:04:09.603768+00:00",
-  "improve_note": "summary 글자 수와 검색 최적화 요건을 맞추고, steps와 예시를 자연스러운 단문 위주로 다듬었다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20PolyFill%20SOP"
+  "improved_at": "2026-12-18T23:12:30.698940+00:00",
+  "improve_note": "공식 문서의 Fill Mode 옵션과 실제 사용 절차(엣지 선택 후 PolyFill 노드 적용)에 맞춰 단계를 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20PolyFill%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T23:12:30.698940+00:00",
+  "checked_by": "ai-doc"
 }

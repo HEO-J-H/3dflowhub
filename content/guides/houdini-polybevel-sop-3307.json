@@ -5,19 +5,17 @@
   "group": "노드",
   "name": "PolyBevel SOP",
   "title": "PolyBevel — 모서리 깎기",
-  "summary": "PolyBevel SOP는 폴리곤 지오메트리의 엣지와 포인트를 둥글게 깎거나 베벨 처리하는 노드다. 하드서페이스 모델링에서 날카로운 모서리를 부드럽게 다듬을 때 쓴다.",
+  "summary": "PolyBevel SOP는 폴리곤 지오메트리에서 엣지와 코너를 따라 직선형이나 둥근 필렛을 생성하는 노드다. HardSurface 모델링에서 날카로운 모서리를 부드럽게 다듬을 때 쓴다.",
   "when": [
-    "기계 부품이나 하드서페이스 모델의 딱딱한 모서리를 부드럽게 깎을 때",
-    "렌더링 시 모서리에 자연스러운 빛 반사를 주고 싶을 때",
-    "서브디비전 적용 전 날카로운 엣지를 제어하고 싶을 때"
+    "기계 부품이나 HardSurface 모델의 딱딱한 모서리를 둥글게 깎을 때",
+    "렌더링 시 모서리에 자연스러운 빛 반사를 줄 때",
+    "기존 폴리곤 Topology를 유지하며 필렛 폴리곤을 넣고 싶을 때"
   ],
   "steps": [
-    "Network View에서 대상 Geometry 노드 내부로 들어간다.",
-    "Tab 키를 누르고 PolyBevel을 입력해 노드를 생성한다.",
-    "기존 지오메트리 스트림에 PolyBevel 노드를 연결한다.",
-    "Viewport에서 엣지 선택 모드로 전환하거나 파라미터에서 그룹을 설정한다.",
-    "Parameter 패널에서 Distance와 Segments 값을 조절해 베벨 크기와 부드러움을 맞춘다.",
-    "Viewport에서 모서리가 매끄럽게 깎였는지 결과를 확인한다."
+    "Geometry 노드 내부로 들어가 Tab 키를 누르고 PolyBevel을 입력해 노드를 생성한다.",
+    "대상 지오메트리 스트림에 PolyBevel 노드를 연결한다.",
+    "Viewport에서 엣지나 포인트를 선택하거나 Viewport 툴바를 이용해 대상을 지정한다.",
+    "Parameter 패널에서 Distance와 Divisions 값을 조절해 베벨 크기와 부드러움을 설정한다."
   ],
   "params": [
     {
@@ -45,32 +43,31 @@
     {
       "title": "기계 부품 모서리 다듬기",
       "steps": [
-        "Box SOP로 기본 형태를 만든다.",
-        "PolyBevel 노드를 연결한다.",
-        "Distance 값을 작게 설정해 날카로운 철판 느낌을 낸다.",
-        "Segments를 2로 올려 빛 반사를 부드럽게 만든다."
+        "Box SOP 노드 하단에 PolyBevel 노드를 연결한다.",
+        "Distance 값을 입력하여 날카로운 모서리의 베벨 폭을 좁게 맞춘다.",
+        "Viewport에서 Mouse 휠을 굴려 Divisions 값을 높이고 빛 반사를 부드럽게 만든다."
       ]
     },
     {
-      "title": "특정 엣지만 골라서 베벨 적용하기",
+      "title": "Interactive 엣지 선택으로 베벨 넣기",
       "steps": [
-        "Group SOP를 이용해 베벨을 넣을 엣지만 선택한다.",
-        "PolyBevel 노드의 Group 파라미터에 해당 그룹 이름을 입력한다.",
-        "Distance 값을 조절해 원하는 모서리만 둥글게 만든다."
+        "Viewport에서 직접 엣지를 선택한 상태로 PolyBevel 노드를 생성한다.",
+        "Viewport 상단 오퍼레이션 툴바나 Hotkey를 이용해 베벨 크기를 조절한다.",
+        "Shift ⇪ 클릭으로 추가 엣지를 더하거나 Ctrl ⌃ 클릭으로 제외한다."
       ]
     },
     {
-      "title": "서브디비전 모델링 전엣지 제어하기",
+      "title": "전체 엣지 루프 선택하기",
       "steps": [
-        "Subdivide SOP 연결 전 모델의 주요 꺾임 부위에 PolyBevel을 배치한다.",
-        "Distance와 Segments 값을 낮게 설정해 서브디비전 이후 형태가 무너지지 않도록 단단한 모서리를 만든다."
+        "PolyBevel 노드를 선택하고 Viewport에서 작업 상태로 진입한다.",
+        "Shift ⇪ + A 조합을 누르고 엣지를 클릭해 전체 엣지 루프를 베벨 대상에 포함한다."
       ]
     }
   ],
   "mistakes": [
-    "Distance 값이 너무 큰 경우 → 면이 서로 겹치거나 뒤틀리므로 값을 줄이거나 Miter 설정을 확인한다.",
-    "그룹 지정 없이 전체에 적용된 경우 → 원치 않는 모서리까지 깎이므로 Group SOP에서 엣지를 먼저 선택한다.",
-    "세그먼트가 부족한 경우 → 모서리가 각져 보이므로 Segments 값을 올려 부드러움을 더한다."
+    "Distance 값이 0인 상태에서 베벨이 안 보여요 → Viewport에서 드래그하여 거리를 늘리면 베벨 영역이 나타난다.",
+    "Viewport에서 생성했는데 아무 곳도 안 깎여요 → Viewport 생성 시 Group이 !*로 설정되므로 대상 엣지를 직접 골라야 한다.",
+    "면이 서로 겹치거나 뒤틀려요 → 첫 번째 폴리곤 행 범위를 넘어서는 큰 값이 들어갔으므로 Distance를 줄인다."
   ],
   "related": [
     "Remesh",
@@ -99,7 +96,10 @@
     "PolyBevel"
   ],
   "at": "2026-11-04T13:01:45.341363+00:00",
-  "improved_at": "2026-12-08T08:25:38.179762+00:00",
-  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps를 6단계로 정돈했으며, examples를 3개로 늘리고 mistakes를 3개로 보완함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20PolyBevel%20SOP"
+  "improved_at": "2026-12-18T23:12:05.146379+00:00",
+  "improve_note": "공식 문서의 인터랙티브 조작법, Group 초기값(!*), 엣지 루프 단축키(Shift + A) 내용을 반영해 단계와 실수를 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20PolyBevel%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T23:12:05.146379+00:00",
+  "checked_by": "ai-doc"
 }

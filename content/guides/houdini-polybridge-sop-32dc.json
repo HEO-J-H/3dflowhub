@@ -5,17 +5,17 @@
   "group": "노드",
   "name": "PolyBridge SOP",
   "title": "PolyBridge — 면 잇기",
-  "summary": "PolyBridge SOP 노드는 Houdini에서 서로 떨어져 있는 두 엣지 그룹을 연결해 새로운 면을 생성하는 Procedural 모델링 기능이다. 끊어진 파이프 단면을 잇거나 구멍을 메울 때 쓴다.",
+  "summary": "PolyBridge SOP 노드는 Houdini에서 소스와 타겟 엣지 루프 사이에 평면이나 튜브 형태의 폴리곤 면을 생성하는 기능이다. 끊어진 파이프 단면을 잇거나 구멍을 메울 때 쓴다.",
   "when": [
-    "끊어진 두 엣지 루프 사이를 연결해 입체 구조를 만들 때",
-    "절단된 지오메트리의 열린 구멍을 메우고 새로운 Topology를 생성할 때",
-    "두 개의 독립된 모델 부위를 자연스럽게 이어 붙일 때"
+    "떨어져 있는 두 엣지 루프 사이를 연결해 입체 구조를 만들 때",
+    "절단된 지오메트리의 열린 경계면을 메우고 새로운 폴리곤 면을 생성할 때",
+    "서로 다른 컴포넌트 개수를 가진 두 지오메트리를 자연스럽게 이어 붙일 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누르고 PolyBridge를 입력해 노드를 생성한다.",
-    "연결할 두 지오메트리를 PolyBridge 노드의 첫 번째와 두 번째 입력 포트에 각각 연결한다.",
-    "노드 파라메터 창에서 첫 번째와 두 번째 엣지 그룹을 각각 지정한다.",
-    "Divisions와 Bridge Type 값을 조절해 연결부의 면 분할과 형태를 다듬는다."
+    "브릿지로 연결할 첫 번째 측면의 엣지나 면을 선택한다.",
+    "Polygon 탭에서 PolyBridge 노드를 생성하거나 적용한다.",
+    "연결할 반대편 측면의 엣지나 면을 선택한다.",
+    "연결 방향이 잘못되었다면 Reverse 파라메터를 켜거나 Depart 설정을 변경한다."
   ],
   "params": [
     {
@@ -41,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "끊어진 파이프 연결하기",
+      "title": "끊어진 파이프 엣지 연결하기",
       "steps": [
-        "분리된 두 파이프 지오메트리를 준비한다.",
-        "PolyBridge 노드로 각 파이프의 열린 끝단 엣지 그룹을 연결한다.",
-        "Bridge Type을 Straight로 설정하고 Divisions를 조절해 간격을 메운다."
+        "파이프 끝단의 열린 엣지 루프를 선택한다.",
+        "PolyBridge 노드를 적용해 마주보는 양쪽 엣지 그룹을 지정한다.",
+        "Divisions 값을 조절해 연결부의 세그먼트 간격을 메운다."
       ]
     },
     {
-      "title": "곡선 브릿지 생성하기",
+      "title": "곡선 스파인으로 브릿지 만들기",
       "steps": [
-        "높이가 다른 두 박스 메쉬를 배치한다.",
-        "PolyBridge 노드를 이용해 마주보는 엣지를 지정한다.",
-        "Bridge Type을 Curve로 바꾸고 Smoothness를 조절해 아치 형태를 만든다."
+        "두 번째 입력 포트에 커브 지오메트리를 연결한다.",
+        "PolyBridge 파라메터에서 Spine shape을 Curve from second input으로 설정한다.",
+        "커브 형태를 따라 브릿지가 부드럽게 이어지는지 확인한다."
       ]
     },
     {
-      "title": "구멍 메우기",
+      "title": "꼬인 엣지 페어링 수정하기",
       "steps": [
-        "지오메트리의 열린 경계면 엣지를 선택한다.",
-        "PolyBridge 노드로 서로 마주보는 엣지 루프를 지정한다.",
-        "Reverse Second 옵션을 켜서 면이 뒤틀리는 현상을 방지한다."
+        "포인트가 잘못 연결되어 브릿지가 뒤틀리는지 확인한다.",
+        "Pairing 탭의 Default pairing shift 값을 조정해 회전 값을 맞춘다.",
+        "개별 포트 정렬이 필요하면 Explicit Pairs에 명시적 쌍을 추가한다."
       ]
     }
   ],
   "mistakes": [
-    "면이 X자로 교차합니다. → Reverse Second 옵션을 켜서 두 번째 엣지의 방향을 반전시킨다.",
-    "연결할 양쪽 엣지의 포인트 개수가 다릅니다. → Resample SOP을 사용해 양쪽 엣지의 디테일을 맞춘다.",
-    "연결부가 각져 보입니다. → Crease나 Smoothness 값을 조절하여 부드럽게 만든다."
+    "브릿지 면이 꼬이거나 X자로 교차합니다. → Reverse 파라메터를 켜거나 Depart 설정을 변경한다.",
+    "여러 개의 브릿지 중 하나만 방향이 틀어집니다. → 전체에 적용되는 Default pairing shift 대신 명시적 페어링(Explicit Pairs)을 사용한다.",
+    "입력과 출력의 포인트 번호가 달라 헷갈립니다. → 첫 번째 입력 노드에 Display이 플래그를 두고 Viewport에서 포인트 번호를 켠다."
   ],
   "related": [
     "PolyExtrude SOP",
@@ -93,7 +93,10 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-04T13:10:36.688021+00:00",
-  "improved_at": "2026-12-08T10:03:54.169324+00:00",
-  "improve_note": "실제 동작 경로에 맞게 단계를 간소화하고, 예시 3개와 실수 해결 항목을 보완함",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20PolyBridge%20SOP"
+  "improved_at": "2026-12-18T23:12:18.143376+00:00",
+  "improve_note": "실제 공식 문서 내용에 맞춰 단계와 파라메터 설명을 교정하고, 일반적인 지식에 의존하던 부정확한 메뉴 경로를 수정함.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20PolyBridge%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T23:12:18.143376+00:00",
+  "checked_by": "ai-doc"
 }
