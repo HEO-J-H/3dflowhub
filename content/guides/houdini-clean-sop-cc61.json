@@ -5,17 +5,17 @@
   "group": "노드",
   "name": "Clean SOP",
   "title": "Clean — 메시 정리",
-  "summary": "Clean SOP는 지오메트리에서 중복 포인트와 깨진 면을 제거하여 메시 오류를 방지하는 정화 노드입니다. 외부 CAD 모델을 불러오거나 VDB 변환을 수행하기 전에 사용합니다.",
+  "summary": "Clean SOP 노드는 지오메트리에서 중복 포인트, 면적이 없는 폴리곤, 깨진 Topology를 정리하여 오류를 방지하는 정화 도구입니다. 외부 모델을 가져오거나 VDB 변환을 수행하기 전에 사용합니다.",
   "when": [
-    "CAD 데이터나 외부에서 임포트한 모델에 겹친 포인트나 깨진 폴리곤이 있을 때",
-    "다른 Software에서 가져온 메시의 Topology를 정리하고 싶을 때",
-    "시뮬레이션이나 VDB 변환 전 메시의 무결성을 확보하여 오류를 방지하고 싶을 때"
+    "외부에서 가져온 모델에 겹친 포인트나 깨진 폴리곤이 있을 때",
+    "시뮬레이션이나 VDB 변환 전 메시의 무결성을 확보하고 싶을 때",
+    "비다양체 구조나 잘못된 법선 방향을 바로잡아야 할 때"
   ],
   "steps": [
     "네트워크 뷰에서 Tab 키를 누릅니다.",
     "clean을 입력하고 엔터를 눌러 Clean SOP 노드를 생성합니다.",
     "정리할 지오메트리를 Clean SOP의 첫 번째 입력에 연결합니다.",
-    "파라미터 창에서 제거할 요소와 옵션을 체크합니다.",
+    "파라미터 창에서 Consolidate Points, Remove Degenerate Primitives 등의 정화 옵션을 설정합니다.",
     "지오메트리 스프레드시트나 Viewport에서 면과 포인트가 정리되었는지 확인합니다."
   ],
   "params": [
@@ -46,34 +46,34 @@
   ],
   "examples": [
     {
-      "title": "외부 캐드 Import 메시 정화하기",
+      "title": "임포트한 모델의 중복 포인트 정리하기",
       "steps": [
-        "File SOP로 불러온 CAD 모델을 Clean SOP에 연결합니다.",
-        "파라미터에서 Remove Degenerate Primitives와 Remove Unused Points를 활성화합니다.",
-        "Tolerance 값을 미세하게 조절하여 찢어진 면을 정돈합니다."
+        "File SOP로 불러온 모델을 Clean SOP에 연결합니다.",
+        "Consolidate Points를 켜서 가까운 거리의 떨어진 점들을 합칩니다.",
+        "Consolidate Distance 값을 조절하여 병합 범위를 맞춥니다."
       ]
     },
     {
-      "title": "VDB 변환 전 오류 방지용 정리",
+      "title": "VDB 변환 전 깨진 면 제거하기",
       "steps": [
-        "복잡한 스캔 데이터를 Clean SOP에 통과시켜 잡음 포인트를 제거합니다.",
-        "Remove Non-Manifold 옵션을 켜서 볼륨 변환 시 구멍이 생기는 것을 방지합니다.",
-        "VDB from Polygons 노드에 연결하여 볼륨을 생성합니다."
+        "스캔 데이터를 Clean SOP에 통과시킵니다.",
+        "Remove Degenerate Primitives를 켜서 면적이 없는 폴리곤을 지웁니다.",
+        "Manifold-Only Topology를 활성화하여 볼륨 변환 시 구멍이 생기는 것을 막습니다."
       ]
     },
     {
-      "title": "애니메이션 모델 Topology 단순화",
+      "title": "폴리곤 법선 방향 통일하기",
       "steps": [
-        "지오메트리 네트워크에 Clean SOP를 배치합니다.",
-        "Remove Inline Points를 활성화하여 직선 구간의 불필요한 포인트를 줄입니다.",
-        "결과물이 애니메이션 흐름에 지장을 주지 않는지 Viewport에서 확인합니다."
+        "뒤집힌 면이 섞인 지오메트리를 Clean SOP에 연결합니다.",
+        "Orient Polygons 옵션을 켜서 모든 Primitive의 방향을 맞춥니다.",
+        "필요한 경우 Reverse Winding을 켜서 방향을 반대로 뒤집습니다."
       ]
     }
   ],
   "mistakes": [
-    "Tolerance 값을 너무 높게 설정함 → 의도하지 않은 형태의 모델이 찌그러지거나 구멍이 생깁니다. 값을 낮추고 프리뷰를 확인하세요.",
-    "애니메이션이 있는 메시에 잘못된 옵션 적용함 → Topology 구조가 바뀌면서 포인트 번호가 달라져 리깅이나 애니메이션이 깨질 수 있습니다.",
-    "비다양체 구조 확인 없이 VDB 변환을 진행함 → 볼륨에 빈 공간이나 깨진 면이 발생합니다. Repair Non-Manifold를 켜서 해결하세요."
+    "Consolidate Distance를 너무 크게 설정함 → 의도하지 않은 형태의 모델이 찌그러지거나 붙어버립니다. 값을 낮추고 결과를 확인하세요.",
+    "애니메이션 메시에서 포인트 번호가 바뀜 → Topology 구조가 급격히 바뀌면 리깅이 깨질 수 있으므로 주의해서 적용하세요.",
+    "비다양체 구조를 방치한 채 볼륨 변환 진행함 → 볼륨에 빈 공간이나 깨진 면이 발생합니다. Manifold-Only Topology 옵션을 켜서 해결하세요."
   ],
   "related": [
     "VDB from Polygons",
@@ -107,7 +107,10 @@
     "defects": [],
     "fix_hint": ""
   },
-  "improved_at": "2026-12-08T08:25:07.811764+00:00",
-  "improve_note": "summary 길이 요건(90~150자) 준수, examples 3개로 확장 및 단계 구체화, mistakes 3개로 보완",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Clean%20SOP"
+  "improved_at": "2026-12-18T21:36:00.084926+00:00",
+  "improve_note": "문서에 존재하지 않는 파라미터(Remove Duplicate Polygons 등)를 실제 Houdini 22.0 Clean SOP 공식 문서의 파라미터명(Consolidate Points, Remove Degenerate Primitives, Orient Polygons 등)으로 전면 교체함.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Clean%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T21:36:00.084926+00:00",
+  "checked_by": "ai-doc"
 }

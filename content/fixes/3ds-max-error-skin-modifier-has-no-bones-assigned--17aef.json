@@ -4,26 +4,26 @@
   "tool": "3ds Max",
   "error": "Error: Skin modifier has no bones assigned or vertex weights are empty",
   "title": "Error: Skin modifier has no bones assigned or vertex weights are empty 해결",
-  "summary": "3ds Max에서 Skin Modifier가 적용되었으나 연결된 본(Bone)이 없거나 Vertex 웨이트(Vertex Weights)가 설정되지 않아 메쉬가 움직이지 않을 때 발생하는 오류입니다. 리깅 작업 중 본 할당이나 웨이트 분배 단계가 누락되었음을 뜻합니다.",
+  "summary": "3ds Max에서 Skin Modifier에 본이 연결되지 않았거나 Vertex 웨이트가 비어 메쉬가 움직이지 않는 오류입니다. Parameters 롤아웃에서 Add Bones로 뼈대를 다시 지정하면 해결됩니다.",
   "causes": [
-    "Skin Modifier만 추가하고 Add Bones 버튼으로 뼈대를 연결하지 않은 경우",
-    "메쉬에 할당된 본은 있으나 인플루언스(Influence)나 Vertex 웨이트가 전혀 지정되지 않은 경우",
-    "Import 과정에서 본 구조가 유실되었거나 대상 뼈대 오브젝트가 삭제된 경우"
+    "Skin Modifier만 추가하고 Add Bones로 뼈대를 연결하지 않은 경우 — Modifier 패널의 Assigned Bones 목록이 비어 있는지 확인",
+    "메쉬에 뼈대는 등록되었으나 인플루언스나 Vertex 웨이트가 지정되지 않은 경우 — Weight Table에서 웨이트 값이 0인지 확인",
+    "외부 파일 Import 과정에서 뼈대 링크가 유실되었거나 대상 오브젝트가 삭제된 경우 — Scene Explorer에서 누락된 뼈대 이름 확인"
   ],
   "steps": [
     "문제가 발생하는 메쉬를 선택하고 Command Panel → Modify 탭을 엽니다.",
     "Modifier Stack에서 Skin Modifier를 선택합니다.",
-    "Parameters 롤아웃에서 Add Bones 버튼을 클릭합니다.",
-    "Select Bones 대화상자에서 연결할 Biped나 Bone 오브젝트들을 모두 선택하고 Select를 누릅니다.",
-    "뼈대가 추가된 후 Edit Envelopes 모드를 켜거나 Weight Table을 열어 Vertex 웨이트가 올바르게 할당되었는지 확인합니다."
+    "Parameters 롤아웃으로 이동해 Add Bones 버튼을 클릭합니다.",
+    "열린 Select Bones 대화상자에서 연결할 Biped나 Bone 오브젝트들을 모두 선택하고 Select를 누릅니다.",
+    "Weight Table 또는 Edit Envelopes를 켜서 Vertex 웨이트가 올바르게 할당되었는지 확인합니다."
   ],
   "check": [
-    "Viewport에서 본(Bone/Biped)을 움직였을 때 메쉬가 함께 변형되는지 확인합니다.",
-    "Modifier 패널의 Skin 설정에서 Assigned Bones 목록에 뼈대들이 정상적으로 등록되어 있는지 확인합니다."
+    "Viewport에서 본을 움직였을 때 메쉬가 정상적으로 변형되는지 확인합니다.",
+    "Modify 패널의 Skin 설정에서 Assigned Bones 목록에 뼈대들이 등록되어 있는지 확인합니다."
   ],
   "prevent": [
-    "Skin Modifier를 추가한 직후 곧바로 Add Bones를 실행하여 뼈대를 연결하는 습관을 들입니다.",
-    "메쉬와 뼈대를 함께 선택한 상태에서 자동으로 Skin을 적용하는 기능을 활용합니다."
+    "Skin Modifier를 추가한 직후 곧바로 Add Bones를 실행해 뼈대를 연결합니다.",
+    "메쉬와 뼈대를 함께 선택한 상태에서 본을 생성하거나 Skin을 적용합니다."
   ],
   "keywords": [
     "3ds Max Skin 본 없음",
@@ -47,5 +47,21 @@
       "author": "MioToon"
     }
   ],
-  "visuals_at": "2026-11-25T14:34:04+00:00"
+  "visuals_at": "2026-11-25T14:34:04+00:00",
+  "improved_at": "2026-12-18T21:36:48+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "본은 연결되었으나 메쉬가 전혀 움직이지 않음 → Edit Envelopes 모드를 켜고 Vertex에 웨이트가 칠해져 있는지 확인합니다.",
+    "일부 Vertex가 엉뚱한 본에 반응함 → Weight Table을 열어 불필요한 본의 인플루언스 값을 제거합니다."
+  ],
+  "faq": [
+    {
+      "q": "Add Bones 버튼을 눌렀는데 뼈대가 보이지 않습니다.",
+      "a": "Select Bones 대화상자에서 필터 옵션이나 레이어 숨김 상태를 확인하고, 뼈대 오브젝트가 올바른 이름으로 존재하는지 Scene Explorer에서 점검합니다."
+    },
+    {
+      "q": "웨이트를 자동으로 잡고 싶습니다.",
+      "a": "Skin Modifier를 처음 적용할 때 메쉬와 뼈대를 함께 선택하고 추가하면 엔벨로프가 기본값으로 자동 생성됩니다."
+    }
+  ]
 }
