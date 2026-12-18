@@ -1,0 +1,37 @@
+{
+  "id": "houdini-error-copy-to-points-sop-source-geometry-c-f088b",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Copy to points sop: Source geometry contains degenerate primitives",
+  "title": "Error: Copy to points sop: Source geometry contains degenerate primitives 오류 해결",
+  "summary": "Houdini에서 Copy to Points 노드를 사용할 때, 소스 지오메트리에 면적이 없거나 점이 겹치는 퇴화된(degenerate) 프레미티브가 포함되어 복사할 수 없을 때 발생하는 오류입니다.",
+  "causes": [
+    "첫 번째 입력(Source)에 면적이 0이거나 선으로 무너진 폴리곤이 존재합니다.",
+    "Extrude나 PolyExtrude 노드 작업 중 수치가 0이거나 뒤틀린 폴리곤이 생성되었습니다.",
+    "Import한 외부 CAD/FBX 모델에 비정상적인 삼각형이나 라인 프레미티브가 섞여 있습니다."
+  ],
+  "steps": [
+    "네트워크 뷰에서 Copy to Points 노드 앞단에 Blast 노드나 Dissolve 노드를 추가합니다.",
+    "Divide 노드를 추가하고 Remove Degenerates 옵션을 켜서 비정상 프레미티브를 자동 정리합니다.",
+    "Clean 노드를 추가하여 Zero-Area Polygons나 Degenerate Primitives를 체크하고 제거합니다.",
+    "그래도 해결되지 않으면 Attribute Wrangle 노드를 연결하고 v@P 점 좌표를 확인하거나 잘못된 Primitive를 직접 삭제합니다."
+  ],
+  "check": [
+    "Geometry Spreadsheet에서 Primitives 탭의 세부 데이터를 확인하여 면적이 없는 폴리곤이 사라졌는지 확인합니다.",
+    "Viewport에서 Copy to Points 노드의 결과물이 깨짐 없이 정상적으로 복사되는지 확인합니다."
+  ],
+  "prevent": [
+    "모델링 노드(Extrude, PolyExtrude 등) 조절 시 수치가 0이 되지 않도록 주의합니다.",
+    "외부에서 모델을 가져올 때 Clean 노드를 파이프라인 상에 기본으로 배치합니다."
+  ],
+  "keywords": [
+    "Houdini Copy to Points 오류",
+    "degenerate primitives 해결",
+    "Source geometry contains degenerate primitives",
+    "Houdini 카피투포인트 퇴화 프레미티브",
+    "Houdini Clean 노드"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-18T02:19:08+00:00"
+}
