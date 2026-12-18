@@ -4,26 +4,26 @@
   "tool": "Substance 3D",
   "error": "GPU timeout detected (TDR)",
   "title": "GPU timeout detected (TDR) 오류와 Substance 3D Painter 안정화 방법",
-  "summary": "Substance 3D Painter에서 GPU 계산량이 과도할 때 발생하는 오류로, Windows 그래픽 Driver가 멈춘 GPU를 재설정하면서 나타납니다.",
+  "summary": "Substance 3D Painter에서 과도한 연산으로 GPU가 멈출 때 발생하는 TDR 오류입니다. 높은 텍스처 해상도나 Baking 설정이 주원인이며, Resolution를 낮추고 Driver를 최신 상태로 유지해 해결합니다.",
   "causes": [
-    "Texture Set Resolution(텍스처 세트 Resolution)이 너무 높음 (예: 4K 또는 8K)",
-    "Baking 시 과도한 고폴리곤 메시 사용 또는 Max Front/Back Distance 설정 오류",
-    "그래픽 카드 Driver의 응답 시간(TDR) 초과 또는 GPU 과열 및 전력 부족"
+    "Texture Set Resolution이 지나치게 높음 — 텍스처 세트 설정을 4K나 8K로 바꾼 직후 화면이 멈추거나 로그에 GPU 관련 에러가 찍히는지 확인",
+    "Mesh Map Baking 설정 과다 — Baking 팝업에서 Max Front/Back Distance 값이 너무 크거나 고폴리곤 메시 구조가 복잡해 연산이 멈추는지 확인",
+    "GPU Driver 응답 시간 초과 — Windows가 응답 없는 그래픽 카드를 강제로 재설정하면서 작업 중인 Painter가 튕기는지 확인"
   ],
   "steps": [
-    "Texture Set Settings에서 Resolution를 일시적으로 낮춥니다 (예: 4K에서 2K 또는 1K로 변경).",
-    "Baking 팝업창에서 Max Front 및 Max Back Distance 값을 줄여 계산량을 최적화합니다.",
-    "Baking 시 Anti-aliasing 설정을 낮추거나 끕니다.",
+    "Texture Set Settings 패널에서 Resolution 값을 일시적으로 낮춥니다 (예: 4K에서 2K 또는 1K로 변경).",
+    "Mesh Map Baking 팝업 창에서 Max Front 및 Back Distance 값을 줄여 불필요한 레이 연산을 줄입니다.",
+    "Mesh Map Baking 옵션 중 Anti-aliasing 설정을 낮추거나 None으로 설정합니다.",
     "NVIDIA Studio Driver 또는 AMD 최신 Driver로 클린 설치를 진행합니다.",
-    "Windows 레지스트리 편집기(regedit)에서 TdrDelay 값을 늘려 Windows가 기다려주는 시간을 조정합니다."
+    "Windows 레지스트리 편집기(regedit)를 열고 TdrDelay 값을 조절해 Windows의 GPU 응답 대기 시간을 늘립니다."
   ],
   "check": [
-    "Texture Set Resolution을 유지한 채 텍스처 Export나 Mesh Map Baking이 오류 없이 완료되는지 확인합니다.",
-    "로그 패널(Log)에 GPU timeout 관련 경고나 에러가 더 이상 뜨지 않는지 확인합니다."
+    "Texture Set Resolution을 낮춘 상태에서 텍스처 Export나 Mesh Map Baking이 오류 없이 완료되는지 확인합니다.",
+    "Log 패널에서 GPU timeout 관련 경고나 Driver 리셋 메시지가 더 이상 뜨지 않는지 확인합니다."
   ],
   "prevent": [
-    "작업 중인 하드웨어 사양(VRAM 용량)에 맞는 적절한 Texture Set Resolution를 유지합니다.",
-    "Baking을 실행하기 전 High Poly와 Low Poly 모델의 스케일과 위치를 정확히 정리합니다."
+    "작업 중인 하드웨어 사양의 VRAM 용량에 맞춰 적절한 Texture Set Resolution을 유지합니다.",
+    "Baking을 실행하기 전 High Poly와 Low Poly 모델의 스케일과 위치가 올바른지 확인합니다."
   ],
   "keywords": [
     "Substance Painter GPU timeout",
@@ -55,5 +55,21 @@
       "Texture Set Resolution의 'Resolution'은 한글 UI 기준 '해상도'로 표기하거나 통일하는 것이 좋습니다."
     ],
     "fix_hint": "소프트웨어 UI 메뉴나 설정명을 적을 때는 한글 용어와 영문 고유 명사를 혼용하기보다 공식 명칭을 정확히 일치시켜 작성해 주세요."
-  }
+  },
+  "improved_at": "2026-12-18T15:21:03+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "VRAM 부족으로 인한 강제 종료 — Resolution를 2K 이하로 낮추고 백그라운드 프로그램 정리",
+    "그래픽 카드 과열로 인한 시스템 다운 — 하드웨어 쿨링 상태 점검 및 전력 공급 확인"
+  ],
+  "faq": [
+    {
+      "q": "Texture Set Resolution을 낮춰도 계속 튕깁니다.",
+      "a": "Mesh Map Baking 시 Max Front/Back Distance 값이 지나치게 크거나 고폴리곤 메시의 면 수가 너무 많을 수 있습니다. Baking 옵션 값을 줄여보세요."
+    },
+    {
+      "q": "TDR 오류가 계속 발생해 레지스트리를 수정해야 하나요?",
+      "a": "Driver 클린 설치와 Resolution 조절 후에도 문제가 반복될 때 임시 방어책으로 TdrDelay 값을 늘리는 방법을 사용합니다."
+    }
+  ]
 }

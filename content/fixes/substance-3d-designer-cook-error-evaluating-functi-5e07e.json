@@ -4,26 +4,26 @@
   "tool": "Substance 3D",
   "error": "Designer: [Cook] Error evaluating function in Blend node because opacity map is missing",
   "title": "Designer: [Cook] Error evaluating function in Blend node because opacity map is ",
-  "summary": "Substance 3D Designer에서 'Designer: [Cook] Error evaluating function in Blend node because opacity map is missing' 오류는 Blend 노드의 Opacity 입력 슬롯에 연결된 맵이나 데이터가 누락되었을 때 발생합니다.",
+  "summary": "Substance 3D Designer에서 Blend 노드의 Opacity 입력이 누락되어 발생하는 오류입니다. Opacity 슬롯에 Mask 맵을 연결하고 Graph를 재계산하여 해결합니다.",
   "causes": [
-    "Blend 노드의 Opacity 입력 핀에 다른 노드가 연결되지 않았거나 끊어진 경우",
-    "불투명도(Opacity)로 지정한 외부 비트맵 파일이 삭제되었거나 경로가 변경된 경우",
-    "이전 단계의 노드에서 출력(Output) 포트 연결이 잘못된 경우"
+    "Blend 노드의 Opacity 입력 핀에 연결된 노드가 없거나 끊어진 경우 — Graph 뷰에서 회색 선 연결 상태를 확인합니다.",
+    "Opacity에 지정한 외부 비트맵 파일이 삭제되었거나 경로가 바뀐 경우 — Explorer 패널에서 연결된 Bitmap 노드를 선택해 확인합니다.",
+    "이전 노드에서 Grayscale 출력이 아닌 잘못된 데이터 타입이 들어온 경우 — 노드의 Output 포트 유형을 확인합니다."
   ],
   "steps": [
-    "Graph 뷰에서 오류가 발생한 Blend 노드를 클릭합니다.",
-    "Explorer 또는 2D View에서 노드의 입력 핀 중 Opacity 슬롯을 확인합니다.",
-    "Opacity 입력 핀에 올바른 Grayscale 맵(Bitmap 노드, Procedural 노드 등)을 연결합니다.",
-    "외부 파일을 불러오는 Bitmap 노드인 경우 Properties 패널에서 파일 경로가 올바른지 확인합니다.",
-    "상단 메뉴에서 Edit → Recompute 혹은 F9 키를 눌러 Graph를 다시 계산(Cook)합니다."
+    "Graph 뷰에서 오류가 발생한 Blend 노드를 클릭하여 선택합니다.",
+    "Graph 뷰 또는 Explorer 패널에서 해당 Blend 노드의 입력 포트 중 Opacity 슬롯을 확인합니다.",
+    "Opacity 입력 핀에 올바른 Grayscale 데이터를 가진 노드(Bitmap 노드, Procedural 노드 등)의 출력 포트를 연결합니다.",
+    "외부 비트맵을 사용하는 경우 Properties 패널에서 파일 경로와 로드 상태를 확인합니다.",
+    "상단 메뉴에서 Edit → Recompute (또는 Hotkey F9)를 눌러 Graph를 다시 계산(Cook)합니다."
   ],
   "check": [
-    "2D View에서 Blend 노드의 결과가 Mask/불투명도 값에 따라 정상적으로 혼합되는지 확인합니다.",
+    "2D View에서 Blend 노드의 결과가 Opacity Mask 값에 따라 정상적으로 혼합되는지 확인합니다.",
     "Explorer 및 3D View에서 경고 아이콘이나 [Cook] 오류 메시지가 사라졌는지 확인합니다."
   ],
   "prevent": [
-    "노드 연결을 해제할 때는 Opacity 슬롯에 빈 연결이 남지 않도록 주의합니다.",
-    "외부 리소스 파일을 사용할 때는 프로젝트 파일을 저장할 때 종속성(Dependencies)을 함께 관리합니다."
+    "노드 연결을 정리할 때 Opacity 슬롯에 빈 연결이 남지 않도록 주의합니다.",
+    "외부 리소스 파일을 사용할 때는 파일 경로를 유지하고 프로젝트 저장 시 종속성을 함께 관리합니다."
   ],
   "keywords": [
     "Substance Designer  Blend 오류",
@@ -47,5 +47,21 @@
       "author": "Da_Drood - 3d Art & more"
     }
   ],
-  "visuals_at": "2026-12-02T04:17:24+00:00"
+  "visuals_at": "2026-12-02T04:17:24+00:00",
+  "improved_at": "2026-12-18T15:22:29+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Blend 노드의 Background 또는 Foreground 입력이 누락된 경우 → 비어 있는 입력 슬롯에 올바른 Color 또는 Grayscale 노드를 연결합니다.",
+    "Bitmap 노드 자체의 파일 경로가 유효하지 않은 경우 → Properties 패널의 Bitmap 파라미터에서 이미지 파일을 다시 불러옵니다."
+  ],
+  "faq": [
+    {
+      "q": "Blend 노드의 Opacity 슬롯에는 어떤 종류의 노드를 연결해야 하나요?",
+      "a": "Opacity 입력은 흑백 Mask 값을 받으므로 Grayscale 출력을 내보내는 Procedural 노드나 Bitmap 노드를 연결해야 합니다."
+    },
+    {
+      "q": "노드를 연결했는데도 [Cook] 오류가 계속 발생합니다. 어떻게 해야 하나요?",
+      "a": "상단 메뉴의 Edit → Recompute를 실행하거나 F9 키를 눌러 Graph를 강제로 다시 계산해 보세요. 연결된 이전 노드에 다른 오류가 없는지도 함께 확인해야 합니다."
+    }
+  ]
 }
