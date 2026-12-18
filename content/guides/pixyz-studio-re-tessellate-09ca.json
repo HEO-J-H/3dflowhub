@@ -5,17 +5,17 @@
   "group": "최적화",
   "name": "Re-Tessellate",
   "title": "Re-Tessellate — 다시 폴리곤으로 나누기",
-  "summary": "Pixyz Studio의 Re-Tessellate 기능은 임포트된 CAD 모델을 다시 가져올 필요 없이 씬 내부에서 폴리곤 품질을 다시 계산하고 조정할 때 쓴다.",
+  "summary": "Pixyz Studio의 Re-Tessellate 기능은 CAD 모델을 다시 임포트하지 않고 씬 내에서 테셀레이션 품질을 다시 계산하고 미세 조정할 때 쓴다.",
   "when": [
-    "임포트된 CAD 모델의 곡면이 거칠어 폴리곤 품질을 높여야 할 때",
-    "불필요하게 높은 폴리곤 수를 줄여 씬 파일 용량을 최적화하고 싶을 때",
-    "전체 모델 중 특정 파츠만 골라 테셀레이션 품질을 다시 설정하고 싶을 때"
+    "임포트된 CAD 모델의 곡면 품질을 다시 조정하고 싶을 때",
+    "전체 모델이나 특정 파츠의 폴리곤 밀도를 변경할 때",
+    "초기 테셀레이션 파라미터를 수정하여 서페이스를 더 매끄럽게 만들 때"
   ],
   "steps": [
-    "Product Structure 패널 또는 Viewport에서 다시 폴리곤으로 나눌 파츠를 선택합니다.",
-    "CAD 메뉴나 Viewport 우클릭 메뉴에서 Re-Tessellate를 실행하거나, Inspector 패널의 Part 컴포넌트에서 Re-Tessellate 버튼을 클릭합니다.",
-    "Tessellate 대화 상자에서 Sag, Angle 같은 테셀레이션 매개변수를 목적에 맞게 조정합니다.",
-    "Execute 버튼을 눌러 새로운 메시를 생성하고 Viewport에서 결과를 확인합니다."
+    "Viewer 또는 Product Structure에서 재테셀레이션할 파츠를 선택합니다.",
+    "CAD 메뉴, Viewer 우클릭 메뉴의 Re-Tessellate, 혹은 Inspector 패널의 Part 컴포넌트에서 Re-Tessellate를 실행합니다.",
+    "Tessellate 대화 상자에서 테셀레이션 파라미터를 목적에 맞게 조정합니다.",
+    "Execute 버튼을 눌러 새 메시를 생성합니다."
   ],
   "params": [
     {
@@ -37,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "거칠게 표현된 자동차 곡면 부품의 폴리곤 품질 높이기",
+      "title": "전체 모델 중 특정 파츠의 테셀레이션 품질 세부 조정하기",
       "steps": [
-        "Product Structure 패널에서 차체 본넷 파츠를 선택합니다.",
-        "Inspector 패널의 Part 컴포넌트에서 Re-Tessellate를 실행합니다.",
-        "Tessellate 대화 상자에서 Sag 값을 낮추고 Execute를 눌러 매끄러운 곡면을 만듭니다."
+        "Product Structure에서 대상 파츠를 선택합니다.",
+        "CAD 메뉴에서 Re-Tessellate를 실행합니다.",
+        "대화 상자에서 파라미터를 조정한 뒤 Execute를 누릅니다."
       ]
     },
     {
-      "title": "불필요하게 무거운 볼트와 너트의 폴리곤 수 줄이기",
+      "title": "이미 테셀레이션된 파츠만 골라서 재계산하기",
       "steps": [
-        "씬 내의 작은 체결 부품들을 다중 선택합니다.",
-        "CAD 메뉴에서 Re-Tessellate를 선택합니다.",
-        "Sag 값을 높여 폴리곤 수를 줄인 뒤 Execute를 실행합니다."
+        "Viewer에서 파츠를 선택하고 우클릭 메뉴를 엽니다.",
+        "Re-Tessellate를 실행하여 Tessellate 대화 상자를 띄웁니다.",
+        "Re-tessellate 옵션을 선택하고 값을 변경한 뒤 Execute를 누릅니다."
       ]
     },
     {
-      "title": "특정 파츠만 골라 고해상도 테셀레이션 다시 적용하기",
+      "title": "비테셀레이션 파츠만 추가로 처리하기",
       "steps": [
-        "Viewport에서 정밀 표현이 필요한 제품의 로고 파츠를 클릭합니다.",
-        "우클릭 메뉴에서 Re-Tessellate를 실행합니다.",
-        "Override Existing Tessellation 옵션을 켜고 매개변수를 조정해 새 메시를 얻습니다."
+        "혼합된 파츠를 선택하고 Inspector 패널의 Re-Tessellate 버튼을 클릭합니다.",
+        "메시지 박스에서 Ignore를 선택해 기존 파츠를 유지합니다.",
+        "새 파츠에만 테셀레이션을 적용합니다."
       ]
     }
   ],
   "mistakes": [
-    "메시 수정 후 테셀레이션을 다시 실행함 → 재테셀레이션 시 기존 메시는 새로 생성되므로 UV나 수리 작업은 테셀레이션을 마친 후에 진행한다.",
-    "초기 Import 시 Keep BRep Shape 옵션을 켜지 않음 → CAD 원본 데이터가 남아 있지 않아 추후 Re-Tessellate를 쓸 수 없으므로 초기 Import 설정을 확인한다.",
-    "지나치게 낮은 Sag 값 설정으로 씬이 무거워짐 → Viewport 성능 저하를 막기 위해 필요한 부품에만 최소한의 허용 오차를 적용한다."
+    "메시 수정 후 테셀레이션을 다시 실행함 → 재테셀레이션 시 메시는 완전히 새로 생성되므로 UV 생성이나 수리 작업은 테셀레이션을 마친 후에 진행한다.",
+    "초기 Import 시 Keep BRep Shape 옵션을 켜지 않음 → 원본 BRep 데이터가 없어 Re-Tessellate를 쓸 수 없으므로 초기 설정 상태를 확인한다.",
+    "테셀레이션 조정을 나중에 함 → 픽셀이나 메시 수정 작업 전에 Import 직후에 품질을 먼저 미세 조정해야 번거로움을 줄인다."
   ],
   "related": [
     "Tessellate",
@@ -101,6 +101,9 @@
     "defects": [],
     "fix_hint": "공식 문서의 조건과 단계를 정확히 반영하고 영문 UI 이름을 유지하며 작성합니다."
   },
-  "improved_at": "2026-12-07T19:41:54.136615+00:00",
-  "improve_note": "단계와 사례를 다듬고 검색 가이드에 맞춰 요약문을 120자로 조정함."
+  "improved_at": "2026-12-18T08:29:58.059286+00:00",
+  "improve_note": "문서 내 메뉴 경로(CAD 메뉴, 우클릭 메뉴, Inspector)와 대화 상자 메시지 처리(Re-tessellate, Ignore) 과정을 정확하게 반영하도록 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T08:29:58.059286+00:00",
+  "checked_by": "ai-doc"
 }
