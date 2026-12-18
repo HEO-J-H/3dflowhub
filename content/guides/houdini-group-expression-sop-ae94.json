@@ -14,9 +14,9 @@
   "steps": [
     "네트워크 뷰에서 Tab 키를 누르고 Group Expression을 입력해 노드를 생성합니다.",
     "상위 Geometry Nodes의 출력 포트를 Group Expression SOP 노드 입력 포트에 연결합니다.",
-    "파라미터 패널의 Group Name에 생성할 그룹 이름을 입력합니다.",
-    "Type 드롭다운에서 대상을 Points 또는 Primitives로 지정합니다.",
-    "Expression 입력란에 VEX 조건식을 작성해 그룹 영역을 지정합니다."
+    "Group Type에서 대상 클래스를 Points 또는 Primitives로 지정합니다.",
+    "Group VEXpressions 항목의 Group Name에 생성할 이름을 입력합니다.",
+    "VEXpression 입력란에 조건식을 작성해 그룹 영역을 지정합니다."
   ],
   "params": [
     {
@@ -41,31 +41,31 @@
       "title": "높이 기준으로 상단 포인트 그룹 만들기",
       "steps": [
         "Group Expression SOP 노드를 지오메트리 하단에 연결합니다.",
-        "Type을 Points로 설정합니다.",
-        "Expression 입력란에 @P.y > 1.5를 입력해 특정 높이 이상의 포인트를 그룹화합니다."
+        "Group Type을 Points로 설정합니다.",
+        "VEXpression 입력란에 @P.y > 1.5를 입력해 특정 높이 이상의 포인트를 그룹화합니다."
       ]
     },
     {
       "title": "노멀 방향을 이용해 위를 향한 면 선택하기",
       "steps": [
         "Group Expression SOP 노드를 선택합니다.",
-        "Type을 Primitives로 설정합니다.",
-        "Expression 입력란에 @N.y > 0.7을 입력해 하늘을 향하는 폴리곤 면을 묶습니다."
+        "Group Type을 Primitives로 설정합니다.",
+        "VEXpression 입력란에 @N.y > 0.7을 입력해 하늘을 향하는 폴리곤 면을 묶습니다."
       ]
     },
     {
       "title": "어트리뷰트 값을 조건으로 활용하기",
       "steps": [
         "포인트 어트리뷰트가 포함된 지오메트리를 준비합니다.",
-        "Expression 입력란에 @Cd.r > 0.5를 입력합니다.",
+        "VEXpression 입력란에 @Cd.r > 0.5를 입력합니다.",
         "붉은색 채도가 높은 영역만 골라내어 그룹으로 지정합니다."
       ]
     }
   ],
   "mistakes": [
     "VEX 구문 오류 → 변수명 앞에 @ 기호가 누락되었거나 대소문자가 틀렸는지 확인합니다.",
-    "그룹이 선택되지 않음 → Type 설정의 포인트와 프시미티브 대상이 지오메트리 종류와 일치하는지 확인합니다.",
-    "조건식이 반응하지 않음 → Expression 입력란에 작성한 속성 이름이 실제로 존재하는지 Geometry Spreadsheet에서 확인합니다."
+    "그룹이 선택되지 않음 → Group Type 설정의 포인트와 프시미티브 대상이 지오메트리 종류와 일치하는지 확인합니다.",
+    "조건식이 반응하지 않음 → VEXpression 입력란에 작성한 속성 이름이 실제로 존재하는지 Geometry Spreadsheet에서 확인합니다."
   ],
   "related": [
     "Group Create",
@@ -94,7 +94,10 @@
     "Group Expression SOP"
   ],
   "at": "2026-11-04T12:19:46.348299+00:00",
-  "improved_at": "2026-12-08T06:54:44.027190+00:00",
-  "improve_note": "summary 글자 수와 검색 최적화 요건을 맞추고, steps 경로를 간결하게 다듬었으며, 예시 3개와 실수 3개를 규격에 맞게 보완함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Group%20Expression%20SOP"
+  "improved_at": "2026-12-18T19:53:04.213806+00:00",
+  "improve_note": "공식 문서의 파라미터 구조와 용어에 맞게 단계와 파라미터 경로를 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Group%20Expression%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T19:53:04.213806+00:00",
+  "checked_by": "ai-doc"
 }
