@@ -4,11 +4,11 @@
   "tool": "NVIDIA Omniverse",
   "error": "Kit: [Error] [omni.usd.core] Failed to export layer because USD stage has unsaved changes",
   "title": "Kit: [Error] [omni.usd.core] Failed to export layer because USD stage has unsave",
-  "summary": "NVIDIA Omniverse에서 저장되지 않은 변경 사항이 있는 상태로 USD 레이어를 내보내려고 할 때 발생하는 오류입니다. 스테이지의 변경 사항을 먼저 저장하거나 세션 상태를 정리한 뒤 Export를 시도해야 합니다.",
+  "summary": "NVIDIA Omniverse에서 USD 스테이지에 저장되지 않은 변경 사항이 있을 때 발생하는 'Failed to export layer' 오류를 해결하는 방법입니다. 변경 사항을 디스크에 저장한 뒤 다시 Export를 시도합니다.",
   "causes": [
-    "USD 스테이지나 특정 레이어에 아직 디스크에 저장되지 않은 수정 사항이 남아 있는 경우",
-    "서브레이어(Sub-layer)나 세션 레이어에 미저장 데이터가 포함되어 Export 프로세스가 충돌을 일으킨 경우",
-    "외부 파일 링크나 레퍼런스(Reference)가 올바르게 저장되지 않은 상태에서 Export를 실행한 경우"
+    "USD 스테이지나 특정 레이어에 아직 디스크에 저장되지 않은 수정 사항이 남아 있는 경우 — Stage 패널에서 수정 표시(*)를 확인합니다.",
+    "서브레이어(Sub-layer)나 세션 레이어에 미저장 데이터가 포함되어 Export 프로세스가 충돌을 일으킨 경우 — 각 레이어의 저장 상태를 검토합니다.",
+    "외부 파일 링크나 레퍼런스(Reference)가 올바르게 저장되지 않은 상태에서 Export를 실행한 경우 — 연결된 자산의 저장 여부를 확인합니다."
   ],
   "steps": [
     "상단 메뉴 바에서 File → Save Stage 또는 Save Layer를 선택해 현재 변경 사항을 디스크에 저장합니다.",
@@ -46,5 +46,21 @@
       "author": "Hera Kang"
     }
   ],
-  "visuals_at": "2026-12-18T05:38:44+00:00"
+  "visuals_at": "2026-12-18T05:38:44+00:00",
+  "improved_at": "2026-12-18T06:18:49+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "권한 문제로 Export 경로에 파일이 써지지 않을 때 — 대상 폴더의 쓰기 권한과 디스크 용량을 확인합니다.",
+    "참조된 외부 자산 경로가 깨졌을 때 — Stage 패널에서 레퍼런스 경로를 다시 지정합니다."
+  ],
+  "faq": [
+    {
+      "q": "Stage 패널은 어디서 열 수 있나요?",
+      "a": "상단 메뉴 바의 Window → Stages를 선택해 패널을 활성화할 수 있습니다."
+    },
+    {
+      "q": "저장하지 않고 레이어만 내보낼 수는 없나요?",
+      "a": "Omniverse USD 코어는 데이터 일관성을 위해 디스크에 저장된 상태를 기준으로 Export를 수행하므로 먼저 저장이 필요합니다."
+    }
+  ]
 }

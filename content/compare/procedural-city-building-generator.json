@@ -1,0 +1,91 @@
+{
+  "id": "procedural-city-building-generator",
+  "title": "프로시저럴 도시 블록 및 건물 생성",
+  "task": "Building node-based procedural systems to layout urban street grids, generate modular building facades, and populate city blocks.",
+  "summary": "노드 기반 프로시저럴 시스템을 구축해 도시 도로망과 모듈형 건물 외관을 배치하고 블록을 채우는 작업입니다. 각 DCC와 엔진은 스플라인 처리 방식과 노드 아키텍처의 차이로 인해 영역 분할 및 인스턴싱 워크플로우에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Geometry Nodes",
+      "how": "Curve 노드로 도로망 스플라인을 정의하고 Instance on Points 노드와 Mesh Grid를 조합해 건물 풋프린트와 파사드를 절차적으로 생성합니다.",
+      "strength": "무료 환경에서 지오메트리 노드를 통해 유연한 모듈형 프로시저럴 시스템을 구축할 수 있습니다.",
+      "limit": "대규모 도시 데이터 처리 시 노드 네트워크가 복잡해지며 뷰포트 성능 최적화 작업이 필요합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Shapes (Splines) 및 Slate Material Editor / Max Creation Graph",
+      "how": "스플라인 네트워크를 기반으로 스텝별 모디파이어 스택을 쌓거나 Max Creation Graph 또는 써드파티 플러그인을 활용해 도로와 건물 블록을 배치합니다.",
+      "strength": "건축 시각화에서 검증된 스플라인 편집 도구와 다양한 파생 모디파이어를 연동하기 수월합니다.",
+      "limit": "기본 기능만으로는 복잡한 도시 규모의 프로시저럴 규칙 제어가 다소 제한적입니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Node Editor 및 Bifrost / MASH",
+      "how": "Bifrost 그래프를 구성해 곡선 경로를 따르는 도로 네트워크와 인스턴스 기반 건물 배치를 프로시저럴로 처리합니다.",
+      "strength": "Bifrost의 강력한 데이터 배열 및 분산 기능을 활용해 복잡한 절차적 패턴을 제어할 수 있습니다.",
+      "limit": "도시 생성에 특화된 전용 툴셋이 부족해 노드를 직접 복잡하게 연결해야 합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → SOP 노드 (Curve, Copy to Points, City Procedurals)",
+      "how": "SOP 레벨에서 Curve 노드로 도로망을 그리고, Scatter와 Copy to Points 노드로 도시 블록과 건물 모듈을 정밀하게 배치합니다.",
+      "strength": "업계 표준의 강력한 프로시저럴 노드 아키텍처로 대규모 도시 생성과 규칙 제어에 압도적입니다.",
+      "limit": "가파른 학습 곡선과 노드 구조 설계에 필요한 초기 리소스가 큽니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → PCG (Procedural Content Generation) 프레임워크",
+      "how": "PCG 그래프를 활용해 스플라인 데이터와 높이맵을 입력받아 실시간으로 도로망을 깔고 건물 메시를 스포닝합니다.",
+      "strength": "엔진 내부에서 실시간으로 대규모 도시 지형과 건물을 절차적으로 생성하고 최적화할 수 있습니다.",
+      "limit": "언리얼 엔진 5의 최신 PCG 프레임워크 구조와 데이터플로우에 대한 이해가 필요합니다."
+    },
+    {
+      "tool": "CityEngine",
+      "where": "Navigator / Inspector 뷰 → CGA Rule Editor",
+      "how": "CGA (Computer Generated Architecture) 규칙 언어를 작성해 2D 풋프린트를 3D 건물 외관과 도시 블록으로 일괄 변환합니다.",
+      "strength": "도시 계획 및 대규모 가상 도시 구성을 위해 특화된 전용 규칙 기반 생성 시스템을 제공합니다.",
+      "limit": "일반적인 3D DCC 파이프라인과 달라서 별도의 에디터 학습과 CGA 문법 습득이 필수적입니다."
+    },
+    {
+      "tool": "Blender Geometry Nodes",
+      "where": "Properties → Modifier 탭 → Add Modifier → Geometry Nodes",
+      "how": "지오메트리 노드의 Curve 파라미터를 활용해 가로망을 만들고 가중치와 노드 그룹으로 건물 군집을 생성합니다.",
+      "strength": "노드 에디터 안에서 파라미터를 실시간으로 조정하며 가벼운 도시 블록아웃을 만들기 좋습니다.",
+      "limit": "대규모 오픈월드 수준의 방대한 데이터 처리 시 메모리 관리와 최적화 설정에 주의해야 합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "대규모 도시 계획 및 규칙 기반의 체계적인 가상 도시 구축",
+      "tool": "CityEngine",
+      "why": "CGA 룰을 통해 복잡한 도시 블록과 건물 외관을 가장 빠르고 정밀하게 자동 생성할 수 있기 때문입니다."
+    },
+    {
+      "case": "언리얼 엔진 5 환경에서 실시간으로 대지 위 도시 블록 생성",
+      "tool": "Unreal Engine",
+      "why": "PCG 프레임워크를 사용해 엔진 내부에서 스플라인과 연동된 대규모 절차적 배치를 곧바로 실행할 수 있기 때문입니다."
+    },
+    {
+      "case": "노드 제어와 시각화 에디팅을 유연하게 오가며 도시 모듈 제작",
+      "tool": "Houdini",
+      "why": "노드 기반의 뛰어난 확장성으로 도로 교차로와 건물 배치의 모든 파라미터를 세밀하게 제어할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "툴 간 스플라인과 메시를 주고받을 때는 축 방향(Z-up 또는 Y-up)과 시스템 단위를 미리 통일합니다.",
+    "건물 모듈과 도로 인스턴스는 FBX 또는 USD 형식으로 익스포트하며, 스케일이 1.0으로 적용되었는지 확인합니다.",
+    "노드 기반 시스템에서 생성한 지오메트리는 툴을 옮기기 전 히스토리를 지우거나 지오메트리로 변환(Bake)합니다.",
+    "머티리얼 ID와 UV 세트는 툴 전환 시 유실되지 않도록 표준 채널 번호를 맞추어 전달합니다."
+  ],
+  "apply": [
+    "스플라인 도로망을 수정하면 교차로와 건물이 실시간으로 재배치되는 모듈형 도시 제작 파이프라인 구축",
+    "지형 높낮이에 맞춰 도로와 건물 블록의 파운데이션 높이가 자동으로 조절되는 시스템 설계",
+    "대규모 배경 에셋 배치 시 메모리 절약을 위한 인스턴싱 및 LOD 자동 할당 규칙 적용"
+  ],
+  "pitfalls": [
+    "{'mistake': '스플라인 곡선에 노드를 연결했으나 건물이 생성되지 않아요', 'fix': '스플라인의 점 개수가 부족하거나 방향(Direction)이 뒤집혀 있는지 확인하고 리샘플링 노드를 추가합니다.'}",
+    "{'mistake': '인스턴스된 건물들이 서로 겹치거나 공중에 떠 있어요', 'fix': '콜리전 영역이나 최소 간격 파라미터를 조정하고 지형 레이캐스트 노드로 바닥면에 스냅시킵니다.'}",
+    "{'mistake': '도시 생성 후 뷰포트 프레임 레이트가 심하게 떨어져요', 'fix': '너무 무거운 하이폴리곤 메시 대신 프록시 메시를 사용하고 인스턴싱 노드가 올바르게 작동하는지 점검합니다.'}"
+  ],
+  "at": "2026-12-18T06:19:04+00:00"
+}

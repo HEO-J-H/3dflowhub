@@ -4,22 +4,25 @@
   "tool": "ZBrush",
   "error": "Zplugin: SubTool master failed because active subtool has dynamic subdivision enabled",
   "title": "Zplugin: SubTool master failed because active subtool has dynamic subdivision en",
-  "summary": "ZBrush에서 SubTool Master 플러그인을 실행할 때 현재 활성화된 서브툴에 Dynamic Subdivision이 켜져 있어서 작업을 수행하지 못할 때 발생하는 오류입니다. SubTool Master 기능은 디테일 레벨이 동적으로 계산되는 상태의 메쉬를 직접 처리하지 못하기 때문에 발생합니다.",
+  "summary": "ZBrush에서 SubTool Master 실행 시 현재 서브툴에 Dynamic Subdivision이 켜져 있어 멈추는 오류입니다. Geometry 탭에서 Dynamic을 끄면 해결됩니다.",
   "causes": [
-    "현재 활성화된 서브툴에 Dynamic Subdivision이 활성화되어 있는 경우",
-    "이전 작업에서 보간된 디테일 상태를 끈 상태로 인지하지 못한 경우"
+    "현재 활성화된 서브툴에 Dynamic Subdivision이 켜져 있는 경우 — Tool ➔ Geometry ➔ Dynamic Subdiv에서 확인 가능",
+    "여러 서브툴을 일괄 처리할 때 일부 서브툴에 동적 세분화가 남아 있는 경우 — 서브툴 목록을 순회하며 확인",
+    "이전 작업에서 뷰포트용 부드러움만 켠 상태로 병합이나 대칭 작업을 시도하는 경우 — 메쉬의 실제 폴리곤 상태와 충돌"
   ],
   "steps": [
-    "Tool Palette를 엽니다.",
-    "Geometry 탭을 클릭하여 하위 메뉴를 확장합니다.",
+    "오른쪽 Palette에서 Tool을 클릭하여 엽니다.",
+    "Geometry 탭을 열어 하위 메뉴를 확장합니다.",
     "Dynamic Subdiv 메뉴를 클릭하여 엽니다.",
-    "Dynamic 버튼을 클릭하여 끔(Off) 상태로 전환합니다 (Hotkey: Shift+D 또는 D로 레벨 조절 가능하나 완전히 끄려면 Dynamic 버튼 클릭)."
+    "파란색으로 켜져 있는 Dynamic 버튼을 클릭하여 끔(Off) 상태로 바꿉니다 (Hotkey: Shift+D 또는 D로 레벨 전환 가능하나 완전히 끄려면 버튼 클릭)."
   ],
   "check": [
-    "서브툴의 Dynamic Subdivision이 꺼진 상태에서 SubTool Master 기능을 다시 실행하여 오류 메시지 없이 정상 작동하는지 확인합니다."
+    "Dynamic Subdivision을 끈 후 SubTool Master 기능을 다시 실행하여 오류 없이 정상 작동하는지 확인합니다.",
+    "필요한 경우 Apply 버튼을 눌러 동적 세분화를 실제 지오메트리로 변환한 뒤 작업을 진행합니다."
   ],
   "prevent": [
-    "SubTool Master의 일괄 작업(Merge, Mirror 등)을 수행하기 전에 대상 서브툴들의 Dynamic Subdivision이 모두 꺼져 있는지 확인합니다."
+    "SubTool Master의 병합이나 대칭 같은 일괄 작업을 실행하기 전에 대상 서브툴들의 Dynamic Subdivision이 꺼져 있는지 확인합니다.",
+    "고해상도 작업 시 Apply를 미리 적용하여 플러그인 충돌을 방지합니다."
   ],
   "keywords": [
     "ZBrush SubTool master failed",
@@ -42,5 +45,21 @@
       "author": "FireStorm Studio"
     }
   ],
-  "visuals_at": "2026-12-18T05:38:46+00:00"
+  "visuals_at": "2026-12-18T05:38:46+00:00",
+  "improved_at": "2026-12-18T06:18:45+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "SubTool Master: 복사나 대칭 중 메모리 부족 오류 — 서브툴의 폴리곤 수를 낮추거나 폴리그룹 단위로 나누어 실행",
+    "SubTool Master: 켜진 서브툴이 너무 많아 멈추는 현상 — 불필요한 서브툴을 숨기거나 끔(Visibility 비활성화) 상태로 변경 후 실행"
+  ],
+  "faq": [
+    {
+      "q": "Dynamic Subdivision을 꼭 꺼야만 SubTool Master를 쓸 수 있나요?",
+      "a": "그렇습니다. SubTool Master는 실제 메쉬 데이터를 기준으로 일괄 작업을 수행하므로, 화면상으로만 부드럽게 보이는 동적 세분화가 켜져 있으면 충돌이 발생합니다. 작업을 하려면 Dynamic을 끄거나 Apply로 확정해야 합니다."
+    },
+    {
+      "q": "단축키로 Dynamic Subdivision을 완전히 끌 수 있나요?",
+      "a": "Shift+D는 단계를 낮추고 D는 단계를 높이는 단축키입니다. 완전히 끄려면 Tool ➔ Geometry ➔ Dynamic Subdiv 메뉴에서 Dynamic 버튼을 직접 클릭해야 합니다."
+    }
+  ]
 }
