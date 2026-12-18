@@ -1,0 +1,37 @@
+{
+  "id": "zbrush-zplugin-projectall-failed-because-target-su-2b132",
+  "kind": "fix",
+  "tool": "ZBrush",
+  "error": "Zplugin: ProjectAll failed because target subtool has overlapping topology",
+  "title": "Zplugin: ProjectAll failed because target subtool has overlapping topology 오류 해결",
+  "summary": "ZBrush에서 ProjectAll을 실행할 때 대상 서브툴의 Topology가 서로 겹쳐 있어 투영 데이터가 충돌할 때 나타나는 오류입니다. 메쉬의 자가 교차나 면 겹침을 정리하면 해결됩니다.",
+  "causes": [
+    "서브툴의 메쉬가 너무 얇거나 안쪽으로 말려 들어가 면이 서로 겹쳐 있는 경우",
+    "ZRemesher나 디바이드 작업 중 일부 정점이 뒤틀리면서 자가 교차가 발생한 경우"
+  ],
+  "steps": [
+    "SubTool 패널에서 문제가 발생한 대상 서브툴을 선택합니다.",
+    "Geometry 탭의 Morph Target 서브메뉴에서 Store MT를 눌러 현재 상태를 저장합니다.",
+    "Tool 패널의 Deformation 탭에서 Inflate 슬라이더를 살짝 조절하거나 Move 브러시로 겹친 부분을 정리합니다.",
+    "Geometry 탭의 Mesh Editing 서브메뉴에서 Check Mesh를 눌러 오류가 있는지 확인합니다.",
+    "다시 ProjectAll을 실행하여 투영을 진행합니다."
+  ],
+  "check": [
+    "Check Mesh 검사 결과에 겹치는 Topology 오류가 더 이상 표시되지 않습니다.",
+    "ProjectAll 실행 시 오류 메시지 없이 디테일 투영이 정상적으로 완료됩니다."
+  ],
+  "prevent": [
+    "프로젝션을 수행하기 전에 서브툴의 외곽선과 얇은 두께 영역에 자가 교차가 없는지 확인합니다.",
+    "GoZ나 외부 툴에서 모델을 가져올 때 면이 겹치지 않았는지 점검합니다."
+  ],
+  "keywords": [
+    "ZBrush ProjectAll 오류",
+    "overlapping topology 해결",
+    "Zplugin ProjectAll failed",
+    "서브툴 겹침 오류",
+    "ZBrush 자가 교차 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-18T05:29:28+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "nvidia-omniverse-kit-error-omni-usd-core-failed-to-92b8f",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Kit: [Error] [omni.usd.core] Failed to export layer because USD stage has unsaved changes",
+  "title": "Kit: [Error] [omni.usd.core] Failed to export layer because USD stage has unsave",
+  "summary": "NVIDIA Omniverse에서 저장되지 않은 변경 사항이 있는 상태로 USD 레이어를 내보내려고 할 때 발생하는 오류입니다. 스테이지의 변경 사항을 먼저 저장하거나 세션 상태를 정리한 뒤 Export를 시도해야 합니다.",
+  "causes": [
+    "USD 스테이지나 특정 레이어에 아직 디스크에 저장되지 않은 수정 사항이 남아 있는 경우",
+    "서브레이어(Sub-layer)나 세션 레이어에 미저장 데이터가 포함되어 Export 프로세스가 충돌을 일으킨 경우",
+    "외부 파일 링크나 레퍼런스(Reference)가 올바르게 저장되지 않은 상태에서 Export를 실행한 경우"
+  ],
+  "steps": [
+    "상단 메뉴 바에서 File → Save Stage 또는 Save Layer를 선택해 현재 변경 사항을 디스크에 저장합니다.",
+    "Stage 패널을 열어 연필 아이콘이나 수정 표시(*)가 붙어 있는 레이어가 있는지 확인합니다.",
+    "저장할 수 없는 임시 레이어나 세션 레이어의 변경 사항이 있다면 정리하거나 병합합니다.",
+    "변경 사항을 모두 저장한 후 File → Export를 다시 실행합니다."
+  ],
+  "check": [
+    "콘솔창에 'Failed to export layer' 관련 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "지정한 경로에 USD 파일이 정상적으로 내보내졌는지 파일 탐색기에서 확인합니다."
+  ],
+  "prevent": [
+    "레이어나 스테이지를 Export 또는 패키징하기 전에 항상 수동으로 저장(Ctrl+S)하는 습관을 들입니다.",
+    "자동 저장(Auto-save) 기능을 활성화하여 미저장 변경 사항으로 인한 Export 실패를 방지합니다."
+  ],
+  "keywords": [
+    "Omniverse Export 오류",
+    "Failed to export layer",
+    "USD stage has unsaved changes",
+    "옴니버스 레이어 저장 에러",
+    "Omniverse USD export error"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-18T05:29:30+00:00"
+}
