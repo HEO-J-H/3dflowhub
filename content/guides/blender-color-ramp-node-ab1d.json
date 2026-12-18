@@ -5,18 +5,17 @@
   "group": "재질",
   "name": "Color Ramp node",
   "title": "Color Ramp — 값을 색으로",
-  "summary": "Color Ramp 노드는 입력된 Factor 값을 기반으로 색상을 구간별 매핑해 그라데이션을 만드는 기능입니다. 흑백 텍스처를 컬러로 바꾸거나 지형 높이별 색상을 지정할 때 씁니다.",
+  "summary": "Color Ramp 노드는 입력된 값을 그라데이션 색상으로 매핑하는 기능입니다. 흑백 이미지를 투명한 알파 마스크나 다채로운 컬러 텍스처로 바꿀 때 씁니다.",
   "when": [
-    "텍스처의 높이값을 색상으로 변환하고 싶을 때",
-    "다양한 색상 변화를 단계별로 제어하고 싶을 때",
-    "머티리얼에 맞춤형 색상 그라데이션을 적용하고 싶을 때"
+    "흑백 이미지를 컬러 텍스처로 변환하고 싶을 때",
+    "알파 채널이 없는 이미지에 투명도를 부여할 때",
+    "텍스처의 값 구간별로 색상을 지정할 때"
   ],
   "steps": [
-    "Shader Editor에서 Shift+A → Converter → Color Ramp를 선택해 추가한다.",
-    "Factor 입력 소켓에 0-1 범위의 텍스처나 노드 출력을 연결한다.",
-    "Color Ramp 패널에서 색상 스톱을 추가하고 위치와 색을 조정한다.",
-    "Interpolation 방식을 Linear, Constant, Ease 중에서 고른다.",
-    "Color 출력을 Principled BSDF 등의 Base Color에 연결한다."
+    "Shader Editor에서 Shift+A → Converter → Color Ramp를 누른다.",
+    "변환할 흑백 이미지나 노드의 출력을 Factor 입력 소켓에 연결한다.",
+    "Color Ramp 위젯에서 색상 스톱의 위치와 색상을 조절한다.",
+    "Color 또는 Alpha 출력을 필요한 소켓에 연결한다."
   ],
   "params": [
     {
@@ -38,34 +37,35 @@
   ],
   "examples": [
     {
-      "title": "지형 높이에 따라 색상 매핑",
+      "title": "알파 Mask 만들기",
       "steps": [
-        "Noise Texture의 Fac 출력을 Color Ramp의 Factor에 연결한다.",
-        "Color Ramp 패널에서 저지대와 고지대에 맞게 색상 스톱을 배치한다.",
-        "Color 출력을 Principled BSDF의 Base Color에 연결한다."
+        "알파 채널이 없는 흑백 소용돌이 이미지를 Color Ramp의 Factor에 연결한다.",
+        "Color Ramp 왼쪽 끝 스톱을 완전 투명한 색상으로 설정한다.",
+        "오른쪽 끝 스톱을 완전한 빨간색으로 설정한다.",
+        "입력의 검은색 영역은 투명하게, 흰색 영역은 불투명한 빨간색으로 출력되도록 확인한다."
       ]
     },
     {
-      "title": "흑백 Mask의 대비 높이기",
+      "title": "이미지에 색상 입히기",
       "steps": [
-        "Image Texture나 Noise Texture를 Color Ramp에 연결한다.",
-        "검은색과 흰색 스톱을 서로 가깝게 모아 경계를 선명하게 만든다.",
-        "Color 출력을 Roughness나 Bump 노드에 연결해 질감을 강조한다."
+        "흑백 이미지 노드를 Color Ramp의 Factor에 연결한다.",
+        "그라데이션에 파란색, 노란색, 빨간색 등 여러 색상 스톱을 추가한다.",
+        "검은색 영역은 파란색으로, 회색 영역은 중간 색상으로, 흰색 영역은 빨간색으로 변환되도록 조정한다."
       ]
     },
     {
-      "title": "Mask 영역 색상 입히기",
+      "title": "그라데이션 투명도 제어",
       "steps": [
-        "Musgrave Texture 노드를 Color Ramp의 Factor에 연결한다.",
-        "스톱 두 개를 추가해 영역별로 서로 다른 두 가지 색상을 지정한다.",
-        "Color 출력을 Emission 소켓에 연결해 발광 효과를 준다."
+        "텍스처 노드의 출력을 Color Ramp의 Factor에 입력한다.",
+        "컬러 램프의 각 스톱에서 색상과 알파값을 개별 지정한다.",
+        "출력된 알파 채널을 활용해 머티리얼의 투명 영역을 제어한다."
       ]
     }
   ],
   "mistakes": [
-    "스톱이 너무 적어 색 변화가 거칠어짐 → 스톱을 추가하고 위치를 미세 조정한다.",
-    "Interpolation이 Constant로 설정되어 그라데이션이 끊김 → Linear나 Ease로 변경한다.",
-    "Factor 입력이 0-1 범위를 벗어남 → Map Range 노드로 값을 정규화한 뒤 연결한다."
+    "흑백 이미지에 알파가 적용되지 않음 → Color Ramp의 왼쪽 끝 스톱 색상을 투명하게 설정한다.",
+    "색상 변화가 단조로움 → Color Ramp에 색상 스톱을 추가하고 위치를 조정한다.",
+    "입력 값이 의도와 다르게 매핑됨 → Factor 소켓에 연결된 텍스처나 노드의 범위를 확인한다."
   ],
   "related": [
     "MixRGB",
@@ -94,7 +94,10 @@
     "Color Ramp"
   ],
   "at": "2026-11-02T02:38:19.305377+00:00",
-  "improved_at": "2026-12-07T11:09:54.709353+00:00",
-  "improve_note": "요약 분량과 문체를 다듬고, 실전 예시 3개를 구체적인 단계로 재구성했습니다.",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Color%20Ramp%20node"
+  "improved_at": "2026-12-18T00:09:03.437492+00:00",
+  "improve_note": "공식 문서의 Color Ramp 노드 입력, 출력, 알파 마스크 및 컬러라이징 예시를 반영해 단계를 수정함",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Color%20Ramp%20node",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T00:09:03.437492+00:00",
+  "checked_by": "ai-doc"
 }

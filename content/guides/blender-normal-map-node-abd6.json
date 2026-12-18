@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "Normal Map node",
   "title": "Normal Map — 노멀 맵 연결",
-  "summary": "Blender의 Normal Map 노드는 텍스처의 법선 정보를 이용해 폴리곤 추가 없이 표면 디테일을 시뮬레이션할 때 씁니다. 저폴리 모델에 입체감을 더하거나 게임 엔진용 텍스처를 연결할 때 유용합니다.",
+  "summary": "Blender의 Normal Map 노드는 텍스처의 색상 정보를 활용해 폴리곤 추가 없이 표면 입체감을 시뮬레이션할 때 씁니다. 저폴리 모델에 세밀한 굴곡을 더하거나 렌더링 디테일을 높일 때 유용합니다.",
   "when": [
-    "폴리곤 수를 늘리지 않고 표면의 미세한 굴곡과 질감을 표현하고 싶을 때",
-    "고해상도 모델에서 추출한 법선 텍스처를 저폴리곤 게임용 모델에 적용할 때",
-    "렌더링 과정에서 빛 반사와 입체감을 세밀하게 제어하고 싶을 때"
+    "폴리곤 수를 늘리지 않고 표면의 미세한 굴곡을 표현하고 싶을 때",
+    "고해상도 모델에서 추출한 텍스처를 저폴리 모델에 적용할 때",
+    "빛 반사와 입체감을 세밀하게 제어하고 싶을 때"
   ],
   "steps": [
     "Shader Editor 열기",
-    "Shift+A 키를 눌러 Add 메뉴 열기",
-    "Vector 메뉴에서 Normal Map 노드 추가",
-    "법선 텍스처 이미지 노드의 Color 출력을 Normal Map 노드의 Color 입력에 연결",
-    "Normal Map 노드의 Normal 출력을 Principled BSDF의 Normal 입력에 연결"
+    "Shift+A → Vector → Normal Map 선택",
+    "Image Texture 노드의 Color 출력을 Normal Map 노드의 Color 입력에 연결",
+    "Image Texture 노드의 색상 모드를 Non-Color로 설정",
+    "Normal Map 노드의 Normal 출력을 Shader의 Normal 입력에 연결"
   ],
   "params": [
     {
@@ -34,35 +34,34 @@
   ],
   "examples": [
     {
-      "title": "저폴리 캐릭터에 의복 주름 표현하기",
+      "title": "저폴리 모델에 디테일 추가",
       "steps": [
-        "UV 맵이 올바르게 펴진 캐릭터 모델 준비",
-        "베이크된 노멀 맵 이미지 노드를 Shader Editor에 추가",
-        "Normal Map 노드를 거쳐 Principled BSDF의 Normal에 연결",
-        "Material Preview Viewport에서 주름의 깊이감 확인"
+        "Image Texture 노드에 노멀 맵 이미지 불러오기",
+        "Normal Map 노드를 추가하여 Shader와 연결하기",
+        "Strength 값을 조절해 입체감 맞추기"
       ]
     },
     {
-      "title": "무기 표면에 스크래치 디테일 넣기",
+      "title": "외부 Software 텍스처 정렬",
       "steps": [
-        "금속 재질의 무기 모델 선택",
-        "스크래치 노멀 맵 이미지 노드 불러오기",
-        "Normal Map 노드의 Strength 값을 조절해 흠집의 깊이감 맞추기"
+        "DirectX 기반 노멀 맵 이미지 준비",
+        "Normal Map 노드의 Space와 채널 설정 확인하기",
+        "Viewport에서 표면 굴곡 방향 점검하기"
       ]
     },
     {
-      "title": "건물 외벽 벽돌 질감 살리기",
+      "title": "Display이스먼트와 노멀 맵 함께 사용",
       "steps": [
-        "벽돌 형태의 텍스처와 함께 노멀 맵 이미지 배치",
-        "Normal Map 노드의 Space 설정을 Tangent로 유지한 채 연결",
-        "빛의 각도에 따라 벽돌 홈이 파여 보이는지 렌더 뷰로 확인"
+        "Displacement 노드와 Normal Map 노드 각각 배치",
+        "Base 속성에서 Displaced Base 선택하기",
+        "전체 표면과 미세 굴곡 조화 확인하기"
       ]
     }
   ],
   "mistakes": [
-    "노멀 맵 이미지를 sRGB 색상 공간으로 읽어와서 색이 이상하게 깨져요 → 이미지 노드의 Color Space 설정을 Non-Color로 변경한다.",
-    "노멀 맵 연결 후 모델 표면이 어색하게 뒤틀려 보여요 → 노멀 맵 노드의 Space 설정이 대상 모델의 UV 및 탄젠트 데이터와 일치하는지 확인한다.",
-    "노멀 효과가 너무 강해서 거칠어 보여요 → Normal Map 노드의 Strength 값을 낮춘다."
+    "노멀 맵을 일반 색상으로 불러와서 표면이 깨져 보여요 → Image Texture 노드의 색상 설정을 Non-Color로 바꾼다.",
+    "다른 프로그램에서 만든 맵이라 굴곡이 반대로 나와요 → OpenGL과 DirectX 규칙 중 모델에 맞는 방식을 고른다.",
+    "변형된 모델에서 텍스처가 어긋나요 → Space 설정을 Tangent로 맞춘다."
   ],
   "related": [],
   "videos": [
@@ -93,7 +92,10 @@
     "defects": [],
     "fix_hint": "공식 문서의 단계별 절차와 영문 UI 명칭을 정확히 반영하여 작성합니다."
   },
-  "improved_at": "2026-12-07T09:38:30.499085+00:00",
-  "improve_note": "summary 글자 수와 검색 가이드라인에 맞추어 다듬고, mistakes와 examples를 실제 작업 환경에 맞게 보완함",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Normal%20Map%20node"
+  "improved_at": "2026-12-18T00:08:44.441847+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 색상 모드 설정을 다듬음.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Normal%20Map%20node",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T00:08:44.441847+00:00",
+  "checked_by": "ai-doc"
 }

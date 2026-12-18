@@ -4,17 +4,18 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The skinCluster has no influences assigned to selected vertices",
   "title": "# Error: file: line X: The skinCluster has no influences assigned to selected ve",
-  "summary": "Maya에서 스킨 웨이트를 편집하거나 전송할 때 선택한 정점에 연결된 조인트 인플루언스가 없을 때 발생하는 오류입니다. 정점에 영향을 주는 본이 지정되지 않아 웨이트 연산을 수행할 수 없습니다.",
+  "summary": "Maya에서 스킨 웨이트를 편집하거나 전송할 때 선택한 정점에 연결된 조인트가 없을 때 발생하는 오류입니다. 정점에 영향을 주는 본이 지정되지 않아 연산이 멈춥니다. 인플루언스를 수동으로 추가하거나 웨이트를 다시 칠해 해결합니다.",
   "causes": [
-    "선택한 정점들에 실제로 바인딩된 조인트가 전혀 할당되지 않은 경우",
-    "스킨 바인딩 과정에서 특정 컴포넌트나 정점이 누락된 경우",
-    "다른 오브젝트에서 웨이트를 복사하거나 컴포넌트를 병합하면서 웨이트 정보가 유실된 경우"
+    "정점 누락 — 선택한 정점들에 바인딩된 조인트가 전혀 할당되지 않은 경우, Component Editor에서 웨이트 값이 모두 비어 있는지 확인합니다.",
+    "바인딩 오류 — 스킨 바인딩 과정에서 특정 컴포넌트나 정점이 누락된 경우, Outliner에서 조인트 계층과 메시 연결을 확인합니다.",
+    "데이터 유실 — 다른 오브젝트에서 웨이트를 복사하거나 컴포넌트를 병합하면서 웨이트 정보가 유실된 경우, Viewport에서 스킨 상태를 점검합니다."
   ],
   "steps": [
     "문제가 발생하는 메시를 선택하고 Outliner에서 스킨된 조인트 계층 구조가 올바르게 연결되어 있는지 확인합니다.",
     "Component Editor를 열어(Windows → General Editors → Component Editor) Skin Weights 탭에서 선택한 정점에 웨이트 값이 0인지 확인합니다.",
     "Skin → Edit Smooth Skin → Add Influences 기능을 사용하여 해당 정점에 영향을 줄 조인트를 수동으로 추가합니다.",
-    "Paint Skin Weights Tool을 열어(Skin → Paint Skin Weights Tool) 해당 정점에 적절한 웨이트 값을 직접 칠합니다."
+    "Paint Skin Weights Tool을 열어(Skin → Paint Skin Weights Tool) 해당 정점에 적절한 웨이트 값을 직접 칠합니다.",
+    "작업 후 Viewport에서 조인트를 움직여 정점이 정상적으로 따라오는지 확인합니다."
   ],
   "check": [
     "Component Editor에서 선택한 정점에 조인트 인플루언스 값과 웨이트가 정상적으로 표시되는지 확인합니다.",
@@ -46,5 +47,21 @@
       "author": "Pere Antoni Pericàs Mas"
     }
   ],
-  "visuals_at": "2026-12-11T04:16:41+00:00"
+  "visuals_at": "2026-12-11T04:16:41+00:00",
+  "improved_at": "2026-12-18T00:09:08+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "특정 조인트의 영향력이 0으로 설정된 경우 → Paint Skin Weights Tool로 해당 조인트의 웨이트 값을 높여줍니다.",
+    "바인딩된 조인트가 삭제되거나 이름이 바뀐 경우 → Outliner와 Hypergraph에서 끊어진 연결을 확인하고 다시 바인딩합니다."
+  ],
+  "faq": [
+    {
+      "q": "인플루언스가 할당되지 않았다는 에러가 왜 나오나요?",
+      "a": "선택한 정점에 영향을 주는 조인트가 지정되지 않았기 때문입니다. Add Influences 기능으로 본을 추가하거나 웨이트를 다시 칠하면 해결됩니다."
+    },
+    {
+      "q": "Component Editor에서 웨이트가 아예 안 보입니다.",
+      "a": "메시에 스킨 Cluster가 정상적으로 연결되어 있는지 확인하고, Windows → General Editors → Component Editor의 Skin Weights 탭을 다시 엽니다."
+    }
+  ]
 }

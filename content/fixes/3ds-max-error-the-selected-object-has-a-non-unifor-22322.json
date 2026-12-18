@@ -4,28 +4,27 @@
   "tool": "3ds Max",
   "error": "Error: The selected object has a non‑uniform scale; apply scale before using this modifier",
   "title": "Error: The selected object has a non‑uniform scale; apply scale before using thi",
-  "summary": "선택한 객체가 축마다 스케일 비율이 달라 비균일 스케일 상태이므로, 해당 Modifier를 사용하기 전에 스케일을 적용해야 함을 알리는 오류 메시지입니다.",
+  "summary": "3ds Max에서 축별 스케일 비율이 다를 때 발생하는 비균일 스케일 오류입니다. Modifier 적용 전 Reset XForm을 실행해 스케일을 1,1,1로 초기화하여 해결합니다.",
   "causes": [
-    "객체를 비균일하게 스케일링한 뒤 Apply Scale(Reset XForm)를 하지 않음",
-    "Mirror·Symmetry 복제 시 축이 반전돼 비균일 스케일이 남음",
-    "외부 파일을 임포트했을 때 원본에 비균일 스케일이 포함돼 있음",
-    "Reset XForm 없이 Scale 변환만 수행한 경우"
+    "객체를 축마다 다르게 스케일링함 — Transform 패널에서 Scale X, Y, Z 값이 서로 다를 때 발생",
+    "Mirror 또는 Symmetry 도구로 복제함 — 축이 뒤집히면서 마이너스 스케일이나 비균일 스케일이 남음",
+    "외부 캐드나 FBX 파일을 임포트함 — 원본 파일에 비균일 스케일 좌표가 그대로 포함됨"
   ],
   "steps": [
-    "Select the object in the viewport",
-    "Command Panel → Utilities → Reset XForm → Apply",
-    "또는 Hierarchy panel → Affect Pivot Only 체크 → Reset Scale 클릭 → Affect Pivot Only 해제",
-    "Modifier stack을 Collapse All (right‑click object → Collapse All)하여 변환을 고정",
-    "필요 시 Edit → Convert To → Editable Poly/Mesh 로 변환하여 스케일이 1,1,1 인지 확인"
+    "Viewport에서 비균일 스케일 오류가 발생한 객체를 선택합니다.",
+    "Command Panel → Utilities 탭(망치 아이콘)을 엽니다.",
+    "Reset XForm 버튼을 클릭한 뒤, 아래의 Reset Selected 버튼을 누릅니다.",
+    "Command Panel → Modify 탭으로 이동하여 Modifier List에서 XForm Modifier가 추가되었는지 확인합니다.",
+    "객체를 우클릭하고 Collapse All(또는 Convert to: Editable Poly)을 선택해 XForm 변환을 고정합니다.",
+    "Transform 패널에서 Scale X, Y, Z 값이 모두 100%(또는 1.0)로 바뀌었는지 확인합니다."
   ],
   "check": [
-    "객체의 Transform 패널에서 Scale X, Y, Z 값이 모두 1 로 표시되는지 확인",
-    "같은 Modifier를 다시 적용했을 때 오류 메시지가 나타나지 않는지 확인"
+    "Transform Type-In 하단 입력창에서 Scale의 X, Y, Z 값이 모두 1.0으로 고정되었는지 확인합니다.",
+    "오류가 발생했던 Modifier(예: Bend, Extrude 등)를 다시 적용했을 때 경고 창이 뜨지 않는지 확인합니다."
   ],
   "prevent": [
-    "모델링 초기 단계에서 Scale을 균일하게 유지하고, Mirror·Import 후 반드시 Reset XForm 실행",
-    "Scale을 변경할 때마다 즉시 Reset XForm(Apply Scale)으로 고정",
-    "링크된 레퍼런스 파일은 원본에서 스케일을 정리한 뒤 재링크"
+    "오브젝트를 생성하고 크기를 바꾼 직후에 반드시 Reset XForm을 실행하는 습관을 들입니다.",
+    "Mirror 도구 사용 후에는 스택을 정리하거나 XForm을 초기화하여 변환 값을 고정합니다."
   ],
   "keywords": [
     "3ds Max 비균일 스케일 오류",
@@ -49,5 +48,21 @@
       "author": "Mohammad Shirbeigi"
     }
   ],
-  "visuals_at": "2026-11-23T02:43:31+00:00"
+  "visuals_at": "2026-11-23T02:43:31+00:00",
+  "improved_at": "2026-12-18T00:09:11+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "스케일은 1인데 Modifier가 이상하게 찌그러질 때 — 객체의 Pivot 중심이 원점에서 벗어나 있거나 XForm 누적값이 남아 있는 경우이므로 Reset XForm을 실행합니다.",
+    "그룹화된 객체에 스케일 오류가 반복될 때 — 그룹을 열고(Open Group) 개별 하위 오브젝트마다 각각 Reset XForm을 적용한 후 다시 닫습니다."
+  ],
+  "faq": [
+    {
+      "q": "Reset XForm을 했는데도 스케일 값이 1이 되지 않아요.",
+      "a": "그룹으로 묶여 있거나 하위 오브젝트(Sub-object) 단계에서 스케일이 변형되었을 수 있습니다. 객체 전체를 선택한 상태에서 유틸리티의 Reset Selected를 다시 확인하거나, 스택을 Collapse한 뒤 시도하세요."
+    },
+    {
+      "q": "Reset XForm을 하니 맵핑 좌표나 오브젝트 모양이 틀어집니다.",
+      "a": "비균일 스케일 상태에서 오랜 시간 작업해 누적된 변환이 한 번에 정렬되면서 생기는 현상입니다. UVW 좌표가 틀어졌다면 UVW Map Modifier를 다시 부여해 정렬해야 합니다."
+    }
+  ]
 }
