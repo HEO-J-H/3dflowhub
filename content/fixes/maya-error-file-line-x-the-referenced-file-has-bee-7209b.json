@@ -4,25 +4,26 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The referenced file has been edited and requires manual reload",
   "title": "# Error: file: line X: The referenced file has been edited and requires manual r",
-  "summary": "Maya에서 외부 파일이 참조(Reference)된 상태로 열려 있는 동안 원본 파일이 외부에서 수정되어, 변경 사항을 수동으로 다시 불러와야(Reload) 할 때 발생하는 경고 및 오류 메시지입니다.",
+  "summary": "Maya에서 외부 참조(Reference) 파일이 수정된 후 메인 씬에 반영되지 않았을 때 발생하는 오류입니다. File에서 Reference Editor를 열어 해당 파일을 수동으로 다시 불러오면 해결됩니다.",
   "causes": [
-    "작업 중인 메인 씬 파일을 닫지 않은 채, 다른 아티스트나 프로그램이 원본 참조 파일(.mb, .ma)을 수정하고 저장한 경우",
-    "네트워크 공유 폴더나 협업 파이프라인 환경에서 원본 에셋이 업데이트된 경우"
+    "작업 중인 메인 씬을 켠 채 다른 아티스트나 프로그램이 원본 참조 파일(.mb, .ma)을 수정하고 저장한 경우 — Reference Editor에서 상태 확인 가능",
+    "네트워크 공유 폴더나 파이프라인 환경에서 외부 에셋이 업데이트된 경우 — 창 상단 경고 문구로 확인 가능",
+    "로컬에서 원본 파일 경로가 바뀌거나 임시 수정본이 겹친 경우 — 파일 경로와 타임스탬프 비교로 확인 가능"
   ],
   "steps": [
-    "메인 메뉴에서 File → Reference Editor를 엽니다.",
-    "Reference Editor 창에서 문제가 발생한 참조 파일 항목을 찾습니다.",
-    "해당 참조 파일의 상태(Status)가 'File has been edited' 또는 'Needs Reload'로 표시되어 있는지 확인합니다.",
-    "메뉴 바에서 File → Reload를 클릭하거나, Reference Editor 내부의 해당 파일 아이콘에서 우클릭 후 Reload를 선택합니다.",
-    "만약 편집 중인 로컬 데이터와 충돌이 예상된다면, 원본 상태를 완전히 다시 불러오기 위해 File → Unload 후 다시 Load를 실행합니다."
+    "메인 메뉴에서 File → Reference Editor를 선택해 창을 엽니다.",
+    "Reference Editor 목록에서 수정된 참조 파일 항목을 찾습니다.",
+    "해당 파일의 상태가 edited 또는 reload 필요 상태인지 확인합니다.",
+    "창 내부 메뉴에서 File → Reload를 클릭해 최신 원본을 불러옵니다.",
+    "충돌이 의심되면 File → Unload 후 다시 Load를 실행해 씬을 갱신합니다."
   ],
   "check": [
-    "Reference Editor에서 해당 파일의 상태가 정상(Loaded)으로 바뀌고 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "Viewport에서 외부 원본 파일의 수정 사항이 올바르게 반영되었는지 확인합니다."
+    "Reference Editor에서 파일 상태가 Loaded로 표시되는지 확인합니다.",
+    "Viewport에서 외부 파일의 수정 사항이 정상적으로 반영되었는지 확인합니다."
   ],
   "prevent": [
-    "협업 중인 에셋을 수정할 때는 팀원들과 작업 일정을 조율하여 동시에 수정하는 상황을 피합니다.",
-    "참조된 원본 파일을 수정하기 전, 메인 씬 파일에서 해당 참조를 잠시 언로드(Unload)하거나 파일을 닫고 작업합니다."
+    "협업 중인 에셋을 수정할 때는 팀원과 작업 일정을 조율해 동시 수정을 방지합니다.",
+    "참조 파일을 고칠 때는 메인 씬에서 해당 참조를 미리 Unload하거나 파일을 닫고 작업합니다."
   ],
   "keywords": [
     "Maya 참조 오류",
@@ -53,6 +54,20 @@
     "defects": [],
     "fix_hint": "공식 메뉴 경로와 에러 메시지가 정확하며, 협업 환경에서의 해결 절차가 명확하게 작성되었습니다."
   },
-  "improved_at": "2026-12-18T00:09:06+00:00",
-  "improve_tries": 1
+  "improved_at": "2026-12-18T09:19:52+00:00",
+  "improve_tries": 2,
+  "variants": [
+    "참조 파일 경로가 유실되어 에러가 날 때 → Reference Editor에서 해당 항목을 우클릭하고 File Name을 올바른 경로로 다시 지정합니다.",
+    "네트워크 지연으로 참조 파일을 불러오지 못할 때 → 파일을 로컬 드라이브로 복사한 뒤 Reference Editor에서 경로를 변경합니다."
+  ],
+  "faq": [
+    {
+      "q": "Reference Editor는 어디서 열 수 있나요?",
+      "a": "상단 메뉴 바에서 File → Reference Editor를 클릭하면 전용 창이 열립니다."
+    },
+    {
+      "q": "Reload를 했는데도 수정 사항이 안 보이면 어떻게 하나요?",
+      "a": "참조 파일을 완전히 Unload한 다음 다시 Load하거나, 메인 씬을 재시작해 캐시를 비웁니다."
+    }
+  ]
 }

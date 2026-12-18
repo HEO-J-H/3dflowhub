@@ -4,10 +4,11 @@
   "tool": "Unreal Engine",
   "error": "LogNanite: Warning: Nanite mesh has unsupported vertex color channel format",
   "title": "LogNanite: Warning: Nanite mesh has unsupported vertex color channel format 해결 방",
-  "summary": "Unreal Engine에서 Nanite가 지원하지 않는 Vertex 컬러 채널 형식을 사용할 때 발생하는 경고 메시지입니다. 호환되지 않는 포맷의 Vertex 데이터를 포함한 메시를 임포트할 때 나타납니다.",
+  "summary": "Unreal Engine에서 Nanite 메시가 지원하지 않는 Vertex 컬러 채널 형식을 사용할 때 발생하는 경고입니다. 호환되지 않는 정점 색상 데이터가 포함된 에셋을 임포트할 때 나타나며, Static Mesh Editor에서 Vertex 컬러 설정을 변경하거나 3D DCC 툴에서 데이터를 재내보내어 해결합니다.",
   "causes": [
-    "3D DCC 툴에서 3D 모델을 내보낼 때 표준 형식이 아닌 Vertex 컬러 채널이 포함된 경우",
-    "FBX 또는 USD 파일 Import 시 지원되지 않는 정점 색상 데이터 규격이 적용된 경우"
+    "3D DCC 툴에서 내보낼 때 표준 형식이 아닌 Vertex 컬러 채널이 포함된 경우 — Static Mesh 에셋 세부 정보와 DCC 툴의 익스포트 설정에서 정점 색상 포맷을 확인하여 알 수 있습니다.",
+    "FBX 또는 USD 파일 Import 시 지원되지 않는 정점 색상 데이터 규격이 적용된 경우 — 에셋 Import 창의 Import Options에서 Vertex Color 관련 설정 상태를 통해 파악할 수 있습니다.",
+    "오래된 DCC 툴 버전이나 특정 플러그인 호환성 문제로 잘못된 채널 데이터가 생성된 경우 — 로그창에 출력되는 LogNanite 경고 메시지와 대상 메시 이름을 대조하여 판별합니다."
   ],
   "steps": [
     "Content Browser에서 문제가 발생하는 Static Mesh 에셋을 더블 클릭하여 Static Mesh Editor를 엽니다.",
@@ -46,5 +47,21 @@
       "author": "IsValid"
     }
   ],
-  "visuals_at": "2026-12-18T02:28:19+00:00"
+  "visuals_at": "2026-12-18T02:28:19+00:00",
+  "improved_at": "2026-12-18T09:19:50+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Nanite 메시가 지원하지 않는 폴리곤 수나 넌매니폴드 지오메트리 문제인 경우 — Static Mesh Editor에서 지오메트리를 수정하거나 Nanite 빌드 조건을 다시 확인합니다.",
+    "임포트된 에셋의 머티리얼 슬롯이 유효하지 않은 경우 — Content Browser와 Material 패널에서 슬롯 매핑을 재확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Vertex 컬러가 왜 Nanite에서 경고를 발생시키나요?",
+      "a": "Nanite 시스템은 특정 압축 및 데이터 구조를 사용하므로, 지원하지 않는 형식의 정점 색상 채널이 포함되면 올바르게 처리할 수 없어 경고를 남깁니다."
+    },
+    {
+      "q": "에셋을 다시 임포트하지 않고 해결할 수 있나요?",
+      "a": "Static Mesh Editor의 Build Settings에서 Vertex Color Import Option을 변경하고 Apply Changes를 누르면 재임포트 없이 수정할 수 있습니다."
+    }
+  ]
 }
