@@ -4,26 +4,26 @@
   "tool": "Unreal Engine",
   "error": "LogShaderCompilers: Warning: Shader compilation failed because HLSL syntax error",
   "title": "LogShaderCompilers: Warning: Shader compilation failed because HLSL syntax error",
-  "summary": "Unreal Engine에서 커스텀 머티리얼 노드나 HLSL 코드 내의 문법 오류로 인해 Shader Compile이 실패했음을 알리는 경고 메시지입니다. 주로 괄호, 세미콜론 누락 또는 지원되지 않는 구문이 원인입니다.",
+  "summary": "Unreal Engine에서 Custom 머티리얼 노드나 HLSL 코드 내 세미콜론·괄호 누락 같은 문법 오류로 Shader Compile이 실패할 때 발생하는 경고입니다. Details 패널의 Code 입력창에서 오류 줄을 찾아 수정한 뒤 Apply를 누르면 해결됩니다.",
   "causes": [
-    "Custom 노드 내부의 HLSL 코드에서 세미콜론(;)이나 중괄호({ }) 누락",
-    "존재하지 않는 함수나 잘못된 변수 타입 사용",
-    "플랫폼 호환되지 않는 HLSL/HLSLcc 구문 작성"
+    "Custom 노드 내부의 HLSL 코드에서 세미콜론(;)이나 중괄호({ }) 누락 — Details 패널의 Code 입력창에서 빨간색 밑줄이나 출력 로그의 줄 번호로 확인합니다.",
+    "존재하지 않는 함수나 잘못된 변수 타입 사용 — Output Type 설정과 반환값 형식이 일치하는지 확인합니다.",
+    "플랫폼에 호환되지 않는 구문 작성 — 대상 플랫폼의 Shader 모델 버전에 맞지 않는 HLSL 코드가 들어갔는지 확인합니다."
   ],
   "steps": [
     "Content Browser에서 문제가 발생한 Material 에셋을 엽니다.",
-    "Material Editor에서 Custom 노드를 찾아 클릭합니다.",
-    "Details 패널의 Code 입력창에서 빨간색 밑줄이나 문법 오류가 있는 줄을 확인합니다.",
-    "누락된 세미콜론이나 괄호를 추가하고 코드를 수정합니다.",
+    "Material Editor에서 오류가 발생한 Custom 노드를 클릭해 선택합니다.",
+    "Details 패널의 Code 입력창에서 빨간색 밑줄이나 문법 오류가 있는 줄 번호를 확인합니다.",
+    "누락된 세미콜론이나 괄호를 추가하여 코드를 수정합니다.",
     "Material Editor 상단의 Apply 버튼을 눌러 Shader를 다시 컴파일합니다."
   ],
   "check": [
-    "Material Editor에서 Apply 후 오류 메시지 없이 Compile이 성공적으로 완료되는지 확인합니다.",
-    "Viewport와 Preview 창에 머티리얼이 정상적으로 적용되는지 확인합니다."
+    "Material Editor에서 Apply 후 출력 로그에 더 이상 HLSL syntax error 경고가 나타나지 않는지 확인합니다.",
+    "Viewport와 Preview 창에 머티리얼이 깨지지 않고 정상적으로 렌더링되는지 확인합니다."
   ],
   "prevent": [
-    "Custom 노드에 코드를 작성할 때 외부 편집기에서 문법을 먼저 검증합니다.",
-    "임시 변수 선언 시 세미콜론과 괄호 쌍을 꼼꼼히 확인합니다."
+    "Custom 노드에 복잡한 코드를 작성할 때는 외부 편집기에서 문법을 먼저 검증합니다.",
+    "임시 변수 선언 시 세미콜론과 괄호 쌍을 작성 후 바로 확인하는 습관을 들입니다."
   ],
   "keywords": [
     "Unreal Engine Shader Compile 오류",
@@ -47,5 +47,21 @@
       "author": "CyberZone Games"
     }
   ],
-  "visuals_at": "2026-12-18T02:28:20+00:00"
+  "visuals_at": "2026-12-18T02:28:20+00:00",
+  "improved_at": "2026-12-18T03:18:29+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "LogShaderCompilers: Error: Shader Compile 도중 타임아웃 발생 → 노드 내 무한 루프나 과도하게 복잡한 연산 코드를 단순화합니다.",
+    "LogMaterial: Warning: Failed to compile Material for platform → 대상 플랫폼의 Shader 모델 설정과 머티리얼 블렌드 모드를 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Custom 노드에서 어떤 에디터를 연결해서 코드를 작성할 수 있나요?",
+      "a": "Details 패널의 Code 입력창 칸을 우클릭하여 외부 텍스트 편집기나 IDE를 열어 작성하면 구문 검사에 도움이 됩니다."
+    },
+    {
+      "q": "Apply를 눌러도 계속 똑같은 문법 오류가 뜹니다.",
+      "a": "출력 로그(Output Log)에 표시된 정확한 줄 번호를 확인하고, 해당 줄 주변의 괄호 짝이나 세미콜론 누락 여부를 다시 점검하세요."
+    }
+  ]
 }

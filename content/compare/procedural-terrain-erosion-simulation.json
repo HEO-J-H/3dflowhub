@@ -1,0 +1,89 @@
+{
+  "id": "procedural-terrain-erosion-simulation",
+  "title": "프로시저럴 지형 침식 시뮬레이션",
+  "task": "Generate realistic landscapes utilizing procedural noise combined with hydraulic and thermal erosion solvers.",
+  "summary": "프로시저럴 노이즈와 수력 및 열 침식 솔버를 결합해 사실적인 지형을 생성하는 작업입니다. DCC 내장 모디파이어 스택, 노드 네트워크, 전문 지형 생성 툴의 아키텍처 차이에 따라 워크플로우가 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Modifier 탭 → Add Modifier → Displace / Geometry Nodes",
+      "how": "텍스처 기반 Displace 모디파이어로 높낮이를 만들거나, Geometry Nodes에서 노이즈와 분배 로직을 조합해 지형을 생성합니다.",
+      "strength": "추가 비용 없이 지오메트리 노드로 유연한 프로시저럴 제어가 가능합니다.",
+      "limit": "네이티브 침식 시뮬레이터가 없어 애드온이나 외부 툴 연동이 필요합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel → Create → Geometry → Terrain 또는 Modify 패널 → Noise / Displace",
+      "how": "복수의 맵을 합성하여 지형을 만들거나 Noise 모디파이어로 고도를 변형합니다.",
+      "strength": "기존 맥스 수정자 스택과 호환성이 좋고 직관적입니다.",
+      "limit": "대규모 지형의 복잡한 침식 시뮬레이션 처리에는 한계가 있습니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Modeling 툴킷 또는 Arnold → DispMap / Bifrost",
+      "how": "디스플레이스먼트 맵을 적용하거나 Bifrost 노드 그래프를 활용해 절차적 변형을 처리합니다.",
+      "strength": "범용 파이프라인에서 셰이더 기반 디스플레이스와 연동하기 쉽습니다.",
+      "limit": "지형 전용 노드나 침식 솔버가 부족해 수동 작업이 많습니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Tab → Heightfield 노드 계열 (HeightField Noise, Erode)",
+      "how": "HeightField 스트림을 이용해 노이즈를 조합하고, Erode 노드로 수력 및 열 침식을 정밀하게 시뮬레이션합니다.",
+      "strength": "강력한 침식 솔버와 노드 기반 프로시저럴 제어로 최상의 지형 디테일을 만듭니다.",
+      "limit": "가파른 학습 곡선과 복잡한 노드 네트워크 관리가 필요합니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Landscape Mode → Manage / Sculpt / Landscape Layers",
+      "how": "스컬프팅 툴과 레이어 블렌딩을 사용하거나, PCG(Procedural Content Generation) 프레임워크로 지형과 에셋을 배치합니다.",
+      "strength": "실시간 렌더링 환경에서 대규모 지형을 직접 확인하며 편집할 수 있습니다.",
+      "limit": "복잡한 수력 침식 연산은 외부에서 하이맵을 구워 와야 합니다."
+    },
+    {
+      "tool": "World Creator",
+      "where": "메인 UI → Filters / Erosion 탭",
+      "how": "실시간 GPU 기반 노이즈와 수력·열 침식 필터를 레이어 방식으로 쌓아 지형을 즉시 생성합니다.",
+      "strength": "실시간으로 침식 결과를 확인하며 고품질 하이맵과 텍스처를 빠르게 뽑아냅니다.",
+      "limit": "독립형 소프트웨어이므로 최종 폴리싱은 다른 DCC나 엔진이 필요합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "강력한 침식 시뮬레이션으로 극사실적 계곡과 능선을 만들 때",
+      "tool": "Houdini",
+      "why": "HeightField Erode 노드가 수력 및 열 침식을 물리적으로 정확하게 시뮬레이션하기 때문입니다."
+    },
+    {
+      "case": "실시간으로 노이즈와 침식을 조합해 빠르고 직관적으로 지형을 디자인할 때",
+      "tool": "World Creator",
+      "why": "GPU 기반 실시간 프롬프트와 필터 레이어로 즉각적인 피드백을 얻을 수 있기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 내에서 직접 지형을 스컬프팅하고 레이어를 관리할 때",
+      "tool": "Unreal Engine",
+      "why": "엔진 최적화된 Landscape 시스템과 PCG를 연동해 바로 레벨 디자인에 쓸 수 있기 때문입니다."
+    },
+    {
+      "case": "추가 툴 없이 블렌더 내에서오픈 소스 노드로 지형을 구축할 때",
+      "tool": "Blender",
+      "why": "Geometry Nodes를 통해 프로시저럴 높이맵 생성과 인스턴스 배치를 한 번에 처리할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "외부 툴에서 제작한 하이맵은 16비트 또는 32비트 EXR/RAW 형식으로 내보내야 계단 현상을 막을 수 있습니다.",
+    "언리얼 엔진이나 타 DCC로 가져갈 때는 Z축 높이 스케일과 유닛(미터/센티미터) 단위를 통일합니다.",
+    "노멀 맵과 침식 마스크(흐름 지도, 퇴적물 맵)를 별도 채널로 분리해 내보내면 셰이더 레이어링이 수월합니다.",
+    "지형 메시는 쿼드 토폴로지 또는 균일한 리디스턴스 그리드로 정리해 내보내야 왜곡이 없습니다."
+  ],
+  "apply": [
+    "World Creator나 Houdini에서 구수한 하이맵과 침식 마스크를 엔진으로 가져와 오토 머티리얼 텍스처 레이어에 연결합니다.",
+    "Houdini에서 침식된 물길 데이터(Flow Map)를 추출해 언리얼 엔진에서 강줄기나 습지 마스크로 재활용합니다.",
+    "Blender나 Houdini의 프로시저럴 지형 데이터에 지오메트리 노드를 결합해 숲과 바위 산포를 자동화합니다."
+  ],
+  "pitfalls": [
+    "높이맵 비트 심도가 낮아 계단 현상이 생겨요 → 8비트 PNG 대신 16비트 이상 TIFF나 EXR 포맷을 사용합니다.",
+    "침식 시뮬레이션 후 디테일이 너무 깨져요 → 기저 메시의 폴리곤 해상도를 높이고 솔버의 세부 단계를 조절합니다.",
+    "엔진 간 임포트 시 높낮이가 납작해져요 → 각 툴의 Z축 스케일 배율과 익스포트 높이 값 설정을 일치시킵니다."
+  ],
+  "at": "2026-12-18T03:18:45+00:00"
+}

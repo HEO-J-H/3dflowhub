@@ -4,25 +4,27 @@
   "tool": "Houdini",
   "error": "Error: Vellum cloth sop: Constraint thickness parameter is zero or negative",
   "title": "Error: Vellum cloth sop: Constraint thickness parameter is zero or negative 오류 해",
-  "summary": "Houdini에서 Vellum Cloth SOP 노드의 제약 조건 두께(Thickness) 값이 0이거나 음수로 설정되었을 때 발생하는 오류입니다. 시뮬레이션 계산에 필요한 최소 두께 값이 누락되거나 잘못 입력되어 멈추는 현상입니다.",
+  "summary": "Houdini Vellum 시뮬레이션에서 Thickness 파라미터가 0 이하로 설정되어 멈추는 오류입니다. 노드 파라미터나 어트리뷰트의 두께 값을 0보다 큰 양수로 수정하면 해결됩니다.",
   "causes": [
-    "Vellum Cloth SOP 노드의 Thickness 파라미터에 0 또는 음수가 입력됨",
-    "포인트 어트리뷰트로 전달된 thickness 값이 0 이하로 계산됨",
-    "이전 노드에서 생성된 기본 두께 속성이 유실되거나 손상됨"
+    "Vellum Cloth SOP 노드의 Thickness 파라미터에 0 또는 음수가 입력됨 — 노드 파라미터 창에서 확인",
+    "포인트 어트리뷰트로 전달된 thickness 값이 0 이하로 계산됨 — Geometry Spreadsheet에서 @thickness 값 확인",
+    "이전 노드에서 생성된 기본 두께 속성이 유실되거나 손상됨 — 이전 연결 노드의 속성 전달 여부 확인"
   ],
   "steps": [
-    "네트워크 뷰에서 문제가 발생한 Vellum Cloth SOP 노드를 더블 클릭하여 파라미터 창을 엽니다.",
-    "Thickness 파라미터 필드로 이동합니다.",
-    "Thickness 값을 0보다 큰 양수(예: 0.01 또는 0.05)로 수정합니다.",
-    "만약 어트리뷰트를 사용 중이라면 Point Wrangle 노드를 추가하여 @thickness = max(@thickness, 0.001); 코드를 실행해 음수 값을 보정합니다."
+    "네트워크 뷰(Network View)에서 문제가 발생한 Vellum Cloth SOP 노드를 더블 클릭하여 파라미터 창(Parameter Pane)을 엽니다.",
+    "파라미터 창에서 Thickness 파라미터 필드가 있는 위치로 이동합니다.",
+    "Thickness 값을 0보다 큰 양수(예: 0.01 또는 0.05)로 직접 입력하여 수정합니다.",
+    "만약 포인트 어트리뷰트를 사용 중이라면, Vellum Cloth SOP 앞단에 Point Wrangle 노드를 추가합니다.",
+    "Point Wrangle 노드의 VEX 코딩란에 @thickness = max(@thickness, 0.001); 코드를 입력하여 음수 값을 보정합니다.",
+    "Viewport에서 노드 상태가 초록색으로 바뀌고 시뮬레이션이 정상 작동하는지 확인합니다."
   ],
   "check": [
-    "파라미터 창의 에러 메시지가 사라지고 노드 상태가 초록색으로 바뀝니다.",
-    "Vellum Solver SOP를 통과한 시뮬레이션 결과가 정상적으로 계산됩니다."
+    "파라미터 창과 노드에 표시되던 에러 메시지가 사라지고 상태가 초록색으로 바뀝니다.",
+    "Vellum Solver SOP를 통과한 시뮬레이션 결과가 오류 없이 계산됩니다."
   ],
   "prevent": [
-    "Vellum 노드 생성 시 기본 두께 값을 임의로 0으로 지우지 않습니다.",
-    "커스텀 어트리뷰트로 두께를 제어할 때 값이 0 이하로 떨어지지 않도록 예외 처리를 추가합니다."
+    "Vellum 노드 생성 시 기본 두께 값을 임의로 0으로 지우거나 비워두지 않습니다.",
+    "커스텀 어트리뷰트로 두께를 제어할 때 값이 0 이하로 떨어지지 않도록 예외 처리 코드를 추가합니다."
   ],
   "keywords": [
     "Houdini Vellum 오류",
@@ -46,5 +48,21 @@
       "author": "Richard Oliver-Parker"
     }
   ],
-  "visuals_at": "2026-12-18T02:28:18+00:00"
+  "visuals_at": "2026-12-18T02:28:18+00:00",
+  "improved_at": "2026-12-18T03:18:32+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Vellum Rest Length 오류 → Rest Length 파라미터가 0이거나 잘못 설정되었는지 확인 후 값 수정",
+    "Vellum Mass 오류 → Mass 파라미터에 0 이하의 값이 입력되었는지 확인 후 양수로 변경"
+  ],
+  "faq": [
+    {
+      "q": "Thickness 값을 얼마로 설정해야 하나요?",
+      "a": "작업 중인 씬의 스케일 단위에 따라 다르지만, 일반적으로 0.01에서 0.05 사이의 작은 양수를 입력하여 충돌 계산이 안정적으로 이루어지도록 합니다."
+    },
+    {
+      "q": "Point Wrangle에서 @thickness 코드가 작동하지 않아요",
+      "a": "Geometry Spreadsheet에서 해당 포인트에 thickness 어트리뷰트가 실제로 존재하는지, 대소문자와 스펠링이 정확한지 먼저 확인합니다."
+    }
+  ]
 }

@@ -4,17 +4,18 @@
   "tool": "Houdini",
   "error": "Error: Copy to points sop: Source geometry contains degenerate primitives",
   "title": "Error: Copy to points sop: Source geometry contains degenerate primitives 오류 해결",
-  "summary": "Houdini에서 Copy to Points 노드를 사용할 때, 소스 지오메트리에 면적이 없거나 점이 겹치는 퇴화된(degenerate) 프레미티브가 포함되어 복사할 수 없을 때 발생하는 오류입니다.",
+  "summary": "Houdini에서 Copy to Points 노드 사용 시 소스 지오메트리에 면적이 없는 퇴화된 프레미티브가 포함되어 복사하지 못하는 오류입니다. Clean 또는 Divide 노드로 정리해 해결합니다.",
   "causes": [
-    "첫 번째 입력(Source)에 면적이 0이거나 선으로 무너진 폴리곤이 존재합니다.",
-    "Extrude나 PolyExtrude 노드 작업 중 수치가 0이거나 뒤틀린 폴리곤이 생성되었습니다.",
-    "Import한 외부 CAD/FBX 모델에 비정상적인 삼각형이나 라인 프레미티브가 섞여 있습니다."
+    "첫 번째 입력(Source)에 면적이 0이거나 선으로 무너진 폴리곤이 존재함 — Geometry Spreadsheet에서 Primitives 탭의 면적(Area) 값이 0인 항목 확인",
+    "Extrude나 PolyExtrude 노드 작업 중 수치가 0이거나 뒤틀린 폴리곤이 생성됨 — 파라미터 창의 Distance 값이 0인지 확인",
+    "외부에서 가져온 CAD나 FBX 모델에 비정상적인 삼각형이나 라인 프레미티브가 섞여 있음 — Viewport에서 선택 후 점과 선의 중복 여부 확인"
   ],
   "steps": [
-    "네트워크 뷰에서 Copy to Points 노드 앞단에 Blast 노드나 Dissolve 노드를 추가합니다.",
-    "Divide 노드를 추가하고 Remove Degenerates 옵션을 켜서 비정상 프레미티브를 자동 정리합니다.",
-    "Clean 노드를 추가하여 Zero-Area Polygons나 Degenerate Primitives를 체크하고 제거합니다.",
-    "그래도 해결되지 않으면 Attribute Wrangle 노드를 연결하고 v@P 점 좌표를 확인하거나 잘못된 Primitive를 직접 삭제합니다."
+    "네트워크 뷰(Network View)에서 Copy to Points 노드 앞단에 Clean 노드를 추가합니다.",
+    "Clean 노드의 파이프라인 패널에서 Remove Degenerates 옵션을 켭니다.",
+    "또는 Divide 노드를 추가하고 Remove Inline Points나 Remove Degenerates 옵션을 활성화합니다.",
+    "Geometry Spreadsheet를 열어 Primitives 탭에서 면적이 없는 폴리곤이 정리되었는지 확인합니다.",
+    "필요한 경우 Blast 노드를 추가하여 문제가 되는 원시 데이터를 직접 지정해 삭제합니다."
   ],
   "check": [
     "Geometry Spreadsheet에서 Primitives 탭의 세부 데이터를 확인하여 면적이 없는 폴리곤이 사라졌는지 확인합니다.",
@@ -46,5 +47,21 @@
       "author": "Diyz3n"
     }
   ],
-  "visuals_at": "2026-12-18T02:28:17+00:00"
+  "visuals_at": "2026-12-18T02:28:17+00:00",
+  "improved_at": "2026-12-18T03:18:36+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Copy to Points: Point Attributes missing 오류 → 포인트 속성(N, up 등)이 누락된 경우이므로 AttribCreate 노드를 추가해 방향 속성을 생성합니다.",
+    "Copy to Points: Empty source geometry 오류 → 소스 지오메트리 경로가 비어 있거나 Blast 노드에서 전부 삭제된 경우이므로 입력 노드의 연결 상태를 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "퇴화된 프레미티브(Degenerate Primitives)가 무엇인가요?",
+      "a": "면적이 0이거나 점들이 한 직선으로 겹쳐서 실질적인 폴리곤 형태를 유지하지 못하는 비정상적인 지오메트리 조각을 의미합니다."
+    },
+    {
+      "q": "Clean 노드 외에 어떤 노드로 정리할 수 있나요?",
+      "a": "Divide 노드나 Blast 노드, 또는 Fuse 노드를 사용하여 겹친 점을 병합하고 비정상 폴리곤을 정리할 수 있습니다."
+    }
+  ]
 }
