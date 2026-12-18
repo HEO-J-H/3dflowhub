@@ -4,26 +4,26 @@
   "tool": "3ds Max",
   "error": "Error: Editable Poly collapse operation failed due to invalid topology",
   "title": "Error: Editable Poly collapse operation failed due to invalid topology 오류 해결",
-  "summary": "3ds Max에서 Edit Poly 상태로 메시를 축소(Collapse)하는 동안 잘못된 Topology 구조로 인해 연산이 실패할 때 발생하는 오류입니다.",
+  "summary": "3ds Max에서 Edit Poly 상태로 메시를 축소(Collapse)할 때 잘못된 지오메트리 구조로 연산이 실패하는 오류입니다. 열린 모서리나 중복된 Vertex를 정리하여 해결합니다.",
   "causes": [
-    "열린 모서리(Open Edges)나 T-Junction 등 비정상적인 지오메트리 구조가 포함되어 있음",
-    "중복된 Vertex(Coincident Vertices)나 0 면적의 폴리곤이 존재함",
-    "면의 법선(Normals)이 꼬이거나 뒤집혀 있음"
+    "열린 모서리(Open Edges) — Border 서브오브젝트에서 뚫린 구멍 확인",
+    "중복된 Vertex(Coincident Vertices) — Viewport에서 점이 겹쳐 있는지 확인",
+    "법선 뒤집힘(Flipped Normals) — Edit Poly의 Polygon 레벨에서 면 방향 확인"
   ],
   "steps": [
-    "오류가 발생한 객체를 선택하고 Command Panel에서 Modify 탭을 엽니다.",
-    "Modifier List에서 Edit Poly 또는 Editable Poly로 이동하여 서브오브젝트 Vertex 레벨(1 키)로 전환합니다.",
-    "Vertex 선택 해제 상태에서 Selection 롤아웃의 Select By Numeric 영역에서 By Vertex 하단의 오류 요소를 확인하거나, 명시적으로 점들을 확인합니다.",
-    "Geometry 롤아웃에서 Weld 임계값(Threshold)을 조정하거나 Collapse 버튼을 누르기 전 명확한 버텍스끼리 연결합니다.",
-    "Modifier List에 STL Check Modifier를 추가하여 겹친 면이나 오픈 에지를 먼저 검사하고 수정합니다."
+    "오류가 발생한 객체를 선택하고 Command Panel → Modify 탭을 엽니다.",
+    "Modifier List에서 Edit Poly Modifier를 추가하거나 Editable Poly 상태로 전환합니다.",
+    "서브오브젝트 Vertex 레벨(1 키)로 진입한 뒤, Geometry 롤아웃에서 Weld 버튼 옆의 Settings를 엽니다.",
+    "Threshold 값을 낮게 설정하고 Weld를 실행하여 겹친 점들을 병합합니다.",
+    "Modifier List에서 STL Check Modifier를 추가해 Open Edges나 Crossed Faces를 검사하고 수정합니다."
   ],
   "check": [
-    "Collapse 연산을 다시 수행했을 때 오류 메시지 없이 정리가 완료되는지 확인합니다.",
-    "Viewport에서 엣지와 폴리곤이 깨짐 없이 부드럽게 병합되었는지 확인합니다."
+    "다시 Collapse 연산을 수행했을 때 경고 창 없이 병합이 완료되는지 확인합니다.",
+    "Viewport에서 폴리곤의 깨짐이나 구멍이 사라졌는지 확인합니다."
   ],
   "prevent": [
-    "ProBoolean이나 컷팅 작업 직후 반드시 Viewport에서 Topology 상태를 점검합니다.",
-    "작업 중 주기적으로 STL Check나 XView를 사용하여 잘못된 지오메트리를 사전에 정리합니다."
+    "ProBoolean 작업 직후 반드시 Viewport에서 Topology 상태를 점검합니다.",
+    "작업 중간에 XView 기능을 켜서 열린 모서리나 중복 면을 미리 확인합니다."
   ],
   "keywords": [
     "Editable Poly collapse 오류",
@@ -47,5 +47,21 @@
       "author": "MILESTONE INSTITUTE OF TECHNOLOGY"
     }
   ],
-  "visuals_at": "2026-12-01T03:59:30+00:00"
+  "visuals_at": "2026-12-01T03:59:30+00:00",
+  "improved_at": "2026-12-18T18:33:54+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Boolean 연산 후 겹친 면이 정리되지 않아 collapse가 안 될 때 → ProBoolean 결과물을 Editable Poly로 변환 후 수동으로 중복 면 삭제",
+    "너무 작은 폴리곤 조각이 남아 연산이 멈출 때 → Polygon 레벨(4 키)에서 해당 조각을 선택해 Delete 후 채우기"
+  ],
+  "faq": [
+    {
+      "q": "Weld 임계값을 높였는데 모델 모양이 망가져요.",
+      "a": "Threshold 값이 너무 크면 가까운 다른 점들까지 하나로 합쳐집니다. 값을 낮추고 꼭 필요한 점들만 선택해서 Weld를 실행하세요."
+    },
+    {
+      "q": "STL Check를 추가했는데 어디서 오류를 보나요?",
+      "a": "Modifier List에서 STL Check를 넣고 Check 롤아웃에서 Selected Errors를 켜면 Viewport에서 잘못된 지오메트리가 빨간색으로 표시됩니다."
+    }
+  ]
 }
