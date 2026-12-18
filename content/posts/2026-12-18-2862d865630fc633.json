@@ -1,0 +1,56 @@
+{
+  "title_ko": "Gaussian Splatting 대규모 학습 효율 높이는 Graft 논문",
+  "title": "Graft: Scaling Gaussian Splatting Training through Gradient Factorization",
+  "url": "https://arxiv.org/abs/2612.28181v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "3D Gaussian Splatting",
+    "Graft",
+    "호스트 오프로딩",
+    "그래디언트 팩터라이제이션",
+    "메모리 최적화"
+  ],
+  "summary": "Gaussian Splatting 학습 시 GPU 메모리 한계를 극복하기 위해 그래디언트 표현과 스케줄링을 개선한 호스트 오프로딩 시스템 Graft를 소개합니다.",
+  "insight": "Graft는 3940만 개 규모의 대형 3D Gaussian Splatting 장면에 대해 GS-Scale 대비 3.27배, CLM 대비 1.87배의 기하 평균 처리량 속도 향상을 보여줍니다. 외견 파라미터당 48개의 FP32 값을 6개로 줄여 호스트 메모리 트래픽을 낮추고, GPU 유휴 시간을 크게 단축합니다.",
+  "try_it": [],
+  "sections": [
+    {
+      "heading": "호스트 오프로딩의 한계와 GPU 유휴 시간",
+      "body": "기존 호스트 오프로딩 시스템은 GPU 메모리 용량을 초과하는 3D Gaussian Splatting 학습을 위해 외견 파라미터와 옵티마이저 상태를 호스트 메모리에 저장합니다. 하지만 GS-Scale과 CLM은 각각 학습 단계의 79.8%와 48.8% 동안 전체 그래디언트 전송과 동기화 문제로 GPU가 유휴 상태로 남게 됩니다."
+    },
+    {
+      "heading": "Graft의 그래디언트 팩터라이제이션과 최적화",
+      "body": "Graft는 희소 3D Gaussian Splatting 학습의 프리미티브별 의존성에 맞춰 그래디언트 표현과 스케줄링을 정렬합니다. 뷰당 외견 그래디언트를 48개의 FP32 값에서 6개로 축소하고, 그래디언트 재구성과 호스트 옵티마이저 업데이트를 융합하여 호스트 메모리 트래픽을 줄입니다."
+    },
+    {
+      "heading": "연산과 통신의 오버랩",
+      "body": "Graft는 호스트 업데이트를 역전파 연산과 중첩시키고, 첫 사용 시의 외견 복원을 후속 순방향 패스와 겹치게 처리합니다. 이를 통해 옵티마이저 의미론을 변경하거나 낡은 업데이트를 유발하지 않으면서도 성능을 끌어올립니다."
+    },
+    {
+      "heading": "성능 향상 및 렌더링 품질 유지",
+      "body": "최대 3940만 개의 Gaussian을 포함하는 6개의 장면에서 실험한 결과, Graft는 일치된 배치 크기에서 GS-Scale 대비 3.27배, CLM 대비 1.87배의 기하 평균 처리량 속도 향상을 달성합니다. 이 과정에서 필적할 만한 수준의 GPU 메모리 사용량과 렌더링 품질을 유지합니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Graft 시스템은 어떤 문제를 해결하나요?",
+      "a": "대규모 3D Gaussian Splatting 학습 시 GPU 메모리 부족을 해결하기 위해 호스트 오프로딩을 사용할 때 발생하는 과도한 GPU 유휴 시간과 메모리 트래픽 문제를 해결합니다."
+    },
+    {
+      "q": "Graft는 기존 방식과 비교해 성능이 얼마나 향상되나요?",
+      "a": "최대 3940만 개의 Gaussian을 포함한 6개 장면에서 GS-Scale 대비 3.27배, CLM 대비 1.87배의 기하 평균 처리량 속도 향상을 보여줍니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.28181v1/bg_3dgs_training.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-18T17:04:46.622800+00:00",
+  "notion_id": "",
+  "id": "2026-12-18-2862d865630fc633",
+  "img_tried": true,
+  "enriched_at": "skip",
+  "paper_tried": true
+}
