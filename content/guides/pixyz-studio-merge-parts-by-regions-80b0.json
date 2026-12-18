@@ -7,15 +7,15 @@
   "title": "Merge Parts By Regions — 부품 합치기",
   "summary": "Pixyz Studio의 Merge Parts By Regions는 공간적 근접성을 기준으로 여러 부품을 자동으로 합치는 기능입니다. 거대한 CAD나 AEC 모델을 수동 선택 없이 정리할 때 씁니다.",
   "when": [
-    "Revit이나 AutoCAD 등에서 가져온 거대한 AEC 건축물 모델을 정리할 때",
+    "Revit이나 AutoCAD 등에서 가져온 거대한 AEC 건축물 모델을 수동 선택 없이 정리할 때",
     "실시간 3D 엔진에서 드로우 콜을 낮추고 컬링 효율을 높이고 싶을 때",
-    "수많은 부품을 일일이 선택하기 번거로워 공간 지역별로 자동 병합해야 할 때"
+    "수많은 부품을 공간 지역별로 자동 병합해야 할 때"
   ],
   "steps": [
-    "Pixyz Studio에서 대상 3D 씬을 엽니다.",
-    "Scene 메뉴 → Merge Parts By Regions를 선택합니다.",
-    "영역 분할 기준인 Number Of Regions 또는 Size of Regions 값을 설정합니다.",
-    "병합 방식인 Merge Parts 또는 Merge By Materials를 선택하여 실행합니다."
+    "Scene 메뉴에서 Merge Parts By Regions를 클릭합니다.",
+    "Segmentation 방식에서 Number Of Regions 또는 Size of Regions를 선택하여 영역 분할 기준을 정합니다.",
+    "Merge 방식에서 Merge Parts 또는 Merge By Materials 중 원하는 병합 방식을 고릅니다.",
+    "설정을 완료하고 실행하여 공간적 근접성에 따라 부품들을 합칩니다."
   ],
   "params": [
     {
@@ -37,35 +37,34 @@
   ],
   "examples": [
     {
-      "title": "대형 건축물 드로우 콜 최적화",
+      "title": "대형 AEC 건축물 모델 정리",
       "steps": [
-        "Revit에서 불러온 대형 건물 씬을 엽니다.",
+        "Revit이나 AutoCAD 등에서 불러온 대형 건물의 씬을 엽니다.",
         "Scene 메뉴에서 Merge Parts By Regions를 실행합니다.",
-        "Number Of Regions를 입력해 실내 공간별로 영역을 나눕니다.",
-        "Merge Parts로 병합하여 렌더링 성능을 높입니다."
+        "Number Of Regions 값을 입력해 실내 공간별로 영역을 나눕니다."
       ]
     },
     {
-      "title": "재질별 영역 병합을 통한 HLOD 준비",
+      "title": "실시간 3D 엔진 드로우 콜 최적화",
       "steps": [
-        "복잡한 조립체 CAD 모델을 로드합니다.",
-        "Scene 메뉴에서 Merge Parts By Regions를 실행합니다.",
-        "Merge By Materials를 선택해 재질 속성을 유지하며 부품을 줄입니다."
+        "복잡한 3D 모델이 로드된 상태에서 Merge Parts By Regions를 실행합니다.",
+        "Merge Parts 방식을 선택해 계산된 영역 내 부품들을 하나로 합칩니다.",
+        "드로우 콜을 낮추고 컬링 효율을 높여 렌더링 성능을 개선합니다."
       ]
     },
     {
-      "title": "대규모 CAD 부품군 영역별 자동 정리",
+      "title": "재질별 속성을 유지한 부품 병합",
       "steps": [
-        "수많은 파트로 구성된 기계 CAD 모델을 엽니다.",
-        "Scene 메뉴에서 Merge Parts By Regions를 실행합니다.",
-        "Size of Regions로 영역 크기를 지정해 공간 위치 기준으로 파트를 병합합니다."
+        "조립체 CAD 모델을 엽니다.",
+        "Merge Parts By Regions 실행 후 Merge By Materials를 선택합니다.",
+        "재질별로 묶어 병합된 결과 부품을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Instance 부품이 유지될 것으로 기대함 → 병합 과정에서 기존의 Instance와 Prototype 관계가 파괴되므로 원본 보존이 필요할 때는 복사본에 적용한다.",
-    "너무 적은 영역 수를 지정함 → 씬 전체가 하나의 부품으로 묶여 컬링 이점이 사라지므로 모델 크기에 맞는 개수를 입력한다.",
-    "텍스처 좌표나 UV 세팅 확인 누락 → 재질 병합 시 머티리얼 슬롯이 통합되므로 후속 텍스처링 작업을 고려해 옵션을 선택한다."
+    "Instance가 유지될 것이라 기대함 → 병합 과정에서 Instance 관계가 파괴되므로 원본 보존이 필요할 때는 복사본에 적용한다.",
+    "영역 개수를 너무 적게 지정함 → 씬 전체가 하나의 부품으로 묶여 컬링 이점이 사라지므로 모델 규모에 맞춰 입력한다.",
+    "수동 선택을 시도함 → 뷰어에서 일일이 고를 필요 없이 공간 위치를 기준으로 자동 병합 기능을 쓴다."
   ],
   "related": [
     "Instance·Prototype",
@@ -101,7 +100,9 @@
     "defects": [],
     "fix_hint": "공식 문서의 기능 정의, 사용 전략, 메뉴 경로 및 파라미터 이름을 정확히 반영하여 가이드를 작성하세요."
   },
-  "improved_at": "2026-12-18T08:29:48.371712+00:00",
-  "improve_note": "",
-  "doc_verdict": ""
+  "improved_at": "2026-12-18T10:09:42.664319+00:00",
+  "improve_note": "문서에 명시된 Scene 메뉴 경로와 파라미터 분할 방식, 병합 옵션을 실제 사용 단계에 맞춰 정확하게 반영함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T10:09:42.664319+00:00",
+  "checked_by": "ai-doc"
 }
