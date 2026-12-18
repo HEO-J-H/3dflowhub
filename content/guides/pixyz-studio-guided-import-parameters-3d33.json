@@ -5,17 +5,17 @@
   "group": "불러오기",
   "name": "Guided Import parameters",
   "title": "Guided Import 옵션 정리",
-  "summary": "Pixyz Studio의 Guided Import 기능으로 CAD 파일을 불러올 때 크기, 위치, 방향을 정렬하고 폴리곤 메시로 변환하는 방법을 설명합니다. 대용량 CAD 데이터를 올바른 좌표계와 단위로 임포트할 때 유용합니다.",
+  "summary": "Pixyz Studio의 Guided Import 기능으로 3D 파일을 불러올 때 File(s), Position and Scale 등의 파라미터를 설정하는 방법을 설명합니다. CAD 파일을 올바른 좌표계와 단위로 임포트할 때 유용합니다.",
   "when": [
-    "STEP 같은 대용량 CAD 파일을 3D Viewport로 처음 불러올 때",
-    "모델 단위나 방향이 달라 Viewport에서 눕혀 있거나 크기가 맞지 않을 때",
-    "여러 부품으로 나뉜 CAD 파일을 한 번에 가져와 병합할 때"
+    "CAD 파일을 Guided Import로 처음 불러올 때",
+    "불러온 모델의 방향이나 크기가 맞지 않을 때",
+    "여러 개로 나뉜 3D 모델 파일을 한 번에 가져와 처리할 때"
   ],
   "steps": [
-    "Pixyz Studio를 실행하고 File 메뉴에서 Guided Import를 선택합니다.",
-    "File(s) 항목에서 불러올 단일 또는 복수의 CAD 파일을 선택합니다.",
-    "Position and Scale 탭에서 Model Orientation과 단위를 설정하여 방향과 크기를 맞춥니다.",
-    "Tessellation quality를 조절한 뒤 Import 버튼을 눌러 작업을 완료합니다."
+    "Pixyz Studio에서 Guided Import 창을 엽니다.",
+    "File(s) 항목에서 불러올 단일 또는 복수의 파일을 선택합니다.",
+    "Position and Scale 항목에서 Model Orientation과 Model scale을 설정합니다.",
+    "설정을 마친 후 Import를 진행합니다."
   ],
   "params": [
     {
@@ -45,32 +45,32 @@
   ],
   "examples": [
     {
-      "title": "엔지니어링 CAD(STEP) 모델 가져오기",
+      "title": "여러 개의 파트로 나뉜 CAD 파일 가져오기",
       "steps": [
         "Guided Import 창을 엽니다.",
-        "File(s) 항목에서 복수의 STEP 파일을 선택합니다.",
-        "Model Orientation을 Y-up 기준으로 맞추고 임포트합니다."
+        "File(s) 파라미터에서 조립품을 구성하는 여러 파일을 함께 선택합니다.",
+        "연속된 UV 생성이나 인스턴스화를 적용하며 임포트합니다."
       ]
     },
     {
-      "title": "단위 불일치로 크기가 작아진 모델 수정하기",
+      "title": "모델 방향을 수동으로 수정하기",
       "steps": [
-        "Model scale 옵션을 Manual scale로 전환합니다.",
-        "Scale 값을 수정해 실제 단위를 밀리미터에 맞춥니다."
+        "Model Orientation 항목에서 Manual orientation을 선택합니다.",
+        "Z-Up 또는 Left-handed 옵션을 켜서 원본 파일의 좌표계에 맞게 수정합니다."
       ]
     },
     {
-      "title": "조립품 원점 정렬하기",
+      "title": "Import 후 업축(Up-axis) 변경하기",
       "steps": [
-        "Center to origin 옵션을 켭니다.",
-        "모델 중심점을 씬의 원점에 맞춘 뒤 불러옵니다."
+        "모델을 씬에 불러온 뒤 Product Structure의 첫 번째 노드를 우클릭합니다.",
+        "Flip Up-axis from Z-up to Y-up 또는 Revert Up-axis 명령을 실행합니다."
       ]
     }
   ],
   "mistakes": [
-    "서로 무관한 여러 파일을 한 번에 임포트함 → 단일 조립품 구성 부품이 아닐 경우 개별 파일로 각각 임포트한다.",
-    "절대 위치를 유지해야 하는데 Center를 켬 → 절대 좌표가 중요한 경우 Center to origin과 Snap to ground 옵션을 끈다.",
-    "단위가 맞지 않아 모델이 거대하게 나옴 → Model scale에서 CAD 파일의 원래 단위를 확인하고 수동으로 스케일을 조정한다."
+    "서로 무관한 여러 파일을 한꺼번에 임포트함 → Guided Import는 배치 툴이 아니므로 단일 모델 단위로 나누어 임포트한다.",
+    ".pxz 또는 PointCloud 파일에 자동 데이터 준비가 될 것으로 기대함 → .pxz나 포인트 클라우드는 원시 모드로 임포트되므로 추가 메뉴 기능을 사용한다.",
+    "자동 감지가 실패했는데 Manual orientation을 설정하지 않음 → Manual orientation을 켜고 Z-Up이나 Left-handed를 직접 지정한다."
   ],
   "related": [
     "Raw import",
@@ -99,6 +99,9 @@
     "Guided Import"
   ],
   "at": "2026-11-02T15:03:37.203814+00:00",
-  "improved_at": "2026-12-07T18:02:41.516558+00:00",
-  "improve_note": "AI 말투와 어색한 접속사를 정제하고, 요약문을 90~150자 규정에 맞추어 수정함."
+  "improved_at": "2026-12-18T06:49:58.798319+00:00",
+  "improve_note": "제공된 Pixyz Studio 공식 문서 내용을 바탕으로 파일 선택, 좌표계, 스케일 파라미터 및 예외 사항을 검증하고 수정했습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-18T06:49:58.798319+00:00",
+  "checked_by": "ai-doc"
 }
