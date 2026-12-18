@@ -4,27 +4,27 @@
   "tool": "ZBrush",
   "error": "Zplugin: Decimation Master failed to process mesh due to open boundaries",
   "title": "Zplugin: Decimation Master failed to process mesh due to open boundaries 오류 해결 방",
-  "summary": "ZBrush에서 Decimation Master를 실행할 때 메쉬에 뚫린 구멍(Open Boundaries)이나 비정상적인 면이 존재하여 연산을 진행할 수 없을 때 발생하는 오류입니다.",
+  "summary": "ZBrush에서 Decimation Master 실행 시 열린 구멍(Open Boundaries)이나 비정상적인 엣지로 인해 연산이 멈추는 오류입니다. Close Holes로 구멍을 막거나 Mesh Integrity 검사를 거쳐 해결합니다.",
   "causes": [
-    "메쉬의 일부가 열려 있어서 완전한 닫힌 볼륨(Closed Volume) 형태를 유지하지 못함",
-    "뚫린 구멍이나 비정상적인 면(Non-manifold edges)이 포함되어 있음",
-    "다이나메시(Dynamesh)나 즈레메셔(ZRemesher) 작업 후 미세한 구멍이 생성됨"
+    "열린 구멍 — SubTool의 메쉬 일부가 뚫려 닫힌 볼륨을 이루지 못할 때 Tool → Geometry → Modify Topology → Close Holes로 확인합니다.",
+    "비정상 엣지 — 두 개 이상의 면이 공유하는 Non-manifold 엣지가 포함되어 있을 때 Mesh Integrity의 Check Mesh로 찾습니다.",
+    "미세한 구멍 — Dynamesh나 ZRemesher 적용 후 보이지 않던 틈새가 생겼을 때 Wireframe 모드로 Viewport를 확인합니다."
   ],
   "steps": [
-    "Tool 패널에서 문제가 발생하는 SubTool을 선택합니다.",
-    "Geometry 패널의 Modify Topology 탭을 엽니다.",
-    "Close Holes 버튼을 클릭하여 열린 구멍을 자동으로 막습니다.",
-    "구멍이 너무 크거나 자동으로 막기 어려울 때는 ZModeler 브러시나 Close Holes 기능을 사용하여 수동으로 닫아줍니다.",
-    "Geometry 패널의 Mesh Integrity 탭에서 Check Mesh를 실행하여 오류를 확인하고 수정합니다.",
-    "Zplugin 메뉴의 Decimation Master로 돌아와 Pre-process Current SubTool을 다시 실행합니다."
+    "Tool 패널에서 오류가 발생하는 대상 SubTool을 선택합니다.",
+    "Tool 패널 → Geometry 서브패レット → Modify Topology 탭을 엽니다.",
+    "Close Holes 버튼을 클릭하여 열린 구멍을 자동으로 메웁니다.",
+    "자동으로 막히지 않는 큰 구멍은 ZModeler 브러시(B, Z, M)나 Insert Mesh를 사용하여 수동으로 메웁니다.",
+    "Tool 패널 → Geometry → Mesh Integrity 탭에서 Check Mesh를 실행하여 추가 오류를 검사하고 수정합니다.",
+    "Zplugin 메뉴 → Decimation Master로 이동하여 Pre-process Current SubTool을 다시 실행합니다."
   ],
   "check": [
-    "Pre-process Current SubTool 연산이 오류 메시지 없이 정상적으로 완료되는지 확인합니다.",
-    "Viewport에서 디세메이션(Decimation)이 적용된 모델의 폴리곤이 깨짐 없이 줄어들었는지 확인합니다."
+    "Pre-process Current SubTool 연산이 팝업 오류 없이 완료되는지 확인합니다.",
+    "Viewport에서 Decimation Master의 Decimator 적용 결과 폴리곤이 정상적으로 줄어드는지 확인합니다."
   ],
   "prevent": [
-    "Decimation Master를 실행하기 전에 항상 Mesh Integrity 검사를 수행합니다.",
-    "모델링 작업 중 열린 면이나 비정상적인 엣지가 생기지 않도록 관리합니다."
+    "Decimation Master 실행 전에 Geometry 패널의 Mesh Integrity 검사를 먼저 습관화합니다.",
+    "SubTool 병합이나 Retopology 작업 후 뚫린 면이 없는지 확인합니다."
   ],
   "keywords": [
     "Decimation Master 오류",
@@ -48,5 +48,21 @@
       "author": "SaBoKessen VOD's"
     }
   ],
-  "visuals_at": "2026-11-15T03:48:44+00:00"
+  "visuals_at": "2026-11-15T03:48:44+00:00",
+  "improved_at": "2026-12-18T12:20:27+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Mesh contains non-manifold geometry 오류 발생 시 → Modify Topology의 Close Holes 대신 Fix Mesh를 실행합니다.",
+    "SubTool이 너무 무거워서 프리프로세스 중 멈출 때 → Polygroups나 Dynamesh로 폴리곤 수를 먼저 줄인 뒤 실행합니다."
+  ],
+  "faq": [
+    {
+      "q": "Close Holes를 눌렀는데도 Decimation Master 오류가 계속 나와요.",
+      "a": "구멍이 너무 크거나 Non-manifold 엣지 같은 구조적 결함이 섞여 있을 수 있습니다. Geometry → Mesh Integrity의 Check Mesh를 실행해 구체적인 오류 위치를 파악하고 ZModeler로 직접 면을 메워야 합니다."
+    },
+    {
+      "q": "ZModeler 브러시로 구멍을 막는 방법이 무엇인가요?",
+      "a": "Hotkey B, Z, M을 눌러 ZModeler를 선택한 뒤, 열린 구멍의 엣지(Edge) 위에 Mouse를 올리고 팝업 메뉴에서 PolyAction: Close를 선택하고 클릭하면 구멍이 메워집니다."
+    }
+  ]
 }

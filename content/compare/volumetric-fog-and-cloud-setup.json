@@ -1,0 +1,96 @@
+{
+  "id": "volumetric-fog-and-cloud-setup",
+  "title": "볼륨트릭 포그 및 구름 셋업",
+  "task": "Configuring volumetric lighting, heterogeneous fog volumes, and dynamic sky cloud layers for cinematic environments and real-time levels.",
+  "summary": "시네마틱 환경과 실시간 레벨에서 볼륨트릭 라이팅, 이종 포그 볼륨, 동적 스카이 클라우드 레이어를 셋업하는 작업입니다. 각 도구마다 볼륨 데이터를 처리하는 셰이더 아키텍처와 레이마칭 알고리즘 방식에 차이가 있어 구현 접근 방식이 달라집니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Shader Editor > Principled Volume 노드 또는 Volume Info 노드",
+      "how": "Material Output의 Volume에 Principled Volume 노드를 연결하고, Density와 Anisotropy 값을 조절해 빛의 산란과 밀도를 설정합니다.",
+      "strength": "Cycles와 EEVEE Next에서 노드 기반으로 직관적인 볼륨 렌더링이 가능합니다.",
+      "limit": "복잡한 대규모 동적 구름 시뮬레이션에는 별도의 VDB 캐시가 필요합니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Rendering > Environment (8) > Environment Effects > Volume Fog",
+      "how": "환경 대화상자에서 Volume Fog나 VRayEnvironmentFog를 추가하고, 노이즈와 밀도를 조절해 안개와 빛 줄기를 생성합니다.",
+      "strength": "전통적인 브이레이 및 맥스 기본 렌더러와 원활하게 연동됩니다.",
+      "limit": "실시간 뷰포트 성능이 제한적이며 대형 오픈월드 셋업에는 수동 최적화가 필요합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Arnold > Renderer > Create Arnold Volume 또는 MtoA OpenVDB",
+      "how": "아놀드 볼륨 노드를 생성해 VDB 파일을 불러오고, Material에서 Standard Volume을 할당해 산란과 투명도를 설정합니다.",
+      "strength": "VFX 파이프라인에서 표준화된 고품질 볼륨 렌더링을 제공합니다.",
+      "limit": "실시간 프리뷰 성능보다 오프라인 렌더링 품질에 초점이 맞춰져 있습니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View > Tab > Pyro Solver 또는 OpenVDB 노드",
+      "how": "Pyro 셰이더와 VDB 노드를 결합해 정교한 이종 포그와 구름 볼륨을 시뮬레이션하고 Mantra나 Karma로 렌더링합니다.",
+      "strength": "물리적으로 정확한 대기와 구름 볼륨을 생성하는 업계 표준 시뮬레이션 툴입니다.",
+      "limit": "러닝 커브가 높고 실시간 게임 엔진 연동 시 별도의 베이킹 과정이 필요합니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Modes Panel > Volumetric Cloud / Exponential Height Fog",
+      "how": "레벨에 Volumetric Cloud 액터를 배치하고 머티리얼 에디터에서 커스텀 구름 레이어와 높이 기반 포그를 결합합니다.",
+      "strength": "Nanite와 Lumen 환경에서 실시간으로 대규모 대기 산란과 볼륨 구름을 렌더링합니다.",
+      "limit": "셰이더 복잡도가 높아지면 GPU 부하와 렌더링 비용이 급격히 증가합니다."
+    },
+    {
+      "tool": "OpenVDB",
+      "where": "외부 볼륨 데이터 포맷 (OpenVDB Grid)",
+      "how": "VDB 포맷을 통해 각 DCC와 엔진 간에 볼륨 데이터를 손실 없이 교환하고 레이마칭에 활용합니다.",
+      "strength": "업계 표준 볼륨 캐시 포맷으로 다양한 소프트웨어 간 호환성이 높습니다.",
+      "limit": "파일 용량이 매우 크며 툴 간 보간 방식 차이로 외형이 달라질 수 있습니다."
+    },
+    {
+      "tool": "EmberGen",
+      "where": "EmberGen UI > Export > VDB Sequences",
+      "how": "실시간으로 불, 연기, 구름 볼륨을 시뮬레이션하고 VDB 시퀀스로 내보내어 DCC나 엔진에 임포트합니다.",
+      "strength": "실시간 피드백을 받으며 복잡한 볼륨 시뮬레이션을 빠르게 제작할 수 있습니다.",
+      "limit": "독립형 시뮬레이션 툴이므로 세부 지형과의 상호작용은 수동 조절이 필요합니다."
+    },
+    {
+      "tool": "TrueVFX",
+      "where": "Blender Add-on > TrueVFX 패널",
+      "how": "블렌더 애드온 인터페이스를 통해 미리 셋업된 화재, 연기, 구름 볼륨 프리셋을 뷰포트에 즉시 배치합니다.",
+      "strength": "복잡한 노드 셋업 없이 고품질 볼륨 효과를 빠르게 적용할 수 있습니다.",
+      "limit": "외부 에셋 의존도가 높고 세부 커스텀 조정에는 한계가 있습니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "오픈월드 게임 레벨에서 실시간 동적 대기와 구름을 구현할 때",
+      "tool": "Unreal Engine",
+      "why": "Volumetric Cloud와 Exponential Height Fog가 엔진 내에서 기본 제공되며 실시간 렌더링에 최적화되어 있기 때문입니다."
+    },
+    {
+      "case": "영화 시네마틱을 위해 물리적으로 정교한 이종 구름과 폭발 볼륨을 시뮬레이션할 때",
+      "tool": "Houdini",
+      "why": "Pyro Solver를 통해 대규모 볼륨 시뮬레이션을 가장 정밀하게 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "에셋 제작 단계에서 빠르고 직관적으로 볼륨 효과를 적용하고 싶을 때",
+      "tool": "Blender",
+      "why": "Principled Volume 노드를 이용해 EEVEE와 Cycles에서 실시간으로 결과를 확인하며 작업할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "볼륨 데이터를 교환할 때는 축 체계(Y-Up 대 Z-Up)를 통일하여 데이터가 회전되거나 왜곡되는 것을 방지합니다.",
+    "OpenVDB 시퀀스를 내보낼 때는 씬 스케일(미터 단위 기준)을 일치시켜 볼륨의 밀도와 폭이 왜곡되지 않도록 합니다.",
+    "볼륨 그리드 채널 이름(density, temperature, color 등)이 타겟 툴의 셰이더와 일치하는지 확인합니다."
+  ],
+  "apply": [
+    "Houdini에서 시뮬레이션한 VDB 구름 캐시를 Unreal Engine으로 가져와 실시간 인게임 스카이박스로 활용합니다.",
+    "Blender에서 제작한 볼륨 머티리얼 셋업을 바탕으로 시네마틱 컷신의 안개 연출을 통일감 있게 제작합니다.",
+    "EmberGen으로 실시간 생성한 폭발 및 연기 VDB를 각 DCC의 렌더러로 불러와 오프라인 합성 샷을 완성합니다."
+  ],
+  "pitfalls": [
+    "{' mistake': '볼륨 렌더링이 너무 어둡거나 보이지 않아요', 'fix': 'Principled Volume 또는 Standard Volume의 Density와 Step Size 값을 높이고 라이트의 Volumetric Contribution이 활성화되었는지 확인합니다.'}",
+    "{'mistake': '실시간 뷰포트에서 프레임 레이트가 심하게 떨어져요', 'fix': '레이마칭 샘플 수(Ray Marching Steps)를 낮추고 VDB 볼륨의 보스(Voxel Size) 해상도를 최적화합니다.'}"
+  ],
+  "at": "2026-12-18T12:20:41+00:00"
+}

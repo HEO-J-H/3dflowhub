@@ -4,18 +4,19 @@
   "tool": "Substance 3D",
   "error": "Painter: [Texture Export] Failed to write file due to insufficient disk space",
   "title": "Painter: [Texture Export] Failed to write file due to insufficient disk space 해결",
-  "summary": "Painter: [Texture Export] Failed to write file due to insufficient disk space 오류는 Substance 3D Painter에서 텍스처를 내보낼(Export) 때 대상 드라이브의 여유 공간이 부족하여 파일 저장이 중단될 때 발생합니다.",
+  "summary": "Substance 3D Painter에서 텍스처를 내보낼 때 대상 드라이브의 여유 공간이 부족하여 저장이 중단되는 오류입니다. 드라이브 용량을 확보하거나 저장 경로를 변경하여 해결합니다.",
   "causes": [
-    "저장하려는 드라이브(C드라이브 또는 작업 디스크)의 실제 남은 용량이 부족한 경우",
-    "Export 설정에서 텍스처 Resolution(4K, 8K 등)가 너무 높거나 채널이 많아 예상 파일 크기가 매우 큰 경우",
-    "Windows 임시 파일(Temp)이나 캐시 파일이 쌓여 드라이브 공간을 과도하게 점유하고 있는 경우"
+    "저장 드라이브 용량 부족 — 탐색기에서 대상 드라이브의 남은 여유 공간이 부족한지 확인합니다.",
+    "과도한 텍스처 Resolution — Export 설정에서 4K나 8K 등 높은 Resolution과 많은 채널을 설정해 파일 크기가 너무 큰지 확인합니다.",
+    "임시 파일 과다 점유 — Windows Temp 폴더나 캐시 파일이 쌓여 드라이브 공간을 차지하고 있는지 확인합니다."
   ],
   "steps": [
-    "탐색기(Explorer)를 열어 저장하려는 드라이브의 남은 용량을 확인합니다.",
-    "불필요한 파일을 정리하거나 휴지통을 비워 충분한 여유 공간(최소 수 GB 이상)을 확보합니다.",
-    "Substance 3D Painter의 Export 설정(Ctrl+Shift+E)에서 Output Directory를 용량이 충분한 다른 드라이브로 변경합니다.",
-    "Resolution(Texture Set Resolution)를 낮추거나 파일 형식을 조정하여 전체 Export 용량을 줄입니다.",
-    "다시 Export 버튼을 눌러 Export를 시도합니다."
+    "파일 탐색기를 열어 텍스처를 저장하려는 대상 드라이브의 남은 용량이 충분한지 확인합니다.",
+    "불필요한 파일을 정리하거나 휴지통을 비워 최소 수 GB 이상의 여유 공간을 확보합니다.",
+    "Substance 3D Painter에서 Hotkey Ctrl+Shift+E를 눌러 Export 창을 엽니다.",
+    "Export 설정에서 Output Directory 경로를 용량이 넉넉한 다른 드라이브로 변경합니다.",
+    "필요한 경우 Texture Set Resolution을 낮추거나 파일 형식을 조정하여 전체 용량을 줄입니다.",
+    "Export 버튼을 눌러 텍스처 Export를 다시 시도합니다."
   ],
   "check": [
     "오류 메시지 없이 'Export successful' 알림 창이 나타나는지 확인합니다.",
@@ -47,5 +48,21 @@
       "author": "Ambient 3D Animations"
     }
   ],
-  "visuals_at": "2026-11-25T11:14:55+00:00"
+  "visuals_at": "2026-11-25T11:14:55+00:00",
+  "improved_at": "2026-12-18T12:20:21+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "네트워크 드라이브 권한 오류로 저장이 안 될 때 — 로컬 드라이브 경로로 저장 경로를 변경합니다.",
+    "디스크 공간은 충분하나 특정 폴더 쓰기 권한이 없을 때 — Painter를 관리자 권한으로 실행하거나 다른 폴더를 선택합니다."
+  ],
+  "faq": [
+    {
+      "q": "임시 파일이나 캐시는 어디서 정리하나요?",
+      "a": "Windows 설정의 저장소 또는 디스크 정리 기능을 사용하거나, Painter 환경설정에서 캐시를 비울 수 있습니다."
+    },
+    {
+      "q": "해상도를 낮추지 않고 텍스처를 내보내려면 어떻게 해야 하나요?",
+      "a": "용량이 부족한 드라이브 대신 여유 공간이 충분한 외장 드라이브나 다른 파티션으로 Output Directory를 변경하면 됩니다."
+    }
+  ]
 }
