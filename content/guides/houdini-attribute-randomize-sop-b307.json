@@ -5,19 +5,18 @@
   "group": "노드",
   "name": "Attribute Randomize SOP",
   "title": "Attribute Randomize — 무작위 값",
-  "summary": "Houdini의 Attribute Randomize SOP로 지오메트리 포인트와 Primitive 속성에 무작위 값을 부여하는 방법. 복제된 개체의 크기나 색상을 불규칙하게 흩뿌릴 때 쓴다.",
+  "summary": "Houdini Attribute Randomize SOP 노드로 지오메트리 속성에 다양한 확률 분포의 무작위 값을 생성하는 기능. 복제된 개체의 크기나 색상을 불규칙하게 흩뿌릴 때 쓴다.",
   "when": [
     "복사된 나무나 돌멩이들의 크기와 회전값을 제각각 다르게 만들고 싶을 때",
     "지오메트리 표면에 불규칙한 높낮이를 주어 자연스러운 지형을 만들 때",
     "군중 시뮬레이션에서 캐릭터마다 옷 색상이나 움직임 속도를 다르게 줄 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누르고 Attribute Randomize를 검색해 노드를 생성한다.",
-    "변형할 Geometry Nodes와 Attribute Randomize 노드를 연결한다.",
-    "파라미터 패널의 Attribute 필드에 무작위로 만들 속성 이름을 입력한다.",
-    "Class 드롭다운에서 대상이 Point인지 Primitive인지 선택한다.",
-    "Operation과 Element Size를 조절하여 무작위성의 범위를 설정한다.",
-    "Seed 값을 변경하여 무작위 패턴의 형태를 바꾼다."
+    "네트워크 뷰에서 Tab 키를 누르고 Attribute Randomize 노드를 생성한다.",
+    "대상 Geometry Nodes와 Attribute Randomize 노드를 연결한다.",
+    "Attribute Name 필드에 무작위로 만들 속성 이름을 입력한다.",
+    "Attribute Class에서 대상 레벨을 지정한다.",
+    "Operation과 Distribution 파라미터를 조절하여 무작위성의 방식을 설정한다."
   ],
   "params": [
     {
@@ -49,35 +48,32 @@
     {
       "title": "Copy to Points로 복제된 나무 크기 무작위화하기",
       "steps": [
-        "나무 모델과 Scatter SOP로 생성된 포인트를 준비한다.",
-        "Scatter SOP 바로 뒤에 Attribute Randomize 노드를 연결한다.",
-        "Attribute에 scale을 입력하고 Class를 Point로 설정한다.",
-        "Value Range 값을 조절하여 나무 크기를 제각각 다르게 만든다."
+        "Scatter SOP로 생성된 포인트 뒤에 Attribute Randomize 노드를 연결한다.",
+        "Attribute Name에 scale을 입력하고 Attribute Class를 Point로 설정한다.",
+        "분포 방식을 조절해 나무 크기를 제각각 다르게 만든다."
       ]
     },
     {
       "title": "포인트에 무작위 컬러(Cd) 부여하기",
       "steps": [
-        "포인트가 생성된 지오메트리 뒤에 Attribute Randomize 노드를 연결한다.",
-        "Attribute에 Cd를 입력하여 컬러 속성을 지정한다.",
-        "Value Range를 원하는 색상 범위로 설정한다.",
-        "Viewport 디스플레이 옵션에서 포인트 컬러 표시를 켠다."
+        "포인트 지오메트리 뒤에 Attribute Randomize 노드를 연결한다.",
+        "Attribute Name에 Cd를 입력하여 컬러 속성을 지정한다.",
+        "원하는 색상 분포를 설정하고 Viewport에서 확인한다."
       ]
     },
     {
       "title": "회전값(N, rot)에 불규칙한 각도 주기",
       "steps": [
-        "복제할 오브젝트를 담은 지오메트리 네트워크를 연다.",
-        "포인트 생성 노드 뒤에 Attribute Randomize를 배치한다.",
-        "Attribute에 rot을 입력해 회전 속성을 타겟으로 잡는다.",
-        "Value Range의 최대값을 360도로 설정해 방향을 회전시킨다."
+        "포인트 생성 노드 뒤에 Attribute Randomize 노드를 배치한다.",
+        "Attribute Name에 rot을 입력해 회전 속성을 타겟으로 잡는다.",
+        "값의 범위를 조절해 방향을 회전시킨다."
       ]
     }
   ],
   "mistakes": [
-    "속성이 적용되지 않아요 → Class 설정을 Point로 바꾼다.",
-    "값이 변하지 않아요 → Attribute 필드에 올바른 속성 이름을 입력했는지 확인한다.",
-    "원하는 범위보다 너무 작게 나와요 → Value Range의 Min과 Max 값을 다시 조절한다."
+    "속성이 적용되지 않아요 → Attribute Class 설정을 Point로 바꾼다.",
+    "값이 변하지 않아요 → Attribute Name 필드에 올바른 속성 이름을 입력했는지 확인한다.",
+    "원하는 범위보다 너무 작게 나와요 → Distribution 및 값 범위를 다시 조절한다."
   ],
   "related": [
     "Attribute Wrangle",
@@ -105,7 +101,10 @@
     "Attribute Randomize"
   ],
   "at": "2026-11-05T09:33:46.227477+00:00",
-  "improved_at": "2026-12-08T21:47:12.491333+00:00",
-  "improve_note": "불필요한 수식어를 줄이고, 맞춤법과 문장 흐름을 매끄럽게 다듬음.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Attribute%20Randomize%20SOP"
+  "improved_at": "2026-12-19T12:34:08.875670+00:00",
+  "improve_note": "공식 문서의 Attribute Class 및 Attribute Name 용어에 맞게 파라미터 경로를 정돈함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Attribute%20Randomize%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T12:34:08.875670+00:00",
+  "checked_by": "ai-doc"
 }
