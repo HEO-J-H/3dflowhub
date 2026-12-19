@@ -501,6 +501,11 @@ def merge_memory(path: str, remote, local):
         merged["prompt_notes"] = newer.get("prompt_notes", merged.get("prompt_notes", []))
         if newer.get("notes_updated_at"):
             merged["notes_updated_at"] = newer["notes_updated_at"]
+    if path.replace("\\", "/").endswith("memory/performance.json") and isinstance(merged, dict) \
+            and isinstance(remote, dict) and isinstance(local, dict):
+        # pages 는 매번 새로 계산하는 30일 집계 — 목록 병합이 유입 경로를 10/16 값에 고정시켰음 (2026-12-19)
+        rp, lp = remote.get("pages") or {}, local.get("pages") or {}
+        merged["pages"] = lp if lp.get("at", "") >= rp.get("at", "") else rp
     return trim_memory(path, merged)
 
 
