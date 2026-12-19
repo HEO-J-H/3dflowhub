@@ -5,18 +5,17 @@
   "group": "노드",
   "name": "UV Unwrap SOP",
   "title": "UV Unwrap — 자동 UV",
-  "summary": "Houdini의 UV Unwrap SOP는 3D 모델의 폴리곤 면을 평면으로 펼쳐 텍스처 왜곡을 방지하는 노드입니다. 복잡한 지오메트리에 심을 자동으로 계산하거나 지정해 깔끔하게 UV를 생성할 때 씁니다.",
+  "summary": "Houdini의 UV Unwrap 노드로 3D 지오메트리 폴리곤을 왜곡 없이 평면으로 펼치는 방법입니다. 복잡한 모델의 UV를 자동 분할하고 배치할 때 씁니다.",
   "when": [
-    "복잡한 하드서페이스 모델이나 캐릭터에 텍스처를 입히기 위해 UV를 전개할 때",
-    "모델링이 수정되어도 UV가 자동으로 갱신되는 절차적 파이프라인을 구축할 때",
-    "Auto Seam 기능을 이용해 빠른 시간 안에 대량의 에셋 UV를 펴야 할 때"
+    "복잡한 지오메트리를 평면으로 투영해 텍스처 왜곡을 줄이고 싶을 때",
+    "기본 투영 방식이 맞지 않는 복잡한 에셋의 UV를 펼칠 때",
+    "입력된 평면 정보를 이용해 겹침 없이 UV 영역을 정리할 때"
   ],
   "steps": [
-    "지오메트리 네트워크에서 Tab 키를 누르고 UV Unwrap 노드를 생성합니다.",
-    "이전 노드의 출력 포트를 UV Unwrap 노드의 입력 포트에 연결합니다.",
-    "파라미터 패널에서 심 생성 방식과 옵션을 설정합니다.",
-    "Compute 버튼을 눌러 UV를 계산합니다.",
-    "Viewport 상태를 UV Viewport로 전환해 결과를 확인합니다."
+    "Texture 탭에서 UV Unwrap 도구를 클릭합니다.",
+    "언랩할 지오메트리 Primitive를 선택하고 Enter를 누릅니다.",
+    "파라미터 에디터에서 기본 평면 방향과 레이아웃 방식을 지정합니다.",
+    "UV Edit 및 UV Fuse 노드를 연결하여 UV를 다듬고 연결합니다."
   ],
   "params": [
     {
@@ -42,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "하드서페이스 메쉬 자동 UV 전개",
+      "title": "복잡한 메쉬의 평면 투영 UV 전개",
       "steps": [
-        "UV Unwrap 노드의 Method를 Angle Limit으로 설정합니다.",
-        "Angle Limit 값을 조절하여 날카로운 모서리에 심이 생기도록 합니다.",
-        "Pack 옵션을 활성화하여 텍스처 공간에 아일랜드들을 정렬합니다."
+        "Texture 탭에서 UV Unwrap 노드를 생성합니다.",
+        "언랩할 Primitive를 선택하고 확정합니다.",
+        "파라미터에서 Planes 옵션을 조절해 왜곡이 가장 적은 평면으로 투영합니다."
       ]
     },
     {
-      "title": "그룹 기반 수동 심 지정 파이프라인",
+      "title": "두 번째 입력을 활용한 평면 지정",
       "steps": [
-        "UV Unwrap 이전에 Group 노드를 생성해 절단할 엣지를 선택합니다.",
-        "UV Unwrap 노드의 Seams 파라미터에 생성한 Edge Group 이름을 지정합니다.",
-        "Compute를 실행하여 지정된 심을 기준으로 UV가 분리되는지 확인합니다."
+        "두 번째 입력 포트에 기준이 될 폴리곤을 연결합니다.",
+        "Plane Group 파라미터에 해당 폴리곤 그룹을 지정합니다.",
+        "입력된 평면을 기준으로 영역이 나뉘는지 확인합니다."
       ]
     },
     {
-      "title": "왜곡 방지를 위한 Relax 적용",
+      "title": "UV 분할 후 후속 정리 작업",
       "steps": [
-        "UV Unwrap 노드 내부의 Relax 단계를 활성화합니다.",
-        "아일랜드 면적이 균일해지도록 Pin 설정을 조정합니다.",
-        "최종 UV 배치를 확인합니다."
+        "UV Unwrap 노드 뒤에 UV Edit 노드를 연결합니다.",
+        "UV Transform 노드로 위치를 조정합니다.",
+        "UV Fuse 노드로 경계면을 서로 붙입니다."
       ]
     }
   ],
   "mistakes": [
-    "UV가 겹치거나 찌그러짐 → Pack 옵션을 확인하고 Relax 단계를 추가합니다.",
-    "모서리가 아닌 곳에 불필요한 심이 많이 생김 → Angle Limit 값을 높여서 민감도를 낮춥니다.",
-    "Viewport에서 UV가 보이지 않음 → 디스플레이 상태가 올바른 UV 뷰어 모드로 설정되어 있는지 확인합니다."
+    "UV가 겹치거나 정리가 안 됨 → Layout 파라미터 설정을 Strip 또는 Square로 변경합니다.",
+    "원하지 않는 곳에 면이 분할됨 → 두 번째 입력이나 Plane Group 설정을 확인합니다.",
+    "정점 UV 좌표가 생성되지 않음 → 올바른 Primitive가 선택되었는지 확인합니다."
   ],
   "related": [
     "UV Layout",
@@ -94,7 +93,10 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-04T16:09:34.845072+00:00",
-  "improved_at": "2026-12-08T18:28:57.850572+00:00",
-  "improve_note": "요약문 글자 수를 90~150자로 맞추고, steps 항목을 5단계로 정리했으며, examples를 정확히 3개로 구성했습니다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20UV%20Unwrap%20SOP"
+  "improved_at": "2026-12-19T09:14:05.522397+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 파라미터(Angle Limit, Relax 등)를 제거하고 실제 문서의 파라미터 및 노드 연결 구조로 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20UV%20Unwrap%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T09:14:05.522397+00:00",
+  "checked_by": "ai-doc"
 }
