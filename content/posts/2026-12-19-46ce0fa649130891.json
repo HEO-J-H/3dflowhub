@@ -1,5 +1,5 @@
 {
-  "title_ko": "Gaussian Splatting 압축을 위한 좌표 재정렬 트라이플레인 영상 표현",
+  "title_ko": "Coordinate-Reshaped Triplane: 동적 3DGS 압축 효율 개선",
   "title": "Coordinate-Reshaped Triplane Video Representation for Dynamic Gaussian Splatting Compression",
   "url": "https://arxiv.org/abs/2612.27421v1",
   "domain": "AI 3D",
@@ -8,43 +8,48 @@
   "tags": [
     "3DGS",
     "Gaussian Splatting",
-    "압축",
-    "CVPR 2026",
-    "트라이플레인"
+    "Triplane",
+    "Video Compression",
+    "Dynamic Scene",
+    "CVPR"
   ],
-  "summary": "지역 장면 복잡도에 맞춰 3D 앵커 좌표 투영을 조절하는 좌표 재정렬 트라이플레인 표현을 통해 동적 3D Gaussian Splatting 압축 효율을 높입니다.",
-  "insight": "CVPR 2026 Workshops에 발표된 이 논문은 고정 Resolution 트라이플레인의 한계를 극복하기 위해 경량 LUT 기반의 좌표 매핑 방식을 제안합니다. 전송 오버헤드를 최소화하면서도 렌더링 품질을 유지하는 구체적인 대안을 제시합니다. 동적 3D Gaussian Splatting 데이터 용량을 줄여야 하는 상황에서 트라이플레인 피처 분리성 문제를 해결하는 실마리를 제공합니다.",
-  "try_it": [
-    "동적 3D Gaussian Splatting 압축 파이프라인에서 고정 Resolution 트라이플레인의 밀도 불균형 문제를 진단해봅니다.",
-    "경량 LUT 메타데이터 구조를 활용해 네트워크 전송 오버헤드와 렌더링 품질 간의 균형을 테스트합니다.",
-    "인터 일관성 손실 적용 여부에 따른 프레임 간 시간적 안정성 변화를 확인합니다."
-  ],
+  "summary": "지역 장면에 맞춘 좌표 재정렬 Triplane 표현을 통해 제한된 Resolution에서도 동적 3D Gaussian Splatting의 렌더링 품질과 압축 효율을 동시에 높입니다.",
+  "insight": "이 연구의 좌표 재정렬 Triplane 기법은 향후 고밀도 3D 스캔 데이터나 동적 인물 캡처 데이터를 웹 및 모바일 환경에서 가볍게 스트리밍할 때 용량 대비 화질을 극대화하는 파이프라인에 응용될 수 있는 가능성을 보여줍니다. 3D 아티스트와 엔지니어들은 대규모 동적 에셋을 압축할 때 Resolution 낭비를 줄이는 효율적인 공간 분할 및 인코딩 전략의 힌트를 얻을 수 있습니다.",
+  "try_it": [],
   "sections": [
     {
-      "heading": "동적 3D Gaussian Splatting 압축의 한계",
-      "body": "트라이플레인 기반 표현은 Gaussian 속성을 구조화된 2D 피처 영상으로 인코딩하여 동적 3D Gaussian Splatting을 압축합니다. 그러나 표준 트라이플레인 투영은 제한된 Resolution 속에서 조밀한 영역의 피처 분리성을 제공하지 못하고 희소한 영역을 과소 활용하는 문제를 겪습니다. 이로 인해 전체적인 표현 용량이 제한되는 결과를 낳습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존 Triplane 기반 동적 3D Gaussian Splatting 압축 방법은 고정 Resolution 제한으로 인해 밀집된 영역에서 충분한 특징 분리 능력을 제공하지 못하고, 희소한 영역은 낭비되어 표현 용량이 한계에 부딪히는 문제가 있었습니다."
     },
     {
-      "heading": "좌표 재정렬 트라이플레인 표현 제안",
-      "body": "연구진은 지역 장면 복잡도에 따라 3D 앵커 좌표의 투영을 적응시키는 방식을 제안합니다. 이를 통해 고정 Resolution 트라이플레인을 더 효율적으로 활용하여 표현 용량을 높입니다. 복잡한 영역에는 더 많은 자원을 할당하고 희소한 영역의 낭비를 줄입니다."
+      "heading": "핵심 아이디어",
+      "body": "지역 장메 복잡도에 따라 3D 앵커 좌표의 투영을 적응적으로 조절하는 '좌표 재정렬 Triplane 표현(Coordinate-Reshaped Triplane Representation)'을 제안합니다."
     },
     {
-      "heading": "경량 LUT 기반 좌표 매핑과 전송 오버헤드 최소화",
-      "body": "좌표 매핑은 가벼운 룩업 테이블(LUT)에 저장된 컴팩트한 메타데이터로 매개변수화됩니다. 이 구조는 전송 오버헤드를 최소화하면서 필요한 메타데이터만 효율적으로 다룹니다. 네트워크 대역폭이 제한된 환경에서도 동적 3D Gaussian Splatting 데이터를 원활히 전송할 수 있는 기반이 됩니다."
+      "heading": "방법 (단계)",
+      "body": "1) CDF 변환을 통해 입력 좌표를 균등 분포로 유도하고 밀집 영역은 넓히며 희소 영역은 압축합니다. 2) 가벼운 LUT(Lookup Table)를 사용하여 최소한의 전송 오버헤드로 변환 메타데이터를 저장합니다. 3) LUT 갱신 주기(LRP)와 비디오 코덱의 인트라 주기를 정렬하고, 영역 간 일관성 손실(Inter-consistency loss)을 적용하여 시간적 안정성과 특징 일관성을 유지합니다."
     },
     {
-      "heading": "시간적 안정성을 위한 인터 일관성 손실",
-      "body": "새로 고침 주기에 따라 지역 앵커 밀도 변화를 반영하여 LUT가 업데이트될 때 시간적 안정성을 보장합니다. 트라이플레인 피처를 공통 좌표 공간으로 매핑하고 피처 일관성을 유지하기 위해 인터 일관성 손실을 도입했습니다. 프레임 간 시각적 떨림 현상을 방지하고 안정적인 렌더링을 돕습니다."
+      "heading": "결과 (논문 수치)",
+      "body": "실험 결과 제안 방법은 높은 품질의 신규 시점 렌더링(Novel-view rendering)을 유지하면서도 강력한 압축 효율을 보여주었으며, 최신 방법들과 비교해 경쟁력 있는 성능을 달성했습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "논문에서는 제한된 Triplane Resolution에서의 표현력 한계를 극복하기 위한 좌표 재정렬과 시간적 안정화 전략을 다루었으나, 복잡한 동적 장르별 일반화 성능이나 실시간 처리 속도에 대한 구체적인 하드웨어 제약 사항은 추후 연구로 남겨두었습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문 본문에는 별도의 오픈소스 코드 저장소 링크가 명시되어 있지 않으며, arXiv:2612.27421 프리프린트 문헌으로 공개되었습니다."
     }
   ],
   "faq": [
     {
-      "q": "본 연구가 해결하고자 하는 기존 트라이플레인 압축의 문제는 무엇인가요?",
-      "a": "기존 표준 트라이플레인 투영은 제한된 Resolution에서 조밀한 지역의 피처 분리성이 부족하고 희소한 영역을 충분히 활용하지 못해 표현 용량이 제한되는 문제가 있었습니다."
+      "q": "본문에서 사용한 기본 베이스라인 Framework는 무엇인가요?",
+      "a": "본문에서는 TV-GS (Triplane Video-based Gaussian Splatting) Framework를 기반으로 빌드업하여 연구를 진행했습니다."
     },
     {
-      "q": "압축 과정에서 전송 오버헤드를 줄이는 방법은 무엇인가요?",
-      "a": "좌표 매핑을 가벼운 룩업 테이블(LUT)에 저장된 컴팩트한 메타데이터로 매개변수화하여 전송 오버헤드를 최소화합니다."
+      "q": "좌표 변환 함수의 메타데이터는 어떻게 저장되나요?",
+      "a": "작은 세트의 축별 파라미터를 저장하는 가벼운 LUT(Lookup Table)를 사용하여 최소한의 오버헤드로 적응형 투영을 활성화합니다."
     }
   ],
   "media": {
@@ -55,5 +60,17 @@
   "notion_id": "",
   "id": "2026-12-19-46ce0fa649130891",
   "img_tried": true,
-  "enriched": "2026-12-19"
+  "enriched": "2026-12-19",
+  "img_ok": "2026-12-19T15:36:14+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-19T15:36:41+00:00"
 }

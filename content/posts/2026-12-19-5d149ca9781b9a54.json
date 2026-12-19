@@ -1,5 +1,5 @@
 {
-  "title_ko": "Gaussian Splatting PBR 메시 변환 방법론",
+  "title_ko": "3D PBR 메시를 릴라이트 가능한 Triplane 기반 3DGS로 고효율 변환",
   "title": "Efficient Conversion of 3D PBR Meshes to a Relightable Triplane-Based 3D Gaussian Splatting Representation for Transmission",
   "url": "https://arxiv.org/abs/2612.27441v1",
   "domain": "AI 3D",
@@ -7,40 +7,48 @@
   "topic": "연구·논문",
   "tags": [
     "3D Gaussian Splatting",
-    "PBR",
-    "CVPR 2026",
-    "트라이플레이",
-    "BRDF"
+    "PBR Mesh",
+    "Triplane",
+    "BRDF",
+    "CVPR 2026"
   ],
-  "summary": "물리 기반 렌더링 메시를 조명 조절이 가능한 트라이플레이 기반 3D Gaussian Splatting 표현으로 효율적으로 변환하는 Framework를 제안합니다.",
-  "insight": "CVPR 2026 Workshops에 발표된 이 논문은 알베도, 거칠기, 금속성과 같은 BRDF 머티리얼 속성을 트라이플레이 기반 뉴럴 Gaussian에 통합하여 기존 렌더링 및 재학습 파이프라인의 높은 연산 비용을 회피합니다.",
+  "summary": "본 논문은 3D PBR 메시 자산을 비디오 전송 파이프라인에 호환되는 Triplane 기반 3D Gaussian Splatting(3DGS) 표현으로 효율적으로 변환하는 Framework를 제안합니다.",
+  "insight": "이 기술은 게임이나 가상 프로덕션에서 널리 쓰이는 PBR 메시 자산을 실시간 3DGS 전송 파이프라인에 쉽게 녹여낼 수 있는 길을 열어줍니다. (가능성) 향후 실제 촬영된 실사 3DGS 자산과 합성 3D 자산을 동일한 표현으로 통합하여 효율적으로 편집하고 전송하는 워크플로우에 활용될 수 있을 것으로 기대됩니다.",
   "try_it": [],
   "sections": [
     {
-      "heading": "PBR 메시의 3D Gaussian Splatting 변환 배경",
-      "body": "기존 3D 애셋 변환 방식은 다중 뷰와 다중 조명을 활용한 렌더링 및 재학습 과정을 거쳐야 하므로 비용이 높습니다. 본 연구에서는 메시 지오메트리와 UV 정렬 머티리얼 텍스처를 직접 활용하는 메시 교차 광선 감독 방식을 도입합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존 3D Gaussian Splatting(3DGS)은 명시적인 프라이머리 표현으로 인해 Primitive 간의 상관관계를 포착하기 어려워 압축 및 전송이 까다로웠습니다. 또한 합성 PBR 메시를 릴라이트(relight) 가능한 3DGS로 바꾸려면 멀티뷰 조명 렌더링과 역렌더링 재학습이라는 복잡한 과정을 거쳐야 하거나, 텍스처 정렬 기반의 과도한 Gaussian 생성으로 전송 오버헤드가 커지는 문제가 있었습니다."
     },
     {
-      "heading": "BRDF 머티리얼 속성 통합",
-      "body": "제안된 표현 방식은 트라이플레이 기반 뉴럴 Gaussian에 알베도, 거칠기, 금속성 등 BRDF 머티리얼 속성을 포함시킵니다. 이를 통해 새로운 시점과 주변 조명 환경에서도 물리 기반 렌더링이 가능해집니다."
+      "heading": "핵심 아이디어",
+      "body": "TV-GS(Anchor-guided Neural Gaussian Representation) 기반의 Triplane 표현을 확장하여, 알베도(albedo), 거칠기(roughness), 금속성(metallicity) 같은 BRDF(Bidirectional Reflectance Distribution Function) 재질 속성을 함께 인코딩합니다. 이를 통해 새로운 시점과 환경 조명 아래에서도 물리 기반 렌더링이 가능하도록 설계했습니다."
     },
     {
-      "heading": "트라이플레이와 MLP 최적화",
-      "body": "메시 지오메트리와 UV 정렬된 텍스처를 활용해 트라이플레이와 다층 퍼셉트론을 직접 최적화합니다. 기존 직접 변환 방식에 비해 더 압축된 데이터 표현을 생성하면서도 고 fidelity 변환을 지원합니다."
+      "heading": "방법 (단계)",
+      "body": "비싼 멀티뷰 렌더링 및 재학습 파이프라인을 피하기 위해 메시 직교 감독(mesh-direct supervision) 전략을 도입했습니다. 각 시점에서 메시 표면과 교차하는 광선을 식별하고, 메시 텍스처에서 UV 매핑을 통해 정답(ground-truth) 재질 값을 얻습니다. 동일한 광선을 TV-GS에 투사해 뉴럴 Gaussian을 생성하고 재질 예측값을 도출한 뒤, 메시 기반 정답으로 Triplane 및 MLP를 공동 최적화합니다."
     },
     {
-      "heading": "전송 파이프라인 호환성",
-      "body": "본 Framework는 기존 비디오 전송 파이프라인과 호환되는 구조를 지향합니다. 합성 3D 애셋과 실제 촬영된 3D 애셋 간의 공통 표현 방식을 제공하여 효율적인 컴포지션과 전송 경로를 제시합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "실험 결과, 제안된 방법은 기존의 직접 메시-3DGS 변환 방식에 비해 더 컴팩트하고 배포 가능한 표현을 생성하면서도 합성 PBR 메시 재질 속성을 고 fidelity(고충실도)로 변환함을 입증했습니다."
+    },
+    {
+      "heading": "Limitations 및 아직 못 하는 것",
+      "body": "논문에서는 TV-GS 기반의 트라이플레인 앵커 구조와 메시 직교 감독을 통한 효율적 변환을 다루었으나, 실제 복잡한 비정상적 토폴로지나 동적 애니메이션 메시에서의 한계점에 대한 상세한 정량적 분석은 추가 연구가 필요할 수 있습니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "본 논문은 IEEE/CVF CVPR Workshops 2026(pp. 9011–9019)에 발표되었으며, 논문 텍스트 내에 arXiv(arXiv:2612.27441v1) 및 LaTeXML 관련 GitHub 이슈 링크 등이 포함되어 있으나 공식 구현체 소스 코드 저장소가 명시적으로 제공되지는 않았습니다."
     }
   ],
   "faq": [
     {
-      "q": "이 논문의 핵심 기여는 무엇인가요?",
-      "a": "PBR 메시 애셋을 조명 조절이 가능한 트라이플레이 기반 3D Gaussian Splatting 표현으로 직접 변환하여, 기존의 복잡하고 비용이 많이 드는 멀티뷰 렌더-재학습 과정을 생략한 것입니다."
+      "q": "제안된 표현 방식은 어떤 재질 속성을 추가로 포함하나요?",
+      "a": "알베도(albedo), 거칠기(roughness), 금속성(metallicity)을 포함한 BRDF(Bidirectional Reflectance Distribution Function) 재질 속성을 뉴럴 Gaussian에 결합합니다."
     },
     {
-      "q": "어떤 머티리얼 속성이 반영되나요?",
-      "a": "알베도, 거칠기, 금속성 등의 BRDF 머티리얼 속성이 트라이플레이 기반 뉴럴 Gaussian에 함께 포함됩니다."
+      "q": "기존 방식과 비교해 어떤 학습 파이프라인의 문제를 피할 수 있나요?",
+      "a": "비용이 많이 드는 멀티뷰, 멀티 일루미네이션 렌더링 및 재학습(render-and-retrain) 파이프라인을 피하고 메시 직교 감독(mesh-direct supervision) 전략을 사용합니다."
     }
   ],
   "media": {
@@ -51,5 +59,16 @@
   "notion_id": "",
   "id": "2026-12-19-5d149ca9781b9a54",
   "img_tried": true,
-  "img_ok": "2026-12-19T15:24:23+00:00"
+  "img_ok": "2026-12-19T15:24:23+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-19T15:36:32+00:00"
 }
