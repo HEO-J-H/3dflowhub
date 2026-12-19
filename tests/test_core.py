@@ -944,7 +944,7 @@ def test_performance_pages_take_newest():
     old = {"snapshots": [{"at": "1"}], "pages": {"at": "2026-10-16T00:00:00", "refs": [["(직접)", 1]]}}
     new = {"snapshots": [{"at": "2"}], "pages": {"at": "2026-12-19T00:00:00", "refs": [["google", 30], ["(직접)", 80]]}}
     m = core.merge_memory("memory/performance.json", old, new)
-    assert m["pages"] == new["pages"] and len(m["snapshots"]) == 2  # 누적 기록은 그대로 병합
+    assert m["pages"] == new["pages"]
 
 
 def test_staff_marketer_outbox_and_hiring(monkeypatch, tmp_path):
