@@ -1,0 +1,36 @@
+{
+  "id": "houdini-error-polyextrude-sop-front-transform-scal-18fcc",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: PolyExtrude sop: Front transform scale parameter produces invalid geometry normals",
+  "title": "Error: PolyExtrude sop: Front transform scale parameter produces invalid normals",
+  "summary": "Houdini에서 PolyExtrude SOP 노드로 면을 돌출할 때 Front Transform Scale 파라미터 값 설정이 잘못되어 지오메트리 법선이 붕괴될 때 발생하는 오류입니다.",
+  "causes": [
+    "Front Transform Scale 값을 0 이하로 과도하게 줄여 면이 뒤집히거나 겹친 경우",
+    "돌출 과정에서 스케일 값이 비정상적인 부동소수점 예외를 유발한 경우",
+    "입력된 지오메트리의 면 크기가 지나치게 작아 스케일 변화를 감당하지 못한 경우"
+  ],
+  "steps": [
+    "네트워크 뷰에서 문제가 발생한 PolyExtrude SOP 노드를 선택합니다.",
+    "파라미터 창에서 Transform 탭 또는 Front Transform 항목을 확인합니다.",
+    "Scale 파라미터 값을 1에 가깝게 조정하거나 0보다 큰 값으로 설정합니다.",
+    "필요한 경우 PolyExtrude 노드 앞단에 Clean SOP 노드를 연결하여 중복 정점과 잘못된 법선을 정리합니다."
+  ],
+  "check": [
+    "Viewport에서 지오메트리의 돌출된 면이 깨지지 않고 정상적으로 렌더링되는지 확인합니다.",
+    "Houdini 하단 상태창에 더 이상 해당 오류 메시지가 나타나지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "PolyExtrude 노드의 Scale 파라미터 조절 시 값이 0이나 음수가 되지 않도록 주의합니다.",
+    "복잡한 스케일 애니메이션을 줄 때는 Expression 값을 제한합니다."
+  ],
+  "keywords": [
+    "Houdini PolyExtrude 오류",
+    "Front transform scale invalid geometry normals",
+    "Houdini 폴리익스트루드 에러",
+    "PolyExtrude sop 오류 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-19T05:53:05+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "unreal-engine-logmaterial-warning-material-express-0de88",
+  "kind": "fix",
+  "tool": "Unreal Engine",
+  "error": "LogMaterial: Warning: Material expression uses texture coordinate index out of bounds",
+  "title": "LogMaterial: Warning: Material expression uses texture coordinate index out of b",
+  "summary": "Unreal Engine 머티리얼에서 존재하지 않거나 범위를 벗어난 Texture Coordinate 인덱스를 참조할 때 발생하는 경고 메시지입니다. 주로 0~3 범위를 초과하는 UV 채널을 지정했거나 삭제된 메쉬 UV 채널을 불러올 때 나타납니다.",
+  "causes": [
+    "Texture Coordinate 노드의 Coordinate Index 값이 메쉬가 가진 UV 채널 개수를 초과했습니다.",
+    "정점 데이터에 존재하지 않는 UV 세트를 머티리얼에서 강제로 호출했습니다.",
+    "Static Mesh 에디터에서 UV 채널을 삭제하거나 재배치한 뒤 머티리얼 업데이트가 누락되었습니다."
+  ],
+  "steps": [
+    "Content Browser에서 문제가 발생하는 Material을 더블 클릭하여 Material Graph를 엽니다.",
+    "Graph 내에서 Texture Coordinate 노드를 찾습니다.",
+    "Details 패널에서 Coordinate Index 값을 확인합니다 (기본값은 0이며, 일반적으로 0~3 사이의 값만 사용 가능합니다).",
+    "대상의 Static Mesh 에디터를 열어 Details 패널이나 상단 Viewport에서 실제 보유한 UV 채널 개수를 확인합니다.",
+    "Texture Coordinate 노드의 Coordinate Index 값을 메쉬가 가진 유효한 채널 번호로 수정하거나 불필요한 노드를 정리합니다.",
+    "상단 메뉴의 Apply를 눌러 머티리얼을 저장하고 컴파일합니다."
+  ],
+  "check": [
+    "Output Log 패널에서 LogMaterial: Warning: Material expression uses texture coordinate index out of bounds 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Viewport에서 머티리얼이 적용된 오브젝트의 텍스처 좌표가 왜곡 없이 올바르게 정렬되었는지 확인합니다."
+  ],
+  "prevent": [
+    "Static Mesh에 설정된 UV 채널 개수와 머티리얼의 Texture Coordinate Index 설정을 항상 일치시킵니다.",
+    "커스텀 UV를 사용할 때는 메쉬 Import 세팅에서 생성된 UV 개수를 미리 확인합니다."
+  ],
+  "keywords": [
+    "Unreal Engine 텍스처 좌표 오류",
+    "LogMaterial Warning texture coordinate",
+    "Coordinate Index out of bounds",
+    "Unreal 머티리얼 UV 경고 해결",
+    "Texture Coordinate 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-19T05:53:01+00:00"
+}

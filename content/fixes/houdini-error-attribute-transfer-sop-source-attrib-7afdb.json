@@ -1,0 +1,37 @@
+{
+  "id": "houdini-error-attribute-transfer-sop-source-attrib-7afdb",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Attribute transfer sop: Source attribute name does not exist on input geometry",
+  "title": "Error: Attribute transfer sop: Source attribute name does not exist 오류 해결",
+  "summary": "Houdini의 Attribute Transfer SOP 노드에서 지정한 소스 어트리뷰트 이름이 입력 지오메트리 데이터에 존재하지 않을 때 발생하는 오류입니다. 오타나 이전 노드에서 어트리뷰트가 생성되지 않은 것이 원인입니다.",
+  "causes": [
+    "Source Attribute 파라미터에 입력한 어트리뷰트 이름에 오타가 있음",
+    "이전 SOP 노드에서 해당 어트리뷰트를 생성하거나 전달하지 않음",
+    "소스 지오메트리(두 번째 입력)에 지정된 데이터가 연결되지 않음"
+  ],
+  "steps": [
+    "Attribute Transfer SOP 노드의 파라미터 창을 엽니다.",
+    "Source Attribute 필드에 입력한 어트리뷰트 이름의 철자와 대소문자를 확인합니다.",
+    "Geometry Spreadsheet(Alt+Shift+G)를 열어 소스 지오메트리에 해당 어트리뷰트가 실제로 존재하는지 확인합니다.",
+    "필요한 경우 Attribute Create 노드나 Point Wrangle을 사용하여 소스 지오메트리에 어트리뷰트를 미리 생성합니다.",
+    "Attribute Transfer 노드의 두 번째 입력(Source)에 올바른 지오메트리가 연결되어 있는지 확인합니다."
+  ],
+  "check": [
+    "노드 상태창의 빨간색 오류 메시지가 사라지고 정상적으로 아이콘이 초록색으로 바뀝니다.",
+    "Geometry Spreadsheet에서 전송된 어트리뷰트 값이 대상 지오메트리에 정상적으로 반영되었는지 확인합니다."
+  ],
+  "prevent": [
+    "어트리뷰트 이름을 직접 입력하는 대신 드롭다운 메뉴나 미들 클릭으로 선택합니다.",
+    "네트워크를 연결할 때 소스와 타겟 입력 순서를 항상 확인합니다."
+  ],
+  "keywords": [
+    "Attribute transfer 에러",
+    "Source attribute name does not exist",
+    "Houdini attribute transfer 오류",
+    "Houdini 어트리뷰트 전송 에러"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-19T05:53:07+00:00"
+}
