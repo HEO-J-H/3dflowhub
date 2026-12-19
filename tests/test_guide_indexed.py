@@ -12,3 +12,12 @@ def test_doc_url_reads_plain_string():
     assert guides._doc_url({"doc": "https://docs.blender.org/x"}) == "https://docs.blender.org/x"
     assert guides._doc_url({"doc": {"url": "https://a.b"}}) == "https://a.b"
     assert guides._doc_url({"doc": ""}) is None
+
+
+def test_fix_indexed_only_verified_or_searched():
+    import build_site as b
+    url = f"{b.BASE_URL}/fix/a/"
+    assert b.fix_indexed({"id": "a", "verified": True}, set())
+    assert b.fix_indexed({"id": "a", "checked_at": "2026-12-01"}, set())
+    assert b.fix_indexed({"id": "a"}, {url})
+    assert not b.fix_indexed({"id": "a"}, set())

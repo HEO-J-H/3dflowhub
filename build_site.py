@@ -1892,6 +1892,17 @@ def guide_indexed(g: dict) -> bool:
     return (g.get("tool") in INDEX_GUIDE_TOOLS or bool(g.get("checked_at") or g.get("reviewed") or g.get("by_operator")))
 
 
+def searched_urls() -> set[str]:
+    """Search Console 에서 실제로 노출된 페이지 주소 — 검증 전이라도 검색이 찾는 페이지는 색인에서 빼지 않음."""
+    rows = core._load_json(core.ROOT / "memory" / "search_console.json", {}).get("pages", [])
+    return {r["key"] for r in rows if r.get("impressions", 0) > 0}
+
+
+def fix_indexed(x: dict, searched: set[str]) -> bool:
+    """오류 해결: 실행 확인·점검했거나 검색 노출이 있는 것만 색인 (2026-12-20 애드센스 재신청 전 — 검증 안 된 AI 글 481개 대량 색인은 저품질 신호)."""
+    return bool(x.get("verified") or x.get("checked_at")) or f"{BASE_URL}/fix/{x['id']}/" in searched
+
+
 def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
     """기초 가이드: 도구별 기본 기능(모디파이어·메뉴·노드)을 영상 + 단계별 사용법으로."""
     root_dir = OUT / "learn"
@@ -2282,6 +2293,7 @@ def build_refs() -> tuple[list, list]:
 
     ul = lambda items: "".join(f"<li>{e(i)}</li>" for i in items)  # noqa: E731
     (OUT / "fix").mkdir(exist_ok=True)
+    searched = searched_urls()
     for x in fixes:
         d = OUT / "fix" / x["id"]
         d.mkdir(parents=True, exist_ok=True)
@@ -2308,7 +2320,8 @@ def build_refs() -> tuple[list, list]:
                 + f'<p class="crumb"><a href="{root}fix/">← 오류 해결 전체</a> · <a href="{root}learn/">기초 가이드</a></p></article>')
         (d / "index.html").write_text(page(f"{x['title']} | {x['tool']} 오류 해결 - {SITE_TITLE}", body, root,
                                            desc=x.get("summary", "") or x["error"], canonical=url,
-                                           extra_head=ld(x, url, "오류 해결", f"{BASE_URL}/fix/")), encoding="utf-8")
+                                           extra_head=ld(x, url, "오류 해결", f"{BASE_URL}/fix/")
+                                           + ("" if fix_indexed(x, searched) else '<meta name="robots" content="noindex,follow">')), encoding="utf-8")
     by_tool: dict[str, list] = defaultdict(list)
     for x in fixes:
         by_tool[x["tool"]].append(x)
@@ -2874,6 +2887,7 @@ def build_compare() -> int:
     items = sorted(_cmp.load_all(), key=lambda x: x["title"])
     (OUT / "compare").mkdir(exist_ok=True)
     ul = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)  # noqa: E731
+    searched = searched_urls()
     for x in items:
         d = OUT / "compare" / x["id"]
         d.mkdir(parents=True, exist_ok=True)
@@ -2908,7 +2922,8 @@ def build_compare() -> int:
         (d / "index.html").write_text(page(
             f"{x['title']} 툴별 비교 ({'·'.join(r['tool'].split(' (')[0] for r in x['rows'][:5])}) - {SITE_TITLE}", body, root,
             desc=x["summary"], canonical=url,
-            extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'), encoding="utf-8")
+            extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+            + ("" if url in searched else '<meta name="robots" content="noindex,follow">')), encoding="utf-8")  # 검증 장치 없음 → 검색 노출 있는 것만 색인
     idx = "<ul>" + "".join(f'<li><a href="{x["id"]}/">{e(x["title"])}</a> <span class="crumb">{e(x["summary"][:60])}…</span></li>'
                            for x in items) + "</ul>" if items else "<p>준비 중입니다. 매일 몇 개씩 추가됩니다.</p>"
     (OUT / "compare" / "index.html").write_text(page(
@@ -3369,13 +3384,14 @@ def build() -> dict:
                                   f'<atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>'
                                   f"<title>{SITE_TITLE}</title><link>{BASE_URL}/</link><description>{e(SITE_DESC)}"
                                   f"</description>{items}</channel></rss>", encoding="utf-8")
+    srch = searched_urls()
     urls = [f"{BASE_URL}/", f"{BASE_URL}/about/", f"{BASE_URL}/weekly/", f"{BASE_URL}/contact/", f"{BASE_URL}/privacy/"] + \
            [f"{BASE_URL}/weekly/{w}/" for w in sorted({w for w in (iso_week(p) for p in posts) if w})] + \
            [f"{BASE_URL}/learn/"] + [f"{BASE_URL}/{learn_url(g)}" for g in learn_guides if guide_indexed(g)] + \
            [f"{BASE_URL}/guide/"] + [f"{BASE_URL}/{guide_url(r['domain'], r['tool'])}" for r in roundups] + \
            [f"{BASE_URL}/resources/"] + ([f"{BASE_URL}/showcase/"] if showcase_indexable() else []) + \
            ([f"{BASE_URL}/assets/"] if n_assets else []) + \
-           [f"{BASE_URL}/fix/"] + [f"{BASE_URL}/fix/{x['id']}/" for x in ref_fixes] + \
+           [f"{BASE_URL}/fix/"] + [f"{BASE_URL}/fix/{x['id']}/" for x in ref_fixes if fix_indexed(x, srch)] + \
            [f"{BASE_URL}/changes/"] + [f"{BASE_URL}/changes/{x['id']}/" for x in ref_changes] + \
            [f"{BASE_URL}/p/{p['id']}.html" for p in posts if post_indexed(p)]
     # 수정일 신호: 글은 수집일, 가이드는 작성일 (Google 이 다시 크롤할 페이지를 고를 때 사용)
