@@ -5,17 +5,17 @@
   "group": "노드",
   "name": "Revolve SOP",
   "title": "Revolve — 회전체",
-  "summary": "Revolve SOP은 2차원 프로파일 커브를 축을 중심으로 회전시켜 3차원 회전체를 만드는 노드입니다. 컵이나 병처럼 중심축 기준으로 대칭인 모델링을 제작할 때 쓴다.",
+  "summary": "Revolve SOP 노드로 2D 커브를 축을 중심으로 회전시켜 3차원 서피스를 만드는 방법을 알아봅니다. 유리잔이나 대칭형 모델링을 제작할 때 쓴다.",
   "when": [
     "유리잔이나 화병처럼 대칭형 3D 모델링을 제작할 때",
     "기둥이나 난간 장식 같은 회전축 대칭 구조물을 만들 때",
-    "2D 프로파일 곡선으로 입체적인 그릇과 링을 생성할 때"
+    "2D 프로파일 곡선으로 입체적인 그릇이나 링을 생성할 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누른다.",
-    "revolve를 입력해 Revolve 노드를 선택하고 배치한다.",
-    "2D 커브를 만드는 Curve SOP 노드 하단에 Revolve 노드를 연결한다.",
-    "파라미터 뷰에서 Axis와 Angle 값을 조절해 회전 형태를 수정한다."
+    "씬 뷰에서 Curve 노드로 회전시킬 프로파일 커브를 그린다.",
+    "커브가 선택된 상태에서 Model 탭의 Revolve 도구를 클릭한다.",
+    "여러 커브를 동시에 회전시킬 경우 모든 커브를 선택한 뒤 Revolve 도구를 실행해 하나의 객체로 합친다.",
+    "파라미터 패널에서 Origin과 Direction, Divisions 값을 조절해 회전 형태를 수정한다."
   ],
   "params": [
     {
@@ -43,33 +43,32 @@
     {
       "title": "유리잔 모델링",
       "steps": [
-        "Curve SOP으로 잔의 반쪽 단면 커브를 그린다.",
-        "Revolve 노드를 연결하고 Axis를 Y축으로 설정한다.",
-        "Divisions 값을 높여 표면을 부드럽게 만든다.",
-        "Cap 옵션을 켜서 바닥면을 채운다."
+        "씬 뷰에서 잔의 반쪽 단면 커브를 그린다.",
+        "커브를 선택하고 Model 탭의 Revolve 도구를 클릭한다.",
+        "Divisions 값을 높여 표면을 부드럽게 만든다."
       ]
     },
     {
       "title": "도넛 모양의 토러스(Ring) 제작",
       "steps": [
-        "Curve SOP으로 중심에서 떨어진 위치에 프로파일을 그린다.",
-        "Revolve 노드를 연결하고 회전축을 적절히 지정한다.",
-        "Angle 값을 360도로 설정해 완전한 링 형태로 만든다."
+        "중심에서 떨어진 위치에 프로파일 커브를 그린다.",
+        "커브를 선택하고 Model 탭에서 Revolve 도구를 실행한다.",
+        "Revolve Type을 Closed로 설정해 완전한 링 형태로 만든다."
       ]
     },
     {
       "title": "반원형 돔 구조물 제작",
       "steps": [
-        "Curve SOP으로 아치 형태의 단면 커브를 만든다.",
-        "Revolve 노드를 연결한다.",
-        "Angle 값을 180도로 설정해 반원형 돔을 완성한다."
+        "아치 형태의 단면 커브를 그린다.",
+        "Revolve 도구를 적용한다.",
+        "Revolve Type을 Open Arc로 설정하고 각도를 조절해 반원형 돔을 완성한다."
       ]
     }
   ],
   "mistakes": [
-    "회전이 되지 않고 선으로만 보임 → Display 버튼이 켜져 있는지 확인하고 면 생성 옵션을 점검한다.",
+    "회전이 되지 않고 선으로만 보임 → Display 버튼이 켜져 있는지 확인하고 Surface Type 옵션을 점검한다.",
     "중심축이 겹쳐 형태가 찌그러짐 → Transform SOP으로 2D 프로파일 커브를 회전축에서 떨어뜨린다.",
-    "폴리곤 면이 뒤집힘 → Reverse SOP을 사용해 입력 커브의 법선 방향을 반전시킨다."
+    "폴리곤 면이 뒤집힘 → Reverse Cross Sections 옵션을 켜서 입력 커브의 법선 방향을 반전시킨다."
   ],
   "related": [
     "Transform",
@@ -97,7 +96,10 @@
     "Revolve"
   ],
   "at": "2026-11-04T14:39:31.724162+00:00",
-  "improved_at": "2026-12-08T15:05:45.895571+00:00",
-  "improve_note": "한국어 AI 말투를 다듬고 단계를 간결하게 정돈함",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Revolve%20SOP"
+  "improved_at": "2026-12-19T04:13:14.645543+00:00",
+  "improve_note": "공식 문서의 Model 탭 Revolve 도구 사용법과 Revolve Type, Surface Type 파라미터 내용을 반영해 단계와 실수를 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Revolve%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T04:13:14.645543+00:00",
+  "checked_by": "ai-doc"
 }
