@@ -50,13 +50,14 @@ def _query(sess, dimension: str, days: int, limit: int) -> list[dict]:
 
 
 def _query_site(sess, site: str, dimension: str, days: int, limit: int) -> list[dict]:
+    dims = dimension.split(",")  # "page,query" → 어느 페이지가 어떤 검색어로 노출됐는지
     end = date.today() - timedelta(days=2)  # 검색 데이터는 2~3일 늦게 확정
     body = {"startDate": str(end - timedelta(days=days)), "endDate": str(end),
-            "dimensions": [dimension], "rowLimit": limit}
+            "dimensions": dims, "rowLimit": limit}
     url = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{quote(site, safe='')}/searchAnalytics/query"
     r = sess.post(url, json=body, timeout=30)
     r.raise_for_status()
-    return [{"key": row["keys"][0], "clicks": row.get("clicks", 0), "impressions": row.get("impressions", 0),
+    return [{"key": row["keys"][0], **({"query": row["keys"][1]} if len(dims) > 1 else {}), "clicks": row.get("clicks", 0), "impressions": row.get("impressions", 0),
              "ctr": round(row.get("ctr", 0), 4), "position": round(row.get("position", 0), 1)}
             for row in r.json().get("rows", [])]
 
@@ -67,7 +68,8 @@ def collect(days: int = 28) -> dict | None:
         return None
     sess = _session()
     data = {"at": core.datetime.now(core.timezone.utc).isoformat(), "days": days,
-            "queries": _query(sess, "query", days, 100), "pages": _query(sess, "page", days, 100), **USED}
+            "queries": _query(sess, "query", days, 100), "pages": _query(sess, "page", days, 100),
+            "page_queries": _query(sess, "page,query", days, 1000), **USED}
     core._save_json(GSC_PATH, data)
     core.log.info("Search Console: 검색어 %d개, 페이지 %d개", len(data["queries"]), len(data["pages"]))
     return data
@@ -84,3 +86,9 @@ def opportunities(n: int = 10) -> list[dict]:
     rows = core._load_json(GSC_PATH, {}).get("queries", [])
     cands = [r for r in rows if r["impressions"] >= 10 and 8 <= r["position"] <= 20]
     return sorted(cands, key=lambda r: -r["impressions"])[:n]
+
+
+def queries_for(path: str, n: int = 5) -> list[str]:
+    """이 주소(예: '/learn/<id>/')로 노출된 검색어, 노출 많은 순. 제목·설명을 실제 검색어에 맞출 때 씀."""
+    rows = [r for r in core._load_json(GSC_PATH, {}).get("page_queries", []) if r["key"].endswith(path)]
+    return [r["query"] for r in sorted(rows, key=lambda r: -r["impressions"])[:n]]

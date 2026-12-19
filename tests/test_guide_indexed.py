@@ -21,3 +21,14 @@ def test_fix_indexed_only_verified_or_searched():
     assert b.fix_indexed({"id": "a", "checked_at": "2026-12-01"}, set())
     assert b.fix_indexed({"id": "a"}, {url})
     assert not b.fix_indexed({"id": "a"}, set())
+
+
+def test_queries_for_page(monkeypatch, tmp_path):
+    import core, gsc
+    monkeypatch.setattr(gsc, "GSC_PATH", tmp_path / "g.json")
+    core._save_json(gsc.GSC_PATH, {"page_queries": [
+        {"key": "https://3dflowhub.kr/learn/a/", "query": "블렌더 커브 메쉬 변환", "impressions": 20},
+        {"key": "https://3dflowhub.kr/learn/a/", "query": "curve to mesh", "impressions": 3},
+        {"key": "https://3dflowhub.kr/learn/b/", "query": "x", "impressions": 50}]})
+    assert gsc.queries_for("/learn/a/") == ["블렌더 커브 메쉬 변환", "curve to mesh"]
+    assert gsc.queries_for("/learn/c/") == []

@@ -18,6 +18,7 @@ from urllib.parse import quote
 import requests
 
 import core
+import gsc
 
 GUIDE_DIR = core.ROOT / "content" / "guides"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36",
@@ -585,7 +586,7 @@ def improve_order() -> list[dict]:
 
     def score(g):  # 2026-12-13: 원문 대조 안 된 것(공식 문서 주소 있는 것) 먼저 — 확인되면 검색 색인 대상이 됨
         v = int((views.get(g["id"]) or {}).get("views", 0)) if isinstance(views.get(g["id"]), dict) else 0
-        return (bool(g.get("checked_at")), not _doc_url(g), -v, not any(g["id"] in u for u in seen), g.get("at", ""))
+        return (not gsc.queries_for(f"/learn/{g['id']}/"), bool(g.get("checked_at")), not _doc_url(g), -v, not any(g["id"] in u for u in seen), g.get("at", ""))
     return sorted(gs, key=score)
 
 
@@ -596,6 +597,7 @@ def improve(max_n: int = 4) -> list[str]:
         return []
     done = []
     for g in improve_order()[:max_n]:
+        qs = gsc.queries_for(f"/learn/{g['id']}/")  # 실제로 이 가이드가 노출된 검색어 (2026-12-20)
         doc = _doc_text(_doc_url(g))
         doc = doc if len(doc.strip()) >= 400 else ""  # 검색 주소·JS 페이지는 빈 글(공백 1자) — 그걸 문서로 넘겨 AI가 문서 없이 '확인'을 줬음 (12/14)
         prompt = (
@@ -608,7 +610,9 @@ def improve(max_n: int = 4) -> list[str]:
               ' "examples": exactly 3 {"title","steps": 2-4 strings} concrete practical use cases,\n'
               ' "mistakes": 3-4 strings "common mistake → how to fix",\n'
               ' "when": 3 strings,\n'
-              ' "summary": 90-150 Korean chars for search results — what it does + when to use it, tool and feature names included,\n'
+              + (f' "title": Korean page title, max 40 chars, that naturally uses the words people actually searched to find this page: {qs} '
+                 '(keep the tool and feature name; no clickbait),\n' if qs else "")
+            + ' "summary": 90-150 Korean chars for search results — what it does + when to use it, tool and feature names included,\n'
               ' "checked": short Korean note of what you corrected (or "확인함 — 수정 없음"),\n'
               ' "verdict": "ok" ONLY if the documentation text above itself names this feature and its menu/command names, and every step (after your fixes) agrees with it — general knowledge does not count, '
               '"not_found" if the documentation does not mention this feature or contradicts it, "no_doc" if no documentation was given')
@@ -638,6 +642,9 @@ def improve(max_n: int = 4) -> list[str]:
         sm = fx(str(out.get("summary", ""))).strip()
         if 60 <= len(sm) <= 170:  # 검색 결과 설명 (SEO 규칙에 맞춰 다듬은 것)
             new["summary"] = sm
+        ti = fx(str(out.get("title", ""))).strip()
+        if qs and 8 <= len(ti) <= 60:  # 검색어에 맞춘 제목 (노출은 되는데 클릭이 없던 페이지)
+            new["title"] = ti
         wh = [fx(_text(x)) for x in (out.get("when") or []) if x]
         if len(wh) >= 2:
             new["when"] = wh[:4]
