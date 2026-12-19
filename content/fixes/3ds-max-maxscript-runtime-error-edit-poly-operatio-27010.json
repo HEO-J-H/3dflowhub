@@ -1,0 +1,38 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-edit-poly-operatio-27010",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Edit_Poly operation failed because selected faces are culled",
+  "title": "MAXScript: Runtime error: Edit_Poly operation failed because selected faces are ",
+  "summary": "MAXScript를 사용하여 Edit Poly 수정자나 서브오브젝트 레벨에서 폴리곤 편집 작업을 수행할 때, 선택된 면이 Viewport 컬링(Culled) 상태이거나 유효하지 않아 연산을 처리하지 못하고 발생하는 Runtime 오류입니다.",
+  "causes": [
+    "Script 실행 시점에 대상 폴리곤 면이 백페이스 컬링(Backface Culling) 등으로 인해 선택에서 제외되었거나 비활성화된 경우",
+    "서브오브젝트 면 레벨에서 실제로 선택된 폴리곤이 없는 상태로 편집 명령이 호출된 경우",
+    "오브젝트의 법선(Normal) 방향이 뒤집혀 있어 Script가 대상 면을 올바르게 인식하지 못하는 경우"
+  ],
+  "steps": [
+    "오브젝트를 선택하고 수정자 패널에서 Edit Poly 수정자 또는 Editable Poly 레벨로 진입합니다.",
+    "Viewport에서 F2 키를 눌러 선택된 면의 색상 표시(Show/Hide Face Azimuth)를 켜고 실제로 면이 선택되어 있는지 확인합니다.",
+    "Modifier Stack에서 Ignore Backfacing 옵션이 켜져 있다면 이를 해제하여 가려진 면도 선택 대상에 포함시킵니다.",
+    "MAXScript 코드 내에 선택 집합(Face Selection)이 비어 있는지 확인하는 조건문(if subObjectLevel == 4 and selection.count > 0 등)을 추가합니다.",
+    "Edit Poly 연산 전 명시적으로 면을 선택하는 코드를 선행하여 오류를 방지합니다."
+  ],
+  "check": [
+    "MAXScript를 다시 실행했을 때 Listener 창에 Runtime error가 발생하지 않고 Script가 정상 완료되는지 확인합니다.",
+    "Viewport에서 대상 폴리곤 면에 연산(Extrude, Bevel 등)이 올바르게 적용되었는지 확인합니다."
+  ],
+  "prevent": [
+    "Script로 면 편집 작업을 수행하기 전에 항상 대상 면이 올바르게 선택되었는지 검증하는 예외 처리를 코드로 작성합니다.",
+    "백페이스 컬링 옵션이 켜진 상태에서 Viewport 기반 Script를 실행하지 않도록 주의합니다."
+  ],
+  "keywords": [
+    "MAXScript Edit Poly error",
+    "Edit_Poly operation failed",
+    "selected faces are culled",
+    "MAXScript 에러",
+    "폴리곤 편집 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-19T02:52:29+00:00"
+}

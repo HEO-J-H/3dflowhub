@@ -1,0 +1,37 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-cloth-modifier-can-4e8e1",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Cloth modifier cannot simulate mesh without material ID assigned",
+  "title": "MAXScript: Runtime error: Cloth modifier cannot simulate mesh without material I",
+  "summary": "3ds Max에서 MAXScript로 Cloth Modifier를 제어하거나 시뮬레이션을 실행할 때, 선택한 오브젝트에 재질 ID(Material ID)가 전혀 할당되어 있지 않아 발생하는 Runtime 오류입니다.",
+  "causes": [
+    "오브젝트가 Material ID가 지정되지 않은 순수 기본 지오메트리 상태이거나 빈 매티리얼이 적용된 경우",
+    "MAXScript를 통해 동적으로 생성하거나 불러온 오브젝트에 재질 ID 매핑 데이터가 누락된 경우",
+    "Multi/Sub-Object 재질을 사용하면서 각 면에 올바른 ID 번호가 할당되지 않은 경우"
+  ],
+  "steps": [
+    "Command Panel -> Modify 탭에서 문제가 되는 오브젝트를 선택하고 Edit Poly Modifier를 추가하거나 서브오브젝트 Polygon(4) 레벨로 진입합니다.",
+    "키보드 Ctrl + A를 눌러 오브젝트의 모든 면(Polygon)을 선택합니다.",
+    "Modify 패널 아래쪽의 Polygon: Material IDs 카트롤에서 Set ID 값을 1로 설정하고 Enter를 누릅니다.",
+    "MAXScript 코드로 해결하려면 시뮬레이션 적용 전에 오브젝트에 기본 재질을 할당하거나 MAXScript 명령어를 사용합니다: subobjectLevel = 4; $.setfaceselection #{1..$.numfaces}; $.matID = 1;"
+  ],
+  "check": [
+    "Modifier List에서 Cloth Modifier를 다시 적용했을 때 오류 메시지 없이 Modifier가 정상적으로 추가되는지 확인합니다.",
+    "Object Properties나 Material Editor에서 해당 메쉬의 면에 유효한 Material ID가 들어가 있는지 확인합니다."
+  ],
+  "prevent": [
+    "MAXScript로 Script를 작성하여 커스텀 오브젝트나 시뮬레이션용 지오메트리를 생성할 때 기본 Material ID를 필수로 지정하도록 코드를 작성합니다.",
+    "외부에서 OBJ나 FBX 등의 파일을 임포트할 때 재질 및 ID 데이터가 유실되지 않았는지 확인합니다."
+  ],
+  "keywords": [
+    "Cloth modifier cannot simulate mesh without material ID assigned",
+    "3ds Max Cloth 오류",
+    "MAXScript Cloth 에러",
+    "재질 ID 오류",
+    "Cloth Modifier 실행 안됨"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-19T02:52:32+00:00"
+}

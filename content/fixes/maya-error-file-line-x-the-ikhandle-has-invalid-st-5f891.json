@@ -1,0 +1,38 @@
+{
+  "id": "maya-error-file-line-x-the-ikhandle-has-invalid-st-5f891",
+  "kind": "fix",
+  "tool": "Maya",
+  "error": "# Error: file: line X: The ikHandle has invalid start joint or end effector hierarchy",
+  "title": "# Error: file: line X: The ikHandle has invalid start joint or end effector 오류 해",
+  "summary": "Maya에서 IK Handle을 생성하거나 편집할 때 시작 조인트와 엔드 이펙터의 계층 구조가 올바르지 않으면 발생하는 오류입니다. 조인트 체인이 끊어져 있거나 잘못된 순서로 선택했을 때 나타납니다.",
+  "causes": [
+    "IK Handle을 생성할 때 시작 조인트와 끝 조인트(End Effector)가 서로 상하 관계(Hierarchy)로 연결되어 있지 않음",
+    "조인트 체인 중간에 다른 오브젝트가 끼어 있거나 계층 구조가 끊어져 있음",
+    "잘못된 노드(조인트가 아닌 지오메트리 등)를 선택하여 IK Handle을 생성하려고 함"
+  ],
+  "steps": [
+    "Outliner를 열어 조인트 계층 구조가 끊김 없이 올바르게 연결되어 있는지 확인합니다.",
+    "문제가 되는 기존 IK Handle을 선택하고 Delete 키를 눌러 삭제합니다.",
+    "Animation 메뉴 세트로 전환한 뒤 Skeleton → Create IK Handle 옵션 박스를 엽니다.",
+    "IK Solver가 ikSCsolver 또는 ikRPsolver로 올바르게 설정되어 있는지 확인합니다.",
+    "뷰포트나 Outliner에서 올바른 Start Joint를 클릭한 후 End Effector가 포함된 끝 조인트를 클릭하여 재생성합니다."
+  ],
+  "check": [
+    "IK Handle이 에러 없이 생성되고 Outliner에 정상적인 계층 구조로 표시되는지 확인합니다.",
+    "컨트롤러나 IK Handle을 움직였을 때 조인트 체인이 끊김 없이 정상적으로 회전하는지 Viewport에서 확인합니다."
+  ],
+  "prevent": [
+    "IK Handle을 생성할 때는 반드시 부모-자식 관계로 이어진 연속된 조인트 체인만 선택합니다.",
+    "조인트 구조를 수정하기 전에 불필요한 IK Handle을 먼저 삭제하여 계층 구조의 무결성을 유지합니다."
+  ],
+  "keywords": [
+    "Maya IK Handle 오류",
+    "invalid start joint",
+    "end effector hierarchy",
+    "Maya IK 생성 에러",
+    "조인트 계층 구조 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-19T02:52:37+00:00"
+}
