@@ -1,60 +1,102 @@
 {
-  "title_ko": "ReSurf-Endo — 조명 분리 가능한 내시경 2D Gaussian Splatting",
+  "title_ko": "ReSurf-Endo: 내시경 재조명을 위한 2D Gaussian Splatting",
   "title": "ReSurf-Endo: Relightable 2D Gaussian Splatting with Progressive Normal Refinement and Cross-Surfel Coupling for Endoscopy",
   "url": "https://arxiv.org/abs/2612.25685v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
-    "2DGS",
-    "Gaussian Splatting",
+    "2D Gaussian Splatting",
+    "Endoscopy",
+    "Relighting",
     "BRDF",
-    "내시경 재구성",
-    "AAAI 2027"
+    "Neural Rendering"
   ],
-  "summary": "근거리 조명 환경에서 젖은 조직의 반사광을 제어하고 재조명이 가능한 내시경 2D Gaussian Splatting 프레임워크인 ReSurf-Endo가 AAAI 2027에 채택되었습니다.",
-  "insight": "AAAI 2027에 채택된 본 논문은 근거리 카메라 조명으로 인해 수술 부위 조직에 발생하는 급격한 반사광과 BRDF Shading의 불안정성을 해결합니다. FPNRF를 통한 점진적 법선 보정과 SurfelLink 모듈을 활용해 고정밀 내시경 3D 재구성 및 조명 분리 렌더링이 필요한 의료 시뮬레이션 분야의 품질을 끌어올립니다. 기존 2D Gaussian Splatting 구조를 바탕으로 복잡한 반사 특성을 가진 내시경 영상에서 정밀한 지오메트리와 조명 분리를 동시에 달성합니다.",
+  "summary": "ReSurf-Endo는 내시경 영상에서 젖은 조직의 반사광과 기하학적 형상을 분리해 재조명(Relighting)과 시점 변경을 가능하게 하는 2D Gaussian Splatting 프레임워크입니다.",
+  "insight": "이 연구는 의료 3D 시각화나 수술 후 검토 시뮬레이션에서 조명 변화에 따른 조직의 외형 변화를 예측하는 데 기여합니다. (가능성) 향후 의료 분야뿐만 아니라 광택이 심한 미세 표면을 다루는 다른 3D 스캔 및 반사 재현 파이프라인에도 응용될 수 있습니다.",
   "try_it": [
-    "C3VD 및 RotateColon 데이터셋을 내려받아 내시경 영상 기반 2D Gaussian Splatting 실험 환경을 구축합니다.",
-    "FPNRF 알고리즘을 구현하여 저주파와 고주파 잔차 분기에 따른 법선 보정 과정을 테스트합니다.",
-    "SurfelLink 모듈을 적용해 타겟 뷰 스크린 맵 래스터화와 확산 Shading 조건화 성능을 측정합니다."
+    "1. 공식 GitHub 저장소(https://github.com/Jwei-Z/ReSurf-Endo)에 접속합니다.",
+    "2. 제공된 소스코드와 가이드라인을 참고하여 C3VD 또는 RotateColon 데이터셋 환경을 설정합니다.",
+    "3. 논문에서 제시된 파이프라인에 따라 2DGS 서펠 초기화 및 FPNRF·SurfelLink 모듈을 학습·실행해 봅니다."
   ],
   "sections": [
     {
-      "heading": "내시경 재구성의 조명 문제 해결",
-      "body": "근거리 카메라 장착 조명은 젖은 조직 표면에 빠르게 변화하는 반사광을 만들어냅니다. 이로 인해 국소 외관이 표면 방향과 타겟 뷰 시인성에 묶이면서 안정적인 BRDF Shading 구현이 어렵습니다. ReSurf-Endo는 2DGS 기반의 명시적이고 시점 일관성을 갖춘 기하학적 법선과 표면 정렬 래스터화를 제공합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "내시경 카메라의 근접 조명과 젖은 생체 조직은 강하고 시점에 민감한 하이라이트를 만들어, 기존 방식으로는 표면 배향(BRDF Shading)과 외형을 안정적으로 분리하기 어렵습니다. 이 논문은 기하학적 정합성과 재조명이 가능한 내시경 3D 복원 방식을 제안합니다."
     },
     {
-      "heading": "FPNRF를 이용한 점진적 법선 보정",
-      "body": "주파수 기반 진화형 법선 잔차 필드(FPNRF)는 저주파 및 고주파 잔차 분기를 통해 제한된 시점 조건부 Shading 법선 보정값을 예측합니다. 거친 Shading 구조를 먼저 모델링하고 서펠 지오메트리가 안정화됨에 따라 고주파 디테일을 점진적으로 도입합니다."
+      "heading": "핵심 아이디어",
+      "body": "2D Gaussian Splatting(2DGS)의 명시적 표면 법선(surfel normal)을 BRDF 평가의 기하학적 기초로 삼고, FPNRF(Frequency-Progressive Normal Residual Field)를 통해 세밀한 법선 보정값을 점진적으로 학습하며, SurfelLink를 통해 가시 표면 간의 맥락 정보를 래스터화로 결합합니다."
     },
     {
-      "heading": "SurfelLink를 통한 Cross 서펠 결합",
-      "body": "SurfelLink는 퍼서펠 피처를 타겟 뷰 스크린 맵으로 래스터화하고 각 서펠에서 가시 표면 증거를 리샘플링하여 확산 Shading을 조건화하는 Cross 서펠 결합 모듈입니다. 이를 통해 C3VD 및 RotateColon 데이터셋 실험에서 고정밀 재구성 및 조명 분리 신규 시점 재조명 품질을 높입니다."
+      "heading": "방법 (단계)",
+      "body": "1) 초기 포인트 클라우드와 카메라 포즈로 2D Gaussian 서펠(surfel)을 초기화합니다. 2) FPNRF를 통해 저주파 및 고주파 잔차 분기로 법선을 보정하여 Shading 법선을 도출합니다. 3) SurfelLink를 통해 학습된 서펠 특징을 타겟 뷰 스크린 공간 맵에 래스터화하고 재샘플링합니다. 4) 이를 근접 조명 BRDF Shading에 적용하여 최종 컬러 및 깊이 맵을 렌더링하고 감독합니다."
     },
     {
-      "heading": "연구 적용 및 검증 환경",
-      "body": "해당 프레임워크는 C3VD 및 RotateColon 데이터셋을 활용해 성능을 검증했습니다. 고정된 조명 조건에서의 재구성과 조명이 분리된 신규 시점 재조명에서 모두 우수한 품질을 보여줍니다. 내시경 시뮬레이션 및 수술 후 검토 환경에 적용 가능합니다."
+      "heading": "결과",
+      "body": "C3VD 및 RotateColon 데이터셋에서 실험한 결과, 고정 조명 신규 시점 복원 품질에서 최고 수준(SOTA)을 달성했으며, 조명이 분리된 상태에서 일관된 신규 시점 재조명을 보여주었습니다."
+    },
+    {
+      "heading": "Limitations 및 아직 못 하는 것",
+      "body": "본 논문은 주로 고정 조명 시퀀스의 BRDF 인식 외형 모델링에 초점을 맞추고 있으며, 복잡한 동적 장기 변형이나 실시간 소스 조명 가변 환경에서의 한계점 등은 추가 연구가 필요합니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "연구에 사용된 코드는 공식 GitHub 저장소(https://github.com/Jwei-Z/ReSurf-Endo)를 통해 공개되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "ReSurf-Endo는 어떤 문제를 해결하기 위한 기술인가요?",
-      "a": "내시경 검사 시 카메라 근거리 조명으로 인해 젖은 생체 조직에 발생하는 급격한 반사광과 불안정한 BRDF Shading 문제를 해결하여 조명 분리가 가능한 3D 재구성을 지원합니다."
+      "q": "ReSurf-Endo가 기존 3DGS 방식과 구별되는 가장 큰 기하학적 특징은 무엇인가요?",
+      "a": "기존 3DGS는 부피 기반(volumetric) 스플랫을 사용하여 법선 정의에 모호성이 있을 수 있으나, ReSurf-Endo는 2DGS의 명시적이고 방향성이 있는 평면 서펠(surfel)을 사용하여 뷰 일관성이 있는 기하학적 법선을 직접 제공합니다."
     },
     {
-      "q": "핵심 구성 요소인 FPNRF와 SurfelLink는 어떤 역할인가요?",
-      "a": "FPNRF는 저주파와 고주파 잔차 분기로 서펠 지오메트리에 맞춰 법선 보정값을 점진적으로 예측하며, SurfelLink는 Cross 서펠 결합을 통해 확산 Shading을 안정화합니다."
+      "q": "FPNRF는 어떤 역할을 수행하나요?",
+      "a": "FPNRF는 저주파 및 고주파 잔차 분기를 사용하여 서펠 지오메트리가 안정화됨에 따라 고주파 Shading 세부 사항을 점진적으로 반영하며, 2DGS 서펠 방향에 대한 제한적이고 시점 조건부인 Shading 법선 보정을 예측합니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2612.25685v1/FIG1_V1.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.25685v1/FIG1_V1.png",
+        "caption": "Figure 1: Conceptual comparison of endoscopic relighting paradigms.\n(A) Standard rendering with coupled near-field illumination and tissue appearance.\n(B) 3DGS with proxy-normal volumetric splats.\n(C) 2DGS with macro-normal oriented surfels.\n(D) ReSurf-Endo improves 2DGS with normal refinement (FPNR",
+        "caption_ko": "그림 1: 내시경 재조명 패러다임의 개념적 비교."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.25685v1/Figures/FIG2_V2.png",
+        "caption": "Figure 2: Overview of ReSurf-Endo. An initial point cloud and camera poses are\nused to initialize oriented 2D Gaussian surfels with geometry, material parameters, and learnable features.\nFPNRF converts the geometric surfel normal into a bounded appearance normal, while SurfelLink\ncouples features am",
+        "caption_ko": "그림 2: ReSurf-Endo 전체 파이프라인 개요."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.25685v1/FIG3_V2.png",
+        "caption": "Figure 3: SurfelLink mechanism. The module performs rasterization-based cross-surfel\ncoupling by rasterizing learned per-surfel features to a screen-space map and sampling the\ncomposited map at projected surfel centers via the native splatting pipeline.",
+        "caption_ko": "그림 3: SurfelLink 모듈의 작동 메커니즘."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.25685v1/vis1_v3.png",
+        "caption": "Figure 4: Qualitative novel-view reconstruction on C3VD.",
+        "caption_ko": "그림 4: C3VD 데이터셋에서의 정성적 신규 시점 복원 결과."
+      }
+    ]
   },
   "collected_at": "2026-12-19T16:04:22.900586+00:00",
   "notion_id": "",
   "id": "2026-12-19-d2db3f4d80701576",
   "img_tried": true,
   "enriched": "2026-12-19",
-  "img_ok": "2026-12-19T16:14:21+00:00"
+  "img_ok": "2026-12-19T16:14:21+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/Jwei-Z/ReSurf-Endo",
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-19T17:44:35+00:00"
 }
