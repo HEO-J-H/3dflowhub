@@ -1,0 +1,18 @@
+<!-- TITLE: Gaussian Splatting 카메라 포즈를 잡는 AutoCOLMAP | TAGS: AutoCOLMAP,Gaussian Splatting,COLMAP,SfM,카메라 포즈,연구·논문 | CATEGORY: AI 3D/가우시안 스플래팅 | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — AutoCOLMAP은 LLM 에이전트를 활용해 3D Gaussian Splatting 학습을 위한 카메라 포즈 추정 파라미터를 자동 최적화하는 에이전틱 하네스입니다.</p>
+<p style="color:#888;">분류: AI 3D › 가우시안 스플래팅 › 연구·논문</p>
+<h2>AutoCOLMAP의 등장 배경과 필요성</h2>
+<p>3D Gaussian Splatting은 카메라 포즈를 추정하기 위해 주로 COLMAP을 사용합니다. 하지만 COLMAP의 특징 추출, 매칭, 점진적 매핑 단계에는 약 100개에 달하는 파라미터가 존재합니다. 기존 파이프라인들은 이러한 파라미터를 직접 조율하기보다 기본 설정을 그대로 사용하는 경우가 많았습니다.</p>
+<h2>에이전트 기반 파라미터 자동 진단과 탐색</h2>
+<p>AutoCOLMAP은 먼저 캡처의 이미지 통계를 측정하고 메타데이터를 검사하여 현재 상태를 진단합니다. 진단 결과는 초기 설정값과 탐색 공간을 정의하는 데 사용됩니다. 이후 LLM 에이전트가 이 탐색 공간을 돌며 후보 설정별로 짧은 3DGS 학습을 수행하고 보류 뷰에서 평가 점수를 매깁니다.</p>
+<h2>모바일 캡처 데이터셋 성능 검증 결과</h2>
+<p>ARKitScenes, ScanNet++, MuSHRoom 등의 핸드헬드 모바일 캡처 환경에서 테스트한 결과, AutoCOLMAP은 91% 이상의 프레임을 성공적으로 등록합니다. 또한 다섯 가지의 3DGS 기반 백본 전반에서 모든 기존 COLMAP 베이스라인 대비 가장 우수한 렌더링 품질을 기록했습니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">COLMAP은 특징 추출과 매칭 단계에서 약 100개의 파라미터를 갖지만 대부분 기본값에 의존해 왔습니다. AutoCOLMAP은 캡처 데이터의 이미지 통계와 메타데이터를 진단한 뒤 LLM 에이전트가 탐색 공간을 조절하여 91% 이상의 프레임 등록률을 달성합니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. AutoCOLMAP은 어떤 문제를 해결하나요?</b><br/>A. COLMAP의 약 100가지 파라미터를 수동으로 조정하기 어려운 문제를 해결하며, LLM 에이전트가 데이터셋에 맞춰 파라미터를 자동으로 최적화합니다.</p>
+<p><b>Q. 어떤 데이터셋과 백본에서 테스트되었나요?</b><br/>A. ARKitScenes, ScanNet++, MuSHRoom 등의 모바일 캡처 데이터셋과 5개의 3DGS 백본에서 검증되었습니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-19-d2db3f4d80701576.html">ReSurf-Endo — 조명 분리 가능한 내시경 2D Gaussian Splatting</a></li><li><a href="https://3dflowhub.kr/p/2026-12-19-0d9bebf684b12eed.html">PuzzleGS: 3DGS 기반 편집 가능한 텍스처 아틀라스 학습</a></li><li><a href="https://3dflowhub.kr/p/2026-12-19-46ce0fa649130891.html">Coordinate-Reshaped Triplane: 동적 3DGS 압축 효율 개선</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2612.25372v1" target="_blank" rel="noopener nofollow">AutoCOLMAP: An Agentic Harness for Tuning SfM in 3D Gaussian Splatting</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>

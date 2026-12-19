@@ -1,0 +1,55 @@
+{
+  "title_ko": "Gaussian Splatting 카메라 포즈를 잡는 AutoCOLMAP",
+  "title": "AutoCOLMAP: An Agentic Harness for Tuning SfM in 3D Gaussian Splatting",
+  "url": "https://arxiv.org/abs/2612.25372v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "AutoCOLMAP",
+    "Gaussian Splatting",
+    "COLMAP",
+    "SfM",
+    "카메라 포즈"
+  ],
+  "summary": "AutoCOLMAP은 LLM 에이전트를 활용해 3D Gaussian Splatting 학습을 위한 카메라 포즈 추정 파라미터를 자동 최적화하는 에이전틱 하네스입니다.",
+  "insight": "COLMAP은 특징 추출과 매칭 단계에서 약 100개의 파라미터를 갖지만 대부분 기본값에 의존해 왔습니다. AutoCOLMAP은 캡처 데이터의 이미지 통계와 메타데이터를 진단한 뒤 LLM 에이전트가 탐색 공간을 조절하여 91% 이상의 프레임 등록률을 달성합니다. 모바일 환경의 복잡한 캡처 데이터를 다룰 때 수동으로 파라미터를 튜닝하던 번거로움을 덜어줍니다.",
+  "try_it": [
+    "핸드헬드 모바일 디바이스로 촬영한 데이터셋의 이미지 통계와 메타데이터를 점검합니다.",
+    "AutoCOLMAP 에이전틱 하네스를 연동하여 COLMAP 파라미터 탐색 공간을 설정합니다.",
+    "후보 설정별로 짧은 3DGS 학습을 실행하고 보류 뷰 점수를 기반으로 최적의 포즈 추정 값을 도출합니다."
+  ],
+  "sections": [
+    {
+      "heading": "AutoCOLMAP의 등장 배경과 필요성",
+      "body": "3D Gaussian Splatting은 카메라 포즈를 추정하기 위해 주로 COLMAP을 사용합니다. 하지만 COLMAP의 특징 추출, 매칭, 점진적 매핑 단계에는 약 100개에 달하는 파라미터가 존재합니다. 기존 파이프라인들은 이러한 파라미터를 직접 조율하기보다 기본 설정을 그대로 사용하는 경우가 많았습니다."
+    },
+    {
+      "heading": "에이전트 기반 파라미터 자동 진단과 탐색",
+      "body": "AutoCOLMAP은 먼저 캡처의 이미지 통계를 측정하고 메타데이터를 검사하여 현재 상태를 진단합니다. 진단 결과는 초기 설정값과 탐색 공간을 정의하는 데 사용됩니다. 이후 LLM 에이전트가 이 탐색 공간을 돌며 후보 설정별로 짧은 3DGS 학습을 수행하고 보류 뷰에서 평가 점수를 매깁니다."
+    },
+    {
+      "heading": "모바일 캡처 데이터셋 성능 검증 결과",
+      "body": "ARKitScenes, ScanNet++, MuSHRoom 등의 핸드헬드 모바일 캡처 환경에서 테스트한 결과, AutoCOLMAP은 91% 이상의 프레임을 성공적으로 등록합니다. 또한 다섯 가지의 3DGS 기반 백본 전반에서 모든 기존 COLMAP 베이스라인 대비 가장 우수한 렌더링 품질을 기록했습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "AutoCOLMAP은 어떤 문제를 해결하나요?",
+      "a": "COLMAP의 약 100가지 파라미터를 수동으로 조정하기 어려운 문제를 해결하며, LLM 에이전트가 데이터셋에 맞춰 파라미터를 자동으로 최적화합니다."
+    },
+    {
+      "q": "어떤 데이터셋과 백본에서 테스트되었나요?",
+      "a": "ARKitScenes, ScanNet++, MuSHRoom 등의 모바일 캡처 데이터셋과 5개의 3DGS 백본에서 검증되었습니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.25372v1/assets/teaser/qual_E_dataset_poses.jpg",
+    "video": ""
+  },
+  "collected_at": "2026-12-19T16:14:21.169274+00:00",
+  "notion_id": "",
+  "id": "2026-12-19-a46b0c1a6d085fbf",
+  "img_tried": true,
+  "enriched": "2026-12-19"
+}
