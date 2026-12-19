@@ -4,30 +4,29 @@
   "tool": "Maya",
   "error": "# Error: file: line X: Found no valid file for texture node file1",
   "title": "# Error: file: line X: Found no valid file for texture node file1",
-  "summary": "Maya가 파일 텍스처 노드에 지정된 이미지 파일을 찾지 못했을 때 나타나는 오류입니다.",
+  "summary": "Maya에서 텍스처 노드가 지정된 이미지 파일을 찾지 못해 발생하는 오류입니다. 파일 경로가 끊어졌거나 이동되었을 때 나타나며, Hypershade 창에서 올바른 경로를 다시 지정하여 해결합니다.",
   "causes": [
-    "텍스처 파일이 이동·삭제되어 경로가 잘못됨",
-    "파일 형식이 Maya가 지원하지 않는 경우",
-    "프로젝트 경로나 환경 변수가 올바르게 설정되지 않음",
-    "파일명에 공백·특수문자가 포함돼 인식되지 않음"
+    "텍스처 파일 이동 — 파일이 다른 폴더로 이동되거나 삭제되어 기존 경로가 유효하지 않은 경우, 뷰포트나 렌더 시 에러가 발생합니다.",
+    "프로젝트 설정 누락 — Maya 프로젝트 외부의 파일을 불러온 상태에서 다른 PC나 폴더로 씬을 옮긴 경우 경로가 어긋납니다.",
+    "파일명의 특수문자 — 파일 경로명이나 이름에 공백·한글·특수문자가 포함되어 Maya가 파일을 읽지 못하는 경우입니다."
   ],
   "steps": [
-    "Windows → Rendering Editors → Hypershade 로 Hypershade 창을 엽니다",
-    "Attribute Editor에서 오류가 발생한 파일 텍스처 노드(file1)를 선택합니다",
-    "‘Image Name’(또는 ‘File Texture Name’) 필드 옆의 Browse 버튼을 눌러 실제 존재하는 이미지 파일을 선택합니다",
-    "파일이 프로젝트 폴더 안에 있으면 Windows → Projects → Set Project 로 프로젝트 경로를 재설정합니다",
-    "파일 형식이 .jpg, .png, .tif, .exr 등 Maya가 지원하는 포맷인지 확인합니다",
-    "파일명에 공백·특수문자가 있으면 영문·숫자·_ 로만 구성된 이름으로 변경하고 다시 지정합니다",
-    "씬을 저장하고 Maya를 재시작하거나 파일을 다시 열어 오류가 사라졌는지 확인합니다"
+    "Windows → General Editors → Hypershade (또는 상단 메뉴바의 Hypershade 아이콘)를 클릭해 Hypershade 창을 엽니다.",
+    "Hypershade 창 상단의 Graph Network 버튼(그물망 아이콘)을 눌러 선택한 Shader의 노드 네트워크를 띄웁니다.",
+    "Graph 영역에서 문제가 발생한 File 텍스처 노드(예: file1)를 클릭해 선택합니다.",
+    "우측의 Attribute Editor에서 File Attributes 항목 아래에 있는 Image Name 필드 확인합니다.",
+    "Image Name 필드 우측의 폴더(Browse) 아이콘을 클릭하여 실제 위치한 이미지 파일을 다시 선택합니다.",
+    "파일 경로가 올바르게 지정되면 뷰포트나 Viewport 2.0에서 텍스처가 다시 표시되는지 확인합니다.",
+    "File → Save Scene 으로 씬을 저장하여 변경된 경로를 반영합니다."
   ],
   "check": [
-    "Viewport·Render View(Arnold 등)에서 텍스처가 정상적으로 표시되는지 확인합니다",
-    "Script Editor에 동일 오류 메시지가 더 이상 출력되지 않는지 확인합니다"
+    "Viewport에서 텍스처가 깨지거나 검게 나오지 않고 정상적으로 입혀졌는지 확인합니다.",
+    "Render View(Arnold 등)로 렌더링을 진행할 때 동일한 텍스처 노드 오류 메시지가 Script Editor에 출력되지 않는지 확인합니다."
   ],
   "prevent": [
-    "텍스처 파일을 프로젝트 폴더 내부에 보관하고 상대 경로를 사용합니다",
-    "파일명은 영문·숫자·_ 만 사용하고 공백·특수문자를 피합니다",
-    "씬을 다른 PC에 옮길 때 Windows → File → Archive Scene 으로 전체 파일을 패키징합니다"
+    "모든 텍스처 소스는 반드시 현재 작업 중인 Maya 프로젝트의 sourceimages 폴더 내부에 보관합니다.",
+    "파일 이름을 지을 때는 공백과 특수문자를 피하고 영문, 숫자, 언더바(_)만 사용합니다.",
+    "다른 작업 환경으로 씬을 전달할 때는 File → Archive Scene 기능을 사용하여 필요한 모든 에셋을 압축해 전달합니다."
   ],
   "keywords": [
     "Maya 텍스처 파일 오류",
@@ -51,5 +50,21 @@
       "author": "Animate with Irfan"
     }
   ],
-  "visuals_at": "2026-11-11T05:55:26+00:00"
+  "visuals_at": "2026-11-11T05:55:26+00:00",
+  "improved_at": "2026-12-19T22:05:31+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "텍스처 포맷 미지원 — Maya가 기본 지원하지 않는 압축 포맷이나 코덱을 사용할 때 발생하며, .png, .jpg, .exr, .tif 등의 표준 포맷으로 변환합니다.",
+    "네트워크 드라이브 경로 끊김 — 외장하드나 공유 서버의 드라이브 문자(예: D:\\, Z:\\)가 변경된 경우이며, Set Project를 다시 실행하거나 절대 경로를 상대 경로로 교체합니다."
+  ],
+  "faq": [
+    {
+      "q": "텍스처를 분명 폴더에 넣어뒀는데 왜 계속 이 오류가 뜨나요?",
+      "a": "씬 파일이 다른 경로의 파일을 참조하고 있을 수 있습니다. Hypershade에서 File 노드를 선택한 뒤 Image Name 경로가 현재 프로젝트의 sourceimages 폴더를 가리키고 있는지 확인하세요."
+    },
+    {
+      "q": "프로젝트 내 수십 개의 텍스처 경로가 깨졌을 때 하나씩 고쳐야 하나요?",
+      "a": "Windows → General Editors → File Path Editor를 열어 누락된 텍스처 경로(Missing Files)를 일괄 검색한 후, Repath나 Search and Replace 기능을 사용해 한꺼번에 수정할 수 있습니다."
+    }
+  ]
 }
