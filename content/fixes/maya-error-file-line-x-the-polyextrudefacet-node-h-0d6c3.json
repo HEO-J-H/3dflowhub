@@ -4,25 +4,26 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The polyExtrudeFacet node has locked attributes preventing evaluation",
   "title": "# Error: file: line X: The polyExtrudeFacet node has locked attributes 오류 해결",
-  "summary": "Maya에서 폴리곤 면 돌출 작업 중 Poly Extrude 노드의 속성이 잠겨 있어 연산이 차단될 때 발생하는 오류입니다. 주로 채널 박스나 속성 편집기에서 노드 파라미터가 락(Lock) 상태로 설정되었을 때 나타납니다.",
+  "summary": "Maya에서 폴리곤 면 돌출 중 Poly Extrude 노드의 속성이 잠겨 연산이 막힐 때 발생하는 오류입니다. 채널 박스나 속성 편집기에서 잠긴 파라미터를 해제하거나 히스토리를 정리해 해결합니다.",
   "causes": [
-    "Poly Extrude 노드의 특정 속성(Thickness, Offset 등)이 우클릭으로 잠겨 있음",
-    "이전 스크립트나 외부 플러그인 작업 중 노드 속성이 강제로 잠금 처리됨",
-    "손상된 히스토리로 인해 노드 상태가 비정상적으로 고정됨"
+    "Poly Extrude 노드의 속성이 잠김 — Channel Box에서 파라미터 이름 글자색이 회색이거나 우클릭 메뉴에서 Locked 상태로 표시되는지 확인",
+    "외부 스크립트나 플러그인 충돌 — 자동화 툴 실행 도중 노드 어트리뷰트가 강제로 잠금 처리되었는지 확인",
+    "손상된 컨스트럭션 히스토리 — 불필요한 노드 엉킴으로 인해 속성 상태가 비정상적으로 고정되었는지 확인"
   ],
   "steps": [
-    "Attribute Editor 또는 Channel Box에서 문제가 되는 polyExtrudeFacet 노드를 선택합니다.",
-    "잠겨 있는 속성 이름 위에서 우클릭을 누릅니다.",
-    "메뉴에서 Unlock Selected를 선택해 속성 잠금을 해제합니다.",
-    "문제가 지속되면 대상 오브젝트를 선택하고 Edit → Delete by Type → History를 실행해 히스토리를 지웁니다."
+    "오브젝트를 선택한 상태로 Attribute Editor 탭을 열거나 Channel Box를 확인합니다.",
+    "문제가 되는 polyExtrudeFacet 노드 탭 또는 관련 채널 항목을 찾습니다.",
+    "잠겨 있는 속성 이름 위에서 Mouse 우클릭을 누릅니다.",
+    "팝업 메뉴에서 Unlock Selected를 선택해 속성 잠금을 해제합니다.",
+    "에러가 계속되면 Main Menu에서 Edit → Delete by Type → History를 실행해 히스토리를 삭제합니다."
   ],
   "check": [
     "속성 이름의 회색 음영이 사라지고 값이 정상적으로 수정되는지 확인합니다.",
-    "Viewport에서 돌출 작업을 다시 수행할 때 에러 메시지가 더 이상 출력되지 않는지 확인합니다."
+    "Viewport에서 면을 다시 돌출할 때 에러 메시지가 출력되지 않는지 확인합니다."
   ],
   "prevent": [
-    "스크립트나 툴 사용 시 불필요한 속성 잠금 설정을 피합니다.",
-    "작업 완료 후 주기적으로 히스토리를 정리합니다."
+    "커스텀 Script 작성 시 노드 어트리뷰트 잠금 상태를 불필요하게 변경하지 않습니다.",
+    "모델링 작업 중간에 불필요한 컨스트럭션 히스토리를 주기적으로 정리합니다."
   ],
   "keywords": [
     "Maya Poly Extrude locked attributes 오류",
@@ -45,5 +46,21 @@
       "author": "Tina O'Hailey"
     }
   ],
-  "visuals_at": "2026-12-19T03:02:59+00:00"
+  "visuals_at": "2026-12-19T03:02:59+00:00",
+  "improved_at": "2026-12-19T03:42:48+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "면을 돌출했는데 두께가 조절되지 않고 수치가 0으로 고정될 때 → Channel Box의 Extrude 노드 입력값이 잠겨 있는지 확인하고 수동으로 값을 입력합니다.",
+    "히스토리를 지워도 돌출 노드 오류가 사라지지 않을 때 → 오브젝트를 복제(Duplicate)한 뒤 원본을 삭제하고 작업을 이어갑니다."
+  ],
+  "faq": [
+    {
+      "q": "Channel Box에서 속성 글씨가 회색이면 무조건 잠긴 것인가요?",
+      "a": "네, Maya에서 채널 박스나 속성 편집기의 항목이 회색조로 잠겨 보인다면 Lock Attribute가 설정된 상태이므로 우클릭 후 Unlock Selected를 실행해야 합니다."
+    },
+    {
+      "q": "Delete by Type History를 실행하면 모델링 데이터가 유실되나요?",
+      "a": "히스토리를 지우면 과거 생성 노드들과 연결이 끊어져 수정 자유도는 낮아지지만, 현재 형태의 폴리곤 메시 데이터 자체는 그대로 유지됩니다."
+    }
+  ]
 }
