@@ -1,0 +1,36 @@
+{
+  "id": "zbrush-zplugin-subtool-master-failed-because-merge-9cd6a",
+  "kind": "fix",
+  "tool": "ZBrush",
+  "error": "Zplugin: SubTool master failed because merged subtools exceed maximum polygon limit",
+  "title": "Zplugin: SubTool master failed because merged subtools exceed limit 오류 해결",
+  "summary": "ZBrush의 SubTool Master 기능을 이용해 여러 서브툴을 하나로 합칠 때, 결합 후의 총 폴리곤 개수가 ZBrush가 처리할 수 있는 최대 한도를 초과하여 발생하는 오류입니다.",
+  "causes": [
+    "선택한 서브툴들의 디비전 레벨이 지나치게 높게 설정되어 있는 경우",
+    "불필요하게 고밀도로 스컬프팅된 서브툴이 다수 포함된 경우",
+    "합치려는 전체 서브툴의 폴리곤 총합이 시스템 한계를 넘어선 경우"
+  ],
+  "steps": [
+    "SubTool Palette에서 폴리곤 개수가 높은 서브툴을 각각 선택합니다.",
+    "Geometry 탭의 Divide 아래에서 Lower Res 버튼을 눌러 디비전 레벨을 낮춥니다.",
+    "필요한 경우 고밀도 디테일을 유지하기 위해 SubTool Master의 Merge 설정에서 폴리곤을 줄이거나 분산하여 결합합니다.",
+    "폴리곤 총합이 낮아진 상태에서 SubTool Master 기능을 다시 실행합니다."
+  ],
+  "check": [
+    "오류 메시지 없이 서브툴이 하나의 메쉬로 정상적으로 병합되는지 확인합니다.",
+    "병합된 메쉬의 Total Polys 수치가 허용 범위 내에 있는지 확인합니다."
+  ],
+  "prevent": [
+    "서브툴을 병합하기 전에 각 오브젝트의 불필요한 디비전 레벨을 미리 정리합니다.",
+    "매우 무거운 서브툴은 미리 Decimation Master 등을 통해 폴리곤 수를 최적화합니다."
+  ],
+  "keywords": [
+    "ZBrush SubTool master failed",
+    "맥시멈 폴리곤 한도 초과",
+    "서브툴 합치기 오류",
+    "Zplugin 오류 해결"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-19T08:53:54+00:00"
+}
