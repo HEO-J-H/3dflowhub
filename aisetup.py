@@ -52,11 +52,23 @@ def candidates() -> list[dict]:
                 if x["full_name"] in have or x.get("archived") or x.get("fork"):
                     continue
                 have.add(x["full_name"])
-                out.append({"id": x["full_name"].lower(), "area": area, "repo": x["full_name"], "url": x["html_url"],
+                out.append({"id": x["full_name"].lower(), "area": area, "q": q, "repo": x["full_name"], "url": x["html_url"],
                             "stars": x["stargazers_count"], "pushed": x["pushed_at"][:10],
                             "license": ((x.get("license") or {}).get("spdx_id") or "NONE").upper(),
                             "desc": (x.get("description") or "")[:240]})
     return out
+
+
+def pick(xs: list[dict], n: int) -> list[dict]:
+    """검색어(툴)마다 별 많은 것 1개씩 먼저, 남는 자리는 별 순 — 별 순으로만 자르면 블렌더가 8자리를 다 차지해
+    제목에 '마야 MCP'를 내걸고도 마야 MCP가 0개였음 (2026-12-20, 검색어 '마야 mcp' 노출 11·클릭 0)."""
+    xs = sorted(xs, key=lambda x: -x["stars"])
+    first, seen = [], set()
+    for x in xs:
+        if x.get("q") not in seen:
+            seen.add(x.get("q"))
+            first.append(x)
+    return (first + [x for x in xs if x not in first])[:n]
 
 
 def describe(cands: list[dict]) -> dict:
@@ -81,7 +93,7 @@ def refresh() -> int:
         return 0
     info = {}
     for area in AREAS:  # 분야마다 1회 — 한 번에 넣으면 응답이 잘려 뒤쪽 분야가 비었음
-        part = [c for c in cands if c["area"] == area][:20]
+        part = pick([c for c in cands if c["area"] == area], 20)
         if not part:
             continue
         try:
@@ -96,7 +108,7 @@ def refresh() -> int:
         x["risk"] = license_risk(x)
     res = []
     for area in AREAS:
-        res += sorted([x for x in items if x["area"] == area], key=lambda x: -x["stars"])[:PER_AREA]
+        res += sorted(pick([x for x in items if x["area"] == area], PER_AREA), key=lambda x: -x["stars"])
     if res:
         core._save_json(PATH, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": res})
     return len(res)
