@@ -5,18 +5,17 @@
   "group": "노드",
   "name": "File SOP",
   "title": "File — 파일 불러오기",
-  "summary": "File SOP는 외부 3D 파일을 읽어 지오메트리를 가져오는 노드입니다. 다른 DCC 모델을 불러오거나 시퀀스 파일을 교체할 때 씁니다.",
+  "summary": "File SOP는 디스크에서 지오메트리를 읽거나 쓰거나 캐싱하는 노드입니다. 캐시 파일을 저장하거나 외부 지오메트리 파일을 불러올 때 씁니다.",
   "when": [
-    "다른 DCC에서 만든 모델을 Houdini에 가져올 때",
-    "레퍼런스 파일을 교체해 파이프라인을 자동화하고 싶을 때",
-    "OBJ, FBX, USD 등 다양한 포맷을 SOP 레벨에서 바로 사용하고 싶을 때"
+    "디스크에 저장된 지오메트리 파일을 읽어올 때",
+    "시뮬레이션이나 무거운 연산 결과를 캐시 파일로 저장할 때",
+    "입력된 지오메트리를 디스크에 기록하고 그대로 출력할 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누르고 'File'을 입력해 File SOP를 생성합니다.",
-    "파라미터 창의 File 필드 옆 Browse 버튼을 클릭해 불러올 파일 경로를 지정합니다.",
-    "Load Into Memory 옵션을 켜고, Read As 항목을 파일 형식에 맞게 선택합니다.",
-    "출력 포트를 다음 노드에 연결하고 Viewport에서 결과를 확인합니다.",
-    "파일이 수정되면 Reload 버튼을 클릭해 최신 상태로 갱신합니다."
+    "네트워크 뷰에서 Tab 키를 누르고 File 노드를 생성합니다.",
+    "입력 포트를 연결하거나 비워둔 채 Geometry File 파라미터에서 파일 경로를 지정합니다.",
+    "File Mode를 Automatic, Read Files, Write Files, No Operation 중 선택합니다.",
+    "필요에 따라 Reload Geometry를 클릭해 파일을 새로 고칩니다."
   ],
   "params": [
     {
@@ -46,27 +45,25 @@
   ],
   "examples": [
     {
-      "title": "OBJ 모델을 가져와 스케일 맞추기",
+      "title": "Automatic 모드로 캐시 설정하기",
       "steps": [
-        "File SOP에 OBJ 파일 경로를 지정합니다.",
-        "Transform 파라미터에서 Scale 값을 조절합니다.",
-        "PolyReduce SOP를 연결해 폴리곤 수를 줄입니다."
+        "지오메트리 네트워크 끝에 File SOP를 연결합니다.",
+        "File Mode를 Automatic으로 설정합니다.",
+        "Geometry File에 캐시 저장 경로를 입력합니다."
       ]
     },
     {
-      "title": "USD 씬 불러오기",
+      "title": "포인트만 빠르게 불러오기",
       "steps": [
-        "File SOP에 USD 파일 경로를 입력합니다.",
-        "Read As를 Geometry로 설정합니다.",
-        "Viewport에서 지오메트리를 확인합니다."
+        "File SOP의 Geometry File에 대용량 파일 경로를 지정합니다.",
+        "Load 항목을 Point Cloud로 변경합니다."
       ]
     },
     {
-      "title": "시퀀스 애니메이션 불러오기",
+      "title": "Packed Disk Primitive로 메모리 절약하기",
       "steps": [
-        "프레임 번호가 포함된 지오메트리 시퀀스 경로를 입력합니다.",
-        "Time 파라미터에 프레임 변수를 확인합니다.",
-        "Timeline을 재생해 애니메이션을 검토합니다."
+        "디스크에 저장된 지오메트리 파일 경로를 File SOP에 입력합니다.",
+        "Load 항목을 Packed Disk Primitive로 설정합니다."
       ]
     }
   ],
@@ -96,7 +93,10 @@
     "File SOP"
   ],
   "at": "2026-11-05T19:45:33.657705+00:00",
-  "improved_at": "2026-12-09T07:38:24.148701+00:00",
-  "improve_note": "요약 글자 수를 맞추고, 불필요한 미사용 실수를 채워 구성했습니다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20File%20SOP"
+  "improved_at": "2026-12-19T22:15:24.294634+00:00",
+  "improve_note": "실제 Houdini 공식 문서 내용에 맞춰 File SOP의 모드, Load 옵션, 캐싱 동작으로 내용을 수정했습니다.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20File%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T22:15:24.294634+00:00",
+  "checked_by": "ai-doc"
 }
