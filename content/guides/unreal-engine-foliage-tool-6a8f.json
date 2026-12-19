@@ -5,18 +5,18 @@
   "group": "에디터",
   "name": "Foliage tool",
   "title": "Foliage — 나무·풀 칠하기",
-  "summary": "Unreal Engine Foliage 툴은 풀, 나무, 바위 같은 에셋을 드래그 한 번으로 지형 위에 대량으로 배치하는 기능입니다. 오픈월드 게임에서 숲이나 초원 같은 거대한 자연 환경을 빠르고 효율적으로 구축할 때 사용합니다.",
+  "summary": "Unreal Engine Foliage Mode로 지형과 지오메트리 표면에 Static Mesh와 Actor Foliage를 대량으로 배치하는 기능입니다. 오픈월드 환경에 숲이나 잔디 같은 자연물을 빠르고 효율적으로 채울 때 사용합니다.",
   "when": [
-    "오픈월드 게임 배경에 넓은 숲과 잔디밭을 만들 때",
-    "바람에 흔들리는 풀이나 나무 군합을 동적으로 배치할 때",
-    "지형의 경사도나 높낮이에 맞춰 식생을 자동으로 제한하고 싶을 때"
+    "오픈월드 환경에 넓은 숲이나 잔디밭을 만들 때",
+    "지형 위에 Static Mesh 식생을 대량으로 배치할 때",
+    "불필요한 식생을 브러시로 빠르게 지우거나 수정할 때"
   ],
   "steps": [
-    "Unreal Engine 에디터 상단 모드 선택 메뉴에서 Foliage 모드(Shift+3)를 선택합니다.",
-    "Content Browser에서 배치할 Static Mesh 에셋을 복사해 Foliage 패널 영역으로 드래그합니다.",
-    "등록된 에셋의 체크박스를 켜고 활성화합니다.",
-    "Viewport의 지형 위에서 Mouse 왼쪽 버튼으로 드래그해 식생을 칠합니다.",
-    "Brush Settings에서 Radius와 Density를 조절해 배치 범위를 바꿉니다."
+    "Modes 드롭다운 메뉴에서 Foliage 옵션을 선택하거나 Hotkey Shift+3을 눌러 Foliage 패널을 엽니다.",
+    "Add Foliage Type 드롭다운 메뉴를 열어 Static Mesh Foliage 또는 Actor Foliage를 추가합니다.",
+    "Mesh List에서 배치할 Foliage 타입의 체크박스를 켜고 활성화합니다.",
+    "Viewport의 지형이나 필터가 활성화된 Actor 위에서 Paint 툴을 선택하고 Mouse 왼쪽 버튼으로 드래그해 식생을 칠합니다.",
+    "Shift 키를 누른 채 드래그하여 배치된 식생을 지우거나, Erase 툴을 선택해 지웁니다."
   ],
   "params": [
     {
@@ -42,34 +42,34 @@
   ],
   "examples": [
     {
-      "title": "언덕 전체에 잔디 깔기",
+      "title": "지형 위에 잔디 칠하기",
       "steps": [
-        "Foliage 패널에 잔디 Static Mesh를 등록합니다.",
-        "Brush Settings에서 Radius를 넓게 설정합니다.",
-        "언덕 영역을 드래그해 잔디를 채웁니다."
+        "Foliage 패널의 Mesh List에 잔디 Static Mesh를 추가합니다.",
+        "Paint 툴을 선택하고 Landscape 필터가 켜져 있는지 확인합니다.",
+        "지형 위를 Mouse로 드래그해 잔디 Instance를 채웁니다."
       ]
     },
     {
-      "title": "길가 주변에 나무 군락 배치하기",
+      "title": "Shift 키로 불필요한 식생 지우기",
       "steps": [
-        "나무 Static Mesh를 Foliage 패널에 추가합니다.",
-        "Density를 낮추고 크기 범위를 조절합니다.",
-        "길 주변을 가볍게 칠해 숲 경계를 만듭니다."
+        "Paint 툴이 선택된 상태에서 Shift 키를 누릅니다.",
+        "지우고 싶은 식생 영역 위를 드래그합니다.",
+        "원하는 범위의 Instance만 지워졌는지 확인합니다."
       ]
     },
     {
-      "title": "가파른 경사면에 바위 배치하기",
+      "title": "배치된 Instance 수정하기",
       "steps": [
-        "바위 Static Mesh를 Foliage 패널에 등록합니다.",
-        "Ground Slope Angle 값을 조절해 가파른 구간만 지정합니다.",
-        "산악 지형을 드래그해 바위를 배치합니다."
+        "Reapply 툴을 선택하고 Mesh List에서 수정할 Foliage 타입을 고릅니다.",
+        "Foliage Details 패널에서 변경할 파라미터를 수정합니다.",
+        "레벨에 배치된 Instance 위를 칠해 변경 사항을 반영합니다."
       ]
     }
   ],
   "mistakes": [
-    "밀도를 너무 높게 설정해 프레임 저하가 발생함 → Density 값을 낮추고 Cull Distance를 설정해 최적화한다.",
-    "식생이 지형을 뚫고 공중에 떠서 생성됨 → 메시의 피벗 위치가 하단에 있는지 확인하고 Z Offset을 조절한다.",
-    "경사면에서 식생이 엉뚱한 각도로 기울어짐 → Align to Normal 옵션을 켜고 지형 법선에 맞춘다."
+    "Actor Foliage를 과도하게 배치해 프레임 저하가 발생함 → 성능 부담이 큰 Actor Foliage 대신 하드웨어 인스턴싱을 사용하는 Static Mesh Foliage를 사용한다.",
+    "지형이 아닌 다른 오브젝트 위에 식생이 칠해짐 → Filter Settings에서 대상 표면 필터(Landscape, Static Mesh 등)가 올바르게 켜져 있는지 확인한다.",
+    "지운 줄 알았던 식생이 남아 있음 → Erase 툴 대신 Paint 툴을 쓸 때는 Shift 키를 정확히 누른 상태에서 브러시를 움직여야 지워진다."
   ],
   "related": [
     "Nanite Foliage",
@@ -98,7 +98,10 @@
     "Foliage"
   ],
   "at": "2026-11-05T12:13:43.725715+00:00",
-  "improved_at": "2026-12-09T04:27:21.128656+00:00",
-  "improve_note": "단계와 예시, 실수를 플레이북 기준에 맞춰 정비하고 자연스러운 한국어로 다듬음.",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Foliage%20tool"
+  "improved_at": "2026-12-19T17:34:47.640262+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로(Modes ➔ Foliage, Shift+3), 툴 이름(Paint, Erase, Reapply), 배치 방식(Mesh List 추가 및 체크박스 활성화)을 정확하게 수정했습니다.",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Foliage%20tool",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T17:34:47.640262+00:00",
+  "checked_by": "ai-doc"
 }
