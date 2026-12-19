@@ -4,26 +4,27 @@
   "tool": "Houdini",
   "error": "Error: Attribute transfer sop: Source attribute name does not exist on input geometry",
   "title": "Error: Attribute transfer sop: Source attribute name does not exist 오류 해결",
-  "summary": "Houdini의 Attribute Transfer SOP 노드에서 지정한 소스 어트리뷰트 이름이 입력 지오메트리 데이터에 존재하지 않을 때 발생하는 오류입니다. 오타나 이전 노드에서 어트리뷰트가 생성되지 않은 것이 원인입니다.",
+  "summary": "Houdini의 Attribute Transfer SOP 노드에서 지정한 소스 어트리뷰트 이름이 입력 데이터에 없을 때 발생합니다. 파라미터 오타나 이전 노드의 어트리뷰트 누락이 원인이며, Geometry Spreadsheet에서 이름을 확인하고 수정합니다.",
   "causes": [
-    "Source Attribute 파라미터에 입력한 어트리뷰트 이름에 오타가 있음",
-    "이전 SOP 노드에서 해당 어트리뷰트를 생성하거나 전달하지 않음",
-    "소스 지오메트리(두 번째 입력)에 지정된 데이터가 연결되지 않음"
+    "Source Attribute 파라미터에 입력한 이름 오타 — 파라미터 창에서 대소문자와 철자를 직접 확인합니다.",
+    "이전 SOP 노드에서 어트리뷰트 생성 누락 — Geometry Spreadsheet에서 해당 데이터가 있는지 검사합니다.",
+    "소스 입력 단자에 올바른 지오메트리 미연결 — 노드의 두 번째 입력 포트에 소스 망이 정확히 연결되었는지 봅니다."
   ],
   "steps": [
-    "Attribute Transfer SOP 노드의 파라미터 창을 엽니다.",
-    "Source Attribute 필드에 입력한 어트리뷰트 이름의 철자와 대소문자를 확인합니다.",
-    "Geometry Spreadsheet(Alt+Shift+G)를 열어 소스 지오메트리에 해당 어트리뷰트가 실제로 존재하는지 확인합니다.",
-    "필요한 경우 Attribute Create 노드나 Point Wrangle을 사용하여 소스 지오메트리에 어트리뷰트를 미리 생성합니다.",
-    "Attribute Transfer 노드의 두 번째 입력(Source)에 올바른 지오메트리가 연결되어 있는지 확인합니다."
+    "문제가 발생한 Attribute Transfer SOP 노드를 선택하고 파라미터 창을 엽니다.",
+    "Source Attribute 필드에 입력된 어트리뷰트의 철자와 대소문자가 정확한지 확인합니다.",
+    "네트워크 뷰 하단이나 창 메뉴에서 Geometry Spreadsheet를 열어 소스 지오메트리 탭을 선택합니다.",
+    "포인트 또는 프림 어트리뷰트 목록에서 찾으려는 이름이 실제로 존재하는지 확인합니다.",
+    "어트리뷰트가 없다면 Attribute Create 노드나 Point Wrangle을 앞에 추가해 해당 이름을 미리 만듭니다.",
+    "노드의 두 번째 입력(Source) 단자에 올바른 지오메트리 데이터가 연결되어 있는지 확인합니다."
   ],
   "check": [
-    "노드 상태창의 빨간색 오류 메시지가 사라지고 정상적으로 아이콘이 초록색으로 바뀝니다.",
-    "Geometry Spreadsheet에서 전송된 어트리뷰트 값이 대상 지오메트리에 정상적으로 반영되었는지 확인합니다."
+    "노드 하단의 빨간색 오류 배지가 사라지고 상태가 정상으로 바뀝니다.",
+    "Geometry Spreadsheet에서 타겟 지오메트리에 어트리뷰트 값이 올바르게 전송되었는지 확인합니다."
   ],
   "prevent": [
-    "어트리뷰트 이름을 직접 입력하는 대신 드롭다운 메뉴나 미들 클릭으로 선택합니다.",
-    "네트워크를 연결할 때 소스와 타겟 입력 순서를 항상 확인합니다."
+    "어트리뷰트 이름을 직접 타이핑하는 대신 파라미터 옆의 드롭다운 메뉴나 미들 클릭으로 선택합니다.",
+    "네트워크를 연결할 때 첫 번째 입력(Target)과 두 번째 입력(Source)의 순서를 항상 확인합니다."
   ],
   "keywords": [
     "Attribute transfer 에러",
@@ -46,5 +47,21 @@
       "author": "Nine Between"
     }
   ],
-  "visuals_at": "2026-12-19T06:02:30+00:00"
+  "visuals_at": "2026-12-19T06:02:30+00:00",
+  "improved_at": "2026-12-19T06:53:16+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Target attribute name does not exist 오류 → 대상 노드나 타겟 지오메트리에 받을 어트리뷰트 이름이 없을 때 발생하며 대상 기하 구조를 확인합니다.",
+    "Attribute Transfer에서 값이 전송되지 않음 → Search Radius 값이 너무 작거나 포인트 위치가 떨어져 있을 때 발생하며 거리를 늘립니다."
+  ],
+  "faq": [
+    {
+      "q": "어트리뷰트 이름에 대소문자도 구별해야 하나요?",
+      "a": "네, Houdini의 어트리뷰트 이름은 대소문자를 엄격하게 구분하므로 소스 생성 노드와 Transfer 노드에 동일하게 입력해야 합니다."
+    },
+    {
+      "q": "Geometry Spreadsheet는 어떻게 여나요?",
+      "a": "Hotkey Alt+Shift+G를 누르거나 Viewport 상단의 창 메뉴에서 열 수 있습니다."
+    }
+  ]
 }

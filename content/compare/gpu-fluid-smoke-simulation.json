@@ -1,0 +1,96 @@
+{
+  "id": "gpu-fluid-smoke-simulation",
+  "title": "GPU 기반 유체 및 볼륨 연기 캐시 연동",
+  "task": "Simulating real-time and cached gaseous fluids, fire, and smoke using GPU solvers and exporting OpenVDB caches for rendering.",
+  "summary": "대규모 불과 연기 볼륨을 GPU 기반 솔버로 시뮬레이션하고 OpenVDB 캐시로 내보내 DCC와 실시간 엔진 간에 공유하는 작업입니다. 각 소프트웨어의 내장 솔버와 전용 외장 솔버는 연산 속도와 VDB 캐시 처리 방식에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties 패널 > Physics 탭 > Fluid (Domain) 또는 Geometry Nodes",
+      "how": "Domain 타입을 Gas로 설정하고 Fluid Surface와 Smoke 고해상도 설정을 거친 뒤 OpenVDB 캐시로 내보냅니다.",
+      "strength": "오픈소스 환경에서 볼륨 데이터와 지오메트리 노드를 유연하게 연동",
+      "limit": "초고밀도 대규모 화재 시뮬레이션 시 연산 속도가 전문 솔버보다 느림"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Command Panel > Create > Geometry > PhoenixFD 또는 FumeFX / Arnold Volume",
+      "how": "전용 플러그인이나 내장 볼륨 그리드를 배치하고 시뮬레이션 후 VDB 시퀀스로 캐싱하여 렌더링합니다.",
+      "strength": "오랫동안 검증된 프로덕션 파이프라인과 뛰어난 안정성",
+      "limit": "내장 화재·연기 솔버의 한계로 인해 별도 플러그인 도입이 필수적임"
+    },
+    {
+      "tool": "Maya",
+      "where": "FX 메뉴셋 > Bifrost > Bifrost Graph Editor",
+      "how": "Bifrost 액체 및 에어로솔버 노드를 연결하여 볼륨 시뮬레이션을 수행하고 OpenVDB 캐시로 출력합니다.",
+      "strength": "노드 기반의 강력한 프로시절 볼륨 제어 및 파이프라인 확장성",
+      "limit": "노드 그래프 학습 곡선이 높고 초기 셋업 시간이 소요됨"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View > Tab > Pyro Solver 또는 Sparse Pyro",
+      "how": "고성능 Sparse Pyro 툴셋으로 불과 연기를 시뮬레이션한 후 ROP Output 노드로 VDB 캐시를 생성합니다.",
+      "strength": "업계 표준의 강력한 볼륨 솔버와 완벽한 OpenVDB 데이터 제어",
+      "limit": "방대한 파라미터와 복잡한 노드 구조로 입문 장벽이 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser > Create > FX > Niagara Fluid 또는 Volumetric Smoke",
+      "how": "나이아가라 가스 시뮬레이션 템플릿을 배치하거나 외부에서 가져온 OpenVDB 캐시를 볼륨 텍스처로 불러옵니다.",
+      "strength": "실시간 뷰포트에서 볼륨과 파티클을 라이팅과 함께 즉시 확인 가능",
+      "limit": "실시간 렌더링 부하로 인해 해상도와 볼륨 크기에 제약이 큼"
+    },
+    {
+      "tool": "EmberGen",
+      "where": "Node Graph View > Simulation Nodes (Fire / Smoke) > Export VDB",
+      "how": "실시간 GPU 기반 노드 조작으로 화재와 연기를 시뮬레이션하고 VDB 시퀀스를 즉시 내보냅니다.",
+      "strength": "실시간 피드백과 압도적인 GPU 연산 속도",
+      "limit": "복잡한 외부 물리 인터랙션이나 물리 제약 조건 구현에는 한계가 있음"
+    },
+    {
+      "tool": "FumeFX",
+      "where": "Command Panel > Create > Helpers > FumeFX > FumeFX Grid",
+      "how": "그리드 영역을 지정하고 시뮬레이션 파라미터를 조정한 뒤 FumeFX Disk Cache로 VDB를 출력합니다.",
+      "strength": "폭발과 화재 연출에 특화된 직관적인 제어와 빠른 결과물",
+      "limit": "3ds Max 전용 플러그인으로 타 DCC로의 데이터 이전 시 제약 존재"
+    }
+  ],
+  "pick": [
+    {
+      "case": "실시간으로 화재와 연기 룩개발을 빠르게 끝내야 할 때",
+      "tool": "EmberGen",
+      "why": "GPU 기반 실시간 피드백으로 즉각적인 형태 수정과 VDB 추출이 가능합니다."
+    },
+    {
+      "case": "영화·VFX 수준의 대규모 고품질 볼륨 시뮬레이션이 필요할 때",
+      "tool": "Houdini",
+      "why": "Sparse Pyro와 정교한 OpenVDB 캐시 파이프라인을 통해 가장 사실적인 결과물을 만듭니다."
+    },
+    {
+      "case": "언리얼 엔진 실시간 프로젝트에 볼륨 에셋을 바로 연동할 때",
+      "tool": "Unreal Engine",
+      "why": "나이아가라 시스템과 VDB 임포트를 통해 실시간 렌더링 환경에 최적화된 연출을 제공합니다."
+    },
+    {
+      "case": "기존 3ds Max 맥스 프로덕션 환경에서 폭발 씬을 제작할 때",
+      "tool": "FumeFX",
+      "why": "안정적인 시뮬레이션과 기존 씬 오브젝트와의 정밀한 상호작용을 지원합니다."
+    }
+  ],
+  "handoff": [
+    "DCC 간 축 스케일 차이를 방지하기 위해 내보내기와 가져오기 시 미터법 단위를 통일합니다.",
+    "OpenVDB 캐시 시퀀스 경로에 한글이나 특수문자가 포함되지 않도록 영문 경로만 사용합니다.",
+    "축 방향(Z-up과 Y-up) 변환 오류를 막기 위해 익스포트 옵션에서 툴 간 일치하는 좌표계를 선택합니다.",
+    "볼륨 밀도 값의 클리핑을 막기 위해 VDB 채널 이름(density, flame, temperature)을 정확히 매핑합니다."
+  ],
+  "apply": [
+    "EmberGen에서 화재와 폭발 VDB 시퀀스를 빠르게 제작한 뒤 언리얼 엔진 나이아가라로 불러와 실시간 시네마틱을 구성합니다.",
+    "Houdini로 시뮬레이션한 대규모 연기 VDB를 블렌더나 마야의 렌더러로 가져와 배경 씬과 합성합니다.",
+    "3ds Max와 FumeFX로 생성한 파이프라인 캐시를 Arnold나 V-Ray 볼륨 셰이더로 정밀하게 렌더링합니다."
+  ],
+  "pitfalls": [
+    "캐시 파일 경로가 깨져 볼륨이 보이지 않아요 -> 절대 경로 대신 올바른 상대 경로 및 프레임 토큰(%04d)을 확인합니다.",
+    "볼륨이 너무 거칠게 깨져서 나타나요 -> 복셀(Voxel) 크기가 너무 크므로 그리드 해상도를 높여서 캐시를 다시 굽습니다.",
+    "언리얼 엔진에서 VDB 임포트 시 프레임이 멈춰 있어요 -> 시퀀스 재생 설정과 프레임 카운트 범위가 일치하는지 확인합니다."
+  ],
+  "at": "2026-12-19T06:53:33+00:00"
+}

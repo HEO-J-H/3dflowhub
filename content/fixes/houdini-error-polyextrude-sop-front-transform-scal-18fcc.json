@@ -6,15 +6,17 @@
   "title": "Error: PolyExtrude sop: Front transform scale parameter produces invalid normals",
   "summary": "Houdini에서 PolyExtrude SOP 노드로 면을 돌출할 때 Front Transform Scale 파라미터 값 설정이 잘못되어 지오메트리 법선이 붕괴될 때 발생하는 오류입니다.",
   "causes": [
-    "Front Transform Scale 값을 0 이하로 과도하게 줄여 면이 뒤집히거나 겹친 경우",
-    "돌출 과정에서 스케일 값이 비정상적인 부동소수점 예외를 유발한 경우",
-    "입력된 지오메트리의 면 크기가 지나치게 작아 스케일 변화를 감당하지 못한 경우"
+    "Front Transform Scale 값을 0 이하로 과도하게 줄여 면이 뒤집히거나 겹친 경우 — Viewport에서 돌출 면이 검게 보이거나 찢어지는 현상으로 확인합니다.",
+    "돌출 과정에서 스케일 값이 비정상적인 부동소수점 예외를 유발한 경우 — 파라미터 창의 수치 입력란에 0에 수렴하는 극소수가 들어갔는지 확인합니다.",
+    "입력된 지오메트리의 면 크기가 지나치게 작아 스케일 변화를 감당하지 못한 경우 — Viewport에서 모델의 스케일과 단위 크기를 확인합니다."
   ],
   "steps": [
-    "네트워크 뷰에서 문제가 발생한 PolyExtrude SOP 노드를 선택합니다.",
-    "파라미터 창에서 Transform 탭 또는 Front Transform 항목을 확인합니다.",
-    "Scale 파라미터 값을 1에 가깝게 조정하거나 0보다 큰 값으로 설정합니다.",
-    "필요한 경우 PolyExtrude 노드 앞단에 Clean SOP 노드를 연결하여 중복 정점과 잘못된 법선을 정리합니다."
+    "네트워크 뷰(Network View)에서 문제가 발생한 PolyExtrude SOP 노드를 선택합니다.",
+    "파라미터 창(Parameter Pane)에서 Transform 탭을 클릭합니다.",
+    "Front Transform 항목의 Scale 파라미터 값을 확인합니다.",
+    "Scale 값을 0보다 큰 양수(예: 1에 가까운 값)로 입력하여 수정합니다.",
+    "필요한 경우 네트워크 뷰에서 Tab 키를 누르고 Clean SOP 노드를 검색해 PolyExtrude 노드 앞단에 연결합니다.",
+    "Clean SOP 노드의 파라미터 창에서 Remove Degenerates와 Fix Non-Manifold Vertex 옵션을 켭니다."
   ],
   "check": [
     "Viewport에서 지오메트리의 돌출된 면이 깨지지 않고 정상적으로 렌더링되는지 확인합니다.",
@@ -45,5 +47,21 @@
       "author": "Wilfried Desvergne"
     }
   ],
-  "visuals_at": "2026-12-19T06:02:31+00:00"
+  "visuals_at": "2026-12-19T06:02:31+00:00",
+  "improved_at": "2026-12-19T06:53:13+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Transform 값이 정상인데 노멀이 깨질 때 → Normal SOP 노드를 추가하여 점선 법선을 재계산합니다.",
+    "입력 지오메트리에 중복 폴리곤이 겹쳐 있을 때 → PolyDoctor SOP 노드로 비정상 지오메트리를 검사하고 정리합니다."
+  ],
+  "faq": [
+    {
+      "q": "Scale 값을 0으로 주면 왜 오류가 나나요?",
+      "a": "면이 한 점으로 모이거나 뒤집히면서 법선 벡터를 계산할 수 없는 수학적 예외가 발생하기 때문입니다."
+    },
+    {
+      "q": "Clean SOP 노드는 어디에 연결해야 하나요?",
+      "a": "문제가 되는 PolyExtrude SOP 노드의 입력(Input) 포트 바로 앞단에 연결하여 잘못된 정점이나 법선을 미리 정리합니다."
+    }
+  ]
 }

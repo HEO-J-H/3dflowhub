@@ -1,0 +1,91 @@
+{
+  "id": "pbr-multi-channel-baking",
+  "title": "멀티 채널 텍스처 베이킹 파이프라인",
+  "task": "Baking high-poly geometric details into low-poly meshes across multiple PBR channels including curvature, thickness, and ID maps.",
+  "summary": "하이 폴리곤 모델의 세밀한 기하학적 디테일을 로우 폴리곤에 투영하여 Normal, Ambient Occlusion, Curvature, ID 맵을 추출합니다. 각 툴은 레이캐스팅 알고리즘과 베이킹 인터페이스가 달라 세팅 방식과 최적화 접근법에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties 패널 → Render Properties → Bake 패널",
+      "how": "Cycles 엔진을 활성화하고 Bake Type에서 Normal, Ambient Occlusion 등을 선택한 뒤 Selected to Active 옵션을 켜고 투영합니다.",
+      "strength": "추가 비용 없이 무료로 사용할 수 있으며 노드 기반 제어가 유연합니다.",
+      "limit": "복잡한 케이지(Cage) 설정이나 대규모 메쉬 관리 시 UI가 다소 번거롭습니다."
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Rendering → Render to Texture (0)",
+      "how": "Projection 머신 설정을 추가하고 ProjProperties에서 하이 폴리곤을 지정한 뒤 Output에서 필요한 맵 슬롯을 추가하여 렌더링합니다.",
+      "strength": "오래 검증된 투영 시스템과 안정적인 Projection 수정자 연동을 제공합니다.",
+      "limit": "구형 인터페이스로 인해 작업 단계가 직관적이지 않고 설정이 복잡합니다."
+    },
+    {
+      "tool": "Maya",
+      "where": "Rendering 메뉴 세트 → Lighting/Shading → Transfer Maps",
+      "how": "Source Meshes에 하이 폴리곤, Target Meshes에 로우 폴리곤을 올리고 추출할 맵을 선택해 베이킹합니다.",
+      "strength": "마야의 파이프라인 안에서 모델링과 맵 추출을 한 번에 처리할 수 있습니다.",
+      "limit": "실시간 피드백이 부족하고 결과물 확인을 위해 별도 뷰어가 필요합니다."
+    },
+    {
+      "tool": "Houdini",
+      "where": "VEX / SHOP 네트워크 또는 Labs Texture Baker 노드",
+      "how": "Labs Texture Baker 노드를 활용하여 High와 Low 메쉬를 입력하고 노드 파라미터에서 맵 종류를 지정해 디스크에 저장합니다.",
+      "strength": "절차적 파이프라인 안에서 대량의 에셋을 자동화하여 베이킹할 수 있습니다.",
+      "limit": "텍스처 베이킹만을 위해 세팅하기에는 노드 구조 학습 비용이 높습니다."
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Modeling Mode → Texture → Bake",
+      "how": "엔진 내부의 몰디브(Modeling) 모드에서 Source Mesh와 Target Mesh를 지정하고 Normal, AO 등을 선택해 실시간으로 베이킹합니다.",
+      "strength": "외부 툴로 나가지 않고 엔진 안에서 곧바로 텍스처를 추출할 수 있습니다.",
+      "limit": "전용 텍스처 베이커에 비해 세부 레이캐스팅 오프셋 조절 옵션이 제한적입니다."
+    },
+    {
+      "tool": "Substance Painter",
+      "where": "Texture Set Settings → Bake Mesh Maps",
+      "how": "오브젝트를 FBX로 불러온 뒤 베이크 버튼을 누르고 Match 세팅과 Max Front/Back 방식을 지정하여 다중 맵을 한 번에 추출합니다.",
+      "strength": "빠른 속도와 강력한 오클루전·커베이처 계산 알고리즘으로 업계 표준으로 쓰입니다.",
+      "limit": "별도의 유료 소프트웨어 라이선스가 필요합니다."
+    },
+    {
+      "tool": "Marmoset Toolbag",
+      "where": "Bake Project → Baker 메뉴",
+      "how": "High Mesh와 Low Mesh를 뼛속까지 파고드는 Cage 오프셋 조절 툴로 맞추고 실시간 뷰포트에서 즉시 베이킹 결과를 확인합니다.",
+      "strength": "실시간 페인팅 수준의 즉각적인 수정과 왜곡 없는 완벽한 레이캐스팅을 제공합니다.",
+      "limit": "에셋 제작 파이프라인 외에 베이킹 전용 툴로 도입해야 합니다."
+    }
+  ],
+  "pick": [
+    {
+      "case": "빠르고 정확하게 모든 채널을 한 번에 뽑아야 할 때",
+      "tool": "Substance Painter",
+      "why": "직관적인 인터페이스와 강력한 베이킹 전용 알고리즘으로 오류 없이 맵을 추출할 수 있습니다."
+    },
+    {
+      "case": "실시간으로 케이지를 조절하며 왜곡을 잡고 싶을 때",
+      "tool": "Marmoset Toolbag",
+      "why": "실시간 뷰포트에서 오프셋과 레이 방향을 시각적으로 보며 정밀하게 맞출 수 있습니다."
+    },
+    {
+      "case": "추가 라이선스 없이 DCC 내부에서 해결할 때",
+      "tool": "Blender",
+      "why": "Cycles 엔진 기반의 베이킹 기능으로 무료 환경에서 안정적인 맵 추출이 가능합니다."
+    }
+  ],
+  "handoff": [
+    "하이 폴리곤과 로우 폴리곤 모두 Transform(Scale과 Rotation)을 반드시 초기화(Apply)한 후 내보내야 합니다.",
+    "파일명은 접미사(_High, _Low)를 명확히 붙여 오토 매칭 기능을 원활하게 쓸 수 있게 합니다.",
+    "축 방향(Axis) 설정은 FBX 내보내기 시 Z-up 또는 Y-up 규격을 툴 간에 일치시켜야 맵이 틀어지지 않습니다.",
+    "유닛(Unit) 단위를 센티미터나 미터로 통일하여 레이캐스팅 거리 오류를 방지합니다."
+  ],
+  "apply": [
+    "하드 서페이스 프롭의 베벨과 나사선 디테일을 로우 폴리곤 Normal 맵으로 압축하여 가벼운 게임용 에셋을 만듭니다.",
+    "Curvature 맵과 Ambient Occlusion 맵을 조합하여 엣지 마스크를 만들고 실시간 엔진에서 녹슨 표현이나 먼지 효과를 동적으로 줍니다.",
+    "ID 맵을 컬러 채널별로 구워 서브스턴스 페인터나 엔진 내 머티리얼 마스킹 파이프라인에 활용합니다."
+  ],
+  "pitfalls": [
+    "노멀 맵이 깨지거나 검게 나옴 → 로우 폴리곤의 Normal 방향(Flip Normals)이 뒤집혀 있거나 스케일이 적용되지 않은 경우이므로 Normal을 재계산하고 스케일을 적용합니다.",
+    "투영 부위에 구멍이 뚫림 → 레이캐스팅 거리(Max Front/Back Distance)가 너무 짧아 하이 폴리곤을 감싸지 못한 것이므로 오프셋 값을 늘립니다.",
+    "하드 에지 부근에 줄무늬가 생김 → 로우 폴리곤의 UV 시암(Seam) 부근이 끊어져 있거나 스무딩 그룹이 제대로 나뉘지 않은 경우이므로 UV와 노멀 분할을 확인합니다."
+  ],
+  "at": "2026-12-19T06:53:27+00:00"
+}
