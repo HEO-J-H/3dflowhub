@@ -4,25 +4,27 @@
   "tool": "NVIDIA Omniverse",
   "error": "Kit: [Error] [omni.kit.app] Failed to load extension due to missing dependency",
   "title": "Kit: [Error] [omni.kit.app] Failed to load extension due to missing dependency 오",
-  "summary": "NVIDIA Omniverse Kit 기반 앱을 실행할 때, 특정 확장 기능(Extension)이 작동하는 데 필요한 하위 의존성(Dependency) Package를 찾지 못해 로딩이 중단될 때 발생하는 오류입니다.",
+  "summary": "NVIDIA Omniverse 앱 실행 시 필수 확장 기능의 의존성 Package를 찾지 못해 로딩이 멈추는 오류입니다. 누락된 의존성 Package를 확인하고 익스텐션 매니저나 extension.toml 설정 파일을 수정하여 해결합니다.",
   "causes": [
-    "필수 의존성 Package가 누락되었거나 로컬 환경에 설치되지 않았습니다.",
-    "Extension Manager나 설정 파일(extension.toml)에 지정된 의존성 경로 또는 버전 정보에 오타나 불일치가 있습니다.",
-    "로컬 Extension 캐시가 손상되어 올바른 Package를 불러오지 못합니다."
+    "필수 의존성 Package 누락 — Kit 로그 창에서 누락된 모듈 이름과 버전을 확인합니다.",
+    "설정 파일 버전 불일치 — extension.toml 파일의 [dependencies] 항목에서 경로와 버전 오타를 검토합니다.",
+    "캐시 손상 — 로컬 익스텐션 캐시 폴더가 손상되어 올바른 Package를 불러오지 못합니다."
   ],
   "steps": [
-    "Kit App 콘솔이나 로그 창에서 누락된 정확한 의존성 Package 이름과 버전을 확인합니다.",
-    "Extension Manager를 열고 누락된 Package가 포함된 상위 확장 기능이 활성화되어 있는지 확인합니다.",
-    "설정 파일(extension.toml)의 [dependencies] 항목을 열어 누락된 모듈이나 잘못된 버전 표기가 있는지 검토하고 수정합니다.",
-    "문제가 지속될 경우, 로컬 Omniverse Extension 캐시 폴더를 비우거나 재설치하여 캐시 손상을 해결합니다."
+    "Kit 앱 콘솔 또는 로그 창에서 Failed to load extension 오류 메시지와 함께 누락된 의존성 Package의 정확한 이름을 확인합니다.",
+    "상단 메뉴 Bar에서 Window → Extensions 를 클릭하여 Extension Manager 창을 엽니다.",
+    "Extension Manager 검색창에 누락된 Package를 입력하고 상위 확장 기능이 활성화 상태인지 확인합니다.",
+    "커스텀 확장 기능의 경우, 해당 프로젝트 폴더 내 extension.toml 파일을 텍스트 편집기로 엽니다.",
+    "[dependencies] 항목에서 누락된 모듈이나 잘못된 버전 표기가 있는지 검토하고 수정합니다.",
+    "문제가 지속되면 로컬 익스텐션 캐시 폴더를 삭제하여 캐시 손상을 해결합니다."
   ],
   "check": [
-    "Kit App이 오류 없이 정상적으로 실행되어 Viewport와 UI가 나타나는지 확인합니다.",
-    "Extension Manager에서 모든 확장 기능 상태가 'Loaded' 또는 'Active'로 표시되는지 확인합니다."
+    "Kit 앱이 오류 없이 정상적으로 실행되어 Viewport와 UI가 나타나는지 확인합니다.",
+    "Extension Manager에서 모든 확장 기능 상태가 Loaded 또는 Active로 표시되는지 확인합니다."
   ],
   "prevent": [
-    "확장 기능을 수동으로 추가하거나 수정할 때는 반드시 공식 문서에 명시된 의존성 Package 버전을 함께 관리합니다.",
-    "작업 환경을 배포하거나 공유할 때 필수 확장 Package가 누락되지 않도록 설정 파일을 철저히 버전 관리합니다."
+    "확장 기능을 수동으로 추가하거나 수정할 때는 공식 문서에 명시된 의존성 Package 버전을 함께 관리합니다.",
+    "작업 환경을 배포하거나 공유할 때 필수 확장 Package가 누락되지 않도록 설정 파일을 버전 관리합니다."
   ],
   "keywords": [
     "Omniverse 오류",
@@ -46,5 +48,21 @@
       "author": "Omniverse from Scratch"
     }
   ],
-  "visuals_at": "2026-12-02T07:15:04+00:00"
+  "visuals_at": "2026-12-02T07:15:04+00:00",
+  "improved_at": "2026-12-19T00:41:54+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Extension version mismatch → extension.toml 파일의 버전 범위를 확인하고 호환되는 버전으로 수정합니다.",
+    "Network timeout during extension download → 인터넷 연결 상태를 확인하고 프록시 설정이나 방화벽을 점검합니다."
+  ],
+  "faq": [
+    {
+      "q": "extension.toml 파일은 어디에 있나요?",
+      "a": "만들어둔 커스텀 확장 기능(Extension) 폴더 루트 경로에 위치합니다."
+    },
+    {
+      "q": "로컬 익스텐션 캐시 폴더는 어떻게 비우나요?",
+      "a": "Omniverse 런처나 사용자 홈 디렉토리 내의 .packman 또는 extension cache 폴더를 삭제하면 재구축됩니다."
+    }
+  ]
 }

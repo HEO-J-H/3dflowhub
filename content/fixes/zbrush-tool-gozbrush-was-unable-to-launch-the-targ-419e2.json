@@ -4,26 +4,26 @@
   "tool": "ZBrush",
   "error": "Tool: GoZBrush was unable to launch the target application because path is missing",
   "title": "Tool: GoZBrush was unable to launch the target application because path is missi",
-  "summary": "‘Tool: GoZBrush was unable to launch the target application because path is missing’ 오류는 ZBrush에서 GoZ를 통해 외부 3D 프로그램으로 데이터를 넘길 때, 연동할 프로그램의 실행 파일 경로가 설정되어 있지 않거나 누락되어 발생합니다.",
+  "summary": "‘Tool: GoZBrush was unable to launch the target application because path is missing’ 오류는 ZBrush에서 GoZ로 외부 3D 프로그램에 데이터를 보낼 때 실행 파일 경로가 등록되지 않아 발생합니다. Preferences 메뉴에서 대상 프로그램의 경로를 다시 지정하고 저장하면 해결됩니다.",
   "causes": [
-    "ZBrush Preferences 메뉴에 외부 3D 프로그램(Maya, 3ds Max, Cinema 4D 등)의 경로가 지정되지 않았거나 초기화된 경우",
-    "외부 3D 프로그램이 업데이트되면서 실행 파일(.exe)의 설치 경로가 변경된 경우",
-    "GoZ 설정 파일이 손상되었거나 권한 문제로 경로 정보를 읽지 못하는 경우"
+    "ZBrush Preferences 메뉴에 외부 3D 프로그램 실행 파일 경로가 지정되지 않았거나 초기화된 경우 — Preferences 패널에서 경로 설정 항목이 비어 있는지 확인",
+    "외부 3D 프로그램이 업데이트되면서 .exe 설치 경로가 변경된 경우 — 대상 프로그램의 실제 실행 파일 위치와 설정된 경로가 일치하는지 확인",
+    "GoZ 설정 파일이 손상되었거나 권한 문제로 경로 정보를 읽지 못하는 경우 — ZBrush 설정 저장 상태와 권한을 확인"
   ],
   "steps": [
     "ZBrush 상단 메뉴에서 Preferences 탭을 엽니다.",
     "Preferences 하위 메뉴에서 GoZ 항목을 선택합니다.",
-    "연동하려는 대상 프로그램(예: Maya, 3ds Max 등)의 경로 설정 버튼을 클릭합니다.",
-    "해당 프로그램의 실제 설치 폴더에 있는 실행 파일(.exe) 경로를 직접 지정합니다.",
-    "경로 지정이 완료되면 Preferences 탭에서 'Store Config'를 클릭하여 설정을 저장합니다."
+    "연동하려는 대상 프로그램의 경로 설정 버튼을 클릭합니다.",
+    "실제 설치 폴더에 있는 프로그램 실행 파일(.exe) 경로를 직접 지정합니다.",
+    "Preferences 탭에서 Store Config를 클릭해 설정을 저장합니다."
   ],
   "check": [
-    "ZBrush에서 모델을 선택하고 GoZ 버튼을 눌렀을 때 외부 프로그램이 정상적으로 실행되는지 확인합니다.",
-    "외부 프로그램으로 메시와 서브디비전 데이터가 깨짐 없이 넘어오는지 확인합니다."
+    "ZBrush에서 모델을 선택하고 GoZ 버튼을 눌러 외부 프로그램이 정상적으로 열리는지 확인합니다.",
+    "외부 프로그램으로 메시 데이터가 깨짐 없이 넘어오는지 확인합니다."
   ],
   "prevent": [
     "외부 3D 프로그램을 재설치하거나 업데이트한 경우 ZBrush의 GoZ 경로 설정을 다시 확인합니다.",
-    "ZBrush 환경 설정 변경 후 반드시 Preferences → Store Config를 실행하여 설정을 저장합니다."
+    "ZBrush 환경 설정 변경 후 반드시 Preferences → Store Config를 실행해 설정을 저장합니다."
   ],
   "keywords": [
     "GoZ 경로 오류",
@@ -47,5 +47,21 @@
       "author": "Maxon ZBrush"
     }
   ],
-  "visuals_at": "2026-11-21T11:27:03+00:00"
+  "visuals_at": "2026-11-21T11:27:03+00:00",
+  "improved_at": "2026-12-19T00:41:56+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "경로를 지정했으나 대상 응답이 없는 경우 → 외부 프로그램이 실행 중이거나 백그라운드 프로세스가 충돌하는지 작업 관리자에서 확인하고 재시작",
+    "버전 불일치로 GoZ 연동이 실패하는 경우 → ZBrush와 외부 3D 프로그램의 GoZ 플러그인을 최신 버전으로 업데이트"
+  ],
+  "faq": [
+    {
+      "q": "GoZ 경로 설정 후 ZBrush를 껐다 켜면 설정이 초기화됩니다.",
+      "a": "경로를 지정한 뒤 반드시 Preferences → Store Config를 실행해야 설정이 저장됩니다."
+    },
+    {
+      "q": "특정 프로그램만 GoZ 연동이 안 됩니다.",
+      "a": "해당 프로그램의 전용 GoZ 플러그인이 올바르게 설치되었는지 확인하고, 실행 파일 경로가 정확한지 다시 지정합니다."
+    }
+  ]
 }

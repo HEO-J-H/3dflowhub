@@ -1,0 +1,89 @@
+{
+  "id": "vdb-volume-cache-smoke-rendering",
+  "title": "VDB 볼륨 캐시 및 연기 렌더링",
+  "task": "Importing OpenVDB simulation caches for smoke, fire, and clouds, and setting up volumetric rendering materials.",
+  "summary": "불, 연기, 구름 같은 OpenVDB 볼륨 캐시를 각 DCC와 엔진으로 불러와 시각화하고 셰이딩하는 작업입니다. 소프트웨어별 내장 볼륨 프리미티브 구조와 렌더러의 빛 산란 계산 방식 차이로 인해 셰이딩 설정과 렌더링 속도에서 차이를 보입니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Add 메뉴 > Volume 또는 Properties 패널 > Physics 탭",
+      "how": "Add > Volume으로 OpenVDB 파일을 불러온 뒤, Principled Volume 볼륨 셰이더를 연결해 밀도와 색상을 설정합니다.",
+      "strength": "Cycles 엔진의 강력한 볼륨 경로 추적과 네이티브 VDB 지원",
+      "limit": "실시간 EEVEE Next 뷰포트에서 고해상도 VDB 재생 시 메모리 부하 발생"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Create 패널 > Geometry > V-Ray 또는 Arnold 볼륨 오브젝트",
+      "how": "V-Ray VolumeGrid나 Arnold Volume 노드를 생성해 VDB 파일을 지정하고, 렌더러 전용 재질로 흡수와 산란을 조절합니다.",
+      "strength": "V-Ray / Arnold 등 프로덕션 렌더러와 완벽한 연동",
+      "limit": "기본 스캔라인 렌더러에서는 볼륨 캐시를 직접 렌더링할 수 없음"
+    },
+    {
+      "tool": "Maya",
+      "where": "Create > Volume Primitives 또는 Arnold > Volume",
+      "how": "아놀드 볼륨 노드를 생성해 VDB 경로를 입력하고, aiVolume 재질을 할당하여 밀도와 그라운드 단위를 맞춥니다.",
+      "strength": "VFX 파이프라인 표준에 맞춘 정확한 캐시 축 및 스케일 제어",
+      "limit": "기본 뷰포트에서는 볼륨 형상이 단순 상자로 표시되어 렌더링 전 확인이 번거로움"
+    },
+    {
+      "tool": "Houdini",
+      "where": "네트워크 뷰 > Tab > File 혹은 VDB Open 노드",
+      "how": "File 노드로 VDB 파일을 읽어들인 뒤, Karma나 Mantra 렌더러에서 Principled Shader VOP의 Volume 탭을 설정합니다.",
+      "strength": "시뮬레이션과 렌더링이 하나의 환경에서 이뤄져 채널 수정과 가공이 가장 유연함",
+      "limit": "학습 곡선이 가파르고 대규모 캐시 관리 시 씬 설정이 복잡해짐"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser > Import > OpenVDB (.vdb) 또는 Volumetric Cloud 액터",
+      "how": "VDB 파일을 볼륨 텍스처(Volumetric Texture)로 임포트한 뒤, Material에서 Volumetric 도메인과 셰이딩을 구성합니다.",
+      "strength": "실시간 Lumen과 Nanite 환경에서 고성능 실시간 볼륨 렌더링 가능",
+      "limit": "대용량 시퀀스 VDB 재생 시 비디오 메모리 용량과 최적화 관리 필수"
+    },
+    {
+      "tool": "Cinema 4D",
+      "where": "Create > Object > Volume 또는 Redshift > Volume",
+      "how": "볼륨 오브젝트를 생성하고 VDB 파일을 불러온 뒤, Redshift Volume Material로 밀도와 흑체(Blackbody) 발광을 설정합니다.",
+      "strength": "모션 그래픽 워크플로우에 최적화된 직관적인 인터페이스",
+      "limit": "타 DCC에 비해 복잡한 유체 소스 데이터 세팅 시 외부 플러그인 의존도 존재"
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 연기 및 불 시뮬레이션을 원본 그대로 가공할 때",
+      "tool": "Houdini",
+      "why": "VDB 채널 데이터를 직접 수정하고 재조합하는 노드 기반 편집 능력이 가장 뛰어나기 때문입니다."
+    },
+    {
+      "case": "게임 엔진 배경 속 구름이나 마법진 연기를 실시간으로 처리할 때",
+      "tool": "Unreal Engine",
+      "why": "볼륨 텍스처 임포트와 Material 조합으로 지연 없는 실시간 렌더링 결과를 얻을 수 있습니다."
+    },
+    {
+      "case": "광고 영상에서 빠르고 깨끗하게 볼륨을 렌더링할 때",
+      "tool": "Blender",
+      "why": "Cycles 엔진이 제공하는 물리적으로 정확한 산란 계산을 무료로 가볍게 활용할 수 있기 때문입니다."
+    },
+    {
+      "case": "VFX 영화 파이프라인에서 무거운 화염 캐시를 다룰 때",
+      "tool": "3ds Max",
+      "why": "V-Ray VolumeGrid가 대용량 VDB 스트리밍과 렌더링 최적화에 검증된 성능을 보입니다."
+    }
+  ],
+  "handoff": [
+    "축 방향 확인: Houdini(Y-up)와 Unreal Engine/Blender(Z-up) 간의 좌표계 변환을 확인합니다.",
+    "단위 스케일 맞추기: 시뮬레이션 툴의 미터(Meter) 단위와 렌더 툴의 씬 단위를 일치시켜 밀도 값이 왜곡되지 않게 합니다.",
+    "캐시 파일명 영문 통과: VDB 시퀀스 경로와 파일명에 한글이나 특수문자가 포함되지 않도록 내보냅니다.",
+    "채널 이름 유지: density, flame, temperature 등 VDB 내부 그리드 이름을 렌더러 셰이더 채널에 정확히 매핑합니다."
+  ],
+  "apply": [
+    "블렌더에서 제작한 연기 VDB를 언리얼 엔진으로 가져와 실시간 시네마틱 배경에 배치합니다.",
+    "후디니에서 시뮬레이션한 폭발 VDB를 마야와 3ds Max로 나누어 파이프라인별 렌더 테스트를 진행합니다.",
+    "시네마 4D 모션 그래픽 작업물에 볼륨 오브젝트를 활용해 입체적인 타이포그래피 연기 효과를 더합니다."
+  ],
+  "pitfalls": [
+    "볼륨이 까맣게 나오거나 보이지 않아요 → 해결: 렌더러 재질의 Step Size나 Density(밀도) 배율이 너무 낮거나 높지 않은지 확인하고 단위를 조정합니다.",
+    "VDB 시퀀스가 프레임에 맞춰 재생되지 않아요 → 해결: 파일 경로 설정 시 프레임 토큰($F 또는 ####)이 올바르게 입력되었는지 확인합니다.",
+    "렌더링 시간이 지나치게 오래 걸려요 → 해결: 렌더러의 볼륨 샘플링(Volume Samples) 값을 낮추거나 VDB 복셀 크기를 최적화합니다."
+  ],
+  "at": "2026-12-19T00:42:02+00:00"
+}
