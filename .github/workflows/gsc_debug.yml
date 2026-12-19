@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q google-auth requests
+      - run: pip install -q -r requirements.txt
       - name: probe
         env:
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
@@ -36,3 +36,8 @@ jobs:
                   print(site, dim, q.status_code, "rows", len(rows), "impr", sum(x.get("impressions", 0) for x in rows),
                         q.json().get("responseAggregationType") if q.ok else q.text[:150], [x["keys"][0] for x in rows[:3]])
           EOF
+      - name: real collect
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+        run: |
+          python -c "import gsc,json; d=gsc.collect(); print('COLLECT', d['site'], len(d['queries']), len(d['pages']), d.get('error','')[:200], d['queries'][:2])"
