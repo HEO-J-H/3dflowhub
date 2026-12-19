@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "UV Flatten SOP",
   "title": "UV Flatten — UV 펼치기",
-  "summary": "Houdini의 UV Flatten SOP으로 3D 모델 표면을 2D 평면으로 펼쳐 왜곡 없는 텍스처 매핑을 준비한다. 모델링 후 텍스처 작업을 위해 UV를 펼칠 때 쓴다.",
+  "summary": "Houdini 22.0 UV Flatten SOP 노드로 3D 지오메트리를 2D 텍스처 공간에 평평하게 펼쳐 텍스처 매핑을 준비한다. 3D 모델의 UV 이음새를 자르고 왜곡 없는 UV 좌표를 생성할 때 쓴다.",
   "when": [
-    "캐릭터나 프롭 모델링 후 Substance Painter 같은 프로그램에서 텍스처 작업을 하려고 UV를 펼칠 때",
-    "기존 UV의 왜곡을 줄이고 이음새를 깔끔하게 정리할 때",
-    "절차적 모델링 파이프라인 안에서 자동으로 UV를 생성할 때"
+    "캐릭터나 프롭 모델링 후 텍스처링을 위한 UV 좌표를 생성할 때",
+    "이음새를 지정하고 3D 표면을 2D 평면으로 펼칠 때",
+    "절차적 워크플로에서 수동 또는 자동으로 UV 레이아웃을 정리할 때"
   ],
   "steps": [
-    "네트워크 뷰에서 대상 Geometry 노드 안으로 들어간다.",
-    "Tab 키를 누르고 UV Flatten을 입력해 노드를 만들고 이전 노드와 연결한다.",
-    "Scene View 상단 Viewport 메뉴에서 UV Viewport로 전환한다.",
-    "UV Flatten 노드를 선택한 상태로 Viewport에서 Mouse 드래그나 엣지를 골라 컷 이음새를 지정한다.",
-    "파라미터 창에서 펼치기 알고리즘과 옵션을 조정해 UV 평면 결과를 확인한다."
+    "네트워크 뷰에서 Geometry Nodes 하단에 UV Flatten 노드를 연결한다.",
+    "Scene View 상단의 View menu나 Space + 5 Hotkey를 눌러 Viewport를 UV Viewport로 전환한다.",
+    "UV Flatten 노드를 선택하고 Viewport에서 엣지를 클릭하여 컷 이음새를 지정한다.",
+    "오퍼레이션 툴바나 파라미터 편집기에서 펼치기 옵션과 제약 조건을 조정한다.",
+    "더 효율적인 패킹이 필요할 때는 뒤에 UV Layout 노드를 연결한다."
   ],
   "params": [
     {
@@ -42,34 +42,34 @@
   ],
   "examples": [
     {
-      "title": "단순 원기둥 프롭 UV 펴기",
+      "title": "기본 지오메트리 UV 펼치기",
       "steps": [
-        "Cylinder SOP 하단에 UV Flatten SOP을 연결한다.",
-        "세로 방향 엣지를 컷 라인으로 지정한다.",
-        "UV Viewport에서 직사각형 형태로 펼쳐진 것을 확인한다."
+        "지오메트리 SOP 하단에 UV Flatten SOP을 연결한다.",
+        "Cut 도구로 Viewport에서 엣지를 선택해 이음새를 만든다.",
+        "UV Viewport에서 겹치지 않고 평평하게 펴진 UV 조각을 확인한다."
       ]
     },
     {
-      "title": "하드서페이스 모델 이음새 정리",
+      "title": "제약 조건과 핀 고정 활용",
       "steps": [
-        "복잡한 하드서페이스 오브젝트에 UV Flatten SOP을 추가한다.",
-        "각진 모서리를 기준으로 컷 라인을 지정한다.",
-        "Relax 파라미터를 조절해 텍스처 왜곡을 최소화한다."
+        "UV Flatten 노드의 Interactive 상태를 활성화한다.",
+        "Viewport에서 특정 정점을 클릭해 핀으로 고정한다.",
+        "펼치기 연산 중 형태가 변하지 않도록 유지한다."
       ]
     },
     {
-      "title": "유기체 캐릭터 UV 분할",
+      "title": "패킹 영역 조절",
       "steps": [
-        "캐릭터 지오메트리에 UV Flatten SOP을 연결한다.",
-        "눈에 덜 띄는 부위를 따라 컷 이음새를 칠한다.",
-        "파라미터에서 알고리즘을 바꿔가며 펼침 상태를 점검한다."
+        "UV Viewport에서 0,0에서 1,1 영역에 표시되는 박스 핸들을 확인한다.",
+        "박스의 모서리를 드래그해 패킹 영역 크기를 변경한다.",
+        "Center와 Size 파라미터로 좌표를 정확하게 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "컷 이음새를 지정하지 않음 → UV가 겹치거나 제대로 펴지지 않으므로 Seam이나 Cut 설정을 먼저 확인한다.",
-    "스케일 값이 균일하지 않음 → UV를 펴기 전 Transform SOP에서 Transform을 초기화한다.",
-    "렉스 연산 부족 → 왜곡이 남을 때는 Iterations 값을 높인다."
+    "이음새를 지정하지 않음 → 토러스 같은 모델은 UV가 서로 겹치므로 Cut 툴로 이음새를 먼저 잘라낸다.",
+    "인터페이스가 보이지 않음 → Viewport에서 Esc를 눌렀다면 네트워크 에디터에서 UV Flatten 노드를 선택하고 Enter를 눌러 핸들을 다시 켠다.",
+    "패킹 영역이 겹침 → 기존 UV 아일랜드와 겹치면 패킹 박스 핸들 크기나 파라미터를 조절한다."
   ],
   "related": [
     "UV AutoSeam SOP",
@@ -98,7 +98,10 @@
     "UV Flatten"
   ],
   "at": "2026-11-05T08:11:55.179546+00:00",
-  "improved_at": "2026-12-08T20:07:50.737057+00:00",
-  "improve_note": "summary 글자 수를 90~150자로 맞추고 한국어 AI 말투를 정돈했으며 예시를 3개로 늘렸다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20UV%20Flatten%20SOP"
+  "improved_at": "2026-12-19T10:53:50.193606+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 단축키(Space + 5)와 뷰포트 메뉴 경로, 세부 워크플로를 일치시킴",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20UV%20Flatten%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T10:53:50.193606+00:00",
+  "checked_by": "ai-doc"
 }
