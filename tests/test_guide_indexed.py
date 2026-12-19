@@ -32,3 +32,18 @@ def test_queries_for_page(monkeypatch, tmp_path):
         {"key": "https://3dflowhub.kr/learn/b/", "query": "x", "impressions": 50}]})
     assert gsc.queries_for("/learn/a/") == ["블렌더 커브 메쉬 변환", "curve to mesh"]
     assert gsc.queries_for("/learn/c/") == []
+
+
+def test_collect_survives_page_query_failure(monkeypatch, tmp_path):
+    import gsc
+    monkeypatch.setattr(gsc, "GSC_PATH", tmp_path / "g.json")
+    monkeypatch.setattr(gsc, "enabled", lambda: True)
+    monkeypatch.setattr(gsc, "_session", lambda: None)
+
+    def fake(sess, site, dim, days, limit):
+        if "," in dim:
+            raise RuntimeError("403")
+        return [{"key": "k", "clicks": 0, "impressions": 1, "ctr": 0, "position": 1}]
+    monkeypatch.setattr(gsc, "_query_site", fake)
+    d = gsc.collect()
+    assert d["queries"] and d["pages"] and "page_queries_error" in d

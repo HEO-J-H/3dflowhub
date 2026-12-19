@@ -68,8 +68,12 @@ def collect(days: int = 28) -> dict | None:
         return None
     sess = _session()
     data = {"at": core.datetime.now(core.timezone.utc).isoformat(), "days": days,
-            "queries": _query(sess, "query", days, 100), "pages": _query(sess, "page", days, 100),
-            "page_queries": _query(sess, "page,query", days, 1000), **USED}
+            "queries": _query(sess, "query", days, 100), "pages": _query(sess, "page", days, 100), **USED}
+    try:  # 부가 정보 — 실패해도 검색어·페이지 통계는 저장
+        data["page_queries"] = _query_site(sess, USED.get("site", SITE_URL), "page,query", days, 1000)
+    except Exception as e:  # noqa: BLE001
+        core.log.warning("Search Console 페이지별 검색어 실패: %s", e)
+        data["page_queries_error"] = str(e)[:200]
     core._save_json(GSC_PATH, data)
     core.log.info("Search Console: 검색어 %d개, 페이지 %d개", len(data["queries"]), len(data["pages"]))
     return data
