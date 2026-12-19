@@ -1,0 +1,38 @@
+name: gsc debug (one-off)
+# 2026-12-19: Search Console 화면은 3개월 노출 1,650회인데 수집은 1줄 — 서비스 계정이 보는 속성·권한·행 수 확인용. 확인 후 삭제.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-auth requests
+      - name: probe
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+        run: |
+          python - <<'EOF'
+          import json, os
+          from datetime import date, timedelta
+          from urllib.parse import quote
+          from google.auth.transport.requests import AuthorizedSession
+          from google.oauth2 import service_account
+          info = json.loads(os.environ["GSC_SERVICE_ACCOUNT"])
+          s = AuthorizedSession(service_account.Credentials.from_service_account_info(info, scopes=["https://www.googleapis.com/auth/webmasters.readonly"]))
+          r = s.get("https://searchconsole.googleapis.com/webmasters/v3/sites")
+          print("sites", r.status_code, [(x["siteUrl"], x["permissionLevel"]) for x in r.json().get("siteEntry", [])])
+          end = date.today() - timedelta(days=2)
+          for site in ("sc-domain:3dflowhub.kr", "https://3dflowhub.kr/", "https://heo-j-h.github.io/3dflowhub/"):
+              for dim in ("query", "page", "date"):
+                  body = {"startDate": str(end - timedelta(days=28)), "endDate": str(end), "dimensions": [dim], "rowLimit": 100}
+                  q = s.post(f"https://searchconsole.googleapis.com/webmasters/v3/sites/{quote(site, safe='')}/searchAnalytics/query", json=body)
+                  rows = q.json().get("rows", []) if q.ok else []
+                  print(site, dim, q.status_code, "rows", len(rows), "impr", sum(x.get("impressions", 0) for x in rows),
+                        q.json().get("responseAggregationType") if q.ok else q.text[:150], [x["keys"][0] for x in rows[:3]])
+          EOF
