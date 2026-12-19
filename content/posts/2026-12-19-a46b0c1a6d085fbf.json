@@ -1,5 +1,5 @@
 {
-  "title_ko": "Gaussian Splatting 카메라 포즈를 잡는 AutoCOLMAP",
+  "title_ko": "AutoCOLMAP: 3D Gauss Splatting을 위한 SfM 자동 튜닝 에이전트",
   "title": "AutoCOLMAP: An Agentic Harness for Tuning SfM in 3D Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.25372v1",
   "domain": "AI 3D",
@@ -7,50 +7,88 @@
   "topic": "연구·논문",
   "tags": [
     "AutoCOLMAP",
-    "Gaussian Splatting",
+    "3D Gaussian Splatting",
     "COLMAP",
-    "SfM",
-    "카메라 포즈"
+    "Structure from Motion",
+    "LLM Agent"
   ],
-  "summary": "AutoCOLMAP은 LLM 에이전트를 활용해 3D Gaussian Splatting 학습을 위한 카메라 포즈 추정 파라미터를 자동 최적화하는 에이전틱 하네스입니다.",
-  "insight": "COLMAP은 특징 추출과 매칭 단계에서 약 100개의 파라미터를 갖지만 대부분 기본값에 의존해 왔습니다. AutoCOLMAP은 캡처 데이터의 이미지 통계와 메타데이터를 진단한 뒤 LLM 에이전트가 탐색 공간을 조절하여 91% 이상의 프레임 등록률을 달성합니다. 모바일 환경의 복잡한 캡처 데이터를 다룰 때 수동으로 파라미터를 튜닝하던 번거로움을 덜어줍니다.",
+  "summary": "휴대폰 등으로 촬영한 영상의 카메라 포즈를 추정하는 COLMAP 하이퍼파라미터를 LLM 에이전트가 자동으로 최적화하여 3D 렌더링 품질을 크게 높이는 하네스 시스템입니다.",
+  "insight": "모바일 핸드헬드 촬영본으로 3D 렌더링을 진행할 때 카메라 포즈 추정 오류로 인한 품질 저하를 자동화된 방식으로 크게 개선할 수 있는 가능성을 보여줍니다. 아티스트가 수동으로 수많은 COLMAP 파라미터를 조절하던 번거로움을 줄이고, 복잡한 실내·야외 촬영본에서도 안정적인 3DGS 결과를 얻는 데 기여할 수 있습니다. (가능성)",
   "try_it": [
-    "핸드헬드 모바일 디바이스로 촬영한 데이터셋의 이미지 통계와 메타데이터를 점검합니다.",
-    "AutoCOLMAP 에이전틱 하네스를 연동하여 COLMAP 파라미터 탐색 공간을 설정합니다.",
-    "후보 설정별로 짧은 3DGS 학습을 실행하고 보류 뷰 점수를 기반으로 최적의 포즈 추정 값을 도출합니다."
+    "프로젝트 웹사이트에서 상세 내용과 데모를 확인합니다: https://evelinyin.github.io/AutoCOLMAP_web"
   ],
   "sections": [
     {
-      "heading": "AutoCOLMAP의 등장 배경과 필요성",
-      "body": "3D Gaussian Splatting은 카메라 포즈를 추정하기 위해 주로 COLMAP을 사용합니다. 하지만 COLMAP의 특징 추출, 매칭, 점진적 매핑 단계에는 약 100개에 달하는 파라미터가 존재합니다. 기존 파이프라인들은 이러한 파라미터를 직접 조율하기보다 기본 설정을 그대로 사용하는 경우가 많았습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "3D Gaussian Splatting(3DGS)은 카메라 포즈를 추정하기 위해 COLMAP 같은 SfM(Structure from Motion)에 의존합니다. 하지만 COLMAP에는 약 100개의 하이퍼파라미터가 있어 최적의 값을 수동으로 찾기 어렵고, 대부분 기본값이나 기기 센서 포즈에 의존하여 3DGS 품질 저하를 겪습니다."
     },
     {
-      "heading": "에이전트 기반 파라미터 자동 진단과 탐색",
-      "body": "AutoCOLMAP은 먼저 캡처의 이미지 통계를 측정하고 메타데이터를 검사하여 현재 상태를 진단합니다. 진단 결과는 초기 설정값과 탐색 공간을 정의하는 데 사용됩니다. 이후 LLM 에이전트가 이 탐색 공간을 돌며 후보 설정별로 짧은 3DGS 학습을 수행하고 보류 뷰에서 평가 점수를 매깁니다."
+      "heading": "핵심 아이디어",
+      "body": "AutoCOLMAP은 캡처 데이터를 먼저 진단한 뒤, LLM 에이전트가 탐색 공간을 좁혀가며 최적의 COLMAP 설정을 찾는 '진단 후 튜닝(diagnose-then-tune)' Framework를 제안합니다. 각 후보 설정은 짧은 3DGS 학습과 검증 뷰 PSNR 평가를 통해 점수가 매겨집니다."
     },
     {
-      "heading": "모바일 캡처 데이터셋 성능 검증 결과",
-      "body": "ARKitScenes, ScanNet++, MuSHRoom 등의 핸드헬드 모바일 캡처 환경에서 테스트한 결과, AutoCOLMAP은 91% 이상의 프레임을 성공적으로 등록합니다. 또한 다섯 가지의 3DGS 기반 백본 전반에서 모든 기존 COLMAP 베이스라인 대비 가장 우수한 렌더링 품질을 기록했습니다."
+      "heading": "작동 방법 (2단계)",
+      "body": "1단계에서는 이미지 통계(선명도, 밝기), EXIF 메타데이터, 짧은 프로브 SfM 실행을 통해 캡처를 진단하고 초기 설정(c0)과 14개 이하의 파라미터로 구성된 검색 공간(S)을 설정합니다. 2단계에서는 LLM 에이전트가 이 공간에서 설정을 반복 제안하고, 7k 스텝의 짧은 3DGS 학습으로 검증 PSNR을 측정하여 최적의 설정을 선택합니다."
+    },
+    {
+      "heading": "실험 결과",
+      "body": "ARKitScenes, ScanNet++, MuSHRoom 등의 모바일 핸드헬드 캡처에서 AutoCOLMAP은 91% 이상의 프레임을 등록(register)했으며, 기존 기기 포즈 대비 3DGS PSNR을 0.6~3.5 dB 향상시켰습니다. 특히 ScanNet++에서는 PSNR이 3.2~3.5 dB 향상되는 결과를 보였습니다."
+    },
+    {
+      "heading": "한계점",
+      "body": "각 trial마다 COLMAP 실행과 짧은 3DGS 학습(7k 스텝)을 반복해야 하므로, LLM 탐색 과정에서 추가적인 연산 시간과 비용이 소모될 수 있습니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개",
+      "body": "프로젝트 Website(https://evelinyin.github.io/AutoCOLMAP_web)가 공개되어 있으며, 논문 본문에는 GitHub 이슈 링크 및 코드 관련 참조가 포함되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "AutoCOLMAP은 어떤 문제를 해결하나요?",
-      "a": "COLMAP의 약 100가지 파라미터를 수동으로 조정하기 어려운 문제를 해결하며, LLM 에이전트가 데이터셋에 맞춰 파라미터를 자동으로 최적화합니다."
+      "q": "AutoCOLMAP은 어떤 도구를 최적화하나요?",
+      "a": "3DGS에서 카메라 포즈를 추정하는 데 사용되는 COLMAP의 하이퍼파라미터를 최적화합니다."
     },
     {
-      "q": "어떤 데이터셋과 백본에서 테스트되었나요?",
-      "a": "ARKitScenes, ScanNet++, MuSHRoom 등의 모바일 캡처 데이터셋과 5개의 3DGS 백본에서 검증되었습니다."
+      "q": "후보 설정의 평가는 어떻게 이루어지나요?",
+      "a": "제안된 설정으로 COLMAP을 실행한 뒤, 3DGS를 7k 스텝 동안 짧게 학습하고 held-out 검증 뷰의 PSNR을 측정하여 평가합니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2612.25372v1/assets/teaser/qual_E_dataset_poses.jpg",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.25372v1/pipeline.png",
+        "caption": "Figure 2 : Overview of AutoCOLMAP. (a) Stage 1: Capture diagnosis and initialization. AutoCOLMAP diagnoses the input images ℐ \\mathcal{I} based on image statistics, capture metadata, and SfM statistics from short probe runs, forming the diagnosis 𝐝 \\mathbf{d} . Based on 𝐝 \\mathbf{d} , AutoCOLMAP cla",
+        "caption_ko": "그림 1: (a) ARKitScenes 3개 씬의 테스트 뷰 렌더링 결과. (b) 6개 ARKitScenes 씬 평균 기준 trial별 최고 검증 PSNR 비교. (c) ARKitScenes에서의 5가지 3DGS 백"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.25372v1/assets/qual_handheld/arkitscenes_GT.jpg",
+        "caption": "Figure 3 : Qualitative results on handheld mobile captures. Test-view 3DGS renders on ARKitScenes, ScanNet++, and MuSHRoom.",
+        "caption_ko": "그림 2: AutoCOLMAP 개요. (a) 1단계: 캡처 진단 및 초기화. (b) 2단계: 렌더링 기반 튜닝."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.25372v1/assets/qual_handheld/mipnerf360_GT.jpg",
+        "caption": "Figure 4 : Qualitative results on common benchmarks. Test-view renders on Mip-NeRF 360, LLFF, Tanks&Temples, and Deep Blending.",
+        "caption_ko": "그림 3: 모바일 핸드헬드 캡처(ARKitScenes, ScanNet++, MuSHRoom)에 대한 정성적 3DGS 렌더링 결과."
+      }
+    ]
   },
   "collected_at": "2026-12-19T16:14:21.169274+00:00",
   "notion_id": "",
   "id": "2026-12-19-a46b0c1a6d085fbf",
   "img_tried": true,
   "enriched": "2026-12-19",
-  "img_ok": "2026-12-19T16:26:17+00:00"
+  "img_ok": "2026-12-19T16:26:17+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-19T16:54:42+00:00"
 }
