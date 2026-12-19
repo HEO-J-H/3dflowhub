@@ -4,21 +4,21 @@
   "tool": "ZBrush",
   "error": "Project file is corrupted or failed to parse header data",
   "title": "Project file is corrupted or failed to parse header data 오류 해결 방법",
-  "summary": "Project file is corrupted or failed to parse header data 오류는 ZBrush에서 프로젝트 파일(.ZPR)을 불러올 때 파일 손상이나 헤더 데이터 손상으로 인해 정상적으로 읽어들이지 못할 때 발생합니다.",
+  "summary": "ZBrush에서 프로젝트(.ZPR) 파일을 불러올 때 발생하는 Project file is corrupted or failed to parse header data 오류는 강제 종료 등으로 파일 헤더가 손상되었을 때 나타납니다. QuickSave 백업 파일이나 개별 서브툴(.ZTL)을 불러와 복구할 수 있습니다.",
   "causes": [
-    "저장 중 비정상 종료(강제 종료, 정전 등)로 인한 파일 데이터 손상",
-    "네트워크 드라이브나 외장 저장소에서 파일을 읽는 도중 발생한 전송 오류",
-    "구버전 ZBrush에서 저장된 파일이 최신 버전과의 호환성 문제나 파싱 오류를 일으킨 경우"
+    "저장 중 비정상 종료(강제 종료, 정전 등) — 파일 저장 도중 프로세스가 멈춰 헤더 데이터가 유실되었는지 확인합니다.",
+    "네트워크 드라이브나 외장 저장소 전송 오류 — 로컬이 아닌 외부 저장소에서 파일을 직접 열거나 저장하다가 데이터가 깨졌는지 확인합니다.",
+    "버전 호환성 문제 — 구버전 ZBrush로 저장한 파일을 최신 버전에서 읽지 못하거나 파싱 에러가 발생하는지 확인합니다."
   ],
   "steps": [
-    "ZBrush를 실행하고 File 메뉴로 이동합니다.",
-    "Tool 또는 Project 하위의 QuickSave 폴더(공식 기본 경로: 사용자 문서의 ZBrushData 폴더 내 QuickSave 폴더)를 엽니다.",
-    "손상된 프로젝트 파일과 가장 시간대가 비슷한 QuickSave(.ZPR) 파일을 찾아 엽니다.",
-    "만약 전체 프로젝트 파일(.ZPR)이 완전히 손상되었다면, 가장 최근에 저장한 개별 서브툴 파일(.ZTL)이나 OBJ, GoZ 데이터를 대신 불러와 복구합니다."
+    "ZBrush를 실행하고 상단 메뉴 바에서 File 메뉴를 클릭합니다.",
+    "LightBox(또는 사용자 문서 폴더의 ZBrushData 경로)를 열어 QuickSave 폴더로 이동합니다.",
+    "손상된 프로젝트(.ZPR) 파일과 작업 시간이 가장 가까운 QuickSave(.ZPR) 파일을 찾아 엽니다.",
+    "만약 전체 프로젝트 파일(.ZPR) 복구가 어렵다면, Tool 메뉴에서 최근에 저장한 개별 서브툴(.ZTL) 파일을 불러와 대체합니다."
   ],
   "check": [
-    "ZBrush Viewport에 툴 모델이 정상적으로 로드되며 메시 데이터가 깨지지 않는지 확인합니다.",
-    "Tool 팔레트에서 서브툴 목록과 폴리곤 수(PolyCount)가 올바르게 표시되는지 확인합니다."
+    "ZBrush Viewport에 모델이 정상적으로 로드되며 메시 데이터가 깨지지 않는지 확인합니다.",
+    "Tool Palette에서 서브툴 목록과 폴리곤 수(PolyCount)가 올바르게 표시되는지 확인합니다."
   ],
   "prevent": [
     "중요한 작업 중에는 틈틈이 File 메뉴의 Save As를 통해 버전을 나누어 별도 파일로 저장합니다.",
@@ -47,5 +47,21 @@
       "author": "Shabd Tech Support"
     }
   ],
-  "visuals_at": "2026-11-13T09:01:06+00:00"
+  "visuals_at": "2026-11-13T09:01:06+00:00",
+  "improved_at": "2026-12-19T13:04:05+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "메모리 부족으로 툴 로드 중 멈춤 현상 — 모델의 폴리곤 수가 너무 높을 때 발생하므로, 가벼운 Base 메쉬를 먼저 불러옵니다.",
+    "플러그인 충돌로 인한 파일 열기 실패 — 외부 플러그인을 일시 중지하고 기본 ZBrush 환경에서 파일을 다시 엽니다."
+  ],
+  "faq": [
+    {
+      "q": "QuickSave 파일은 어디에 저장되나요?",
+      "a": "기본적으로 사용자 문서(Documents) 폴더 내 ZBrushData 또는 ZBrush 툴의 LightBox 내 QuickSave 탭에서 확인할 수 있습니다."
+    },
+    {
+      "q": "프로젝트(.ZPR)와 툴(.ZTL) 파일의 차이가 무엇인가요?",
+      "a": ".ZPR은 캔버스 설정과 모든 서브툴 상태를 함께 저장하며, .ZTL은 개별 모델(툴) 데이터 위주로 저장하여 상대적으로 손상 위험이 적습니다."
+    }
+  ]
 }
