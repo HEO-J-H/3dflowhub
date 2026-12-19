@@ -1,0 +1,59 @@
+{
+  "title_ko": "ReSurf-Endo — 조명 분리 가능한 내시경 2D Gaussian Splatting",
+  "title": "ReSurf-Endo: Relightable 2D Gaussian Splatting with Progressive Normal Refinement and Cross-Surfel Coupling for Endoscopy",
+  "url": "https://arxiv.org/abs/2612.25685v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "2DGS",
+    "Gaussian Splatting",
+    "BRDF",
+    "내시경 재구성",
+    "AAAI 2027"
+  ],
+  "summary": "근거리 조명 환경에서 젖은 조직의 반사광을 제어하고 재조명이 가능한 내시경 2D Gaussian Splatting 프레임워크인 ReSurf-Endo가 AAAI 2027에 채택되었습니다.",
+  "insight": "AAAI 2027에 채택된 본 논문은 근거리 카메라 조명으로 인해 수술 부위 조직에 발생하는 급격한 반사광과 BRDF Shading의 불안정성을 해결합니다. FPNRF를 통한 점진적 법선 보정과 SurfelLink 모듈을 활용해 고정밀 내시경 3D 재구성 및 조명 분리 렌더링이 필요한 의료 시뮬레이션 분야의 품질을 끌어올립니다. 기존 2D Gaussian Splatting 구조를 바탕으로 복잡한 반사 특성을 가진 내시경 영상에서 정밀한 지오메트리와 조명 분리를 동시에 달성합니다.",
+  "try_it": [
+    "C3VD 및 RotateColon 데이터셋을 내려받아 내시경 영상 기반 2D Gaussian Splatting 실험 환경을 구축합니다.",
+    "FPNRF 알고리즘을 구현하여 저주파와 고주파 잔차 분기에 따른 법선 보정 과정을 테스트합니다.",
+    "SurfelLink 모듈을 적용해 타겟 뷰 스크린 맵 래스터화와 확산 Shading 조건화 성능을 측정합니다."
+  ],
+  "sections": [
+    {
+      "heading": "내시경 재구성의 조명 문제 해결",
+      "body": "근거리 카메라 장착 조명은 젖은 조직 표면에 빠르게 변화하는 반사광을 만들어냅니다. 이로 인해 국소 외관이 표면 방향과 타겟 뷰 시인성에 묶이면서 안정적인 BRDF Shading 구현이 어렵습니다. ReSurf-Endo는 2DGS 기반의 명시적이고 시점 일관성을 갖춘 기하학적 법선과 표면 정렬 래스터화를 제공합니다."
+    },
+    {
+      "heading": "FPNRF를 이용한 점진적 법선 보정",
+      "body": "주파수 기반 진화형 법선 잔차 필드(FPNRF)는 저주파 및 고주파 잔차 분기를 통해 제한된 시점 조건부 Shading 법선 보정값을 예측합니다. 거친 Shading 구조를 먼저 모델링하고 서펠 지오메트리가 안정화됨에 따라 고주파 디테일을 점진적으로 도입합니다."
+    },
+    {
+      "heading": "SurfelLink를 통한 Cross 서펠 결합",
+      "body": "SurfelLink는 퍼서펠 피처를 타겟 뷰 스크린 맵으로 래스터화하고 각 서펠에서 가시 표면 증거를 리샘플링하여 확산 Shading을 조건화하는 Cross 서펠 결합 모듈입니다. 이를 통해 C3VD 및 RotateColon 데이터셋 실험에서 고정밀 재구성 및 조명 분리 신규 시점 재조명 품질을 높입니다."
+    },
+    {
+      "heading": "연구 적용 및 검증 환경",
+      "body": "해당 프레임워크는 C3VD 및 RotateColon 데이터셋을 활용해 성능을 검증했습니다. 고정된 조명 조건에서의 재구성과 조명이 분리된 신규 시점 재조명에서 모두 우수한 품질을 보여줍니다. 내시경 시뮬레이션 및 수술 후 검토 환경에 적용 가능합니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "ReSurf-Endo는 어떤 문제를 해결하기 위한 기술인가요?",
+      "a": "내시경 검사 시 카메라 근거리 조명으로 인해 젖은 생체 조직에 발생하는 급격한 반사광과 불안정한 BRDF Shading 문제를 해결하여 조명 분리가 가능한 3D 재구성을 지원합니다."
+    },
+    {
+      "q": "핵심 구성 요소인 FPNRF와 SurfelLink는 어떤 역할인가요?",
+      "a": "FPNRF는 저주파와 고주파 잔차 분기로 서펠 지오메트리에 맞춰 법선 보정값을 점진적으로 예측하며, SurfelLink는 Cross 서펠 결합을 통해 확산 Shading을 안정화합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.25685v1/FIG1_V1.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-19T16:04:22.900586+00:00",
+  "notion_id": "",
+  "id": "2026-12-19-d2db3f4d80701576",
+  "img_tried": true,
+  "enriched": "2026-12-19"
+}
