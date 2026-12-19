@@ -1,0 +1,95 @@
+{
+  "id": "blender-ai-3d-model-cleanup-38d1",
+  "guide_id": "blender-ai-3d-model-cleanup-38d1",
+  "tool": "Blender",
+  "name": "AI 3D Model Cleanup",
+  "title": "AI 3D 모델 Blender에서 리토폴로지하고 다듬기",
+  "overview": "Blender의 AI 3D Model Cleanup은 인공지능이 생성한 메쉬의 비정상적인 폴리곤과 중첩된 면을 정리합니다. 불필요하게 쪼개진 삼각형 면을 줄이고 Topology를 최적화하여 후속 작업 속도를 높입니다.",
+  "access": "Object 모드 또는 Edit 모드에서 상단 Viewport 메뉴의 Mesh → Cleanup을 선택합니다. 또는 F3 키를 누르고 Cleanup을 검색하여 실행합니다.",
+  "options": [
+    {
+      "name": "Ratio",
+      "value": "0.0 ~ 1.0 (기본값 1.0)",
+      "effect": "전체 폴리곤에서 유지할 면의 비율을 결정합니다.",
+      "tip": "AI 모델의 경우 0.3 ~ 0.5 사이로 설정하여 디테일을 유지하며 용량을 줄입니다."
+    },
+    {
+      "name": "Collapse",
+      "value": "",
+      "effect": "인접한 엣지를 병합하여 메쉬 구조를 단순화합니다.",
+      "tip": "복잡한 곡면보다 평면 위주 모델에 적용할 때 효과적입니다."
+    },
+    {
+      "name": "Boundary Preserve",
+      "value": "체크박스",
+      "effect": "오브젝트의 외곽선 형태를 최대한 유지하면서 메쉬를 정리합니다.",
+      "tip": "열린 구멍이나 경계면이 변형되지 않도록 켜두는 것이 좋습니다."
+    },
+    {
+      "name": "Symmetry",
+      "value": "체크박스",
+      "effect": "좌우 대칭 구조를 유지하며 폴리곤을 줄입니다.",
+      "tip": "캐릭터나 대칭형 HardSurface 모델 정리에 필수적입니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Non-Manifold",
+      "desc": "구멍이 뚫렸거나 겹친 비정상적인 면을 찾아냅니다."
+    },
+    {
+      "name": "Decimate Geometry",
+      "desc": "면의 개수를 줄여 폴리곤 밀도를 낮춥니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "AI 생성 캐릭터 메쉬 정리하기",
+      "steps": [
+        "Tab 키를 눌러 Edit Mode로 전환합니다.",
+        "Select → By Trait → Non-Manifold를 선택해 결함 면을 찾습니다.",
+        "Mesh → Cleanup → Delete Loose로 고립된 Vertex를 제거합니다.",
+        "Decimate Modifier를 추가하여 폴리곤 수를 낮춘 뒤 Apply합니다."
+      ]
+    },
+    {
+      "title": "HardSurface 오브젝트 최적화",
+      "steps": [
+        "Object Mode에서 대상 메쉬를 선택합니다.",
+        "Modifier 탭에서 Decimate를 추가합니다.",
+        "Collapse 모드를 선택하고 Ratio 값을 조절합니다.",
+        "우클릭 후 Shade Smooth를 적용하여 표면을 부드럽게 만듭니다."
+      ]
+    },
+    {
+      "title": "텍스처 Baking을 위한 Topology 정돈",
+      "steps": [
+        "Alt + N을 눌러 Normals를 재계산합니다.",
+        "Mesh → Clean Up 구역에서 Degenerate 면을 삭제합니다.",
+        "오브젝트에 남은 중복 Vertex를 합칩니다."
+      ]
+    }
+  ],
+  "performance": [
+    "폴리곤 수가 수백만 개에 달하는 고해상도 AI 메쉬는 Decimate 적용 시 Viewport가 멈출 수 있습니다.",
+    "Modifier를 적용하기 전 원본 메쉬를 복제(Shift + D)하여 백업을 유지합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "정리 후 외곽선이 찌그러지거나 구멍이 생깁니다.",
+      "fix": "Decimate 옵션에서 Boundary Preserve를 활성화한 후 Ratio를 조절합니다."
+    },
+    {
+      "symptom": "Non-Manifold 선택 시 불필요한 면이 너무 많이 잡힙니다.",
+      "fix": "Merge by Distance를 먼저 실행해 겹쳐 있는 Vertex를 정리합니다."
+    },
+    {
+      "symptom": "메쉬 정리 후 렌더링 시 표면이 깨져 보입니다.",
+      "fix": "Edit Mode에서 모든 면을 선택한 후 Shift + N을 눌러 법선 방향을 일치시킵니다."
+    }
+  ],
+  "versions": "Blender 4.0 이상 버전에서는 메쉬 정리 메뉴와 Modifier 인터페이스가 개편되어 성능이 향상되었습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20AI%203D%20Model%20Cleanup",
+  "grounded": true,
+  "at": "2026-12-19T01:52:23+00:00"
+}
