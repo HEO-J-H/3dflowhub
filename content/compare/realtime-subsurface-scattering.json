@@ -1,0 +1,90 @@
+{
+  "id": "realtime-subsurface-scattering",
+  "title": "실시간 서브서페이스 스캐터링 프로파일 설정",
+  "task": "Configuring translucent material profiles and scatter radius maps for realistic human skin and organic surfaces in real-time viewports.",
+  "summary": "실시간 뷰포트에서 피부와 유기농 표면의 사실적인 빛 투과를 구현하려면 반투명 재질 프로파일과 산란 반경 맵을 설정해야 합니다. 각 툴은 셰이더 아키텍처와 산란 반경 연산 방식이 달라 세팅 경로와 최적화 접근법에 차이가 있습니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "Properties → Material → Principled BSDF 노드 또는 SSS 관련 파라미터",
+      "how": "Principled BSDF 노드의 Subsurface Weight와 Subsurface Radius 값을 조절하여 빛 투과 효과를 설정합니다.",
+      "strength": "EEVEE Next와 Cycles에서 실시간으로 정밀한 산란 시뮬레이션 가능",
+      "limit": "복잡한 다중 계층 산란 세팅 시 노드 네트워크가 복잡해짐"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "Material Editor → Arnold Standard Surface 또는 V-Ray Mtl",
+      "how": "재질 편집기에서 SSS 관련 파라미터인 Subsurface Weight와 Radius를 활성화하고 텍스처를 연결합니다.",
+      "strength": "V-Ray와 Arnold를 통한 오프라인 및 실시간 뷰포트의 뛰어난 광학 정확도",
+      "limit": "실시간 뷰포트 프리뷰가 렌더러에 따라 다르게 표시됨"
+    },
+    {
+      "tool": "Maya",
+      "where": "Hypershade → Arnold Standard Surface 또는 USD Preview Surface",
+      "how": "Hypershade에서 Standard Surface 셰이더의 Subsurface 항목을 열고 산란 반경과 색상을 설정합니다.",
+      "strength": "VFX 파이프라인 표준에 맞춘 정밀한 빛 투과 제어",
+      "limit": "실시간 뷰포트(Viewport 2.0)에서 최종 렌더와 동일한 결과 확인이 어려움"
+    },
+    {
+      "tool": "Houdini",
+      "where": "Network View → Principled Shader VOP 또는 Karma Material Builder",
+      "how": "VOP 네트워크에서 Subsurface 속성을 설정하고 산란 반경 맵을 연결하여 투과 효과를 구현합니다.",
+      "strength": "절차적 두께 데이터와 연계한 유연한 산란 제어",
+      "limit": "아티스트 친화적인 실실시간 뷰포트 설정 과정이 복잡함"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Material Editor → Shading Model (Subsurface Profile)",
+      "how": "머티리얼 세부 정보에서 Shading Model을 Subsurface Profile로 변경하고 SSS Profile 자산에 반경을 설정합니다.",
+      "strength": "게임과 실시간 시네마틱에서 즉각적인 고품질 SSS 렌더링",
+      "limit": "프로파일 별도 생성 및 셰이더 컴파일 필요"
+    },
+    {
+      "tool": "Marmoset Toolbag",
+      "where": "Material Inspector → Subsurface Scattering",
+      "how": "재질 속성에서 Subsurface 메뉴를 활성화하고 Scatter Radius와 Depth를 조절하여 피부 투과를 표현합니다.",
+      "strength": "실시간 뷰포트에서 즉각적인 결과 확인과 뛰어난 속도",
+      "limit": "외부 DCC와 셰이더 결과물 간의 미세한 차이 발생"
+    },
+    {
+      "tool": "Substance Painter",
+      "where": "Texture Set Settings → Additional Maps → Thickness 베이킹",
+      "how": "두께 맵을 베이킹하여 셰이더 채널에 할당하고 SSS 강도를 조절하여 뷰포트에서 빛 투과를 시뮬레이션합니다.",
+      "strength": "직관적인 텍스처 베이킹 및 실시간 뷰포트 피드백",
+      "limit": "실제 엔진의 셰이더 계산 방식과 완전히 일치하지는 않음"
+    }
+  ],
+  "pick": [
+    {
+      "case": "실시간 게임 엔진에서 디지털 휴먼 피부 렌더링",
+      "tool": "Unreal Engine",
+      "why": "Subsurface Profile 셰이딩 모델을 통해 고성능 실시간 SSS와 뛰어난 비주얼을 동시에 확보할 수 있습니다."
+    },
+    {
+      "case": "빠른 룩개발과 실시간 뷰포트 확인",
+      "tool": "Marmoset Toolbag",
+      "why": "직관적인 재질 속성 창에서 지연 없이 즉각적인 빛 투과 결과물을 확인할 수 있습니다."
+    },
+    {
+      "case": "블렌더 기반의 캐릭터 에셋 제작 및 렌더링",
+      "tool": "Blender",
+      "why": "Principled BSDF 노드 하나로 간편하게 피부 산란 효과를 세팅하고 EEVEE Next로 실시간 확인이 가능합니다."
+    }
+  ],
+  "handoff": [
+    "FBX 또는 USD로 에셋을 내보낼 때 산란 반경과 두께 맵이 올바른 채널에 매핑되었는지 확인합니다.",
+    "툴 간 단위(Scale) 차이로 인해 산란 반경(Scatter Radius)의 물리적 값이 달라지므로 가져온 직후 스케일을 검증합니다.",
+    "머티리얼과 텍스처 파일명을 일관되게 유지하여 엔진 간 연결 오류를 방지합니다."
+  ],
+  "apply": [
+    "Substance Painter에서 베이킹한 두께 맵을 언리얼 엔진의 SSS 프로파일에 연결하여 사실적인 귀와 코의 빛 투과를 표현합니다.",
+    "블렌더의 지오메트리 노드와 연계해 유기농 표면의 두께 데이터를 동적으로 생성하고 SSS에 활용합니다.",
+    "실시간 뷰포트 프리뷰를 활용하여 조명 각도에 따른 피부 반투명 효과를 실시간으로 조율합니다."
+  ],
+  "pitfalls": [
+    "{'mistake': '산란 반경 값이 너무 높아 피부가 플라스틱처럼 보임', 'fix': '실제 피부 물리 규격에 맞춰 Scatter Radius 값을 낮추고 맵의 범위를 조절합니다.'}",
+    "{'mistake': '두께 맵이 없어 모든 영역의 빛 투과가 동일하게 일어남', 'fix': 'Substance Painter 등에서 두께 맵을 다시 베이킹하여 얇은 부분과 두꺼운 부분을 구분합니다.'}",
+    "{'mistake': '실시간 뷰포트와 최종 렌더 결과물의 차이 발생', 'fix': '각 툴의 셰이더 아키텍처 특성을 고려해 뷰포트 품질 설정과 렌더 엔진 설정을 일치시킵니다.'}"
+  ],
+  "at": "2026-12-19T09:55:30+00:00"
+}

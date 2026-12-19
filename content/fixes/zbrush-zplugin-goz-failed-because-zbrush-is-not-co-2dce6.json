@@ -4,25 +4,27 @@
   "tool": "ZBrush",
   "error": "Zplugin: GoZ failed because ZBrush is not communicating with host application",
   "title": "Zplugin: GoZ failed because ZBrush is not communicating with host application 오류",
-  "summary": "Zplugin: GoZ failed because ZBrush is not communicating with host application 오류는 ZBrush와 외부 3D 프로그램(Maya, 3ds Max, Photoshop 등) 간의 통신 연결이 끊어졌거나 호스트 프로그램이 응답하지 않을 때 발생합니다.",
+  "summary": "Zplugin: GoZ failed because ZBrush is not communicating with host application 오류는 ZBrush와 외부 3D 프로그램 간 통신 연결이 끊어졌을 때 발생합니다. 경로 재설정이나 백그라운드 프로세스 정리로 해결합니다.",
   "causes": [
-    "외부 3D 프로그램(호스트 Application)이 백그라운드에서 비정상적으로 종료되었거나 멈춘 경우",
-    "GoZ 설정에서 지정된 경로의 실행 파일이 실행되지 않았거나 권한 문제로 통신이 차단된 경우",
-    "동일 프로그램의 여러 버전이 설치되어 있어 GoZ가 올바른 프로세스를 찾지 못하는 경우"
+    "외부 3D 프로그램이 백그라운드에서 멈춘 경우 — 작업 관리자에서 잔여 프로세스를 확인합니다.",
+    "GoZ 설정 경로가 잘못 지정된 경우 — ZBrush Preferences 메뉴에서 경로를 확인합니다.",
+    "권한 문제로 통신이 차단된 경우 — 관리자 권한 실행 여부로 확인합니다."
   ],
   "steps": [
-    "작업 관리자(Task Manager)를 열어 실행 중인 3D 프로그램(Maya, 3ds Max 등)의비정상 프로세스를 강제 종료합니다.",
+    "Ctrl + Shift + Esc 키를 눌러 작업 관리자(Task Manager)를 엽니다.",
+    "백그라운드 프로세스 목록에서 실행 중인 3D 프로그램(Maya, 3ds Max 등)의 잔여 프로세스를 찾아 Mouse 우클릭 후 '작업 끝내기'를 누릅니다.",
     "연동하려는 외부 3D 프로그램을 단독으로 먼저 실행하여 정상적으로 켜지는지 확인합니다.",
-    "ZBrush의 Zplugin 메뉴에서 GoZ 버튼을 눌러 연동할 프로그램을 다시 지정합니다.",
-    "ZBrush 상단의 Preferences 메뉴에서 GoZ 섹션을 찾아 경로(Path)를 재설정하거나 'Force Reinstall'을 실행합니다."
+    "ZBrush를 실행한 뒤 상단 메뉴 바에서 Preferences → GoZ 순으로 이동합니다.",
+    "GoZ 설정 패널에서 경로(Path)를 재설정하거나 'Force Reinstall' 버튼을 클릭합니다.",
+    "Zplugin 메뉴에서 연동할 호스트 Application을 다시 지정합니다."
   ],
   "check": [
     "ZBrush에서 GoZ 버튼을 눌렀을 때 외부 프로그램이 정상적으로 실행되면서 메쉬가 넘어오는지 확인합니다.",
-    "오류팝업 없이 Viewport 전환 및 데이터 전송이 원활하게 이루어지는지 확인합니다."
+    "오류 팝업 없이 Viewport 전환 및 데이터 전송이 원활하게 이루어지는지 확인합니다."
   ],
   "prevent": [
-    "ZBrush와 연동할 외부 프로그램을 실행한 상태에서 GoZ 기능을 사용합니다.",
-    "백신 프로그램이나 방화벽이 ZBrush와 호스트 프로그램 간의 로컬 통신을 차단하지 않도록 예외 처리를 설정합니다."
+    "ZBrush와 연동할 외부 프로그램을 먼저 실행한 상태에서 GoZ 기능을 사용합니다.",
+    "방화벽이나 백신 프로그램이 ZBrush와 호스트 프로그램 간의 로컬 통신을 차단하지 않도록 예외 처리를 설정합니다."
   ],
   "keywords": [
     "GoZ 통신 오류",
@@ -46,5 +48,21 @@
       "author": "Anastasia Melnichuk"
     }
   ],
-  "visuals_at": "2026-12-05T05:19:28+00:00"
+  "visuals_at": "2026-12-05T05:19:28+00:00",
+  "improved_at": "2026-12-19T09:55:18+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "GoZ 버튼을 눌러도 외부 프로그램이 반응하지 않을 때 → Preferences → GoZ 에서 경로를 수동으로 다시 지정합니다.",
+    "특정 버전의 프로그램만 연동되지 않을 때 → 여러 버전이 설치되어 있는지 확인하고 기본 실행 경로를 최신 버전으로 맞춥니다."
+  ],
+  "faq": [
+    {
+      "q": "GoZ 경로를 다시 잡아도 계속 연결 오류가 나요.",
+      "a": "ZBrush와 외부 프로그램 모두 관리자 권한으로 실행해 보거나, 방화벽 설정에서 로컬 통신이 차단되었는지 확인하세요."
+    },
+    {
+      "q": "여러 3D 프로그램이 설치되어 있을 때는 어떻게 하나요?",
+      "a": "Preferences → GoZ 메뉴에서 각 프로그램별 실행 파일 경로가 올바른 버전의 폴더를 가리키고 있는지 확인해야 합니다."
+    }
+  ]
 }
