@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Copy and Transform SOP",
   "title": "Copy and Transform — 반복 복제",
-  "summary": "Copy and Transform SOP는 Houdini에서 입력 지오메트리를 복제하며 위치와 회전, 크기를 변형하는 노드입니다. 나무 군집이나 나선형 구조물을 만들 때 씁니다.",
+  "summary": "Copy and Transform SOP는 Houdini에서 지오메트리를 복제하고 연속적인 변형을 적용하는 기능입니다. 나선형 구조물이나 반복 패턴을 만들 때 씁니다.",
   "when": [
-    "포인트마다 복제된 오브젝트의 스케일과 회전을 다양하게 주고 싶을 때",
-    "지오메트리를 복제하면서 높이나 회전각을 순차적으로 변화시키고 싶을 때",
-    "Copy to Points 노드 이후에 개별 복제본의 변형을 한 번에 제어하고 싶을 때"
+    "지오메트리를 복제하면서 위치와 회전, 크기를 순차적으로 변화시키고 싶을 때",
+    "원본을 포함한 최종 오브젝트 개수를 지정해 여러 개를 복제할 때",
+    "복제본마다 고유한 복제 번호 속성을 부여해 제어하고 싶을 때"
   ],
   "steps": [
     "네트워크 뷰에서 Tab 키를 누른다.",
-    "Copy and Transform을 검색해 노드를 생성한다.",
-    "첫 번째 입력에 복제할 소스 지오메트리를 연결한다.",
-    "두 번째 입력에 대상 포인트 소스를 연결한다.",
-    "파라미터 뷰에서 Transform 탭을 열어 위치, 회전, 크기 값을 조절한다."
+    "Copy and Transform을 입력해 노드를 생성한다.",
+    "입력에 복제할 소스 지오메트리를 연결한다.",
+    "파라미터 뷰에서 Total Number에 총 오브젝트 개수를 입력한다.",
+    "Transform 탭에서 Translate, Rotate, Scale 값을 조절한다."
   ],
   "params": [
     {
@@ -42,34 +42,36 @@
   ],
   "examples": [
     {
-      "title": "크기와 회전이 무작위인 나무 군집 배치",
+      "title": "회전하며 올라가는 나선형 탑 구조물 만들기",
       "steps": [
-        "Scatter SOP로 지형 위에 포인트를 뿌린다.",
-        "Copy and Transform 노드의 첫 번째에 나무 모델, 두 번째에 Scatter 포인트를 연결한다.",
-        "Rotate의 Y축 회전값을 조절해 나무들이 제각각 회전하게 만든다."
+        "Line SOP나 Grid SOP로 기본 지오메트리를 만든다.",
+        "Copy and Transform 노드를 연결한다.",
+        "Total Number 값을 높여 복제본 개수를 지정한다.",
+        "Rotate Y 파라미터에 일정한 각도를 입력해 위로 갈수록 회전하게 만든다."
       ]
     },
     {
-      "title": "나선형 계단이나 회전하는 탑 구조물 만들기",
+      "title": "메모리를 아끼는 Packed and Instance 활용",
       "steps": [
-        "Line SOP로 수직선을 만들고 포인트를 분할한다.",
-        "Copy and Transform 노드로 계단 디딤판 지오메트리를 포인트마다 복제한다.",
-        "Rotate Y 파라미터에 일정한 각도를 주어 위로 갈수록 회전하도록 설정한다."
+        "복제할 지오메트리를 준비한다.",
+        "Copy and Transform 노드의 파라미터 뷰를 연다.",
+        "Pack and Instance 옵션을 켠다.",
+        "메모리 사용량을 줄이며 Instance 형태로 복제본을 생성한다."
       ]
     },
     {
-      "title": "반복적인 패턴의 기계 부품 배열",
+      "title": "복제본 그룹과 번호 속성 나누기",
       "steps": [
-        "Grid SOP나 Line SOP로 기본 정렬 포인트를 만든다.",
-        "Copy and Transform 노드를 연결해 부품 지오메트리를 배치한다.",
-        "Translate 값을 조절해 부품 간격을 일정하게 맞춘다."
+        "Copy and Transform 노드의 Output Group Prefix에 이름을 입력한다.",
+        "Copy Number Attribute에 속성 이름을 적는다.",
+        "지오메트리 스프레드시트에서 복제 번호와 그룹이 잘 생성되었는지 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "포인트가 없는데 출력이 안 됩니다 → Scatter SOP나 Point SOP로 대상 포인트를 먼저 생성하고 두 번째 입력에 연결한다.",
-    "모든 복제본이 똑같은 모습으로 복제됩니다 → Rotate나 Scale 파라미터에 표현식을 사용하여 랜덤 변동을 준다.",
-    "복제된 오브젝트의 축 중심이 이상하게 회전합니다 → 소스 지오메트리의 피벗 위치가 원점에 있는지 확인한다."
+    "소스 그룹을 지정했는데 패킹이 안 됩니다 → Pack and Instance는 소스 그룹이 지정되지 않은 상태에서만 작동하므로 그룹 설정을 해제한다.",
+    "원본 지오메트리만 남고 복제본이 안 보입니다 → Total Number 값이 1 이하로 설정되어 있는지 확인하고 개수를 늘린다.",
+    "나머지 불필요한 지오메트리가 함께 출력됩니다 → Blast SOP를 연결해 원하는 서브셋만 추출한다."
   ],
   "related": [
     "Copy to Points",
@@ -98,7 +100,10 @@
     "Transform"
   ],
   "at": "2026-11-04T15:19:41.670515+00:00",
-  "improved_at": "2026-12-08T16:49:39.502920+00:00",
-  "improve_note": "요약문 글자수를 기준에 맞추고 불릿과 문체를 가이드에 따라 간결하게 다듬음",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Copy%20and%20Transform%20SOP"
+  "improved_at": "2026-12-19T07:33:12.099066+00:00",
+  "improve_note": "문서 내용을 바탕으로 Pack and Instance 제약 조건과 Total Number 기준 설명, 그리고 불필요한 포인트 입력 관련 오류를 문서에 맞게 바로잡음.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Copy%20and%20Transform%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T07:33:12.099066+00:00",
+  "checked_by": "ai-doc"
 }

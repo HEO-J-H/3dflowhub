@@ -12,11 +12,10 @@
     "팀원들과 공유할 Studio 표준 머티리얼 라이브러리를 구축할 때"
   ],
   "steps": [
-    "에디터 전환: Viewport 창 모서리를 드래그하거나 에디터 타입 메뉴를 열어 Asset Browser를 선택합니다.",
-    "라이브러리 지정: Edit 패널 → Preferences → File Paths의 Asset Libraries 항목에서 자산 폴더 경로를 추가합니다.",
-    "자산 등록: Outliner나 Viewport에서 오브젝트를 선택하고 Mouse 우클릭 후 Mark as Asset을 누릅니다.",
-    "카탈로그 정리: Asset Browser 왼쪽 패널에서 새 카탈로그를 만들고 자산을 드래그하여 분류합니다.",
-    "프로젝트 불러오기: Asset Browser에서 원하는 자산을 뷰포트나 Outliner로 드래그 앤 드롭합니다."
+    "에디터 전환: 영역 모서리를 드래그하여 새 창을 만들고, 상단 좌측 Editor Type 버튼을 눌러 Asset Browser를 선택합니다.",
+    "자산 등록: 뷰포트나 아웃라이너에서 오브젝트를 Mouse 우클릭하고 Mark as Asset을 선택합니다.",
+    "카탈로그 분류: Asset Browser 왼쪽의 라이브러리 영역에서 카탈로그를 생성하고 자산을 정리합니다.",
+    "프로젝트 불러오기: Asset Browser에서 원하는 자산을 드래그 앤 드롭하여 Viewport에 배치합니다."
   ],
   "params": [
     {
@@ -49,31 +48,31 @@
       "title": "가구 모델 라이브러리 구축 및 배치",
       "steps": [
         "의자 모델을 제작한 뒤 우클릭하여 Mark as Asset을 실행합니다.",
-        "Preferences에서 가구 전용 폴더를 Asset Library 경로로 지정합니다.",
+        "파일 경로 설정을 마친 라이브러리 폴더에 저장합니다.",
         "새로운 프로젝트를 열고 Asset Browser에서 의자를 Viewport로 드래그 앤 드롭합니다."
       ]
     },
     {
       "title": "반복 사용하는 머티리얼 등록",
       "steps": [
-        "Shading 탭에서 완성된 나무 재질을 선택합니다.",
-        "Material 속성 창에서 우클릭하여 Mark as Asset을 누릅니다.",
-        "다른 오브젝트에 Asset Browser에서 나무 재질을 드래그하여 적용합니다."
+        "완성된 머티리얼을 선택하고 우클릭하여 Mark as Asset을 누릅니다.",
+        "Asset Browser에서 해당 머티리얼이 표시되는지 확인합니다.",
+        "다른 오브젝트에 Asset Browser에서 머티리얼을 드래그하여 적용합니다."
       ]
     },
     {
-      "title": "노드 그룹 자산화 및 재사용",
+      "title": "Instance 컬렉션 불러오기",
       "steps": [
-        "Geometry Nodes나 Shader Editor에서 재사용할 노드 그룹을 만듭니다.",
-        "우클릭하여 Mark as Asset을 실행해 라이브러리에 등록합니다.",
-        "다른 오브젝트의 노드 에디터로 자산을 끌어와 즉시 적용합니다."
+        "컬렉션을 자산으로 등록한 뒤 Asset Browser를 엽니다.",
+        "컬렉션 자산을 Viewport로 드래그할 때 Instance 옵션을 활성화합니다.",
+        "전체 계층 구조 대신 빈 오브젝트 Instance로 배치되어 씬을 가볍게 유지합니다."
       ]
     }
   ],
   "mistakes": [
-    "자산이 Viewport에 보이지 않음 → Import Method가 올바르게 지정되었는지 확인하고 저장 폴더 경로를 다시 점검합니다.",
-    "머티리얼 텍스처가 깨짐 → 외부 텍스처 경로 유실을 막기 위해 File 메뉴에서 External Data → Pack Resources를 먼저 실행합니다.",
-    "자산 라이브러리 목록에 에셋이 안 뜸 → 해당 파일이 Asset Library로 지정된 폴더 안에 저장되어 있는지 확인합니다."
+    "자산이 라이브러리에 보이지 않음 → 해당 blend 파일이 Asset Library 경로로 지정된 폴더 안에 저장되어 있는지 확인합니다.",
+    "머티리얼 텍스처가 누락됨 → 외부 텍스처 경로 유실을 막기 위해 File 메뉴에서 External Data → Pack Resources를 실행합니다.",
+    "드래그 후 자산이 복제되지 않음 → 헤더의 Import Method 설정이 Link로 되어 있는지 확인하고 Append로 변경합니다."
   ],
   "related": [
     "Geometry Nodes",
@@ -98,7 +97,10 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-04T15:46:01.198650+00:00",
-  "improved_at": "2026-12-08T16:50:09.741836+00:00",
-  "improve_note": "summary를 검색 최적화 기준에 맞춰 수정하고, examples를 3개로 맞추었으며, steps 메뉴 경로를 실제 Blender UI에 맞게 다듬었습니다.",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Asset%20Browser"
+  "improved_at": "2026-12-19T07:33:18.531194+00:00",
+  "improve_note": "에디터 전환 및 자산 등록 경로를 공식 문서 기준으로 간결하게 다듬음.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Asset%20Browser",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T07:33:18.531194+00:00",
+  "checked_by": "ai-doc"
 }

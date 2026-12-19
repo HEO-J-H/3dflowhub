@@ -5,17 +5,17 @@
   "group": "노드",
   "name": "Normal SOP",
   "title": "Normal — 노멀 계산",
-  "summary": "Houdini Normal SOP 노드로 지오메트리의 법선을 계산하고 정렬합니다. 외부 모델의 깨진 면을 교정하거나 하드 표면의 모서리를 정리할 때 사용합니다.",
+  "summary": "Houdini Normal SOP 노드로 포인트, Vertex, Primitive, 디테일 레벨의 표면 법선을 계산하고 정렬합니다. 외부에서 가져온 모델의 깨진 면을 교정하거나 하드 표면 모서리를 제어할 때 사용합니다.",
   "when": [
-    "외부에서 임포트한 모델의 표면 법선이 뒤집혀 라이팅이 깨져 보일 때",
-    "하드 표면 모델링에서 날카로운 모서리와 부드러운 면의 경계를 제어할 때",
-    "포인트나 Primitive 노멀 방향을 기준으로 후속 시뮬레이션을 제어할 때"
+    "외부 모델의 표면 법선이 뒤집혀 렌더링이나 라이팅이 깨져 보일 때",
+    "하드 표면 모델링에서 날카로운 모서리와 부드러운 곡면의 경계를 제어할 때",
+    "폴리곤 수프 Primitive의 Vertex 노멀을 별도로 계산해야 할 때"
   ],
   "steps": [
     "지오메트리 네트워크에서 Tab 키를 누릅니다.",
-    "Normal을 입력하고 Normal SOP 노드를 선택하여 배치합니다.",
-    "대상 노드 하단에 Normal SOP 노드를 연결합니다.",
-    "파라미터 창에서 Compute 모드와 Cusp Angle 값을 조절합니다."
+    "Normal을 입력하고 Normal SOP 노드를 선택해 배치합니다.",
+    "대상 지오메트리를 Normal SOP 노드 입력에 연결합니다.",
+    "파라미터 창에서 Add Normals to 항목과 Cusp Angle, Weighting Method를 조절합니다."
   ],
   "params": [
     {
@@ -44,31 +44,31 @@
       "title": "기계 부품 하드 표면 모서리 정리",
       "steps": [
         "Normal SOP 노드를 지오메트리 스트림에 연결합니다.",
-        "Compute Points를 활성화합니다.",
-        "Cusp Angle을 낮추어 기계 부품의 각진 모서리를 살립니다."
+        "Add Normals to를 Vertices로 설정합니다.",
+        "Cusp Angle 값을 낮추어 기계 부품의 각진 엣지를 살립니다."
       ]
     },
     {
       "title": "뒤집힌 법선 방향 교정",
       "steps": [
-        "라이팅이 검게 깨지는 면을 확인합니다.",
+        "라이팅이 어둡게 깨지는 지오메트리를 확인합니다.",
         "Normal SOP 노드를 추가합니다.",
-        "Reverse Normal 옵션을 켜서 법선 방향을 바깥쪽으로 향하게 합니다."
+        "Reverse Normals 옵션을 켜서 법선 방향을 바깥쪽으로 정렬합니다."
       ]
     },
     {
-      "title": "부드러운 곡면 스무딩 처리",
+      "title": "Vertex 각도 기반 스무딩",
       "steps": [
-        "유기체 모델이나 곡면 지오메트리에 Normal SOP를 연결합니다.",
-        "Compute Points를 켭니다.",
-        "Cusp Angle 값을 높여 폴리곤 경계를 부드럽게 만듭니다."
+        "곡면 지오메트리에 Normal SOP를 연결합니다.",
+        "Weighting Method를 By Vertex Angle로 지정합니다.",
+        "Cusp Angle 값을 높여 폴리곤 경계를 부드럽게 연결합니다."
       ]
     }
   ],
   "mistakes": [
-    "Cusp Angle 값이 너무 높음 → 모든 면이 부드럽게 뭉개져 하드 표면의 각이 사라짐 (해결: Cusp Angle 값을 낮춰 각진 모서리를 복원)",
-    "노멀 방향이 반대로 뒤집혀 있음 → 렌더링 시 안쪽이 비치거나 검게 나옴 (해결: Reverse Normal 옵션을 켜서 방향을 바깥쪽으로 정렬)",
-    "포인트와 Primitive 노멀이 충돌함 → 렌더링 시 Shading이 깨짐 (해결: 필요한 레이어에만 정확히 Normal SOP를 적용)"
+    "Cusp Angle 값이 너무 높음 → 모든 면이 부드럽게 뭉개져 하드 표면 각이 사라짐 (해결: Cusp Angle 값을 낮춰 각진 모서리를 복원)",
+    "노멀 방향이 반대로 뒤집혀 있음 → 렌더링 시 안쪽이 비치거나 어둡게 나옴 (해결: Reverse Normals 옵션을 켜서 방향 정렬)",
+    "컴퓨트 노멀과 유닛렝스 옵션 충돌 → 계산된 노멀과 중복 적용됨 (해결: Compute Normals가 켜진 상태에서는 Make Normals Unit Length 비활성화)"
   ],
   "related": [
     "AttribWrangle",
@@ -97,7 +97,10 @@
     "Normal SOP"
   ],
   "at": "2026-11-04T15:31:04.846918+00:00",
-  "improved_at": "2026-12-08T16:49:58.544998+00:00",
-  "improve_note": "summary 글자 수를 90~150자로 조정하고, examples를 3개로 맞추며 한국어 표현을 정돈함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Normal%20SOP"
+  "improved_at": "2026-12-19T07:33:15.373925+00:00",
+  "improve_note": "Houdini 22.0 공식 문서의 Normal SOP 파라미터와 동작 방식에 맞춰 메뉴 경로, 가중치 옵션, 실수 해결 가이드를 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Normal%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T07:33:15.373925+00:00",
+  "checked_by": "ai-doc"
 }

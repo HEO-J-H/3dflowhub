@@ -5,17 +5,18 @@
   "group": "노드",
   "name": "Reverse SOP",
   "title": "Reverse — 면 방향 뒤집기",
-  "summary": "Houdini의 Reverse SOP는 선택된 폴리곤 메쉬의 면 방향을 반대로 뒤집거나 정렬하여 렌더링 및 라이팅 오류를 해결하는 노드입니다.",
+  "summary": "Houdini의 Reverse SOP는 선택된 페이스와 훌의 정점 순서를 반대로 뒤집거나 순환시키는 기능입니다. 모델링의 방향성을 정렬하거나 U와 V 축을 교환할 때 사용합니다.",
   "when": [
-    "다른 프로그램에서 가져온 모델링의 노멀 방향이 뒤집혀 검게 보일 때",
-    "불리언 연산이나 익스트루드 후 면이 안쪽을 향할 때",
-    "시뮬레이션이나 렌더링 시 노멀 방향을 강제로 반전시켜야 할 때"
+    "Houdini의 Reverse SOP로 폴리곤 페이스와 훌의 정점 순서를 반대로 뒤집거나 순환할 때",
+    "지오메트리 컴포넌트의 U와 V 방향을 교환하거나 위상(Topology)을 유지하며 오프셋을 줄 때",
+    "Primitive 노드의 Face/Hull 탭 기능을 독립된 노드 환경에서 처리할 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누릅니다.",
+    "Viewport에서 뒤집거나 순서를 바꿀 페이스나 hull을 선택하고 Enter를 누릅니다.",
+    "Model 탭에서 Reverse 도구를 클릭합니다.",
+    "또는 네트워크 뷰에서 Tab 키를 누릅니다.",
     "검색창에 Reverse를 입력하고 Reverse SOP 노드를 생성합니다.",
-    "Geometry 파라미터에서 노멀을 뒤집을 대상을 지정합니다.",
-    "Viewport에서 면의 방향이 바깥쪽을 향하는지 확인합니다."
+    "파라미터 에디터의 Vertex 드롭다운 메뉴에서 정점 옵션을 선택합니다."
   ],
   "params": [
     {
@@ -29,34 +30,32 @@
   ],
   "examples": [
     {
-      "title": "외부 파일 Shading 오류 수정",
+      "title": "페이스의 정점 순서 반전하기",
       "steps": [
-        "다른 프로그램에서 가져온 모델링 데이터를 Houdini에 불러옵니다.",
-        "메쉬 노드 하단에 Reverse 노드를 연결합니다.",
-        "Viewport에서 어둡게 나오던 면의 라이팅이 정상적으로 돌아오는지 확인합니다."
+        "Reverse SOP 노드를 지오메트리 네트워크에 배치합니다.",
+        "Source Group에 대상을 지정합니다.",
+        "Vertex 파라미터를 Reverse로 설정해 정점 순서를 바꿉니다."
       ]
     },
     {
-      "title": "내부 시뮬레이션 영역 구성",
+      "title": "U와 V 방향 순서 교환하기",
       "steps": [
-        "구체(Sphere) SOP 노드를 생성합니다.",
-        "하단에 Reverse 노드를 연결하여 노멀을 안쪽으로 뒤집습니다.",
-        "안쪽에서 발생하는 Particle이나 유체 시뮬레이션에 활용합니다."
+        "Geometry Nodes 하단에 Reverse SOP를 연결합니다.",
+        "Swap 파라미터를 활성화해 U와 V를 서로 교환합니다."
       ]
     },
     {
-      "title": "그룹 단위로 노멀 뒤집기",
+      "title": "오프셋으로 정점 시프트하기",
       "steps": [
-        "Group SOP를 사용해 특정 면을 선택합니다.",
-        "Reverse 노드의 Group 파라미터에 해당 그룹 이름을 입력합니다.",
-        "선택한 면의 방향만 반대로 뒤집힙니다."
+        "Reverse SOP 파라미터에서 Shift를 켭니다.",
+        "U Offset과 V Offset 수치를 조절해 정점을 이동합니다."
       ]
     }
   ],
   "mistakes": [
-    "노멀이 정상인데 Reverse를 적용함 → Viewport Display Options에서 Normal 표시를 켜서 실제 방향을 먼저 확인합니다.",
-    "일부 면만 뒤집힌 경우 → 전체를 뒤집지 말고 Group SOP로 해당 면만 지정하거나 PolyDoctor 노드를 사용합니다.",
-    "포인트 노멀과 페이스 노멀이 꼬임 → Normal SOP를 함께 연결해 노멀을 재계산합니다."
+    "노멀이 뒤집히지 않음 → Source Group 설정을 확인하고 대상 페이스나 훌이 올바르게 선택되었는지 점검합니다.",
+    "U와 V 축이 엇갈림 → Reverse U/V 파라미터를 개별적으로 조정하여 원하는 축만 반전시킵니다.",
+    "위치가 어긋남 → Shift 파라미터의 오프셋 값이 잘못 입력되었는지 확인하고 수치를 초기화합니다."
   ],
   "related": [
     "Normal SOP",
@@ -84,7 +83,10 @@
     "Reverse"
   ],
   "at": "2026-11-04T15:46:04.701356+00:00",
-  "improved_at": "2026-12-08T16:51:02.163863+00:00",
-  "improve_note": "단계와 예시, 실수 항목을 3디플로우허브 가이드 스타일에 맞게 구체적으로 보완함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Reverse%20SOP"
+  "improved_at": "2026-12-19T07:33:21.516239+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Model 탭의 Reverse 도구 사용법과 Source Group, Reverse, Swap, Shift, U/V Offset 파라미터 반영.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Reverse%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T07:33:21.516239+00:00",
+  "checked_by": "ai-doc"
 }
