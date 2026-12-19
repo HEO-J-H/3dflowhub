@@ -933,6 +933,13 @@ def test_snapshot_files_not_number_merged():
     assert core.merge_memory("memory/plan.json", b, a) == b
 
 
+def test_search_console_new_rows_survive_merge():
+    # 2026-12-19: 공통 행이 없으면 목록 병합이 원격(옛 1줄)을 유지 → 새 검색 데이터가 11/01부터 버려졌음
+    old = {"at": "2026-11-01T00:00:00", "queries": [{"key": "maxscript", "impressions": 1}]}
+    new = {"at": "2026-12-19T00:00:00", "queries": [{"key": "게임잼", "impressions": 7}, {"key": "마야 mcp", "impressions": 11}]}
+    assert core.merge_memory("memory/search_console.json", old, new) == new
+
+
 def test_staff_marketer_outbox_and_hiring(monkeypatch, tmp_path):
     import json as _j, manager, staff
     monkeypatch.setattr(staff, "ROLES_PATH", tmp_path / "roles.json")
