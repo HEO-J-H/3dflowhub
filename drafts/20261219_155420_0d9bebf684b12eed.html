@@ -1,0 +1,20 @@
+<!-- TITLE: PuzzleGS — 3D Gaussian Splatting 편집형 텍스처 아틀라스 | TAGS: 3D Gaussian Splatting,Texture Atlas,AI 3D,AAAI 2027,Texture Editing,연구·논문 | CATEGORY: AI 3D/가우시안 스플래팅 | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — 3D Gaussian Splatting의 비구조화된 속성을 공통 텍스처 아틀라스로 변환하여 뷰 의존성을 유지하면서도 자유로운 텍스처 수정과 페인팅을 가능하게 하는 PuzzleGS 논문 소개.</p>
+<p style="color:#888;">분류: AI 3D › 가우시안 스플래팅 › 연구·논문</p>
+<h2>PuzzleGS의 핵심 개념과 아틀라스 매핑</h2>
+<p>기존 3D Gaussian Splatting은 외형을 비구조화된 Primitive 속성으로 저장하여 오브젝트 수준의 텍스처 편집이 어렵습니다. PuzzleGS는 표면 정렬 Gauss(surface-aligned Gaussians)를 공유 정식 텍스처 아틀라스 안에서 적응형 퍼즐 조각처럼 조직합니다. 사전 학습된 3D Gaussian Splatting에서 출발해 고정된 재구성 지오메트리와 아틀라스 영역 간의 왜곡 인식 양방향 매핑을 학습합니다.</p>
+<h2>커스텀 래스터라이저와 텍스처 좌표 근사</h2>
+<p>커스텀 래스터라이저는 자코비안 기반 텍스처 좌표 근사를 사용하여 각 서펠(surfel) 풋프린트 내에서 픽셀당 아틀라스 쿼리를 수행합니다. PuzzleGS는 외형을 공유 알베도(albedo), 서펠별 Shading, 뷰 의존적 구면 조화(spherical-harmonics) 잔차로 분해합니다. 지역 알파 텍스처는 서펠 서포트를 제어하며, 잔차 서펠 레이어는 단일 아틀라스로 표현하기 어려운 국소 디테일을 복구합니다.</p>
+<h2>텍스처 교체 및 페인팅의 재학습 생략</h2>
+<p>이 방식을 통해 텍스처 교체와 페인팅 작업은 전역 아틀라스만 수정하게 됩니다. 결과적으로 지오메트리와 나머지 외형 요소를 보존하면서도 추가 재학습 과정이 필요 없습니다. 실험 결과에 따르면 Texture-GS 대비 더욱 일관성 있는 다시점 편집이 가능하며 왜곡이 줄어듭니다.</p>
+<h2>AAAI 2027 채택 및 연구 규모</h2>
+<p>본 논문은 AAAI 2027 메인 트랙에 수락되었으며 총 9페이지 분량으로 8개의 그림과 4개의 표를 포함합니다. 저자들은 Chengkun Li, Kai Chen, Shi Qiu, Jason Ying-Kuen Chan, Qi Dou이며 프로젝트 페이지를 통해 상세 내용을 제공하고 있습니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">AAAI 2027 메인 트랙에 채택된 PuzzleGS는 기존 Texture-GS 방식 대비 텍스처 왜곡을 눈에 띄게 줄이면서도 재학습 없이 아틀라스만 수정해 오브젝트 외형을 바꿀 수 있는 파이프라인을 제시합니다. 재구성 품질을 유지하면서 편집 편의성을 높여야 하는 3D 에셋 제작 Pipeline 텍스처 Baking 및 수정 단계를 크게 단축합니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. PuzzleGS는 어떤 문제를 해결하나요?</b><br/>A. 기존 3D Gaussian Splatting이 지닌 비구조화된 속성 저장 방식을 개선하여, 재학습 없이 공통 텍스처 아틀라스를 통한 자유로운 오브젝트 레벨 텍스처 편집과 페인팅을 가능하게 합니다.</p>
+<p><b>Q. 텍스처를 수정할 때 지오메트리가 변형되나요?</b><br/>A. 아니오. 전역 아틀라스만 수정하므로 기존 재구성된 지오메트리와 남은 외형 요소를 그대로 보존하면서 텍스처 교체가 이루어집니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-19-46ce0fa649130891.html">Coordinate-Reshaped Triplane: 동적 3DGS 압축 효율 개선</a></li><li><a href="https://3dflowhub.kr/p/2026-12-19-5d149ca9781b9a54.html">3D PBR 메시를 릴라이트 가능한 Triplane 기반 3DGS로 고효율 변환</a></li><li><a href="https://3dflowhub.kr/p/2026-12-18-2862d865630fc633.html">Gaussian Splatting 대규모 학습 효율 높이는 Graft 논문</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2612.26152v1" target="_blank" rel="noopener nofollow">PuzzleGS: Learning Editable Texture Atlases from Object-Centric 3D Gaussian Splatting</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>

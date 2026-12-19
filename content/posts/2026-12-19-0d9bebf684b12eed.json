@@ -1,0 +1,75 @@
+{
+  "title_ko": "PuzzleGS: 3DGS 기반 편집 가능한 텍스처 아틀라스 학습",
+  "title": "PuzzleGS: Learning Editable Texture Atlases from Object-Centric 3D Gaussian Splatting",
+  "url": "https://arxiv.org/abs/2612.26152v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "3D Gaussian Splatting",
+    "Texture Atlas",
+    "PuzzleGS",
+    "Neural Rendering",
+    "Texture Editing"
+  ],
+  "summary": "PuzzleGS는 3D Gaussian Splatting의 기하학적 형태를 유지하면서도, 공유 캔버스인 텍스처 아틀라스를 통해 객체 수준의 텍스처 편집을 가능하게 하는 표현 방식을 제안합니다.",
+  "insight": "PuzzleGS가 실무에 도입될 경우, 아티스트들은 복잡한 수많은 Primitive를 직접 수정할 필요 없이 익숙한 2D 텍스처 맵(Albedo Map) 편집만으로 3D Gaussian 모델의 색상과 재질을 일관되게 바꿀 수 있을 것입니다. 특히 뷰 종속적 효과와 음영이 분리되어 텍스처 교체 시 입체감이 무너지는 문제를 해결하므로, AI 기반 3D asset 제작 Pipeline 수정 작업 시간을 크게 단축하는 가능성을 가집니다.",
+  "try_it": [
+    "프로젝트 페이지(https://chengkunli96.github.io/PuzzleGS/)에 접속하여 연구 결과와 시각 자료를 확인합니다."
+  ],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "기존 3D Gaussian Splatting(3DGS)과 2D Gaussian Splatting(2DGS)은 고품질의 재구성능력과 실시간 렌더링을 제공하지만, 외형이 비정형 Primitive 속성(구면 조화 함수 계수 등)에 분산 저장되어 객체 수준의 텍스처 편집이 어렵습니다. 단순한 텍스처 교체는 그림자나 반사 광원 같은 세부 요소를 훼손하게 됩니다. PuzzleGS는 기하학적 구조를 보존하면서도 전통적인 3D Graphics 파이프라인처럼 명확한 텍스처 아틀라스 인터페이스를 제공하는 것을 목표로 합니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "PuzzleGS는 각 Gaussian 서펠(surfel)을 공유 정규 텍스처 Domain 내의 적응형 퍼즐 조각으로 구성합니다. 사전 학습된 3DGS의 기하학적 구조를 고정하고, 왜곡을 고려한 양방향 Neural Network UV Parameterization를 학습합니다. 외형은 공유 알베도(albedo), 서펠별 음영, 시점 종속적인 구면 조화 함수 잔차로 분해하며, 로컬 알파 텍스처가 서펠의 유효 형태를 제어합니다."
+    },
+    {
+      "heading": "방법 (단계)",
+      "body": "1단계에서는 고정된 사전 학습 3DGS 지오메트리로부터 표면 점을 샘플링하고, 주기 일관성과 왜곡 정규화를 활용해 3D 표면과 2D 아틀라스 간의 양방향 맵핑을 학습합니다. 2단계에서는 학습된 역맵핑으로 표면 정렬 Gaussian 서펠을 초기화하고, 공유 알베도 아틀라스 및 알파/음영 텍스처를 최적화한 뒤 국소적 재구성 오차를 복구하기 위한 잔차 서펠 레이어를 추가합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "DTU, BlendedMVS, NeRF Synthetic(Blender) 데이터셋 실험 결과, PuzzleGS는 기존 Texture-GS 대비 시각적으로 눈에 띄게 낮은 텍스처 왜곡과 더 일관된 다중 시점 편집 결과를 보여주면서도, 재구성 중심의 Gaussian 베이스라인에 근접한 렌더링 충실도를 유지했습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "논문 본문 및 아브스트랙트에서는 3DGS 기반의 객체 중심 뷰에서 공유 아틀라스를 통한 텍스처 편집 성능을 입증했으나, Topology가 복잡한 대규모 비동기 장면에 대한 확장성 한계나 실시간 저작 도구 연동에 대해서는 언급하지 않았습니다. 복잡한 표면 접힘 영역에서의 맵핑 한계가 존재할 수 있습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문에서 프로젝트 페이지(https://chengkunli96.github.io/PuzzleGS/)가 제공되며, AAAI-27 채택 논문으로 상세 정보가 공유되고 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "PuzzleGS는 외형 요소를 어떻게 분리합니까?",
+      "a": "공유 알베도(shared albedo), 서펠별 음영(per-surfel shading), 시점 종속적 구면 조화 함수 잔차(view-dependent spherical-harmonics residuals)로 외형을 분해합니다."
+    },
+    {
+      "q": "기존 Texture-GS와 비교하여 어떤 점이 개선되었습니까?",
+      "a": "Texture-GS는 구형태의 Topology만 가정하여 비구형 객체에서 심한 텍스처 왜곡을 유발하지만, PuzzleGS는 왜곡 인지 양방향 맵핑과 퍼즐 조각 개념을 도입해 텍스처 왜곡을 눈에 띄게 낮추고 일관된 편집을 제공합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.26152v1/teaser3.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-19T15:54:20.582013+00:00",
+  "notion_id": "",
+  "id": "2026-12-19-0d9bebf684b12eed",
+  "img_tried": true,
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-19T15:54:28+00:00"
+}

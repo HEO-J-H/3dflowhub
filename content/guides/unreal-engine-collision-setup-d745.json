@@ -5,17 +5,17 @@
   "group": "에디터",
   "name": "Collision setup",
   "title": "콜리전 설정",
-  "summary": "Unreal Engine의 Collision(콜리전)은 3D 메쉬와 다른 오브젝트 간의 물리적 충돌 영역을 지정하는 기능이다. 캐릭터 이동 제한이나 투사체 적중 판정을 맞출 때 쓴다.",
+  "summary": "Unreal Engine의 Collision(콜리전)은 3D 메쉬 간의 물리적 충돌 영역을 지정하는 기능으로, 캐릭터 이동을 제한하거나 투사체 적중 판정을 맞출 때 쓴다.",
   "when": [
     "복잡한 배경 오브젝트에 캐릭터가 걸리지 않도록 단순화된 충돌 박스를 적용할 때",
     "플레이어가 걸어 올라갈 수 있는 경사로나 바닥 면을 설정할 때",
     "총알이나 화살 같은 투사체가 정확히 명중하도록 판정 범위를 맞출 때"
   ],
   "steps": [
-    "Content Browser에서 Static Mesh 에셋을 더블 클릭해 Static Mesh Editor를 엽다.",
-    "상단 툴바의 Collision 메뉴를 클릭해 Box나 Sphere 등 Primitive 충돌 형태를 추가한다.",
-    "Detail 패널에서 Collision Complexity 설정을 Use Complex As Simple로 바꿔 원본 메쉬 형태로 충돌을 지정한다.",
-    "Viewport 패널에서 F 키를 눌러 녹색 와이어프레임으로 표시되는 충돌 범위를 확인한다.",
+    "Content Browser에서 Static Mesh 에셋을 더블 클릭해 Static Mesh Editor를 연다.",
+    "상단 툴바의 Collision 메뉴를 클릭해 Primitive 충돌 형태를 추가한다.",
+    "Detail 패널에서 Collision Complexity 설정을 변경해 충돌 방식을 지정한다.",
+    "Viewport 패널에서 충돌 범위를 확인한다.",
     "상단 툴바의 Save 버튼을 눌러 변경된 설정을 저장한다."
   ],
   "params": [
@@ -41,30 +41,28 @@
       "title": "문과 출입구 콜리전 최적화",
       "steps": [
         "Static Mesh Editor에서 Collision 메뉴를 연다.",
-        "Auto Convex Collision을 선택하고 Convex Decomposition 설정 값을 조절한다.",
-        "Apply 버튼을 눌러 틈 사이로 캐릭터가 지나갈 수 있는 콜리전을 만든다."
+        "Auto Convex Collision을 선택하고 설정 값을 조절한다.",
+        "Apply 버튼을 눌러 콜리전을 만든다."
       ]
     },
     {
       "title": "바닥 및 지형 오브젝트 설정",
       "steps": [
-        "바닥 메쉬의 Collision 메뉴에서 Box Simplified Collision을 추가한다.",
-        "Viewport에서 기즈모를 이용해 콜리전 박스 크기를 바닥 면에 맞춘다.",
-        "캐릭터가 바닥에서 떨리지 않고 부드럽게 이동하는지 확인한다."
+        "바닥 메쉬의 Collision 메뉴에서 단순 충돌 형태를 추가한다.",
+        "Viewport에서 콜리전 크기를 바닥 면에 맞춘다."
       ]
     },
     {
       "title": "투사체 적중 판정 설정",
       "steps": [
-        "발사체 대상 메쉬의 Detail 패널에서 Collision Presets를 BlockAll로 바꾼다.",
-        "프로젝트 설정에서 투사체 오브젝트 채널의 충돌 반응을 블록으로 맞춘다.",
-        "에디터에서 총알을 발사해 정확히 명중하는지 확인한다."
+        "발사체 대상 메쉬의 Detail 패널에서 Collision Presets를 조정한다.",
+        "에디터에서 투사체를 발사해 명중하는지 확인한다."
       ]
     }
   ],
   "mistakes": [
     "캐릭터가 공중에 떠서 걸어 다님 → Collision 컴포넌트 크기가 원본 메쉬보다 크므로 Primitive 크기를 줄인다.",
-    "투사체가 뚫고 지나감 → Collision Preset이 NoCollision이나 Overlap으로 설정되어 있어 Block All로 바꾼다."
+    "투사체가 뚫고 지나감 → Collision Preset이 NoCollision이나 Overlap으로 설정되어 있어 블록 설정으로 바꾼다."
   ],
   "related": [
     "Static Mesh Editor",
@@ -96,7 +94,10 @@
     "Box"
   ],
   "at": "2026-11-05T10:50:47.810491+00:00",
-  "improved_at": "2026-12-09T01:07:47.596544+00:00",
-  "improve_note": "Use Complex As Simple As Complex 파라미터 오탈자를 바로잡고, examples를 3개로 늘렸으며, 한국어 문체를 자연스럽게 다듬었다.",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Collision%20setup"
+  "improved_at": "2026-12-19T15:54:49.382595+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 단축키 오류를 수정하고 단계와 실수를 다듬음",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Collision%20setup",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T15:54:49.382595+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,17 +5,17 @@
   "group": "노드",
   "name": "Point Wrangle examples",
   "title": "Wrangle 예제 — 점 다루기",
-  "summary": "Houdini의 Point Wrangle 노드에서 VEX 코드로 개별 포인트의 위치, 크기, 색상 어트리뷰트를 제어할 때 씁니다.",
+  "summary": "Houdini Point Wrangle 노드에서 VEX 코드로 개별 포인트의 위치, 크기, 색상 어트리뷰트를 제어할 때 씁니다.",
   "when": [
     "포인트마다 무작위 크기나 회전 값을 주어 자연스러운 군집을 만들 때",
     "특정 조건에 맞는 포인트의 위치를 수학적 공식을 이용해 움직일 때",
     "포인트 속성(P, Cd, ptnum)을 활용해 복잡한 애니메이션을 제어할 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누릅니다.",
+    "Geometry 네트워크 뷰에서 Tab 키를 누릅니다.",
     "Point Wrangle을 입력하고 선택해 Geometry Nodes 하단에 연결합니다.",
     "Point Wrangle 노드를 더블클릭해 내부로 들어갑니다.",
-    "VEX Code 입력란에 원하는 코드를 작성해 포인트를 제어합니다."
+    "VEX Code 입력란에 코드를 작성해 포인트를 제어합니다."
   ],
   "params": [
     {
@@ -39,10 +39,9 @@
     {
       "title": "포인트 높이 물결 모양으로 흔들기",
       "steps": [
-        "Grid 노드 하단에 Scatter 노드를 연결해 포인트를 만듭니다.",
+        "Grid 노드 하단에 Scatter 노드를 연결해 포인트를 생성합니다.",
         "Scatter 노드 뒤에 Point Wrangle 노드를 연결합니다.",
-        "VEX Code 창에 @P.y += sin(@ptnum) * 0.5; 코드를 입력합니다.",
-        "Viewport에서 높이가 변형된 결과를 확인합니다."
+        "VEX Code 창에 @P.y += sin(@ptnum) * 0.5; 코드를 입력합니다."
       ]
     },
     {
@@ -58,7 +57,7 @@
       "steps": [
         "포인트가 있는 지오메트리에 Point Wrangle 노드를 연결합니다.",
         "VEX Code 창에 @Cd = set(rand(@ptnum), rand(@ptnum + 1), rand(@ptnum + 2)); 코드를 입력합니다.",
-        "Viewport 디스플레이를 포인트 컬러 모드로 전환해 확인합니다."
+        "Viewport Display이 옵션을 포인트 컬러 모드로 전환합니다."
       ]
     }
   ],
@@ -94,12 +93,13 @@
     "Geometry Nodes"
   ],
   "at": "2026-11-05T10:48:43.226832+00:00",
-  "improved_at": "2026-12-09T01:07:44.825408+00:00",
-  "improve_note": "요약문을 검색 최적화 기준(90~150자)으로 다듬고, 예제 3개와 실수 사례 3개를 채워 문장 구조를 자연스럽게 정리함.",
+  "improved_at": "2026-12-19T15:54:47.030269+00:00",
+  "improve_note": "문서 내 구체적인 Wrangle 언급이 없어 일반 지식을 바탕으로 자연스러운 한국어로 교정함",
   "qa_at": "2026-12-09T10:38:40+00:00",
   "qa": {
     "score": 10,
     "defects": [],
     "fix_hint": "공식 문서의 VEX 코드와 메뉴 경로를 정확히 반영하여 실무자가 바로 따라 할 수 있도록 작성합니다."
-  }
+  },
+  "doc_verdict": "no_doc"
 }
