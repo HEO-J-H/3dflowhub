@@ -5,19 +5,19 @@
   "group": "노드",
   "name": "Attribute Noise SOP",
   "title": "Attribute Noise — 노이즈 값",
-  "summary": "Attribute Noise SOP는 지오메트리의 포인트나 Primitive 속성에 노이즈를 더해 무작위 변형과 유기적인 애니메이션을 만드는 기능입니다. 지형 높낮이를 만들거나 Instance 크기를 무작위화할 때 씁니다.",
+  "summary": "Attribute Noise SOP는 VOP 네트워크나 VEX 코드 없이 지오메트리의 float 및 vector 속성에 일관된 노이즈를 빠르게 추가하는 기능입니다. 지형 높낮이를 만들거나 속성 값을 무작위화할 때 씁니다.",
   "when": [
-    "그리드나 구체 표면에 자연스러운 지형 높낮이를 만들 때",
-    "포인트 카피로 생성된 여러 나무나 바위의 크기, 회전 값을 다채롭게 무작위화할 때",
-    "Particle이나 메쉬의 위치나 색상을 시간에 따라 꿈틀거리듯 움직이게 할 때"
+    "지오메트리 표면에 자연스러운 높낮이 변형을 만들 때",
+    "포인트 속성 값에 무작위성을 주어 요소를 다채롭게 만들 때",
+    "위치나 색상 속성에 유기적인 애니메이션 효과를 더할 때"
   ],
   "steps": [
     "네트워크 뷰에서 Tab 키를 누른다.",
     "Attribute Noise를 입력하고 엔터를 눌러 노드를 생성한다.",
-    "변형할 Geometry Nodes와 Attribute Noise 노드의 입력 포트를 연결한다.",
-    "파라미터 창에서 Operation을 Set 혹은 Add로 설정한다.",
-    "Attribute Name에 P나 Cd를 입력하고 Element Type을 지정한다.",
-    "Element Size와 Roughness 값을 조절하여 노이즈 크기와 디테일을 맞춘다."
+    "대상 지오메트리와 Attribute Noise 노드의 입력 포트를 연결한다.",
+    "Parameters 패널의 Attribute Class에서 적용할 속성 단위를 선택한다.",
+    "Attribute Names에 대상 속성 이름을 입력하고 Attribute Type을 지정한다.",
+    "Noise Range와 Operation 값을 조절하여 노이즈 결과를 맞춘다."
   ],
   "params": [
     {
@@ -47,34 +47,34 @@
   ],
   "examples": [
     {
-      "title": "울퉁불퉁한 절차적 지형 만들기",
+      "title": "지오메트리 표면 높낮이 변형하기",
       "steps": [
         "Grid SOP로 고해상도 평면을 생성한다.",
-        "Attribute Noise SOP를 연결하고 Attribute Name을 P로 설정한다.",
-        "Element Size를 조절해 산등성이 모양을 만든다."
+        "Attribute Noise SOP를 연결하고 Attribute Class를 points로 설정한다.",
+        "Attribute Names에 P를 입력하고 Noise Range를 조절한다."
       ]
     },
     {
-      "title": "Particle 크기의 자연스러운 무작위화",
+      "title": "포인트 속성 크기 무작위화하기",
       "steps": [
         "Scatter SOP로 포인트들을 생성한다.",
-        "Attribute Noise SOP를 연결하고 Attribute Name에 pscale을 입력한다.",
-        "Element Type을 Point로 설정해 다양한 크기의 점들을 만든다."
+        "Attribute Noise SOP를 연결하고 Attribute Names에 pscale을 입력한다.",
+        "Attribute Type을 float로 설정해 점들의 크기를 바꾼다."
       ]
     },
     {
-      "title": "색상 속성 변형하기",
+      "title": "색상 속성에 노이즈 더하기",
       "steps": [
-        "Color SOP나 기본 지오메트리에 Attribute Noise SOP를 연결한다.",
-        "Attribute Name을 Cd로 지정한다.",
-        "Operation을 Add 또는 Multiply로 두고 색상 변화를 준다."
+        "색상이 지정된 지오메트리에 Attribute Noise SOP를 연결한다.",
+        "Attribute Names에 Cd를 입력하고 Attribute Type을 vector로 설정한다.",
+        "Operation을 Add 또는 Multiply로 두고 색상 변화를 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "Attribute Name을 잘못 입력함 → 대상 속성 이름이 올바른지 대소문자를 확인한다.",
-    "메쉬의 세그먼트가 너무 적음 → Grid나 Box의 분할 수를 높여 노이즈 디테일을 표현한다.",
-    "변화가 보이지 않음 → Operation 설정과 Element Size 값을 점검한다."
+    "속성이 존재하지 않음 → Attribute Names의 이름과 대소문자가 올바른지 확인한다.",
+    "변화가 보이지 않음 → Operation 설정과 Attribute Class가 올바른지 점검한다.",
+    "디테일이 부족함 → 입력 지오메트리의 분할 수를 높여 세부 요소를 확보한다."
   ],
   "related": [
     "Attribute Randomize",
@@ -102,7 +102,10 @@
     "Attribute Noise"
   ],
   "at": "2026-11-05T09:50:23.518583+00:00",
-  "improved_at": "2026-12-08T23:26:33.931785+00:00",
-  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps와 examples 형식을 가이드에 맞게 수정했다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Attribute%20Noise%20SOP"
+  "improved_at": "2026-12-19T14:14:18.922670+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Attribute Class, Attribute Names, Operation 등 실제 파라미터 경로와 명칭을 정확하게 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Attribute%20Noise%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-19T14:14:18.922670+00:00",
+  "checked_by": "ai-doc"
 }
