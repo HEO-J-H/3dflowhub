@@ -75,3 +75,14 @@ def test_fix_hidden_only_checked_without_source():
     assert not refs.fix_hidden({**base, "verified": True})
     assert not refs.fix_hidden({"id": "a"})  # 아직 확인 전이면 숨기지 않음
     assert not refs.fix_hidden(base, {"https://3dflowhub.kr/fix/a/"})  # 검색 노출 있으면 유지
+
+
+def test_near_queries_only_page_two(tmp_path, monkeypatch):
+    import gsc, json
+    f = tmp_path / "sc.json"
+    f.write_text(json.dumps({"page_queries": [
+        {"key": "https://3dflowhub.kr/learn/a/", "query": "top", "impressions": 9, "position": 3},
+        {"key": "https://3dflowhub.kr/learn/a/", "query": "near", "impressions": 5, "position": 12},
+        {"key": "https://3dflowhub.kr/learn/a/", "query": "far", "impressions": 5, "position": 40}]}), encoding="utf-8")
+    monkeypatch.setattr(gsc, "GSC_PATH", f)
+    assert gsc.near_queries("/learn/a/") == ["near"]

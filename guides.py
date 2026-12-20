@@ -586,7 +586,7 @@ def improve_order() -> list[dict]:
 
     def score(g):  # 2026-12-13: 원문 대조 안 된 것(공식 문서 주소 있는 것) 먼저 — 확인되면 검색 색인 대상이 됨
         v = int((views.get(g["id"]) or {}).get("views", 0)) if isinstance(views.get(g["id"]), dict) else 0
-        return (not gsc.queries_for(f"/learn/{g['id']}/"), bool(g.get("checked_at")), not _doc_url(g), -v, not any(g["id"] in u for u in seen), g.get("at", ""))
+        return (not gsc.near_queries(f"/learn/{g['id']}/"), not gsc.queries_for(f"/learn/{g['id']}/"), bool(g.get("checked_at")), not _doc_url(g), -v, not any(g["id"] in u for u in seen), g.get("at", ""))
     return sorted(gs, key=score)
 
 
@@ -598,6 +598,7 @@ def improve(max_n: int = 4) -> list[str]:
     done = []
     for g in improve_order()[:max_n]:
         qs = gsc.queries_for(f"/learn/{g['id']}/")  # 실제로 이 가이드가 노출된 검색어 (2026-12-20)
+        near = gsc.near_queries(f"/learn/{g['id']}/")  # 검색 2페이지 근처 검색어 — 본문이 이 질문에 답하게
         doc = _doc_text(_doc_url(g))
         doc = doc if len(doc.strip()) >= 400 else ""  # 검색 주소·JS 페이지는 빈 글(공백 1자) — 그걸 문서로 넘겨 AI가 문서 없이 '확인'을 줬음 (12/14)
         prompt = (
@@ -610,6 +611,8 @@ def improve(max_n: int = 4) -> list[str]:
               ' "examples": exactly 3 {"title","steps": 2-4 strings} concrete practical use cases,\n'
               ' "mistakes": 3-4 strings "common mistake → how to fix",\n'
               ' "when": 3 strings,\n'
+              + (f' People reach this page by searching {near} but it ranks on page 2: make "when", "examples" and "mistakes" '
+                 'directly answer what those searchers want (only facts you are sure of; never stuff keywords),\n' if near else "")
               + (f' "title": Korean page title, max 40 chars, that naturally uses the words people actually searched to find this page: {qs} '
                  '(keep the tool and feature name; no clickbait),\n' if qs else "")
             + ' "summary": 90-150 Korean chars for search results — what it does + when to use it, tool and feature names included,\n'

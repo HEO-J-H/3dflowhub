@@ -92,6 +92,13 @@ def opportunities(n: int = 10) -> list[dict]:
     return sorted(cands, key=lambda r: -r["impressions"])[:n]
 
 
+def near_queries(path: str, n: int = 5) -> list[str]:
+    """이 주소가 검색 2페이지 근처(평균 순위 8~20)에 걸린 검색어 — 본문을 이 검색 의도에 맞게 보강하면 1페이지로 올라올 가능성이 가장 큼 (12/20)."""
+    rows = [r for r in core._load_json(GSC_PATH, {}).get("page_queries", [])
+            if r["key"].endswith(path) and 8 <= (r.get("position") or 0) <= 20]
+    return [r["query"] for r in sorted(rows, key=lambda r: -r["impressions"])[:n]]
+
+
 def queries_for(path: str, n: int = 5) -> list[str]:
     """이 주소(예: '/learn/<id>/')로 노출된 검색어, 노출 많은 순. 제목·설명을 실제 검색어에 맞출 때 씀."""
     rows = [r for r in core._load_json(GSC_PATH, {}).get("page_queries", []) if r["key"].endswith(path)]
