@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Loft compound object",
   "title": "Loft — 경로 따라 단면 잇기",
-  "summary": "3ds Max Loft 컴파운드 오브젝트로 경로를 따라 단면을 입체적으로 이어 붙이는 기능이다. 배관, 몰딩, 손잡이처럼 곡선을 따라 뻗어가는 모델링을 할 때 쓴다.",
+  "summary": "3ds Max의 Loft 컴파운드 오브젝트로 2차원 스플라인 경로를 따라 단면을 입체적으로 이어 붙이는 기능이다. 배관이나 몰딩처럼 곡선을 따라 뻗어가는 모델링을 할 때 쓴다.",
   "when": [
-    "구불구불한 배관이나 전선을 모델링할 때",
-    "건축 외장의 복잡한 몰딩 형태를 만들 때",
-    "단면이 일정하거나 변화하는 손잡이를 만들 때"
+    "구불구불한 배관이나 전선을 입체적인 면으로 만들 때",
+    "건축 외장의 몰딩이나 손잡이처럼 단면을 따라 뻗어가는 형태를 짤 때",
+    "경로를 따라 단면의 크기나 비틀림이 변하는 복잡한 모델을 빚을 때"
   ],
   "steps": [
-    "Create 패널 → Shapes 탭에서 경로로 쓸 Line과 단면으로 쓸 2차원 도형을 각각 그린다.",
-    "경로가 될 Line을 선택한다.",
-    "Create 패널 → Geometry 탭 드롭다운에서 Compound Objects를 고르고 Loft를 누른다.",
-    "Get Shape 버튼을 누르고 Viewport의 단면 도형을 클릭하여 입체 오브젝트를 만든다.",
-    "Modify 패널에서 Path Steps나 Shape Steps를 조절하여 표면을 부드럽게 다듬는다."
+    "경로(Path)로 쓸 스플라인 오브젝트와 단면(Shape)으로 쓸 스플라인을 각각 준비한다.",
+    "경로 또는 단면 중 하나를 선택한 상태로 Create 패널 → Geometry → Compound Objects를 선택한다.",
+    "Object Type 롤아웃에서 Loft를 클릭한다.",
+    "Creation Method 롤아웃에서 Get Shape 또는 Get Path를 클릭한다.",
+    "Viewport에서 나머지 대상 도형을 클릭해 Loft 오브젝트를 생성한다."
   ],
   "params": [
     {
@@ -42,37 +42,34 @@
   ],
   "examples": [
     {
-      "title": "구불구불한 수도관 만들기",
+      "title": "파이프 모델링하기",
       "steps": [
-        "Line으로 관이 지나갈 3차원 경로를 그린다.",
-        "Circle로 관의 단면 크기를 만든다.",
-        "Line을 선택한 상태로 Compound Objects에서 Loft를 실행한다.",
-        "Get Shape을 누르고 Circle을 클릭해 파이프를 완성한다."
+        "경로가 될 Line과 단면이 될 Circle을 각각 그린다.",
+        "Line을 선택한 뒤 Create 패널의 Compound Objects에서 Loft를 누른다.",
+        "Get Shape을 클릭하고 Viewport의 Circle을 선택해 파이프를 완성한다."
       ]
     },
     {
-      "title": "점점 가늘어지는 뿔 형태 만들기",
+      "title": "크기가 변하는 형태 만들기",
       "steps": [
-        "직선이나 곡선 Path를 준비한다.",
-        "Circle Shape을 이용해 기본 Loft 오브젝트를 만든다.",
-        "Modify 패널의 Deformation 롤아웃에서 Scale을 연다.",
-        "Graph 끝점을 아래로 내려 끝이 뾰족한 뿔 모양으로 바꾼다."
+        "Path와 Shape을 준비하고 Loft 오브젝트를 생성한다.",
+        "Modify 패널의 Deformations 롤아웃을 연다.",
+        "Scale을 클릭해 경로를 따라 크기가 변하는 Graph를 조절한다."
       ]
     },
     {
-      "title": "나선형 계단 난간 만들기",
+      "title": "단면 회전시키기",
       "steps": [
-        "Helix shape으로 나선형 경로를 준비한다.",
-        "Rectangle shape으로 손잡이 단면을 만든다.",
-        "Helix를 선택하고 Loft를 적용한 뒤 Get Shape으로 Rectangle을 연결한다.",
-        "Deformation 롤아웃의 Twist를 조절해 나선 경로를 따라 회전하는 난간을 만난다."
+        "경로와 단면 스플라인을 각각 그린 뒤 Loft로 잇는다.",
+        "Modify 패널의 Deformations 롤아웃에서 Twist를 연다.",
+        "Graph를 편집해 경로를 따라 단면이 비틀어지게 만든다."
       ]
     }
   ],
   "mistakes": [
-    "Path Steps나 Shape Steps가 너무 낮아 각져 보여요 → Modify 패널에서 Steps 값을 높여 부드럽게 만든다.",
-    "Path나 Shape의 피벗 위치가 달라 모양이 엉뚱하게 생겨요 → Hierarchy 탭에서 Affect Pivot Only를 켜고 축을 정렬한다.",
-    "스케일이 맞지 않아 모델 크기가 비정상적이에요 → Shape과 Line을 생성할 때 단위를 확인하고 Reset XForm을 적용한다."
+    "Loft 버튼이 비활성화되어 있어요 → 장면에 스플라인 형태의 Shape 오브젝트가 하나 이상 있는지 확인한다.",
+    "Get Shape 버튼을 눌러도 반응이 없어요 → 유효하지 않은 도형이 아닌지 Prompt 라인의 메시지를 확인한다.",
+    "단면이 반대로 뒤집혀 보여요 → Get Shape을 실행할 때 Ctrl 키를 누른 채 클릭해 단면을 뒤집는다."
   ],
   "related": [
     "Sweep",
@@ -104,7 +101,10 @@
     "Circle"
   ],
   "at": "2026-10-31T01:29:48.035693+00:00",
-  "improved_at": "2026-12-14T02:30:06.477505+00:00",
-  "improve_note": "단계 문장을 간결한 평서문으로 다듬고 한국어 어색한 표현을 수정함",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Loft%20compound%20object"
+  "improved_at": "2026-12-20T07:57:01.442551+00:00",
+  "improve_note": "공식 문서의 생성 경로 및 Get Shape, Get Path 동작 기준에 맞춰 단계를 수정함",
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Loft%20compound%20object",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T07:57:01.442551+00:00",
+  "checked_by": "ai-doc"
 }
