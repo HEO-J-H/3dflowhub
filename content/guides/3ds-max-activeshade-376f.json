@@ -5,17 +5,17 @@
   "group": "렌더링",
   "name": "ActiveShade",
   "title": "ActiveShade — 실시간 렌더 미리보기",
-  "summary": "3ds Max ActiveShade는 Viewport에서 라이팅과 머티리얼 변경 사항을 실시간으로 미리 볼 수 있는 Interactive 렌더링 기능입니다. 렌더링 결과를 기다리지 않고 즉시 확인할 때 씁니다.",
+  "summary": "3ds Max ActiveShade 기능으로 뷰포트나 창에서 실시간 Interactive 렌더링을 확인하는 방법을 알아봅니다. 최종 결과에 가까운 품질을 보며 라이팅과 재질을 수정할 때 씁니다.",
   "when": [
-    "Light의 위치와 강도를 실시간으로 미세 조정할 때",
-    "최종 렌더링 결과에 가까운 머티리얼을 빠르게 확인할 때",
-    "렌더링 세팅 변경에 따른 노이즈나 품질 변화를 테스트할 때"
+    "라이팅이나 머티리얼을 바꾸며 렌더링 결과를 바로 확인할 때",
+    "Arnold나 ART 렌더러로 씬을 실시간 미리 보기할 때",
+    "스캔라인 렌더러를 쓰면서 플로팅 창으로 렌더링할 때"
   ],
   "steps": [
-    "메인 툴바에서 Render Setup 버튼을 누르거나 F10 키를 누릅니다.",
-    "Render Setup 창 상단의 Target 드롭다운에서 Production 대신 ActiveShade를 선택합니다.",
-    "메인 툴바의 Quick Render 버튼 옆 화살표를 길게 눌러 ActiveShade를 실행합니다.",
-    "렌더링 메뉴에서 ActiveShade를 선택해 전용 창을 엽니다."
+    "Render Setup 대화상자에서 Target을 ActiveShade로 설정하고 Renderer를 Arnold나 ART로 지정합니다.",
+    "Viewport 레이블을 클릭하거나 우클릭한 뒤 ActiveShade를 선택해 Viewport에서 실행합니다.",
+    "스캔라인 렌더러를 쓸 때는 Render 플라이아웃에서 ActiveShade를 골라 독립된 창을 엽니다.",
+    "오브젝트를 움직인 뒤 스캔라인 창을 갱신하려면 창을 우클릭하고 Initialize를 누릅니다."
   ],
   "params": [
     {
@@ -41,34 +41,33 @@
   ],
   "examples": [
     {
-      "title": "실시간 라이팅 셋업",
+      "title": "Viewport에서 ActiveShade 띄우기",
       "steps": [
-        "ActiveShade 창을 띄워 화면 한쪽에 배치한다.",
-        "씬에서 Light를 선택하고 이동 툴로 위치를 바꾼다.",
-        "빛의 방향과 그림자가 변하는 모습을 실시간으로 확인하며 각도를 맞춘다."
+        "Render Setup에서 Target을 ActiveShade로 바꾼다.",
+        "Viewport 레이블을 우클릭한다.",
+        "ActiveShade를 선택해 Viewport에 렌더 화면을 띄운다."
       ]
     },
     {
-      "title": "머티리얼 반사 및 거칠기 조절",
+      "title": "플로팅 창으로 렌더링하기",
       "steps": [
-        "슬롯 머티리얼 에디터를 열고 오브젝트에 적용된 재질을 선택한다.",
-        "거칠기나 광택 파라미터 값을 조절한다.",
-        "ActiveShade 창에서 표면의 하이라이트와 반사 질감 변화를 즉시 확인한다."
+        "Render 플라이아웃을 연다.",
+        "ActiveShade를 선택해 독립된 창을 띄운다."
       ]
     },
     {
-      "title": "렌더 영역 지정으로 부하 줄이기",
+      "title": "스캔라인 창 갱신하기",
       "steps": [
-        "ActiveShade 툴바에서 Draw Region 아이콘을 활성화한다.",
-        "Viewport에서 확인이 필요한 특정 영역만 Mouse로 드래그해 지정한다.",
-        "지정한 영역만 실시간으로 렌더링하여 작업 속도를 높인다."
+        "씬에서 오브젝트를 이동하거나 지오메트리를 바꾼다.",
+        "ActiveShade 창을 우클릭한다.",
+        "Tools 영역에서 Initialize를 선택한다."
       ]
     }
   ],
   "mistakes": [
-    "그래픽카드 Driver 버전 불일치로 크래시 발생 → 최신 안정 버전의 GPU Driver로 업데이트한다.",
-    "복잡한 씬에서 Viewport가 심하게 느려짐 → Draw Region 기능을 사용하여 필요한 부분만 지정해 렌더링 부하를 줄인다.",
-    "머티리얼 수정 사항이 실시간으로 반영되지 않음 → Update 설정이 수동으로 되어 있는지 확인하고 자동 갱신으로 바꾼다."
+    "레거시 Driver를 사용하여 ActiveShade가 실행되지 않음 → Nitrous Driver로 변경한다.",
+    "스캔라인 렌더러가 Viewport에서 표시되지 않음 → 자유 플로팅 ActiveShade 창을 사용한다.",
+    "오브젝트를 움직였는데 스캔라인 창이 갱신되지 않음 → 창을 우클릭하고 Initialize를 실행한다."
   ],
   "related": [
     "Render Setup",
@@ -109,7 +108,10 @@
     ],
     "fix_hint": "공식 UI 메뉴 경로와 단축키를 정확히 검증하고, 초보자가 따라 하기 쉽도록 단계별 번호 매기기를 명확히 하세요."
   },
-  "improved_at": "2026-12-17T19:07:05.979157+00:00",
-  "improve_note": "제공된 정보와 3ds Max 표준 기능에 맞춰 단계와 문체를 다듬음",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20ActiveShade"
+  "improved_at": "2026-12-20T17:58:50.619251+00:00",
+  "improve_note": "공식 문서의 Nitrous 드라이버 제약, 뷰포트 및 플로팅 창 실행 경로, Scanline 초기화 방법을 반영하여 단계와 실수를 수정함",
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20ActiveShade",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T17:58:50.619251+00:00",
+  "checked_by": "ai-doc"
 }

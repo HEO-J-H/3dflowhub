@@ -5,19 +5,18 @@
   "group": "렌더링",
   "name": "Exposure Control",
   "title": "노출 조절(Exposure Control)",
-  "summary": "Exposure Control은 3ds Max에서 렌더링 결과물의 밝기와 노출을 실제 카메라처럼 제어하는 기능이다. 지나치게 밝거나 어두운 장면의 톤을 자연스럽게 맞출 때 쓴다.",
+  "summary": "Civil View에서 렌더링 결과물의 밝기와 색상 범위를 제어하는 Exposure Control 기능이다. 라디오시티나 일조 시스템을 사용하는 렌더링에서 출력 레벨을 조절할 때 쓴다.",
   "when": [
-    "실내 Interior 렌더링에서 창밖의 밝은 빛과 실내 어두운 곳의 대비가 심할 때",
-    "야외 건축 시각화에서 햇빛이 강해 하얗게 타버린 영역을 잡고 싶을 때",
-    "물리적 기반의 렌더러를 사용하여 사실적인 밝기를 구현할 때"
+    "Civil View에서 라디오시티나 일조 시스템을 활용한 렌더링의 밝기를 조절할 때",
+    "기본 스캔라인 렌더러로 정지 영상이나 초안을 렌더링할 때",
+    "움직이는 카메라 애니메이션에서 깜빡임 현상을 방지할 때"
   ],
   "steps": [
-    "Rendering 메뉴에서 Environment를 클릭한다.",
-    "Environment and Effects 대화상자에서 Environment 탭을 연다.",
-    "Exposure Control 영역에서 드롭다운 메뉴를 열고 Photographic Exposure Control을 선택한다.",
-    "Active 체크박스가 켜져 있는지 확인한다.",
-    "Parameters 하단에서 Shutter Speed와 ISO 값을 조절해 밝기를 맞춘다.",
-    "Shift + Q를 눌러 렌더링 결과를 확인한다."
+    "Civil View Explorer를 연다.",
+    "상단 패널에서 Environment And Lighting 브랜치를 클릭한다.",
+    "Exposure Control 항목을 클릭하여 롤아웃을 연다.",
+    "드롭다운 리스트에서 원하는 노출 조절 방식을 선택한다.",
+    "Active 체크박스를 켜서 렌더링에 노출 조절을 적용한다."
   ],
   "params": [
     {
@@ -47,35 +46,34 @@
   ],
   "examples": [
     {
-      "title": "실내 창가 햇빛 표현하기",
+      "title": "기본 스캔라인 렌더러로 정지 영상 렌더링하기",
       "steps": [
-        "Rendering에서 Environment 창을 연다.",
-        "Photographic Exposure Control을 적용한다.",
-        "ISO와 Shutter Speed를 조절하여 실내 가구 디테일을 살린다.",
-        "Burn Highlights 값을 높여 창밖 풍경이 타는 현상을 줄인다."
+        "Civil View Exposure Control 롤아웃을 연다.",
+        "드롭다운 리스트에서 Automatic Exposure Control을 선택한다.",
+        "Active 체크박스를 켠다."
       ]
     },
     {
-      "title": "야간 조명 씬 밝기 확보하기",
+      "title": "움직이는 카메라 애니메이션 제작하기",
       "steps": [
-        "Render Setup에서 물리적 렌더러를 활성화한다.",
-        "Exposure Control에서 ISO 값을 높여 야경의 노출을 올린다.",
-        "Highlights와 Shadows 값을 미세 조정하여 가로등 빛의 대비를 살린다."
+        "Civil View Exposure Control 롤아웃을 연다.",
+        "드롭다운 리스트에서 Logarithmic Exposure Control을 선택한다.",
+        "Active 체크박스를 켠다."
       ]
     },
     {
-      "title": "제품 Studio 렌더링 밝기 맞추기",
+      "title": "야외 일조 시스템 사용 시 과노출 방지하기",
       "steps": [
-        "단색 배경의 제품 씬에서 Exposure Control을 켭니다.",
-        "EV 값을 조절하여 제품의 기본 밝기를 맞춘다.",
-        "White Balance를 조정해 재질의 정확한 색감을 표현한다."
+        "Daylight 시스템을 사용하는 야외 장면에 노출 조절을 적용한다.",
+        "Logarithmic Exposure Control 롤아웃을 연다.",
+        "Exterior 토글을 켜서 과노출을 방지한다."
       ]
     }
   ],
   "mistakes": [
-    "Active 체크박스를 켜지 않아 노출 값이 반영되지 않는 경우 → Exposure Control 패널 상단의 Active를 체크한다.",
-    "Light Multiplier 값을 무리하게 올리다가 노출이 깨지는 경우 → Light 강도는 유지하고 ISO나 EV 값으로 전체 밝기를 제어한다.",
-    "렌더링 결과가 어둡게 나오는 경우 → Exposure Control 방식을 Photographic으로 바꾼 뒤 ISO 값을 올린다."
+    "애니메이션 작업에 Automatic Exposure Control을 사용하는 경우 → 프레임마다 히스토그램이 달라져 화면이 깜빡이므로 Logarithmic Exposure Control을 사용한다.",
+    "카메라가 움직이는 애니메이션에서 잘못된 제어 방식을 쓰는 경우 → 기본 스캔라인 렌더러 환경에서는 Logarithmic Exposure Control을 적용한다.",
+    "야외 일조 씬에서 화면이 지나치게 밝게 나오는 경우 → Logarithmic Exposure Control의 Exterior 토글을 켠다."
   ],
   "related": [
     "Physical Camera",
@@ -107,7 +105,10 @@
     "Photographic Exposure Control"
   ],
   "at": "2026-11-01T02:43:27.655408+00:00",
-  "improved_at": "2026-12-17T12:36:20.298038+00:00",
-  "improve_note": "한국어 어색한 표현과 중복 연결어미를 정돈하고 문장 종결을 일관되게 다듬었다.",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Exposure%20Control"
+  "improved_at": "2026-12-20T17:58:39.206442+00:00",
+  "improve_note": "제공된 공식 문서(Civil View Exposure Control)의 내용에 맞춰 메뉴 경로, 사용 팁, 지원하는 노출 조절 방식과 파라미터를 정확하게 수정함",
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Exposure%20Control",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T17:58:39.206442+00:00",
+  "checked_by": "ai-doc"
 }

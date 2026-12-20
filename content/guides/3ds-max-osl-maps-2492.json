@@ -5,17 +5,16 @@
   "group": "재질",
   "name": "OSL maps",
   "title": "OSL 맵 — 절차적 텍스처",
-  "summary": "OSL 맵은 3ds Max에서 Programming 지식 없이 노드 조합으로 Resolution 제한 없는 절차적 텍스처를 만드는 기능이다. 무한한 디테일의 패턴이나 수학적 노이즈를 표현할 때 쓴다.",
+  "summary": "3ds Max의 OSL 맵 기능으로 Perlage Map, Flow Map Transform, Numbered File Name v2 Map을 활용하는 방법을 안내한다. 절차적 텍스처와 Shader를 생성하고 제어할 때 사용한다.",
   "when": [
-    "Resolution 저하 없는 타일링 패턴이나 벽돌 텍스처를 만들 때",
-    "수학적 알고리즘 기반의 노이즈나 그라데이션을 표현할 때",
-    "커스텀 셰이더나 절차적 효과를 렌더러에 적용할 때"
+    "앤틱 시계 내부와 같은 원형 홈 패턴의 텍스처를 만들 때",
+    "OpenPBR Material에 사용할 2D 플로우 맵을 변환할 때",
+    "이미지 시퀀스 파일 이름의 프레임 범위와 속도를 제어할 때"
   ],
   "steps": [
     "Material Editor Hotkey M을 눌러 재질 편집기 창을 연다.",
-    "Material/Map Browser에서 Maps 카테고리의 OSL 항목을 연다.",
-    "원하는 OSL 맵을 드래그하여 활성 슬롯에 놓는다.",
-    "생성된 OSL 맵 노드를 재질의 Base Color 입력 슬롯에 연결한다.",
+    "Material/Map Browser에서 OSL 항목을 찾는다.",
+    "새로 추가된 Perlage Map이나 Flow Map Transform 등의 OSL 맵을 드래그하여 활성 슬롯에 놓는다.",
     "Parameter Editor에서 세부 수치를 조절한다."
   ],
   "params": [
@@ -42,30 +41,24 @@
   ],
   "examples": [
     {
-      "title": "벽돌 외벽 표현하기",
+      "title": "Perlage Map으로 시계 부품 패턴 만들기",
       "steps": [
-        "Material/Map Browser에서 OSL Brick 맵을 생성한다.",
-        "Brick Width와 Mortar Size를 조절해 벽돌과 줄눈 간격을 맞춘다.",
-        "Roughness를 조절해 표면 불규칙성을 더한다.",
-        "Base Color 슬롯에 연결해 벽돌 재질을 완성한다."
+        "Material/Map Browser에서 Perlage Map을 생성한다.",
+        "랜덤화된 원형 홈의 세부 수치를 조절하여 앤틱 시계 내부의 페를라주 패턴을 만든다."
       ]
     },
     {
-      "title": "절차적 그라데이션 배경 만들기",
+      "title": "Flow Map Transform으로 이방성 표현하기",
       "steps": [
-        "OSL Gradient 맵을 뷰에 생성한다.",
-        "Type을 Radial이나 Linear로 변경한다.",
-        "Color 1과 Color 2에 원하는 색상을 지정한다.",
-        "Self-Illumination 슬롯에 연결해 발광 패널을 만든다."
+        "Flow Map Transform 맵을 생성한다.",
+        "2D 플로우 맵을 OpenPBR Material의 이방성 탄젠트 맵 입력에 맞게 변환한다."
       ]
     },
     {
-      "title": "체커 패턴 바닥재 만들기",
+      "title": "Numbered File Name v2 Map으로 이미지 시퀀스 제어하기",
       "steps": [
-        "Material/Map Browser에서 OSL Checker 맵을 생성한다.",
-        "Frequency 수치를 조절해 타일 간격과 크기를 설정한다.",
-        "Color 1과 Color 2에 서로 다른 색상을 지정한다.",
-        "Base Color 슬롯에 적용한다."
+        "Numbered File Name v2 Map을 생성한다.",
+        "4자리 숫자가 추가된 파일 이름의 프레임 범위와 속도를 조절한다."
       ]
     }
   ],
@@ -104,8 +97,8 @@
     "OSL"
   ],
   "at": "2026-11-01T01:53:28.436667+00:00",
-  "improved_at": "2026-12-17T09:25:25.435559+00:00",
-  "improve_note": "단축키 및 메뉴 경로 표현을 매뉴얼 기준에 맞게 다듬고 한국어 어색함을 수정함",
+  "improved_at": "2026-12-20T17:58:27.659972+00:00",
+  "improve_note": "문서에 언급된 신규 OSL 맵(Perlage Map, Flow Map Transform, Numbered File Name v2 Map) 정보를 반영하여 단계와 예시를 수정함.",
   "qa_at": "2026-12-07T04:17:24+00:00",
   "qa": {
     "score": 8,
@@ -115,5 +108,8 @@
     ],
     "fix_hint": "3ds Max 공식 UI 명칭과 파라미터 이름을 정확히 검증하고 단축키 사용 시 모호함이 없도록 명시해야 합니다."
   },
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20OSL%20maps"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20OSL%20maps",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T17:58:27.659972+00:00",
+  "checked_by": "ai-doc"
 }

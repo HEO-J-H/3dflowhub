@@ -5,19 +5,17 @@
   "group": "개발",
   "name": "Kit extension basics",
   "title": "Kit 확장 만들기 기초",
-  "summary": "NVIDIA Omniverse Kit extension basics로 USD 기반의 Pipeline 커스텀 기능과 UI를 확장하는 방법을 알아봅니다. Python을 활용해 워크플로우를 자동화하고 툴을 직접 만들 때 씁니다.",
+  "summary": "NVIDIA Omniverse Kit extension basics 문서를 바탕으로 Python 스크립트나 다른 익스텐션에서 Kit 익스텐션을 활성화하는 방법을 알아봅니다. 자동화 Script를 작성할 때 씁니다.",
   "when": [
-    "반복적인 3D 에셋 정리 및 Import 과정을 자동화하고 싶을 때",
-    "Omniverse 앱 내에 커스텀 UI 패널이나 툴바를 추가하고 싶을 때",
-    "USD 스테이지 데이터를 실시간으로 조작하는 익스텐션을 개발할 때"
+    "Script 실행 시 특정 Kit 익스텐션을 코드로 바로 켜고 싶을 때",
+    "여러 익스텐션을 다음 프레임에 일괄 활성화하고 싶을 때",
+    "IApp 인터페이스를 통해 익스텐션 상태를 조회하고 관리할 때"
   ],
   "steps": [
-    "Omniverse Launcher를 실행하고 Code 앱을 엽니다.",
-    "상단 메뉴 Window → Extensions를 클릭해 Extension Manager를 엽니다.",
-    "Extension Manager 패널의 상단 톱니바퀴 아이콘을 눌러 커스텀 익스텐션 폴더 경로를 추가합니다.",
-    "Create 탭에서 Python Template을 선택해 새 익스텐션을 생성합니다.",
-    "VS Code에서 해당 폴더의 extension.py 파일을 열어 코드를 수정합니다.",
-    "Extension Manager에서 Reload 버튼을 눌러 변경 사항을 앱에 반영합니다."
+    "omni.kit.app 모듈을 가져와 앱 Instance에 접근합니다.",
+    "get_app().get_extension_manager()로 익스텐션 매니저를 호출합니다.",
+    "즉시 활성화하려면 set_extension_enabled_immediate 메서드를 씁니다.",
+    "다음 프레임에 반영하려면 set_extension_enabled 메서드로 일괄 등록합니다."
   ],
   "params": [
     {
@@ -39,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "커스텀 버튼 UI 추가하기",
+      "title": "즉시 익스텐션 켜기",
       "steps": [
-        "익스텐션 Template의 UI 레이아웃 코드에 ui.Button 함수를 넣습니다.",
-        "버튼을 클릭했을 때 실행할 콜백 함수를 Python으로 작성합니다.",
-        "Extension Manager에서 갱신 버튼을 눌러 Viewport에 버튼이 생성된 것을 확인합니다."
+        "import omni.kit.app 코드를 작성합니다.",
+        "manager.set_extension_enabled_immediate(\"omni.kit.window.about\", True)를 호출합니다.",
+        "print(manager.is_extension_enabled(\"omni.kit.window.about\"))로 활성화 상태를 확인합니다."
       ]
     },
     {
-      "title": "선택된 프림 이름 변경 자동화",
+      "title": "여러 익스텐션 일괄 등록",
       "steps": [
-        "omni.usd 모듈을 불러와 현재 스테이지의 선택된 객체를 가져옵니다.",
-        "반복문을 통해 선택된 모든 USD Prim의 이름을 일괄 변경하는 로직을 작성합니다.",
-        "익스텐션 UI에 실행 버튼을 연결해 원클릭으로 정리를 마칩니다."
+        "omni.kit.app에서 익스텐션 매니저 객체를 가져옵니다.",
+        "manager.set_extension_enabled(\"omni.kit.window.about\", True)를 실행합니다.",
+        "manager.set_extension_enabled(\"omni.kit.window.console\", True)를 이어서 호출합니다."
       ]
     },
     {
-      "title": "USD 스테이지 속성 실시간 확인",
+      "title": "익스텐션 상태 조회하기",
       "steps": [
-        "omni.kit.commands를 이용해 스테이지 변경 사항을 감지하는 이벤트를 등록합니다.",
-        "선택된 프림의 트랜스폼 값을 읽어와 UI 패널에 텍스트로 출력합니다.",
-        "오브젝트를 이동할 때 UI의 수치 값이 실시간으로 갱신되는지 확인합니다."
+        "get_extension_manager()로 매니저를 불러옵니다.",
+        "is_extension_enabled 메서드에 대상 익스텐션 이름을 넣습니다.",
+        "반환된 불리언 값으로 현재 켜져 있는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "익스텐션이 로드되지 않음 → Extension Manager에서 Search Path 경로가 올바르게 추가되었는지 확인",
-    "코드 에러로 앱이 멈춤 → Omniverse Console 창에서 Python Traceback 오류 로그 확인",
-    "UI가 갱신되지 않음 → 익스텐션 패널의 Reload 버튼을 클릭하거나 Hot Reload 옵션 켜기"
+    "익스텐션 이름 오타 → 정확한 익스텐션 ID 문자열을 입력한다",
+    "즉시 반영이 안 됨 → 비즉시 함수는 다음 프레임 업데이트 시 실행되므로 타이밍을 확인한다",
+    "매니저 객체 호출 오류 → get_app() 함수를 통해 올바르게 Instance를 가져왔는지 확인한다"
   ],
   "related": [
     "Universal Scene Description (USD)",
@@ -91,7 +89,10 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-01T10:34:51.876657+00:00",
-  "improved_at": "2026-12-17T12:36:36.788482+00:00",
-  "improve_note": "한국어 표현을 다듬고 오탈자를 수정함",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Kit%20extension%20basics"
+  "improved_at": "2026-12-20T17:58:47.038754+00:00",
+  "improve_note": "문서 내용에 맞춰 Python 코드로 익스텐션을 즉시 또는 일괄 활성화하는 절차로 내용을 수정함.",
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Kit%20extension%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T17:58:47.038754+00:00",
+  "checked_by": "ai-doc"
 }
