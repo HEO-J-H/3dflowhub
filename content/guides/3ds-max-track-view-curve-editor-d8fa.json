@@ -5,18 +5,17 @@
   "group": "메뉴·패널",
   "name": "Track View Curve Editor",
   "title": "Track View 커브 에디터 — 애니메이션 다듬기",
-  "summary": "3ds Max Track View Curve Editor는 애니메이션 커브를 시각적으로 제어하여 Keyframe 타이밍과 감도를 수정하는 도구이다. 기계적인 움직임을 부드럽게 다듬거나 가속감을 바꿀 때 쓴다.",
+  "summary": "3ds Max Track View Curve Editor의 Isolate Curve 기능은 선택한 Keyframe의 커브만 남기고 나머지 커브를 일시적으로 숨겨 화면을 단순화할 때 쓴다.",
   "when": [
-    "Keyframe 사이의 움직임이 너무 기계적이고 딱딱할 때",
-    "공이 튀어 오를 때 착지 순간의 가속감을 강조하고 싶을 때",
-    "카메라 패스 이동 시 출발과 정지가 자연스러운 감속을 원할 때"
+    "Keys Windows에 많은 커브가 표시되어 화면이 복잡할 때",
+    "선택한 Keyframe의 커브만 남기고 일시적으로 숨기고 싶을 때",
+    "특정 애니메이션 트랙에만 집중하여 세밀하게 편집할 때"
   ],
   "steps": [
-    "애니메이션 Keyframe이 적용된 오브젝트를 선택한다.",
-    "Graph Editors 메뉴에서 Curve Editor를 클릭하여 창을 연다.",
-    "좌측 계층 구조 창에서 오브젝트의 애니메이션 트랙을 확장한다.",
-    "Graph 뷰에서 Keyframe 포인트를 선택하고 탄젠트 핸들을 조작하여 곡선 형태를 수정한다.",
-    "툴바의 탄젠트 유형 버튼을 눌러 보간 방식을 바꾼다."
+    "Track View 툴바에서 Hide Non-Selected Curves를 활성화한다.",
+    "Track View > Navigation toolbar > Isolate Curve를 클릭하거나 Curve Editor의 Curves 메뉴에서 Isolate Curve를 실행한다.",
+    "선택한 커브의 Keyframe을 하나 이상 선택한다.",
+    "선택한 Keyframe이 포함된 커브만 남기고 나머지 커브를 일시적으로 숨긴다."
   ],
   "params": [
     {
@@ -46,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "공이 튀어 오르는 애니메이션 타이밍 조절",
+      "title": "많은 오브젝트 중 특정 애니메이션 커브만 보기",
       "steps": [
-        "Position Z 트랙의 바닥에 닿는 Keyframe을 선택한다.",
-        "Break Tangents를 사용하여 양쪽 핸들을 분리한다.",
-        "핸들을 조절하여 바닥에 닿는 순간의 반동과 가속감을 강조한다."
+        "씬에 여러 오브젝트가 있을 때 수정할 오브젝트의 트랙을 선택한다.",
+        "Hide Non-Selected Curves를 켠 후 Isolate Curve를 실행한다.",
+        "선택한 Keyframe이 있는 커브만 남겨 복잡한 화면을 정리한다."
       ]
     },
     {
-      "title": "카메라 회전의 부드러운 출발과 정지",
+      "title": "Keyframe이 많은 복잡한 Graph 화면 단순화하기",
       "steps": [
-        "Rotation 트랙의 시작과 끝 Keyframe을 선택한다.",
-        "Set Tangents to Smooth를 적용하여 부드러운 곡선을 만든다.",
-        "탄젠트 핸들을 조절해 천천히 출발하고 멈추는 효과를 준다."
+        "Keys Windows에서 편집할 Keyframe을 선택한다.",
+        "Mouse 우클릭 메뉴에서 Isolate Curve를 선택한다.",
+        "불필요한 커브를 숨겨 작업 영역을 넓힌다."
       ]
     },
     {
-      "title": "등속 운동을 활용한 기계적 움직임",
+      "title": "격리된 커브 해제하고 전체 보기",
       "steps": [
-        "반복해서 움직여야 하는 왕복 운동 오브젝트의 트랙을 선택한다.",
-        "키프레임들을 모두 선택한 뒤 Set Tangents to Linear를 적용한다.",
-        "가속 구간 없이 일정한 속도로 움직이는 모션을 완성한다."
+        "Isolate Curve가 적용된 상태에서 명령을 다시 실행한다.",
+        "또는 Controller Windows에서 다른 트랙을 선택한다.",
+        "숨겨졌던 전체 커브가 다시 표시된다."
       ]
     }
   ],
   "mistakes": [
-    "Keyframe이 안 보임 → 좌측 Controller 창에서 올바른 트랙이 확장되었는지 확인한다.",
-    "핸들이 같이 움직여서 꺾인 선을 못 만듦 → Lock Tangents가 켜져 있는지 확인하고 Break Tangents를 실행한다.",
-    "곡선을 수정했는데 애니메이션에 반영이 안 됨 → 올바른 Keyframe 포인트를 선택했는지 확인한다."
+    "Isolate Curve를 눌러도 커브가 숨겨지지 않아요 → Hide Non-Selected Curves가 켜져 있는지 확인한다.",
+    "커브가 다 사라졌어요 → Controller Windows에서 다른 트랙을 선택하거나 명령을 다시 눌러 해제한다.",
+    "우클릭 메뉴에 안 보여요 → Track View Key window의 우클릭 메뉴에서 실행해야 한다."
   ],
   "related": [
     "Dope Sheet",
@@ -101,7 +100,10 @@
     "Track View",
     "Curve Editor"
   ],
-  "improved_at": "2026-12-15T01:13:21.517997+00:00",
-  "improve_note": "summary 문장을 가이드라인에 맞게 다듬고, 단계와 실수를 자연스러운 한국어 평서문으로 수정함.",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Track%20View%20Curve%20Editor"
+  "improved_at": "2026-12-20T09:38:02.466701+00:00",
+  "improve_note": "제공된 공식 문서(Isolate Curve) 내용에 맞추어 steps, examples, mistakes, when, summary를 수정함",
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Track%20View%20Curve%20Editor",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T09:38:02.466701+00:00",
+  "checked_by": "ai-doc"
 }

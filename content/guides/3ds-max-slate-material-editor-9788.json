@@ -5,18 +5,17 @@
   "group": "메뉴·패널",
   "name": "Slate Material Editor",
   "title": "Slate 머티리얼 에디터",
-  "summary": "Slate Material Editor는 노드 기반 인터페이스로 머티리얼과 맵을 시각적으로 연결하고 관리하는 3ds Max 기능입니다. 복잡한 Shader 네트워크를 직관적으로 파악하고 수정할 때 사용합니다.",
+  "summary": "Slate Material Editor는 노드와 와이어링을 사용해 머티리얼 구조를 그래픽으로 시각화하고 편집하는 3ds Max 기능입니다. 복잡한 맵 네트워크를 구성할 때 사용합니다.",
   "when": [
-    "여러 맵과 블렌딩이 포함된 복잡한 PBR 머티리얼을 구성할 때",
-    "Compact Material Editor의 슬롯 개수 제한을 극복하고 대규모 프로젝트를 관리할 때",
-    "다른 프로젝트의 머티리얼 노드 네트워크를 뷰 단위로 복사해 재사용할 때"
+    "여러 맵과 Controller를 조합해 복잡한 머티리얼 구조를 설계할 때",
+    "이미 제작된 머티리얼을 단순 적용하는 것보다 세부 요소를 직접 연결하고 수정할 때",
+    "씬에 있는 여러 머티리얼을 뷰 단위로 나누어 체계적으로 관리할 때"
   ],
   "steps": [
-    "메인 툴바에서 Slate Material Editor 아이콘을 클릭하거나 Hotkey M을 눌러 에디터를 엽니다.",
-    "좌측 Material/Map Browser 패널에서 원하는 머티리얼을 우측 빈 뷰 영역으로 드래그합니다.",
-    "Bitmap 맵 노드를 추가한 뒤, 맵 노드의 출력 소켓을 드래그하여 머티리얼의 입력 소켓에 연결합니다.",
-    "머티리얼 노드를 더블 클릭해 Parameter Editor를 열고 세부 속성 값을 조절합니다.",
-    "완성된 머티리얼 노드를 선택한 상태에서 툴바의 Assign Material to Selection 버튼을 눌러 Viewport의 오브젝트에 적용합니다."
+    "메인 툴바에서 Material Editor 플라이아웃을 열거나 Hotkey M을 눌러 Slate Material Editor를 실행합니다.",
+    "Material/Map Browser 패널에서 원하는 머티리얼이나 맵을 드래그하여 활성 View 영역으로 가져옵니다.",
+    "맵이나 Controller의 출력 소켓을 드래그하여 머티리얼 컴포넌트의 입력 소켓에 연결합니다.",
+    "머티리얼 노드를 더블클릭하여 Parameter Editor에서 세부 설정을 조절합니다."
   ],
   "params": [
     {
@@ -46,34 +45,32 @@
   ],
   "examples": [
     {
-      "title": "텍스처 맵 연결하기",
+      "title": "Bitmap 맵 연결하기",
       "steps": [
-        "Material/Map Browser에서 General > Bitmap을 뷰 영역으로 드래그합니다.",
-        "파일 탐색기 창이 나타나면 사용할 이미지 파일을 선택합니다.",
-        "Bitmap 노드의 출력 점을 Physical Material의 Base Color Map 입력 점에 연결합니다."
+        "Material/Map Browser에서 원하는 맵을 찾습니다.",
+        "해당 맵을 활성 View 영역으로 드래그하여 노드를 생성합니다.",
+        "맵 노드의 출력 점을 머티리얼 노드의 입력 점에 연결합니다."
       ]
     },
     {
-      "title": "여러 뷰로 작업 나누기",
+      "title": "창 및 뷰 플로팅하기",
       "steps": [
-        "Slate Material Editor 상단의 탭 영역에서 + 버튼을 눌러 새 뷰를 추가합니다.",
-        "새로 생긴 뷰 탭을 우클릭하여 이름을 지정합니다.",
-        "목적에 맞는 머티리얼 노드들만 따로 배치하여 복잡한 네트워크를 관리합니다."
+        "창의 제목 표시줄을 기본 위치에서 바깥쪽으로 드래그합니다.",
+        "또는 제목 표시줄을 더블클릭하여 원하는 위치에 놓습니다."
       ]
     },
     {
-      "title": "불필요한 노드 정리하기",
+      "title": "Controller 노드로 애니메이션 적용하기",
       "steps": [
-        "작업 중 연결이 끊기거나 사용하지 않는 노드들이 뷰 영역에 쌓였는지 확인합니다.",
-        "에디터 상단 툴바 또는 메뉴에서 Delete Unused Nodes 기능을 실행합니다.",
-        "현재 머티리얼 네트워크와 무관한 미사용 노드들이 정리되어 뷰가 깔끔해집니다."
+        "Material/Map Browser에서 Controller 항목을 확인합니다.",
+        "Controller를 활성 View 영역으로 가져와 머티리얼에 와이어링합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처가 Viewport에 보이지 않음 → 상단 메뉴에서 Show Shaded Material in Viewport가 켜져 있는지 확인합니다.",
-    "노드 연결선이 꼬이고 복잡해짐 → 상단 탭에서 새 뷰를 생성하여 파츠별로 노드를 분산시킵니다.",
-    "수정 사항이 Viewport에 반영되지 않음 → 대상 오브젝트가 선택되었는지, 올바른 머티리얼이 할당되었는지 확인합니다."
+    "노드 세부 속성이 보이지 않음 → 머티리얼 또는 맵 노드를 더블클릭하여 Parameter Editor에 매개변수가 표시되도록 합니다.",
+    "Preview 창이 기본 위치와 다르게 열림 → Preview 창 제목 표시줄을 더블클릭하여 슬레이트 머티리얼 에디터 좌측 상단 기본 위치에 도킹합니다.",
+    "플로팅된 창을 원래 위치로 되돌리고 싶음 → 창의 제목 표시줄을 더블클릭합니다."
   ],
   "related": [
     "Compact Material Editor",
@@ -108,7 +105,10 @@
       "skipped": true
     }
   ],
-  "improved_at": "2026-12-14T20:24:56.318553+00:00",
-  "improve_note": "문서 내 영어 UI 이름과 단축키를 보존하고 자연스러운 한국어 문장으로 다듬음",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Slate%20Material%20Editor"
+  "improved_at": "2026-12-20T09:37:36.449171+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로, 단축키 M, View 및 Parameter Editor 구조에 맞게 단계를 수정했습니다.",
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Slate%20Material%20Editor",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T09:37:36.449171+00:00",
+  "checked_by": "ai-doc"
 }

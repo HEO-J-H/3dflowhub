@@ -5,17 +5,18 @@
   "group": "메뉴·패널",
   "name": "Channel Box and Attribute Editor",
   "title": "채널 박스·어트리뷰트 에디터",
-  "summary": "Maya의 Channel Box와 Attribute Editor는 오브젝트의 변형값 확인과 세부 노드 속성을 제어할 때 쓰는 패널입니다.",
+  "summary": "Maya의 Channel Box와 Attribute Editor로 오브젝트 변형값 확인과 노드 속성 제어하는 방법을 다룬다. 위치나 회전 수치를 잠그거나 해제할 때 쓴다.",
   "when": [
     "오브젝트의 Translate, Rotate, Scale 수치를 정확하게 입력하거나 초기화할 때",
     "오브젝트에 적용된 디테일한 노드 옵션이나 Shader 속성을 수정할 때",
-    "애니메이션 Keyframe을 빠르게 생성하고 관리할 때"
+    "Channel Box에서 특정 어트리뷰트의 값을 잠그거나 해제할 때"
   ],
   "steps": [
-    "메인 화면 우측 상단의 레이아웃 아이콘을 클릭하거나 Hotkey Ctrl + A를 눌러 Attribute Editor를 엽니다.",
-    "Viewport에서 수정할 오브젝트를 Mouse로 선택합니다.",
-    "Channel Box에서 Translate, Rotate, Scale 등의 수치를 직접 입력하거나 드래그하여 기본 변형을 제어합니다.",
-    "세부 노드 속성을 수정하려면 Attribute Editor 탭을 클릭하여 필요한 파라미터 값을 조정합니다."
+    "Viewport에서 오브젝트를 선택합니다.",
+    "Channel Box에서 잠글 어트리뷰트를 우클릭합니다.",
+    "Lock Attribute를 선택해 값을 고정합니다.",
+    "회색 배경으로 바뀐 잠긴 어트리뷰트를 확인합니다.",
+    "속성을 다시 해제하려면 우클릭 후 Unlock Attribute를 선택합니다."
   ],
   "params": [
     {
@@ -45,34 +46,32 @@
   ],
   "examples": [
     {
-      "title": "오브젝트 위치 및 크기 초기화하기",
+      "title": "채널 박스에서 어트리뷰트 잠그기",
       "steps": [
-        "Viewport에서 변형된 오브젝트를 선택합니다.",
-        "Channel Box에서 Translate와 Rotate 값을 0으로 입력합니다.",
-        "Scale 값을 모두 1로 입력하여 기본 크기로 되돌립니다."
+        "씬에서 오브젝트를 선택합니다.",
+        "Channel Box에서 잠글 어트리뷰트를 우클릭합니다.",
+        "Lock Attribute를 선택하여 값을 고정합니다."
       ]
     },
     {
-      "title": "컨스트럭션 히스토리 정리하기",
+      "title": "잠긴 어트리뷰트 확인하기",
       "steps": [
-        "오브젝트를 선택한 상태에서 Channel Box 하단의 Inputs 리스트를 확인합니다.",
-        "메인 메뉴에서 Edit > Delete by Type > History를 실행합니다.",
-        "불필요한 히스토리가 삭제되어 Channel Box의 Inputs 항목이 정리된 것을 확인합니다."
+        "Channel Box에서 잠긴 어트리뷰트의 배경이 회색으로 표시되는지 확인합니다.",
+        "키어블 속성이 아닌 항목은 연한 회색으로 나타나는지 살펴봅니다."
       ]
     },
     {
-      "title": "트랜스폼 수치 동결하기",
+      "title": "어트리뷰트 잠금 해제하기",
       "steps": [
-        "오브젝트를 원하는 위치와 크기로 배치합니다.",
-        "메인 메뉴에서 Modify > Freeze Transformations를 실행합니다.",
-        "Channel Box의 Translate와 Rotate는 0, Scale은 1로 재설정되면서 현재 상태가 기본값으로 지정됩니다."
+        "잠긴 어트리뷰트를 Channel Box에서 우클릭합니다.",
+        "Unlock Attribute를 선택해 잠금을 해제합니다."
       ]
     }
   ],
   "mistakes": [
-    "Scale 값이 1이 아닌 상태에서 모델링이나 스컬프팅을 진행하여 두께가 왜곡되는 경우 → Modify > Freeze Transformations를 실행해 스케일을 1로 고정합니다.",
-    "오랫동안 히스토리를 지우지 않아 파일 용량이 커지고 프로그램이 느려지는 경우 → Edit > Delete by Type > History를 실행해 불필요한 기록을 지웁니다.",
-    "Channel Box에서 수치를 입력했는데 오브젝트가 의도와 다른 방향으로 움직이는 경우 → 오브젝트의 피벗 위치나 로컬/월드 축 설정을 확인하고 수정합니다."
+    "수치가 잠겨서 수정되지 않는 경우 → Channel Box에서 어트리뷰트를 우클릭한 뒤 Unlock Attribute를 선택한다.",
+    "어트리뷰트가 회색으로 표시되어 입력이 안 되는 경우 → 해당 속성이 잠겨 있는지 확인한다.",
+    "키어블 속성과 잠긴 속성을 혼동하는 경우 → 잠긴 속성은 회색 배경으로 표시되는 점을 확인한다."
   ],
   "related": [
     "Outliner",
@@ -100,7 +99,10 @@
     "Channel Box",
     "Layer Editor"
   ],
-  "improved_at": "2026-12-14T23:42:48.603688+00:00",
-  "improve_note": "summary 문장 길이를 조건에 맞게 다듬고 한국어 어색한 표현을 정돈함.",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Channel%20Box%20and%20Attribute%20Editor"
+  "improved_at": "2026-12-20T09:37:41.006712+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 Channel Box의 어트리뷰트 잠금 및 해제 절차와 색상 상태 관련 설명으로 단계를 수정함.",
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Channel%20Box%20and%20Attribute%20Editor",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T09:37:41.006712+00:00",
+  "checked_by": "ai-doc"
 }

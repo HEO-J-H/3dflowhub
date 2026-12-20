@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Smooth Corrective modifier",
   "title": "Corrective Smooth — 변형 후 매끄럽게",
-  "summary": "Blender의 Smooth Corrective modifier는 리깅이나 변형 과정에서 무너진 메쉬 볼륨을 복원한다. 관절 부위가 찌그러질 때 사용한다.",
+  "summary": "Blender의 Smooth Corrective modifier로 리깅이나 변형 과정에서 왜곡된 메쉬를 부드럽게 다듬는다. 관절 부위의 찌그러짐을 완화할 때 쓴다.",
   "when": [
-    "캐릭터 리깅 후 팔꿈치나 무릎 같은 관절 부위가 꺾일 때 찌그러짐을 완화하고 싶을 때",
-    "아마추어 변형이나 다른 디포머로 인해 볼륨이 줄어든 메쉬를 보정할 때",
-    "스킨 웨이트 작업만으로는 해결하기 어려운 미세한 메쉬 왜곡을 매끄럽게 정리할 때"
+    "아마추어 변형 후 팔꿈치나 무릎 같은 관절 부위가 꺾일 때 찌그러짐을 완화하고 싶을 때",
+    "변형으로 인해 줄어든 메쉬 볼륨을 보정할 때",
+    "스킨 웨이트 작업만으로는 해결하기 어려운 미세한 메쉬 왜곡을 정리할 때"
   ],
   "steps": [
     "오브젝트 모드에서 보정이 필요한 메쉬를 선택한다.",
     "Properties 패널 → Modifier Properties 탭을 연다.",
     "Add Modifier 메뉴 → Deform 분류에서 Smooth Corrective를 선택한다.",
-    "Modifier 스택에서 Armature Modifier 바로 아래에 놓는다.",
-    "Factor와 Iterations 값을 조절해 볼륨을 정리한다."
+    "Modifier 스택에서 Armature Modifier 바로 아래에 배치한다.",
+    "Factor와 Repeat 값을 조절해 볼륨을 정리한다."
   ],
   "params": [
     {
@@ -46,30 +46,30 @@
       "steps": [
         "메쉬에 Armature Modifier를 적용한 상태로 둔다.",
         "Smooth Corrective를 추가하고 Armature 바로 아래로 이동한다.",
-        "팔을 굽힌 상태에서 Factor와 Iterations를 조절해 볼륨을 복원한다."
+        "Factor와 Repeat 값을 조절해 볼륨을 복원한다."
       ]
     },
     {
-      "title": "구부러진 파이프의 외곽선 다듬기",
+      "title": "리깅된 캐릭터의 볼륨 손실 복원",
       "steps": [
-        "Simple Deform Modifier로 파이프를 휘어지게 만든다.",
-        "그 아래에 Smooth Corrective Modifier를 추가한다.",
-        "Factor를 높여 꺾인 부분의 각진 면을 매끄럽게 만든다."
+        "아마추어 변형으로 볼륨이 줄어든 부위를 확인한다.",
+        "Smooth Corrective Modifier의 Scale 값을 높여 줄어든 크기를 보완한다.",
+        "Vertex Group을 지정해 특정 부위에만 적용한다."
       ]
     },
     {
-      "title": "옷 주름 메쉬의 미세 왜곡 정리",
+      "title": "서브디비전 전후 메쉬 정렬",
       "steps": [
-        "Cloth 시뮬레이션을 적용한 의류 메쉬를 준비한다.",
-        "시뮬레이션 결과로 튄 표면을 정리하기 위해 Smooth Corrective를 추가한다.",
-        "Iterations를 조절해 자연스러운 주름을 유지하며 잔주름을 다듬는다."
+        "Modifier 스택에 Subdivision Surface나 Mirror가 있는 상태를 확인한다.",
+        "Smooth Corrective의 Rest Source에서 Bind Coordinates를 선택한다.",
+        "Modifier를 바인드하여 왜곡을 방지한다."
       ]
     }
   ],
   "mistakes": [
     "Smooth Corrective가 Armature 위에 있음 → Modifier 스택에서 Armature 아래로 이동한다.",
-    "오브젝트 스케일이 1이 아님 → Object 모드에서 Ctrl+A를 누르고 All Transforms를 적용한다.",
-    "볼륨이 지나치게 줄어듦 → Only Smooth 옵션을 켜거나 볼륨 보정 설정을 조정한다."
+    "Factor 값이 범위를 벗어남 → 0.0에서 1.0 사이로 조절해 메쉬 왜곡을 막는다.",
+    "볼륨이 지나치게 줄어듦 → Scale 값을 높이거나 Only Smooth로 상태를 확인한다."
   ],
   "related": [
     "Armature",
@@ -100,7 +100,10 @@
     "Smooth Corrective"
   ],
   "at": "2026-10-31T00:19:21.219516+00:00",
-  "improved_at": "2026-12-16T18:53:42.436598+00:00",
-  "improve_note": "메뉴 경로 보완 및 텍스트 윤문",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Smooth%20Corrective%20modifier"
+  "improved_at": "2026-12-20T09:37:34.027056+00:00",
+  "improve_note": "문서의 실제 파라미터 이름인 Repeat와 Scale, Rest Source를 반영해 스텝과 파라미터 설명을 수정함.",
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Smooth%20Corrective%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T09:37:34.027056+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,19 @@
   "group": "모델링",
   "name": "Array tool",
   "title": "Array — 규칙적으로 복제·배열",
-  "summary": "3ds Max Array 도구로 객체를 규칙에 따라 반복 복제하여 패턴을 만든다. 건축물 기둥이나 반복 요소를 배열할 때 사용한다.",
+  "summary": "3ds Max Array 도구로 선택한 오브젝트를 1차원, 2차원, 3차원 공간에 규칙적으로 복제한다. 기둥이나 창문처럼 반복되는 요소를 배열할 때 사용한다.",
   "when": [
     "건물의 반복되는 창문이나 기둥 배열을 만들 때",
-    "도시 가로등이나 가드레일 등 선형 구조물을 배치할 때",
-    "톱니바퀴나 원형 배열의 오브젝트를 회전 대칭으로 복제할 때"
+    "3D 공간을 채우는 격자 형태의 오브젝트 배열을 만들 때",
+    "원형으로 오브젝트를 회전 대칭 복제할 때"
   ],
   "steps": [
     "복제할 오브젝트를 선택한다.",
-    "Edit 메뉴에서 Array를 실행한다.",
-    "Array 대화상자에서 1D, 2D, 3D 중 복제 차원을 고른다.",
-    "Transform 탭에서 Move, Rotate, Scale 값을 입력해 간격과 회전을 맞춘다.",
-    "Total 수치를 입력해 전체 개수를 지정한다.",
-    "Type of Object에서 복제 방식을 정하고 대화상자를 닫는다."
+    "Tools 메뉴 → Array를 선택해 Array 대화상자를 연다.",
+    "Array 대화상자에서 Copy, Instance, Reference 중 복제 방식을 고른다.",
+    "Preview 버튼을 켜서 Viewport에서 결과를 실시간으로 확인한다.",
+    "Array Dimensions에서 1D, 2D, 3D 차원을 정하고 Count와 Incremental 행 간격을 설정한다.",
+    "OK를 클릭하여 배열을 생성한다."
   ],
   "params": [
     {
@@ -47,34 +47,36 @@
   ],
   "examples": [
     {
-      "title": "일렬로 늘어선 기둥 배치",
+      "title": "3차원 박스 형태의 티팟 배열 만들기",
       "steps": [
-        "기둥 오브젝트를 선택한다.",
-        "Array 대화상자를 열고 1D를 켠다.",
-        "Move X 값에 간격을 입력하고 Total 개수를 설정한다."
+        "티팟 오브젝트를 선택한 뒤 Tools 메뉴 → Array를 연다.",
+        "Array Transformation에서 Move X 값을 50으로 설정한다.",
+        "Array Dimensions에서 3D를 켜고 1D, 2D, 3D Count를 각각 5, 4, 3으로 지정한다.",
+        "Y와 Z의 행 간격을 각각 80과 100으로 맞추고 OK를 누른다."
       ]
     },
     {
-      "title": "원형 경기장의 좌석 배치",
+      "title": "원형으로 360도 박스 배열 만들기",
       "steps": [
-        "의자 오브젝트의 피벗을 회전 중심점으로 옮긴다.",
-        "Array 대화상자를 열고 Rotate Z 값에 회전 각도를 입력한다.",
-        "Total 개수를 입력해 원형 배치를 완성한다."
+        "Viewport 상단에 얇은 박스를 만들고 Transform Coordinate Center를 켠다.",
+        "Tools 메뉴 → Array를 연다.",
+        "Rotate Z Totals 파라미터에 360.0을 입력한다.",
+        "Array Dimensions에서 1D를 켜고 Count를 12로 설정한 뒤 OK를 누른다."
       ]
     },
     {
-      "title": "계단식으로 점차 커지는 박스 배열",
+      "title": "생성한 배열 수정하기",
       "steps": [
-        "기본 박스 오브젝트를 선택하고 Array 대화상자를 연다.",
-        "Move와 Scale 값을 조절한다.",
-        "Total 수치를 입력해 크기가 변하는 형상을 만든다."
+        "Ctrl+Z를 누르거나 Edit 메뉴 → Undo Create Array로 이전 배열을 취소한다.",
+        "Tools 메뉴 → Array를 다시 연다.",
+        "대화상자에서 파라미터 값을 조정하고 OK를 눌러 새 배열로 교체한다."
       ]
     }
   ],
   "mistakes": [
-    "피벗이 오브젝트 중심에 있어 원형 배열이 엉뚱하게 회전한다 → Hierarchy 탭에서 Affect Pivot Only를 켜고 피벗을 회전 중심점으로 이동한다.",
-    "많은 수량을 Copy로 복제해 나중에 수정하기 어렵다 → 수정 가능성을 고려해 처음부터 Instance 타입으로 복제한다.",
-    "Scale을 과도하게 주어 면이 뒤집힌다 → Incremental Scale 값을 확인하고 리셋한다."
+    "미리보기 결과가 Viewport에 즉시 반영되지 않는다 → Preview 버튼이 꺼져 있는지 확인하고 Preview를 켠다.",
+    "원하는 방향으로 배열이 늘어나지 않는다 → Array Dimensions에서 1D, 2D, 3D 설정과 Count 값을 확인한다.",
+    "이전에 만든 배열 수치가 기억나지 않는다 → Undo로 취소한 뒤 Array 대화상자에서 파라미터를 수정해 다시 생성한다."
   ],
   "related": [
     "Spacing Tool",
@@ -110,7 +112,10 @@
     ],
     "fix_hint": "3ds Max의 메뉴 경로(Edit, Tools 등)를 작성할 때는 공식 UI 기준의 정확한 위치를 검증해야 합니다."
   },
-  "improved_at": "2026-12-14T00:58:30.412320+00:00",
-  "improve_note": "불필요한 꾸밈말을 걷어내고 자연스러운 단문 위주로 문체를 다듬었으며 검색 결과용 요약문의 길이를 맞췄다.",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Array%20tool"
+  "improved_at": "2026-12-20T09:38:00.261296+00:00",
+  "improve_note": "문서에 명시된 메뉴 경로(Tools 메뉴 → Array), 미리보기 기능, 1D·2D·3D 배열 설정 절차를 문서 내용에 맞게 수정함",
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Array%20tool",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T09:38:00.261296+00:00",
+  "checked_by": "ai-doc"
 }
