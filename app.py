@@ -459,7 +459,7 @@ def do_now_box() -> None:
     except Exception:
         todo = []
     hidden = 0
-    if cfg.get("promo_paused"):  # 홍보 쉬는 중엔 '홍보 게시' 할 일로 재촉하지 않음 (보관함·이력 탭에서 관리)
+    if cfg.get("promo_paused"):  # 홍보 쉬는 중엔 '홍보 게시' 할 일로 재촉하지 않음 (설정·기록 탭 › 홍보 접기에서 관리)
         keep = [p for p in todo if not re.search(r"홍보|게시|포스팅", p.get("title", ""))]
         hidden, todo = len(todo) - len(keep), keep
     if not todo:
@@ -523,23 +523,33 @@ today = datetime.now(KST).strftime("%Y-%m-%d")
 if not df.empty:
     df["수집일"] = pd.to_datetime(df["수집일"], errors="coerce", utc=True).dt.tz_convert("Asia/Seoul")
 
-t_home, t_list, t_auto, t_draft, t_set = st.tabs(
-    ["🏠 홈", "📰 글 목록", "🧬 자동화·진화", "🗂 보관함·이력", "🛠 설정"])
+# 2026-12-20 개편: 자주 → 가끔 → 거의 안 씀 순서로 4개 탭. 같은 숫자는 한 곳에만, 쓰지 않는 기능(홍보·티스토리·고단가 점수)은 접어 둠
+t_home, t_seo, t_ai, t_cfg = st.tabs(["🏠 오늘", "🔎 검색·수익", "🤖 AI 관리자", "🛠 설정·기록"])
+PROMO_ON = not cfg.get("promo_paused")
 # 홈 = 예전 '오늘' + '개요·수익' — 휴먼 인터페이스 순서: ① 결정할 일 ② 오늘 숫자 ③ 추이 ④ 무엇이 읽히나 ⑤ 나머지는 접기
 with t_home:
-    # 관제 화면 (2026-12-06): 게이지·막대·추이·상태 불빛이 가운데 허브를 둘러싼 배치 — 한눈에 전체 상태
-    try:
-        import control_center as _cc
-        import streamlit.components.v1 as _components
-        _components.html(_cc.html(_cc.data()), height=860, scrolling=True)
-    except Exception as _e:  # noqa: BLE001
-        st.caption(f"관제 화면을 그리지 못했어요: {_e}")
-    h_dec = st.container()
     h_kpi = st.container()
     h_trend = st.container()
     h_read = st.container()
-    h_promo = st.expander("📣 홍보 대기함 · 🎨 이번 주 작품 소개")
-    h_detail = st.expander("📊 자세히 — 도구 분포·최근 글·방문·검색 유입·광고 수익")
+    with st.expander("🛰 관제 화면 — 허브·게이지로 전체 상태 한눈에"):
+        try:
+            import control_center as _cc
+            import streamlit.components.v1 as _components
+            _components.html(_cc.html(_cc.data()), height=860, scrolling=True)
+        except Exception as _e:  # noqa: BLE001
+            st.caption(f"관제 화면을 그리지 못했어요: {_e}")
+with t_seo:
+    h_detail = st.container()  # 검색 유입·광고 수익·방문 (예전 '자세히' 접기)
+    h_dist = st.expander("📊 도구 분포·최근 글")
+with t_ai:
+    h_dec = st.container()
+    h_show = st.container()
+    t_auto = st.container()
+    t_list = st.expander("📰 글 목록·기초 가이드 검토·실무 팁")
+with t_cfg:
+    t_set = st.container()
+    t_dev = st.expander("🧰 개발자용 기록 — 수집 결과·실행 기록·추천 오픈소스·진화 현황·교훈")
+    t_promo = st.expander("📣 홍보 · 티스토리 · 카페" + ("" if PROMO_ON else " (쉬는 중)"))
 t_rev = h_detail
 
 def render_niche_performance_dashboard() -> None:
@@ -698,7 +708,7 @@ with h_trend:
             st.caption(f"14일 합계 {int(daily.values.sum())}건(소식 {int(daily.values.sum()) - _ng} · 기초 가이드 {_ng}) · 하루 평균 {daily.values.sum() / 14:.1f}건"
                        + (f" · 방문 14일 합계 {int(visits.sum(skipna=True))}회" if visits is not None
                           else " · 날짜별 방문은 다음 방문 통계 수집(3시간마다) 후 함께 표시됩니다"))
-        with h_detail:
+        with h_dist:
             a, b = st.columns(2)
             with a, st.container(border=True):
                 st.markdown("**많이 다룬 도구 Top 10**")
@@ -717,9 +727,6 @@ with h_trend:
                     link = r.get("사이트") if isinstance(r.get("사이트"), str) else r["원문"]
                     st.markdown(f"**[{r['제목']}]({link})**")
                     st.caption(f"{r['도메인']} › {r['카테고리']}" + (f" · {r['유형']}" if r.get("유형") else ""))
-        with h_detail:
-            render_practical_content_metrics()
-            render_cpc_optimization_dashboard()
 
 
 # ─────────────────────────── 글 목록 ───────────────────────────
@@ -1029,6 +1036,7 @@ with t_auto:
             if r.get("playbook"):
                 st.markdown(f"**{r['name']} 직무 교본** (채용 때 AI 관리자가 작성)")
                 st.markdown(r["playbook"])
+with t_promo:
     with st.expander("📣 홍보 채널 설정"):
         chans = st.text_area("마케터가 글을 써 줄 채널 (한 줄에 하나)",
                              "\n".join(cfg.get("promo_channels") or staff.DEFAULT_CHANNELS), height=120,
@@ -1040,6 +1048,7 @@ with t_auto:
 
     st.divider()
     mem = load_remote_memory()
+with t_dev:
     st.subheader("마지막 수집 결과")
     if mem.get("runs"):
         last = mem["runs"][-1]
@@ -1147,7 +1156,7 @@ with t_auto:
         st.markdown((core.ROOT / "TODO.md").read_text(encoding="utf-8"))
 
 # ─────────────────────────── 보관함·이력 (홍보 '나중에'·건너뜀·게시 기록) ───────────────────────────
-with t_draft:
+with t_promo:
     import staff as _staff
     import dash_sites as _ds
     st.subheader("🗂 홍보 보관함")
@@ -1328,6 +1337,7 @@ with t_rev:
 
     st.divider()
     # ── 2) 보조 채널: 티스토리 ─────────────────────────────────
+with t_promo:
     with st.expander("📝 티스토리 (보조 채널 · 하루 3개 발행)"):
         t1, t2, t3 = st.columns(3)
         t1.metric("누적 조회수", latest.get("pv_total", 0))
@@ -1350,6 +1360,7 @@ with t_rev:
 
     st.divider()
     # ── 3) 광고 수익 (채널별) ──────────────────────────────────
+with t_rev:
     st.subheader("🔎 구글 검색 유입 (Search Console)")
     import gsc
     sc = core._load_json(gsc.GSC_PATH, {})
@@ -1621,7 +1632,7 @@ with h_dec:
                     save_manager("직접 작업 완료")
                     st.rerun()
 
-with h_promo:
+with t_promo:
     # 네이버 카페(3dmaxs) 자동 게시 — 승인 모드에선 여기서 승인한 초안만 정해진 요일(월·수·금 20시)에 올라감
     import naver_cafe as _nc
     _cq = _nc.state()["queue"]
@@ -1682,6 +1693,7 @@ with h_promo:
     import showcase as _sc
     sc_items = _sc.load()
     sc_open = [i for i in sc_items if i["status"] in ("candidate", "asked")]
+with h_show:
     st.subheader(f"🎨 이번 주 작품 소개 (진행 중 {len(sc_open)} · 게시 {sum(i['status'] == 'approved' for i in sc_items)})")
     st.caption("커뮤니티에서 좋은 포트폴리오를 찾으면 후보로 등록 → 요청문을 복사해 **작가에게 직접 1:1로** 보내고 → "
                "허락을 받으면 '허락 받음'을 눌러 사이트에 게시합니다. 연락처는 저장하지 않고, 대량 발송은 하지 않습니다.")
@@ -1758,13 +1770,15 @@ with h_kpi:
               (f"{_v_today - _v_yday:+d} 어제 대비" if (_v_today is not None and _v_yday is not None) else None),
               help=f"GoatCounter 3시간마다 갱신 (마지막 {str(_pg.get('at', ''))[11:16] or '-'}) · 하루 중간 값")
     v2.metric("오늘 올린 콘텐츠", f"{_made}개", help="소식 + 기초 가이드 + 도구별 정리 + 오류 해결·바뀐 점")
-    v3.metric("최근 30일 방문", f"{_pg.get('pv_30d', '-')}회")
+    _sc = core._load_json(core.ROOT / "memory" / "search_console.json", {}).get("pages") or []
+    v3.metric("구글 검색 (28일)", f"노출 {sum(r['impressions'] for r in _sc):,}" if _sc else "집계 전",
+              f"클릭 {sum(r['clicks'] for r in _sc)}" if _sc else None, delta_color="off",
+              help="Search Console 하루 1번 수집 · 자세한 검색어는 🔎 검색·수익 탭")
     v4.metric("AI 남은 여력", f"{core.llm_capacity_left()}회", help=f"매일 {core.llm_reset_kst()[-5:]} 리셋 (한국 시간)")
     st.caption(f"오늘 올린 것 — 소식 {done_k['news']} · 기초 가이드 {done_k['guides']} · 오류 해결·바뀐 점 {_fx} · "
                f"도구별 정리 {done_k['roundups']} · 품질 보강 {done_k['enriched']}")
-    st.caption(f"한국 시간 {_today:%m/%d} 0시부터 · AI 남은 여력 {core.llm_capacity_left()}회 "
-               f"(AI 한도는 매일 {core.llm_reset_kst()[-5:]} 리셋)")
-    st.caption(("🤖 자동 모드 켜짐 — AI 관리자가 배분 중" if cfg.get("auto_mode") else "자동 모드 꺼짐 (자동화·진화 탭에서 켜기)")
+    st.caption(f"한국 시간 {_today:%m/%d} 0시부터 · 최근 30일 방문 {_pg.get('pv_30d', '-')}회")
+    st.caption(("🤖 자동 모드 켜짐 — AI 관리자가 배분 중" if cfg.get("auto_mode") else "자동 모드 꺼짐 (🤖 AI 관리자 탭에서 켜기)")
                + (f" · 배분 뉴스 {int(plan_t['alloc'].get('news', 0) * 100)}% · 가이드 {int(plan_t['alloc'].get('guides', 0) * 100)}%"
                   f" · 정리 {int(plan_t['alloc'].get('roundups', 0) * 100)}%" if plan_t.get("alloc") else ""))
 

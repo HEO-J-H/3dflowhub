@@ -56,7 +56,7 @@ def proposals_block(site: str, key: str) -> None:
 
 def outbox_block(site: str, key: str) -> None:
     waiting = [x for x in staff.outbox() if x["status"] == "new" and _site_of(x) == site]
-    st.caption("복사해서 채널에 올린 뒤 '게시함'을 눌러 주세요. 아직 올릴 준비가 안 됐으면 '나중에' — 보관함·이력 탭으로 옮겨집니다.")
+    st.caption("복사해서 채널에 올린 뒤 '게시함'을 눌러 주세요. 아직 올릴 준비가 안 됐으면 '나중에' — 설정·기록 탭 › 홍보 접기의 보관함으로 옮겨집니다.")
     if not waiting:
         st.info("대기 중인 홍보 글이 없습니다")
     for x in waiting[:6]:

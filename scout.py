@@ -1,7 +1,7 @@
 """이번 주 추천 오픈소스 — AI 관리자가 매주 한 번 GitHub 를 둘러보고 3dflowhub 에 쓸 만한 저장소를 고른다.
 
 원칙 (사장님 2026-12-05): GitHub 의 검증된 오픈소스를 항상 참고. 별 많고 최근까지 관리되고 가져다 써도 되는
-라이선스(MIT·Apache·BSD 등)만. 결과는 memory/scout.json → 현황판 '자동화·진화' 탭에 표시. 설치는 사장님이 직접.
+라이선스(MIT·Apache·BSD 등)만. 결과는 memory/scout.json → 현황판 '설정·기록 › 개발자용 기록'에 표시. 설치는 사장님이 직접.
 AI 는 주 1회 1번만 (후보 정리·한국어 설명).
 """
 from __future__ import annotations

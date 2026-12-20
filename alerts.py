@@ -157,7 +157,7 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
         b = manager.board()
         n_new = sum(1 for p in b["proposals"] if p["status"] == "new")
         if n_new:
-            out.append(_alert("info", f"검토할 AI 관리자 제안 {n_new}건", "자동화·진화 탭에서 수락·보류·거절"))
+            out.append(_alert("info", f"검토할 AI 관리자 제안 {n_new}건", "🤖 AI 관리자 탭에서 수락·보류·거절"))
         todo = [p for p in b["proposals"] if p["status"] == "accepted" and not (p.get("action") or {}).get("type")]
         if todo:
             out.append(_alert("info", f"직접 작업 필요한 제안 {len(todo)}건", ", ".join(p["title"] for p in todo[:3])))
