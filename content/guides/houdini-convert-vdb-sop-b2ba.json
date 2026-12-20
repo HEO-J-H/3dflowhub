@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Convert VDB SOP",
   "title": "Convert VDB — 볼륨↔폴리곤",
-  "summary": "Convert VDB 노드는 OpenVDB 볼륨 데이터를 표준 폴리곤 메시나 다른 형태의 볼륨으로 변환하는 기능입니다. 볼륨 기반의 효과를 최종 렌더링이나 다른 프로그램으로 Export 위해 폴리곤 형태로 바꿀 때 씁니다.",
+  "summary": "Houdini의 Convert VDB 노드로 sparse 볼륨과 VDB 데이터를 폴리곤 메시나 다른 형태의 볼륨으로 변환하는 기능입니다. 볼륨 기반 시뮬레이션 결과물을 폴리곤으로 추출하거나 형식을 바꿀 때 씁니다.",
   "when": [
-    "VDB 볼륨으로 연기나 구름 시뮬레이션을 한 뒤 표면을 폴리곤 메시로 추출할 때",
-    "VDB Level Set 데이터를 게임 엔진이나 다른 3D 툴로 Export 위해 폴리곤화할 때",
-    "볼륨 연산 결과를 바탕으로 일반 지오메트리 수정 작업을 하고 싶을 때"
+    "VDB 볼륨으로 제작한 연기나 구름 시뮬레이션을 렌더링용 폴리곤 메시로 바꿀 때",
+    "레거시 볼륨 데이터를 OpenVDB 형식으로 변환하여 효율적으로 다룰 때",
+    "분할된 VDB 볼륨을 참조 폴리곤을 이용해 다시 하나의 폴리곤 표면으로 추출할 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누릅니다.",
-    "convert vdb를 입력하고 Enter를 눌러 Convert VDB 노드를 생성합니다.",
-    "변환할 VDB 볼륨 노드를 Convert VDB 노드의 첫 번째 입력에 연결합니다.",
-    "파라미터 창에서 Convert To 옵션을 Polygons로 선택합니다.",
-    "Isovalue 값을 조절하여 표면의 외곽선을 맞춥니다."
+    "Geometry 노드 내부에서 Tab 키를 누릅니다.",
+    "Convert VDB를 입력하고 Enter를 눌러 Convert VDB 노드를 생성합니다.",
+    "변환할 VDB 볼륨이나 레거시 볼륨을 Convert VDB 노드의 첫 번째 입력에 연결합니다.",
+    "파라미터 패널의 Convert To에서 변환할 대상 형태를 선택합니다.",
+    "Isovalue나 Adaptivity 같은 세부 파라미터를 조절하여 변환 결과를 다듬습니다."
   ],
   "params": [
     {
@@ -38,34 +38,31 @@
   ],
   "examples": [
     {
-      "title": "VDB 연기 시뮬레이션을 폴리곤 지오메트리로 변환",
+      "title": "VDB 연기 시뮬레이션을 폴리곤 메시로 변환",
       "steps": [
-        "Smoke Sim 결과물인 VDB 볼륨 노드를 준비합니다.",
-        "Convert VDB 노드를 연결하고 Convert To를 Polygons로 설정합니다.",
-        "Isovalue와 Adaptivity를 조절하여 매끄러운 덩어리를 만듭니다."
+        "Pyro나 Smoke 시뮬레이션 결과로 생성된 VDB 노드를 Convert VDB 노드의 첫 번째 입력에 연결합니다.",
+        "Convert To를 Polygons로 설정하고 Isovalue를 조절해 표면 외곽선을 맞춥니다."
       ]
     },
     {
-      "title": "VDB Level Set을 이용한 단단한 표면 추출",
+      "title": "레거시 볼륨을 OpenVDB 형식으로 변환",
       "steps": [
-        "VDB Combine 등으로 여러 볼륨을 하나로 합칩니다.",
-        "Convert VDB 노드를 연결해 하나의 폴리곤 표면으로 추출합니다.",
-        "Normal 노드나 PolyReduce 노드를 거쳐 후속 작업을 진행합니다."
+        "기존 Volume 노드를 Convert VDB 노드에 연결합니다.",
+        "Convert To를 VDB로 설정하여 OpenVDB 구조로 바꿉니다."
       ]
     },
     {
-      "title": "폴리곤 메시를 VDB 볼륨으로 다시 변환",
+      "title": "참조 폴리곤을 활용한 분할 VDB 표면 추출",
       "steps": [
-        "일반 폴리곤 Geometry Nodes를 준비합니다.",
-        "Convert VDB 노드를 연결하고 Convert To를 VDB로 설정합니다.",
-        "Voxel Size를 조절하여 볼륨의 Resolution를 맞춥니다."
+        "부서진 VDB 볼륨 데이터를 Convert VDB 노드의 첫 번째 입력에 연결합니다.",
+        "두 번째 입력에 기준이 되는 참조 폴리곤 표면을 연결하여 이음새를 정리합니다."
       ]
     }
   ],
   "mistakes": [
-    "복셀 크기가 너무 작아 속도가 느려짐 → Voxel Size를 키워 시뮬레이션 및 Viewport 속도를 확보합니다.",
-    "표면이 거칠거나 깨짐 → Isovalue 값을 조정하거나 Adaptivity 옵션을 해제하여 면을 고르게 만듭니다.",
-    "폴리곤 개수가 지나치게 많음 → Adaptivity 값을 높여 평평한 영역의 면을 최적화합니다."
+    "VDB를 폴리곤으로 바꿀 때 면이 깨지거나 구멍이 뚫림 → Isovalue 값을 조절하여 표면이 형성되는 기준 지점을 바로잡습니다.",
+    "폴리곤 개수가 지나치게 많아짐 → Adaptivity 값을 높여 평평한 영역의 불필요한 면을 줄입니다.",
+    "Resolution가 너무 높거나 낮음 → VDB Precision이나 Voxel 크기 관련 설정을 확인하여 적절한 밀도를 맞춥니다."
   ],
   "related": [
     "VDB from Polygons",
@@ -93,7 +90,10 @@
     "Convert VDB SOP"
   ],
   "at": "2026-11-06T10:45:35.719357+00:00",
-  "improved_at": "2026-12-09T12:39:14.808292+00:00",
-  "improve_note": "불필요한 수식어를 정리하고, 3개의 예시와 3개의 실수를 자연스러운 한국어로 다듬었습니다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Convert%20VDB%20SOP"
+  "improved_at": "2026-12-20T04:46:00.696647+00:00",
+  "improve_note": "공식 문서의 Convert VDB 노드 스펙에 맞춰 변환 대상 형태와 입력 활용법을 다듬고 오탈자를 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Convert%20VDB%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T04:46:00.696647+00:00",
+  "checked_by": "ai-doc"
 }
