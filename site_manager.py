@@ -28,7 +28,9 @@ SITES_WITH_MANAGER = ("pix2poly", "life-after-60")
 META_TASK = re.compile(r"PR\s*\(?#?\d+|승인 대기 중인 PR|held|홀드|보류된|정체된|재정비|재적용|재등록|재구성 및 분할|머지 (안내|준비)|과제 (경로|명세)|일괄 검토|재시도|재조정|초기화 및|실패한 .{0,12}(과제|테스트)|대기 중인 (GitHub )?Pull Request")
 
 # 결정 기록으로 닫은 주제 — 다시 제안하지 않음 (Pix2Poly RAG: docs/agent-guides/rag-integration.md, 같은 과제 20번 넘게 재제안)
-CLOSED_TOPICS = {"pix2poly": re.compile(r"\bRAG\b|rag_|/rag/")}
+CLOSED_TOPICS = {"pix2poly": re.compile(r"\bRAG\b|rag_|/rag/"),
+                 # 2026-12-20 사장님: 연금 관련 홍보는 보류 — 카페·커뮤니티 게시·확산 제안을 만들지 않음
+                 "life-after-60": re.compile(r"홍보|확산|게시|포스팅|카페|커뮤니티|블로그")}
 
 
 def _now() -> str:

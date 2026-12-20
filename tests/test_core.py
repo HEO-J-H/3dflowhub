@@ -1371,3 +1371,8 @@ def test_claude_todo_separate_from_owner_todo(monkeypatch, tmp_path):
     assert [p["id"] for p in manager.claude_todo()] == [pid] and pid not in [p["id"] for p in manager.manual_todo()]
     manager.decide(pid, "done")
     assert manager.claude_todo() == []
+
+
+def test_life_after_60_promo_closed():
+    import manager
+    assert manager.similar_open("5060 네이버 카페 연금 홍보 확산", "life-after-60")
