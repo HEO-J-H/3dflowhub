@@ -4,18 +4,18 @@
   "domain": "3D DCC",
   "group": "재질",
   "name": "Noise Texture node",
-  "title": "Noise Texture — 절차적 노이즈",
-  "summary": "Blender Noise Texture 노드는 프랙탈 프렐린 노이즈 패턴을 생성하는 기능으로, 표면의 거친 질감이나 절차적 머티리얼 변주를 만들 때 사용한다.",
+  "title": "Blender Noise Texture 노드 사용법",
+  "summary": "Blender Noise Texture 노드는 프랙탈 퍼렐린 노이즈를 평가해 절차적 패턴을 만드는 기능으로, 표면의 거친 질감이나 머티리얼 변주를 표현할 때 사용한다.",
   "when": [
-    "표면에 자연스러운 거친 질감을 만들고 싶을 때",
-    "지형이나 유기적인 패턴을 만들 때",
-    "머티리얼에 무작위 색상 변주를 주고 싶을 때"
+    "표면에 자연스러운 거친 질감과 세부 옥타브를 만들고 싶을 때",
+    "지형이나 유기적인 패턴을 절차적으로 생성할 때",
+    "머티리얼에 무작위 색상과 왜곡 변주를 줄 때"
   ],
   "steps": [
-    "Shader Editor 열기",
-    "Shift+A 키를 눌러 Add 메뉴 호출 후 Texture → Noise Texture 선택",
-    "Noise Texture 노드의 Fac 또는 Color 출력을 Principled BSDF 노드에 연결",
-    "Scale, Detail, Roughness 파라미터를 조정해 노이즈 형태 변경"
+    "Shader Editor를 연다.",
+    "Shift+A 키를 눌러 Add 메뉴를 호출한 뒤 Texture → Noise Texture를 선택한다.",
+    "Noise Texture 노드의 Fac 또는 Color 출력을 머티리얼 입력에 연결한다.",
+    "Scale, Detail, Roughness 파라미터를 조정해 노이즈 형태를 바꾼다."
   ],
   "params": [
     {
@@ -47,32 +47,32 @@
     {
       "title": "돌 표면 거친 질감",
       "steps": [
-        "Noise Texture 노드 추가",
-        "Color 출력을 Principled BSDF의 Base Color에 연결",
-        "Scale을 20, Detail을 5로 설정"
+        "Noise Texture 노드를 추가한다.",
+        "Color 출력을 Principled BSDF의 Base Color에 연결한다.",
+        "Scale을 조절해 패턴 크기를 맞춘다."
       ]
     },
     {
-      "title": "지형 Display이스먼트",
+      "title": "fBM 노이즈 지형 표현",
       "steps": [
-        "Noise Texture 노드 추가",
-        "Factor 출력을 Displacement 노드에 연결한 뒤 Material Output으로 전달",
-        "Scale을 0.5, Detail을 8로 설정"
+        "Noise Texture 노드의 Type을 fBM으로 설정한다.",
+        "Factor 출력을 Displacement 노드에 연결한다.",
+        "Detail과 Roughness를 조정해 지형 세부 묘사를 바꾼다."
       ]
     },
     {
-      "title": "물결 파도 효과",
+      "title": "고차원 노이즈 활용",
       "steps": [
-        "Texture Coordinate와 Mapping 노드를 Noise Texture에 연결",
-        "Mapping 노드에서 X축과 Y축 스케일 조정",
-        "Displacement 노드를 거쳐 Material Output에 연결"
+        "Dimensions를 4D로 설정한다.",
+        "W 입력값을 조절해 애니메이션되는 노이즈를 만든다.",
+        "Normalize fBM 옵션을 켜서 출력 범위를 유지한다."
       ]
     }
   ],
   "mistakes": [
-    "정수 위치에 배치된 객체들의 노이즈가 모두 0으로 고정돼요 → Noise Texture의 Scale을 조절하거나 Texture Coordinate에 임의의 오프셋을 더한다",
-    "Detail을 너무 높게 설정해 렌더링 시간이 늘어나요 → 필요한 만큼만 Detail 값을 낮춰서 사용한다",
-    "텍스처가 의도와 다르게 늘어나요 → Texture Coordinate 노드를 추가해 올바른 좌표계를 연결한다"
+    "정수 위치에 배치된 객체들의 노이즈가 모두 0.5로 고정돼요 → Scale 값을 조절하거나 Texture Coordinate에 임의의 오프셋을 더해 정수 정렬을 피한다",
+    "높은 차원을 사용하여 렌더링 시간이 늘어나요 → 필요한 차원만 선택해 불필요한 연산을 줄인다",
+    "노이즈에 밴딩 패턴이 생겨요 → 세부 설정이나 스케일을 조정해 대비 영역을 분산한다"
   ],
   "related": [
     "Voronoi Texture",
@@ -108,10 +108,12 @@
     "defects": [],
     "fix_hint": "공식 문서의 노드 및 파라미터 정보를 정확하게 반영하여 실무 가이드를 작성하세요."
   },
-  "improved_at": "2026-12-18T00:08:51.804964+00:00",
-  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로를 바로잡고 정수 위치 노이즈 고정 현상에 대한 해결 방법을 추가함",
+  "improved_at": "2026-12-20T16:08:53.783929+00:00",
+  "improve_note": "문서 내용을 바탕으로 Noise Texture의 파라미터와 정수 위치 고정 이슈 해결법을 수정함",
   "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Noise%20Texture%20node",
   "doc_verdict": "ok",
-  "checked_at": "2026-12-18T00:08:51.804964+00:00",
-  "checked_by": "ai-doc"
+  "checked_at": "2026-12-20T16:08:53.783929+00:00",
+  "checked_by": "ai-doc",
+  "title_old": "Noise Texture — 절차적 노이즈",
+  "title_at": "2026-12-20T16:08:53+00:00"
 }
