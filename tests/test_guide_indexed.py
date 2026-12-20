@@ -47,3 +47,10 @@ def test_collect_survives_page_query_failure(monkeypatch, tmp_path):
     monkeypatch.setattr(gsc, "_query_site", fake)
     d = gsc.collect()
     assert d["queries"] and d["pages"] and "page_queries_error" in d
+
+
+def test_guide_indexed_when_searched(monkeypatch):
+    import build_site as b
+    monkeypatch.setattr(b, "_SEARCHED", {f"{b.BASE_URL}/learn/x/"})
+    assert b.guide_indexed({"id": "x", "tool": "Blender"})
+    assert not b.guide_indexed({"id": "y", "tool": "Blender"})

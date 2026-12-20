@@ -1889,7 +1889,18 @@ INDEX_GUIDE_TOOLS = ("AI 3D", "3D 자동화 공정")
 def guide_indexed(g: dict) -> bool:
     """검색에 내보낼 기초 가이드 (2026-12-13 Search Console: 크롤링된 '기능 하나 설명' 가이드 절반이 색인 거절).
     다른 곳에 흔한 기능 설명은 사이트에는 두되 noindex — 고유 주제(AI 3D·자동화 공정)와 사람이·원문으로 확인한 것만 색인."""
-    return (g.get("tool") in INDEX_GUIDE_TOOLS or bool(g.get("checked_at") or g.get("reviewed") or g.get("by_operator")))
+    return (g.get("tool") in INDEX_GUIDE_TOOLS or bool(g.get("checked_at") or g.get("reviewed") or g.get("by_operator"))
+            or f"{BASE_URL}/{learn_url(g)}" in _searched())  # 검색이 이미 찾는 가이드는 빼지 않음 (12/20: 노출 가이드 34개 중 15개가 제외돼 있었음)
+
+
+_SEARCHED: set[str] | None = None
+
+
+def _searched() -> set[str]:
+    global _SEARCHED
+    if _SEARCHED is None:
+        _SEARCHED = searched_urls()
+    return _SEARCHED
 
 
 def searched_urls() -> set[str]:

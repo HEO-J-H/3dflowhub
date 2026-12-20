@@ -66,7 +66,7 @@
 - 가이드 문서 주소 (2026-12-14): 약 1,500개 가이드의 doc 이 구글·사이트 검색 주소였음 → 원문 대조·색인 불가. docmap.py 가 공식 목차(Blender searchindex·Unity toc.json·Houdini 노드 목록·V-Ray 사이트맵·Unreal 사이트맵)에서 실제 문서를 찾아 주 1회 바꿈(236개 첫 적용, 표본 30개 중 29개 정확). Autodesk(3ds Max·Maya)·Adobe·Maxon·DaVinci 는 자동으로 못 찾음 → 그 가이드는 noindex 유지. 새 가이드 주제를 넣을 때는 검색 주소 말고 실제 문서 페이지 주소를 넣는다.
 
 ## 오류 해결·툴 비교 색인 기준 (2026-12-20, 애드센스 재신청 전)
-- 오류 해결(/fix/)은 실행 확인(verified)·점검(checked_at)했거나 Search Console 에 노출이 있는 페이지만 색인(build_site.fix_indexed). 나머지는 사이트에 두되 noindex.
+- 기초 가이드·오류 해결·툴 비교 모두 Search Console 에 노출이 있으면 검증 전이라도 색인 유지(build_site.searched_urls). 오류 해결(/fix/)은 실행 확인(verified)·점검(checked_at)했거나 Search Console 에 노출이 있는 페이지만 색인(build_site.fix_indexed). 나머지는 사이트에 두되 noindex.
 - 툴 비교(/compare/)는 검증 장치가 없어 검색 노출이 있는 페이지만 색인. 비교를 색인시키려면 먼저 툴마다 원문 대조를 붙인다.
 - 오류 문구는 실제로 존재하는 메시지만 쓴다. 그럴듯하게 지어낸 오류 문구는 저품질·오해 소지 콘텐츠다. 새 오류 해결은 원문(포럼·문서·이슈)에서 메시지를 확인한 뒤 만든다.
 - (2026-12-20) 검색에 노출된 가이드는 보강 차례에서 맨 앞이다. 보강 때 그 페이지로 실제 들어온 검색어(gsc.queries_for)를 받아 제목·설명에 자연스럽게 넣는다. 노출은 되는데 클릭이 없으면 대개 제목이 검색어와 다르기 때문이다. 낚시 제목은 금지.
