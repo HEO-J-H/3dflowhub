@@ -1,0 +1,36 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-skin-modifier-requ-d09fd",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Skin modifier requires at least one bone assigned",
+  "title": "MAXScript: Runtime error: Skin modifier requires at least one bone assigned 해결 방",
+  "summary": "3ds Max에서 스킨(Skin) Modifier를 Script로 제어할 때 뼈대가 전혀 지정되지 않아 발생하는 Runtime 오류입니다. 주로 본이 등록되지 않은 상태에서 웨이트나 엔벨롭 관련 명령을 실행할 때 나타납니다.",
+  "causes": [
+    "Skin Modifier가 적용된 오브젝트에 뼈대(Bone)가 하나도 추가되지 않은 상태",
+    "MAXScript로 웨이트나 엔벨롭 속성을 조작하기 전 Add Bone 단계가 누락됨",
+    "잘못된 노드 선택으로 빈 오브젝트에 스킨 명령이 실행됨"
+  ],
+  "steps": [
+    "Command Panel → Modify 탭에서 Skin Modifier를 선택합니다.",
+    "Parameters 롤아웃에서 Add 버튼을 눌러 스킨에 연결할 뼈대(Bone)를 최소 하나 이상 추가합니다.",
+    "Script를 사용하는 경우 skinOps.addBone <skin_modifier> <bone_node> 명령어가 정상적으로 실행되는지 확인합니다.",
+    "선택한 오브젝트에 Skin Modifier가 올바르게 적용되어 있는지 확인합니다."
+  ],
+  "check": [
+    "Modifier의 Parameters 롤아웃 목록에 뼈대가 정상적으로 표시되는지 확인합니다.",
+    "Script 실행 시 더 이상 Runtime error가 발생하지 않고 코드가 완료되는지 확인합니다."
+  ],
+  "prevent": [
+    "Script 자동화 시 Skin Modifier 생성 직후 뼈대 추가 코드가 누락되지 않도록 확인합니다.",
+    "Modifier 적용 여부와 본 존재 여부를 조건문으로 검사한 뒤 Script를 실행합니다."
+  ],
+  "keywords": [
+    "Skin modifier requires at least one bone assigned",
+    "3ds Max Skin Script 오류",
+    "MAXScript Skin 에러",
+    "Skin add bone 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-20T03:06:41+00:00"
+}

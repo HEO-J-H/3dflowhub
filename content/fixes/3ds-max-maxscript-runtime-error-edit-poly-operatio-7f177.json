@@ -1,0 +1,37 @@
+{
+  "id": "3ds-max-maxscript-runtime-error-edit-poly-operatio-7f177",
+  "kind": "fix",
+  "tool": "3ds Max",
+  "error": "MAXScript: Runtime error: Edit_Poly operation failed because sub-object level is invalid",
+  "title": "MAXScript: Runtime error: Edit_Poly operation failed because sub-object level is",
+  "summary": "3ds Max에서 MAXScript로 Edit Poly 수정자를 제어할 때 현재 서브오브젝트 레벨이 일치하지 않아 발생하는 Runtime 오류입니다. Script가 요구하는 서브오브젝트 레벨과 현재 활성화된 레벨이 다를 때 나타납니다.",
+  "causes": [
+    "Script 실행 시점에 올바르지 않은 서브오브젝트 레벨이 활성화되어 있는 경우",
+    "Edit Poly 수정자나 Editable Poly 오브젝트가 최상위(Object) 레벨로 선택되어 있는 경우",
+    "Script 내에서 서브오브젝트 레벨을 전환하는 명령(subObjectLevel)이 누락되었거나 잘못 지정된 경우"
+  ],
+  "steps": [
+    "Command Panel에서 문제가 발생한 오브젝트를 선택하고 Edit Poly 수정자나 Editable Poly를 엽니다.",
+    "키보드 Hotkey 1(Vertex), 2(Edge), 4(Polygon) 등을 사용하여 Script가 요구하는 올바른 서브오브젝트 레벨로 직접 전환합니다.",
+    "MAXScript Listener(F11)를 열고 subObjectLevel = 2 와 같이 수동으로 레벨을 지정한 뒤 Script를 다시 실행합니다.",
+    "Script 코드 내에 서브오브젝트 레벨을 강제로 변경하는 구문(예: subObjectLevel = 4)이 포함되어 있는지 확인하고 수정합니다."
+  ],
+  "check": [
+    "Viewport에서 올바른 서브오브젝트 레벨이 활성화된 상태로 Script가 에러 없이 실행되는지 확인합니다.",
+    "MAXScript Listener에 더 이상 Edit_Poly operation failed 오류가 출력되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "Script 실행 전 오브젝트의 서브오브젝트 레벨을 코드로 명시하여 상태 의존성을 줄입니다.",
+    "수동 조작 중 실수로 오브젝트 레벨로 빠져나오지 않도록 Script 구조를 작성합니다."
+  ],
+  "keywords": [
+    "3ds Max Runtime 오류",
+    "MAXScript sub-object level",
+    "Edit Poly sub-object level is invalid",
+    "MAXScript 오류 해결",
+    "Editable Poly 레벨 오류"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-20T03:06:39+00:00"
+}

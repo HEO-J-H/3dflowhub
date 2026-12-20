@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "VDB Smooth SDF",
   "title": "VDB Smooth — 볼륨 매끄럽게",
-  "summary": "Houdini의 VDB Smooth SDF 노드로 VDB 볼륨의 표면을 매끄럽게 다듬어 노이즈를 제거합니다. 폴리곤 변환 후 울퉁불퉁한 표면을 정돈할 때 씁니다.",
+  "summary": "Houdini의 VDB Smooth SDF 노드로 VDB 볼륨의 SDF 값을 정돈하여 표면 노이즈를 제거합니다. 시뮬레이션된 흐름 연산으로 표면을 매끄럽게 다듬을 때 씁니다.",
   "when": [
-    "VDB From Polygons 등으로 변환한 볼륨 표면이 울퉁불퉁하거나 노이즈가 심할 때",
-    "볼륨 연산 과정에서 생긴 날카로운 계단 현상이나 깨짐을 보정할 때",
-    "VDB Resample 후 볼륨의 경계면을 자연스럽게 블렌딩하고 싶을 때"
+    "VDB 변환 후 볼륨 표면이 울퉁불퉁하거나 노이즈가 심할 때",
+    "볼륨 연산 과정에서 생긴 날카로운 곡면을 부드럽게 정돈할 때",
+    "곡률에 맞춰 딤플과 언덕을 평탄화하고 싶을 때"
   ],
   "steps": [
-    "네트워크 뷰(Network View)에서 Tab 키를 누릅니다.",
-    "vdb smooth sdf를 입력하고 엔터를 눌러 노드를 생성합니다.",
-    "정리가 필요한 VDB 볼륨 노드를 VDB Smooth SDF 노드의 입력에 연결합니다.",
-    "파라미터 창에서 Smooth Method와 Iterations 값을 조절하여 부드러움의 강도를 설정합니다.",
-    "Viewport에서 볼륨의 표면이 매끄럽게 다듬어졌는지 확인합니다."
+    "Network View에서 Tab 키를 누릅니다.",
+    "VDB Smooth SDF를 입력하고 노드를 생성합니다.",
+    "정리가 필요한 VDB 볼륨을 노드의 첫 번째 입력에 연결합니다.",
+    "Parameter 패널에서 Group, Operation, Filter Voxel Radius를 조절하여 스무딩 방식을 설정합니다.",
+    "Viewport에서 볼륨 표면이 의도대로 매끄럽게 다듬어졌는지 확인합니다."
   ],
   "params": [
     {
@@ -34,32 +34,34 @@
   ],
   "examples": [
     {
-      "title": "노이즈가 심한 VDB 표면 정리",
+      "title": "노이즈가 심한 VDB 표면 정돈",
       "steps": [
-        "VDB From Polygons 노드 하단에 VDB Smooth SDF 노드를 연결합니다.",
-        "Smooth Method를 기본값으로 두고 Iterations 값을 3으로 설정합니다.",
-        "Viewport에서 표면의 거친 입자가 정돈되었는지 확인합니다."
+        "VDB 볼륨 노드 하단에 VDB Smooth SDF 노드를 연결합니다.",
+        "Operation을 Mean Curvature Flow로 설정하여 곡면의 볼록한 부분을 평탄화합니다.",
+        "Filter Voxel Radius 값을 조절하여 부드러움의 범위를 맞춥니다."
       ]
     },
     {
-      "title": "VDB 연산 결과물 경계 부드럽게 하기",
+      "title": "알파 Mask를 활용한 부분 스무딩",
       "steps": [
-        "VDB Combine으로 합쳐진 볼륨 노드를 준비합니다.",
-        "VDB Smooth SDF를 연결하고 Iterations를 높여 접합부의 경계를 완만하게 만듭니다."
+        "두 번째 입력에 알파 마스크용 VDB 볼륨을 연결합니다.",
+        "Alpha Mask 옵션을 켜서 Mask 영역에만 스무딩이 적용되도록 지정합니다.",
+        "Min Mask Cutoff와 Max Mask Cutoff로 Mask의 감쇠 범위를 조절합니다."
       ]
     },
     {
-      "title": "VDB Resample 이후 경계면 블렌딩",
+      "title": "Trim을 통한 메모리 최적화",
       "steps": [
-        "VDB Resample 노드를 거친 볼륨을 준비합니다.",
-        "VDB Smooth SDF를 추가하여 Resolution 변경으로 거칠어진 경계면을 매끄럽게 다듬습니다."
+        "VDB Smooth SDF 파라미터에서 Trim 옵션을 활성화합니다.",
+        "내로우 밴드 바깥쪽의 불필요한 복셀을 백그라운드 값으로 설정합니다.",
+        "밀집된 SDF를 내로우 밴드 레벨셋으로 축소하여 메모리 사용량을 줄입니다."
       ]
     }
   ],
   "mistakes": [
-    "과도한 Iterations 설정 → 볼륨의 디테일과 형태가 지나치게 뭉개짐 (해결: Iterations 값을 낮추거나 Voxel Size를 더 세밀하게 조정)",
-    "폴리곤 대신 SOP 레벨에서 잘못된 입력 연결 → 볼륨 데이터가 아니어서 연산이 적용되지 않음 (해결: VDB 타입의 볼륨 데이터가 입력되었는지 확인)",
-    "Voxel Size를 너무 크게 설정 → 볼륨의 형태가 크게 변형됨 (해결: 원본 VDB의 복셀 크기에 맞춰 조정)"
+    "과도한 Filter Voxel Radius 설정 → 복셀 큐브 연산량이 지수적으로 늘어나 처리 속도가 느려짐 (해결: 반경 값을 필요한 만큼만 낮게 설정)",
+    "Trim 옵션 사용 후 디테일 소실 → 내로우 밴드 바깥의 복셀이 잘려 나감 (해결: 전체 덴스 SDF를 유지해야 한다면 Trim을 끄고 연산)",
+    "알파 Mask 값 범위 오류 → Mask가 올바르게 적용되지 않음 (해결: 입력된 VDB의 복셀 값이 0에서 1 사이로 정규화되어 있는지 확인)"
   ],
   "related": [
     "VDB From Polygons",
@@ -84,7 +86,10 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-06T09:57:17.249841+00:00",
-  "improved_at": "2026-12-09T12:39:10.026377+00:00",
-  "improve_note": "요약 분량을 90~150자로 맞추고, 예시 3개와 실수 3개로 구성하여 자연스러운 한국어로 다듬었습니다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20VDB%20Smooth%20SDF"
+  "improved_at": "2026-12-20T03:07:03.872286+00:00",
+  "improve_note": "제공된 Houdini 22.0 공식 문서 내용을 바탕으로 Operation 종류, Filter Voxel Radius, Alpha Mask, Trim 등의 파라미터와 단계를 검수함.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20VDB%20Smooth%20SDF",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T03:07:03.872286+00:00",
+  "checked_by": "ai-doc"
 }

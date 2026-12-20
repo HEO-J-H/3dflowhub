@@ -5,19 +5,18 @@
   "group": "노드",
   "name": "RBD Material Fracture SOP",
   "title": "RBD Material Fracture — 재질별 파괴",
-  "summary": "Houdini의 RBD Material Fracture SOP 노드로 유리, 콘크리트, 나무 등 재질별 특성에 맞게 오브젝트를 파괴하고 내부 단면을 생성합니다.",
+  "summary": "Houdini의 RBD Material Fracture SOP 노드로 콘크리트, 유리, 나무, 메탈 등의 재질별 특성에 맞게 오브젝트를 파괴하고 내부 제약 조건을 생성합니다.",
   "when": [
-    "건물이 무너지거나 바위가 깨지는 하드서피스 파괴 효과를 만들 때",
-    "유리나 콘크리트의 고유 파편 패턴과 단면 디테일을 표현할 때",
-    "Interior Detail 기능으로 파편 내부의 철근이나 세부 구조를 만들 때"
+    "콘크리트, 유리, 나무, 메탈 등 재질별 특성에 맞게 오브젝트를 정밀하게 파괴할 때",
+    "RBD 시뮬레이션을 위한 파편 지오메트리와 내부 제약 조건을 한 번에 생성할 때",
+    "Guide Geometry 옵션으로 파쇄 볼륨과 절단면을 시각적으로 확인하며 조정할 때"
   ],
   "steps": [
     "네트워크 뷰에서 Tab 키를 누릅니다.",
     "rbd material fracture 를 입력하고 RBD Material Fracture SOP 노드를 생성합니다.",
-    "첫 번째 입력단자에 파괴할 지오메트리를 연결합니다.",
-    "파라미터 창의 Material 메뉴에서 콘크리트, 유리, 나무 등의 재질을 선택합니다.",
-    "Interior Detail 옵션을 켜서 파편 단면에 디테일을 추가합니다.",
-    "Viewport에서 파편들이 올바르게 쪼개졌는지 확인합니다."
+    "첫 번째 입력 단자에 파괴할 지오메트리를 연결합니다.",
+    "Material Type 파라미터에서 콘크리트, 유리, 나무, 메탈 등의 재질을 선택합니다.",
+    "Guide Geometry 메뉴에서 Fractured Geometry 나 Constraint Network 로 파편과 제약 조건을 확인합니다."
   ],
   "params": [
     {
@@ -49,32 +48,32 @@
     {
       "title": "콘크리트 기둥 파괴",
       "steps": [
-        "기둥 지오메트리를 노드에 연결합니다.",
-        "Material을 Concrete로 설정합니다.",
-        "Points 개수를 늘려 세밀한 조각을 만듭니다."
+        "기둥 지오메트리를 노드에 연결한다.",
+        "Material Type을 Concrete로 설정한다.",
+        "Primary Fracture 및 Edge Detail 파라미터로 파쇄 단면을 조절한다."
       ]
     },
     {
       "title": "유리창 깨짐 효과",
       "steps": [
-        "판 형태의 지오메트리를 준비합니다.",
-        "Material을 Glass로 설정합니다.",
-        "충돌 지점을 중심으로 방사형 파쇄가 일어나도록 Point Source를 연결합니다."
+        "판 형태의 지오메트리를 준비해 입력한다.",
+        "Material Type을 Glass로 설정한다.",
+        "Concentric Noise와 Edge Detail Display이로 유리 균열을 확인한다."
       ]
     },
     {
-      "title": "나무 상자 부서짐",
+      "title": "나무 오브젝트 파괴",
       "steps": [
-        "박스 지오메트리를 생성하고 노드에 연결합니다.",
-        "Material을 Wood로 설정합니다.",
-        "결 무늬 방향에 맞춰 파열선이 생기도록 파라미터를 조절합니다."
+        "나무 지오메트리를 노드에 연결한다.",
+        "Material Type을 Wood로 설정한다.",
+        "결, 절단면, 파편을 나타내는 가이드 Display이를 활용한다."
       ]
     }
   ],
   "mistakes": [
-    "폴리곤 구조가 깨끗하지 않아 파쇄 후 면이 뒤집힘 → PolyDoctor SOP나 Divide SOP로 Topology를 먼저 정리합니다.",
-    "파편 개수가 너무 많아 시뮬레이션이 느려짐 → Points 밀도를 낮추거나 Cluster 옵션을 사용하여 조각을 그룹화합니다.",
-    "내부 디테일이 보이지 않음 → Interior Detail 옵션이 켜져 있는지 확인하고 스케일을 조정합니다."
+    "파편 가이드 지오메트리가 표시되지 않음 → Reset Cached Pass 버튼을 눌러 Display이 캐시를 초기화한다.",
+    "입력 포인트 번호와 파편 번호가 일치하지 않음 → Overwrite Piece Numbering 옵션을 켜서 오목한 오브젝트의 파편 그룹을 정리한다.",
+    "특정 조각만 따로 확인하고 싶음 → Single Pass 파라미터에 인덱스를 입력하여 단일 조각을 테스트한다."
   ],
   "related": [
     "Voronoi Fracture SOP",
@@ -102,7 +101,10 @@
     "RBD Material Fracture SOP"
   ],
   "at": "2026-11-06T09:27:27.353628+00:00",
-  "improved_at": "2026-12-09T10:58:49.278929+00:00",
-  "improve_note": "문맥에 맞지 않는 불필요한 단어를 덜어내고, 한국어 가이드라인에 맞춰 문체를 간결하고 자연스럽게 다듬었습니다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20RBD%20Material%20Fracture%20SOP"
+  "improved_at": "2026-12-20T03:06:48.460841+00:00",
+  "improve_note": "공식 문서의 재질 종류, 입력 단자, Guide Geometry 디스플레이 항목에 맞춰 단계와 실수를 수정함.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20RBD%20Material%20Fracture%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T03:06:48.460841+00:00",
+  "checked_by": "ai-doc"
 }
