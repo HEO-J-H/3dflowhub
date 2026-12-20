@@ -9,7 +9,7 @@ W, H = 1200, 630
 FONT = next((f for f in ["C:/Windows/Fonts/segoeuib.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
              if Path(f).exists()), None)
 ITEMS = {  # 파일명: (분야, 한 줄 설명, 그라데이션 시작색, 끝색)
-    "default": ("3D · Game Engine · VFX · AI 3D", "News, tool roundups & basics guides", (0, 113, 227), (94, 92, 230)),
+    "default": ("AI로 3D 작업하기", "기초 툴부터 최신 AI 3D까지 · 한국어로 정리", (0, 113, 227), (94, 92, 230)),
     "3d-dcc": ("3D DCC", "Blender · 3ds Max · Maya · Houdini", (0, 113, 227), (52, 199, 89)),
     "game-engine": ("Game Engine", "Unreal Engine · Unity · Godot", (94, 92, 230), (175, 82, 222)),
     "vfx": ("VFX", "Compositing · Simulation · Motion graphics", (255, 69, 58), (255, 159, 10)),
@@ -28,17 +28,14 @@ def make(name, title, sub, c1, c2):
     for x in range(W):  # 대각 그라데이션 근사 (가로)
         t = x / (W - 1)
         d.line([(x, 0), (x, H)], fill=tuple(int(a + (b - a) * t) for a, b in zip(c1, c2)))
-    # 로고(큐브)
-    cx, cy, s = 150, 175, 70
-    top = [(cx, cy - s), (cx + s, cy - s // 2), (cx, cy), (cx - s, cy - s // 2)]
-    left = [(cx - s, cy - s // 2), (cx, cy), (cx, cy + s), (cx - s, cy + s // 2)]
-    right = [(cx + s, cy - s // 2), (cx, cy), (cx, cy + s), (cx + s, cy + s // 2)]
-    d.polygon(top, fill=(255, 255, 255))
-    d.polygon(left, fill=(225, 232, 255))
-    d.polygon(right, fill=(190, 205, 250))
+    # 로고 — 2026-12-10 새 로고(육각형 3D 리본). 흰 둥근 타일 위에 (주황·분홍 로고가 파란 배경에 묻히지 않게)
+    d.rounded_rectangle((80, 95, 230, 245), radius=34, fill=(255, 255, 255))
+    logo = Image.open(Path(__file__).parent / "assets" / "brand" / "logo-original.webp").convert("RGB").resize((140, 140), Image.LANCZOS)
+    img.paste(logo, (85, 100))
     d.text((250, 130), "3dflowhub", font=font(78), fill=(255, 255, 255))
-    d.text((90, 330), title, font=font(92), fill=(255, 255, 255))
-    d.text((92, 450), sub, font=font(40), fill=(235, 240, 255))
+    ko = (lambda n: ImageFont.truetype(KO_FONT, n)) if KO_FONT else font
+    d.text((90, 330), title, font=(font if title.isascii() else ko)(92), fill=(255, 255, 255))
+    d.text((92, 450), sub, font=(font if sub.isascii() else ko)(40), fill=(235, 240, 255))
     d.text((92, 545), "3dflowhub.kr", font=font(30), fill=(220, 228, 255))
     OUT.mkdir(parents=True, exist_ok=True)
     img.save(OUT / f"{name}.png", optimize=True)

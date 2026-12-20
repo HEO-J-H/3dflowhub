@@ -1022,9 +1022,12 @@ AI_CHIPS = [("ai-setup/", "AI 작업 환경 만들기"), ("ai-made/", "AI로 만
 SEARCH_JS = ""  # 검색은 static/search.js (한/영 자판 변환·여러 단어·키보드 이동)
 
 
+OG_V = "?v=20261220"  # 공유 카드를 다시 그리면 올림 — 카카오톡·페이스북이 예전 이미지를 캐시해 둠 (12/20 새 로고)
+
+
 def og_default(domain: str = "") -> str:
     """대표 이미지가 없을 때 공유 미리보기 카드 (static/og/, make_og.py 로 생성)."""
-    return f'<meta property="og:image" content="{BASE_URL}/og/{DOMAIN_SLUG.get(domain, "default")}.png">'            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+    return f'<meta property="og:image" content="{BASE_URL}/og/{DOMAIN_SLUG.get(domain, "default")}.png{OG_V}">'            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
 
 
 def page(title: str, body: str, root: str, domain_on: str = "", desc: str = SITE_DESC, canonical: str = "",
@@ -1997,7 +2000,7 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
         head = f'<script type="application/ld+json">{json.dumps(article, ensure_ascii=False)}</script>' +             f'<script type="application/ld+json">{json.dumps(how_to, ensure_ascii=False)}</script>' + (
             f'<script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>' if faq else "") + (
             f'<meta property="og:image" content="https://i.ytimg.com/vi/{e(vids[0]["id"])}/hqdefault.jpg">' if vids
-            else f'<meta property="og:image" content="{BASE_URL}/og/learn.png">') + (
+            else f'<meta property="og:image" content="{BASE_URL}/og/learn.png{OG_V}">') + (
             "" if guide_indexed(g) else '<meta name="robots" content="noindex,follow">')
         (folder / "index.html").write_text(
             page(f"{g['title']} | {g['tool']} 기초 - {SITE_TITLE}", body, root, desc=g.get("summary", ""),
