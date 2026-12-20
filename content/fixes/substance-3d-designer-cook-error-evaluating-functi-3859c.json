@@ -4,25 +4,26 @@
   "tool": "Substance 3D",
   "error": "Designer: [Cook] Error evaluating function in Normal Blend node because alpha channel is invalid",
   "title": "Designer: [Cook] Error evaluating function in Normal Blend node 오류 해결 방법",
-  "summary": "Substance 3D Designer에서 노드를 계산하는 도중 Normal Blend 노드의 알파 채널 데이터가 올바르지 않아 발생하는 오류입니다. 주로 입력된 맵의 채널 구성이 잘못되었거나 알파 채널이 비어 있을 때 나타납니다.",
+  "summary": "Substance 3D Designer에서 Normal Blend 노드 계산 중 알파 채널 오류가 발생할 때, 입력 맵의 채널 구성을 확인하고 포맷을 올바르게 수정하여 해결합니다.",
   "causes": [
-    "Normal Blend 노드의 Normal 2 또는 Opacity 입력에 연결된 맵에 알파 채널이 포함되어 있지 않습니다.",
-    "Grayscale 맵이 입력되어야 할 곳에 RGB 맵이 연결되었거나 채널 포맷이 일치하지 않습니다.",
-    "이전 노드에서 채널이 손실되었거나 잘못된 포맷으로 출력되었습니다."
+    "Normal Blend 노드의 Normal 2 또는 Opacity 입력에 알파 채널이 없는 맵이 연결되어 있습니다. — 노드 연결선을 선택해 입력 데이터의 채널 구성 확인",
+    "Grayscale 포맷이 필요한 슬롯에 알파 채널이 손실된 RGB 맵이 연결되었습니다. — Properties 패널에서 Output Format과 채널 상태 확인",
+    "이전 단계의 노드 출력이 잘못되어 알파 데이터가 비어 있습니다. — Graph 뷰에서 직전 노드의 출력 핀 확인"
   ],
   "steps": [
+    "Graph 뷰에서 문제가 발생한 Normal Blend 노드를 선택합니다.",
     "Normal Blend 노드의 입력 포트를 확인하여 Normal 2 또는 Opacity 슬롯에 연결된 맵을 찾습니다.",
-    "연결된 맵의 노드를 선택하고 Properties 패널에서 Output Format 또는 채널 설정을 확인합니다.",
-    "알파 채널이 누락된 경우 Pixel Processor나 Shuffle 노드를 추가해 알파 채널을 생성하거나 올바른 맵으로 교체합니다.",
-    "Graph 뷰 상단의 Compute Graph 버튼을 눌러 Graph를 재계산합니다."
+    "연결된 노드를 선택하고 하단 또는 우측의 Properties 패널에서 Output Format 또는 채널 설정을 확인합니다.",
+    "알파 채널이 누락된 경우 Shuffle 노드나 Pixel Processor 노드를 추가하여 알파 채널을 생성하거나 올바른 포맷의 맵으로 교체합니다.",
+    "Graph 뷰 상단의 Compute Graph 버튼(또는 Hotkey F5)을 눌러 Graph를 재계산합니다."
   ],
   "check": [
-    "Viewport에서 렌더링 결과가 정상적으로 표시되며 오류 메시지가 사라지는지 확인합니다.",
-    "Normal Blend 노드의 출력 핀을 Mouse 우클릭하여 Viewport에 표시했을 때 노멀 데이터가 올바르게 렌더링되는지 확인합니다."
+    "Viewport에서 렌더링 결과가 정상적으로 표시되며 로그 창의 오류 메시지가 사라지는지 확인합니다.",
+    "Normal Blend 노드의 출력 핀을 Mouse 우클릭하여 Viewport에 지정했을 때 노멀 데이터가 올바르게 렌더링되는지 확인합니다."
   ],
   "prevent": [
     "Normal 맵이나 Mask를 가져올 때 올바른 채널 포맷(RGBA 또는 Grayscale)을 유지합니다.",
-    "Blend 계열 노드에 연결하기 전 입력 맵의 채널 구성을 검사합니다."
+    "Blend 계열 노드에 맵을 연결하기 전 입력 맵의 채널 구성을 미리 검사합니다."
   ],
   "keywords": [
     "Substance Designer Normal Blend 오류",
@@ -45,5 +46,21 @@
       "author": "Reins  Academy"
     }
   ],
-  "visuals_at": "2026-12-20T00:15:31+00:00"
+  "visuals_at": "2026-12-20T00:15:31+00:00",
+  "improved_at": "2026-12-20T01:15:40+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "다른 Blend 노드에서 채널 형식 불일치 오류 발생 → Properties 패널에서 채널 수와 포맷 일치시키기",
+    "Bitmap 노드 로드 시 알파 채널 누락 오류 발생 → 이미지 파일의 포맷(PNG 등)과 채널 설정 확인하기"
+  ],
+  "faq": [
+    {
+      "q": "Normal Blend 노드에 어떤 맵을 연결해야 알파 오류가 안 나나요?",
+      "a": "Normal Blend 노드의 Normal 1과 Normal 2 입력에는 노멀 데이터(RGB)가, Opacity 입력에는 올바른 알파 채널(Grayscale)이 연결되어야 합니다. 채널이 누락되지 않았는지 Properties 패널에서 확인하세요."
+    },
+    {
+      "q": "그래프를 수정했는데도 오류가 계속 남아 있어요.",
+      "a": "입력 맵을 바꾼 뒤에는 Graph 뷰 상단의 Compute Graph 버튼(F5)을 눌러 전체 Graph를 강제로 다시 계산해야 합니다. 그래도 안 된다면 이전 노드의 출력 포맷을 다시 점검하세요."
+    }
+  ]
 }
