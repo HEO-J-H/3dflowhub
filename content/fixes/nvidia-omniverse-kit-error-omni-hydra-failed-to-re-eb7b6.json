@@ -1,0 +1,38 @@
+{
+  "id": "nvidia-omniverse-kit-error-omni-hydra-failed-to-re-eb7b6",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Kit: [Error] [omni.hydra] Failed to render frame because USD stage has unsupported camera prim",
+  "title": "Kit: [Error] [omni.hydra] Failed to render frame because USD stage has unsupport",
+  "summary": "NVIDIA Omniverse에서 USD 스테이지에 유효하지 않거나 지원되지 않는 카메라 프라이머가 지정되어 렌더링 프레임 생성이 실패할 때 발생하는 오류입니다. 잘못된 카메라 참조나 외부 파일에서 임포트된 카메라 설정 문제로 발생합니다.",
+  "causes": [
+    "Stage 패널에서 렌더러가 인식하지 못하는 커스텀 카메라 Prim이 지정된 경우",
+    "외부 USD 파일이나 Alembic 파일에서 가져온 카메라 경로가 깨졌거나 유효하지 않은 경우",
+    "Kit 앱의 Viewport 설정에서 활성화된 카메라가 삭제되었거나 경로가 변경된 경우"
+  ],
+  "steps": [
+    "Omniverse Kit 앱의 Stage 패널을 엽니다.",
+    "씬 내에서 카메라 Prim(예: /Root/Camera 등)을 선택합니다.",
+    "Property 패널에서 카메라의 속성 및 타입이 올바른지 확인합니다.",
+    "잘못 연결된 카메라라면 Create → Camera 메뉴를 통해 새로운 표준 카메라를 생성합니다.",
+    "Viewport 설정에서 활성 카메라를 새로 만든 정상적인 카메라 Prim으로 다시 지정합니다."
+  ],
+  "check": [
+    "Viewport에서 에러 로그 없이 정상적으로 화면이 렌더링되는지 확인합니다.",
+    "Console 창에 [omni.hydra] 관련 카메라 에러 메시지가 더 이상 출력되지 않는지 확인합니다."
+  ],
+  "prevent": [
+    "타 DCC에서 USD를 내보낼 때 커스텀 카메라보다 기본 카메라 노드를 사용합니다.",
+    "Stage 내에서 카메라 Prim을 이동하거나 삭제할 때 바인딩된 Viewport 설정을 함께 점검합니다."
+  ],
+  "keywords": [
+    "Omniverse 카메라 오류",
+    "omni hydra camera prim",
+    "USD stage camera error",
+    "Kit 렌더링 실패",
+    "Omniverse Viewport 카메라"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-20T00:06:27+00:00"
+}

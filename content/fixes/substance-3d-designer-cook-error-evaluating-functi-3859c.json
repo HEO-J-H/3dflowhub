@@ -1,0 +1,36 @@
+{
+  "id": "substance-3d-designer-cook-error-evaluating-functi-3859c",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Designer: [Cook] Error evaluating function in Normal Blend node because alpha channel is invalid",
+  "title": "Designer: [Cook] Error evaluating function in Normal Blend node 오류 해결 방법",
+  "summary": "Substance 3D Designer에서 노드를 계산하는 도중 Normal Blend 노드의 알파 채널 데이터가 올바르지 않아 발생하는 오류입니다. 주로 입력된 맵의 채널 구성이 잘못되었거나 알파 채널이 비어 있을 때 나타납니다.",
+  "causes": [
+    "Normal Blend 노드의 Normal 2 또는 Opacity 입력에 연결된 맵에 알파 채널이 포함되어 있지 않습니다.",
+    "Grayscale 맵이 입력되어야 할 곳에 RGB 맵이 연결되었거나 채널 포맷이 일치하지 않습니다.",
+    "이전 노드에서 채널이 손실되었거나 잘못된 포맷으로 출력되었습니다."
+  ],
+  "steps": [
+    "Normal Blend 노드의 입력 포트를 확인하여 Normal 2 또는 Opacity 슬롯에 연결된 맵을 찾습니다.",
+    "연결된 맵의 노드를 선택하고 Properties 패널에서 Output Format 또는 채널 설정을 확인합니다.",
+    "알파 채널이 누락된 경우 Pixel Processor나 Shuffle 노드를 추가해 알파 채널을 생성하거나 올바른 맵으로 교체합니다.",
+    "Graph 뷰 상단의 Compute Graph 버튼을 눌러 Graph를 재계산합니다."
+  ],
+  "check": [
+    "Viewport에서 렌더링 결과가 정상적으로 표시되며 오류 메시지가 사라지는지 확인합니다.",
+    "Normal Blend 노드의 출력 핀을 Mouse 우클릭하여 Viewport에 표시했을 때 노멀 데이터가 올바르게 렌더링되는지 확인합니다."
+  ],
+  "prevent": [
+    "Normal 맵이나 Mask를 가져올 때 올바른 채널 포맷(RGBA 또는 Grayscale)을 유지합니다.",
+    "Blend 계열 노드에 연결하기 전 입력 맵의 채널 구성을 검사합니다."
+  ],
+  "keywords": [
+    "Substance Designer Normal Blend 오류",
+    "alpha channel is invalid",
+    "Normal Blend 알파 채널 오류",
+    "Substance 3D Designer Cook Error"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-20T00:06:25+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "substance-3d-painter-baking-bake-failed-because-lo-1ae70",
+  "kind": "fix",
+  "tool": "Substance 3D",
+  "error": "Painter: [Baking] Bake failed because low poly mesh has overlapping bounding box",
+  "title": "Painter: [Baking] Bake failed because low poly mesh has overlapping bounding box",
+  "summary": "Substance 3D Painter에서 텍스처 Baking을 진행할 때, 로우 폴리곤 모델의 바운딩 박스 데이터가 비정상적이거나 겹쳐서 계산을 완료할 수 없을 때 발생하는 오류입니다. 모델의 스케일이 비정상적이거나 유효하지 않은 지오메트리 데이터가 포함될 때 발생합니다.",
+  "causes": [
+    "DCC 프로그램에서 로우 폴리곤 모델을 익스포트할 때 오브젝트 스케일(Scale)이 1, 1, 1로 적용되지 않았습니다.",
+    "모델링 데이터에 크기가 0이거나 비정상적으로 왜곡된 폴리곤 조각이 포함되어 있습니다.",
+    "FBX 또는 OBJ 파일 포맷 변환 과정에서 바운딩 박스 계산 정보가 손상되었습니다."
+  ],
+  "steps": [
+    "작업 중인 DCC 프로그램(Blender, 3ds Max 등)에서 로우 폴리곤 모델을 선택합니다.",
+    "오브젝트의 트랜스폼(Transform) 값에서 스케일이 균일하게 적용되었는지 확인합니다.",
+    "Blender의 경우 Object 모드에서 Ctrl+A를 누르고 Apply → All Transforms를 실행해 스케일을 초기화합니다.",
+    "3ds Max의 경우 유틸리티 패널에서 Reset XForm을 실행한 후 Modifier 스택을 정리합니다.",
+    "문제가 되는 모델을 다시 익스포트한 뒤 Substance 3D Painter에서 임포트하여 Baking을 다시 시도합니다."
+  ],
+  "check": [
+    "Substance 3D Painter의 Bake Mesh Maps 창에서 오류 메시지 없이 Baking 진행률이 정상적으로 완료되는지 확인합니다.",
+    "Viewport에 맵이 올바르게 생성되었는지 확인합니다."
+  ],
+  "prevent": [
+    "DCC 프로그램에서 모델을 Export 전에 항상 Transform을 초기화(Freeze/Apply)하는 습관을 들입니다.",
+    "익스포트 옵션에서 불필요한 카메라나 Light 데이터를 제외하고 지오메트리만 내보냅니다."
+  ],
+  "keywords": [
+    "Substance Painter Baking 오류",
+    "low poly overlapping bounding box",
+    "Painter bake failed",
+    "바운딩 박스 오류",
+    "섭스턴스 페인터 Baking 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-20T00:06:23+00:00"
+}
