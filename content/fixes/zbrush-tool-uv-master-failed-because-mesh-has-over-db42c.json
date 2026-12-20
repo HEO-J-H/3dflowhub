@@ -4,27 +4,27 @@
   "tool": "ZBrush",
   "error": "Tool: UV Master failed because mesh has overlapping faces or zero area UVs",
   "title": "Tool: UV Master failed because mesh has overlapping faces or zero area UVs 오류 해결",
-  "summary": "ZBrush에서 UV Master로 언래핑을 수행할 때, 메쉬에 면이 겹쳐 있거나(Overlapping faces) 면적이 0인 잘못된 UV(Zero area UVs)가 존재하여 계산을 완료할 수 없을 때 발생하는 오류입니다.",
+  "summary": "ZBrush의 UV Master로 언래핑할 때 메쉬 면이 겹치거나 넓이가 0인 비정상 UV가 있으면 멈추는 오류입니다. Mesh Integrity 검사와 오류 수정 후 기존 UV를 지우고 다시 시도해 해결합니다.",
   "causes": [
-    "임포트된 모델이나 스컬프팅 과정에서 면들이 서로 겹쳐 있거나 접혀 있는 경우",
-    "아주 얇거나 찌그러진 폴리곤으로 인해 면적이 0이 되는 비정상적인 지오메트리가 존재하는 경우",
-    "이전에 생성된 잘못된 UV 데이터가 메쉬에 남아 있는 경우"
+    "Import 과정의 오류 — 모델의 면이 서로 겹치거나 접혀 있는지 검사기에서 확인합니다.",
+    "비정상 지오메트리 — 아주 얇거나 찌그러진 폴리곤으로 면적이 0이 되었는지 확인합니다.",
+    "잔존 UV 데이터 — 이전에 생성된 손상된 UV가 메쉬에 남아 있는지 확인합니다."
   ],
   "steps": [
-    "Tool 팔레트에서 문제가 되는 SubTool을 선택합니다.",
-    "Tool 패널의 Geometry 하위 메뉴에서 Mesh Integrity 탭을 엽니다.",
-    "Check Mesh 버튼을 눌러 메쉬에 오류가 있는지 검사합니다.",
-    "오류가 감지되면 Fix Mesh 버튼을 클릭하여 겹친 면이나 잘못된오류 구조를 자동으로 수정합니다.",
-    "수정이 완료된 후 Tool 팔레트의 UV Map 하위 메뉴에서 Delete UV 버튼을 눌러 기존의 손상된 UV를 완전히 삭제합니다.",
-    "다시 Zplugin 패널의 UV Master로 돌아가서 Unwrap을 실행합니다."
+    "Tool Palette에서 대상 SubTool을 선택합니다.",
+    "Tool 패널 → Geometry → Mesh Integrity 메뉴를 엽니다.",
+    "Check Mesh 버튼을 눌러 메쉬 결함을 검사합니다.",
+    "Fix Mesh 버튼을 눌러 감지된 오류를 자동으로 수정합니다.",
+    "Tool 패널 → UV Map → Delete UV 버튼을 눌러 기존 UV를 삭제합니다.",
+    "Zplugin 패널 → UV Master로 이동해 Unwrap을 다시 실행합니다."
   ],
   "check": [
-    "Tool -> UV Master -> Unwrap을 실행했을 때 에러 메시지 없이 정상적으로 UV 생성이 완료되는지 확인합니다.",
-    "Unwrap 완료 후 Flattern 버튼을 눌러 Viewport에서 UV 전개도가 찌그러짐 없이 올바르게 펼쳐지는지 확인합니다."
+    "UV Master에서 Unwrap을 실행했을 때 에러 없이 완료되는지 확인합니다.",
+    "Flatten 버튼을 눌러 Viewport에서 UV 전개도가 올바르게 펼쳐지는지 확인합니다."
   ],
   "prevent": [
-    "외부 3D 프로그램에서 모델을 가져올 때 겹친 면이나 제로 면적이 생기지 않았는지 사전에 정리합니다.",
-    "ZBrush에서 복잡한 다이나믹 서브디비전이나 스컬프팅을 하기 전 Mesh Integrity 검사를 습관화합니다."
+    "외부 3D 프로그램에서 모델을 가져올 때 겹친 면이 없는지 사전에 정리합니다.",
+    "스컬프팅 작업 전 Mesh Integrity로 메쉬 상태를 미리 점검합니다."
   ],
   "keywords": [
     "UV Master overlapping faces",
@@ -48,5 +48,11 @@
       "author": "vnm 3D"
     }
   ],
-  "visuals_at": "2026-11-29T03:11:23+00:00"
+  "visuals_at": "2026-11-29T03:11:23+00:00",
+  "improved_at": "2026-12-20T13:17:43+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "고밀도 메쉬로 인한 메모리 부족 → SubTool을 분할하거나 Decimation Master로 폴리곤 수를 줄인 뒤 Unwrap합니다.",
+    "오픈 보더가 없는 닫힌 메쉬 → Polygroup을 먼저 나누거나 Seams를 지정해 언래핑 경로를 확보합니다."
+  ]
 }
