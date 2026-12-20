@@ -1410,9 +1410,28 @@ def board_pages(posts: list[dict], out_dir: Path, root: str, title: str, header:
 def build_about(posts: list[dict], by_dom: dict, by_cat: dict) -> None:
     d = OUT / "about"
     d.mkdir(exist_ok=True)
+    ko = {"3D DCC": "블렌더·마야·3ds Max 같은 3D 모델링·렌더링·애니메이션 툴", "Game Engine": "언리얼·유니티·고도 같은 게임 엔진과 게임 제작",
+          "VFX": "시각 효과·합성·모션 그래픽", "AI 3D": "3D 생성 AI·가우시안 스플래팅·NeRF·연구 논문"}
     domains = "".join(
         f'<div class="step"><span aria-hidden="true" style="font-size:28px">{e(DOMAIN_ICON[x])}</span><b>{e(x)}</b>'
-        f'<span>{e(core.DOMAIN_META.get(x, {}).get("about", ""))}</span></div>' for x in board_domains())
+        f'<span>{e(ko.get(x) or core.DOMAIN_META.get(x, {}).get("about", ""))}</span></div>' for x in board_domains())
+    # 검증 방식은 실제 숫자로 (12/20 애드센스 재신청 전 — '누가 어떻게 확인했나'를 보여 줌)
+    import refs as _refs
+    gs_all = visible_guides()
+    n_doc = sum(1 for g in gs_all if g.get("checked_at"))
+    fx_all = _refs.load("fix")
+    n_run = sum(1 for x in fx_all if x.get("verified"))
+    n_src = sum(1 for x in fx_all if x.get("error_source"))
+    n_fix_hidden = sum(1 for x in fx_all if _refs.fix_hidden(x, _searched()))
+    import compare as _cmp
+    n_cmp_hidden = len(_cmp.load_all()) - len(visible_compares())
+    verify = (f'<h2 class="sec">어떻게 확인하나요</h2><ul>'
+              f'<li><b>기초 가이드</b> — 각 기능의 공식 문서 본문과 메뉴 이름·단계를 대조합니다. 지금 {len(gs_all):,}개 중 <b>{n_doc:,}개</b>가 대조를 마쳤고, '
+              '모든 가이드 위에 근거(공식 문서 본문인지, 링크·영상인지)와 작성일을 표시하고, 대조 전인 글은 원칙적으로 검색 결과에 올리지 않습니다.</li>'
+              f'<li><b>오류 해결</b> — Blender 오류는 실제로 실행해 재현·해결을 확인합니다(<b>{n_run}개</b>). 오류 메시지 원문은 공식 포럼·GitHub 이슈에서 실제로 나온 문구인지 찾아봅니다'
+              f'(<b>{n_src}개</b> 출처 확인). 출처를 못 찾은 {n_fix_hidden}개는 사이트에서 내렸습니다.</li>'
+              f'<li><b>툴 비교</b> — 툴마다 적은 메뉴 이름이 공식 문서로 확인한 가이드와 맞는 것만 보여 줍니다. 맞지 않는 {n_cmp_hidden}개는 내렸습니다.</li>'
+              '<li><b>링크</b> — 바깥 링크는 매일 살아 있는지 확인하고, 끊긴 자료는 목록에서 뺍니다.</li></ul>')
     body = f"""<div class="doc"><h1>AI로 3D 작업하는 법을 함께 배우고 나누는 곳</h1>
 <p class="desc">3dflowhub는 3ds Max·Blender·Maya·Houdini·언리얼의 기본 기능을 영상과 따라 하기로 익히고, 3D·게임 엔진·VFX 소식을 매일 한국어로 정리하는 곳입니다. 블렌더·언리얼 MCP처럼 <a href="../ai-setup/">AI로 3D 작업 환경을 만드는 방법</a>과 <a href="../ai-made/">AI로 만든 3D 웹·툴</a>도 매일 모읍니다.</p>
 <h2 class="sec">만드는 사람</h2>
@@ -1440,6 +1459,7 @@ def build_about(posts: list[dict], by_dom: dict, by_cat: dict) -> None:
 <b>분야 › 도구 › 콘텐츠 유형</b>으로 분류합니다. 기초 가이드는 공식 문서와 튜토리얼 영상을 바탕으로 AI 가 정리합니다.
 <b>사람(운영자)</b>은 주제와 맞지 않거나 틀린 글을 숨기고, 기초 가이드를 검토해 <b>✔ 에디터 검토 완료</b>를 표시하며,
 직접 해 본 경험은 <b>✍️ 운영자 실무 팁</b>으로 덧붙입니다. 모든 페이지 상단에 어떻게 만들어졌는지 표시합니다.</p>
+{verify}
 <h2 class="sec">편집 원칙</h2>
 <ul>
 <li><b>사실과 출처</b> — 원문에 없는 내용을 지어내지 않고, 모든 글에 원문 링크를 답니다. 정확한 내용과 저작권은 원문이 기준입니다.</li>

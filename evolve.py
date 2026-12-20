@@ -1055,10 +1055,10 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
             log.warning("공식 문서 주소 찾기 실패: %s", e)
         strategy["docmap_at"] = _now()
         core._save_json(core.STRATEGY_PATH, strategy)
-    if force or _due(strategy, "improve_at", 90 * 60):  # 기존 기초 가이드 보강: 1.5시간마다 6개 (남는 AI 여력)
+    if force or _due(strategy, "improve_at", 90 * 60):  # 기존 기초 가이드 보강: 1.5시간마다 10개 (남는 AI 여력)
         try:
             import guides as _g
-            made = _g.improve(6)  # 12/05: 하루 약 100회 남아 4→6 (하루 약 90회)
+            made = _g.improve(10)  # 12/20: 6→10 — 매일 70회 이상 남고 툴 비교 생성을 멈춘 몫까지, 애드센스 재신청(12/28) 전 공식 문서 확인을 늘림
             if made:
                 strategy["history"] = (strategy.get("history", []) + [{"at": _now(), "improved": made}])[-30:]
         except Exception as e:
