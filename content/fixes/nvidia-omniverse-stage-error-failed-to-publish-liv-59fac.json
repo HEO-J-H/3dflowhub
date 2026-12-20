@@ -4,25 +4,25 @@
   "tool": "NVIDIA Omniverse",
   "error": "Stage Error: Failed to publish live edits because layer is locked by another user",
   "title": "Stage Error: Failed to publish live edits because layer is locked by another use",
-  "summary": "NVIDIA Omniverse에서 Live 세션 중 다른 사용자가 USD 레이어를 편집 중이거나 잠금(Lock)을 설정하여, 나의 편집 내용을 서버에 게시(Publish)하지 못할 때 발생하는 오류입니다.",
+  "summary": "NVIDIA Omniverse에서 Live 협업 중 다른 사용자가 USD 레이어를 편집하거나 잠가서 내 변경 사항을 서버에 게시하지 못하는 오류입니다. Stage 패널에서 잠금을 해제하거나 세션을 재연결하여 해결합니다.",
   "causes": [
-    "다른 사용자가 동일한 USD 레이어 또는 Primitive를 체크아웃하거나 잠금 상태로 유지 중인 경우",
-    "Nucleus 서버와의 일시적인 네트워크 끊김으로 인해 레이어 소유권(Lock) 상태 동기화가 지연된 경우",
-    "이전 Live 세션 비정상 종료로 인해 서버에 잔류 잠금이 남아 있는 경우"
+    "다른 사용자가 동일한 USD 레이어 또는 프시티브를 체크아웃하거나 잠금 상태로 유지 중인 경우 — Stage 패널의 레이어 옆 자물쇠 아이콘으로 확인",
+    "Nucleus 서버와의 일시적인 네트워크 끊김으로 인해 레이어 소유권 상태 동기화가 지연된 경우 — 서버 연결 상태 표시등 확인",
+    "이전 Live 세션이 비정상 종료되면서 서버에 잔류 잠금이 남아 있는 경우 — Nucleus 서버 관리자 패널에서 확인"
   ],
   "steps": [
-    "Stage 패널에서 해당 레이어나 오브젝트의 잠금 아이콘 및 편집자 상태를 확인합니다.",
-    "동동 작업 중인 다른 사용자에게 해당 레이어의 잠금을 해제(Unlock)해 달라고 요청합니다.",
-    "잠금을 해제할 수 없는 경우, 해당 변경 사항을 로컬에 별도 USD 파일로 백업(Export Layer)합니다.",
-    "Omniverse Kit 앱(USD Composer 등)을 재시작하거나 Nucleus 서버에 재연결하여 세션을 새로 고칩니다.",
+    "Kit 앱의 Stage 패널에서 해당 레이어나 오브젝트의 잠금 아이콘 및 편집자 상태를 확인합니다.",
+    "공동 작업 중인 다른 사용자에게 해당 레이어의 잠금을 해제(Unlock)해 달라고 요청합니다.",
+    "잠금을 바로 해제할 수 없는 경우, 해당 변경 사항을 로컬에 별도 USD 파일로 백업(Export Layer)합니다.",
+    "Omniverse Kit 앱을 재시작하거나 Nucleus 서버에 재연결하여 세션을 새로 고칩니다.",
     "필요한 경우 Admin 권한으로 Nucleus 서버 패널에 접속하여 잔류 잠금을 강제 해제(Force Unlock)합니다."
   ],
   "check": [
-    "Stage 패널에서 대상 레이어의 잠금 표시가 사라지고 편집 상태가 정상으로 돌아왔는지 확인합니다.",
+    "Stage 패널에서 대상 레이어의 잠금 표시가 사라졌는지 확인합니다.",
     "Publish 버튼을 다시 눌렀을 때 오류 메시지 없이 변경 사항이 서버에 정상적으로 반영되는지 확인합니다."
   ],
   "prevent": [
-    "동동 작업 시 서브 레이어(Sub-layer)를 분리하여 서로 다른 사용자가 같은 파일을 동시에 수정하지 않도록 파이프라인을 구성합니다.",
+    "공동 작업 시 서브 레이어를 분리하여 서로 다른 사용자가 같은 파일을 동시에 수정하지 않도록 파이프라인을 구성합니다.",
     "Live 세션 종료 시에는 반드시 세션을 안전하게 나가고 편집 중이던 잠금을 수동으로 해제합니다."
   ],
   "keywords": [
@@ -47,5 +47,21 @@
       "author": "OptiTrack"
     }
   ],
-  "visuals_at": "2026-11-22T08:20:29+00:00"
+  "visuals_at": "2026-11-22T08:20:29+00:00",
+  "improved_at": "2026-12-20T19:28:55+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "권한 부족으로 Publish에 실패하는 경우 — Project Settings 또는 Nucleus 권한 설정에서 해당 레이어의 쓰기 권한(Write Permission)을 확인합니다.",
+    "네트워크 불안정으로 동기화가 끊기는 경우 — Nucleus 서버 연결을 끊고 재접속(Reconnect)합니다."
+  ],
+  "faq": [
+    {
+      "q": "Stage 패널에서 잠금 아이콘이 계속 안 사라져요",
+      "a": "이전 세션이 비정상 종료되어 서버에 잠금이 남았을 수 있습니다. Nucleus 서버 관리자 권한으로 접속해 강제 해제(Force Unlock)하거나 앱을 재시작합니다."
+    },
+    {
+      "q": "다른 사람과 동시에 같은 파일을 편집하려면 어떻게 해야 하나요?",
+      "a": "메인 파일에 서브 레이어(Sub-layer)를 추가하고, 작업자마다 다른 레이어를 맡아 수정하도록 파이프라인을 나누어 작업합니다."
+    }
+  ]
 }
