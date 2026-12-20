@@ -208,7 +208,7 @@ def recheck_no_doc(limit: int = 80) -> list[str]:
     """예전에 문서를 못 읽어 'no_doc' 판정이 남은 가이드 중, 지금은 본문이 읽히는 것의 판정을 지워 원문 대조가 다시 보게 (12/20: Blender 64개가 이렇게 묶여 있었음).
     읽기만 함(AI 안 씀). 스크립트로 그리는 문서(Autodesk·Epic)는 여전히 비어 있어 그대로 남음."""
     out = []
-    js_only = ("help.autodesk.com", "dev.epicgames.com", "google.com")  # 매번 비어 있는 곳은 건너뜀 — 다른 것까지 순서가 오게
+    js_only = ("help.autodesk.com/view/", "query=", "/search", "google.com")  # 검색 주소·스크립트 화면은 매번 비어 있어 건너뜀 (에픽 문서는 본문이 읽힘)
     for g in [g for g in guides.load_all() if g.get("doc_verdict") == "no_doc"
               and not any(h in str(guides._doc_url(g)) for h in js_only)][:limit]:
         if len(guides._doc_text(guides._doc_url(g)).strip()) >= 400:
