@@ -1755,7 +1755,7 @@ def tool_hub(tool: str, root: str) -> str:
         pass
     try:
         import refs
-        fx = sorted([x for x in refs.load("fix") if x.get("tool") == tool], key=lambda x: x.get("at", ""), reverse=True)[:4]
+        fx = sorted([x for x in refs.load("fix") if x.get("tool") == tool and not refs.fix_hidden(x, _searched())], key=lambda x: x.get("at", ""), reverse=True)[:4]
         if fx:
             cols.append("<div><h3>오류 해결</h3><ul>" + "".join(f'<li><a href="{root}fix/{e(x["id"])}/">{e(x["title"])}</a></li>' for x in fx)
                         + f'</ul><a class="th-more" href="{root}fix/">전체 →</a></div>')
@@ -1942,7 +1942,7 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
         path = [o for o in guides_ if o["tool"] == g["tool"]]  # 도구별 학습 순서 (목록 순)
         i = path.index(g)
         prv, nxt = (path[i - 1] if i > 0 else None), (path[i + 1] if i + 1 < len(path) else None)
-        same = [o for o in path if o["id"] != g["id"]][:4]
+        same = sorted((o for o in path if o["id"] != g["id"]), key=lambda o: not guide_indexed(o))[:4]  # 검색 대상 가이드로 링크 힘을 모음
         news = related_posts_for_guide(g, posts or [])
         nav_path = (f'<nav class="lpath" aria-label="학습 경로"><span class="k">{e(g["tool"])} 학습 경로 {i + 1} / {len(path)}</span>'
                     + (f'<a class="prev" href="{root}{learn_url(prv)}">← {e(prv["title"].split(" — ")[0])}</a>' if prv else "<span></span>")
@@ -2298,7 +2298,7 @@ def post_html(p: dict, root: str, related: list[dict]) -> str:
 def build_refs() -> tuple[list, list]:
     """오류 해결(/fix/)·버전별 바뀐 점(/changes/) 페이지. (fix 목록, change 목록) 반환 — 사이트맵용."""
     import refs as _refs
-    fixes = sorted(_refs.load("fix"), key=lambda x: (x["tool"], x["title"]))
+    fixes = sorted([x for x in _refs.load("fix") if not _refs.fix_hidden(x, _searched())], key=lambda x: (x["tool"], x["title"]))
     changes = sorted(_refs.load("change"), key=lambda x: (x["tool"], x["version"]), reverse=True)
 
     def ld(x: dict, url: str, section: str, section_url: str) -> str:

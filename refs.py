@@ -450,6 +450,13 @@ def error_seen(err: str, tool: str, hits=None) -> str:
     return ""
 
 
+def fix_hidden(x: dict, searched: set[str] | frozenset = frozenset()) -> bool:
+    """오류 문구를 실제 출처(포럼·이슈)와 대조했는데 못 찾았고, 실행 확인도 검색 노출도 없는 글 — 사이트에서 숨김 (2026-12-20 사장님 결정).
+    파일은 지우지 않음: 나중에 출처가 확인되면(error_source) 자동으로 다시 보임."""
+    return bool(x.get("error_checked_at") and not x.get("error_source") and not x.get("verified") and not x.get("checked_at")
+                and f"https://3dflowhub.kr/fix/{x['id']}/" not in searched)
+
+
 def check_errors(limit: int = 15) -> list[str]:
     """아직 확인 안 한 오류 해결 글의 문구를 실제 출처와 대조 (하루 1회 정도 — 외부 API 호출 아끼기)."""
     done = []

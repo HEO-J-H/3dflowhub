@@ -65,3 +65,13 @@ def test_error_seen_matches_real_text_only():
                            [("https://x/2", "USD layers composition basics")]) == ""
     assert refs.error_seen("Normals are flipped", "Blender", real) == ""  # 증상 설명은 판단 안 함
     assert b.fix_indexed({"id": "a", "error_source": "https://x/1"}, set())
+
+
+def test_fix_hidden_only_checked_without_source():
+    import refs
+    base = {"id": "a", "error_checked_at": "2026-12-20"}
+    assert refs.fix_hidden(base)
+    assert not refs.fix_hidden({**base, "error_source": "https://x"})
+    assert not refs.fix_hidden({**base, "verified": True})
+    assert not refs.fix_hidden({"id": "a"})  # 아직 확인 전이면 숨기지 않음
+    assert not refs.fix_hidden(base, {"https://3dflowhub.kr/fix/a/"})  # 검색 노출 있으면 유지

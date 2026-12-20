@@ -75,6 +75,8 @@ def site_docs() -> list[dict]:
         docs.append({"id": g["id"], "kind": "guide", "title": f"{g.get('tool', '')} {g['title']}", "url": build_site.learn_url(g),
                      "text": f"{g.get('name', '')} {g.get('summary', '')} {' '.join(g.get('steps', []))}", "tool": g.get("tool", "")})
     for x in refs.load("fix"):
+        if refs.fix_hidden(x):  # 출처 없는(지어냈을 수 있는) 오류 글은 답변 근거로 쓰지 않음
+            continue
         docs.append({"id": x["id"], "kind": "fix", "title": x["title"], "url": f"fix/{x['id']}/",
                      "text": f"{x.get('error', '')} {x.get('summary', '')} {' '.join(x.get('causes', []))}", "tool": x.get("tool", "")})
     for x in refs.load("change"):
