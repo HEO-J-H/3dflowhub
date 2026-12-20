@@ -89,7 +89,7 @@ def site_docs() -> list[dict]:
                      "url": f"learn/{x['id']}/#deep", "tool": x["tool"],
                      "text": x["overview"] + " " + " ".join(f"{o['name']} {o['effect']}" for o in x["options"])})
     import compare
-    for x in compare.load_all():
+    for x in build_site.visible_compares():  # 숨긴(근거 없는) 비교는 관련 글·답변 근거에서 뺌
         docs.append({"id": x["id"], "kind": "compare", "title": f"{x['title']} 툴별 비교", "url": f"compare/{x['id']}/",
                      "text": x.get("summary", "") + " " + " ".join(f"{r.get('tool', '')} {r.get('where', '')}" for r in x["rows"]),
                      "tool": ""})

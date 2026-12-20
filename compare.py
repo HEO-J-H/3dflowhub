@@ -53,6 +53,32 @@ def load_all() -> list[dict]:
 EXTRA_PATH = core.ROOT / "memory" / "compare_topics.json"  # AI 가 보충한 비교 주제 (TOPICS 가 다 끝나면)
 
 
+def grounded_index(guides: list[dict]) -> dict[str, str]:
+    """원문 확인된 기초 가이드의 툴별 이름·제목·메뉴 경로 (소문자) — 비교표 대조용."""
+    out: dict[str, str] = {}
+    for g in guides:
+        if g.get("checked_at") or g.get("grounded"):
+            out[g["tool"].lower()] = out.get(g["tool"].lower(), "") + " | " + " ".join(
+                [g.get("name", ""), g.get("title", ""), " ".join(g.get("menu_path") or [])]).lower()
+    return out
+
+
+def verified(x: dict, idx: dict[str, str]) -> bool:
+    """비교표 각 툴의 가장 구체적인 메뉴 이름(6자 이상)이 원문 확인된 우리 가이드에 있으면 그 칸은 확인됨.
+    확인 가능한 칸이 3개 이상이고 그중 2/3 이상 맞으면 보임 (2026-12-20 사장님 결정: 근거 없는 비교는 숨기고 확인되면 복귀). AI 안 씀."""
+    known = hit = 0
+    for r in x.get("rows") or []:
+        t = idx.get(str(r.get("tool", "")).lower())
+        if not t:
+            continue
+        terms = sorted((w.strip() for w in re.split(r"[>›→/,()·|]| - ", str(r.get("where", ""))) if re.search("[A-Za-z]", w)),
+                       key=len, reverse=True)
+        terms = [w for w in terms if len(w) >= 6]
+        known += 1
+        hit += bool(terms) and terms[0].lower() in t
+    return known >= 3 and hit / known >= 2 / 3
+
+
 def pending() -> list[tuple]:
     have = {x["id"] for x in load_all() if not x.get("qa_redo")}  # QA 가 6점 미만이면 다시 만들기
     extra = [tuple(t[:3]) + (list(t[3]) if len(t) > 3 else [],) for t in core._load_json(EXTRA_PATH, [])]

@@ -1120,7 +1120,9 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
     if force or _due(strategy, "compare_at", 3 * 3600):  # 주제별 툴 비교: 3시간마다 조금씩 (하루 상한)
         try:
             import compare
-            made = compare.write(2)
+            # 12/20: 새 비교 글도 대부분 숨겨짐(원문 확인 가이드와 대조 통과 2/162) → 보이는 비율이 절반 넘을 때까지 새로 쓰지 않음, AI 여력은 가이드 보강으로
+            import build_site as _bs
+            made = compare.write(2) if len(_bs.visible_compares()) * 2 >= len(compare.load_all()) else []
             if made:
                 strategy["history"] = (strategy.get("history", []) + [{"at": _now(), "compare": made}])[-30:]
         except Exception as e:

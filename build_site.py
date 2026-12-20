@@ -1124,7 +1124,7 @@ def section_count(u: str) -> int | None:
             return len(events.load_all())
         if u == "compare/":
             import compare
-            return len(compare.load_all())
+            return len(visible_compares())
         if u == "projects/":
             import projects
             return len(projects.load_all())
@@ -2925,10 +2925,17 @@ def build_projects() -> int:
     return len(items)
 
 
+def visible_compares() -> list[dict]:
+    """보이는 툴 비교: 원문 확인된 가이드와 대조해 맞거나(compare.verified) 검색 노출이 있는 것만. 나머지는 파일만 남김."""
+    import compare as _cmp
+    idx, srch = _cmp.grounded_index(visible_guides()), _searched()
+    return [x for x in _cmp.load_all() if _cmp.verified(x, idx) or f"{BASE_URL}/compare/{x['id']}/" in srch]
+
+
 def build_compare() -> int:
     """주제별 툴 비교 (/compare/) — 같은 작업을 툴마다 어디서·어떻게. 만든 페이지 수 반환."""
     import compare as _cmp
-    items = sorted(_cmp.load_all(), key=lambda x: x["title"])
+    items = sorted(visible_compares(), key=lambda x: x["title"])
     (OUT / "compare").mkdir(exist_ok=True)
     ul = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)  # noqa: E731
     searched = searched_urls()
@@ -3210,7 +3217,7 @@ def build() -> dict:
         + "".join(f'<a href="{{ROOT}}ai-setup/{k}/"><b>{e(t.split(" — ")[0])}</b><span>{e(dsc[:60])}</span></a>' for k, _, t, dsc in AISETUP_PAGES[:4])
         + '<a href="{ROOT}ai-setup/license/"><b>AI 3D 라이선스 한눈에</b><span>상업 사용·한국 적용·필요한 VRAM 비교표</span></a>'
         + '<a href="{ROOT}ai-setup/pipeline-map/"><b>3D 자동화 공정 지도</b><span>CAD·사진·스캔에서 게임용 3D까지 단계별 도구</span></a>'
-        + '<a href="{ROOT}compare/"><b>작업별 툴 비교</b><span>같은 작업을 툴마다 어디서·어떻게</span></a>'
+        + ('<a href="{ROOT}compare/"><b>작업별 툴 비교</b><span>같은 작업을 툴마다 어디서·어떻게</span></a>' if visible_compares() else "")
         + '<a href="{ROOT}radar/"><b>AI 3D 레이더</b><span>허깅페이스·GitHub·Civitai·Kaggle 의 3D 생성 AI, 상업 사용 여부</span></a></div>'
         + (f'<h2 class="sec">도구별 기초 배우기 <a href="{{ROOT}}learn/">전체 보기 →</a></h2><div class="grid">{learn_tiles}</div>'
            if learn_tiles else "")
@@ -3225,7 +3232,7 @@ def build() -> dict:
         f'<a href="{{ROOT}}about/"><b>소개 · 큐레이션 기준</b><span>무엇을 어떻게 고르고 정리하는지</span></a>'
         f'<a href="{{ROOT}}weekly/"><b>주간 요약</b><span>매주 월요일 갱신</span></a>'
         f'<a href="{{ROOT}}guide/"><b>도구별 정리</b><span>도구마다 한 달 흐름과 핵심</span></a>'
-        f'<a href="{{ROOT}}compare/"><b>작업별 툴 비교</b><span>같은 작업, 툴마다 어떻게 다른지</span></a>'
+        + (f'<a href="{{ROOT}}compare/"><b>작업별 툴 비교</b><span>같은 작업, 툴마다 어떻게 다른지</span></a>' if visible_compares() else "") +
         f'<a href="{{ROOT}}feed.xml"><b>RSS 구독</b><span>새 글이 올라오면 바로</span></a>'
         f'<a href="{{ROOT}}contact/"><b>문의·제보</b><span>자료 제보·의견·저작권 요청</span></a></div>'
         f'<h2 class="sec" id="all">전체 글</h2>')

@@ -86,3 +86,18 @@ def test_near_queries_only_page_two(tmp_path, monkeypatch):
         {"key": "https://3dflowhub.kr/learn/a/", "query": "far", "impressions": 5, "position": 40}]}), encoding="utf-8")
     monkeypatch.setattr(gsc, "GSC_PATH", f)
     assert gsc.near_queries("/learn/a/") == ["near"]
+
+
+def test_compare_verified_needs_grounded_menu_names():
+    import compare
+    idx = compare.grounded_index([
+        {"tool": "Blender", "checked_at": "x", "name": "Decimate Modifier", "title": "", "menu_path": []},
+        {"tool": "Maya", "checked_at": "x", "name": "Reduce", "title": "Mesh Reduce", "menu_path": []},
+        {"tool": "Houdini", "grounded": True, "name": "PolyReduce SOP", "title": "", "menu_path": []}])
+    ok = {"rows": [{"tool": "Blender", "where": "Modifiers > Decimate Modifier"},
+                   {"tool": "Maya", "where": "Mesh > Mesh Reduce"},
+                   {"tool": "Houdini", "where": "PolyReduce SOP"}]}
+    bad = {"rows": [{"tool": "Blender", "where": "Made Up Panel"}, {"tool": "Maya", "where": "Fake Menu Thing"},
+                    {"tool": "Houdini", "where": "PolyReduce SOP"}]}
+    assert compare.verified(ok, idx)
+    assert not compare.verified(bad, idx)
