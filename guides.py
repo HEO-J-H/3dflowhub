@@ -581,7 +581,9 @@ def improve_order() -> list[dict]:
     seen = {str(r.get("key", "")) for r in sc.get("pages") or []}
     cut = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
     cur = core.curation_state()
-    gs = [g for g in load_all() if ((g.get("improved_at") or "") < cut or (not g.get("doc_verdict") and _doc_url(g)))
+    searched_cut = "2026-12-20T12"  # 검색어 반영(제목·2페이지 보강)을 넣은 시각 — 그 전에 보강된 검색 노출 가이드는 30일을 기다리지 않고 한 번 더
+    gs = [g for g in load_all() if ((g.get("improved_at") or "") < cut or (not g.get("doc_verdict") and _doc_url(g))
+                                    or ((g.get("improved_at") or "") < searched_cut and gsc.queries_for(f"/learn/{g['id']}/")))
           and cur.get("learn:" + g["id"]) != "hide"]  # 원문 없이 보강만 됐던 것도 한 번은 대조
 
     def score(g):  # 2026-12-13: 원문 대조 안 된 것(공식 문서 주소 있는 것) 먼저 — 확인되면 검색 색인 대상이 됨
