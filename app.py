@@ -1382,9 +1382,13 @@ with t_rev:
         g1, g2 = st.columns(2)
         with g1:
             st.markdown("**노출 많은 검색어**")
-            st.dataframe(pd.DataFrame(sc["queries"]).rename(columns={
+            _q = pd.DataFrame(sc["queries"]).sort_values(["impressions", "clicks"], ascending=False)  # 제목대로 노출 많은 순
+            _q["ctr"] = _q["ctr"] * 100
+            st.dataframe(_q.rename(columns={
                 "key": "검색어", "clicks": "클릭", "impressions": "노출", "ctr": "클릭률", "position": "평균 순위"}).head(20),
-                hide_index=True, width="stretch")
+                hide_index=True, width="stretch",
+                column_config={"클릭률": st.column_config.NumberColumn(format="%.0f%%", help="클릭 ÷ 노출 — 검색 결과에 보인 횟수 중 눌린 비율"),
+                               "평균 순위": st.column_config.NumberColumn(format="%.1f", help="1~10위가 첫 페이지")})
         with g2:
             st.markdown("**기회 검색어** (노출 많고 8~20위 — 더 좋은 글로 순위 상승 여지)")
             opp = gsc.opportunities()
