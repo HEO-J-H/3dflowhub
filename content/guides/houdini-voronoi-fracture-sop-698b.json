@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Voronoi Fracture SOP",
   "title": "Voronoi Fracture — 조각내기",
-  "summary": "Houdini의 Voronoi Fracture SOP는 오브젝트를 포인트 위치 기준으로 쪼개 다면체 조각을 만드는 파괴 시뮬레이션 노드다. 건물 붕괴나 유리창 파편 FX 제작 시 쓴다.",
+  "summary": "Houdini의 Voronoi Fracture SOP는 입력된 지오메트리를 포인트 공간 기준으로 분할해 다면체 파편 조각을 만드는 Geometry Nodes다. 건물 붕괴나 단단한 오브젝트를 깨는 파괴 효과를 만들 때 쓴다.",
   "when": [
-    "건물이 무너지거나 바닥이 깨지는 파괴 FX 작업을 할 때",
-    "유리창이나 도자기 등 단단한 물체가 깨지는 파편을 만들 때",
-    "Scatter SOP로 만든 점을 기반으로 지오메트리를 분할할 때"
+    "건물이 무너지거나 단단한 오브젝트가 깨지는 파괴 FX 작업을 할 때",
+    "Scatter SOP나 Points From Volume SOP로 생성한 포인트를 기준으로 지오메트리를 쪼갤 때",
+    "RBD 파괴 시뮬레이션을 위해 내부에 안쪽 면을 생성하고 조각을 나눌 때"
   ],
   "steps": [
     "네트워크 뷰에서 Tab 키를 누른다.",
-    "voronoi를 입력하고 Voronoi Fracture SOP를 생성한다.",
-    "첫 번째 입력에 부수려는 지오메트리를 연결한다.",
-    "두 번째 입력에 파편 조각 기준이 될 포인트를 연결한다.",
-    "파라미터 창에서 그룹 옵션을 확인하고 세부 설정을 조정한다."
+    "voronoi fracture를 입력해 Voronoi Fracture SOP를 생성한다.",
+    "첫 번째 입력에 파괴할 폴리곤 지오메트리를 연결한다.",
+    "두 번째 입력에 보간 기준이 될 셀 포인트 지오메트리를 연결한다.",
+    "파라미터 패널에서 Create Interior Surfaces와 Name Attribute 설정을 조정한다."
   ],
   "params": [
     {
@@ -41,31 +41,31 @@
       "title": "콘크리트 기둥 파괴",
       "steps": [
         "Box SOP로 기둥 형태의 지오메트리를 만든다.",
-        "Scatter SOP로 기둥 내부와 표면에 점을 무작위로 뿌린다.",
-        "Voronoi Fracture SOP에 기둥과 점을 연결해 조각낸다."
+        "Scatter SOP로 기둥 내부 볼륨에 점을 생성한다.",
+        "Voronoi Fracture SOP의 첫 번째 입력에 기둥, 두 번째 입력에 점을 연결한다."
       ]
     },
     {
-      "title": "유리창 깨짐 표현",
+      "title": "볼륨 기반 솔리드 파괴",
       "steps": [
-        "Grid SOP로 얇은 평면 유리창을 만든다.",
-        "Scatter SOP를 활용해 충돌 지점 주변에 촘촘한 점을 배치한다.",
-        "Voronoi Fracture SOP로 유리창을 잘게 쪼갠다."
+        "IsoOffset SOP로 지오메트리의 밀도 볼륨을 만든다.",
+        "Scatter SOP로 볼륨 내부의 포인트 밀도를 조절해 점을 흩뿌린다.",
+        "Voronoi Fracture SOP로 입체적인 조각과 안쪽 면을 생성한다."
       ]
     },
     {
-      "title": "돌덩이 균열 표현",
+      "title": "다중 레벨 파괴 준비",
       "steps": [
-        "Sphere SOP로 둥근 바위 모델을 준비한다.",
-        "Noise SOP와 Scatter SOP를 조합해 불규칙한 파편 점을 만든다.",
-        "Voronoi Fracture SOP로 바위를 입체적인 조각으로 나눈다."
+        "Name Attribute를 Append로 설정하고 Fracture Namespace를 입력한다.",
+        "Voronoi Fracture SOP로 1차 대형 조각을 나눈다.",
+        "하위 레벨에서 세부 파편을 추가로 분할해 조각 이름을 관리한다."
       ]
     }
   ],
   "mistakes": [
-    "두 번째 입력에 포인트가 연결되지 않음 → 내부 점 생성 옵션을 켜거나 Scatter SOP로 포인트를 먼저 연결한다.",
-    "파편 조각이 너무 많아 Viewport가 느려짐 → Scatter SOP의 점 개수를 낮추거나 Pack SOP로 묶어 처리한다.",
-    "안쪽 면에 텍스처가 깨짐 → Interior Group에 지정된 그룹 이름을 2번 Shader에 연결한다."
+    "포인트 입력이 연결되지 않음 → 두 번째 입력에 Scatter SOP 등으로 생성한 포인트 지오메트리를 올바르게 연결한다.",
+    "메시 복잡도로 인해 연산이 느려짐 → PolyReduce SOP로 입력 지오메트리의 폴리곤 수를 먼저 줄인다.",
+    "안쪽 면 단면에 노멀이 매끄럽지 않음 → Compute Interior Normals 옵션을 켜고 Cusp Angle을 조절한다."
   ],
   "related": [
     "Scatter SOP",
@@ -93,7 +93,10 @@
     "Voronoi Fracture SOP"
   ],
   "at": "2026-11-06T09:17:15.084478+00:00",
-  "improved_at": "2026-12-09T10:58:43.839174+00:00",
-  "improve_note": "단계(steps)를 구체적인 단문으로 다듬고 예시를 3개로 맞췄으며, 검색용 요약문을 가이드라인에 맞게 수정함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Voronoi%20Fracture%20SOP"
+  "improved_at": "2026-12-20T01:35:57.906435+00:00",
+  "improve_note": "문서에 없는 가상의 내부 파라미터(Create Points to Scatter 등)를 제거하고, 실제 입력과 Create Interior Surfaces, Name Attribute 등 공식 파라미터명과 워크플로에 맞게 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Voronoi%20Fracture%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T01:35:57.906435+00:00",
+  "checked_by": "ai-doc"
 }

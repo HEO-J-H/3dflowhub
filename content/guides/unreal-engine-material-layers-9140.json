@@ -5,19 +5,17 @@
   "group": "재질",
   "name": "Material Layers",
   "title": "Material Layers — 재질 겹치기",
-  "summary": "Unreal Engine의 Material Layers 기능으로 여러 독립된 재질 레이어를 조합해 복잡한 표면을 효율적으로 제작한다. 가죽, 금속, 먼지 등 다중 재질을 표현할 때 쓴다.",
+  "summary": "Unreal Engine의 Material Layers 기능으로 여러 재질을 레이어와 블렌드로 조합해 복잡한 표면을 효율적으로 제작한다. 다중 재질을 겹쳐 표현할 때 쓴다.",
   "when": [
-    "하나의 모델에 가죽, 금속, 먼지 등 여러 재질을 레이어 구조로 겹쳐서 표현하고 싶을 때",
-    "캐릭터나 프롭의 마모 및 손상 표현을 동적으로 제어하고 싶을 때",
-    "복잡한 마스터 머티리얼 내부 노드를 깔끔하게 모듈화하여 관리하고 싶을 때"
+    "하나의 모델에 여러 재질을 레이어 구조로 겹쳐서 표현하고 싶을 때",
+    "캐릭터나 프롭의 표면 속성을 머티리얼 Instance에서 동적으로 제어하고 싶을 때",
+    "복잡한 머티리얼 내부 노드 구조를 모듈화하여 관리하고 싶을 때"
   ],
   "steps": [
-    "Content Browser에서 우클릭 후 Materials & Textures → Material Layer 및 Material Layer Blend 아셋을 각각 생성한다.",
-    "Material Layer 아셋을 더블 클릭해 머티리얼 에디터를 열고, Base 컬러와 러프니스 등의 기본 노드를 Material Attributes에 연결한다.",
-    "메인 마스터 머티리얼을 생성해 열고, Details 패널에서 Use Material Attributes를 활성화한다.",
-    "Graph 창에서 Material Attributes와 Blend Material Attributes 노드를 배치하고 생성해 둔 Layer를 연결한다.",
-    "마스터 머티리얼을 우클릭해 Create Material Instance를 선택하고 Instance 아셋을 만든다.",
-    "Details 패널에서 Layer 파라미터를 켜고 각 레이어의 텍스처나 블렌드 Mask를 조정한다."
+    "Content Browser에서 우클릭 후 Materials & Textures 메뉴에서 Material Layer 및 Material Layer Blend 아셋을 생성한다.",
+    "Material Layer 아셋을 열고 노드 Graph에서 머티리얼 로직을 구성한다.",
+    "Base 머티리얼에서 Material Attribute Layers 표현식을 배치해 레이어 스택을 연결한다.",
+    "Base 머티리얼의 Material Instance를 생성하고 Layer Parameters 탭에서 레이어를 관리한다."
   ],
   "params": [
     {
@@ -42,31 +40,31 @@
       "title": "금속 표면의 녹 표현",
       "steps": [
         "기본 철재 재질 레이어와 녹 재질 레이어를 각각 생성한다.",
-        "Material Layer Blend 노드를 사용하여 두 레이어를 연결한다.",
-        "Mask 텍스처를 블렌드 알파에 연결하여 모서리에 녹이 슬도록 지정한다."
+        "Material Layer Blend 아셋을 사용하여 두 레이어를 연결한다.",
+        "Mask 텍스처를 블렌드에 연결해 특정 위치에 녹이 슬도록 지정한다."
       ]
     },
     {
       "title": "먼지가 쌓인 가구 프롭 제작",
       "steps": [
         "나무 재질 레이어와 상단 면에 쌓인 먼지 재질 레이어를 준비한다.",
-        "World Position Z나 Vertex Normal을 활용한 Mask로 먼지 레이어의 블렌드 위치를 위쪽 방향으로 제한한다.",
-        "Material Instance에서 먼지의 두께와 거칠기를 조정한다."
+        "블렌드 아셋에서 Mask 로직을 설정해 먼지 레이어의 위치를 제한한다.",
+        "머티리얼 Instance에서 먼지의 세부 파라미터를 조정한다."
       ]
     },
     {
       "title": "캐릭터 갑옷의 긁힌 상처 표현",
       "steps": [
         "깨끗한 도색 갑옷 레이어와 드러난 철재 속살 레이어를 구성한다.",
-        "Curvature Mask와 커스텀 텍스처를 블렌드에 입력해 모서리 마모를 표현한다.",
-        "Instance에서 상처의 깊이와 거칠기 파라미터를 조절한다."
+        "블렌드 아셋에 Mask와 파라미터 로직을 연결한다.",
+        "Instance에서 상처의 깊이와 거칠기 값을 조절한다."
       ]
     }
   ],
   "mistakes": [
-    "Material Layer 아셋을 쓰지 않고 일반 Material 노드를 직접 연결함 → Material Layer 및 Blend 전용 노드 구조를 사용해야 한다.",
-    "Instance 패널에서 레이어가 보이지 않음 → 마스터 머티리얼에서 Use Material Attributes 체크 여부와 파라미터 노출 설정을 확인해야 한다.",
-    "블렌드 Mask가 적용되지 않음 → 텍스처 좌표계와 UV 채널 설정을 점검해야 한다."
+    "Material Layer 아셋을 쓰지 않고 일반 Material 노드를 직접 연결함 → Material Layer 전용 아셋과 표현식을 사용해야 한다.",
+    "Instance 패널에서 레이어가 보이지 않음 → 마스터 머티리얼에 Material Attribute Layers 표현식이 올바르게 연결되었는지 확인해야 한다.",
+    "블렌드 Mask가 적용되지 않음 → Material Layer Blend 아셋 내부의 Mask 노드 설정을 점검해야 한다."
   ],
   "related": [
     "Material Instances",
@@ -103,7 +101,10 @@
     "defects": [],
     "fix_hint": "공식 메뉴 경로와 노드 이름을 정확하게 유지하며 실무적인 예시를 포함하여 작성합니다."
   },
-  "improved_at": "2026-12-09T10:58:39.968132+00:00",
-  "improve_note": "요약문 글자수를 기준에 맞추고 불릿 나열과 종결어미를 다듬었으며 예시 3개를 확보함.",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20Layers"
+  "improved_at": "2026-12-20T01:35:54.578198+00:00",
+  "improve_note": "공식 문서의 내용을 바탕으로 단계와 메뉴 경로를 검증하여 일치하도록 수정함",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20Layers",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T01:35:54.578198+00:00",
+  "checked_by": "ai-doc"
 }
