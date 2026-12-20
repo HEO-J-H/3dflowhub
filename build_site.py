@@ -2474,14 +2474,22 @@ def build_events() -> int:
               ("🎤 행사·컨퍼런스", [x for x in xs if x["kind"] == "행사·컨퍼런스"])]
     body = ('<div class="doc"><h1>🏆 공모전·게임 잼</h1><p class="desc">3D·게임·애니메이션·캐릭터 작업자가 참가할 수 있는 국내 공모전과 '
             '해외 게임 잼·3D 챌린지를 마감 임박 순으로 모았습니다. 매일 갱신되고, 마감이 지나면 자동으로 빠집니다. '
-            '참가 조건·일정은 반드시 원문에서 확인하세요.</p></div>'
+            '참가 조건·일정은 반드시 원문에서 확인하세요.</p>'
+            + (f'<p class="as-answer"><b>{datetime.now(timezone(timedelta(hours=9))):%Y년 %m월 %d일} 기준</b> 모집 중인 공모전·게임 잼·행사는 {len(xs)}개예요'
+               f' (국내 {sum(x["region"] == "국내" for x in xs)}개, 게임 잼 {sum(x["kind"] == "게임 잼" for x in xs)}개). '
+               f'가장 먼저 마감되는 것은 {e(xs[0]["title"])}({e(xs[0]["deadline"][5:].replace("-", "/"))} 마감)이에요.</p>' if xs else "")
+            + '</div>'
             + "".join(f'<h2 class="sec">{e(t)} <small>{len(g)}개</small></h2><div class="cards">{"".join(event_card(x, "../") for x in g[:24])}</div>'
                       for t, g in groups if g)
             + ("" if xs else "<p>지금은 모집 중인 일정이 없습니다.</p>")
             + '<p class="crumb">출처: 위비티(국내 공모전) · itch.io(게임 잼) · CGTrader·BlenderArtists(3D 챌린지) · 각 행사 공식 사이트 — 제목·날짜·링크만 모아 원문으로 연결합니다.</p>')
     (OUT / "events" / "index.html").write_text(page(
         f"3D·게임 공모전·게임 잼 일정 (마감 임박 순) - {SITE_TITLE}", body, "../", canonical=f"{BASE_URL}/events/",
-        desc="3D·게임·애니메이션 공모전과 해외 게임 잼·3D 챌린지를 마감 임박 순으로 — 매일 갱신"), encoding="utf-8")
+        desc="3D·게임·애니메이션 공모전과 해외 게임 잼·3D 챌린지를 마감 임박 순으로 — 매일 갱신",
+        extra_head=jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": "3D·게임 공모전·게임 잼 일정", "url": f"{BASE_URL}/events/",
+                           "inLanguage": "ko", "dateModified": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                           "mainEntity": {"@type": "ItemList", "numberOfItems": len(xs), "itemListElement": [
+                               {"@type": "ListItem", "position": k, "name": x["title"], "url": x["url"]} for k, x in enumerate(xs[:50], 1)]}})), encoding="utf-8")
     return len(xs)
 
 
@@ -2617,7 +2625,12 @@ def build_pipeline_map() -> int:
     (d / "index.html").write_text(page(
         f"{title} - {SITE_TITLE}", body, root,
         desc="CAD·BIM 변환, 사진 측량(RealityScan·COLMAP), 테셀레이션(Pixyz·Open CASCADE), 최적화, 자동 UV(RizomUV·xatlas), 베이크(Blender·Substance)까지 3D 자동화 공정 단계별 도구 비교.",
-        canonical=f"{BASE_URL}/ai-setup/pipeline-map/"), encoding="utf-8")
+        canonical=f"{BASE_URL}/ai-setup/pipeline-map/",
+        extra_head=jsonld({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "inLanguage": "ko",
+                           "url": f"{BASE_URL}/ai-setup/pipeline-map/", **({"dateModified": data["checked"]} if data.get("checked") else {}),
+                           "hasPart": [{"@type": "ItemList", "name": st["name"], "itemListElement": [
+                               {"@type": "ListItem", "position": k, "name": t["name"], "url": t["url"]} for k, t in enumerate(st["tools"], 1)]}
+                               for st in stages]})), encoding="utf-8")
     return sum(len(st["tools"]) for st in stages)
 
 def build_ai3d_license() -> int:
