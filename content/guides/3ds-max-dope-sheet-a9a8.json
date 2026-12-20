@@ -5,18 +5,18 @@
   "group": "애니메이션",
   "name": "Dope Sheet",
   "title": "Dope Sheet — 키 시간 조절",
-  "summary": "Dope Sheet는 3ds Max에서 애니메이션 Keyframe을 표 형태로 확인하고 타이밍을 직관적으로 편집하는 기능입니다. 여러 오브젝트의 애니메이션 간격과 전체 흐름을 한눈에 파악하며 수정할 때 씁니다.",
+  "summary": "Dope Sheet는 3ds Max의 Track View에서 애니메이션 키를 가로 Graph와 표 형태로 관리하며 타이밍을 조절하는 기능입니다. 여러 오브젝트의 애니메이션 간격과 전체 흐름을 한눈에 파악하며 수정할 때 씁니다.",
   "when": [
     "여러 오브젝트의 애니메이션 타이밍과 순서를 한눈에 비교하고 수정할 때",
     "특정 Keyframe 구간 전체를 이동하거나 스케일을 조절하여 속도를 바꿀 때",
-    "불필요한 Keyframe을 빠르게 찾아서 삭제하거나 복사·붙여넣기할 때"
+    "Motion Capture 데이터처럼 많은 키가 있는 상태에서 소프트 셀렉션으로 부드럽게 편집할 때"
   ],
   "steps": [
-    "애니메이션이 적용된 오브젝트를 선택합니다.",
-    "Graph Editors → Dope Sheet Edit를 실행합니다.",
-    "좌측 계층 뷰에서 오브젝트의 Transform 트리를 펼칩니다.",
-    "Timeline 영역에서 Keyframe을 클릭해 선택합니다.",
-    "선택한 Keyframe을 드래그하여 타이밍을 이동하거나 복제합니다."
+    "애니메이션이 적용된 오브젝트를 Viewport에서 선택합니다.",
+    "Graph Editors → Track View - Dope Sheet를 실행하여 Dope Sheet 창을 엽니다.",
+    "좌측 계층 뷰에서 오브젝트의 Transform 트리를 펼쳐 애니메이션 트리를 확인합니다.",
+    "상단 툴바에서 Edit Keys Mode 또는 Edit Ranges Mode를 선택합니다.",
+    "키 Windows에서 Keyframe이나 레인지 바를 선택하여 이동하거나 타이밍을 편집합니다."
   ],
   "params": [
     {
@@ -45,31 +45,31 @@
       "title": "여러 오브젝트의 등장 타이밍 딜레이 주기",
       "steps": [
         "애니메이션된 여러 오브젝트를 선택하고 Dope Sheet를 엽니다.",
-        "Transform 트리를 펼쳐서 Keyframe을 박스 셀렉션으로 선택합니다.",
+        "Transform 트리를 펼쳐서 키프레임들을 박스 셀렉션으로 지정합니다.",
         "선택한 Keyframe 블록을 우측으로 드래그하여 시작 타이밍을 늦춥니다."
       ]
     },
     {
       "title": "애니메이션 전체 재생 속도 조절하기",
       "steps": [
-        "툴바에서 Edit Range Mode를 활성화합니다.",
-        "Timeline 상단의 레인지 바 끝단을 Mouse로 잡습니다.",
-        "좌우로 드래그하여 애니메이션 전체 길이를 조절합니다."
+        "툴바에서 Edit Ranges Mode를 활성화합니다.",
+        "애니메이션 트랙의 레인지 바 끝단을 Mouse로 잡습니다.",
+        "좌우로 드래그하여 애니메이션 전체 길이를 늘리거나 줄입니다."
       ]
     },
     {
-      "title": "특정 Keyframe 구간 복사하기",
+      "title": "Motion Capture 데이터에 소프트 셀렉션 적용하기",
       "steps": [
-        "Edit Keys Mode를 켭니다.",
-        "복사할 키프레임들을 드래그하여 선택합니다.",
-        "Shift 키를 누른 채 원하는 프레임 위치로 드래그하여 복제합니다."
+        "매 프레임 키가 있는 Motion Capture 데이터 파일을 불러와 Dope Sheet를 엽니다.",
+        "Edit Keys Mode 상태에서 툴바의 Soft Selection을 켭니다.",
+        "Keyframe을 선택하고 스케일 도구를 사용하여 모션 데이터를 조작합니다."
       ]
     }
   ],
   "mistakes": [
-    "키가 안 보임 → 좌측 트리에서 Transform 하위 항목이 접혀 있는지 확인하고 확장하세요.",
-    "원하지 않는 키까지 같이 움직임 → Range Mode 상태인지 확인하고 Edit Keys Mode로 전환하세요.",
-    "메뉴가 열리지 않음 → Graph Editors 메뉴에서 Dope Sheet Edit를 다시 실행하세요."
+    "키가 안 보임 → 좌측 트리에서 Transform 하위 항목이 접혀 있는지 확인하고 확장합니다.",
+    "원하지 않는 키까지 같이 움직임 → Modify Subtree나 Modify Child Keys가 켜져 있는지 확인하고 끕니다.",
+    "개별 키가 안 잡히고 레인지 바만 나옴 → Edit Ranges Mode 상태이므로 Edit Keys Mode로 전환합니다."
   ],
   "related": [
     "Curve Editor",
@@ -99,7 +99,10 @@
     "Hotkey"
   ],
   "at": "2026-11-02T01:27:58.062748+00:00",
-  "improved_at": "2026-12-17T20:48:04.946367+00:00",
-  "improve_note": "메뉴 경로와 단계 번호를 정돈하고 검색 가이드라인에 맞게 문체를 다듬음",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Dope%20Sheet"
+  "improved_at": "2026-12-20T19:38:40.900654+00:00",
+  "improve_note": "공식 문서의 메뉴 경로(Graph Editors → Track View - Dope Sheet)와 Edit Keys/Ranges 모드, Subtree 토글 설정을 반영하여 단계를 수정함",
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Dope%20Sheet",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T19:38:40.900654+00:00",
+  "checked_by": "ai-doc"
 }
