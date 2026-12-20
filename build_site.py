@@ -1039,8 +1039,9 @@ def page(title: str, body: str, root: str, domain_on: str = "", desc: str = SITE
     ai = "".join(f'<a href="{root}{u}"{" class=" + chr(34) + "on" + chr(34) + " aria-current=" + chr(34) + "page" + chr(34) if u == ai_on else ""}>{t}</a>'
                  for u, t in AI_CHIPS)
     doms = sorted(board_domains(), key=lambda d: d != "AI 3D")
-    nav = ai + "".join(f'<a href="{root}{cat_url(d)}" class="{"on" if d == domain_on else ""}">{e(d)}</a>'
-                       for d in doms)
+    # 소식 분야 칩은 소식 게시판·글에서만 다 보이고, 다른 페이지에선 '소식' 하나로 (12/20: 검색 제외인 게시판으로 가는 링크 1,476개 → 페이지당 1개)
+    nav = ai + ("".join(f'<a href="{root}{cat_url(d)}" class="{"on" if d == domain_on else ""}">{e(d)}</a>' for d in doms)
+                if domain_on else (f'<a href="{root}{cat_url(doms[0])}">소식</a>' if doms else ""))
     if desc == SITE_DESC and root:  # 하위 페이지가 사이트 기본 설명을 그대로 쓰면 구글이 중복으로 봄 → 페이지 제목을 앞에
         desc = f"{title.rsplit(' - ', 1)[0]} — {SITE_DESC}"
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
@@ -3204,14 +3205,18 @@ def build() -> dict:
         f'<a class="b-tile" href="{{ROOT}}assets/"><span class="b-lab">무료</span><b>텍스처·HDRI</b><i aria-hidden="true">↗</i></a>'
         f'<a class="b-tile" href="{{ROOT}}events/"><span class="b-lab">일정</span><b>공모전·게임 잼</b><i aria-hidden="true">↗</i></a>'
         f'</section>'
-        + (f'<div class="ticker" aria-label="최신 글"><div class="tk-track">'
-           + ("".join(f'<a href="{{ROOT}}p/{e(p["id"])}.html">{e(p["title_ko"])}</a><span aria-hidden="true">✦</span>' for p in posts[:12]) * 2)
-           + '</div></div>')
-        + f'<h2 class="sec">지금 3D 소식 <a href="#all">전체 글 ↓</a></h2><div class="cards lead-grid">{latest}</div>'
-        + feat_html
-        + split_html
+        # 12/20 애드센스 재신청 전: 홈 첫 화면은 직접 정리한 비교·모음과 가이드 → 소식(요약, 검색 제외)은 그 아래
+        + '<h2 class="sec">직접 정리한 비교·모음 <a href="{ROOT}ai-setup/">전체 보기 →</a></h2><div class="links">'
+        + "".join(f'<a href="{{ROOT}}ai-setup/{k}/"><b>{e(t.split(" — ")[0])}</b><span>{e(dsc[:60])}</span></a>' for k, _, t, dsc in AISETUP_PAGES[:4])
+        + '<a href="{ROOT}ai-setup/license/"><b>AI 3D 라이선스 한눈에</b><span>상업 사용·한국 적용·필요한 VRAM 비교표</span></a>'
+        + '<a href="{ROOT}ai-setup/pipeline-map/"><b>3D 자동화 공정 지도</b><span>CAD·사진·스캔에서 게임용 3D까지 단계별 도구</span></a>'
+        + '<a href="{ROOT}compare/"><b>작업별 툴 비교</b><span>같은 작업을 툴마다 어디서·어떻게</span></a>'
+        + '<a href="{ROOT}radar/"><b>AI 3D 레이더</b><span>허깅페이스·GitHub·Civitai·Kaggle 의 3D 생성 AI, 상업 사용 여부</span></a></div>'
         + (f'<h2 class="sec">도구별 기초 배우기 <a href="{{ROOT}}learn/">전체 보기 →</a></h2><div class="grid">{learn_tiles}</div>'
            if learn_tiles else "")
+        + feat_html
+        + split_html
+        + f'<h2 class="sec">지금 3D 소식 <a href="#all">전체 글 ↓</a></h2><div class="cards lead-grid">{latest}</div>'
         + (f'<h2 class="sec">지금 눈에 띄는 작업</h2><div class="wall">{wall_html}</div>' if len(wall) >= 5 else "")
         + f'<h2 class="sec">분야별 소식 게시판</h2><div class="grid">{"".join(tiles)}</div>'
         + guide_sec
