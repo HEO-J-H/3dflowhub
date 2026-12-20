@@ -99,9 +99,10 @@ def html(d: dict) -> str:
 </div><script>
 const D=""" + j + """;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(){  // 색은 그릴 때마다 다시 읽음 — 현황판 다크 모드가 늦게 적용되면 글자가 배경색과 같아지던 문제(12/20)
 const ink=css('--ink'),mut=css('--muted'),acc=css('--accent'),line=css('--line'),ok=css('--ok');
 const base={textStyle:{fontFamily:'Urbanist, Pretendard, sans-serif',color:ink},animationDuration:900};
-const c=id=>echarts.init(document.getElementById(id),null,{renderer:'svg'});
+const c=id=>{const el=document.getElementById(id);echarts.getInstanceByDom(el)?.dispose();return echarts.init(el,null,{renderer:'svg'})};
 c('made').setOption({...base,grid:{left:78,right:28,top:6,bottom:6},xAxis:{show:false},yAxis:{type:'category',inverse:true,data:D.made.map(x=>x[0]),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:mut,fontWeight:600}},
  series:[{type:'bar',data:D.made.map(x=>x[1]),barWidth:14,itemStyle:{color:acc,borderRadius:7},label:{show:true,position:'right',color:ink,fontWeight:800}}]});
 const pct=Math.min(100,Math.round(D.ai.used/D.ai.budget*100));
@@ -130,5 +131,7 @@ document.getElementById('sites').innerHTML=D.sites.map(s=>`<div class="s"><span>
 document.getElementById('cafe').innerHTML=`<div><b>${D.cafe.posted}</b><span class="sub">게시</span></div><div><b>${D.cafe.waiting}</b><span class="sub">대기</span></div><div><b style="color:${D.cafe.failed?acc:ink}">${D.cafe.failed}</b><span class="sub">${D.cafe.paused?'멈춤':'실패'}</span></div>`;
 document.getElementById('todo').textContent=D.todo+'건';
 document.getElementById('alerts').textContent=D.alerts.length?D.alerts.join('  ·  '):'급한 알림 없음';
+}
+draw();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 addEventListener('resize',()=>document.querySelectorAll('.ch').forEach(e=>echarts.getInstanceByDom(e)?.resize()));
 </script></body></html>"""
