@@ -4,21 +4,22 @@
   "tool": "Unreal Engine",
   "error": "Shader compilation error: error X5000: unexpected token",
   "title": "Shader compilation error: error X5000: unexpected token – Unreal Engine Shader 컴파일 ",
-  "summary": "Unreal Engine에서 Shader 컴파일 중 HLSL 문법 오류나 지원되지 않는 구문으로 인해 발생하는 빌드 실패 메시지입니다. 커스텀 Shader 코드, Material Node 또는 구형 플랫폼 호환성 문제로 발생합니다.",
+  "summary": "Unreal Engine에서 Shader Compile 중 발생하는 error X5000: unexpected token 오류의 원인과 해결법입니다. Custom Material Node 내 HLSL 구문 오류나 문법 불일치로 발생하며, 로그 확인 후 코드를 수정해 해결합니다.",
   "causes": [
-    "Custom Material Node 내부의 HLSL 코드 오타 또는 문법 오류",
-    "DirectX Shader Compiler(DXC) 또는 FXC가 처리하지 못하는 구형/비표준 HLSL 구문 사용",
-    "엔진 버전 업그레이드 후 호환되지 않는 구형 Shader 코드 및 함수 사용"
+    "Custom Material Node 내부의 HLSL 코드 오타 또는 문법 오류 — Output Log 패널의 줄 번호로 확인",
+    "DirectX Shader Compiler(DXC) 또는 FXC가 처리하지 못하는 비표준 구문 사용 — 코드 구조 검토로 확인",
+    "엔진 버전 Upgrade 후 호환되지 않는 구형 Shader 코드 사용 — Material 편집창의 Compile 결과로 확인"
   ],
   "steps": [
-    "Output Log 패널에서 error X5000: unexpected token 메시지와 함께 지목된 줄 번호와 파일 경로를 확인합니다.",
-    "문제가 발생한 Material을 열고 Custom 노드 또는 관련 Material Expression을 선택합니다.",
+    "Window → Developer Tools → Output Log 패널에서 error X5000: unexpected token 메시지와 지목된 줄 번호 및 파일 경로를 확인합니다.",
+    "문제가 발생한 Material 에셋을 더블 클릭하여 Material Editor를 엽니다.",
+    "에러를 발생시킨 Custom 노드 또는 관련 Material Expression을 선택하고 Details 패널을 봅니다.",
     "Code 입력창에서 구문 오류가 발생한 줄의 세미콜론(;), 괄호(()), 중괄호({}) 누락 여부를 확인하고 수정합니다.",
-    "hlsl.cc 표준에 맞지 않는 예약어나 잘못된 변수 선언이 있는지 검토합니다.",
-    "Materials를 저장하고 상단 메뉴에서 Apply를 눌러 Shader를 다시 컴파일합니다."
+    "HLSL 표준 문법에 맞지 않는 예약어나 잘못된 변수 선언이 있는지 검토합니다.",
+    "상단 툴바에서 Apply 버튼을 눌러 Material을 저장하고 Shader를 다시 컴파일합니다."
   ],
   "check": [
-    "Output Log에 빨간색 error X5000 메시지가 사라지고 컴파일이 성공하는지 확인합니다.",
+    "Output Log 패널에 빨간색 error X5000 메시지가 사라지고 Compile이 성공하는지 확인합니다.",
     "Viewport에서 해당 Material이 적용된 오브젝트가 에러 없이 정상적으로 렌더링되는지 확인합니다."
   ],
   "prevent": [
@@ -47,5 +48,21 @@
       "author": "EZ Unreal"
     }
   ],
-  "visuals_at": "2026-11-07T08:18:48+00:00"
+  "visuals_at": "2026-11-07T08:18:48+00:00",
+  "improved_at": "2026-12-20T22:38:55+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Shader compilation error: X3004 undeclared identifier → Custom 노드 내부에 선언되지 않은 변수나 함수를 사용한 경우, 변수 선언부를 확인하고 수정합니다.",
+    "Material compilation failed with errors → 일반적인 노드 연결 오류인 경우, 각 노드의 Input/Output 핀 데이터 타입이 올바르게 연결되었는지 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "Output Log 패널은 어디서 열 수 있나요?",
+      "a": "상단 메뉴 바에서 Window → Developer Tools → Output Log를 선택하여 열 수 있습니다."
+    },
+    {
+      "q": "Custom 노드에서 수정한 뒤에 컴파일을 다시 하려면 어떻게 하나요?",
+      "a": "Code 입력을 마친 후 Material Editor 상단 툴바의 Apply 버튼을 누르면 Shader가 다시 컴파일됩니다."
+    }
+  ]
 }

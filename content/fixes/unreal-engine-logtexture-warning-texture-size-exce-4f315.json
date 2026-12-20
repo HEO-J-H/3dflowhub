@@ -4,22 +4,23 @@
   "tool": "Unreal Engine",
   "error": "LogTexture: Warning: Texture size exceeds maximum allowed dimension for platform",
   "title": "LogTexture: Warning: Texture size exceeds maximum allowed dimension for platform",
-  "summary": "Unreal Engine에서 타겟 플랫폼의 하드웨어 제한을 초과하는 고해상도 텍스처를 임포트하거나 사용할 때 발생하는 경고 메시지입니다. 모바일이나 특정 그래픽 API가 지원하는 최대 텍스처 크기보다 큰 이미지를 처리하려고 할 때 나타납니다.",
+  "summary": "Unreal Engine에서 플랫폼 제한을 넘는 고해상도 텍스처를 사용할 때 발생하는 경고입니다. 에디터에서 Max Texture Size를 낮추거나 원본 크기를 조절해 해결합니다.",
   "causes": [
-    "모바일 또는 구형 플랫폼 제한을 초과하는 8K 이상의 고해상도 텍스처 Import",
-    "텍스처 에디터의 Maximum Texture Size 설정이 플랫폼 허용치보다 높게 지정된 경우",
-    "절차적 생성이나 렌더 타겟(Render Target) 생성 시 실수로 과도한 Resolution가 설정된 경우"
+    "모바일 또는 구형 플랫폼 제한을 초과하는 8K 이상의 고해상도 텍스처 Import — Output Log에서 해당 텍스처 이름과 함께 경고 메시지 확인",
+    "텍스처 에디터의 Max Texture Size 설정이 플랫폼 허용치보다 높게 지정된 경우 — 텍스처 에셋의 Details 패널에서 설정값 확인",
+    "렌더 타겟(Render Target) 생성 시 과도한 Resolution이 설정된 경우 — 관련 블루프린트나 렌더 타겟 에셋의 세부 속성에서 Resolution 확인"
   ],
   "steps": [
-    "Content Browser에서 문제가 발생하는 텍스처 에셋을 더블 클릭해 엽니다.",
-    "Details 패널의 Level of Detail 항목에서 Max Texture Size 값을 타겟 플랫폼 제한(예: 모바일 2048 또는 4096)에 맞게 낮춥니다.",
-    "혹은 이미지 편집 프로그램에서 원본 소스의 Resolution를 플랫폼 지원 크기 이하로 리사이즈하여 다시 임포트합니다.",
-    "Render Target을 사용하는 경우 1080p 또는 4K 등 적절한 Resolution로 크기를 수정합니다.",
+    "Content Browser에서 경고가 발생하는 텍스처 에셋을 더블 클릭해 엽니다.",
+    "Details 패널의 Level of Detail 항목을 찾습니다.",
+    "Max Texture Size 값을 타겟 플랫폼 제한(예: 모바일 2048 또는 4096)에 맞게 낮춥니다.",
+    "이미지 편집 프로그램에서 원본 소스의 Resolution을 플랫폼 지원 크기 이하로 줄여 다시 임포트합니다.",
+    "Render Target을 사용하는 경우 1080p 또는 4K 등 적절한 Resolution으로 크기를 수정합니다.",
     "File → Save All을 눌러 변경 사항을 저장합니다."
   ],
   "check": [
     "Output Log에서 해당 텍스처 관련 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "Viewport와 빌드 후 타겟 기기에서 텍스처가 깨짐 없이 정상적으로 렌더링되는지 확인합니다."
+    "Viewport와 타겟 기기에서 텍스처가 깨짐 없이 정상적으로 렌더링되는지 확인합니다."
   ],
   "prevent": [
     "타겟 플랫폼(모바일, PC, VR 등)의 하드웨어 텍스처 크기 제한을 사전에 파악하고 소스 이미지를 제작합니다.",
@@ -47,5 +48,21 @@
       "author": "Karim Yasser"
     }
   ],
-  "visuals_at": "2026-12-16T04:31:35+00:00"
+  "visuals_at": "2026-12-16T04:31:35+00:00",
+  "improved_at": "2026-12-20T22:38:58+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Texture streaming pool over budget 경고 발생 시 — 텍스처 압축 형식을 바꾸거나 Total Available Memory를 조절합니다.",
+    "Failed to import texture 오류 발생 시 — 지원하지 않는 이미지 포맷인지 확인하고 PNG 또는 TGA 형식으로 변환합니다."
+  ],
+  "faq": [
+    {
+      "q": "모바일 빌드에서만 이 경고가 뜨는데 어떻게 하나요?",
+      "a": "텍스처 에디터의 Details 패널에서 Mobile 카테고리의 Max Texture Size를 별도로 낮추거나, 플랫폼별 압축 설정을 확인하세요."
+    },
+    {
+      "q": "원본 8K 텍스처를 꼭 써야 할 때는 어떻게 해야 하나요?",
+      "a": "Virtual Texture 기능을 활성화하여 필요한 부분만 로드하도록 설정하면 메모리 부담을 줄일 수 있습니다."
+    }
+  ]
 }
