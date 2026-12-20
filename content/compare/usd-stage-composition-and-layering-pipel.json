@@ -1,0 +1,97 @@
+{
+  "id": "usd-stage-composition-and-layering-pipel",
+  "title": "USD 스테이지 구성 및 레이어링 파이프라인",
+  "task": "Assembling complex scenes using Universal Scene Description (USD) layers, sublayers, references, and variant sets for collaborative multi-department pipelines.",
+  "summary": "Universal Scene Description(USD)의 레이어, 서브레이어, 레퍼런스, Variant Sets를 활용해 대규모 씬을 비파괴적으로 조립하고 부서 간 협업 파이프라인을 구축하는 방법입니다. 각 DCC와 엔진은 고유한 씬 그래프 구조와 USD 코어 라이브러리 연동 방식의 차이로 인해 컴포지션 아크 처리 경로와 오버라이드 관리 방법에서 차이가 납니다.",
+  "rows": [
+    {
+      "tool": "Blender",
+      "where": "File → Export / Import → Universal Scene Description",
+      "how": "USD 아키텍처를 지원하며 계층적인 씬 데이터를 내보내고 불러올 수 있습니다. USD 스테이지 구조를 뷰포트에서 직접 확인하며 레이어와 레퍼런스를 조립합니다.",
+      "strength": "가벼운 씬 구성과 빠른 뷰포트 확인",
+      "limit": "복잡한 컴포지션 아크와 대규모 레이어 스택 관리 기능 제한"
+    },
+    {
+      "tool": "3ds Max",
+      "where": "File → Export / Import → USD",
+      "how": "USD 익스포터와 임포터를 통해 지오메트리, 카메라, 라이트, 머티리얼을 USD 포맷으로 변환합니다. 맥스 씬 구조를 USD 계층으로 매핑해 내보냅니다.",
+      "strength": "기존 맥스 에셋을 USD 파이프라인으로 빠르게 전환",
+      "limit": "네이티브 스테이지 레이어링과 서브레이어 실시간 편집 기능 부족"
+    },
+    {
+      "tool": "Maya",
+      "where": "File → Export / Import (USD) 또는 Maya USD 플러그인",
+      "how": "USD 스테이지를 마야 아웃라이너에 직접 로드하고 USD 데이터와 마야 노드를 혼합하여 편집합니다. USD 레이어 오버라이드와 Variant Sets를 지원합니다.",
+      "strength": "강력한 USD 레이어 에디터와 마야 노드 그래프 연동",
+      "limit": "대규모 셋 조립 시 메모리 관리 주의 필요"
+    },
+    {
+      "tool": "Houdini",
+      "where": "LOPs 네트워크 → USD LOP 노드 및 Solaris",
+      "how": "Solaris를 통해 USD 데이터를 노드 기반으로 조립하고 레이어, 서브레이어, 레퍼런스, Variant Sets를 완벽하게 제어합니다. 절차적 씬 어셈블리에 특화되어 있습니다.",
+      "strength": "강력하고 유연한 절차적 USD 컴포지션 아크 제어",
+      "limit": "노드 기반 파이프라인 학습 곡선이 높음"
+    },
+    {
+      "tool": "Unreal Engine",
+      "where": "Content Browser → Import USD 또는 USD Stage 패널",
+      "how": "USD 스테이지를 언리얼 엔진에 직접 불러와 가상 제작 및 대규모 환경 씬으로 조립합니다. 레퍼런스와 Variant Sets를 실시간으로 전환할 수 있습니다.",
+      "strength": "실시간 렌더링 환경에서의 즉각적인 USD 에셋 반영",
+      "limit": "복잡한 머티리얼 네트워크 변환 시 수동 조정 필요"
+    },
+    {
+      "tool": "Solaris",
+      "where": "Solaris 데스크톱 → USD LOPs",
+      "how": "후디니의 Solaris 환경에서 USD 스테이지를 구축하고, 서브레이어와 Variant Sets를 조립한 뒤 Karma로 직접 렌더링합니다.",
+      "strength": "완벽한 USD 네이티브 파이프라인과 레이어 관리",
+      "limit": "일반적인 3D 아티스트에게는 다소 복잡한 작업 환경"
+    },
+    {
+      "tool": "Omniverse",
+      "where": "Nucleus 서버 연결 및 USD Composer",
+      "how": "여러 부서의 아티스트가 동일한 USD 스테이지에 실시간으로 접속해 레이어와 레퍼런스를 협업 편집합니다. 오버라이드와 Variant Sets를 공유합니다.",
+      "strength": "강력한 실시간 멀티앱 협업과 클라우드 연동",
+      "limit": "별도의 Nucleus 서버 인프라 구축 필요"
+    }
+  ],
+  "pick": [
+    {
+      "case": "복잡한 에셋을 절차적으로 조립하고 대규모 레이어 스택을 관리할 때",
+      "tool": "Houdini",
+      "why": "Solaris와 LOPs 노드를 통해 수천 개의 프림과 레이어를 비파괴적으로 제어할 수 있기 때문입니다."
+    },
+    {
+      "case": "여러 DCC 아티스트가 실시간으로 씬 조립을 협업할 때",
+      "tool": "Omniverse",
+      "why": "USD Nucleus를 통해 지연 없는 실시간 멀티유저 레이어 오버라이드 편집이 가능하기 때문입니다."
+    },
+    {
+      "case": "마야 환경에서 USD 에셋을 로드하고 Variant Sets를 테스트할 때",
+      "tool": "Maya",
+      "why": "Maya USD 플러그인과 USD Layer Editor로 마야 데이터와 USD를 유연하게 오버레이할 수 있기 때문입니다."
+    },
+    {
+      "case": "최종 렌더링을 위해 언리얼 엔진에서 USD 스테이지를 불러올 때",
+      "tool": "Unreal Engine",
+      "why": "USD Stage 패널을 통해 씬 계층을 유지한 채 실시간 렌더링 및 Variant 전환을 수행할 수 있기 때문입니다."
+    }
+  ],
+  "handoff": [
+    "축 기준 통과: 내보내기와 가져올 때 Z-Up 축과 미터(Meter) 단위 설정을 동일하게 일치시킵니다.",
+    "네이밍 규칙 통과: 프림 경로와 USD 오브젝트 이름에 특수문자나 한글을 배제하고 영문과 언더스코어(_)만 사용합니다.",
+    "머티리얼 바인딩 통과: 텍스처 경로가 상대 경로로 올바르게 지정되었는지 확인하고 USD Preview Surface 혹은 MaterialX 설정을 통일합니다.",
+    "레퍼런스 경로 통과: 외부 에셋을 참조할 때 절대 경로 대신 프로젝트 루트 기준 상대 경로를 사용하여 링크 유실을 방지합니다."
+  ],
+  "apply": [
+    "Houdini Solaris에서 대규모 지형과 프랍을 USD 서브레이어로 조립하고 컴포지션 아크를 구성합니다.",
+    "Maya USD Layer Editor에서 애니메이션 레이어와 모델링 레이어를 분리해 부서 간 비파괴 협업 파이프라인을 운영합니다.",
+    "Unreal Engine USD Stage 패널을 통해 다양한 Variant Sets를 실시간으로 교체하며 연출 검토를 진행합니다."
+  ],
+  "pitfalls": [
+    "절대 경로 사용으로 인한 링크 유실 → 프로젝트 루트 기준 상대 경로로 수정",
+    "축 설정 불일치로 인한 90도 회전 오류 → Export 설정에서 Z-Up 축 확인",
+    "머티리얼 바인딩 누락 → USD Preview Surface 또는 MaterialX 셰이더 연결 확인",
+    "과도한 레이어 오버라이드로 인한 씬 충돌 → Sublayer 순서와 명세 우선순위 정리"
+  ],
+  "at": "2026-12-20T04:16:28+00:00"
+}
