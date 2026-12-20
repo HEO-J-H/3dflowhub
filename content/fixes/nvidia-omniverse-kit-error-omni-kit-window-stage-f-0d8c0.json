@@ -4,17 +4,17 @@
   "tool": "NVIDIA Omniverse",
   "error": "Kit: [Error] [omni.kit.window.stage] Failed to attach stage due to USD context error",
   "title": "Kit: [Error] [omni.kit.window.stage] Failed to attach stage due to USD context e",
-  "summary": "Kit: [Error] [omni.kit.window.stage] Failed to attach stage due to USD context error 오류는 NVIDIA Omniverse Kit 앱에서 새로운 USD 스테이지를 열거나 기존 씬에 연결(Attach)하는 과정에서 USD 컨텍스트 초기화에 실패할 때 발생합니다.",
+  "summary": "NVIDIA Omniverse에서 USD 스테이지 연결 실패 오류는 손상된 USD 파일이나 비정상적인 참조 경로로 인해 USD 컨텍스트 초기화에 실패할 때 발생합니다. 앱을 재시작하고 Stage 패널에서 레이어를 언로드해 해결합니다.",
   "causes": [
-    "손상되었거나 잘못된 형식의 USD/USDA/USDC 파일을 열려고 시도할 때",
-    "이전 스테이지가 완전히 언로드되지 않은 상태에서 충돌이 발생할 때",
-    "메모리 부족 또는 비정상적인 참조(Reference) 경로로 인한 USD 컨텍스트 충돌"
+    "손상된 USD 파일 — 파일 형식이 잘못되었거나 외부 참조 경로가 깨졌을 때 Stage 패널 로드 중 발생합니다.",
+    "잔류 세션 충돌 — 이전 스테이지가 완전히 닫히지 않은 채 새 파일이 열릴 때 발생합니다.",
+    "메모리 및 경로 문제 — 대형 씬에서 메모리 부족이나 잘못된 서브레이어(Sublayer) 경로로 인해 컨텍스트가 충돌합니다."
   ],
   "steps": [
-    "NVIDIA Omniverse 앱을 완전히 종료하고 재시작하여 USD 컨텍스트를 초기화합니다.",
-    "Stage 패널 또는 Layer 패널에서 문제가 되는 USD 레이어나 서브레이어(Sublayer)를 언로드(Unload)합니다.",
-    "텍스트 편집기나 다른 3D DCC에서 USD 파일을 열어 구문 오류나 잘못된 파일 경로가 있는지 확인합니다.",
-    "새로운 빈 USD 스테이지(New Stage)를 생성한 후, 문제가 된 파일을 에셋 단위로 다시 가져오거나 참조(Reference)하여 정상 작동하는지 테스트합니다."
+    "NVIDIA Omniverse 앱을 완전히 종료하고 다시 실행하여 USD 컨텍스트를 초기화합니다.",
+    "Stage 패널 또는 Layer 패널에서 문제가 되는 USD 레이어를 우클릭하여 Unload 합니다.",
+    "메모장이나 다른 3D DCC에서 USD 파일을 열어 구문 오류나 잘못된 파일 경로가 있는지 확인합니다.",
+    "New Stage를 생성한 후, 문제가 된 파일을 에셋 단위로 다시 가져오거나 Reference하여 정상 작동하는지 테스트합니다."
   ],
   "check": [
     "Stage 패널에 대상 USD 씬이 오류 없이 정상적으로 로드되고 계층 구조가 표시되는지 확인합니다.",
@@ -55,5 +55,21 @@
       "원인과 해결 방법의 구분이 명확하게 시각화되지 않았습니다."
     ],
     "fix_hint": "원인과 해결 방법은 불릿 포인트(리스트)로 나누어 작성하여 가독성을 높여주세요."
-  }
+  },
+  "improved_at": "2026-12-20T16:18:28+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "USD 파일 열기 시 텍스처 경로 누락 오류 — 외부 텍스처 파일이 유실되었는지 확인하고 상대 경로로 수정합니다.",
+    "Nucleus 서버 연결 끊김으로 인한 스테이지 로드 실패 — 네트워크 상태를 확인하고 로컬 파일로 열어 테스트합니다."
+  ],
+  "faq": [
+    {
+      "q": "Stage 패널이 보이지 않으면 어디서 켜나요?",
+      "a": "메뉴 바에서 Window → Stage를 선택하여 패널을 활성화할 수 있습니다."
+    },
+    {
+      "q": "USD 파일이 손상되었는지 어떻게 확인하나요?",
+      "a": "텍스트 편집기로 .usda 파일을 열어 첫 줄의 헤더 구문과 참조 경로가 올바른지 확인합니다."
+    }
+  ]
 }

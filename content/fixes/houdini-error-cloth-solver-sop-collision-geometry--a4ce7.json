@@ -4,25 +4,26 @@
   "tool": "Houdini",
   "error": "Error: Cloth solver sop: Collision geometry has no point normals",
   "title": "Error: Cloth solver sop: Collision geometry has no point normals 오류 해결 방법",
-  "summary": "Houdini에서 Cloth Solver SOP 노드가 충돌(Collision) 지오메트리를 계산할 때 필수적인 포인트 법선(Point Normals) 데이터가 없어 발생하는 오류입니다. 충돌 오브젝트에 법선 속성이 누락되었거나 계산되지 않았을 때 나타납니다.",
+  "summary": "Houdini에서 Cloth Solver SOP 노드가 충돌 지오메트리를 계산할 때 포인트 법선(Point Normals) 데이터가 없어 발생하는 오류입니다. 충돌 오브젝트에 N 어트리뷰트가 누락되었을 때 발생하며, Normal SOP 노드를 추가해 해결합니다.",
   "causes": [
-    "충돌체로 연결된 지오메트리(Collision Geometry)에 Normal 어트리뷰트가 존재하지 않음",
-    "Polyped나 Import된 CAD 파일에서 법선 정보가 유실되었거나 읽히지 않음",
-    "이전 노드에서 지오메트리를 변형(Transform)하거나 재구성하는 과정에서 포인트 어트리뷰트가 삭제됨"
+    "충돌체로 연결된 지오메트리에 Normal 어트리뷰트가 존재하지 않음 — Geometry Spreadsheet에서 N 어트리뷰트 유무로 확인",
+    "외부에서 가져온 CAD 파일이나 폴리곤 모델에서 법선 정보가 유실됨 — Viewport에서 법선 벡터가 표시되지 않음",
+    "이전 노드에서 지오메트리를 재구성하거나 변형하는 과정에서 포인트 어트리뷰트가 삭제됨 — 네트워크 파이프라인 확인"
   ],
   "steps": [
-    "네트워크 뷰에서 충돌 지오메트리 스트림의 끝에 Normal SOP 노드를 추가합니다.",
-    "Normal SOP 노드의 파라미터 패널에서 Compute Normals 옵션이 Point 속성으로 켜져 있는지 확인합니다.",
-    "Mesh나 Polygon의 법선 방향이 뒤집혀 있다면 Reverse SOP 노드를 함께 추가하거나 Normal SOP 내에서 방향을 바로잡습니다.",
-    "Vellum Object 노드 내부의 Collision 탭에서 올바른 충돌 지오메트리 경로가 지정되었는지 확인합니다."
+    "네트워크 뷰에서 충돌 지오메트리 스트림의 끝에 Mouse 우클릭 후 Tab 키를 누릅니다.",
+    "검색창에 Normal 이라고 입력하고 Normal SOP 노드를 선택해 연결합니다.",
+    "Normal SOP 노드의 파라미터 패널에서 Compute Normals 옵션이 Point 속성으로 활성화되어 있는지 확인합니다.",
+    "법선 방향이 뒤집혀 있다면 Reverse SOP 노드를 추가해 방향을 바로잡습니다.",
+    "Cloth Solver SOP 또는 Vellum Object 노드로 연결되는 경로가 올바른지 확인합니다."
   ],
   "check": [
-    "Geometry Spreadsheet의 Point 탭에서 N 어트리뷰트(Nx, Ny, Nz) 값이 정상적으로 생성되었는지 확인합니다.",
-    "Viewport에서 충돌 오브젝트에 시각적 법선 벡터가 올바른 방향을 향하는지 점검하고 에러가 사라졌는지 확인합니다."
+    "Geometry Spreadsheet의 Point 탭에서 N 어트리뷰트(Nx, Ny, Nz) 값이 생성되었는지 확인합니다.",
+    "Viewport에서 충돌 오브젝트의 법선 벡터가 바깥쪽을 향하는지 점검하고 시뮬레이션을 다시 실행합니다."
   ],
   "prevent": [
-    "외부에서 모델링 파일을 불러올 때 Import 단계에서 법선 데이터가 함께 로드되도록 설정합니다.",
-    "시뮬레이션 입력 직전에 Normal SOP를 배치하는 습관을 들여 충돌체 데이터 무결성을 유지합니다."
+    "외부 모델링 파일을 불러올 때 Import 단계에서 법선 데이터가 함께 로드되도록 설정합니다.",
+    "시뮬레이션 입력 직전에 Normal SOP 노드를 배치하는 습관을 들여 충돌체 데이터 무결성을 유지합니다."
   ],
   "keywords": [
     "Cloth solver sop 충돌 오류",
@@ -46,5 +47,21 @@
       "author": "CGMatter"
     }
   ],
-  "visuals_at": "2026-12-08T00:11:15+00:00"
+  "visuals_at": "2026-12-08T00:11:15+00:00",
+  "improved_at": "2026-12-20T16:18:24+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Vellum Solver에서 충돌체 Primitive 타입 오류 발생 → Collision Geometry의 Primitive 타입이 Polygon이나 Volume으로 올바르게 지정되었는지 확인",
+    "Cloth Solver에서 충돌체 두께가 겹치는 오류 발생 → Vellum Object나 Solver의 Collision 탭에서 Thickness 값을 조정"
+  ],
+  "faq": [
+    {
+      "q": "Normal SOP 노드를 추가했는데도 에러가 사라지지 않아요.",
+      "a": "Geometry Spreadsheet의 Point 탭에서 실제로 N 어트리뷰트가 생성되었는지 확인하세요. 노드가 잘못된 스트림에 연결되었거나 중간에 어트리뷰트를 지우는 노드가 있을 수 있습니다."
+    },
+    {
+      "q": "어떤 지오메트리에 Normal 어트리뷰트가 필요한가요?",
+      "a": "Cloth Solver SOP로 들어가는 두 번째 혹은 세 번째 입력인 충돌(Collision) 지오메트리 스트림에 포인트 법선이 필요합니다."
+    }
+  ]
 }
