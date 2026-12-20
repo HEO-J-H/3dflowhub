@@ -54,3 +54,14 @@ def test_guide_indexed_when_searched(monkeypatch):
     monkeypatch.setattr(b, "_SEARCHED", {f"{b.BASE_URL}/learn/x/"})
     assert b.guide_indexed({"id": "x", "tool": "Blender"})
     assert not b.guide_indexed({"id": "y", "tool": "Blender"})
+
+
+def test_error_seen_matches_real_text_only():
+    import refs, build_site as b
+    assert refs.error_phrase("# Error: RuntimeError: No object matches name") == "RuntimeError: No object matches name"
+    real = [("https://x/1", "<p>I got <b>RuntimeError: No object matches name</b>: pCube1</p>")]
+    assert refs.error_seen("# Error: RuntimeError: No object matches name", "Maya", real) == "https://x/1"
+    assert refs.error_seen("Stage Error: Failed to compose USD layers due to conflicting root opinions", "NVIDIA Omniverse",
+                           [("https://x/2", "USD layers composition basics")]) == ""
+    assert refs.error_seen("Normals are flipped", "Blender", real) == ""  # 증상 설명은 판단 안 함
+    assert b.fix_indexed({"id": "a", "error_source": "https://x/1"}, set())

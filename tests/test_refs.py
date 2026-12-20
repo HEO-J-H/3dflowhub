@@ -33,6 +33,7 @@ def test_refill_adds_only_plausible_new_topics(tmp_path, monkeypatch):
     monkeypatch.setattr(refs, "TOPICS_PATH", tmp_path / "t.json")
     monkeypatch.setattr(refs, "FIX_DIR", tmp_path / "fixes")
     monkeypatch.setattr(refs, "FIXES", [("Blender", "KeyError: existing message", "기존", None)])
+    monkeypatch.setattr(refs, "error_seen", lambda err, tool, hits=None: "https://example.com/q/1")  # 실재 확인은 따로 테스트
     monkeypatch.setattr(refs.core, "background_ok", lambda n=1: True)
     monkeypatch.setattr(refs, "_ask", lambda p, t=1600: {"items": [
         {"tool": "Maya", "error": "# Error: RuntimeError: Object not found", "title_ko": "Maya Object not found 오류"},

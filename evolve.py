@@ -1081,6 +1081,14 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
             log.warning("오류 해결 글 보강 실패: %s", e)
         strategy["fix_improve_at"] = _now()
         core._save_json(core.STRATEGY_PATH, strategy)
+    if force or _due(strategy, "fix_errcheck_at", 6 * 3600):  # 오류 문구 실재 확인 (6시간마다 15개, AI 안 씀) → 확인된 글만 검색 색인
+        try:
+            import refs
+            log.info("오류 문구 실재 확인: %s", refs.check_errors(15))
+        except Exception as e:
+            log.warning("오류 문구 실재 확인 실패: %s", e)
+        strategy["fix_errcheck_at"] = _now()
+        core._save_json(core.STRATEGY_PATH, strategy)
     if force or _due(strategy, "linkcheck_at", 20 * 3600):  # 바깥 링크 생존 검사 (하루 120개, AI 안 씀)
         try:
             import linkcheck

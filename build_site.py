@@ -1911,7 +1911,7 @@ def searched_urls() -> set[str]:
 
 def fix_indexed(x: dict, searched: set[str]) -> bool:
     """오류 해결: 실행 확인·점검했거나 검색 노출이 있는 것만 색인 (2026-12-20 애드센스 재신청 전 — 검증 안 된 AI 글 481개 대량 색인은 저품질 신호)."""
-    return bool(x.get("verified") or x.get("checked_at")) or f"{BASE_URL}/fix/{x['id']}/" in searched
+    return bool(x.get("verified") or x.get("checked_at") or x.get("error_source")) or f"{BASE_URL}/fix/{x['id']}/" in searched
 
 
 def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
