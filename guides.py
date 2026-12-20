@@ -648,7 +648,9 @@ def improve(max_n: int = 4) -> list[str]:
         if 60 <= len(sm) <= 170:  # 검색 결과 설명 (SEO 규칙에 맞춰 다듬은 것)
             new["summary"] = sm
         ti = fx(str(out.get("title", ""))).strip()
-        if qs and 8 <= len(ti) <= 60:  # 검색어에 맞춘 제목 (노출은 되는데 클릭이 없던 페이지)
+        if qs and 8 <= len(ti) <= 60 and ti != g.get("title"):  # 검색어에 맞춘 제목 (노출은 되는데 클릭이 없던 페이지)
+            new.setdefault("title_old", g.get("title"))  # 처음 제목·바꾼 때를 남김 — 클릭률 전후 비교·되돌리기용 (12/20)
+            new["title_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
             new["title"] = ti
         wh = [fx(_text(x)) for x in (out.get("when") or []) if x]
         if len(wh) >= 2:
