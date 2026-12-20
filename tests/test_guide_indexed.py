@@ -101,3 +101,15 @@ def test_compare_verified_needs_grounded_menu_names():
                     {"tool": "Houdini", "where": "PolyReduce SOP"}]}
     assert compare.verified(ok, idx)
     assert not compare.verified(bad, idx)
+
+
+def test_docmap_autodesk_and_omniverse_parse(monkeypatch):
+    import docmap, json
+    ad = {"books": [{"ln": "", "children": [{"ln": "\\/cloudhelp\\/2026\\/ENU\\/3DSMax\\/files\\/G1.htm", "ttl": "Array"}]}]}
+    om = 'const searchData = ' + json.dumps({"data": [{"display_name": "Extensions Manager", "filename": "ext/mgr.html", "type": "page"},
+                                                      {"display_name": "x", "filename": "ext/mgr.html", "anchor": "a", "type": "section"}]}) + ';'
+    monkeypatch.setattr(docmap, "_get", lambda u, timeout=60: json.dumps(ad).replace("\\\\", "\\") if "toctree" in u else om)
+    assert docmap._autodesk("3DSMAX")[0][0] == "Array"
+    assert docmap._autodesk("3DSMAX")[0][1].startswith("https://help.autodesk.com/cloudhelp/")
+    docmap.omniverse.cache_clear()
+    assert ("Extensions Manager", "https://docs.omniverse.nvidia.com/ext/mgr.html") in docmap.omniverse()

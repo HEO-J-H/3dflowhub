@@ -1050,6 +1050,7 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
         try:
             import docmap
             r = docmap.run(apply=True)
+            log.info("못 읽었던 문서 다시 읽힘: %d개", len(docmap.recheck_no_doc()))
             log.info("공식 문서 주소 찾기: %d개 바꿈, %d개 못 찾음", len(r["changed"]), len(r["missed"]))
         except Exception as e:
             log.warning("공식 문서 주소 찾기 실패: %s", e)

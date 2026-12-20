@@ -89,6 +89,54 @@ def vray() -> list[tuple[str, str]]:
     return [(u.rsplit("/", 1)[-1].replace("+", " "), u) for u in re.findall(r"<loc>(https://docs\.chaos\.com/display/VMAX/[^<]+)", xml)]
 
 
+def _autodesk(product: str) -> list[tuple[str, str]]:
+    """Autodesk 도움말 — 화면은 스크립트로 그리지만 data/toctree.json 목차의 각 항목(ln)은 그냥 읽히는 정적 .htm (12/20 발견)."""
+    d = json.loads(_get(f"https://help.autodesk.com/view/{product}/2026/ENU/data/toctree.json", timeout=120))
+    out = []
+
+    def walk(n):
+        if n.get("ttl") and n.get("ln"):
+            out.append((n["ttl"], "https://help.autodesk.com" + n["ln"].replace("\\/", "/")))
+        for c in n.get("children") or []:
+            walk(c)
+    for b in d.get("books") or []:
+        walk(b)
+    return out
+
+
+@lru_cache(maxsize=None)
+def max3ds() -> list[tuple[str, str]]:
+    return _autodesk("3DSMAX")
+
+
+@lru_cache(maxsize=None)
+def maya() -> list[tuple[str, str]]:
+    return _autodesk("MAYAUL")
+
+
+OMNI_BOOKS = ("", "usd/latest/", "extensions/latest/", "composer/latest/", "materials-and-rendering/latest/",
+              "kit/docs/kit-manual/latest/", "workflows/latest/", "dev-guide/latest/")
+
+
+@lru_cache(maxsize=None)
+def omniverse() -> list[tuple[str, str]]:
+    """NVIDIA Omniverse 문서(Sphinx) — 책마다 searchindex.js 의 제목·문서 이름 (12/20: 구글 검색 주소로 남은 95개)."""
+    out = []
+    for book in OMNI_BOOKS:
+        base = f"https://docs.omniverse.nvidia.com/{book}"
+        try:
+            t = _get(base + "searchindex.js")
+            d = json.loads(t[t.index("{"):t.rindex("}") + 1])
+        except (requests.RequestException, ValueError) as e:
+            core.log.info("Omniverse 목차 못 읽음 %s: %s", book, e)
+            continue
+        if "data" in d:  # NVIDIA 형식: 항목 목록 (페이지·섹션) — 페이지 제목만
+            out += [(x["display_name"], base + x["filename"]) for x in d["data"] if x.get("type") == "page" or not x.get("anchor")]
+        else:
+            out += [(title, base + doc + ".html") for title, doc in zip(d.get("titles", []), d.get("docnames", []))]
+    return out
+
+
 KIND_PATH = {"modifier": "modifier", "constraint": "constraint", "sop": "/sop/", "shader": "shader"}
 NOT_2D = ("2d",)  # 이름에 2D 가 없으면 2D 문서로 안 감 (Fixed Joint → Fixed Joint 2D 오연결)
 OTHER_SECTIONS = (("grease_pencil", "grease"), ("/addons/", "add-on"), ("compositing/", "composit"), ("geometry_nodes/", "geometry"),
@@ -96,7 +144,7 @@ OTHER_SECTIONS = (("grease_pencil", "grease"), ("/addons/", "add-on"), ("composi
 
 EXACT_ONLY = ("Unreal Engine",)
 
-INDEXES = {"Blender": blender, "Unity": unity, "Unreal Engine": unreal, "Houdini": houdini, "V-Ray": vray}
+INDEXES = {"Blender": blender, "Unity": unity, "Unreal Engine": unreal, "Houdini": houdini, "V-Ray": vray, "NVIDIA Omniverse": omniverse, "3ds Max": max3ds, "Maya": maya}
 
 
 def _toks(s: str) -> set[str]:
@@ -154,6 +202,21 @@ def run(apply: bool = False) -> dict:
                 new.pop(k, None)  # 새 문서로 다시 대조
             core._save_json(guides.GUIDE_DIR / f"{g['id']}.json", new)
     return {"changed": changed, "missed": missed}
+
+
+def recheck_no_doc(limit: int = 80) -> list[str]:
+    """예전에 문서를 못 읽어 'no_doc' 판정이 남은 가이드 중, 지금은 본문이 읽히는 것의 판정을 지워 원문 대조가 다시 보게 (12/20: Blender 64개가 이렇게 묶여 있었음).
+    읽기만 함(AI 안 씀). 스크립트로 그리는 문서(Autodesk·Epic)는 여전히 비어 있어 그대로 남음."""
+    out = []
+    js_only = ("help.autodesk.com", "dev.epicgames.com", "google.com")  # 매번 비어 있는 곳은 건너뜀 — 다른 것까지 순서가 오게
+    for g in [g for g in guides.load_all() if g.get("doc_verdict") == "no_doc"
+              and not any(h in str(guides._doc_url(g)) for h in js_only)][:limit]:
+        if len(guides._doc_text(guides._doc_url(g)).strip()) >= 400:
+            new = {k: v for k, v in g.items() if k != "doc_verdict"}
+            core._save_json(guides.GUIDE_DIR / f"{g['id']}.json", new)
+            out.append(g["id"])
+        time.sleep(0.5)
+    return out
 
 
 if __name__ == "__main__":
