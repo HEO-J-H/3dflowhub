@@ -5,17 +5,17 @@
   "group": "노드",
   "name": "Bend SOP",
   "title": "Bend — 휘기",
-  "summary": "Houdini Bend SOP는 지오메트리를 지정한 축과 각도에 따라 부드럽게 휘어지게 만드는 변형 노드입니다. 파이프나 호스 같은 직선형 모델을 곡선으로 변형할 때 사용합니다.",
+  "summary": "Houdini Bend SOP는 모델의 캡처 영역을 정의하고 굽힘, 비틀기, 테이퍼, 스쿼시 앤 스트레치 같은 변형을 적용하는 기능입니다. 직선형 모델을 곡선으로 변형할 때 사용합니다.",
   "when": [
-    "파이프나 호스 같은 직선형 모델을 곡선 형태로 부드럽게 휘어야 할 때",
-    "기둥이나 타워의 상단을 자연스럽게 기울이거나 구부릴 때",
-    "애니메이션을 위해 리깅 전 오브젝트에 미리 곡선형 변형을 주고자 할 때"
+    "파이프나 모델의 특정 캡처 영역을 지정해 부드럽게 휘거나 비틀고 싶을 때",
+    "길이 스케일을 조절하면서 볼륨을 유지하는 스쿼시 앤 스트레치 효과를 줄 때",
+    "Mask 어트리뷰트를 활용해 지오메트리 영역별로 변형 강도를 다르게 제어할 때"
   ],
   "steps": [
     "네트워크 뷰에서 Tab 키를 누른다.",
-    "bend를 입력해 Bend SOP 노드를 생성한다.",
-    "변형할 Geometry Nodes를 Bend 노드에 연결한다.",
-    "파라미터 창에서 Axis와 Angle 값을 조절해 Viewport에서 휘어지는 정도를 확인한다."
+    "Bend를 입력해 Bend 노드를 생성하고 입력 지오메트리를 연결한다.",
+    "파라미터 창의 Bend 섹션에서 Enable을 켜서 핸들을 활성화한다.",
+    "Viewport 핸들의 아크를 드래그하거나 Bend 파라미터를 조절해 지정 영역을 휘게 만든다."
   ],
   "params": [
     {
@@ -37,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "파이프 모델 휘기",
+      "title": "캐처 영역으로 부분 휘기",
       "steps": [
-        "Tube SOP로 실린더형 파이프를 생성한다.",
-        "Bend SOP를 연결하고 Angle 값을 설정한다.",
-        "Viewport에서 꺾인 파이프 형태를 확인한다."
+        "선택한 면을 지정한 뒤 Deform 셰프 탭에서 Bend 도구를 클릭한다.",
+        "Viewport에서 두 점을 클릭해 캡처 영역을 정의한다.",
+        "핸들을 조작하여 캡처 영역 내부의 지오메트리만 휘게 만든다."
       ]
     },
     {
-      "title": "타워 상단 기울이기",
+      "title": "볼륨 유지 스쿼시 앤 스트레치 적용",
       "steps": [
-        "Box SOP로 높은 건물의 기둥을 만든다.",
-        "Bend SOP 파라미터에서 바운딩 박스를 조절해 상단부만 선택한다.",
-        "Angle과 Direction을 조절해 끝부분이 비스듬히 휘어지게 만든다."
+        "지오메트리를 선택하고 Deform 셰프 탭에서 Squash and stretch 도구를 누른다.",
+        "Length Scale 섹션에서 Enable을 켜서 핸들을 표시한다.",
+        "Preserve volume 옵션을 켜서 스케일 조절 시 부피가 보존되도록 만든다."
       ]
     },
     {
-      "title": "로프 곡선 배치",
+      "title": "Mask 어트리뷰트로 변형 제어하기",
       "steps": [
-        "Line SOP로 직선 형태의 로프 기본형을 만든다.",
-        "Bend SOP를 추가하고 각도를 조절해 자연스러운 곡선을 만든다.",
-        "PolyExtrude SOP로 두께를 부여한다."
+        "Distance From Geometry 등으로 Mask 어트리뷰트를 생성한다.",
+        "Bend 파라미터의 Mask 설정에서 No Scaling을 Scale by Attribute로 변경한다.",
+        "Mask 어트리뷰트 이름을 지정하여 변형 강도를 제어한다."
       ]
     }
   ],
   "mistakes": [
-    "세그먼트 부족 → 지오메트리가 꺾일 때 각이 지면 Resample SOP나 Subdivide SOP로 폴리곤 분할을 늘린다.",
-    "전체가 휘어짐 → 특정 부분만 휘고 싶을 때 Group 파라미터를 비워두면 전체가 휘어지므로, Point Wrangle 또는 Group SOP로 영역을 지정한다.",
-    "방향이 틀어짐 → 축 설정이 잘못되면 엉뚱한 방향으로 휘어지므로 Direction 벡터와 Axis를 다시 확인한다."
+    "핸들이 보이지 않아요 → Bend나 Twist 등 해당 섹션의 Enable 체크박스를 켠다.",
+    "전체가 휘어집니다 → 캡처 영역을 정의하는 평면 위치나 파라미터를 조절하여 변형 범위를 제한한다.",
+    "지오메트리가 꺾일 때 각이 집니다 → 세그먼트 수가 부족한 경우이므로 Subdivide나 Resample 노드로 폴리곤을 나눈다."
   ],
   "related": [
     "Twist SOP",
@@ -92,7 +92,10 @@
     "Bend SOP"
   ],
   "at": "2026-11-06T13:15:37.838139+00:00",
-  "improved_at": "2026-12-09T20:50:55.914011+00:00",
-  "improve_note": "단계와 예시의 문장을 자연스러운 한국어 평서문으로 다듬고, 세 번째 실무 예시와 추가 실수 항목을 보완함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Bend%20SOP"
+  "improved_at": "2026-12-20T22:59:28.077142+00:00",
+  "improve_note": "Houdini 22.0 공식 문서를 기준으로 셰프 도구 사용법과 캐처 영역, 핸들 활성화 파라미터 경로를 실제 문서 내용에 맞게 바로잡았습니다.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Bend%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T22:59:28.077142+00:00",
+  "checked_by": "ai-doc"
 }

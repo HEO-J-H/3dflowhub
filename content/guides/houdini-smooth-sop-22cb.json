@@ -5,18 +5,17 @@
   "group": "노드",
   "name": "Smooth SOP",
   "title": "Smooth — 매끄럽게",
-  "summary": "Houdini Smooth SOP는 폴리곤 메쉬 정점 위치를 평균화해 거친 표면을 부드럽게 다듬고 노이즈를 제거할 때 씁니다. VDB 변환 후 계단 현상이 생기거나 스캔 데이터에 노이즈가 낄 때 유용합니다.",
+  "summary": "Houdini Smooth SOP 노드는 포인트 개수를 늘리지 않고 폴리곤, 메쉬, 커브를 부드럽게 다듬는 기능입니다. 지오메트리 표면의 거친 단차를 줄이거나 애트리뷰트를 스무딩할 때 씁니다.",
   "when": [
-    "VDB 변환 후 계단 현상이 생기거나 표면이 거칠 때",
-    "시뮬레이션 결과물이나 스캔 데이터에 불필요한 노이즈가 낄 때",
-    "메쉬를 세분화하기 전후로 형태를 부드럽게 다듬고 싶을 때"
+    "폴리곤, 메쉬, 커브의 포인트를 늘리지 않고 표면을 부드럽게 다듬을 때",
+    "컬러나 텍스처 좌표 같은 부동소수점 애트리뷰트를 함께 스무딩할 때",
+    "지오메트리의 기존 포인트를 재배치하여 거칠기를 줄이고 싶을 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누릅니다.",
-    "smooth를 입력하고 엔터를 눌러 Smooth SOP 노드를 생성합니다.",
-    "부드럽게 다듬을 메쉬 노드 하단에 Smooth SOP 노드를 연결합니다.",
-    "파라미터 창에서 Relax Iterations와 Strength 값을 조절해 부드러워지는 강도를 설정합니다.",
-    "Viewport에서 표면이 매끄럽게 정돈되었는지 결과물을 확인합니다."
+    "정리하거나 부드럽게 다듬을 포인트, 페이스, 또는 오브젝트를 선택합니다.",
+    "Polygon 탭에서 Smooth 도구를 클릭하거나, 지오메트리 네트워크에서 Tab 키를 누르고 Smooth를 입력해 Smooth SOP 노드를 생성합니다.",
+    "입력 지오메트리 하단에 Smooth SOP 노드를 연결합니다.",
+    "파라미터 에디터에서 Method, Strength, Filter Quality 값을 조절해 스무딩 사양을 변경합니다."
   ],
   "params": [
     {
@@ -38,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "노이즈가 심한 지형 메쉬 부드럽게 다듬기",
+      "title": "지형 메쉬의 거친 단차 부드럽게 다듬기",
       "steps": [
         "지형 데이터 하단에 Smooth SOP 노드를 연결합니다.",
-        "Relax Iterations 값을 높여 미세한 노이즈를 제거합니다.",
-        "Preserve Boundaries를 켜서 지형의 외곽 경계선 형태를 유지합니다."
+        "Method를 Uniform으로 설정해 포인트를 고르게 정렬합니다.",
+        "Strength 값을 조절하여 미세한 노이즈를 제거합니다."
       ]
     },
     {
-      "title": "파인 튜닝으로 국소 부위만 스무딩 적용하기",
+      "title": "그룹을 지정해 특정 영역만 스무딩 적용하기",
       "steps": [
-        "Group SOP를 사용해 부드럽게 만들 영역의 점들을 선택합니다.",
-        "Smooth SOP의 Group 항목에 해당 그룹 이름을 입력합니다.",
-        "Strength 값을 조절하여 선택된 부위만 자연스럽게 다듬습니다."
+        "Group 파라미터에 부드럽게 다듬을 프리미티브나 포인트의 서브셋을 입력합니다.",
+        "Constrained Boundary에서 Unshared Edges나 Group Boundary를 선택해 경계선 형태를 고정합니다.",
+        "Strength 값을 조절해 선택된 영역만 자연스럽게 정돈합니다."
       ]
     },
     {
-      "title": "VDB 메쉬 변환 후 계단 현상 완화하기",
+      "title": "컬러 및 텍스처 좌표 애트리뷰트 함께 부드럽게 다듬기",
       "steps": [
-        "VDB từ Polygon 변환 노드 뒤에 Smooth SOP를 연결합니다.",
-        "Relax Iterations 값을 2~3회로 낮게 설정해 볼륨 손실을 방지합니다.",
-        "전체적인 표면의 거친 단차를 부드럽게 정돈합니다."
+        "Attributes 필드에 스무딩할 애트리뷰트 이름을 입력합니다.",
+        "필드 우측의 드롭다운 메뉴에서 P와 uv를 선택합니다.",
+        "Recompute Affected Normals를 켜서 영향을 받는 노멀을 다시 계산합니다."
       ]
     }
   ],
   "mistakes": [
-    "Relax Iterations 값을 너무 높여 형태가 뭉개짐 → 반복 횟수를 낮추거나 Strength 값을 줄여 해결합니다.",
-    "열린 메쉬의 테두리까지 안쪽으로 말려 들어감 → Preserve Boundaries 옵션을 활성화하여 테두리를 고정합니다.",
-    "원하지 않는 전체 영역에 스무딩이 적용됨 → Group 파라미터에 특정 그룹명을 지정하거나 Mask를 활용합니다."
+    "스무딩 과정에서 오픈 메쉬의 테두리가 안쪽으로 말려 들어감 → Constrained Boundary에서 Unshared Edges나 Group Boundary를 선택해 경계선을 고정한다.",
+    "포인트 개수가 늘어나지 않고 형태가 뭉개짐 → Subdivide 노드 대신 Smooth SOP를 사용 중인지 확인하고 Method와 Strength 값을 조절한다.",
+    "원하지 않는 포인트까지 스무딩이 적용됨 → Constrained Points에 고정할 포인트 리스트를 지정하거나 Group 필드에 서브셋을 설정한다."
   ],
   "related": [
     "Subdivide SOP",
@@ -99,7 +98,10 @@
     "defects": [],
     "fix_hint": "공식 문서의 노드 기능과 파라미터 설명을 정확히 반영하고 영문 UI 명칭을 올바르게 사용하였습니다."
   },
-  "improved_at": "2026-12-09T19:11:31.608504+00:00",
-  "improve_note": "summary 글자 수를 요건에 맞추고 예시 항목을 3개로 확장했으며, 단계와 실수를 자연스러운 한국어로 윤문함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Smooth%20SOP"
+  "improved_at": "2026-12-20T22:59:07.242833+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 파라미터(Relax Iterations 등)를 실제 문서에 있는 Method, Strength, Constrained Boundary 파라미터로 수정하고 단계를 정돈함.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Smooth%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T22:59:07.242833+00:00",
+  "checked_by": "ai-doc"
 }
