@@ -1,0 +1,91 @@
+{
+  "id": "3d-blender-python-api-background-mode-7d3d",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "메쉬 최적화 및 변환",
+  "name": "Blender Python API Background Mode",
+  "title": "Blender Python 백그라운드 모드 — GUI 없이 명령줄로 3D 에셋 자동 변환 및 렌더링하기",
+  "summary": "Blender Python API Background Mode는 GUI 화면을 띄우지 않고 Terminal에서 Python Script를 실행해 3D 모델링 작업을 자동화하는 기능입니다. 대량의 에셋을 일괄 처리하거나 파이프라인 연동 작업을 할 때 유용합니다.",
+  "when": [
+    "수백 개의 3D 모델 렌더링이나 포맷 변환을 한 번에 자동 처리할 때",
+    "GUI를 열기 어려운 서버 환경에서 3D 파이프라인 작업을 실행할 때",
+    "반복적인 씬 정리 및 데이터 Export 작업을 Script로 자동화할 때"
+  ],
+  "steps": [
+    "텍스트 편집기나 IDE를 열고 자동화할 Python Script 작성 후 .py 파일로 저장합니다.",
+    "Terminal 또는 명령 Prompt(CMD)를 엽니다.",
+    "Blender 실행 파일이 있는 경로로 이동하거나 경로를 포함한 명령어를 입력합니다.",
+    "-b 또는 --background 옵션을 입력해 GUI 없이 실행하도록 설정합니다.",
+    "-P 옵션 뒤에 실행할 Python Script 경로를 붙여 Script를 지정합니다.",
+    "Enter 키를 눌러 백그라운드 작업을 실행하고 완료될 때까지 대기합니다."
+  ],
+  "params": [
+    {
+      "name": "--background",
+      "desc": "GUI 창을 열지 않고 백그라운드 모드로 Blender를 실행합니다"
+    },
+    {
+      "name": "--python",
+      "desc": "지정한 Python Script 파일을 불러와 실행합니다"
+    },
+    {
+      "name": "--render-frame",
+      "desc": "지정한 프레임을 GUI 없이 렌더링합니다"
+    },
+    {
+      "name": "--factory-startup",
+      "desc": "기본 설정(Factory Settings)을 불러와 초기 상태로 실행합니다"
+    }
+  ],
+  "examples": [
+    {
+      "title": "대량 모델 파일 일괄 FBX Export",
+      "steps": [
+        "지정한 폴더 안의 모든 .blend 파일을 순회하는 Python Script를 작성합니다.",
+        "각 파일을 열고 bpy.ops.export_scene.fbx() 함수를 호출하도록 코드를 구성합니다.",
+        "Terminal에서 blender -b -P export_script.py 명령어를 실행합니다."
+      ]
+    },
+    {
+      "title": "서버 환경에서 씬 일괄 렌더링",
+      "steps": [
+        "렌더 설정이 포함된 씬 파일을 준비합니다.",
+        "Terminal에서 blender -b scene.blend -a 명령어를 입력해 전체 애니메이션을 백그라운드에서 렌더링합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "경로에 공백이나 특수문자가 있음 → 따옴표로 전체 경로를 감싸서 해결합니다",
+    "bpy 모듈 Import 오류 발생 → 외부 Python이 아닌 Blender에 내장된 Python 실행 경로를 사용합니다"
+  ],
+  "related": [
+    "Command line baking",
+    "Python Console",
+    "Geometry Nodes",
+    "RealityScan command line"
+  ],
+  "videos": [
+    {
+      "id": "zDqiB3NBSe8",
+      "title": "Blender Python API - How to define a Cube",
+      "author": "CODE MENTAL"
+    },
+    {
+      "id": "x56a6TIhaK4",
+      "title": "Blender Python 3D API - How to add a light source and a camera to a Scene",
+      "author": "CODE MENTAL"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20Blender%20Python%20API%20Background%20Mode",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "IDE",
+    "Python Script",
+    "Terminal",
+    "Prompt",
+    "CMD",
+    "Blender"
+  ],
+  "at": "2026-12-20T00:15:54.453138+00:00"
+}
