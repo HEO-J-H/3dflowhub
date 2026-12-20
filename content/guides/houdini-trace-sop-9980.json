@@ -5,19 +5,18 @@
   "group": "노드",
   "name": "Trace SOP",
   "title": "Trace — 이미지 윤곽 따기",
-  "summary": "Houdini의 Trace SOP는 흑백 이미지를 바탕으로 2D 벡터 곡선을 자동 생성하는 노드다. 로고나 손글씨, 실루엣 그래픽을 3D 모델링의 기초 형태로 바꿀 때 쓴다.",
+  "summary": "Houdini의 Trace SOP는 흑백 이미지나 2D 볼륨 데이터를 바탕으로 윤곽 곡선을 자동 생성하는 노드다. 로고나 지형 데이터에서 벡터 커브를 추출해 3D 모델링의 기초 형태로 바꿀 때 쓴다.",
   "when": [
     "2D 브랜드 로고나 일러스트를 3D 입체 모델로 바꿀 때",
-    "이미지 텍스처에서 윤곽선을 뽑아 절차적 구조물로 만들 때",
-    "손글씨나 드로잉 소스를 Houdini 커브 지오메트리로 쓸 때"
+    "이미지나 지형 2D 볼륨에서 곡선 윤곽을 뽑아낼 때",
+    "연속된 이미지 파일을 읽어 애니메이션되는 커브를 만들 때"
   ],
   "steps": [
     "Network View에서 Tab 키를 누른다.",
-    "trace를 입력하고 엔터를 눌러 Trace SOP 노드를 만든다.",
-    "Trace 노드를 선택하고 Parameter Pane을 연다.",
-    "File 파라미터의 폴더 아이콘을 눌러 흑백 이미지 파일을 고른다.",
-    "Threshold 값을 조절해 이미지 밝기 기준선을 맞춘다.",
-    "Viewport에서 커브가 잘 나왔는지 확인하고 Extrude SOP를 연결한다."
+    "trace를 입력하고 엔터를 눌러 Trace 노드를 생성한다.",
+    "Trace 노드를 선택하고 Parameter 파인에서 File 파라미터로 이미지 파일을 불러온다.",
+    "Threshold 값을 조절해 이미지를 추출할 밝기 기준선을 맞춘다.",
+    "Extrude SOP를 연결해 추출된 곡선에 두께와 입체감을 준다."
   ],
   "params": [
     {
@@ -43,33 +42,31 @@
   ],
   "examples": [
     {
-      "title": "2D 로고를 3D 입체 간판으로 만들기",
+      "title": "2D 로고를 3D 입체 모델로 만들기",
       "steps": [
         "Trace SOP로 고대비 로고 이미지를 불러온다.",
-        "Extrude SOP를 연결해 두께를 준다.",
-        "PolyExtrude SOP로 전면 베벨을 더한다."
+        "Extrude SOP를 연결해 두께를 준다."
       ]
     },
     {
-      "title": "이미지 기반 모션 Graphics 커브 만들기",
+      "title": "이미지 시퀀스로 애니메이션 커브 만들기",
       "steps": [
-        "Trace SOP로 추출한 곡선에 Resample SOP를 적용해 포인트를 고르게 재배치한다.",
-        "Copy to Points SOP로 Particle이나 도형을 커브 위에 배치한다."
+        "파일 경로에 프레임 번호 패턴을 넣어 연속된 이미지를 읽는다.",
+        "프레임에 따라 움직이는 커브 형태를 확인한다."
       ]
     },
     {
-      "title": "손글씨 일러스트를 지오메트리로 변환하기",
+      "title": "Heightfield 지오메트리 2D 볼륨 추적하기",
       "steps": [
-        "스캔한 손글씨 이미지를 흑백으로 단순화해 불러온다.",
-        "Trace SOP의 Threshold 값을 조절해 선 끊김을 정리한다.",
-        "Carve SOP나 Resample SOP로 커브 길이를 다듬는다."
+        "Heightfield 노드 출력을 Trace SOP 입력에 연결한다.",
+        "볼륨의 특정 영역을 커브로 변환한다."
       ]
     }
   ],
   "mistakes": [
-    "컬러나 회색조가 많은 이미지를 그대로 사용함 → 이미지 편집 프로그램에서 대비가 강한 흑백 이미지로 바꿔서 불러온다.",
-    "Trace 결과가 너무 꺾이거나 지저분함 → Resample SOP를 연결하거나 Tolerance 값을 조절해 불필요한 포인트를 정리한다.",
-    "커브가 비어 있거나 선이 다 깨져서 나옴 → Threshold 값이 너무 높거나 낮기 때문이므로 수치를 다시 맞춘다."
+    "이미지가 안 나옴 → File 파라미터에 지정한 경로에 파일이 존재하고 있는지 확인한다.",
+    "선이 너무 각지게 추출됨 → Resample Shapes 옵션을 켜고 Step Size를 조절한다.",
+    "배경이 잘못 추출됨 → Boundary Color 값을 변경해 배경 색상 인식 방식을 맞춘다."
   ],
   "related": [
     "Extrude SOP",
@@ -97,7 +94,10 @@
     "Trace SOP"
   ],
   "at": "2026-11-06T12:25:42.498604+00:00",
-  "improved_at": "2026-12-09T17:32:33.619878+00:00",
-  "improve_note": "단계 구성을 간결하게 다듬고, 예시를 3개로 늘렸으며, 자주 하는 실수 항목을 보완함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Trace%20SOP"
+  "improved_at": "2026-12-20T21:19:27.534739+00:00",
+  "improve_note": "실제 Houdini 공식 문서에 있는 파라미터와 기능 명칭(Threshold, Resample Shapes, Boundary Color 등)을 기준으로 단계와 실수를 수정함.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Trace%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T21:19:27.534739+00:00",
+  "checked_by": "ai-doc"
 }

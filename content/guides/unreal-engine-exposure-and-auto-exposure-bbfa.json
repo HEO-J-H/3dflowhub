@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Exposure and Auto Exposure",
   "title": "노출 설정",
-  "summary": "Unreal Engine의 Exposure와 Auto Exposure는 카메라의 밝기를 조절하고 주변 환경에 따른 명암 변화를 시뮬레이션할 때 사용합니다.",
+  "summary": "Unreal Engine의 Exposure와 Auto Exposure 기능을 사용해 씬의 밝기를 자동으로 조절하고 사람의 눈이 밝기 변화에 적응하는 과정을 시뮬레이션합니다.",
   "when": [
-    "실내외를 이동할 때 발생하는 밝기 변화를 자연스럽게 표현하고 싶을 때",
-    "야외와 Studio 씬의 렌더링 결과물이 지나치게 밝거나 어두울 때",
-    "게임플레이 중 시야를 확보하려고 노출을 고정하고 싶을 때"
+    "실내와 야외를 오갈 때 밝기 변화를 자연스럽게 시뮬레이션할 때",
+    "동적 조명과 HDR 씬에서 하이라이트와 섀도우 디테일을 유지할 때",
+    "카메라 렌즈 카테고리에서 노출 방식을 수동이나 히스토그램으로 고정할 때"
   ],
   "steps": [
-    "Modes 패널 또는 Place Actors에서 Post Process Volume을 검색해 씬에 배치한다.",
-    "Details 패널에서 Post Process Volume Settings를 찾고 Infinite Extent (unbound)를 체크한다.",
+    "Modes 패널 또는 Place Actors에서 Post Process Volume을 씬에 배치한다.",
+    "Details 패널의 Post Process Volume Settings에서 Infinite Extent (unbound)를 체크한다.",
     "Details 패널에서 Lens 섹션을 펼치고 Exposure 항목을 찾는다.",
-    "Metering Mode를 선택해 밝기 측정 방식을 결정한다.",
-    "Auto Exposure의 Min Brightness와 Max Brightness 값을 조절해 밝기 한계를 설정한다."
+    "Metering Mode를 Histogram, Basic, Manual 중 선택해 밝기 측정 방식을 결정한다.",
+    "필요시 Lens > Local Exposure 카테고리에서 로컬 노출 설정을 활성화해 명암 디테일을 보존한다."
   ],
   "params": [
     {
@@ -42,33 +42,34 @@
   ],
   "examples": [
     {
-      "title": "어두운 동굴에서 밝은 야외로 나갈 때의 적응 효과 연출",
+      "title": "어두운 실내에서 밝은 야외로 나갈 때의 눈 적응 효과 연출",
       "steps": [
         "Post Process Volume을 배치하고 Unbound를 활성화한다.",
-        "Metering Mode를 Auto Exposure Histogram으로 설정한다.",
-        "Min Brightness와 Max Brightness의 폭을 넓게 설정해 밝기 변화폭을 키운다."
+        "Lens 카테고리에서 Metering Mode를 기본값인 Auto Exposure Histogram으로 둔다.",
+        "씬을 이동하며 자동 밝기 조절이 자연스럽게 작동하는지 확인한다."
       ]
     },
     {
-      "title": "Cinematic 컷신에서 급격한 밝기 변화 방지",
+      "title": "동적 조명 환경에서 하이라이트와 섀도우 디테일 보존",
       "steps": [
-        "해당 구역을 커버하는 Post Process Volume을 선택한다.",
-        "Auto Exposure Min Brightness와 Max Brightness 값을 동일한 수치로 입력한다.",
-        "자동 노출 변화가 고정되어 카메라가 움직여도 밝기가 일정하게 유지되는지 확인한다."
+        "Post Process Volume의 Lens 섹션을 연다.",
+        "Local Exposure 항목을 찾아 활성화한다.",
+        "Viewport의 Show > Visualization > Local Exposure 메뉴에서 적용 상태를 확인한다."
       ]
     },
     {
-      "title": "고정된 실내 Studio 씬에서 수동 노출 조절",
+      "title": "수동 모드로 고정된 노출 값 사용",
       "steps": [
-        "Post Process Volume을 씬에 배치하고 설정 창을 연다.",
-        "Exposure Compensation 값을 조절해 렌더링 결과물의 기본 밝기를 맞춘다."
+        "Post Process Volume의 Lens 섹션에서 Exposure 항목을 찾는다.",
+        "Metering Mode를 Manual로 변경한다.",
+        "카메라 설정이나 노출 보정을 통해 고정된 밝기를 맞춘다."
       ]
     }
   ],
   "mistakes": [
     "Post Process Volume에 Unbound를 체크하지 않음 → 볼륨 영역 바깥으로 나가면 노출 설정이 적용되지 않는다. Details에서 Infinite Extent (unbound)를 체크한다.",
-    "자동 노출 변화가 너무 심하게 깜빡임 → Min Brightness와 Max Brightness의 기본값 차이가 너무 클 때 발생한다. 두 값의 간격을 좁혀서 조절한다.",
-    "수동 노출 조절이 안 됨 → Metering Mode가 자동 모드로 설정되어 있을 때 발생한다. Manual 모드로 변경하거나 Exposure Compensation을 조절한다."
+    "자동 노출 모드에서 수동 노출 값이 조절되지 않음 → Metering Mode가 Manual이 아닐 때는 수동 설정이 반영되지 않는다. Metering Mode를 Manual로 변경한다.",
+    "창문이나 문 너머의 밝은 외부가 하얗게 날아감 → 글로벌 노출만으로는 명암 대비를 잡기 어렵다. Lens > Local Exposure를 켜서 국소 노출을 조절한다."
   ],
   "related": [
     "Post Process Volume",
@@ -106,7 +107,10 @@
     "defects": [],
     "fix_hint": "공식 UI 명칭과 단계별 설정 절차가 정확하며 실무에 바로 활용할 수 있습니다."
   },
-  "improved_at": "2026-12-09T17:32:55.239168+00:00",
-  "improve_note": "Unreal Engine Exposure 및 Auto Exposure 가이드의 문장 구조를 다듬고 예시와 실수를 보완함.",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Exposure%20and%20Auto%20Exposure"
+  "improved_at": "2026-12-20T21:19:30.833994+00:00",
+  "improve_note": "문서에 명시된 Post Process Volume 내 Lens, Metering Mode(Histogram, Basic, Manual), Local Exposure 설정 경로와 개념을 반영하도록 수정함.",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Exposure%20and%20Auto%20Exposure",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T21:19:30.833994+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,17 +5,18 @@
   "group": "노드",
   "name": "Font SOP",
   "title": "Font — 글자",
-  "summary": "Houdini의 Font SOP 노드로 3D 공간에 벡터 텍스트를 생성하여 타이포그래피 모션 그래픽이나 로고 애니메이션을 제작할 때 사용합니다.",
+  "summary": "Houdini의 Font SOP 노드로 Type 1, TrueType, OpenType 폰트를 3D 지오메트리로 변환하여 타이포그래피나 로고를 제작할 때 사용합니다.",
   "when": [
-    "타이포그래피 기반의 모션 그래픽이나 타이틀을 제작할 때",
-    "동적으로 변하는 번호나 이름 등의 문자열 데이터를 시각화할 때",
-    "로고나 슬로건을 입체적인 3D 지오메트리로 변환할 때"
+    "Type 1, TrueType, OpenType 폰트로 3D 텍스트 지오메트리를 만들 때",
+    "타이포그래피나 로고 디자인을 모션 그래픽 씬에 배치할 때",
+    "유니코드 문자나 글리프를 3D 공간에 시각화할 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누릅니다.",
-    "font를 입력하고 Font SOP 노드를 생성합니다.",
-    "Parameter 패널의 Text 입력란에 원하는 문구를 적습니다.",
-    "Font 메뉴에서 시스템 폰트를 고르고 Size와 Extrusion으로 크기와 두께를 조절합니다."
+    "Create 탭의 Font 도구를 클릭하거나 Viewport에서 Alt 키를 누른 채 클릭하여 씬에 폰트 지오메트리를 배치합니다.",
+    "네트워크 에디터에서 Font 노드를 더블 클릭하여 지오메트리 레벨로 이동합니다.",
+    "Parameter 패널의 Text 메뉴에 원하는 문자열을 입력합니다.",
+    "Font 메뉴와 Font Size 값을 조정해 사용할 서체와 크기를 설정합니다.",
+    "핸들을 드래그하거나 Scale XY, Oblique Angle 등의 파라미터를 변경해 글자 형태를 세부 조절합니다."
   ],
   "params": [
     {
@@ -41,33 +42,34 @@
   ],
   "examples": [
     {
-      "title": "네온사인 타이포그래피",
+      "title": "기본 3D 텍스트 생성",
       "steps": [
-        "Font SOP로 텍스트를 생성합니다.",
-        "PolyExtrude 노드로 두께를 얇게 만듭니다.",
-        "Color 노드와 발광 Shader를 조합해 네온 효과를 냅니다."
+        "Create 탭에서 Font 도구를 실행해 씬에 글자를 배치합니다.",
+        "Parameter 패널의 Text란에 원하는 문구를 입력합니다.",
+        "Primitive Type과 Font Size를 조정해 기본 형태를 잡습니다."
       ]
     },
     {
-      "title": "Particle로 흩어지는 글자",
+      "title": "핸들을 활용한 글자 크기 조절",
       "steps": [
-        "Font SOP로 글자 지오메트리를 만듭니다.",
-        "Scatter SOP를 연결해 표면에 포인트를 뿌립니다.",
-        "POP Net을 이용해 포인트를 흩어지게 만듭니다."
+        "네트워크 에디터에서 Font 노드를 더블 클릭해 지오메트리 레벨로 들어갑니다.",
+        "빨간색 핸들을 드래그하여 x축 방향으로 텍스트를 늘리거나 줄입니다.",
+        "초록색 핸들을 드래그하여 y축 방향으로 글자를 조절합니다."
       ]
     },
     {
-      "title": "시간에 따라 변하는 카운트다운",
+      "title": "정밀한 텍스트 서식 지정",
       "steps": [
-        "Font SOP의 Text 입력란에 $F 표현식을 넣습니다.",
-        "프레임에 맞춰 숫자가 바뀌는 애니메이션을 구성합니다."
+        "Horizontal Alignment와 Vertical Alignment로 원점 기준 정렬 방식을 바꿉니다.",
+        "Tracking XY와 Leading 값을 조절해 글자 간격과 줄 간격을 맞춥니다.",
+        "Automatic Kerning을 켜서 서체에 포함된 커닝 쌍을 글자에 자동 반영합니다."
       ]
     }
   ],
   "mistakes": [
-    "폰트가 깨지거나 네모로 나올 때 → 시스템에 없는 폰트 이름이거나 유효하지 않은 문자이므로 기본 폰트로 바꿉니다.",
-    "글자가 안 보일 때 → Size 값이 너무 작으므로 Viewport에서 H 키를 눌러 지오메트리로 시점을 맞추고 크기를 키웁니다.",
-    "면이 겹치거나 깨질 때 → Consolidate Points 옵션을 켜서 중복 포인트를 정리합니다."
+    "글자가 보이지 않거나 작을 때 → Viewport에서 H 키를 눌러 지오메트리로 시점을 맞추고 Font Size를 키운다.",
+    "원하는 시스템 폰트가 목록에 없을 때 → Font 파라미터에서 파일 경로를 직접 찾아 지정한다.",
+    "글자 간격이 어색할 때 → Automatic Kerning 옵션을 켜서 글자 사이의 간격을 자연스럽게 정리한다."
   ],
   "related": [
     "PolyExtrude",
@@ -95,7 +97,10 @@
     "Font SOP"
   ],
   "at": "2026-11-06T12:11:02.608235+00:00",
-  "improved_at": "2026-12-09T17:32:08.718075+00:00",
-  "improve_note": "summary를 검색 최적화 기준에 맞추고 steps와 mistakes를 간결하게 다듬었으며 examples를 3개로 맞췄습니다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Font%20SOP"
+  "improved_at": "2026-12-20T21:19:23.095283+00:00",
+  "improve_note": "문서에 기반하여 잘못된 단축키와 파라미터 설명을 실제 Font SOP 공식 문서 내용으로 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Font%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-20T21:19:23.095283+00:00",
+  "checked_by": "ai-doc"
 }
