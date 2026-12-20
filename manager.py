@@ -72,8 +72,25 @@ def board() -> dict:
 def manual_todo(site: str | None = None) -> list[dict]:
     """수락했지만 자동 실행 행동이 없어 사람(또는 Claude)이 직접 해야 하는 일 — 완료(done) 표시 전까지 남음."""
     return [p for p in board()["proposals"] if p["status"] == "accepted" and not (p.get("action") or {}).get("type")
-            and (site is None or (p.get("site") or "3dflowhub") == site)
+            and p.get("owner") != "claude" and (site is None or (p.get("site") or "3dflowhub") == site)
             and not core.site_paused(p.get("site") or "3dflowhub")]  # 유지 모드 사이트의 남은 제안은 할 일에 안 띄움
+
+
+def claude_todo() -> list[dict]:
+    """현황판 '💬 Claude에게 부탁할 일' — Claude 가 작업 끝에 남긴 다음 할 일 (날짜 이른 순). 끝나면 decide(id, 'done')."""
+    return sorted([p for p in board()["proposals"] if p["status"] == "accepted" and p.get("owner") == "claude"],
+                  key=lambda p: (p.get("due") or "9999", p["at"]))
+
+
+def add_claude_todo(title: str, why: str, ask: str, due: str = "", site: str = "3dflowhub") -> str:
+    """Claude 의 '다음에 하면 좋은 것' 을 현황판에 남김. ask = 사장님이 그대로 붙여 넣을 부탁 문구. 같은 제목이 열려 있으면 건너뜀."""
+    if any(p["title"] == title for p in claude_todo()):
+        return ""
+    pid = "c-" + __import__("hashlib").md5(f"{title}{_now()}".encode()).hexdigest()[:10]
+    _append({"at": _now(), "kind": "proposal", "id": pid, "site": site, "owner": "claude", "title": title[:80],
+             "evidence": why[:300], "proposal": ask[:300], "due": due[:10]},
+            {"at": _now(), "kind": "decision", "id": pid, "v": "accepted", "note": "Claude 다음 할 일"})
+    return pid
 
 
 def claude_request(p: dict) -> str:

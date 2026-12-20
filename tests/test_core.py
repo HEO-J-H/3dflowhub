@@ -1361,3 +1361,13 @@ def test_render_niche_performance_dashboard(monkeypatch):
     else:
         app.render_cpc_optimization_dashboard()
     assert len(metrics_called) == 4
+
+
+def test_claude_todo_separate_from_owner_todo(monkeypatch, tmp_path):
+    import manager
+    monkeypatch.setattr(manager, "PROPOSALS_PATH", tmp_path / "p.json")
+    pid = manager.add_claude_todo("제목 확인", "근거", "진행해줘", "2026-12-21")
+    assert manager.add_claude_todo("제목 확인", "x", "y") == ""  # 같은 제목 중복 안 됨
+    assert [p["id"] for p in manager.claude_todo()] == [pid] and pid not in [p["id"] for p in manager.manual_todo()]
+    manager.decide(pid, "done")
+    assert manager.claude_todo() == []

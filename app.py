@@ -483,11 +483,37 @@ def do_now_box() -> None:
                 st.markdown(rows(todo[3:]), unsafe_allow_html=True)
 
 
+def claude_box() -> None:
+    """'💬 Claude에게 부탁할 일' — Claude 가 남긴 다음 할 일. 부탁 문구 오른쪽 위 복사 버튼 → 대화창에 붙여 넣기."""
+    try:
+        import manager
+        items = manager.claude_todo()
+    except Exception:
+        items = []
+    if not items:
+        return
+
+    def show(p):
+        due = f" · {p['due'][5:].replace('-', '/')}" if p.get("due") else ""
+        st.markdown(f"**{p['title']}**{due}  \n<small>{p.get('evidence', '')}</small>", unsafe_allow_html=True)
+        st.code(p.get("proposal") or p["title"], language=None)
+    with st.container(border=True):
+        st.markdown(f"**💬 Claude에게 부탁할 일 {len(items)}건** <small>— 문구 복사해서 대화창에 붙여 넣기</small>",
+                    unsafe_allow_html=True)
+        for p in items[:3]:
+            show(p)
+        if len(items) > 3:
+            with st.expander(f"나머지 {len(items) - 3}건 보기"):
+                for p in items[3:]:
+                    show(p)
+
+
 # ─────────────────────────── 본문 ───────────────────────────
 st.title("큐레이션 현황판")
 st.markdown(f'<p class="glance">{datetime.now(KST):%Y년 %m월 %d일 %H:%M} 기준 · 할 일과 이상 신호를 먼저 보여 줍니다</p>',
             unsafe_allow_html=True)
 do_now_box()
+claude_box()
 alert_items = show_alerts()
 with st.sidebar:
     n_urgent = sum(a["level"] != "info" for a in alert_items)
