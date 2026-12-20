@@ -981,6 +981,7 @@ article[data-tool] .lead{background:transparent!important;border-left:4px solid 
 .as-warn{margin:0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#E8A400 16%,transparent);font-size:14px;line-height:1.5}
 .as-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}.as-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
 .as-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.as-btn:hover{border-color:var(--accent)}
+.as-answer{margin:0 0 18px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--card,rgba(128,128,128,.06));border-radius:0 10px 10px 0;line-height:1.65}.as-answer b{margin-right:6px}
 .as-faq{margin:30px 0}.as-faq details{border-bottom:1px solid var(--line)}.as-faq summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}.as-faq p{margin:0 0 14px;color:var(--muted);line-height:1.6}
 @media (prefers-reduced-motion:reduce){.as-card,.as-chip{transition:none}.as-card:hover{transform:none}}
 .callout{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);margin:16px 0}
@@ -1205,14 +1206,20 @@ def write_llms_txt(learn_guides: list[dict]) -> None:
              "AI 결과물을 다듬는 3ds Max·Blender·Maya·Houdini·ZBrush·Substance 3D·Unreal·Unity·NVIDIA Omniverse·Pixyz 의 "
              "기본 기능을 영상과 따라 하기, 옵션 전체 표, Blender 값 비교 렌더로 설명하고, 같은 작업의 툴별 비교와 오류 메시지별 해결법을 "
              "정리합니다. 공식 문서를 근거로 쓰고, 틀린 내용은 페이지의 제보 버튼으로 고칩니다.", "",
-             "## 핵심 페이지",
-             f"- [기초 가이드 전체]({BASE_URL}/learn/): 툴별 기능 {len(learn_guides)}개 — 영상·따라 하기·옵션 전체·응용·문제 해결",
-             f"- [작업별 툴 비교]({BASE_URL}/compare/): 같은 작업(UV·베이크·리깅·FBX 내보내기 등)을 툴마다 어디서·어떻게",
-             f"- [오류 해결]({BASE_URL}/fix/): 오류 메시지 원문으로 찾는 원인과 해결 순서 (Blender 는 실제 실행 확인)",
-             f"- [버전별 바뀐 점]({BASE_URL}/changes/): 공식 릴리스 노트 근거",
-             f"- [공모전·게임 잼]({BASE_URL}/events/): 국내 공모전·해외 게임 잼·3D 챌린지·행사, 마감 임박 순",
+             "## 직접 정리한 비교·모음 (매일 갱신)",
+             *[f"- [{t.split(' — ')[0]}]({BASE_URL}/ai-setup/{k}/): {dsc}" for k, _, t, dsc in AISETUP_PAGES],
+             f"- [AI 3D 도구 라이선스 한눈에]({BASE_URL}/ai-setup/license/): TRELLIS·Hunyuan3D 등 상업 사용·한국 적용·VRAM 비교표",
+             f"- [3D 자동화 공정 지도]({BASE_URL}/ai-setup/pipeline-map/): CAD·사진·스캔에서 게임용 3D까지 단계별 도구와 라이선스",
              f"- [AI 3D 레이더]({BASE_URL}/radar/): 허깅페이스·GitHub·Civitai·Kaggle 의 3D 생성 AI 모델·데모·오픈소스, 상업 사용 여부",
-             f"- [무료 에셋]({BASE_URL}/assets/): CC0 텍스처·HDRI·3D 모델", "", "## 툴별 기초 가이드 (대표)"]
+             f"- [공모전·게임 잼]({BASE_URL}/events/): 국내 공모전·해외 게임 잼·3D 챌린지·행사, 마감 임박 순",
+             "", "## 그 밖의 페이지",
+             f"- [기초 가이드 전체]({BASE_URL}/learn/): 툴별 기능 설명 — 영상·따라 하기·옵션 전체",
+             f"- [버전별 바뀐 점]({BASE_URL}/changes/): 공식 릴리스 노트 근거",
+             f"- [무료 에셋]({BASE_URL}/assets/): CC0 텍스처·HDRI·3D 모델", "", "## 공식 문서로 확인한 기초 가이드 (대표)"]
+    learn_guides = [g for g in learn_guides if guide_indexed(g)]  # 검색 제외한 가이드는 AI 에게도 소개하지 않음
+    by_tool = defaultdict(list)
+    for g in learn_guides:
+        by_tool[g["tool"]].append(g)
     for tool, gs in sorted(by_tool.items(), key=lambda kv: -len(kv[1])):
         if len(gs) < 3:
             continue
@@ -2748,6 +2755,15 @@ def build_aisetup() -> int:
     faq_ld = jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]})
 
+    def answer(xs, pg):
+        """AI 검색이 그대로 인용할 답 한 단락 — 기준일·개수·별 많은 순 대표 (2026-12-20 AI 검색 인용 점검)."""
+        top = sorted(aisetup.pick(xs, 7), key=lambda x: -x["stars"])  # 툴(검색어)마다 대표 1개씩 — 마야·후디니도 보이게
+        names = ", ".join(f'{x["repo"].split("/")[1]}(★{x["stars"]:,}, {x.get("license") or "라이선스 확인"})' for x in top)
+        free = sum(1 for x in xs if not x.get("risk"))
+        return (f'<p class="as-answer"><b>{datetime.now(timezone(timedelta(hours=9))):%Y년 %m월} 기준</b> {e(pg[2].split(" — ")[0])}은 {len(xs)}개를 정리했어요. '
+                f'GitHub 별이 많은 순으로 {e(names)}이에요. 이 중 {free}개는 라이선스 주의 사항이 없어요. '
+                '링크와 별 수는 매일 다시 확인해요.</p>')
+
     d = OUT / "ai-setup"
     d.mkdir(exist_ok=True)
     root = "../"
@@ -2780,11 +2796,11 @@ def build_aisetup() -> int:
         sd.mkdir(exist_ok=True)
         body = (f'<article class="as-page"><nav class="crumb"><a href="{root}ai-setup/">AI로 3D 작업 환경 만들기</a> › {e(pg[1])}</nav>'
                 f'<div class="as-hero"><p class="as-eyebrow">AI 3D · {e(pg[1])}</p><h1>{e(pg[2].split(" — ")[0])}</h1><p class="lead">{e(pg[3])}</p></div>'
-                + chips(pg, root) + tools + f'<section class="as-sec"><ul class="as-grid">{"".join(card(x, root) for x in xs)}</ul></section>'
-                + start + feedback_html() + '</article>' + js)
+                + answer(xs, pg) + chips(pg, root) + tools + f'<section class="as-sec"><ul class="as-grid">{"".join(card(x, root) for x in xs)}</ul></section>'
+                + start + faq_html + feedback_html() + '</article>' + js)
         (sd / "index.html").write_text(page(
             f"{pg[2]} - {SITE_TITLE}", body, root, desc=pg[3],
-            canonical=f"{BASE_URL}/ai-setup/{pg[0]}/", extra_head=ld(xs, f"{BASE_URL}/ai-setup/{pg[0]}/", pg[2])), encoding="utf-8")
+            canonical=f"{BASE_URL}/ai-setup/{pg[0]}/", extra_head=ld(xs, f"{BASE_URL}/ai-setup/{pg[0]}/", pg[2]) + faq_ld), encoding="utf-8")
     return len(items)
 
 
