@@ -4,26 +4,26 @@
   "tool": "ZBrush",
   "error": "Error: The mesh contains open boundaries or non-manifold edges",
   "title": "Error: The mesh contains open boundaries or non-manifold edges 해결 방법",
-  "summary": "ZBrush에서 메쉬에 열린 구멍이나 비정상적인 면(Non-manifold edges)이 존재하여 특정 연산이나 다이나메시를 진행할 수 없을 때 발생하는 오류입니다. 닫힌 볼륨 형태가 깨졌거나 엣지에 3개 이상의 면이 붙어 있을 때 나타납니다.",
+  "summary": "ZBrush에서 메쉬에 열린 구멍이나 비정상적인 엣지가 있을 때 발생하는 'The mesh contains open boundaries or non-manifold edges' 오류의 원인과 Tool 메뉴를 통한 해결 방법을 안내합니다.",
   "causes": [
-    "메쉬의 일부가 뚫려 있어 완전한 닫힌 볼륨(Closed Volume)을 이루지 못한 경우",
-    "하나의 엣지에 3개 이상의 폴리곤 면이 공유되는 Non-manifold 구조가 존재하는 경우",
-    "임포트한 OBJ나 FBX 파일 자체에 위상(Topology) 결함이 있는 경우"
+    "메쉬에 뚫린 구멍이 존재함 — Tool -> Geometry -> Modify Topology의 Mesh Check로 구멍 확인",
+    "하나의 엣지에 3개 이상 면이 공유됨 — 비정상적인 위상 구조가 겹친 부위에서 발생",
+    "임포트된 파일의 위상 결함 — 외부 툴에서 가져온 OBJ 또는 FBX 파일의 깨진 면 구조"
   ],
   "steps": [
-    "ZBrush 우측 메뉴에서 Tool -> Geometry -> Modify Topology 패널을 엽니다.",
-    "Mesh Check 버튼을 클릭하여 메쉬의 오류 부위를 스캔하고 진단합니다.",
+    "ZBrush 우측 툴 Palette에서 Tool -> Geometry -> Modify Topology 패널을 엽니다.",
+    "Mesh Check 버튼을 클릭하여 메쉬의 오류 부위를 스캔합니다.",
     "Close Holes 버튼을 눌러 열린 구멍(Open Boundaries)을 자동으로 메웁니다.",
     "Del Intersection이나 Weld Points 등을 통해 겹치거나 떨어진 엣지를 정리합니다.",
-    "문제가 지속될 경우 DynaMesh를 다시 적용하거나 ZRemesher를 실행하여 토폴로지를 깨끗하게 재구축합니다."
+    "문제가 지속될 경우 DynaMesh를 다시 적용하거나 ZRemesher를 실행하여 위상을 재구축합니다."
   ],
   "check": [
-    "동일한 작업을 다시 수행했을 때 'The mesh contains open boundaries or non-manifold edges' 경고창이 더 이상 뜨지 않는지 확인합니다.",
-    "Tool 패널의 Mesh Check에서 오류가 검출되지 않는지 확인합니다."
+    "동일한 작업을 다시 수행했을 때 오류 경고창이 더 이상 뜨지 않는지 확인합니다.",
+    "Tool -> Geometry -> Modify Topology 패널의 Mesh Check에서 오류가 검출되지 않는지 확인합니다."
   ],
   "prevent": [
-    "외부 툴에서 모델을 가져올 때 항상 Non-manifold 지오메트리를 정리(Cleanup)합니다.",
-    "Extrude나 Insert Mesh 브러시 작업 시 면이 겹치거나 내부 면이 생기지 않도록 주의합니다."
+    "외부 툴에서 모델을 가져올 때 Non-manifold 지오메트리를 미리 정리합니다.",
+    "Insert Mesh 브러시 작업 시 면이 겹치거나 내부 면이 생기지 않도록 주의합니다."
   ],
   "keywords": [
     "ZBrush open boundaries",
@@ -47,5 +47,21 @@
       "author": "GridSpace"
     }
   ],
-  "visuals_at": "2026-11-04T11:28:46+00:00"
+  "visuals_at": "2026-11-04T11:28:46+00:00",
+  "improved_at": "2026-12-20T10:17:30+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "GoZ로 다른 툴에서 모델을 가져올 때 면이 깨진 경우 — 가져오기 전 원본 툴에서 스케일과 노멀을 먼저 정리합니다.",
+    "DynaMesh Resolution가 너무 낮아 구멍이 메워지지 않는 경우 — Resolution 값을 높이고 다시 시도합니다."
+  ],
+  "faq": [
+    {
+      "q": "Close Holes를 눌러도 구멍이 메워지지 않아요",
+      "a": "구멍 주변의 엣지가 너무 복잡하거나 겹쳐 있을 수 있습니다. DynaMesh를 낮은 Resolution로 먼저 적용하거나 ZModeler 브러시로 해당 부위를 수동으로 연결한 뒤 다시 시도해 보세요."
+    },
+    {
+      "q": "Non-manifold 엣지는 어떻게 수동으로 찾나요?",
+      "a": "Tool -> Geometry -> Modify Topology 패널의 Mesh Check를 실행하면 마스킹이나 포인터로 오류 부위가 표시됩니다. 해당 위치를 ZModeler 브러시의 Delete나 Bridge 기능으로 수정할 수 있습니다."
+    }
+  ]
 }

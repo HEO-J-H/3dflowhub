@@ -4,24 +4,27 @@
   "tool": "Maya",
   "error": "# Error: file: line X: The polyExtrudeFacet node has empty edge input",
   "title": "# Error: file: line X: The polyExtrudeFacet node has empty edge input 해결 방법",
-  "summary": "Maya에서 폴리곤 모서리 돌출 작업 시 빈 엣지 입력으로 인해 발생하는 오류입니다. 모서리를 선택하지 않은 채 Extrude 연산을 실행했을 때 나타납니다.",
+  "summary": "Maya에서 폴리곤 면 또는 모서리 돌출 중 빈 엣지 입력으로 멈추는 오류입니다. 엣지를 지정하지 않고 Extrude를 실행할 때 발생하며, Viewport에서 올바른 구성 요소를 다시 고른 뒤 히스토리를 정리하면 해결됩니다.",
   "causes": [
-    "폴리곤 엣지를 선택하지 않은 상태에서 Extrude 명령을 실행함",
-    "이전 작업의 히스토리 손상으로 인해 엣지 연결 정보가 유실됨"
+    "폴리곤 엣지나 면을 선택하지 않은 상태에서 Extrude 명령을 실행함 — 채널 박스나 아웃라이너에서 입력 노드 연결이 비어 있는지 확인",
+    "이전 모델링 작업의 컨스트럭션 히스토리 손상으로 인해 엣지 연결 정보가 유실됨 — Node Editor나 Channel Box에서 polyExtrudeFacet 노드의 입력 슬롯 확인",
+    "컴포넌트 선택 모드가 올바르게 활성화되지 않은 채 명령이 호출됨 — Viewport 상단에서 엣지 또는 페이스 셀렉션 모드가 켜져 있는지 확인"
   ],
   "steps": [
-    "오류 창을 닫고 Esc 키를 눌러 현재 선택 상태를 초기화합니다.",
-    "Modeling 메뉴 세트로 전환한 후, Mesh Editing 영역에서 올바른 엣지를 다시 선택합니다.",
+    "오류 창을 닫고 Esc 키를 눌러 현재 도구 선택 상태를 초기화합니다.",
+    "상단 메뉴 세트를 Modeling으로 전환합니다 (F2 키).",
+    "Viewport에서 Mouse 우클릭을 길게 눌러 쿼드 메뉴를 열고 Edge 또는 Face 컴포넌트 모드로 전환합니다.",
+    "돌출할 대상 엣지나 페이스를 Mouse로 다시 선택합니다.",
     "상단 메뉴에서 Edit → Delete by Type → History를 실행해 손상된 히스토리를 정리합니다.",
-    "다시 엣지를 선택하고 Shift +右 클릭 또는 상단 메뉴에서 Extrude를 실행합니다."
+    "상단 메뉴 Mesh → Extrude 또는 Hotkey Ctrl + E를 눌러 돌출을 다시 실행합니다."
   ],
   "check": [
-    "채널 박스나 속성 편집기에서 polyExtrudeEdge 노드가 정상적으로 생성되었는지 확인합니다.",
-    "Viewport에서 엣지 돌출 핸들이 나타나고 정상적으로 형태가 변형되는지 확인합니다."
+    "Channel Box나 Attribute Editor에서 polyExtrudeFacet 노드가 정상적으로 연결되었는지 확인합니다.",
+    "Viewport에서 돌출 매니퓰레이터 핸들이 나타나고 형태가 올바르게 변형되는지 확인합니다."
   ],
   "prevent": [
-    "명령을 실행하기 전에 반드시 대상 엣지가 올바르게 선택되었는지 확인합니다.",
-    "작업 중 정기적으로 Edit → Delete by Type → History를 실행해 불필요한 노드를 정리합니다."
+    "명령을 실행하기 전에 반드시 대상 엣지나 페이스가 올바르게 선택되었는지 확인합니다.",
+    "복잡한 모델링 작업 중 정기적으로 Edit → Delete by Type → History를 실행해 불필요한 노드를 정리합니다."
   ],
   "keywords": [
     "Maya polyExtrudeFacet empty edge input",
@@ -46,6 +49,20 @@
     }
   ],
   "visuals_at": "2026-12-20T06:26:21+00:00",
-  "improved_at": "2026-12-20T07:16:55+00:00",
-  "improve_tries": 1
+  "improved_at": "2026-12-20T10:17:17+00:00",
+  "improve_tries": 2,
+  "variants": [
+    "메소드 변경 시 파라미터가 초기화되는 증상 → Attribute Editor에서 각 노드의 값을 직접 재입력",
+    "히스토리 삭제 후 오브젝트가 뒤틀리는 증상 → Freeze Transformations를 먼저 수행한 후 히스토리 정리"
+  ],
+  "faq": [
+    {
+      "q": "엣지를 선택했는데도 이 오류가 계속 나타납니다.",
+      "a": "오브젝트에 누적된 히스토리 손상 때문일 수 있습니다. Edit → Delete by Type → History를 실행해 히스토리를 비운 뒤 다시 시도해 보세요."
+    },
+    {
+      "q": "Extrude 단축키가 무엇인가요?",
+      "a": "컴포넌트를 선택한 상태에서 Ctrl + E를 누르면 Extrude 명령이 실행됩니다."
+    }
+  ]
 }

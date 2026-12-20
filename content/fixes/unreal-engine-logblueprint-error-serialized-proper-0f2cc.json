@@ -4,25 +4,26 @@
   "tool": "Unreal Engine",
   "error": "LogBlueprint: Error: Serialized property mismatch in Blueprint",
   "title": "LogBlueprint: Error: Serialized property mismatch in Blueprint — Blueprint 속성 불일치 오류",
-  "summary": "Unreal Engine에서 Blueprint를 컴파일하거나 로드할 때, 저장된 변수의 타입이나 구조가 현재 Blueprint의 정의와 일치하지 않아 발생하는 직렬화 불일치 오류입니다.",
+  "summary": "Unreal Engine에서 Blueprint를 로드할 때 변수 타입이나 구조체 정의가 달라 발생하며, 문제가 된 에셋을 다시 컴파일하거나 C++ 솔루션을 다시 빌드하여 해결합니다.",
   "causes": [
-    "C++ 코드나 부모 Blueprint에서 변수 타입, 이름, 구조체가 변경된 상태에서 자식 Blueprint가 업데이트되지 않았을 때",
-    "이전 엔진 버전에서 생성된 Blueprint 자산을 최신 버전으로 마이그레이션하는 과정에서 데이터 구조가 깨졌을 때",
-    "구조체(Struct)나 열거형(Enum)의 멤버가 변경되었으나 이를 참조하는 Blueprint가 갱신되지 않았을 때"
+    "C++ 코드나 부모 Blueprint에서 변수 타입이나 이름이 바뀐 상태에서 자식 Blueprint가 갱신되지 않았을 때 — Output Log에서 해당 에셋 경로와 속성 불일치 메시지 확인",
+    "구조체(Struct)나 열거형(Enum)의 내부 멤버가 수정되었으나 이를 참조하는 Blueprint가 업데이트되지 않았을 때 — Blueprint 에디터에서 Compile 시 오류 발생",
+    "이전 엔진 버전에서 만든 에셋을 마이그레이션하는 과정에서 데이터 직렬화 구조가 깨졌을 때 — 에셋 로드 시도시 에디터 크래시 또는 로그 출력"
   ],
   "steps": [
-    "Content Browser에서 오류가 발생한 Blueprint 에셋을 우클릭하고 Reload를 실행합니다.",
-    "Blueprint 에디터를 열고 상단 메뉴의 File → Compile을 다시 시도합니다.",
+    "Content Browser에서 오류가 발생한 Blueprint 에셋을 우클릭합니다.",
+    "컨텍스트 메뉴에서 Asset Actions → Reload를 선택해 에셋을 다시 불러옵니다.",
+    "Blueprint 에디터를 열고 상단 툴바의 Compile 버튼을 클릭합니다.",
     "Compile 오류가 지속되면 문제가 되는 변수를 삭제하고 올바른 타입으로 다시 생성합니다.",
-    "C++ 기반 프로젝트인 경우 Visual Studio에서 솔루션을 다시 빌드(Rebuild)한 후 에디터를 재시작합니다."
+    "C++ 기반 프로젝트라면 Visual Studio를 열고 Build → Rebuild Solution을 실행한 뒤 에디터를 재시작합니다."
   ],
   "check": [
-    "Blueprint 에디터 Compile 버튼을 눌렀을 때 더 이상 에러 로그가 출력되지 않고 Compile이 성공합니다.",
-    "Output Log에서 해당 에셋과 관련된 Serialized property mismatch 경고나 에러가 사라졌는지 확인합니다."
+    "Blueprint 에디터 상단의 Compile 버튼을 눌렀을 때 Compile이 정상적으로 완료되고 체크 마크가 표시됩니다.",
+    "Output Log 패널에서 Serialized property mismatch 관련 에러 로그가 더 이상 출력되지 않습니다."
   ],
   "prevent": [
     "공유 구조체나 C++ 변수 타입을 변경한 후에는 연관된 Blueprint를 모두 열어 컴파일하고 저장합니다.",
-    "버전 제어 시스템(Git, Perforce 등)을 사용할 때 에셋 파일(.uasset)과 소스 코드(.cpp/.h)의 동기화를 유지합니다."
+    "버전 제어 시스템을 사용할 때 .uasset 파일과 소스 코드 파일을 함께 커밋하여 동기화를 유지합니다."
   ],
   "keywords": [
     "Serialized property mismatch",
@@ -46,5 +47,21 @@
       "author": "LucydDev"
     }
   ],
-  "visuals_at": "2026-12-09T00:47:03+00:00"
+  "visuals_at": "2026-12-09T00:47:03+00:00",
+  "improved_at": "2026-12-20T10:17:22+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Blueprint Compile 시 부모 클래스 누락 오류 — 부모 C++ 클래스 이름이 변경되었는지 확인하고 재부모화(Reparent)를 진행합니다.",
+    "가장 최근 빌드와 에셋 버전 불일치 — 중간 빌드 파일을 삭제한 후 프로젝트를 다시 빌드합니다."
+  ],
+  "faq": [
+    {
+      "q": "Blueprint를 열 수조차 없을 때는 어떻게 하나요?",
+      "a": "부모 C++ 클래스에 문제가 있거나 바이너리 데이터가 완전히 손상된 경우입니다. 소스 코드에서 해당 변수 선언을 복구하거나 백업 파일(.uasset)을 복원해야 합니다."
+    },
+    {
+      "q": "변수를 지우고 다시 만들었는데도 계속 에러가 납니다.",
+      "a": "참조하는 다른 노드가 남아 있을 수 있습니다. Find Results 패널(Ctrl+F)에서 해당 변수 이름을 검색해 남아 있는 노드를 모두 정리한 뒤 컴파일합니다."
+    }
+  ]
 }
