@@ -88,7 +88,7 @@ def top_queries(n: int = 15) -> list[str]:
 def opportunities(n: int = 10) -> list[dict]:
     """노출은 많은데 클릭률이 낮은 검색어 (순위 8~20위) — 이 주제로 더 좋은 글을 쓰면 유입이 늘 여지가 큼."""
     rows = core._load_json(GSC_PATH, {}).get("queries", [])
-    cands = [r for r in rows if r["impressions"] >= 10 and 8 <= r["position"] <= 20]
+    cands = [r for r in rows if r["impressions"] >= 3 and 8 <= r["position"] <= 20]  # 12/20: 10회 기준은 최다 8회인 지금 규모에선 늘 0개 → 3회
     return sorted(cands, key=lambda r: -r["impressions"])[:n]
 
 
