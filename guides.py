@@ -616,7 +616,9 @@ def improve(max_n: int = 4) -> list[str]:
               + (f' People reach this page by searching {near} but it ranks on page 2: make "when", "examples" and "mistakes" '
                  'directly answer what those searchers want (only facts you are sure of; never stuff keywords),\n' if near else "")
               + (f' "title": Korean page title, max 40 chars, that naturally uses the words people actually searched to find this page: {qs} '
-                 '(keep the tool and feature name; no clickbait),\n' if qs else "")
+                 '(keep the tool and feature name; no clickbait). Write official names with official capitalization '
+                 '(Blender, Weighted Normal, FBX — never lowercase search-style like "blender poke face"), keep shortcuts as written '
+                 '(Separate (P)), never repeat a word, and never rename the feature into a different one,\n' if qs else "")
             + ' "summary": 90-150 Korean chars for search results — what it does + when to use it, tool and feature names included,\n'
               ' "checked": short Korean note of what you corrected (or "확인함 — 수정 없음"),\n'
               ' "verdict": "ok" ONLY if the documentation text above itself names this feature and its menu/command names, and every step (after your fixes) agrees with it — general knowledge does not count, '
