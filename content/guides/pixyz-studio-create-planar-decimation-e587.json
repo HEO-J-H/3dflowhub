@@ -5,18 +5,18 @@
   "group": "메시 최적화",
   "name": "Create Planar Decimation",
   "title": "Create Planar Decimation — 평면 영역의 폴리곤을 효율적으로 단순화하여 시각적 품질을 유",
-  "summary": "Pixyz Studio의 Create Planar Decimation 기능은 복잡한 CAD 모델의 평면 영역을 단순한 2D 폴리곤 평면으로 대체하여 시각적 품질을 유지하면서 폴리곤 수를 극적으로 줄여줍니다.",
+  "summary": "Pixyz Studio의 Create Planar Decimation 기능은 복잡한 CAD 모델의 평면 영역을 단순한 폴리곤 평면으로 대체하여 시각적 품질을 유지하며 폴리곤 수를 줄일 때 쓴다.",
   "when": [
-    "건축 시각화나 제품 디자인에서 얇은 평판 구조물의 폴리곤을 대폭 줄여야 할 때",
-    "대규모 어셈블리 데이터에서 디테일이 적은 판금이나 패널류를 최적화할 때",
-    "실시간 렌더링 엔진이나 웹 뷰어용으로 가벼운 모델을 내보내야 할 때"
+    "건축 시각화에서 얇은 평판 구조물의 폴리곤을 줄여야 할 때",
+    "대규모 어셈블리 데이터에서 디테일이 적은 판금이나 패널을 최적화할 때",
+    "실시간 렌더링 엔진용으로 가벼운 모델을 내보내야 할 때"
   ],
   "steps": [
     "Pixyz Studio를 실행하고 최적화할 3D CAD 모델이 포함된 씬을 엽니다.",
-    "왼쪽 Product Structure(트리) 패널에서 평면화할 부품이나 메시를 선택합니다.",
-    "메뉴 바에서 Mesh를 클릭하고 Create Planar Decimation을 선택합니다.",
-    "나오는 대화 상자에서 옵션을 설정한 뒤 Execute 버튼을 누릅니다.",
-    "오른쪽 Inspector 패널에서 결과 메시의 폴리곤 감소 상태를 확인합니다."
+    "Product Structure 패널에서 평면화할 부품이나 메시를 선택합니다.",
+    "Mesh 메뉴에서 Create Planar Decimation을 선택합니다.",
+    "나오는 대화 상자에서 옵션을 설정한 뒤 Execute를 누릅니다.",
+    "Inspector 패널에서 결과 메시의 폴리곤 감소 상태를 확인합니다."
   ],
   "params": [
     {
@@ -45,14 +45,23 @@
       "title": "기계 장비의 커버 부품 단순화",
       "steps": [
         "평평한 면이 많은 외장 커버 메시를 선택합니다.",
-        "Create Planar Decimation 옵션 창에서 Max Angle을 높여 인접한 평면을 하나로 병합합니다.",
+        "Create Planar Decimation 옵션 창에서 Max Angle을 높여 인접한 평면을 병합합니다.",
         "Execute를 눌러 폴리곤 구조가 단순화된 것을 Viewport에서 확인합니다."
+      ]
+    },
+    {
+      "title": "건축물 외관 패널 경량화",
+      "steps": [
+        "건축 시각화 데이터에서 반복되는 평면 패널 메시를 고릅니다.",
+        "Create Planar Decimation 창을 띄우고 기본 설정으로 실행합니다.",
+        "Inspector 패널에서 폴리곤 수가 줄어든 것을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "곡면이 많은 부품에 과도하게 적용하여 형태가 찌그러짐 → Tolerance 값을 낮추거나 해당 부품은 Decimate To Target 등 다른 최적화 도구를 사용합니다.",
-    "CAD 데이터의 미세한 틈새나 오류로 인해 평면 인식이 실패함 → 실행 전 Mesh 메뉴의 Repair Mesh를 먼저 수행합니다."
+    "곡면이 많은 부품에 적용해 형태가 찌그러짐 → Tolerance 값을 낮추거나 Decimate 등 다른 최적화 도구를 쓴다.",
+    "CAD 데이터의 미세한 오류로 평면 인식이 실패함 → 실행 전 Mesh 메뉴의 Repair Mesh를 먼저 실행한다.",
+    "텍스처가 깨짐 → Keep UVs 옵션을 켠 상태로 다시 실행한다."
   ],
   "related": [
     "Decimate To Target",
@@ -84,5 +93,8 @@
   ],
   "at": "2026-12-02T00:03:51.248046+00:00",
   "menu_unverified": true,
-  "vid_ok": "2026-12-21T16:03:16+00:00"
+  "vid_ok": "2026-12-21T16:03:16+00:00",
+  "improved_at": "2026-12-21T18:55:46.470525+00:00",
+  "improve_note": "summary 글자 수를 90~150자 사이로 맞추고, 불필요한 수식어를 정리하여 검색 최적화 요건을 충족함.",
+  "doc_verdict": "no_doc"
 }

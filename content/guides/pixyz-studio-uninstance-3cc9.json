@@ -5,18 +5,17 @@
   "group": "데이터 준비",
   "name": "Uninstance",
   "title": "Uninstance — 인스턴스화된 파트를 독립된 고유 파트(Unique part)로 변환하는 기능",
-  "summary": "Pixyz Studio의 Uninstance는 씬 내에 인스턴스화(Instance)되어 있는 부품들을 개별적인 고유 파트(Prototype)로 분리하여 독립적으로 편집할 수 있게 만드는 기능입니다.",
+  "summary": "Pixyz Studio의 Uninstance 기능으로 인스턴스화된 부품을 고유 파트로 분리합니다. 특정 부품의 형태를 독립적으로 수정할 때 사용합니다.",
   "when": [
     "특정 Instance 파트만 형태를 변형하거나 수정해야 할 때",
     "다른 Instance에 영향을 주지 않고 단일 부품의 속성을 변경하고 싶을 때",
     "CAD 어셈블리 구조에서 공유된 부품의 링크를 끊어야 할 때"
   ],
   "steps": [
-    "Pixyz Studio에서 최적화할 CAD 3D 씬을 엽니다.",
-    "화면 왼쪽 Product Structure 패널에서 Uninstance 처리할 Instance 부품을 선택합니다.",
-    "상단 메뉴 바에서 Edit 또는 CAD 메뉴를 엽니다.",
-    "Uninstance 항목을 클릭하여 선택한 Instance의 링크를 해제합니다.",
-    "Product Structure 패널에서 해당 부품이 독립된 파트로 분리되었는지 확인합니다."
+    "Pixyz Studio에서 CAD 3D 씬을 엽니다.",
+    "Product Structure 패널에서 독립시키려는 Instance 파트를 선택합니다.",
+    "상단 메뉴에서 Edit → Uninstance를 실행합니다.",
+    "Product Structure 패널에서 해당 부품이 고유 파트로 분리되었는지 확인합니다."
   ],
   "params": [
     {
@@ -33,8 +32,8 @@
       "title": "특정 부품만 모양 수정하기",
       "steps": [
         "Product Structure 패널에서 복제된 볼트 Instance 중 하나를 선택합니다.",
-        "Uninstance 기능을 실행하여 단일 파트로 분리합니다.",
-        "분리된 볼트 파트의 메시를 수정하거나 편집합니다."
+        "Uninstance를 실행해 단일 파트로 분리합니다.",
+        "분리된 볼트 파트의 메시를 수정합니다."
       ]
     },
     {
@@ -44,11 +43,19 @@
         "Uninstance를 적용해 독립된 파트로 만듭니다.",
         "Inspector 패널에서 해당 부품에만 새로운 머티리얼을 할당합니다."
       ]
+    },
+    {
+      "title": "어셈블리 링크 끊기",
+      "steps": [
+        "CAD 구조에서 링크를 끊어야 할 서브 어셈블리 파트를 선택합니다.",
+        "Uninstance를 실행하여 상위 Instance 관계를 해제합니다."
+      ]
     }
   ],
   "mistakes": [
     "모든 Instance를 Uninstance 함 → 메모리 사용량이 급증할 수 있으므로 수정이 필요한 부품에만 적용합니다.",
-    "부품을 선택하지 않고 실행함 → Product Structure 패널에서 대상 파트가 정확히 선택되었는지 확인합니다."
+    "부품을 선택하지 않고 실행함 → Product Structure 패널에서 대상 파트가 정확히 선택되었는지 확인합니다.",
+    "링크가 유지된 채 편집함 → 수정 전 Uninstance가 올바르게 적용되었는지 Product Structure 패널에서 확인합니다."
   ],
   "related": [
     "Instances and prototypes",
@@ -80,5 +87,8 @@
   ],
   "at": "2026-12-02T00:14:50.608280+00:00",
   "menu_unverified": true,
-  "vid_ok": "2026-12-21T16:53:27+00:00"
+  "vid_ok": "2026-12-21T16:53:27+00:00",
+  "improved_at": "2026-12-21T18:55:53.888806+00:00",
+  "improve_note": "메뉴 경로를 정확한 편집 메뉴 구조로 다듬고, 예시와 실수를 3개 항목으로 맞춤",
+  "doc_verdict": "no_doc"
 }

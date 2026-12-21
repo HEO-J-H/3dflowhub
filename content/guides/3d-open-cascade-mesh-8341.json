@@ -12,11 +12,11 @@
     "C++ 코드 및 자동화 Pipeline 프로그래머틱하게 메시 생성 공정을 구축할 때"
   ],
   "steps": [
-    "C++ 개발 환경에서 Open CASCADE 헤더 파일(#include <BRepMesh_IncrementalMesh.hxx> 등)을 포함합니다.",
-    "BRepPrimAPI_MakeCylinder 등을 이용해 변환할 원본 BRep 형태의 TopoDS_Shape 객체를 정의합니다.",
-    "IMeshTools_Parameters 구조체를 생성하여 Deflection(선형 편차)과 Angle(각도 편차) 값을 설정합니다.",
-    "BRepMesh_IncrementalMesh 클래스 생성자에 형상 객체와 파라미터를 전달하여 메시 생성 객체를 초기화합니다.",
-    "GetStatusFlags() 메서드를 호출하여 메시 생성 상태 플래그를 확인하고 변환 성공 여부를 검증합니다."
+    "C++ 개발 환경에서 Open CASCADE 헤더 파일(#include <BRepMesh_IncrementalMesh.hxx> 등)을 포함한다.",
+    "BRepPrimAPI_MakeCylinder 등을 이용해 변환할 원본 BRep 형태의 TopoDS_Shape 객체를 정의한다.",
+    "IMeshTools_Parameters 구조체를 생성하여 Deflection과 Angle 값을 설정한다.",
+    "BRepMesh_IncrementalMesh 클래스 생성자에 형상 객체와 파라미터를 전달하여 메시 생성 객체를 초기화한다.",
+    "GetStatusFlags 메서드를 호출하여 메시 생성 상태 플래그를 확인하고 변환 성공 여부를 검증한다."
   ],
   "params": [
     {
@@ -48,23 +48,30 @@
     {
       "title": "실린더 CAD 형상의 Programming 방식 메시 변환",
       "steps": [
-        "반경과 높이 값을 지정해 BRepPrimAPI_MakeCylinder로 원기둥 모델을 만듭니다.",
-        "Topods_Shape로 변환한 뒤 aMeshParams 구조체에 Deflection과 Angle 값을 입력합니다.",
-        "BRepMesh_IncrementalMesh Instance를 실행해 실린더 표면을 삼각형 메시로 분할합니다."
+        "반경과 높이 값을 지정해 BRepPrimAPI_MakeCylinder로 원기둥 모델을 만든다.",
+        "TopoDS_Shape로 변환한 뒤 aMeshParams 구조체에 Deflection과 Angle 값을 입력한다.",
+        "BRepMesh_IncrementalMesh Instance를 실행해 실린더 표면을 삼각형 메시로 분할한다."
       ]
     },
     {
       "title": "병렬 처리를 이용한 대규모 조립품 메시 고속 생성",
       "steps": [
-        "IMeshTools_Parameters의 InParallel 옵션을 true로 설정합니다.",
-        "대형 CAD 어셈블리 형상 객체를 대상 메셔에 전달합니다.",
-        "멀티스레드 연산으로 모든 부품의 메시 생성 상태를 일괄 검증합니다."
+        "IMeshTools_Parameters의 InParallel 옵션을 true로 설정한다.",
+        "대형 CAD 어셈블리 형상 객체를 대상 메셔에 전달한다.",
+        "멀티스레드 연산으로 모든 부품의 메시 생성 상태를 일괄 검증한다."
+      ]
+    },
+    {
+      "title": "VRML 및 STL 변환기 연동",
+      "steps": [
+        "메시 처리된 BRep 형상을 VRML 혹은 STL 컨버터로 전달한다.",
+        "쉐이딩 또는 와이어프레임 표현 방식을 선택해 출력 파일을 생성한다."
       ]
     }
   ],
   "mistakes": [
-    "Deflection 값을 지나치게 작게 설정함 → 삼각형 개수가 과도하게 늘어나 Viewport가 느려집니다. 용도에 맞는 적절한 편차 값을 지정하세요.",
-    "상태 플래그 검증 생략 → GetStatusFlags() 결과 에러를 확인하지 않으면 깨진 메시가 파이프라인 다음 단계로 넘어갑니다."
+    "Deflection 값을 지나치게 작게 설정함 → 삼각형 개수가 과도하게 늘어나 Viewport가 느려진다. 용도에 맞는 적절한 편차 값을 지정한다.",
+    "상태 플래그 검증 생략 → GetStatusFlags 결과 에러를 확인하지 않으면 깨진 메시가 파이프라인 다음 단계로 넘어간다."
   ],
   "related": [
     "BRepMesh_IncrementalMesh",
@@ -99,5 +106,10 @@
     "defects": [],
     "fix_hint": "공식 문서의 C++ 클래스와 파라미터 이름을 정확히 반영하고 실무적인 테셀레이션 제어 기준을 유지합니다."
   },
-  "vid_ok": "2026-12-21T18:13:49+00:00"
+  "vid_ok": "2026-12-21T18:13:49+00:00",
+  "improved_at": "2026-12-21T18:56:03.568820+00:00",
+  "improve_note": "문서에 기반하여 단락 문체를 명사형 종결에서 서술형으로 다듬고 실습 예시 3개를 구성함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T18:56:03.568820+00:00",
+  "checked_by": "ai-doc"
 }

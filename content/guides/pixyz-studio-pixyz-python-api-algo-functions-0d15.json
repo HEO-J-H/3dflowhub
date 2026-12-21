@@ -5,18 +5,17 @@
   "group": "Python 자동화",
   "name": "Pixyz Python API algo functions",
   "title": "Pixyz Python API로 테셀레이션·최적화 자동화하기",
-  "summary": "Asset Transformer Studio(구 Pixyz Studio)의 algo Python API 함수들을 활용하여 복잡한 CAD 어셈블리를 Programming 방식으로 조립하고 최적화합니다. 반복적인 데이터 정제 작업을 자동화할 때 사용합니다.",
+  "summary": "Asset Transformer Studio의 algo Python API 함수로 CAD 어셈블리를 조립하고 정제하는 법을 다룹니다. 반복적인 3D 데이터 최적화 작업을 자동화할 때 씁니다.",
   "when": [
     "수백 개의 CAD 파츠를 일괄적으로 조립하거나 정제할 때",
     "Python Script를 통해 반복적인 데이터 최적화 워크플로를 구축할 때",
     "UI 수동 조작 없이 대규모 어셈블리의 면 결합 및 속성 제어가 필요할 때"
   ],
   "steps": [
-    "Asset Transformer Studio를 실행하고 메뉴 바의 Windows 메뉴에서 Script 패널을 엽니다.",
-    "Script 패널의 Python 편집 환경에서 algo 모듈을 임포트합니다 (import pxz).",
-    "대상 오커런스(Occurrences)를 지정하고 원하는 algo 함수(예: algo.assembleCAD)를 작성합니다.",
-    "파라미터 값(예: tolerance, removeDuplicatedFaces)을 설정합니다.",
-    "Script를 실행하여 Viewport에서 결과가 적용되는지 확인합니다."
+    "Asset Transformer Studio를 실행하고 메뉴 바의 Windows 메뉴에서 Script 패널을 연다.",
+    "Python 편집 환경에서 pxz 모듈을 임포트하고 algo 함수를 호출한다.",
+    "처리할 오커런스(Occurrences)와 tolerance, removeDuplicatedFaces 같은 파라미터 값을 지정한다.",
+    "Script를 실행하여 3D Viewport에서 결과가 적용되는지 확인한다."
   ],
   "params": [
     {
@@ -44,24 +43,33 @@
     {
       "title": "CAD 파츠 어셈블리 자동 조립",
       "steps": [
-        "Script 패널에서 algo.assembleCAD 함수를 호출합니다.",
-        "처리할 컴포넌트 오커런스 변수를 입력합니다.",
-        "tolerance를 0.1로 설정하고 removeDuplicatedFaces를 True로 지정합니다.",
-        "Script를 실행해 분산된 CAD 면들을 하나로 조립합니다."
+        "Script 패널에서 algo.assembleCAD 함수를 호출한다.",
+        "처리할 컴포넌트 오커런스 변수를 입력한다.",
+        "tolerance를 0.1로 설정하고 removeDuplicatedFaces를 True로 지정한다.",
+        "Script를 실행해 분산된 CAD 면들을 하나로 조립한다."
       ]
     },
     {
       "title": "테셀레이션 모델을 초기 BRep로 복원",
       "steps": [
-        "테셀레이션된 메시 오커런스를 준비합니다.",
-        "algo.backToInitialBRep 함수에 해당 오커런스를 전달합니다.",
-        "함수를 실행하여 수학적 곡면 데이터로 되돌립니다."
+        "테셀레이션된 메시 오커런스를 준비한다.",
+        "algo.backToInitialBRep 함수에 해당 오커런스를 전달한다.",
+        "함수를 실행하여 수학적 곡면 데이터로 되돌린다."
+      ]
+    },
+    {
+      "title": "중복 면 제거를 포함한 형상 정리",
+      "steps": [
+        "정리가 필요한 CAD 어셈블리를 선택한다.",
+        "algo.assembleCAD에서 removeDuplicatedFaces 파라미터를 True로 설정한다.",
+        "함수를 실행해 불필요한 중복 면을 제거한다."
       ]
     }
   ],
   "mistakes": [
     "오커런스 인자가 올바르지 않음 → Product Structure 트리에서 선택된 올바른 오브젝트 경로를 전달한다",
-    "tolerance 값이 너무 큼 → CAD 모델의 정밀도에 맞춰 허용 오차를 작게 조절한다"
+    "tolerance 값이 너무 큼 → CAD 모델의 Precision에 맞춰 허용 오차를 작게 조절한다",
+    "모듈 Import 누락 → Script 상단에 pxz 모듈이 정상적으로 선언되었는지 확인한다"
   ],
   "related": [
     "assembleCAD",
@@ -86,5 +94,10 @@
   "images": [],
   "menu_path": [],
   "at": "2026-12-15T00:13:03.310276+00:00",
-  "vid_ok": "2026-12-21T18:13:55+00:00"
+  "vid_ok": "2026-12-21T18:13:55+00:00",
+  "improved_at": "2026-12-21T18:56:56.866564+00:00",
+  "improve_note": "문서에 등장하는 assembleCAD 및 backToInitialBRep 함수와 파라미터 구조를 반영하여 스텝과 예시를 수정함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T18:56:56.866564+00:00",
+  "checked_by": "ai-doc"
 }

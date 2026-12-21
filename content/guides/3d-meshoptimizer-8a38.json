@@ -5,19 +5,19 @@
   "group": "최적화",
   "name": "meshoptimizer",
   "title": "meshoptimizer로 메시 단순화·LOD 자동 만들기",
-  "summary": "meshoptimizer는 GPU 렌더링 효율을 높이고 파일 크기를 줄이기 위해 3D 삼각형 메시 데이터와 Vertex 버퍼를 최적화하는 C/C++ 오픈소스 라이브러리입니다.",
+  "summary": "meshoptimizer는 3D 삼각형 메시 데이터와 인덱스 버퍼를 최적화해 GPU 렌더링 효율을 높이고 파일 크기를 줄여주는 C/C++ 오픈소스 라이브러리입니다. 대용량 3D 모델을 게임 엔진에 올리기 전 버퍼를 정리할 때 씁니다.",
   "when": [
     "게임 엔진이나 3D 뷰어에 올리기 전 대용량 3D 모델의 폴리곤 데이터와 인덱스 버퍼를 최적화할 때",
-    "glTF 파일의 용량을 줄이고 로딩 속도를 빠르게 개선할 때",
-    "C/C++ 파이프라인이나 빌드 시스템에 메시 최적화 알고리즘을 직접 연동할 때"
+    "glTF 파일의 용량을 줄이고 로딩 속도를 개선할 때",
+    "C/C++ 파이프라인이나 빌드 시스템에 메시 최적화 알고리즘을 연동할 때"
   ],
   "steps": [
-    "저장소 복제 또는 다운로드: git clone -b v1.3 https://github.com/zeux/meshoptimizer.git 명령어로 Source Code를 가져옵니다.",
-    "CMake 또는 빌드 시스템 추가: 프로젝트에 CMakeLists.txt를 설정하거나 필요한 src/*.cpp 소스 파일을 빌드 시스템에 추가합니다.",
-    "헤더 포함: C++ 또는 C 프로젝트에서 #include \"meshoptimizer.h\" 헤더 파일을 소스 코드 상단에 추가합니다.",
-    "Vertex 리맵 테이블 생성: meshopt_generateVertexRemap 함수를 호출해 중복 Vertex를 제거하고 인덱스 버퍼를 재정의합니다.",
-    "버퍼 리맵 실행: meshopt_remapIndexBuffer와 meshopt_remapVertexBuffer 함수로 최적화된 Vertex 및 인덱스 버퍼를 생성합니다.",
-    "파이프라인 최적화 적용: Vertex cache, Overdraw, Vertex fetch 순서대로 최적화 함수를 호출해 렌더링 성능을 극대화합니다."
+    "저장소 복제: git clone -b v1.3 https://github.com/zeux/meshoptimizer.git Command로 소스 코드를 가져옵니다.",
+    "빌드 시스템 추가: 프로젝트에 CMake를 쓰거나 src/*.cpp 소스 파일을 빌드 시스템에 직접 추가합니다.",
+    "헤더 포함: C++ 또는 C 프로젝트 소스 코드 상단에 #include \"meshoptimizer.h\"를 작성합니다.",
+    "리맵 테이블 생성: meshopt_generateVertexRemap 함수를 호출해 중복 정점을 제거하고 인덱스 버퍼를 재정의합니다.",
+    "버퍼 리맵 실행: meshopt_remapIndexBuffer와 meshopt_remapVertexBuffer 함수로 최적화된 정점 및 인덱스 버퍼를 생성합니다.",
+    "파이프라인 최적화: Indexing 이후 Vertex cache, Overdraw, Vertex fetch 순서로 최적화 함수를 호출합니다."
   ],
   "params": [
     {
@@ -47,27 +47,35 @@
   ],
   "examples": [
     {
-      "title": "C++ 프로젝트에서 중복 Vertex 제거하기",
+      "title": "C++ 프로젝트에서 중복 정점 제거하기",
       "steps": [
         "std::vector<unsigned int> remap(unindexed_vertex_count)로 임시 리맵 벡터를 할당합니다.",
-        "meshopt_generateVertexRemap 함수에 Vertex 배열과 크기를 전달해 리맵 테이블을 채웁니다.",
-        "새로운 Vertex와 인덱스 버퍼 메모리를 할당합니다.",
+        "meshopt_generateVertexRemap 함수에 정점 배열과 크기를 전달해 리맵 테이블을 채웁니다.",
+        "새로운 정점과 인덱스 버퍼 메모리를 할당합니다.",
         "meshopt_remapIndexBuffer와 meshopt_remapVertexBuffer를 호출해 최적화된 버퍼를 완성합니다."
       ]
     },
     {
       "title": "glTF 파일 용량 자동 최적화하기",
       "steps": [
-        "npm 패키지나 Pre-built 바이너리 형태로 gltfpack 도구를 다운로드합니다.",
-        "Terminal에서 gltfpack -i input.gltf -o output.gltf 명령어를 입력합니다.",
-        "압축과 Vertex 캐시 최적화가 완료된 결과물 glTF 파일을 확인합니다."
+        "npm 패키지나 Release 페이지의 pre-built 바이너리 형태로 gltfpack 도구를 다운로드합니다.",
+        "Terminal에서 gltfpack -i input.gltf -o output.gltf Command를 입력합니다.",
+        "압축과 정점 캐시 최적화가 완료된 결과물 glTF 파일을 확인합니다."
+      ]
+    },
+    {
+      "title": "CMake를 활용한 라이브러리 연동하기",
+      "steps": [
+        "프로젝트 루트에 meshoptimizer 저장소를 서브모듈이나 소스로 배치합니다.",
+        "CMakeLists.txt에 라이브러리 빌드 경로를 추가합니다.",
+        "타겟 링크 단계에서 meshoptimizer를 연결합니다."
       ]
     }
   ],
   "mistakes": [
-    "32비트 unsigned int 대신 다른 크기의 인덱스 타입을 무리하게 사용함 → C++ API 사용 시 Template 오버로드를 확인하고 일치하는 인덱스 타입을 사용한다.",
-    "Vertex 구조체에 정렬 패딩(padding) 바이트가 0으로 초기화되지 않음 → 바이너리 동등성 비교 시 패딩 영역을 제로 초기화하여 예기치 않은 중복 판정을 방지한다.",
-    "최적화 파이프라인 순서가 잘못됨 → Indexing 이후 Vertex cache, Overdraw, Vertex fetch 순서대로 올바르게 호출한다."
+    "인덱스 타입 불일치 → meshoptimizer는 기본적으로 32비트 unsigned int를 쓰므로 C++ Template 오버로드를 확인해 알맞은 타입을 사용한다.",
+    "패딩 바이트 미초기화 → 정점 구조체 바이트 비교 시 패딩 영역을 제로 초기화하여 예기치 않은 중복 판정을 방지한다.",
+    "최적화 파이프라인 순서 오류 → 문서에 명시된 대로 Indexing 이후 Vertex cache, Overdraw, Vertex fetch 순서대로 올바르게 호출한다."
   ],
   "related": [
     "Generate LOD Chain",
@@ -92,5 +100,10 @@
   "images": [],
   "menu_path": [],
   "at": "2026-12-15T00:03:41.578007+00:00",
-  "vid_ok": "2026-12-21T17:12:14+00:00"
+  "vid_ok": "2026-12-21T17:12:14+00:00",
+  "improved_at": "2026-12-21T18:56:20.494295+00:00",
+  "improve_note": "문서 내용을 바탕으로 불필요한 외래어 표기를 정돈하고, 파이프라인 최적화 단계와 명령어 사용법을 문스펙에 맞게 다듬었습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T18:56:20.494295+00:00",
+  "checked_by": "ai-doc"
 }
