@@ -1,5 +1,5 @@
 {
-  "title_ko": "VanishGS: 3D Gaussian Splatting 가지치기 Framework",
+  "title_ko": "VanishGS — 소멸 유도 왜곡 측정을 통한 3D Gaussian Splatting 프라루닝",
   "title": "VanishGS: Dual-Path Modeling of Primitive Disappearance for Pruning 3D Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.30187v1",
   "domain": "AI 3D",
@@ -7,43 +7,48 @@
   "topic": "연구·논문",
   "tags": [
     "3D Gaussian Splatting",
+    "Pruning",
+    "Model Compression",
     "VanishGS",
-    "ICLR 2027",
-    "가지치기",
-    "렌더링 최적화"
+    "Gauss-Newton Matrix"
   ],
-  "summary": "VanishGS는 Gaussian 소멸에 따른 렌더링 왜곡을 두 가지 경로로 모델링하여 3D Gaussian Splatting의 저장 공간과 연산 부하를 효율적으로 줄여주는 프레임워크입니다.",
-  "insight": "ICLR 2027에 채택된 VanishGS는 기존의 휴리스틱 방식 대신 Gauss-Newton 행렬과 무작위 투영을 활용해 각 Primitive 제거 비용을 정밀하게 측정합니다. 방대한 Gaussian 개수가 요구되는 실시간 뷰 합성 모델의 압축 품질을 크게 높일 수 있습니다. 기존 사후 가지치기 기법들이 렌더링 기여도나 단순 휴리스틱 속성에 의존해 정확도가 떨어졌던 문제를 구조적으로 개선합니다.",
-  "try_it": [
-    "기존 3D Gaussian Splatting 사후 압축 파이프라인에 VanishGS 플러그인 구조를 적용해 압축률과 렌더링 품질을 비교해 보세요.",
-    "불투명도 용해와 기하학적 붕괴가 반영된 이중 경로 모델링 설정을 통해 대규모 Gaussian 모델의 저장 공간을 최적화해 보세요."
-  ],
+  "summary": "VanishGS는 Gaussian 소멸로 인한 렌더링 왜곡을 두 가지 경로(불투명도 해소와 기하학적 붕괴)로 모델링하여, 렌더링 품질을 유지하면서 3D Gaussian Splatting(3DGS)의 불필요한 프라이머티브를 효과적으로 제거하는 프레임워크입니다.",
+  "insight": "이 연구의 방식이 실무에 널리 도입된다면, 모바일 기기나 웹과 같은 리소스 제약 환경에서 3DGS 모델의 용량을 줄일 때 시각적 품질 손실을 최소화할 수 있는 강력한 대안이 될 수 있습니다. (가능성) 특히 프라루닝 비율을 높여야 하는 게임 최적화 및 AR/VR 에셋 제작 Pipeline 불필요한 프라이머티브를 자동으로 선별하는 데 활용될 수 있습니다. (가능성) 향후 다양한 압축 알고리즘과 결합하여 에셋 전송 및 로딩 속도를 개선하는 데 기여할 것으로 기대됩니다. (가능성)",
+  "try_it": [],
   "sections": [
     {
-      "heading": "3D Gaussian Splatting 가지치기의 한계",
-      "body": "기존의 사후 가지치기 방식들은 렌더링 기여도나 휴리스틱 속성을 통해 중요도를 추정해왔습니다. 이러한 방식은 Gaussian을 제거했을 때 발생하는 실제 렌더링 왜곡을 직접 측정하지 못해 정확도가 떨어지는 문제가 있었습니다. 수백만 개에 달하는 Gaussian Primitive를 다루는 3D Gaussian Splatting 구조에서는 이로 인해 불필요한 품질 저하가 발생합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "3D Gaussian Splatting(3DGS)은 실시간 고화질 뷰 합성(NVS)을 구현하지만 수백만 개의 Gaussian 프라이머티브로 인해 엄청난 저장 공간과 연산 부담이 발생합니다. 기존의 프라루닝(pruning) 방법들은 렌더링 기여도, 휴리스틱 속성, 또는 일반적인 파라미터 민감도에 의존하여 중요도를 추정했으나, Gaussian이 제거될 때 발생하는 실제 렌더링 왜곡을 직접 측정하지 못해 정확도가 떨어지는 한계가 있었습니다."
     },
     {
-      "heading": "VanishGS의 이중 경로 모델링",
-      "body": "VanishGS는 Gaussian 소멸에 따른 영향을 외형적 관점과 기하학적 관점의 두 가지 경로로 모델링합니다. 불투명도 용해와 기하학적 붕괴를 통해 Gaussian 제거가 렌더링에 미치는 영향을 다각도로 파악합니다. 이를 통해 단순히 화면에 미치는 영향뿐만 아니라 공간 구조상의 변화까지 함께 고려합니다."
+      "heading": "핵심 아이디어",
+      "body": "VanishGS는 'Gaussian이 완전히 사라질 때 얼마나 큰 렌더링 손실을 유발하는가'를 기준으로 중요도를 측정합니다. 이를 위해 Gaussian 소멸 과정을 두 가지 물리적 경로인 불투명도 해소(opacity dissolution)와 기하학적 붕괴(geometric collapse)로 모델링하여 외형과 기하학적 관점에서 렌더링 영향을 평가합니다."
     },
     {
-      "heading": "Gauss-Newton 행렬 기반 방향성 왜곡 추정",
-      "body": "가지치기 perturbation에 따른 방향성 왜곡을 Gauss-Newton 행렬을 활용해 추정합니다. 필요한 대각선 엔트리는 무작위 투영을 거쳐 근사화됩니다. 복잡한 연산 과정을 거치면서도 제거 비용을 정확하게 산출할 수 있는 기반이 됩니다."
+      "heading": "방법 (단계)",
+      "body": "렌더링 함수를 국소적으로 선형화하여 Gaussian 프라루닝으로 인한 렌더링 왜곡을 Gauss-뉴턴 매트릭스(Gauss-Newton matrix)로 공식화합니다. 대규모 모델에서 매트릭스 전체를 직접 계산하기 어려운 문제를 해결하기 위해, 무작위 라데마허 투영(randomized Rademacher projections)과 허치슨 신원(Hutchinson identity)을 활용하여 대각선 요소를 효율적으로 근사합니다."
     },
     {
-      "heading": "기존 압축 파이프라인과의 통합",
-      "body": "VanishGS는 각 Gaussian을 제거하는 비용을 측정하여 최적화 목표에 부합하는 중요도 기준을 제시합니다. 또한 기존의 사후 압축 파이프라인에 플러그인 형태로 손쉽게 통합할 수 있습니다. 다양한 벤치마크와 가지치기 비율 환경에서 일관되게 높은 렌더링 품질을 유지합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "논문에 따르면, VanishGS는 Mip-NeRF 360을 비롯한 여러 벤치마크와 다양한 프라루닝 비율(pruning ratios) 전반에 걸쳐 일관되게 더 높은 PSNR(렌더링 품질)을 유지함을 입증했습니다. 특히 프라루닝 비율이 높아질수록 기존 방법 대비 우수성이 더욱 두드러지며, 기존 압축 파이프라인에 플러그앤플레이(plug-and-play) 방식으로 통합될 수 있음을 보여주었습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "논문에서는 수백만 개의 파라미터를 가진 대규모 3DGS 모델에서 Gauss-뉴턴 매트릭스를 직접 구축하는 연산 부담을 줄이기 위해 무작위 투영을 통한 근사 방식을 사용했으나, 대규모 씬 최적화 및 학습 과정 전반에 걸친 실시간 적용 범위에 대해서는 추가적인 연구가 필요할 수 있습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문에서는 프로젝트 페이지(https://zhangchen2022.github.io/VanishGS/)를 제공하고 있으며, 깃허브 이슈 및 관련 링크를 통해 연구 내용과 구현 관련 정보를 확인할 수 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "VanishGS는 어떤 문제를 해결하기 위한 기술인가요?",
-      "a": "수백만 개의 Gaussian Primitive로 인해 발생하는 3D Gaussian Splatting의 대규모 저장 공간 및 연산 오버헤드를 효율적으로 줄이기 위한 사후 가지치기 프레임워크입니다."
+      "q": "VanishGS는 Gaussian 중요도를 어떻게 정의합니까?",
+      "a": "Gaussian 프라이머티브가 완전히 사라질(소멸할) 때 발생하는 렌더링 왜곡(rendering distortion)의 크기를 기준으로 중요도를 정의합니다."
     },
     {
-      "q": "Gaussian 중요도를 평가하는 기준이 무엇인가요?",
-      "a": "Gaussian이 사라질 때 발생하는 렌더링 왜곡을 불투명도 용해와 기하학적 붕괴라는 두 가지 경로로 모델링하여 측정합니다."
+      "q": "Gaussian 소멸은 어떤 두 가지 경로로 모델링됩니까?",
+      "a": "복사 존재를 억제하는 '불투명도 해소(opacity dissolution)'와 공간적 지지를 제거하는 '기하학적 붕괴(geometric collapse)'의 두 가지 경로로 모델링됩니다."
     }
   ],
   "media": {
@@ -54,5 +59,17 @@
   "notion_id": "",
   "id": "2026-12-21-b50656d2f9d64a78",
   "img_tried": true,
-  "enriched": "2026-12-21"
+  "enriched": "2026-12-21",
+  "img_ok": "2026-12-21T17:22:24+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-21T17:22:52+00:00"
 }
