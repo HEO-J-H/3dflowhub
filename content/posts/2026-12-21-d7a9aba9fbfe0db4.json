@@ -1,46 +1,54 @@
 {
-  "title_ko": "Gaussian Splatting UHR-GS 논문 — 초고해상도 항공 3D 복원",
+  "title_ko": "UHR-GS: 초고해상도 항공 이미지 3D Gaussian Splatting 한계 극복",
   "title": "UHR-GS: Which Gaussians to Add in 3D Gaussian Splatting from Ultra-High Resolution Aerial Images",
   "url": "https://arxiv.org/abs/2612.30578v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
-    "Gaussian Splatting",
-    "3DGS",
-    "항공 이미지",
+    "3D Gaussian Splatting",
     "UHR-GS",
-    "연구논문"
+    "Aerial Images",
+    "Computer Vision",
+    "Mapping"
   ],
-  "summary": "UHR-GS는 300메가픽셀 이상의 초고해상도 항공 이미지에서 3D Gaussian Splatting의 밀집화(densification) 과정을 개선하여 한정된 GPU 메모리 안에서 디테일 손실을 줄이는 새로운 방식을 제안합니다.",
-  "insight": "RTX 3090 단일 GPU 환경에서 BoundedGS 대비 LPIPS 오차를 25%에서 35%까지 낮추어 도로 표면의 얇고 밝은 선형 지형지물의 F1 스코어를 끌어올립니다. 대규모 지형 재구성이나 도시 스케일의 항공 데이터 처리 작업을 수행할 때 후보 위치의 한계로 디테일이 뭉개지는 문제를 겪는 실무자에게 유용합니다.",
+  "summary": "UHR-GS는 초고해상도 항공 이미지의 3D Gaussian Splatting에서 한계로 지적되던 중복 Gaussian 문제를 해결하기 위해 한계 이득(marginal gain) 기반의 후보 선정 방식을 제안합니다.",
+  "insight": "이 연구는 대규모 지형 데이터나 도시 스케일의 3D 맵핑에서 초고해상도 데이터 손실을 줄이는 실마리를 제공합니다. 실무에서 대형 에어리얼 데이터나 드론 캡처 결과를 3DGS 기반으로 재구성할 때 메모리 효율과 디테일 보존을 동시에 잡는 파이프라인 설계에 영감을 줍니다.",
   "try_it": [],
   "sections": [
     {
-      "heading": "초고해상도 항공 이미지 3DGS의 메모리 한계",
-      "body": "기존 3D Gaussian Splatting은 약 1메가픽셀 수준의 이미지에서 주로 학습되지만, 실제 항공 이미지는 수백 배에 달하는 화소를 가집니다. 초고해상도 환경에서는 장면의 세부 디테일 수가 GPU 메모리에 수용할 수 있는 Gaussian 개수를 초과하게 됩니다. 이로 인해 기존 방식은 렌더링을 블록 단위로 쪼개거나 Gaussian 개수를 제한하는 방식으로 메모리를 아껴왔습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "3D Gaussian Splatting(3DGS)은 일반적으로 약 1백만 픽셀의 이미지로 학습되지만, 항공 이미지와 같은 초고해상도 데이터는 수백 배 많은 픽셀을 포함합니다. 메모리 제약으로 인해 3DGS를 초고해상도에 적용하면 GPU 메모리 한계로 인해 디테일이 누락되거나 개별 점수 산정 방식의 한계로 인해 불필요한 위치에 Gaussian이 과도하게 생성되는 문제가 발생합니다."
     },
     {
-      "heading": "개별 점수 산정 방식의 한계와 한계점 극복",
-      "body": "연구진은 밀집화 과정에서 위치별 점수를 독립적으로 산정할 경우, 일부 디테일에만 새로운 Gaussian이 집중되고 다른 디테일은 흐려진 채 남는 현상을 발견했습니다. 이를 해결하기 위해 UHR-GS는 이미 선택된 Gaussian을 고려하여 각 후보가 제공하는 추가 오차 감소량인 한계 이득(marginal gain)을 기준으로 후보를 순위화합니다."
+      "heading": "핵심 아이디어",
+      "body": "기존 방식은 개별 Gaussian의 위치에서 독립적으로 오류를 측정하여 중복된 위치에 Gaussian을 생성하는 경향이 있습니다. UHR-GS는 이미 선택된 Gaussian을 제외하고 각 후보가 추가로 줄일 수 있는 오류인 '한계 이득(marginal gain)'을 기준으로 후보 Gaussian을 순위화하여 선택합니다."
     },
     {
-      "heading": "두 라운드에 걸친 한계 이득 추정 방식",
-      "body": "UHR-GS는 학습 뷰에 대한 단일 패스에서 계산된 평균 잔차(mean residual)를 바탕으로 두 라운드에 걸쳐 한계 이득을 추정합니다. 이 방식을 통해 동일한 Gaussian 개수를 사용할 때 기존에 테스트된 개별 점수 산정 규칙들보다 뛰어난 복원 품질을 보여줍니다."
+      "heading": "방법 (단계)",
+      "body": "UHR-GS는 훈련 뷰에 대한 단일 패치에서 계산된 평균 잔차(mean residual)를 기반으로 두 라운드에 걸쳐 한계 이득을 추정합니다. 이를 통해 모든 후보의 순위를 매기고 GPU 메모리가 허용하는 만큼의 Gaussian을 효율적으로 추가합니다."
     },
     {
-      "heading": "RTX 3090 환경에서의 LPIPS 및 F1 스코어 성능 검증",
-      "body": "61메가픽셀에서 340메가픽셀에 이르는 세 가지 실제 항공 데이터셋 실험 결과, RTX 3090 단일 GPU 환경에서 BoundedGS 대비 평균 LPIPS 오차를 25%에서 35%까지 줄이는 것으로 나타났습니다. 또한 도로 표면의 차선 마킹처럼 가늘고 밝은 지상 특징을 잡아내는 F1 스코어 성능도 향상되었습니다."
+      "heading": "결과 (논문 수치)",
+      "body": "단일 RTX 3090 GPU에서 61M~340M 픽셀의 3개 항공 데이터셋을 대상으로 실험한 결과, UHR-GS는 BoundedGS 대비 평균 LPIPS를 25% ~ 35% 감소시켰습니다. 또한 도로 표지판 등 얇고 밝은 지상 피처의 F1 점수를 향상시켰습니다."
+    },
+    {
+      "heading": "Limitations · 아직 못 하는 것",
+      "body": "초고해상도 이미지 처리 과정에서 여전히 GPU 메모리의 물리적 한계가 존재하며, 대규모 3DGS 모델 학습 및 최적화 과정에서 방대한 연산 자원과 추가적인 데이터 처리 단계가 요구됩니다."
+    },
+    {
+      "heading": "코드 · 데이터 공개 여부",
+      "body": "논문에서는 일부 인하우스 데이터셋(Falcon, Eagle Mark 2)을 공개하지 않으며, GitHub 이슈 리포트 및 관련 오픈 소스 환경(LaTeXML 등)과 연계된 표준 arXiv 논문 형태로 발표되었습니다."
     }
   ],
   "faq": [
     {
-      "q": "UHR-GS는 어떤 문제를 해결하기 위한 연구인가요?",
-      "a": "300메가픽셀이 넘는 초고해상도 항공 이미지 처리 시 GPU 메모리 한계와 독립적인 점수 산정으로 인해 디테일이 뭉개지는 문제를 해결하기 위해 고안되었습니다."
+      "q": "UHR-GS는 어떤 이미지를 대상으로 분석을 수행했나요?",
+      "a": "RCD30(61M 픽셀), Falcon(196M 픽셀), Eagle Mark 2(340M 픽셀) 등 3가지 초고해상도 항공 이미지 데이터셋을 사용했습니다."
     },
     {
-      "q": "기존 방식과 비교해 어떤 성능 개선이 확인되었나요?",
-      "a": "RTX 3090 GPU 환경에서 BoundedGS와 비교해 평균 LPIPS 오차를 25%~35% 줄였으며, 도로 표면의 얇은 지형지물 복원 F1 스코어가 향상되었습니다."
+      "q": "기존 개별 점수 산정 방식과 UHR-GS의 차이는 무엇인가요?",
+      "a": "기존 방식은 각 후보 위치의 오류를 독립적으로 측정하여 중복된 Gaussian을 생성하는 반면, UHR-GS는 이미 선택된 Gaussian 외에 추가로 줄일 수 있는 오류인 한계 이득(marginal gain)을 계산하여 선정합니다."
     }
   ],
   "media": {
@@ -51,5 +59,16 @@
   "notion_id": "",
   "id": "2026-12-21-d7a9aba9fbfe0db4",
   "img_tried": true,
-  "img_ok": "2026-12-21T17:02:36+00:00"
+  "img_ok": "2026-12-21T17:02:36+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-21T18:42:21+00:00"
 }
