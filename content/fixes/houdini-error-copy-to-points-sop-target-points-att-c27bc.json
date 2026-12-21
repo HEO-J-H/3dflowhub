@@ -1,0 +1,36 @@
+{
+  "id": "houdini-error-copy-to-points-sop-target-points-att-c27bc",
+  "kind": "fix",
+  "tool": "Houdini",
+  "error": "Error: Copy to points sop: Target points attribute P is missing",
+  "title": "Error: Copy to points sop: Target points attribute P is missing 해결 방법",
+  "summary": "Houdini의 Copy to Points 노드에서 대상 포인트 지오메트리에 필수 어트리뷰트인 위치(P) 데이터가 없을 때 발생하는 오류입니다.",
+  "causes": [
+    "두 번째 입력(Target points)에 연결된 지오메트리에 점(Point) 데이터나 Position 어트리뷰트(P)가 존재하지 않습니다.",
+    "Scatter 노드나 Import 노드 등에서 데이터 형식이 잘못 변환되어 포인트가 아닌 Primitive 상태로 전달되었습니다.",
+    "Null 노드나 잘못된 오브젝트 노드가 대상 입력에 연결되었습니다."
+  ],
+  "steps": [
+    "네트워크 뷰에서 Copy to Points 노드의 두 번째 입력단(Target points)에 연결된 노드를 확인합니다.",
+    "대상 노드 하단에 Add SOP 또는 Point Wrangle 노드를 추가하여 위치 어트리뷰트가 누락되었는지 확인합니다.",
+    "포인트가 없는 경우 Scatter SOP나 Add SOP를 사용해 대상 지오메트리 위에 포인트를 명시적으로 생성합니다.",
+    "지오메트리 스프레드시트(Geometry Spreadsheet)를 열어 Point 탭에서 P 어트리뷰트가 정상적으로 들어오는지 확인합니다."
+  ],
+  "check": [
+    "지오메트리 스프레드시트의 Point 탭에서 P 어트리뷰트와 좌표 값이 정상적으로 표시되는지 확인합니다.",
+    "Viewport에서 Copy to Points 노드가 올바른 위치에 소스 지오메트리를 복제하는지 확인합니다."
+  ],
+  "prevent": [
+    "Copy to Points 노드에 연결하기 전, 대상 입력 지오메트리에 항상 포인트가 존재하는지 확인하는 습관을 들입니다.",
+    "외부에서 가져온 CAD나 Primitive 데이터는 아웃풋 단계에서 Scatter SOP나 Add SOP를 거쳐 포인트로 변환합니다."
+  ],
+  "keywords": [
+    "Houdini Copy to points 오류",
+    "Target points attribute P is missing",
+    "Houdini 파이프라인 에러",
+    "Copy to points P 누락"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-21T00:59:55+00:00"
+}
