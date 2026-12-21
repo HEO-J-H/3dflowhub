@@ -4,26 +4,27 @@
   "tool": "ZBrush",
   "error": "DynamicSubdiv: Cannot enable dynamic subdivision on meshes with open holes",
   "title": "DynamicSubdiv: Cannot enable dynamic subdivision on meshes with open holes",
-  "summary": "ZBrush에서 'DynamicSubdiv: Cannot enable dynamic subdivision on meshes with open holes' 경고는 열린 구멍(Open Hole)이 있는 메쉬에 다이내믹 서브디비전을 켤 수 없을 때 나타나는 메시지입니다.",
+  "summary": "ZBrush에서 'Cannot enable dynamic subdivision on meshes with open holes' 경고는 열린 구멍이 있는 메쉬에 다이내믹 서브디비전을 켤 수 없을 때 발생합니다. 메쉬에 누락된 면이 원인이며, Modify Topology에서 구멍을 닫아 해결합니다.",
   "causes": [
-    "메쉬에 열린 구멍이나 누락된 폴리곤(면)이 존재하여 Topology가 닫혀있지 않은 경우",
-    "GoZ나 외부 3D 프로그램에서 가져온 모델에 결합되지 않은 열린 경계면이 있는 경우",
-    "ZModeler나 DeletePolygon 등으로 면을 지운 상태에서 Dynamic Subdivision을 켜려고 시도한 경우"
+    "메쉬에 열린 구멍이나 누락된 폴리곤이 존재하여 Topology가 닫혀있지 않은 경우 — Tool > Geometry > Modify Topology에서 구멍 여부를 확인합니다.",
+    "외부 3D 프로그램에서 가져온 모델에 결합되지 않은 경계면이 있는 경우 — SubTool의 투명도(Transparent)를 켜서 뚫린 면이 보이는지 살펴봅니다.",
+    "ZModeler 브러시나 DeletePolygon으로 면을 지운 상태에서 Dynamic Subdivision을 켜려고 시도한 경우 — 최근 편집한 부위에 구멍이 생겼는지 Viewport를 돌려 확인합니다."
   ],
   "steps": [
-    "Tool 팔레트를 열고 Geometry 탭에서 Dynamic Subdiv를 잠시 닫습니다.",
-    "Tool 팔레트 하단의 Modify Topology 탭을 엽니다.",
-    "Close Holes 버튼을 클릭하여 메쉬의 열린 구멍을 자동으로 메웁니다.",
-    "구멍이 너무 크거나 자동으로 막히지 않는 경우, ZModeler 브러시(B-Z-M)나 Close Holes 기능을 사용해 수동으로 구멍을 막습니다.",
-    "구멍이 모두 닫힌 것을 확인한 후, 다시 Geometry 탭의 Dynamic Subdiv를 켭니다."
+    "오른쪽 상단 Palette에서 Tool Palette를 열고 Geometry 하위 메뉴로 이동합니다.",
+    "Geometry 탭 안의 Dynamic Subdiv를 클릭하여 잠시 끕니다.",
+    "Tool Palette에서 Geometry 아래의 Modify Topology 탭을 엽니다.",
+    "Modify Topology 안의 Close Holes 버튼을 클릭해 메쉬의 열린 구멍을 자동으로 메웁니다.",
+    "자동으로 막히지 않는 큰 구멍은 ZModeler 브러시(Hotkey B, Z, M)를 켜고 엣지(Edge) 위에서 Mouse 우클릭 후 'Cap Hole' 등을 선택해 수동으로 막습니다.",
+    "구멍이 모두 닫힌 것을 확인한 뒤, 다시 Geometry 탭의 Dynamic Subdiv를 켭니다."
   ],
   "check": [
-    "Dynamic Subdiv 버튼을 눌렀을 때 경고 메시지 없이 부드러운 곡면 미리보기가 활성화되는지 확인합니다.",
-    "Tool 팔레트의 Mesh Integrity나 Tool > Geometry > Check Mesh를 실행하여 Topology 오류가 없는지 확인합니다."
+    "Dynamic Subdiv를 켰을 때 경고 메시지 없이 부드러운 곡면 미리보기가 활성화되는지 확인합니다.",
+    "Tool > Geometry > Check Mesh를 실행하여 Topology 오류가 없음을 확인합니다."
   ],
   "prevent": [
-    "외부 툴에서 모델을 가져올 때 항상 면이 정상적으로 닫혀있는지(Manifold) 확인합니다.",
-    "ZBrush에서 면을 삭제하거나 편집한 후에는 반드시 닫힌 상태를 유지한 채 Dynamic Subdivision을 적용합니다."
+    "외부 툴에서 모델을 가져올 때 노멀 방향과 면이 정상적으로 닫혀있는지(Manifold) 확인합니다.",
+    "ZBrush에서 면을 삭제하거나 편집한 후에는 반드시 구멍을 메운 뒤 Dynamic Subdivision을 적용합니다."
   ],
   "keywords": [
     "ZBrush DynamicSubdiv 구멍",
@@ -48,5 +49,21 @@
     }
   ],
   "visuals_at": "2026-11-12T00:39:06+00:00",
-  "vid_ok": "2026-12-21T20:02:41+00:00"
+  "vid_ok": "2026-12-21T20:02:41+00:00",
+  "improved_at": "2026-12-21T23:23:02+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Subdiv: Divide failed because mesh has open boundaries — 동일하게 열린 구멍이 원인이므로 Modify Topology의 Close Holes로 구멍을 막습니다.",
+    "DynamicSubdiv: Mesh density is too high for preview — 폴리곤 수가 너무 많아 미리보기가 버거운 경우로, Geometry의 SDiv 슬라이더를 낮추거나 Polygroup을 정리합니다."
+  ],
+  "faq": [
+    {
+      "q": "Close Holes를 눌러도 구멍이 안 막혀요",
+      "a": "구멍 주변의 Vertex가 너무 떨어져 있거나 교차된 경우 자동으로 막히지 않습니다. ZModeler 브러시로 직접 엣지를 연결하거나 Bridge 기능을 사용해 면을 채워야 합니다."
+    },
+    {
+      "q": "Dynamic Subdivision을 꼭 켜야 하나요?",
+      "a": "로우 폴리곤 상태를 유지하면서 부드러운 스릴 조형을 미리 확인하는 기능입니다. 디비전을 직접 올리기 전에 셰이프를 잡을 때 유용하지만, 구멍이 있으면 Topology 계산이 불가능해 켤 수 없습니다."
+    }
+  ]
 }
