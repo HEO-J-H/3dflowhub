@@ -4,26 +4,27 @@
   "tool": "ZBrush",
   "error": "Error: Mesh has subdivision levels. Delete or freeze levels to perform this operation",
   "title": "Error: Mesh has subdivision levels. Delete or freeze levels to perform this oper",
-  "summary": "ZBrush에서 'Error: Mesh has subdivision levels. Delete or freeze levels to perform this operation' 메시지는 서브디비전(Subdivision) 레벨이 남아 있는 상태에서 다이나메쉬(DynaMesh), 지오메트리 삭제 등 상위/하위 레벨과 충돌하는 작업을 수행하려고 할 때 발생합니다.",
+  "summary": "ZBrush에서 서브디비전 레벨이 남아 있는 상태에서 다이나메쉬나 지오메트리 편집을 실행할 때 발생하는 오류입니다. Geometry Palette에서 레벨을 삭제하거나 고정(Freeze)하여 해결합니다.",
   "causes": [
-    "현재 SubTool에 여러 개의 Subdivision 레벨이 존재합니다.",
-    "Dynamesh, ZRemesher, 또는 Delete Lower/Higher 등 레벨이 없어야 실행 가능한 기능을 실행했습니다.",
-    "고해상도 디테일 작업 도중 실수로 구조 변경 작업을 시도했습니다."
+    "서브디비전 레벨 잔존 — Tool Palette의 Geometry → Subdivision Levels에서 2개 이상의 레벨이 켜져 있는지 확인합니다.",
+    "구조 변경 기능 실행 — 레벨이 없어야 하는 DynaMesh나 ZRemesher를 실행했습니다.",
+    "상하위 레벨 충돌 — Delete Lower나 Delete Higher를 거치지 않고 메쉬 Topology를 수정하려 했습니다."
   ],
   "steps": [
-    "Tool 팔레트에서 Geometry 메뉴를 엽니다.",
-    "Subdivision Levels 서브 메뉴에서 현재 모델의 레벨 상태를 확인합니다.",
-    "서브디비전 레벨을 완전히 지우려면 Delete Lower 또는 Delete Higher 버튼을 클릭하여 레벨을 1개로 만듭니다.",
-    "또는 레벨의 세부 디테일을 유지하고 싶다면 Freeze 버튼을 눌러 레벨을 일시적으로 고정(Freeze)합니다.",
-    "원하는 작업(예: DynaMesh, ZRemesher 등)을 다시 실행합니다."
+    "우측 툴 Palette에서 Tool 열기",
+    "Tool → Geometry Palette 확장",
+    "Subdivision Levels 서브 메뉴에서 현재 SDiv 레벨 확인",
+    "불필요한 레벨을 지우려면 Delete Lower 또는 Delete Higher 클릭",
+    "디테일을 유지하려면 Freeze 버튼 클릭",
+    "원하는 작업(DynaMesh, ZRemesher 등) 재실행"
   ],
   "check": [
-    "Geometry 팔레트의 Subdivision Levels에서 SDiv가 1로 고정되거나 레벨 바가 사라졌는지 확인합니다.",
-    "오류 메시지 없이 DynaMesh나 타 작업이 정상적으로 수행되는지 Viewport에서 확인합니다."
+    "Geometry Palette의 Subdivision Levels에서 SDiv가 1로 고정되었는지 확인합니다.",
+    "오류 메시지 없이 DynaMesh나 Topology 변경 작업이 정상 수행되는지 Viewport에서 확인합니다."
   ],
   "prevent": [
-    "구조를 크게 변경하거나 DynaMesh를 적용하기 전에 반드시 Subdivision 레벨을 정리하거나 Del Lower를 실행합니다.",
-    "디테일 스컬프팅 전 단계에서 형태를 확실히 잡아두어 불필요한 고레벨 생성을 줄입니다."
+    "구조를 크게 바꾸거나 DynaMesh를 적용하기 전에 반드시 Subdivision 레벨을 정리합니다.",
+    "디테일 스컬프팅 작업 전 단계에서 형태를 확실히 잡아두어 불필요한 고레벨 생성을 줄입니다."
   ],
   "keywords": [
     "ZBrush 오류",
@@ -53,5 +54,21 @@
     "score": 9,
     "defects": [],
     "fix_hint": "ZBrush 오류 해결 가이드는 현재의 명확한 메뉴 경로와 해결 절차 형식을 계속 유지합니다."
-  }
+  },
+  "improved_at": "2026-12-21T20:12:50+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Mask가 칠해져 있어 DynaMesh가 안 될 때 → 클리어 Mask(Ctrl + 캔버스 드래그) 후 재시도",
+    "다이나메쉬 Resolution가 너무 낮거나 높을 때 → Resolution 값을 조정 후 재실행"
+  ],
+  "faq": [
+    {
+      "q": "Delete Lower를 누르면 기존 디테일이 사라지나요?",
+      "a": "현재 보고 있는 최고 레벨의 디테일은 유지되며, 그보다 낮은 하위 레벨들만 삭제됩니다."
+    },
+    {
+      "q": "Freeze 기능은 어떤 때 쓰나요?",
+      "a": "하위 레벨의 디테일을 일시적으로 얼려두고 형태를 수정한 뒤 다시 레벨을 복원하고 싶을 때 사용합니다."
+    }
+  ]
 }
