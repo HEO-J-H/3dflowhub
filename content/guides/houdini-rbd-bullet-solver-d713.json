@@ -5,18 +5,19 @@
   "group": "시뮬레이션",
   "name": "RBD Bullet Solver",
   "title": "RBD — 강체 파괴",
-  "summary": "Houdini의 RBD Bullet Solver로 파쇄된 조각이 충돌하고 흩어지는 물리 거동을 계산하는 방법을 다룹니다. 건물이 무너지거나 파편이 떨어지는 강체 시뮬레이션을 만들 때 씁니다.",
+  "summary": "Houdini의 RBD Bullet Solver로 파쇄된 조각이 충돌하고 흩어지는 물리 거동을 계산합니다. 건물이 무너지거나 파편이 떨어지는 강체 시뮬레이션을 만들 때 씁니다.",
   "when": [
     "유리나 콘크리트 등 딱딱한 오브젝트가 충돌하여 수많은 조각으로 깨질 때",
     "건물이 무너지거나 바닥에 파편이 쌓이는 다중 강체 시뮬레이션을 만들 때",
     "외부 힘에 반응하여 파편들이 자연스럽게 튕겨 나가게 할 때"
   ],
   "steps": [
-    "Geometry 노드 안에서 RBD Material Fracture 노드를 만들어 오브젝트를 파쇄합니다.",
-    "Network View에서 dopnet 노드를 생성하여 다이나믹스 네트워크로 들어갑니다.",
-    "DOP 네트워크 안에서 rbdbulletsolver 노드와 rbdobject 노드를 생성합니다.",
-    "RBD Object 노드의 SOP Path에 파쇄된 지오메트리 경로를 지정합니다.",
-    "RBD Bullet Solver의 출력을 dopoutput에 연결하고 Timeline을 재생합니다."
+    "Geometry 노드 안에서 RBD Material Fracture 노드로 오브젝트를 파쇄합니다.",
+    "RBD Configure 노드를 연결해 지오메트리를 패킹하고 속성을 설정합니다.",
+    "RBD Bullet Solver 노드를 생성하고 첫 번째 입력에 렌더 지오메트리를 연결합니다.",
+    "두 번째 입력에 RBD Constraints From Lines 노드 등으로 생성한 제약 조건을 연결합니다.",
+    "필요에 따라 세 번째 입력에 프록시 지오메트리를, 네 번째 입력에 충돌 지오메트리를 연결합니다.",
+    "Viewport Inspector를 켜서 Viewport에서 직접 속성을 확인하며 시뮬레이션을 조정합니다."
   ],
   "params": [
     {
@@ -49,30 +50,29 @@
       "title": "벽에 부딪히며 무너지는 콘크리트 벽돌",
       "steps": [
         "Box 지오메트리를 RBD Material Fracture로 콘크리트 조각으로 쪼갭니다.",
-        "DOP 네트워크 안에서 RBD Bullet Solver와 RBD Object를 연결합니다.",
-        "빠르게 날아오는 고속의 충돌용 오브젝트를 추가합니다.",
-        "Timeline을 재생하여 벽돌이 충돌 지점을 중심으로 흩어지게 만듭니다."
+        "RBD Bullet Solver의 첫 번째 입력에 파쇄된 지오메트리를 연결합니다.",
+        "두 번째 입력에 제약 조건 지오메트리를 연결하여 조각들을 결합합니다."
       ]
     },
     {
-      "title": "바닥에 떨어져 산산조각 나는 도자기",
+      "title": "프록시 지오메트리로 빠른 충돌 시뮬레이션 설정",
       "steps": [
-        "도자기 모델링을 가져와 Voronoi Fracture로 내부 조각을 생성합니다.",
-        "RBD Bullet Solver 설정 후 Ground Plane 콜라이더를 배치합니다.",
-        "Bounce와 Friction 값을 조절하여 도자기 파편이 현실감 있게 구르도록 설정합니다."
+        "고해상도 렌더 지오메트리를 첫 번째 입력에 연결합니다.",
+        "단순화된 프록시 지오메트리를 세 번째 입력에 연결해 시뮬레이션 속도를 높입니다.",
+        "RBD Configure 노드를 활용해 패킹된 오브젝트의 개별 거동을 설정합니다."
       ]
     },
     {
-      "title": "바람에 날려 흩어지는 낙석 파편",
+      "title": "가이드 지오메트리로 애니메이션 파편 제어",
       "steps": [
-        "지형 데이터와 암석 오브젝트를 배치하고 RBD Material Fracture를 적용합니다.",
-        "DOP 네트워크에 Wind 노드를 추가하여 외부 바람 힘을 부여합니다.",
-        "RBD Bullet Solver에서 Substeps를 높여 빠른 낙하와 충돌을 안정화합니다."
+        "다섯 번째 입력에 가이드 지오메트리를 연결합니다.",
+        "가이드 지오메트리의 각 조각 변환 행렬을 활용해 시뮬레이션 파편을 유도합니다.",
+        "포인트와 Primitive 이름 속성 타입이 일치하는지 확인하여 오류를 방지합니다."
       ]
     }
   ],
   "mistakes": [
-    "파편이 서로 겹쳐서 시작할 때 폭발하듯 튕겨 남 → 초기 간격을 약간 벌리거나 패킹 설정을 확인합니다.",
+    "이름 속성 타입 불일치로 solver 오류 발생 → 입력 지오메트리의 포인트와 Primitive name 속성이 일치하는지 중간 클릭으로 확인합니다.",
     "시뮬레이션이 너무 느리고 파편이 뚫고 감 → Bullet Solver의 Substeps 값을 높입니다.",
     "파편이 멈추지 않고 계속 미끄러짐 → Friction 값을 높이고 Sleep Threshold를 조정합니다."
   ],
@@ -103,7 +103,10 @@
     "Point"
   ],
   "at": "2026-11-07T01:00:24.404610+00:00",
-  "improved_at": "2026-12-10T01:41:45.765787+00:00",
-  "improve_note": "단계(steps)를 최신 Houdini DOP 네트웍 표준에 맞춰 간결하게 정리하고, 예시(examples)를 3개로 맞추었으며, 한국어 자연스러움 규정을 적용했습니다.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20RBD%20Bullet%20Solver"
+  "improved_at": "2026-12-21T02:19:47.908626+00:00",
+  "improve_note": "문서에 기반하여 RBD Bullet Solver의 5가지 입력 구조, 이름 속성 규칙, 프록시 및 가이드 지오메트리 활용법을 반영하도록 단계를 수정함.",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20RBD%20Bullet%20Solver",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T02:19:47.908626+00:00",
+  "checked_by": "ai-doc"
 }

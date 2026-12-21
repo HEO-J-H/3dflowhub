@@ -5,19 +5,18 @@
   "group": "블루프린트",
   "name": "Blueprint Interfaces",
   "title": "Blueprint Interface — 서로 호출",
-  "summary": "Unreal Engine의 Blueprint 인터페이스(Blueprint Interface)는 서로 다른 Blueprint 간에 직접 참조 없이 함수를 호출하고 데이터를 주고받을 수 있게 해주는 통신 도구이다. 순환 참조를 방지하고 프로젝트 구조를 가볍게 유지할 때 쓴다.",
+  "summary": "Unreal Engine의 Blueprint Interfaces 기능은 서로 다른 오브젝트 간에 공통 기능을 강제하고 통신할 때 쓴다. Class Settings에서 인터페이스를 추가한다.",
   "when": [
-    "플레이어가 문, 상자, 버튼 등 서로 다른 오브젝트와 상호작용해야 할 때",
-    "하나의 캐릭터가 다양한 아이템이나 적 Blueprint와 통신해야 할 때",
-    "순환 참조를 방지하여 프로젝트 구조를 가볍게 유지하고 싶을 때"
+    "서로 다른 유형의 오브젝트에 동일한 기능을 구현해야 할 때",
+    "C++ 또는 Blueprint 인터페이스를 상속받아 기능을 확장할 때",
+    "Blueprint 클래스에 기존 인터페이스를 추가하거나 제거할 때"
   ],
   "steps": [
-    "Content Browser 빈 공간에서 우클릭한 뒤 Blueprints → Blueprint Interface를 선택하여 인터페이스를 생성한다.",
-    "생성된 인터페이스를 열고 Functions 패널에서 함수 이름을 지정한다.",
-    "함수를 선택한 뒤 Details 패널에서 Inputs나 Outputs 파라미터를 추가한다.",
-    "통신을 받을 대상 Blueprint를 열고 상단 툴바의 Class Settings를 클릭한다.",
-    "Details 패널의 Interfaces 항목에서 Add 버튼을 눌러 만든 인터페이스를 추가한다.",
-    "My Blueprint 패널에 추가된 함수를 우클릭하여 Implement Event를 선택해 로직을 구현한다."
+    "기존 Blueprint 클래스를 연다.",
+    "Blueprint 툴바에서 Class Settings를 선택한다.",
+    "Class Settings의 Details 패널에서 Interfaces 항목으로 이동한다.",
+    "Implemented Interfaces의 Add 드롭다운에서 추가할 인터페이스를 선택한다.",
+    "Compile과 Save를 실행해 설정을 저장한다."
   ],
   "params": [
     {
@@ -47,34 +46,35 @@
   ],
   "examples": [
     {
-      "title": "플레이어의 E키 상호작용으로 문 열기",
+      "title": "C++ 인터페이스를 기존 Blueprint에 추가하기",
       "steps": [
-        "상호작용 인터페이스를 만들고 Interact 함수를 추가한다.",
-        "문 Blueprint에 해당 인터페이스를 추가하고 Interact 이벤트를 구현하여 문이 회전하는 노드를 연결한다.",
-        "플레이어 캐릭터에서 라인트레이스로 문을 바라보고 E키를 누를 때 Interact Message 노드를 호출한다."
+        "Blueprint 클래스를 열고 툴바에서 Class Settings를 누른다.",
+        "Details 패널의 Interfaces 아래 Implemented Interfaces에서 Add 버튼을 누른다.",
+        "목록에서 MyInterface를 검색하여 선택한다.",
+        "Compile과 Save를 클릭하여 적용한다."
       ]
     },
     {
-      "title": "데미지 시스템 공통 적용",
+      "title": "상속받은 인터페이스 함수 구현하기",
       "steps": [
-        "데미지 수치를 입력받는 TakeCustomDamage 함수가 포함된 인터페이스를 생성한다.",
-        "몬스터와 파괴 가능한 상자에 각각 인터페이스를 추가하고 데미지 처리 로직을 구현한다.",
-        "플레이어의 무기 발사체에서 충돌한 대상에게 인터페이스 메시지를 보내 데미지를 전달한다."
+        "My Blueprint 패널의 Interfaces 카테고리에서 함수를 찾는다.",
+        "해당 함수를 더블클릭하거나 우클릭하여 Open Graph를 선택한다.",
+        "열린 Blueprint Graph에서 클래스에 맞는 인터페이스 함수 로직을 구현한다."
       ]
     },
     {
-      "title": "아이템 획득 시 UI 사운드 재생",
+      "title": "불필요한 인터페이스 제거하기",
       "steps": [
-        "획득 알림을 위한 OnPickedUp 함수가 담긴 인터페이스를 생성한다.",
-        "아이템 Blueprint에 인터페이스를 추가하고 획득 시 실행될 사운드 재생 로직을 넣는다.",
-        "캐릭터가 아이템과 충돌할 때 인터페이스 메시지로 획득 신호를 보낸다."
+        "Class Settings Details 패널의 Implemented Interfaces 목록을 확인한다.",
+        "제거할 인터페이스 옆에 있는 X 버튼을 클릭한다.",
+        "변경 사항을 반영하기 위해 Compile과 저장을 수행한다."
       ]
     }
   ],
   "mistakes": [
-    "인터페이스 함수를 호출했는데 아무 일도 일어나지 않음 → 대상 Blueprint의 Class Settings에서 인터페이스가 올바르게 추가되었는지 확인한다.",
-    "다른 Blueprint를 직접 캐스팅하여 에러가 발생함 → 캐스팅 대신 Interface Message 노드를 사용하여 의존성을 제거한다.",
-    "인터페이스 함수에 입력값을 넣었으나 값이 전달되지 않음 → 이벤트 노드에서 Outputs가 아닌 Inputs에 파라미터가 바르게 정의되었는지 확인한다."
+    "인터페이스 함수가 보이지 않음 → My Blueprint 탭의 Interfaces 카테고리에서 함수 목록을 다시 확인한다.",
+    "인터페이스가 추가되지 않음 → Class Settings Details 패널의 Implemented Interfaces에서 Add 버튼을 올바르게 눌렀는지 확인한다.",
+    "상속된 인터페이스가 나타나지 않음 → 부모 블루프린트나 C++ 클래스에 인터페이스가 바르게 연결되었는지 확인한다."
   ],
   "related": [
     "Blueprint Class",
@@ -111,7 +111,10 @@
     ],
     "fix_hint": "블루프린트 인터페이스 생성 및 설정 과정의 주요 노드나 메뉴 경로에 실제 에디터 화면 이미지를 함께 배치하여 가독성을 높여주세요."
   },
-  "improved_at": "2026-12-10T01:41:53.280892+00:00",
-  "improve_note": "한국어 어색한 표현을 다듬고 예시를 세 개로 확장했으며, 실수를 세 항목으로 보완했다.",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Blueprint%20Interfaces"
+  "improved_at": "2026-12-21T02:19:59.436112+00:00",
+  "improve_note": "공식 문서의 Class Settings, Implemented Interfaces, Add 드롭다운, Open Graph 경로와 단계에 맞춰 단계를 수정하고 한국어 표현을 다듬음",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Blueprint%20Interfaces",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T02:19:59.436112+00:00",
+  "checked_by": "ai-doc"
 }
