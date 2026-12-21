@@ -1,0 +1,38 @@
+{
+  "id": "nvidia-omniverse-stage-error-failed-to-save-usd-st-7993c",
+  "kind": "fix",
+  "tool": "NVIDIA Omniverse",
+  "error": "Stage Error: Failed to save USD stage because layer permissions are read-only",
+  "title": "Stage Error: Failed to save USD stage because layer permissions are read-only 해결",
+  "summary": "NVIDIA Omniverse에서 USD 스테이지를 저장할 때 권한 문제로 레이어가 읽기 전용 상태여서 저장이 차단되는 오류입니다. 파일 속성이나 버전 관리 시스템의 잠금 상태를 확인하여 해결합니다.",
+  "causes": [
+    "운영체제 파일 탐색기에서 USD 파일 속성이 읽기 전용(Read-only)으로 체크된 경우",
+    "Kit 앱에서 외부 저장소(Nucleus 서버 등)의 권한이 쓰기 금지 상태로 설정된 경우",
+    "Git 등의 버전 관리 시스템에서 파일을 체크아웃(Checkout)하지 않은 상태로 수정한 경우"
+  ],
+  "steps": [
+    "파일 탐색기에서 해당 USD 파일 위치로 이동합니다.",
+    "파일을 우클릭하고 '속성(Properties)'을 엽니다.",
+    "'일반' 탭 하단의 '읽기 전용(Read-only)' 체크박스를 해제하고 '확인'을 누릅니다.",
+    "Omniverse Kit 앱의 Stage 패널에서 해당 레이어의 권한 상태가 쓰기 가능으로 바뀌었는지 확인합니다.",
+    "Ctrl+S Hotkey를 눌러 스테이지를 다시 저장합니다."
+  ],
+  "check": [
+    "콘솔창에 [omni.usd] 관련 저장 실패 에러 메시지가 더 이상 나타나지 않습니다.",
+    "파일 탐색기나 Stage 패널에서 변경 사항이 정상적으로 저장되는지 확인합니다."
+  ],
+  "prevent": [
+    "공유 프로젝트 파일을 다룰 때는 사전에 쓰기 권한이나 서버 연결 상태를 확인합니다.",
+    "버전 관리 시스템을 사용할 때는 편집 전에 파일을 반드시 체크아웃합니다."
+  ],
+  "keywords": [
+    "Omniverse 읽기전용 저장오류",
+    "USD stage read-only fix",
+    "Stage Error Failed to save USD stage",
+    "Layer permissions are read-only",
+    "옴니버스 저장 실패"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-21T07:10:31+00:00"
+}
