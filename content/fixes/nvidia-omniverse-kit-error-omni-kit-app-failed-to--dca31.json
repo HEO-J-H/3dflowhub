@@ -4,21 +4,24 @@
   "tool": "NVIDIA Omniverse",
   "error": "Kit: [Error] [omni.kit.app] Failed to initialize extension because dependency is missing",
   "title": "Kit: [Error] [omni.kit.app] Failed to initialize extension because dependency is",
-  "summary": "NVIDIA Omniverse Kit 기반 앱을 실행할 때 필수 확장(Extension) 기능의 의존성 Package를 찾지 못해 초기화에 실패하는 오류입니다. 누락된 패키지나 설정 파일 오류를 바로잡아 해결합니다.",
+  "summary": "NVIDIA Omniverse Kit 기반 앱 실행 중 필수 확장 기능의 의존성 Package를 찾지 못해 초기화가 실패하는 오류입니다. 로그에서 누락된 Package를 확인한 뒤 Extension Manager에서 수동으로 설치하거나 설정 파일을 수정해 해결합니다.",
   "causes": [
-    "확장 기능 설정 파일(extension.toml)에 명시된 필수 의존성 Package가 시스템에 설치되지 않았습니다.",
-    "로컬 확장 경로 설정이 잘못되어 의존성 모듈을 불러오지 못합니다.",
-    "설치된 확장 기능과 현재 사용하는 Omniverse Kit 버전 간의 호환성이 맞지 않습니다."
+    "확장 기능 설정 파일(extension.toml)에 명시된 필수 의존성 Package가 시스템에 설치되지 않았습니다. — 콘솔 로그에서 누락된 모듈 이름을 확인합니다.",
+    "로컬 확장 경로 설정이 잘못되어 의존성 모듈을 불러오지 못합니다. — Extension Search Paths 설정에서 경로를 점검합니다.",
+    "설치된 확장 기능과 현재 사용하는 Omniverse Kit 버전 간의 호환성이 맞지 않습니다. — Kit 앱 버전과 확장 기능의 요구 버전을 대조합니다."
   ],
   "steps": [
-    "오류 로그에서 누락된 의존성 Package 이름과 대상 확장 기능을 확인합니다.",
-    "Extension Manager를 열고 누락된 Package를 검색하여 수동으로 설치하거나 업데이트합니다.",
-    "커스텀 확장의 경우, extension.toml 파일을 열어 dependencies 항목의 Package 이름과 버전을 정확히 수정합니다.",
-    "Kit 앱을 완전히 종료한 후 다시 실행하여 의존성 로딩 오류가 사라졌는지 확인합니다."
+    "콘솔 또는 Terminal 로그에서 [omni.kit.app] Failed to initialize extension 메시지와 함께 누락된 의존성 Package 이름을 확인합니다.",
+    "Omniverse Kit 앱의 상단 메뉴 바에서 Window → Extensions 경로를 선택해 Extension Manager 패널을 엽니다.",
+    "Extension Manager 검색창에 누락된 Package 이름을 입력하여 검색합니다.",
+    "검색된 Package가 나타나면 Install 또는 Enable 버튼을 눌러 수동으로 설치하거나 활성화합니다.",
+    "로컬 커스텀 확장의 경우, 해당 폴더 안의 extension.toml 파일을 텍스트 편집기로 엽니다.",
+    "dependencies 항목에 명시된 Package 이름과 버전 번호가 실제 환경과 일치하는지 확인하고 수정합니다.",
+    "Omniverse Kit 앱을 완전히 종료한 후 재실행하여 초기화 오류가 해결되었는지 확인합니다."
   ],
   "check": [
     "Terminal이나 콘솔창에 [omni.kit.app] 관련 의존성 누락 에러 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "NVIDIA Omniverse 앱이 정상적으로 초기화면까지 로딩되는지 확인합니다."
+    "NVIDIA Omniverse 앱이 오류 없이 정상적으로 초기화면까지 로딩되는지 확인합니다."
   ],
   "prevent": [
     "확장 기능을 추가하거나 수정할 때는 반드시 extension.toml 파일의 의존성 버전을 확인합니다.",
@@ -46,5 +49,21 @@
       "author": "NVIDIA Omniverse"
     }
   ],
-  "visuals_at": "2026-12-21T04:09:40+00:00"
+  "visuals_at": "2026-12-21T04:09:40+00:00",
+  "improved_at": "2026-12-21T04:40:18+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Offline 환경에서 의존성 Package 다운로드 실패로 초기화가 멈출 때 → 로컬 캐시 경로에 Package 파일이 정상적으로 위치하는지 확인합니다.",
+    "서드파티 확장의 구버전 API 충돌로 의존성 로딩이 안 될 때 → Kit 앱 버전에 맞는 최신 확장 버전으로 업데이트합니다."
+  ],
+  "faq": [
+    {
+      "q": "Extension Manager는 어디서 열 수 있나요?",
+      "a": "Omniverse Kit 기반 앱 상단 메뉴에서 Window → Extensions를 선택하면 Extension Manager 패널을 열 수 있습니다."
+    },
+    {
+      "q": "extension.toml 파일은 어디에 있나요?",
+      "a": "문제가 발생한 커스텀 확장 기능의 최상위 폴더 내부에 위치하며, 메모장이나 코드 편집기로 열어서 의존성 항목을 수정할 수 있습니다."
+    }
+  ]
 }

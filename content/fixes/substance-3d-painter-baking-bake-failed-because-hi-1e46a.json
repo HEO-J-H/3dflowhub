@@ -4,21 +4,23 @@
   "tool": "Substance 3D",
   "error": "Painter: [Baking] Bake failed because high poly mesh path is invalid",
   "title": "Painter: [Baking] Bake failed because high poly mesh path is invalid 해결 방법",
-  "summary": "Substance 3D Painter에서 텍스처 Baking을 진행할 때, 지정한 하이 폴리곤 모델의 파일 경로가 잘못되었거나 파일을 찾을 수 없어 발생하는 오류입니다.",
+  "summary": "Substance 3D Painter에서 텍스처 Baking 중 하이 폴리곤 모델 경로가 잘못되거나 파일을 찾지 못할 때 발생합니다. Texture Set Settings에서 하이 폴리곤 파일 경로를 다시 지정하여 해결합니다.",
   "causes": [
-    "하이 폴리곤 모델을 외부 파일로 불러왔으나 해당 파일이 삭제되거나 이동한 경우",
-    "Baking 설정에서 지정한 하이 폴리곤 파일 경로에 지원하지 않는 특수문자나 공백이 포함된 경우",
-    "FBX 또는 OBJ 파일 경로가 잘못 지정되었거나 연결이 끊어진 경우"
+    "하이 폴리곤 파일 이동 — 외부 파일로 불러온 모델의 원본 파일이 삭제되거나 다른 폴더로 이동했는지 확인합니다.",
+    "지원하지 않는 경로 문자 — 파일 경로에 특수문자나 한글, 공백이 포함되어 경로를 읽지 못하는지 점검합니다.",
+    "메시 연결 끊김 — FBX 또는 OBJ 파일 경로가 잘못 지정되었거나 연결이 끊어졌는지 확인합니다."
   ],
   "steps": [
-    "Texture Set Settings 패널에서 Bake Mesh Maps 버튼을 클릭합니다.",
-    "Common 설정 탭의 High Definition Meshes 항목으로 이동합니다.",
+    "오른쪽 패널에서 Texture Set Settings 탭을 엽니다.",
+    "Bake Mesh Maps 버튼을 클릭하여 Baking 설정 창을 엽니다.",
+    "Common 설정 탭에서 High Definition Meshes 항목으로 이동합니다.",
     "지정된 하이 폴리곤 파일의 경로를 확인하고, 파일이 실제 위치해 있는지 점검합니다.",
-    "파일 경로가 잘못되었다면 폴더 아이콘을 클릭하여 올바른 하이 폴리곤 모델 파일을 다시 선택합니다.",
+    "폴더 아이콘을 클릭하여 올바른 하이 폴리곤 모델 파일을 다시 선택합니다.",
     "영문 경로 및 기본 드라이브 경로에 파일을 위치시킨 뒤 Baking을 다시 시도합니다."
   ],
   "check": [
-    "경로 오류 메시지가 사라지고 노멀 맵과 커바처 등의 텍스처 Baking이 정상적으로 완료되는지 확인합니다."
+    "경로 오류 메시지가 사라지고 노멀 맵과 커바처 등의 텍스처 Baking이 정상적으로 완료되는지 확인합니다.",
+    "Viewport에서 로우 폴리곤 모델에 하이 폴리곤의 디테일이 올바르게 투영되었는지 점검합니다."
   ],
   "prevent": [
     "작업 중인 3D 모델과 하이 폴리곤 파일은 동일한 프로젝트 폴더 내에 정리합니다.",
@@ -46,5 +48,21 @@
       "author": "Parveen 3D Artist "
     }
   ],
-  "visuals_at": "2026-12-21T04:09:42+00:00"
+  "visuals_at": "2026-12-21T04:09:42+00:00",
+  "improved_at": "2026-12-21T04:40:15+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Substance 3D Painter: [Baking] Matching failed 오류 — High Definition Meshes의 Mesh Matching 옵션을 Always로 변경하거나 이름 규칙을 확인합니다.",
+    "Substance 3D Painter: [Baking] Missing coordinates 오류 — 로우 폴리곤 모델에 UV가 펴져 있는지 확인하고 UV를 다시 전개합니다."
+  ],
+  "faq": [
+    {
+      "q": "하이 폴리곤 파일 경로를 바꿨는데도 계속 오류가 나요.",
+      "a": "파일 경로에 한글이나 특수문자가 포함되어 있는지 확인하고, 프로젝트 파일을 C드라이브 등의 기본 경로로 옮긴 뒤 다시 시도해 보세요."
+    },
+    {
+      "q": "하이 폴리곤 파일 포맷은 어떤 것을 써야 하나요?",
+      "a": "FBX 또는 OBJ 포맷을 사용하며, 메시는 단일 오브젝트이거나 서브오브젝트 이름이 로우 폴리곤과 명확히 대응되어야 합니다."
+    }
+  ]
 }
