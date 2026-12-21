@@ -5,18 +5,17 @@
   "group": "텍스처 및 UV",
   "name": "Pack UV",
   "title": "UV 팩 — 겹치거나 흩어져 있는 UV 섬(Island)들을 텍스처 공간 안에 효율적으로 재배치하고 정렬하는",
-  "summary": "Pixyz Studio의 Pack UV는 복잡한 CAD 데이터나 3D 모델의 UV 껍질(Shell)을 0-1 UV 공간 내에 빈 공간 없이 효율적으로 배치하는 기능입니다. 텍스처 Resolution 손실을 줄이고 텍셀 밀도를 최적화합니다.",
+  "summary": "Pixyz Studio의 Pack UV는 3D 모델의 UV 껍질을 0-1 공간에 효율적으로 배치하는 기능이다. CAD 데이터를 임포트해 텍스처 맵핑을 하거나 UV 공간 활용률을 높일 때 쓴다.",
   "when": [
     "CAD 데이터를 임포트한 후 텍스처 맵핑을 위해 UV 정리가 필요할 때",
-    "여러 개의 부품으로 이루어진 어셈블리의 UV 공간 활용률(Packing Efficiency)을 높이고 싶을 때",
+    "어셈블리의 UV 공간 활용률을 높이고 싶을 때",
     "실시간 렌더링이나 게임 엔진에 올리기 전 UV 배치를 자동화하고 싶을 때"
   ],
   "steps": [
-    "왼쪽 Product Structure 패널에서 UV를 배치할 대상 파트나 메시를 선택합니다.",
-    "상단 메뉴 바에서 UVs → Pack UVs를 클릭합니다.",
-    "Pack UVs 대화 상자가 나타나면 대상 파라미터(Margin, Resolution 등)를 설정합니다.",
-    "Execute 버튼을 눌러 UV 배치를 실행합니다.",
-    "오른쪽 Inspector 패널 및 Viewport에서 UV가 0-1 영역 내에 정렬된 결과 확인합니다."
+    "Product Structure 패널에서 UV를 배치할 대상 파트나 메시를 선택합니다.",
+    "상단 메뉴 바에서 UVs로 이동합니다.",
+    "Pack UVs를 클릭해 대화 상자를 엽니다.",
+    "Margin과 Resolution 값을 설정한 뒤 Execute를 누릅니다."
   ],
   "params": [
     {
@@ -41,22 +40,31 @@
       "title": "복잡한 기계 어셈블리 텍스처 최적화",
       "steps": [
         "Product Structure에서 전체 어셈블리를 선택합니다.",
-        "UVs → Unwrap UVs를 먼저 실행해 기본 UV를 생성합니다.",
-        "UVs → Pack UVs를 실행하여 모든 부품의 UV를 하나의 0-1 공간에 밀집시킵니다."
+        "UVs 메뉴에서 Unwrap UVs를 실행해 기본 UV를 생성합니다.",
+        "UVs의 Pack UVs를 실행하여 모든 부품의 UV를 0-1 공간에 배치합니다."
       ]
     },
     {
       "title": "단일 CAD 부품 UV 재배치",
       "steps": [
         "특정 CAD 파트를 선택합니다.",
-        "UVs → Pack UVs를 실행하여 여백(Margin) 값을 좁게 설정합니다.",
-        "Execute를 눌러 텍스처 공간 낭비를 최소화합니다."
+        "Pack UVs 대화 상자를 열고 Margin 값을 조절합니다.",
+        "Execute를 눌러 텍스처 공간 효율을 높입니다."
+      ]
+    },
+    {
+      "title": "게임 엔진 Export 전 UV 정돈",
+      "steps": [
+        "내보낼 에셋을 선택합니다.",
+        "Pack UVs를 실행해 UV 아일랜드 간격을 맞춥니다.",
+        "Inspector 패널에서 결과를 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Margin 값을 너무 작게 설정함 → 텍스처 렌더링 시 인접 아일랜드와 색상이 섞이는 Bleeding 현상 발생. Margin을 2~4픽셀 이상으로 확보하세요.",
-    "Unwrap 과정을 생략하고 Pack UV만 실행함 → 기존에 UV가 없거나 겹쳐 있는 상태에서는 올바르게 팩킹되지 않습니다. 반드시 Unwrap UVs 이후에 실행하세요."
+    "Margin 값을 너무 작게 설정함 → 텍스처 렌더링 시 인접 아일랜드 색상이 섞이는 Bleeding 현상이 생긴다. Margin을 2~4픽셀 이상으로 확보한다.",
+    "Unwrap 과정을 생략하고 Pack UV만 실행함 → 기존 UV가 없는 상태에서는 팩킹이 되지 않는다. 반드시 Unwrap UVs를 먼저 실행한다.",
+    "Resolution 설정 누락 → 텍셀 밀도가 올바르게 계산되지 않는다. Resolution 값을 대상 텍스처 크기에 맞춘다."
   ],
   "related": [
     "Unwrap UVs",
@@ -86,5 +94,8 @@
     "Pack UVs"
   ],
   "at": "2026-11-26T00:28:10.403923+00:00",
-  "vid_ok": "2026-12-21T15:22:03+00:00"
+  "vid_ok": "2026-12-21T15:22:03+00:00",
+  "improved_at": "2026-12-21T17:12:30.479208+00:00",
+  "improve_note": "메뉴 경로와 단계를 간결하게 다듬고, 오탈자와 어색한 표현을 수정함",
+  "doc_verdict": "no_doc"
 }

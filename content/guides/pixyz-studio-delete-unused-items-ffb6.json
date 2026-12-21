@@ -5,19 +5,18 @@
   "group": "데이터 최적화",
   "name": "Delete Unused Items",
   "title": "Delete Unused Items — 씬에 남아있는 빈 폴더, 미사용 메타데이터, 불필요한 정의를 삭제하여",
-  "summary": "Pixyz Studio의 Delete Unused Items 기능은 CAD 파일에 남아 있는 보이지 않는 빈 그룹, 사용되지 않는 재질, 레거시 데이터 등을 일괄 정리하여 프로젝트를 가볍고 깔끔하게 만듭니다.",
+  "summary": "Pixyz Studio의 Delete Unused Items 기능은 CAD 파일에 남아 있는 보이지 않는 빈 그룹과 미사용 재질을 일괄 정리하여 프로젝트를 가볍고 깔끔하게 만듭니다. 외부 CAD 데이터를 가져온 후 씬을 최적화할 때 씁니다.",
   "when": [
     "외부 CAD 데이터를 가져온 후 불필요한 빈 폴더나 찌꺼기 데이터가 많을 때",
     "실시간 렌더링 엔진이나 뷰어에 모델을 Export 전 용량을 최적화할 때",
-    "씬 계층 구조(Product Structure)를 정리하여 작업 속도를 높이고 싶을 때"
+    "씬 계층 구조를 정리하여 작업 속도를 높이고 싶을 때"
   ],
   "steps": [
-    "Pixyz Studio를 실행하고 최적화할 CAD 모델을 불러옵니다.",
-    "왼쪽 Product Structure(트리) 패널에서 정리가 필요한 씬 전체 또는 특정 부품을 선택합니다.",
-    "상단 메뉴 바에서 Edit을 클릭합니다.",
-    "메뉴 목록에서 Optimize Mesh 또는 관련 정리 메뉴 하위에 있는 Delete Unused Items(또는 유사 정돈 도구)를 선택합니다.",
-    "대화 상자에서 삭제할 항목 옵션을 체크하고 Execute를 누릅니다.",
-    "왼쪽 Product Structure 패널에서 빈 그룹과 사용되지 않는 에셋이 깔끔하게 제거되었는지 확인합니다."
+    "Pixyz Studio에서 최적화할 CAD 모델을 불러옵니다.",
+    "Product Structure 패널에서 정리를 진행할 씬 전체나 특정 노드를 선택합니다.",
+    "상단 메뉴 바에서 Edit 패널을 엽니다.",
+    "Delete Unused Items 명령을 클릭합니다.",
+    "옵션 대화 상자에서 삭제할 항목을 선택하고 Execute를 누릅니다."
   ],
   "params": [
     {
@@ -41,23 +40,32 @@
     {
       "title": "대규모 조립품 CAD 파일 다이어트",
       "steps": [
-        "복잡한 부품 트리가 포함된 STEP 파일을 가져옵니다.",
-        "상단 Edit 메뉴에서 Delete Unused Items를 실행합니다.",
-        "빈 폴더와 미사용 재질을 체크하고 Execute를 눌러 용량을 줄입니다."
+        "복잡한 부품 트리가 포함된 STEP 파일을 가져온다.",
+        "Edit 메뉴에서 Delete Unused Items를 실행한다.",
+        "빈 폴더와 미사용 재질을 체크하고 Execute를 눌러 용량을 줄인다."
       ]
     },
     {
       "title": "실시간 엔진 Export 전 씬 정리",
       "steps": [
-        "Unreal Engine이나 Unity로 보내기 전 Product Structure를 확인합니다.",
-        "숨겨져 있거나 빈 상태로 방치된 불필요한 노드들을 타겟팅합니다.",
-        "Delete Unused Items로 트리를 간소화한 뒤 FBX/USD로 내보냅니다."
+        "Unreal Engine이나 Unity로 보내기 전 Product Structure를 확인한다.",
+        "숨겨져 있거나 빈 상태로 방치된 불필요한 노드들을 타겟팅한다.",
+        "Delete Unused Items로 트리를 간소화한 뒤 FBX/USD로 내보낸다."
+      ]
+    },
+    {
+      "title": "미사용 재질 일괄 제거",
+      "steps": [
+        "CAD 데이터를 임포트한 후 씬에 남아 있는 복잡한 머티리얼 목록을 확인한다.",
+        "Delete Unused Items 옵션에서 미사용 재질 제거 항목을 활성화한다.",
+        "실행 후 머티리얼 패널이 깔끔하게 정돈되었는지 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "필요한 빈 그룹까지 삭제됨 → 정리 전 Product Structure에서 뼈대 구조로 사용하는 빈 노드가 있는지 확인하고 예외 처리합니다.",
-    "사용할 예정인 재질이 함께 지워짐 → 씬에 아직 할당되지 않은 예비 재질은 미리 적용하거나 별도로 백업한 뒤 실행합니다."
+    "필요한 빈 그룹까지 삭제됨 → 정리 전 Product Structure에서 뼈대 구조로 사용하는 빈 노드가 있는지 확인하고 예외 처리한다.",
+    "사용할 예정인 재질이 함께 지워짐 → 씬에 아직 할당되지 않은 예비 재질은 미리 적용하거나 별도로 백업한 뒤 실행한다.",
+    "하위 항목이 누락됨 → Recursive Search 옵션이 꺼져 있는지 확인하고 전체 계층이 탐색되도록 옵션을 켠다."
   ],
   "related": [
     "Delete Metadata",
@@ -89,5 +97,8 @@
     "Delete Unused Items"
   ],
   "at": "2026-11-30T00:04:48.558163+00:00",
-  "menu_unverified": true
+  "menu_unverified": true,
+  "improved_at": "2026-12-21T17:17:38.596088+00:00",
+  "improve_note": "메뉴 경로와 단계를 5단계로 정돈하고, 예시 3개와 실수 사례 3개로 보강했습니다.",
+  "doc_verdict": "no_doc"
 }

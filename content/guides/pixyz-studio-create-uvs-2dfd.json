@@ -5,18 +5,18 @@
   "group": "메시 편집 및 변환",
   "name": "Create UVs",
   "title": "Create UVs — 텍스처 매핑을 위해 3D 모델에 자동으로 UV 좌표를 생성하는 기능",
-  "summary": "Pixyz Studio의 Create UVs 기능은 CAD 모델의 복잡한 표면에 텍스처와 라이트맵을 입히기 위한 UV 좌표를 자동으로 생성하는 필수 도구입니다.",
+  "summary": "Pixyz Studio의 Create UVs 기능은 CAD 모델 표면에 텍스처와 라이트맵을 입히기 위한 UV 좌표를 자동으로 생성할 때 쓴다.",
   "when": [
-    "CAD 데이터를 게임 엔진이나 실시간 렌더러로 가져와 텍스처를 입혀야 할 때",
-    "라이트맵(Lightmap) 생성을 위해 겹치지 않는 깨끗한 UV 레이아웃이 필요할 때",
-    "복잡한 어셈블리 모델의 모든 파츠에 일괄적으로 UV를 생성해야 할 때"
+    "CAD 데이터를 게임 엔진으로 내보내 텍스처를 입혀야 할 때",
+    "실시간 렌더링을 위해 겹치지 않는 라이트맵 UV가 필요할 때",
+    "대규모 어셈블리 모델의 모든 파츠에 UV를 일괄 생성할 때"
   ],
   "steps": [
-    "Pixyz Studio를 실행하고 CAD 모델을 불러옵니다 (File > Open).",
-    "왼쪽 Product Structure 패널에서 UV를 생성할 메시나 파츠를 선택합니다.",
-    "메뉴 바에서 UVs > Create UVs 를 클릭하여 대화 상자를 엽니다.",
-    "대화 상자에서 Mapping Type과 Atlas 옵션을 목적에 맞게 설정합니다.",
-    "Execute 버튼을 눌러 UV 생성을 실행하고 Inspector 패널에서 결과를 확인합니다."
+    "Pixyz Studio에서 대상 3D 모델을 불러온다.",
+    "Product Structure 패널에서 UV를 생성할 파츠를 선택한다.",
+    "상단 메뉴에서 UVs를 누르고 Create UVs를 클릭한다.",
+    "대화 상자에서 Mapping Type과 Atlas 설정을 지정한다.",
+    "Execute 버튼을 눌러 UV 좌표 생성을 완료한다."
   ],
   "params": [
     {
@@ -42,25 +42,34 @@
   ],
   "examples": [
     {
-      "title": "실시간 렌더링용 라이트맵 UV 생성",
+      "title": "실시간 렌더러용 라이트맵 UV 생성",
       "steps": [
-        "Product Structure 패널에서 전체 어셈블리를 선택합니다.",
-        "UVs > Create UVs 메뉴를 엽니다.",
-        "Generate Lightmap UVs 옵션을 활성화하고 Execute를 누릅니다."
+        "Product Structure 패널에서 어셈블리 전체를 선택한다.",
+        "UVs > Create UVs 메뉴를 실행한다.",
+        "Generate Lightmap UVs 옵션을 켜고 실행한다."
       ]
     },
     {
-      "title": "단순 형상 파츠에 빠른 텍스처 매핑",
+      "title": "원통형 파츠의 텍스처 매핑",
       "steps": [
-        "원통형 CAD 파츠를 선택합니다.",
-        "UVs > Create UVs 대화 상자를 엽니다.",
-        "Mapping Type을 Cylindrical로 설정한 뒤 실행합니다."
+        "원통 형태의 CAD 메시를 선택한다.",
+        "Create UVs 대화 상자를 연다.",
+        "Mapping Type을 Cylindrical로 설정한다."
+      ]
+    },
+    {
+      "title": "복잡한 어셈블리 일괄 UV 생성",
+      "steps": [
+        "여러 파츠가 포함된 루트 노드를 선택한다.",
+        "Create UVs 옵션 창에서 아틀라스와 패딩을 설정한다.",
+        "Execute를 눌러 전체 파츠에 UV를 한 번에 생성한다."
       ]
     }
   ],
   "mistakes": [
-    "파츠를 선택하지 않고 메뉴를 실행함 → 왼쪽 Product Structure 패널에서 대상 메시를 먼저 선택 후 실행하세요.",
-    "UV 아일랜드 간격이 너무 좁음 → Padding 값을 높여 텍스처 간섭 현상을 방지하세요."
+    "파츠를 선택하지 않고 메뉴를 실행함 → Product Structure 패널에서 대상 메시를 먼저 선택한다.",
+    "텍스처가 서로 겹침 → Padding 값을 높여 아일랜드 간격을 넓힌다.",
+    "라이트맵에 검은 점이 생김 → Generate Lightmap UVs 옵션을 켜서 두 번째 채널을 만든다."
   ],
   "related": [
     "UV Projection",
@@ -92,5 +101,8 @@
     "UV"
   ],
   "at": "2026-11-28T00:46:46.830604+00:00",
-  "menu_unverified": true
+  "menu_unverified": true,
+  "improved_at": "2026-12-21T17:14:28.023181+00:00",
+  "improve_note": "문단 표현을 정돈하고, 단계를 표준 메뉴 경로에 맞게 간결하게 다듬었으며, 실수 항목과 활용 예를 구체화했다.",
+  "doc_verdict": "no_doc"
 }

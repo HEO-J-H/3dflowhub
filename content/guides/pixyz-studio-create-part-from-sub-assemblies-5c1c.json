@@ -5,19 +5,17 @@
   "group": "어셈블리 및 구조",
   "name": "Create Part from Sub-Assemblies",
   "title": "Create Part from Sub-Assemblies — 하위 어셈블리 구조를 단일 파트로 병합하여 관리",
-  "summary": "Pixyz Studio의 Create Part from Sub-Assemblies 기능은 복잡한 CAD 어셈블리 계층에서 하위 어셈블리들을 각각 독립된 단일 파트로 병합하여 구조를 단순화하고 최적화하는 도구입니다.",
+  "summary": "Pixyz Studio의 Create Part from Sub-Assemblies 기능은 복잡한 CAD 어셈블리 계층에서 하위 부품을 단일 파트로 병합하여 씬 구조를 단순화하고 최적화할 때 씁니다.",
   "when": [
-    "임포트한 CAD 파일의 하위 어셈블리 계층이 너무 복잡하여 관리하기 어려울 때",
-    "실시간 렌더링이나 게임 엔진 Export를 위해 불필요한 내부 부품 구조를 하나로 합치고 싶을 때",
-    "대규모 CAD 데이터의 드로우 콜(Draw Call)을 줄이고 성능을 최적화할 때"
+    "임포트한 CAD 파일의 하위 어셈블리 계층이 복잡하여 관리하기 어려울 때",
+    "실시간 렌더링이나 게임 엔진 Export를 위해 내부 부품 구조를 합치고 싶을 때",
+    "대규모 CAD 데이터의 드로우 콜을 줄이고 성능을 최적화할 때"
   ],
   "steps": [
-    "CAD 파일을 Pixyz Studio로 불러옵니다 (File > Open).",
-    "왼쪽 Product Structure(트리) 패널에서 합치고자 하는 대상 하위 어셈블리(Sub-Assembly)를 선택합니다.",
-    "상단 메뉴 바에서 Mesh 탭을 클릭하여 드롭다운 메뉴를 엽니다.",
-    "메뉴에서 Create Part from Sub-Assemblies 항목을 클릭합니다.",
-    "오른쪽 Inspector 패널 및 대화 상자에서 옵션을 확인하고 Execute를 실행합니다.",
-    "Viewport에서 선택한 하위 어셈블리가 하나의 단일 파트로 병합되었는지 확인합니다."
+    "CAD 파일을 Pixyz Studio로 불러옵니다.",
+    "Product Structure 패널에서 병합할 대상 하위 어셈블리를 선택합니다.",
+    "Mesh 탭을 열고 Create Part from Sub-Assemblies를 클릭합니다.",
+    "Inspector 패널에서 옵션을 설정한 뒤 실행합니다."
   ],
   "params": [
     {
@@ -37,23 +35,32 @@
     {
       "title": "자동차 엔진 하위 어셈블리 단순화",
       "steps": [
-        "Product Structure 패널에서 엔진 부품이 포함된 하위 어셈블리 선택",
+        "Product Structure 패널에서 엔진 부품 하위 어셈블리 선택",
         "Mesh > Create Part from Sub-Assemblies 실행",
-        "수많은 세부 너트와 볼트 구조를 하나의 단일 파트로 병합하여 폴리곤 관리 용이화"
+        "세부 볼트와 너트 구조를 단일 파트로 병합"
       ]
     },
     {
       "title": "건축용 기계 장치 최적화",
       "steps": [
         "복잡한 배관 및 밸브 어셈블리 노드 선택",
-        "Create Part from Sub-Assemblies 기능을 적용하여 내부 파츠들을 하나의 외형으로 통합",
-        "씬 전체의 객체 수(Object Count)를 줄여 Viewport 성능 향상"
+        "Create Part from Sub-Assemblies 적용",
+        "내부 파츠를 단일 외형으로 통합하여 객체 수 감소"
+      ]
+    },
+    {
+      "title": "로봇 암 관절 부품 통합",
+      "steps": [
+        "다중 구조로 이루어진 로봇 암 하위 노드 선택",
+        "Mesh 탭에서 파트 생성 도구 실행",
+        "구조를 정리하여 Viewport 조작 속도 개선"
       ]
     }
   ],
   "mistakes": [
-    "원본 계층이 필요한 상태에서 병합함 → Undo(Ctrl+Z)를 실행하거나 원본 CAD 파일을 다시 임포트한 뒤 개별 파트 선택 상태를 확인합니다.",
-    "재질 정보가 엉킴 → Merge Materials 옵션을 켜기 전에 각 부품의 고유 머티리얼 분리 여부를 먼저 확인합니다."
+    "원본 계층이 필요한 상태에서 병합함 → Undo를 실행하거나 원본 파일을 다시 임포트한 뒤 개별 파트 선택 상태를 확인합니다.",
+    "재질 정보가 엉킴 → Merge Materials 옵션을 켜기 전에 각 부품의 고유 머티리얼 분리 여부를 확인합니다.",
+    "병합 후 메쉬가 깨짐 → Weld Vertices 허용 오차 값을 조절하여 다시 실행합니다."
   ],
   "related": [
     "Create Part from Planes",
@@ -85,5 +92,8 @@
     "Sub-Assembly"
   ],
   "at": "2026-11-28T00:46:50.327457+00:00",
-  "menu_unverified": true
+  "menu_unverified": true,
+  "improved_at": "2026-12-21T17:14:43.505476+00:00",
+  "improve_note": "불필요한 반복 수식과 어색한 번역투를 정돈하고, 단계와 실수를 실제 작업 기준에 맞춰 다듬음",
+  "doc_verdict": "no_doc"
 }

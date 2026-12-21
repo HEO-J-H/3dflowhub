@@ -5,19 +5,18 @@
   "group": "데이터 변환",
   "name": "Export to Polygon Formats",
   "title": "Export to Polygon Formats — 최적화된 3D 모델을 FBX, OBJ, STL 등 다양한 ",
-  "summary": "Pixyz Studio에서 최적화된 CAD 모델을 게임 엔진과 시각화 툴에서 사용할 수 있는 FBX, OBJ, glTF 등의 폴리곤(Mesh) 포맷으로 변환하여 내보내는 기능입니다.",
+  "summary": "Pixyz Studio에서 최적화된 CAD 모델을 게임 엔진과 시각화 툴에서 사용할 수 있는 FBX, OBJ, glTF 등의 폴리곤 포맷으로 변환해 내보내는 기능입니다.",
   "when": [
-    "대용량 CAD 데이터를 Unreal Engine이나 Unity 같은 게임 엔진으로 가져가야 할 때",
-    "웹 브라우저나 AR/VR 환경에서 가볍게 로드되는 glTF 또는 USDZ 포맷의 3D 에셋이 필요할 때",
-    "제품 디자인 시각화를 위해 폴리곤 구조로 정돈된 메쉬 파일을 DCC 툴(Blender, 3ds Max, Maya 등)로 넘길 때"
+    "대용량 CAD 데이터를 게임 엔진으로 가져가야 할 때",
+    "웹 브라우저 환경에서 가볍게 로드되는 3D 에셋이 필요할 때",
+    "제품 디자인 시각화를 위해 폴리곤 메쉬 파일을 DCC 툴로 넘길 때"
   ],
   "steps": [
-    "왼쪽 Product Structure (Scene Tree) 패널에서 내보낼 파츠나 어셈블리를 선택합니다.",
-    "상단 메뉴 바에서 File → Export를 선택하거나 Hotkey(Ctrl+Shift+E)를 누릅니다.",
-    "대화 상자에서 형식을 선택하는 드롭다운에서 FBX, OBJ, glTF 또는 USD 중 원하는 폴리곤 포맷을 선택합니다.",
-    "Tessellation(테셀레이션) 옵션에서 폴리곤의 디테일과 허용 오차(Tolerance) 값을 조정하여 메쉬의 밀도를 결정합니다.",
-    "파일 저장 경로와 이름을 지정한 후 Save를 클릭하여 Export를 완료합니다.",
-    "Viewport 및 대상 툴에서 폴리곤 모델의 면 깨짐이나 법선(Normal) 방향을 최종 확인합니다."
+    "Product Structure 패널에서 내보낼 파츠나 어셈블리를 선택한다.",
+    "File 메뉴에서 Export를 누른다.",
+    "포맷 선택 드롭다운에서 원하는 폴리곤 형식을 지정한다.",
+    "Tessellation 옵션에서 허용 오차 값을 조정해 메쉬 밀도를 결정한다.",
+    "파일 경로를 지정한 후 저장해 Export를 완료한다."
   ],
   "params": [
     {
@@ -49,25 +48,33 @@
     {
       "title": "Unreal Engine용 FBX 에셋 Export",
       "steps": [
-        "Product Structure에서 자동차 어셈블리를 선택합니다.",
-        "File → Export를 열고 FBX 포맷을 선택합니다.",
-        "적절한 Tessellation Tolerance를 적용하여 폴리곤 수를 최적화합니다.",
-        "파일을 저장한 뒤 Unreal Engine에 Import하여 확인합니다."
+        "Product Structure에서 어셈블리를 선택한다.",
+        "File에서 Export를 열고 FBX 포맷을 선택한다.",
+        "Tessellation Tolerance를 조절해 폴리곤 수를 최적화한다.",
+        "파일을 저장한 뒤 엔진에서 확인한다."
       ]
     },
     {
       "title": "웹용 glTF 3D 모델 제작",
       "steps": [
-        "웹 뷰어에 올릴 제품 CAD 모델을 선택합니다.",
-        "Export 메뉴에서 glTF 또는 glb 포맷을 선택합니다.",
-        "텍스처와 메쉬 병합 옵션을 설정한 뒤 내보냅니다."
+        "웹 뷰어에 올릴 CAD 모델을 선택한다.",
+        "Export 메뉴에서 glTF 포맷을 선택한다.",
+        "메쉬 병합 옵션을 설정한 뒤 내보낸다."
+      ]
+    },
+    {
+      "title": "3D 프린팅용 STL 파일 변환",
+      "steps": [
+        "출력할 부품을 선택한다.",
+        "Export 창에서 STL 형식을 고른다.",
+        "정밀도를 높이기 위해 오차 범위를 낮게 설정하고 저장한다."
       ]
     }
   ],
   "mistakes": [
-    "Tessellation Tolerance를 너무 낮게 설정함 → 폴리곤 면수가 과도하게 늘어나 파일 용량이 커짐 (적정 오차값을 찾아 테스트하세요)",
-    "스케일 단위가 일치하지 않음 → 다른 툴로 가져갔을 때 모델이 너무 크거나 작게 나옴 (Export 설정에서 Unit Scale을 확인하세요)",
-    "노멀(Normal) 방향이 뒤집힘 → 렌더링 시 면이 투명하게 보임 (Export 전 Fix Normals 기능을 먼저 실행하세요)"
+    "Tessellation Tolerance를 너무 낮게 설정함 → 폴리곤 면수가 과도하게 늘어나 파일 용량이 커진다. 적정 오차값을 찾아 테스트한다.",
+    "스케일 단위가 일치하지 않음 → 다른 툴로 가져갔을 때 모델 크기가 달라진다. Export 설정에서 Unit Scale을 확인한다.",
+    "노멀 방향이 뒤집힘 → 렌더링 시 면이 투명하게 보인다. Export 전 Fix Normals 기능을 먼저 실행한다."
   ],
   "related": [
     "Decimate To Target",
@@ -98,5 +105,8 @@
     "Hotkey"
   ],
   "at": "2026-11-30T00:15:00.896925+00:00",
-  "menu_unverified": true
+  "menu_unverified": true,
+  "improved_at": "2026-12-21T17:18:28.758066+00:00",
+  "improve_note": "단축키 및 메뉴 경로를 표준화하고 불필요한 반복 표현을 정제함",
+  "doc_verdict": "no_doc"
 }

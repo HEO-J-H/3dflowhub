@@ -5,19 +5,18 @@
   "group": "데이터 복구",
   "name": "Reverse Normals",
   "title": "Reverse Normals — 뒤집히거나 잘못 정렬된 면의 법선(Normal) 방향을 반대로 뒤집어 교정",
-  "summary": "Pixyz Studio의 Reverse Normals 기능은 CAD 데이터 변환 과정에서 잘못 뒤집힌 면(Face)의 법선 방향을 정반대로 반전시켜 올바른 쉐이딩과 렌더링 결과를 만들어 주는 도구입니다.",
+  "summary": "Pixyz Studio의 Reverse Normals 기능은 CAD 데이터 변환 과정에서 뒤집힌 면의 법선 방향을 반전해 올바른 쉐이딩을 만드는 도구로, 라이팅이 깨지거나 어둡게 보일 때 사용합니다.",
   "when": [
     "CAD 데이터를 임포트한 후 특정 면만 어둡게 보이거나 라이팅이 깨질 때",
     "면의 법선 방향이 안쪽과 바깥쪽이 뒤섞여 렌더링 오류가 발생할 때",
-    "Orient Normals 등으로 정렬한 뒤 일부 잘못 뒤집힌 면을 수동으로 바로잡아야 할 때"
+    "Orient Normals로 정렬한 뒤 일부 잘못 뒤집힌 면을 수동으로 바로잡아야 할 때"
   ],
   "steps": [
-    "Pixyz Studio를 실행하고 대상 3D 모델을 불러옵니다.",
-    "왼쪽 Product Structure(트리) 패널에서 법선을 뒤집을 파트나 메시를 선택합니다.",
+    "Pixyz Studio에서 대상 3D 모델을 엽니다.",
+    "Product Structure 패널에서 법선을 뒤집을 파트나 메시를 선택합니다.",
     "상단 메뉴 바에서 Mesh를 클릭합니다.",
-    "드롭다운 메뉴에서 Orient Normals 하위 또는 관련 편집 항목에서 Reverse Normals를 선택합니다.",
-    "대화 상자나 Inspector 패널에서 옵션을 확인하고 Execute를 클릭합니다.",
-    "Viewport에서 면의 법선 방향이 올바르게 반전되어 쉐이딩이 정상적으로 표시되는지 확인합니다."
+    "메뉴에서 Reverse Normals를 선택합니다.",
+    "Viewport에서 면의 법선 방향이 반전되어 쉐이딩이 정상적으로 표시되는지 확인합니다."
   ],
   "params": [
     {
@@ -33,23 +32,32 @@
     {
       "title": "내부와 외부가 뒤집힌 CAD 파이프 수정",
       "steps": [
-        "Product Structure 패널에서 문제가 있는 파이프 메시를 선택합니다.",
-        "상단 Mesh 메뉴에서 노멀 관련 기능으로 진입합니다.",
-        "Reverse Normals를 실행해 안쪽을 향하던 면을 바깥쪽으로 뒤집습니다."
+        "Product Structure 패널에서 파이프 메시를 선택합니다.",
+        "Mesh 메뉴에서 Reverse Normals를 실행합니다.",
+        "안쪽을 향하던 면을 바깥쪽으로 뒤집습니다."
       ]
     },
     {
       "title": "일부 면만 어둡게 나오는 어셈블리 모델 수정",
       "steps": [
         "문제가 발생하는 특정 서브 파트를 선택합니다.",
-        "Reverse Normals를 적용하여 잘못 설정된 법선 방향을 바로잡습니다.",
+        "Reverse Normals를 적용하여 법선 방향을 바로잡습니다.",
         "Viewport 렌더링을 확인하여 쉐이딩이 균일해졌는지 검토합니다."
+      ]
+    },
+    {
+      "title": "잘못 정렬된 개별 폴리곤 면 교정",
+      "steps": [
+        "지정된 파트 내부에서 문제가 있는 개별 면을 선택합니다.",
+        "Reverse Normals를 실행해 해당 면의 방향만 반대로 뒤집습니다.",
+        "전체 모델의 라이팅이 매끄럽게 연결되는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
     "전체 모델이 선택된 상태에서 실행하여 정상적인 면까지 뒤집힘 → Product Structure에서 정확한 파트만 선택 후 적용",
-    "Orient Normals와 Reverse Normals를 혼동함 → 전체적인 일괄 정렬은 Orient Normals, 개별 반전은 Reverse Normals 사용"
+    "Orient Normals와 Reverse Normals를 혼동함 → 전체적인 일괄 정렬은 Orient Normals, 개별 반전은 Reverse Normals 사용",
+    "실행 후 쉐이딩 변화가 없음 → Viewport에서 모델을 회전하며 올바른 면이 외곽을 향하는지 다시 확인"
   ],
   "related": [
     "Orient Normals",
@@ -80,5 +88,8 @@
     "Reverse Normals"
   ],
   "at": "2026-11-30T00:04:54.859706+00:00",
-  "menu_unverified": true
+  "menu_unverified": true,
+  "improved_at": "2026-12-21T17:17:47.921020+00:00",
+  "improve_note": "Pixyz Studio의 Reverse Normals 기능 설명과 메뉴 경로를 다듬고, 예시와 실수를 보완함",
+  "doc_verdict": "no_doc"
 }

@@ -5,18 +5,18 @@
   "group": "데이터 최적화",
   "name": "Merge Vertices",
   "title": "Merge Vertices — 지정된 허용 오차 내에 있는 인접 버텍스들을 하나로 병합하여 불필요한 점을 제",
-  "summary": "Pixyz Studio의 Merge Vertices 기능은 인접하거나 겹쳐진 버텍스들을 하나로 병합하여 불필요한 지오메트리를 정리하고 모델링 구조를 최적화합니다. CAD 데이터 변환 시 발생할 수 있는 미세한 틈새를 메우고 폴리곤 구조를 정돈합니다.",
+  "summary": "Pixyz Studio의 Merge Vertices 기능은 지정한 허용 오차 내의 인접한 점을 하나로 병합해 지오메트리를 정리할 때 쓴다.",
   "when": [
-    "CAD 데이터를 임포트한 후 인접한 면 사이에 미세한 틈이나 균열이 보일 때",
-    "중복 생성되거나 불필요하게 쪼개진 버텍스들을 하나로 합쳐 Topology를 정리할 때",
-    "경량화 및 후속 UV 작업이나 Retopology 전 모델 구조를 매끄럽게 다듬을 때"
+    "CAD 데이터를 임포트한 후 인접한 면 사이에 미세한 틈이 보일 때",
+    "중복 생성되거나 쪼개진 Vertex를 합쳐 Topology를 정돈할 때",
+    "경량화나 후속 작업을 위해 모델 구조를 매끄럽게 다듬을 때"
   ],
   "steps": [
-    "왼쪽 Product Structure(트리)에서 병합할 대상 메쉬 파트를 선택합니다.",
-    "상단 메뉴 바에서 Mesh를 클릭합니다.",
-    "하위 메뉴에서 Repair Mesh 또는 관련 클린업 옵션에 접근하여 Vertex 병합 기능을 활성화합니다.",
-    "오른쪽 Inspector 패널에서 허용 오차(Tolerance) 등 세부 병합 조건을 설정합니다.",
-    "Execute 버튼을 눌러 작업을 실행하고 Viewport에서 Vertex가 정상적으로 합쳐졌는지 확인합니다."
+    "Product Structure에서 병합할 대상 메쉬 파트를 선택한다.",
+    "상단 메뉴 바에서 Mesh를 클릭한다.",
+    "하위 메뉴에서 Repair Mesh 기능을 실행한다.",
+    "Inspector 패널에서 Tolerance 등 세부 병합 조건을 설정한다.",
+    "Execute 버튼을 눌러 작업을 실행하고 Viewport에서 확인한다."
   ],
   "params": [
     {
@@ -36,23 +36,32 @@
     {
       "title": "CAD 조립품 틈새 메우기",
       "steps": [
-        "Product Structure에서 틈새가 발생한 CAD 파트를 선택합니다.",
-        "Mesh 메뉴에서 Repair Mesh 기능을 실행합니다.",
-        "Tolerance 값을 조절하여 인접한 버텍스들이 자연스럽게 붙도록 만듭니다."
+        "Product Structure에서 틈새가 발생한 CAD 파트를 선택한다.",
+        "Mesh 메뉴에서 Repair Mesh 기능을 연다.",
+        "Tolerance 값을 조절해 인접한 Vertex가 자연스럽게 붙도록 만든다."
       ]
     },
     {
       "title": "중복 Vertex 정리로 데이터 경량화",
       "steps": [
-        "불필요하게 세분화되거나 겹친 메쉬를 선택합니다.",
-        "Inspector 패널에서 병합 허용 오차를 설정합니다.",
-        "Execute를 눌러 불필요한 Vertex를 제거하고 폴리곤 구조를 최적화합니다."
+        "불필요하게 쪼나 메쉬를 선택한다.",
+        "Inspector 패널에서 병합 허용 오차를 설정한다.",
+        "Execute를 눌러 불필요한 Vertex를 제거한다."
+      ]
+    },
+    {
+      "title": "외곽선 보존하며 Topology 정돈",
+      "steps": [
+        "오픈 외곽선이 포함된 메쉬를 선택한다.",
+        "Repair Mesh 설정을 연다.",
+        "Keep Boundaries 옵션을 켜서 외곽 변형을 방지한다."
       ]
     }
   ],
   "mistakes": [
-    "Tolerance 값을 너무 높게 설정함 → 원치 않는 주요 형태까지 일그러지거나 무너짐. 허용 오차를 낮게 시작하며 점진적으로 조절하세요.",
-    "경계면(Boundary) 옵션을 고려하지 않음 → 열린 모델의 외곽선 형태가 변형됨. Keep Boundaries 옵션을 체크하여 외곽을 유지하세요."
+    "Tolerance 값을 너무 높게 설정함 → 원치 않는 형태가 일그러진다. 허용 오차를 낮게 시작해 점진적으로 조절한다.",
+    "경계면 옵션을 고려하지 않음 → 열린 모델의 외곽선 형태가 변형된다. Keep Boundaries를 켠다.",
+    "단일 파트가 아닌 전체 조립품을 한 번에 선택함 → 의도치 않은 영역까지 병합된다. 대상 파트만 선택한다."
   ],
   "related": [
     "Repair Mesh",
@@ -76,5 +85,8 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-28T01:07:05.809639+00:00"
+  "at": "2026-11-28T01:07:05.809639+00:00",
+  "improved_at": "2026-12-21T17:16:39.028500+00:00",
+  "improve_note": "한국어 AI 말투 규칙을 적용해 문체를 자연스럽게 다듬고 steps와 mistakes를 가이드 기준에 맞춰 정돈함.",
+  "doc_verdict": "no_doc"
 }
