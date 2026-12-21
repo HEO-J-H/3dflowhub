@@ -5,17 +5,17 @@
   "group": "기본 조작",
   "name": "Freeze Transformations",
   "title": "Freeze Transformations — 값 초기화",
-  "summary": "Maya의 Freeze Transformations 기능은 오브젝트의 이동·회전·크기 값을 기준 상태로 되돌릴 때 씁니다. 스케일 변경이나 리깅 작업 전 오류를 방지합니다.",
+  "summary": "Maya의 Freeze Transformations 기능은 오브젝트의 현재 위치와 회전, 크기 값을 새로운 영점(0)과 기준(1)으로 설정할 때 씁니다. 모델링 수정이나 리깅 전 변환 정보를 정리합니다.",
   "when": [
-    "오브젝트 크기를 임의로 조정한 뒤 모디파이어나 디포머를 적용할 때",
-    "캐릭터 리깅을 시작하기 전 관절의 회전값과 축을 정리할 때",
-    "미러링이나 대칭 복사 시 중심축이 어긋나는 것을 방지할 때"
+    "오브젝트 크기를 바꾼 뒤 후속 작업을 진행할 때",
+    "리깅 전 관절의 회전값과 기준축을 정돈할 때",
+    "대칭 복사나 미러링 전 기준 위치를 맞출 때"
   ],
   "steps": [
-    "뷰포트나 아웃라이너에서 변환 값을 초기화할 오브젝트를 선택합니다.",
-    "상단 메뉴에서 Modify 패널을 엽니다.",
-    "Freeze Transformations 항목을 선택합니다.",
-    "Channel Box에서 Translate와 Rotate 값이 0, Scale 값이 1로 바뀌었는지 확인합니다."
+    "변환 값을 초기화할 오브젝트를 뷰포트나 아웃라이너에서 선택합니다.",
+    "메뉴 바에서 Modify를 누릅니다.",
+    "Freeze Transformations를 선택해 현재 변환 값을 영점으로 설정합니다.",
+    "Channel Box에서 Translate와 Rotate 값이 0, Scale 값이 1로 고정되었는지 확인합니다."
   ],
   "params": [
     {
@@ -37,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "소품 크기 변경 후 Modifier 적용",
+      "title": "크기 변경 후 수정 작업",
       "steps": [
-        "오브젝트 크기를 임의로 키운 뒤 Channel Box에서 Scale 값이 1이 아닌 상태를 확인합니다.",
-        "Modify 패널에서 Freeze Transformations를 실행합니다.",
-        "Scale 값이 1로 재설정되어 후속 작업에서 왜곡이 생기지 않습니다."
+        "오브젝트 크기를 키운 뒤 Channel Box에서 값이 1이 아닌 상태를 확인합니다.",
+        "Modify에서 Freeze Transformations를 실행합니다.",
+        "Scale 값이 1로 고정되어 왜곡이 줄어듭니다."
       ]
     },
     {
-      "title": "리깅 전 조인트 회전값 정리",
+      "title": "리깅 전 회전값 정리",
       "steps": [
-        "캐릭터 관절 배치를 마친 조인트를 선택합니다.",
-        "Freeze Transformations를 실행해 회전값을 0으로 맞춥니다.",
-        "축 정렬을 바르게 유지해 관절 오류를 방지합니다."
+        "캐릭터 관절을 배치한 뒤 조인트를 선택합니다.",
+        "Freeze Transformations를 실행해 회전값을 맞춥니다.",
+        "축 기준을 바르게 유지합니다."
       ]
     },
     {
       "title": "대칭 복사 전 기준 맞추기",
       "steps": [
-        "비대칭으로 배치된 모델링의 위치와 회전값을 점검합니다.",
-        "Modify 패널에서 Freeze Transformations를 실행합니다.",
-        "축 기준이 바르게 정렬되어 미러링 작업이 정확하게 이루어집니다."
+        "모델링의 위치와 회전값을 점검합니다.",
+        "Modify에서 Freeze Transformations를 실행합니다.",
+        "축 기준이 정렬되어 대칭 복사가 바르게 이루어집니다."
       ]
     }
   ],
   "mistakes": [
-    "스케일을 바꾼 채 Freeze를 하지 않음 → Modifier 적용 시 두께가 찌그러짐 (해결: Modify 패널에서 Freeze Transformations 실행)",
-    "히스토리가 남아있는 상태에서 실행 → 예상치 못한 변형 발생 (해결: Edit 패널에서 Delete by Type → History를 먼저 실행한 뒤 Freeze)",
-    "컴포넌트 모드에서 실행 → 채널 값이 초기화되지 않음 (해결: 오브젝트 모드로 전환한 뒤 다시 실행)"
+    "스케일을 바꾼 채 Freeze를 하지 않음 → 후속 작업 시 두께가 찌그러짐 (해결: Modify 메뉴에서 Freeze Transformations 실행)",
+    "히스토리가 남은 상태에서 실행 → 원치 않는 변형 발생 (해결: Edit 메뉴에서 Delete by Type의 History를 실행한 뒤 Freeze)",
+    "컴포넌트 모드에서 실행 → 채널 값이 초기화되지 않음 (해결: 오브젝트 모드로 바꾼 뒤 실행)"
   ],
   "related": [
     "Center Pivot",
@@ -93,7 +93,10 @@
     "Freeze Transformations"
   ],
   "at": "2026-11-07T09:59:18.125118+00:00",
-  "improved_at": "2026-12-10T12:54:00.597978+00:00",
-  "improve_note": "메뉴 경로를 명확히 다듬고 검색 요약 글자 수를 90~150자로 맞추었으며, 실무 예시와 실수 해결법을 보완함",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Freeze%20Transformations"
+  "improved_at": "2026-12-21T09:01:38.260541+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 메뉴 경로를 수정하고 한국어 표현을 다듬음",
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Freeze%20Transformations",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T09:01:38.260541+00:00",
+  "checked_by": "ai-doc"
 }
