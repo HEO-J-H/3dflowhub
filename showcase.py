@@ -191,9 +191,9 @@ SPAM_TOPIC = ("-setup", "-windows", "-windows-11", "-pc", "-download", "-crack",
 
 def _spam_repo(x: dict) -> bool:
     """상용 프로그램 '설치 파일' 미끼 저장소 (12/21 Octane·Megascans 가짜 다운로드 페이지 — 악성코드 유포 흔한 수법).
-    주제(topic) 수십 개를 '이름-windows·-setup·-pc' 식으로 도배하는 게 공통 표시."""
+    주제(topic)를 '이름-windows·-setup·-pc' 식으로 도배하는 게 공통 표시."""
     ts = x.get("topics") or []
-    return len(ts) > 15 or sum(t.endswith(SPAM_TOPIC) for t in ts) >= 2
+    return sum(t.endswith(SPAM_TOPIC) for t in ts) >= 2  # 주제 수만으론 안 됨: 정상 작품도 16~20개 (HoloBurn·LumReels 등)
 
 
 def _github_web(n: int = 3, days: int = 21) -> list[dict]:

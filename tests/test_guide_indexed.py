@@ -120,3 +120,7 @@ def test_showcase_spam_repo():
     spam = {"topics": ["3d", "otoy-octanerender-2025-setup", "otoy-octanerender-2025-windows", "otoy-windows"]}
     assert showcase._spam_repo(spam)
     assert not showcase._spam_repo({"topics": ["threejs", "webgl", "3d"]})
+    many = {"topics": ["agent-skills", "claude-code", "threejs", "webgl", "remotion", "manim", "cursor", "codex",
+                       "mcp-server", "motion-graphics", "explainer-video", "data-visualization", "video-generation",
+                       "youtube-automation", "product-launch", "code-animation", "faceless-youtube"]}
+    assert not showcase._spam_repo(many)  # 주제가 많아도 정상 작품은 통과
