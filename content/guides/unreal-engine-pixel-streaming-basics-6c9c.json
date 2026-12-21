@@ -5,19 +5,17 @@
   "group": "내보내기",
   "name": "Pixel Streaming basics",
   "title": "Pixel Streaming — 웹으로 보기",
-  "summary": "Unreal Engine Pixel Streaming 기능으로 고사양 3D 콘텐츠를 웹 브라우저로 실시간 스트리밍하는 방법입니다. 설치 없이 웹에서 프로젝트를 공유할 때 씁니다.",
+  "summary": "Unreal Engine Pixel Streaming 기능으로 고사양 3D 렌더링 프레임과 Audio를 웹 브라우저로 실시간 스트리밍하는 방법입니다. 설치 없이 웹에서 콘텐츠를 공유할 때 씁니다.",
   "when": [
-    "별도의 설치나 다운로드 없이 웹 브라우저에서 고품질 Unreal Engine 프로젝트를 실행하고 싶을 때",
-    "웹 기반 제품 컨피규레이터나 실시간 건축 시각화 프레젠테이션을 구축할 때",
-    "모바일 기기나 저사양 PC에서 고사양 3D 렌더링 콘텐츠를 실행해야 할 때"
+    "설치나 다운로드 없이 웹 브라우저로 Unreal Engine 3D 콘텐츠를 실행하고 싶을 때",
+    "모바일 기기나 저사양 PC에서 고사양 렌더링 화면을 실시간으로 스트리밍할 때",
+    "원격 사용자가 웹 인터페이스를 통해 3D Application과 상호작용해야 할 때"
   ],
   "steps": [
-    "Edit 패널 → Plugins 메뉴를 엽니다.",
-    "Plugins 창에서 Pixel Streaming을 검색하여 체크박스를 활성화한 후 Unreal Engine을 재시작합니다.",
-    "Project Settings 패널 → Maps & Modes에서 Default Maps와 Default Modes 설정을 확인합니다.",
-    "릴리즈 빌드 패키징 시 Pixel Streaming 플러그인에 포함된 시그널링 서버 파일을 함께 준비합니다.",
-    "명령줄 인자에 Pixel Streaming에 사용할 Instance IP와 포트 번호를 지정하여 실행합니다.",
-    "웹 브라우저를 열고 지정된 서버 주소로 접속해 Viewport 화면이 정상적으로 스트리밍되는지 확인합니다."
+    "Unreal Engine 에디터에서 Edit 패널 → Plugins 메뉴를 엽니다.",
+    "Plugins 창에서 Pixel Streaming을 검색하여 활성화하고 엔진을 재시작합니다.",
+    "패키징된 Application을 Desktop PC나 클라우드 서버에서 실행합니다.",
+    "웹 브라우저를 열고 시그널링 서버 주소로 접속해 스트리밍 화면을 확인합니다."
   ],
   "params": [
     {
@@ -43,35 +41,32 @@
   ],
   "examples": [
     {
-      "title": "웹 기반 자동차 커스터마이저 구축",
+      "title": "웹 브라우저로 3D 콘텐츠 공유",
       "steps": [
-        "차량 3D 모델과 재질을 설정한 Unreal Engine 프로젝트를 준비합니다.",
-        "Pixel Streaming 플러그인을 활성화하고 프로젝트를 패키징합니다.",
-        "시그널링 서버를 실행하고 웹 브라우저에서 접속하여 실시간으로 차량 옵션을 변경합니다."
+        "Unreal Engine 프로젝트에서 Pixel Streaming 플러그인을 활성화합니다.",
+        "프로젝트를 패키징하고 웹 서버 환경에서 구동합니다.",
+        "Client 기기의 웹 브라우저로 접속해 실시간 렌더링 화면을 조작합니다."
       ]
     },
     {
-      "title": "원격 건축 시각화 프레젠테이션",
+      "title": "원격 에디터 스트리밍 테스트",
       "steps": [
-        "건축물 Interior 씬에 Lumen 설정을 적용합니다.",
-        "클라우드 서버 또는 로컬 고사양 PC에 프로젝트를 배포하고 스트리밍 포트를 개방합니다.",
-        "Client가 웹 브라우저로 접속해 공간을 탐색합니다."
+        "Unreal Editor 내에서 Pixel Streaming 전용 툴바 기능을 사용합니다.",
+        "에디터 화면과 Audio를 원격 브라우저로 스트리밍합니다."
       ]
     },
     {
-      "title": "가상 쇼룸 스트리밍",
+      "title": "모바일 기기에서 실시간 3D 인터랙션",
       "steps": [
-        "Unreal Engine 5 프로젝트에 고품질 실내 씬을 제작합니다.",
-        "Sequencer를 이용해 카메라 무브먼트를 설정합니다.",
-        "Pixel Streaming 플러그인을 활성화하고 프로젝트를 패키징합니다.",
-        "시그널링 서버를 실행하고 웹 브라우저에서 접속해 가상 쇼룸을 체험합니다."
+        "모바일 웹 브라우저를 열어 스트리밍 주소로 접속합니다.",
+        "터치 입력 지원 인터페이스를 통해 원격 3D 콘텐츠와 상호작용합니다."
       ]
     }
   ],
   "mistakes": [
-    "방화벽이나 포트 포워딩 설정 누락 → 포트 번호를 방화벽에서 허용하고 공유기 포트 포워딩을 설정합니다.",
-    "웹 브라우저 코덱 호환성 문제 → 최신 크롬이나 엣지 브라우저를 사용하며 하드웨어 가속 상태를 확인합니다.",
-    "시그널링 서버 연결 실패 → Node.js 버전과 서버 실행 경로가 올바른지 확인합니다."
+    "추가 Software 설치 시도 → 웹 브라우저 기반이므로 별도의 Client 설치가 필요 없습니다.",
+    "서버 연결 실패 → Signalling Server와 웹 서비스 스택이 올바르게 실행되었는지 확인합니다.",
+    "입력 지연 또는 화질 저하 → Stream Tuning Guide를 참고해 최적화 설정을 조정합니다."
   ],
   "related": [
     "Path Tracer",
@@ -116,7 +111,10 @@
       ]
     }
   ],
-  "improved_at": "2026-12-10T17:45:32.589609+00:00",
-  "improve_note": "메뉴 경로를 정확한 패널 명칭으로 수정하고, 요약문을 검색 최적화 기준에 맞게 압축했습니다.",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Pixel%20Streaming%20basics"
+  "improved_at": "2026-12-21T12:21:37.042918+00:00",
+  "improve_note": "문서에 기반하여 잘못된 메뉴 경로와 설정을 수정하고 불필요한 추측 내용을 제거함.",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Pixel%20Streaming%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T12:21:37.042918+00:00",
+  "checked_by": "ai-doc"
 }
