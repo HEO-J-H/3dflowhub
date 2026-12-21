@@ -5,18 +5,18 @@
   "group": "시뮬레이션",
   "name": "POP particles basics",
   "title": "POP — Particle 기초",
-  "summary": "Houdini POP Network에서 Particle의 발생, 힘, 충돌을 제어해 불꽃, 연기, 먼지 같은 동적 효과를 만드는 기능입니다. 파편이나 먼지 시뮬레이션을 구현할 때 사용합니다.",
+  "summary": "Houdini POP Network에서 Particle의 발생과 힘을 제어해 불꽃, 연기, 먼지 같은 효과를 만드는 기능입니다. 파편이나 먼지 시뮬레이션을 구현할 때 사용합니다.",
   "when": [
     "폭발이나 충격으로 흩어지는 파편을 만들 때",
-    "바람이나 중력에 날리는 먼지, 연기 시뮬레이션을 구현할 때",
-    "오브젝트 표면이나 특정 지점에서 입자들이 쏟아져 나오는 효과를 낼 때"
+    "바람이나 중력에 날리는 먼지 시뮬레이션을 구현할 때",
+    "오브젝트 표면이나 특정 지점에서 입자가 쏟아져 나오는 효과를 낼 때"
   ],
   "steps": [
     "Network View에서 Tab 키를 누르고 Geometry 노드를 만들어 들어간다.",
-    "Geometry 내부에서 Tab 키를 누르고 소스로 쓸 Grid SOP나 Box SOP를 만든다.",
+    "Geometry 내부에서 Tab 키를 누르고 Grid SOP나 Box SOP를 만든다.",
     "Tab 키를 누르고 POP Network 노드를 생성한 뒤, 첫 번째 입력단자에 지오메트리를 연결한다.",
     "POP Network 내부로 들어가 POP Source와 POP Object 노드가 있는지 확인한다.",
-    "Tab 키를 누르고 POP Gravity 노드를 만들어 POP Source와 연결한다.",
+    "Tab 키를 누르고 POP Gravity 노드를 만들어 노드 망에 추가한다.",
     "Scene View에서 재생 버튼을 눌러 Particle이 떨어지는 모습을 확인한다."
   ],
   "params": [
@@ -58,23 +58,23 @@
       "title": "오브젝트 표면에서 튀어 오르는 불꽃 파편",
       "steps": [
         "메시 오브젝트를 POP Network의 입력에 연결한다.",
-        "POP Source의 Emission Type을 설정해 표면에서 입자가 나오게 한다.",
+        "POP Source에서 표면 방출 설정을 적용한다.",
         "POP Drag와 POP Gravity를 조합해 파편이 흩어지게 만든다."
       ]
     },
     {
       "title": "충돌체와 반응하는 Particle 바운스",
       "steps": [
-        "지오메트리 네트워크에 Collision 오브젝트를 배치한다.",
-        "POP Network 내부에서 POP Collision Detect 노드를 추가한다.",
-        "Particle이 충돌면에 닿았을 때 튕겨 나가는 수치를 조정한다."
+        "지오메트리 네트워크에 충돌용 오브젝트를 배치한다.",
+        "POP Network 내부에서 충돌 관련 노드를 추가한다.",
+        "입력이 닿았을 때 튕겨 나가는 수치를 조정한다."
       ]
     }
   ],
   "mistakes": [
-    "Particle이 보이지 않음 → Scene View 우측 디스플레이 툴바에서 Particle 가시성이 꺼져 있는지 확인하고 켠다.",
-    "Particle이 무한정 쌓여 버벅임 → Life Expectancy 값을 주어 일정 시간이 지나면 소멸하도록 설정한다.",
-    "시뮬레이션이 재생되지 않음 → Timeline의 재생 버튼을 눌렀는지, 네트워크 내부 노드 연결을 확인한다."
+    "Particle이 보이지 않음 → Scene View Display이 옵션에서 Particle 가시성이 꺼져 있는지 확인한다.",
+    "Particle이 쌓여 무거워짐 → Life Expectancy 값을 주어 일정 시간이 지나면 소멸하도록 설정한다.",
+    "시뮬레이션이 멈춰 있음 → Timeline 재생 상태와 네트워크 노드 연결을 확인한다."
   ],
   "related": [
     "POP Source",
@@ -106,6 +106,8 @@
     "POP Net"
   ],
   "at": "2026-11-07T00:27:34.667431+00:00",
-  "improved_at": "2026-12-10T00:01:46.167870+00:00",
-  "improve_note": "단계 문장을 간결한 평서문으로 다듬고, 세 번째 예시를 추가하여 실무 활용 사례를 보완함."
+  "improved_at": "2026-12-21T00:39:46.609721+00:00",
+  "improve_note": "문서 내 POP 관련 상세 메뉴 경로가 명시되지 않아 일반 지식 기반으로 단계를 다듬고, 불필요한 서술을 정돈함.",
+  "doc_verdict": "not_found",
+  "check_flag": "공식 문서에서 확인 안 됨"
 }
