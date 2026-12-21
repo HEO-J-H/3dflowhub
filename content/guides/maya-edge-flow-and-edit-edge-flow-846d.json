@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "Edge flow and Edit Edge Flow",
   "title": "Edit Edge Flow",
-  "summary": "Maya의 Edit Edge Flow 기능은 선택한 에지의 곡률 흐름을 유지하며 부드러운 형태로 정렬해 주는 도구입니다. 하드서페이스 모델링에서 원형 홀이나 곡면의 흐름을 정리할 때 씁니다.",
+  "summary": "Maya의 Edit Edge Flow 기능은 선택한 에지의 위치를 주변 메시 곡률에 맞춰 정돈할 때 씁니다. Edit Mesh 메뉴에서 에지 흐름을 유지하며 부드럽게 바꿉니다.",
   "when": [
-    "원형 구멍 주변의 찌그러진 폴리곤 흐름을 원형으로 매끄럽게 정리할 때",
-    "캐릭터 얼굴이나 유기적 형태의 에지 루프 곡선을 부드럽게 다듬을 때",
-    "서브디비전 적용 전후로 에지의 탄성과 곡률을 자연스럽게 연결할 때"
+    "폴리곤 메시의 주변 곡률에 맞춰 에지 위치를 정돈할 때",
+    "에지 루프의 곡선 연속성을 유지하며 부드럽게 연결할 때",
+    "Edit Mesh 메뉴에서 에지 흐름을 자동으로 맞출 때"
   ],
   "steps": [
-    "Viewport에서 오브젝트를 우클릭하고 Edge 모드를 선택합니다.",
-    "정리할 에지 루프를 더블클릭해 전체를 선택합니다.",
-    "메뉴 경로 Modify > Edit Mesh > Edit Edge Flow를 실행합니다.",
-    "채널 박스에서 Adjust Edge Flow 값을 조절해 곡률을 맞춥니다."
+    "메시에서 에지를 선택합니다.",
+    "인접하지 않은 에지 루프를 2개 이하로 선택합니다.",
+    "Edit Mesh → Edit Edge Flow를 실행합니다.",
+    "In-View Editor에서 Adjust Edge Flow 속성을 조절합니다."
   ],
   "params": [
     {
@@ -33,32 +33,31 @@
   ],
   "examples": [
     {
-      "title": "기계 부품 원형 구멍 주변 정리",
+      "title": "폴리곤 메시 곡률 맞추기",
       "steps": [
-        "구멍 주변의 에지 루프를 선택합니다.",
-        "Edit Mesh > Edit Edge Flow를 실행합니다.",
-        "Adjust Edge Flow 값을 1로 설정해 원형 흐름을 만듭니다."
+        "메시에서 정렬할 에지를 선택합니다.",
+        "Edit Mesh → Edit Edge Flow를 실행합니다."
       ]
     },
     {
-      "title": "캐릭터 어깨 곡선 흐름 다듬기",
+      "title": "에지 흐름 미세 조정",
       "steps": [
-        "어깨와 팔로 이어지는 에지 루프를 선택합니다.",
-        "Edit Edge Flow를 실행해 울퉁불퉁한 면을 정리합니다."
+        "In-View Editor를 엽니다.",
+        "Adjust Edge Flow 값을 변경해 곡률을 맞춥니다."
       ]
     },
     {
-      "title": "실린더 측면 곡면 정돈",
+      "title": "직선 에지 정돈",
       "steps": [
-        "실린더 중심부를 가로지르는 에지 루프를 선택합니다.",
-        "Edit Edge Flow를 실행하여 주변 면과 부드럽게 이어지도록 맞춥니다."
+        "에지 루프를 선택합니다.",
+        "Edge Transform Constraint로 에지를 곧게 폅니다."
       ]
     }
   ],
   "mistakes": [
-    "전체 에지 루프가 아닌 일부 에지만 선택함 → 에지를 더블클릭해 완전한 루프를 선택한 뒤 실행합니다.",
-    "스케일이나 회전 값이 초기화되지 않음 → Modify > Freeze Transformations를 먼저 실행한 뒤 적용합니다.",
-    "오브젝트에 히스토리가 남아 있음 → Edit > Delete by Type > History를 실행한 뒤 다시 시도합니다."
+    "3개 이상의 에지 루프를 선택함 → 인접하지 않은 에지 루프를 2개 이하로 선택합니다.",
+    "에지가 잘 안 휘어짐 → Adjust Edge Flow 값을 1로 설정해 곡률을 맞춥니다.",
+    "결과를 수정하고 싶음 → In-View Editor의 polyEditEdgeFlow 노드 속성을 조절합니다."
   ],
   "related": [
     "Insert Edge Loop Tool",
@@ -95,8 +94,11 @@
     ],
     "fix_hint": "UI 명칭이나 외래어 표기는 정확한 영어 원문과 표준 한글 표기를 사용하고 오타가 없도록 검수하세요."
   },
-  "improved_at": "2026-12-11T03:27:05.700707+00:00",
-  "improve_note": "메뉴 경로 수정 및 예시 3개 구성, 자연스러운 한국어 문체로 교정함",
+  "improved_at": "2026-12-21T22:16:16.012369+00:00",
+  "improve_note": "메뉴 경로 수정 및 공식 문서 기반으로 내용 정돈",
   "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Edge%20flow%20and%20Edit%20Edge%20Flow",
-  "vid_ok": "2026-12-21T16:42:03+00:00"
+  "vid_ok": "2026-12-21T16:42:03+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T22:16:16.012369+00:00",
+  "checked_by": "ai-doc"
 }
