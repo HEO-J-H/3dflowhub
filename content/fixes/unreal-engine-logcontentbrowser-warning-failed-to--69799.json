@@ -4,25 +4,26 @@
   "tool": "Unreal Engine",
   "error": "LogContentBrowser: Warning: Failed to load asset because file is corrupted",
   "title": "LogContentBrowser: Warning: Failed to load asset because file is corrupted 해결 방법",
-  "summary": "Unreal Engine에서 에셋을 불러오는 도중 파일이 손상되어 로딩에 실패할 때 발생하는 경고입니다. 주로 비정상 종료나 잘못된 파일 동기화로 인해 발생합니다.",
+  "summary": "Unreal Engine에서 에셋 파일이 손상되어 로딩에 실패하는 경고입니다. 비정상 종료나 형상 관리 오류가 주된 원인이며, 에셋 새로고침이나 파일 재다운로드로 해결할 수 있습니다.",
   "causes": [
-    "저장 중 에디터 비정상 종료로 인한 파일 손상",
-    "Git 또는 Perforce 등의 형상 관리 툴에서 파일이 불완전하게 다운로드됨",
-    "하드디스크 배드 섹터나 파일 시스템 오류"
+    "저장 중 비정상 종료 — 에디터가 파일을 기록하는 도중 강제로 꺼졌는지 확인",
+    "형상 관리 동기화 오류 — Git이나 Perforce에서 .uasset 파일이 불완전하게 받아졌는지 확인",
+    "파일 시스템 손상 — 디스크 오류나 비정상적인 종료로 파일 헤더가 깨졌는지 확인"
   ],
   "steps": [
-    "Content Browser에서 문제가 발생하는 에셋 우클릭",
+    "Content Browser 패널에서 문제가 발생한 에셋 Mouse 우클릭",
     "Context 메뉴에서 Asset Actions → Reload 선택",
-    "문제가 지속되면 형상 관리 툴에서 해당 에셋 파일을 Revert 또는 Get Latest 버전으로 재다운로드",
-    "백업 파일이 있는 경우 Saved/Backup 폴더에서 이전 버전을 복원"
+    "에셋이 복구되지 않으면 형상 관리 툴(Git/Perforce)에서 해당 파일을 Revert 또는 최신 버전으로 재다운로드",
+    "프로젝트 폴더 내 Saved/Backup 디렉토리에서 이전 버전의 백업 파일(.uasset 또는 .umap) 확인",
+    "백업 파일을 Content Browser가 위치한 원래 경로로 복사한 뒤 에디터를 재시작"
   ],
   "check": [
-    "Content Browser에서 해당 에셋이 깨지지 않고 정상적으로 썸네일과 함께 표시되는지 확인",
-    "Output Log 패널에 LogContentBrowser 경고가 사라졌는지 확인"
+    "Content Browser에서 에셋 썸네일과 아이콘이 정상적으로 표시되는지 확인",
+    "Output Log 패널에서 LogContentBrowser 관련 경고가 더 이상 출력되지 않는지 확인"
   ],
   "prevent": [
-    "대용량 에셋 저장 중에는 엔진 강제 종료를 피하고 정상적으로 저장 완료 대기",
-    "형상 관리 툴 사용 시 바이너리 파일(.uasset, .umap)이 온전하게 동기화되었는지 확인"
+    "대용량 에셋을 저장하는 동안 엔진을 강제로 종료하지 않고 저장이 완전히 끝날 때까지 대기",
+    "형상 관리 툴을 사용할 때 바이너리 파일 확장자(.uasset, .umap)가 누락 없이 온전하게 동기화되었는지 확인"
   ],
   "keywords": [
     "Unreal 에셋 로드 실패",
@@ -46,5 +47,21 @@
       "author": "Gideon Works"
     }
   ],
-  "visuals_at": "2026-12-21T01:09:11+00:00"
+  "visuals_at": "2026-12-21T01:09:11+00:00",
+  "improved_at": "2026-12-21T01:39:30+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "LogLinker: Warning: Can't find file for asset → 참조된 다른 에셋이 누락되었거나 경로가 변경된 경우이므로 Redirector를 정리하거나 누락된 파일을 원래 경로로 복원합니다.",
+    "LogPackageLocalizationCache: Warning: Package failed to load → 로컬라이제이션 파일이나 메타데이터 Package가 손상된 경우이므로 해당 로컬 Package를 재생성하거나 재동기화합니다."
+  ],
+  "faq": [
+    {
+      "q": "에셋을 우클릭했는데 Reload 메뉴가 비활성화되어 있어요.",
+      "a": "파일이 완전히 깨져 메모리에 올라가지 못한 상태이므로, Content Browser에서 해당 에셋을 삭제한 후 형상 관리 툴에서 파일을 다시 받아오거나 백업 파일을 복원해야 합니다."
+    },
+    {
+      "q": "백업 파일은 어디서 찾을 수 있나요?",
+      "a": "프로젝트 폴더 안의 Saved/Backup 폴더에 자동 백업된 .uasset 파일들이 저장되어 있습니다. 날짜와 이름을 확인한 뒤 원래 Content 폴더의 경로에 붙여넣어 사용합니다."
+    }
+  ]
 }

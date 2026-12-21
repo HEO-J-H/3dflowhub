@@ -4,26 +4,26 @@
   "tool": "Unreal Engine",
   "error": "LogBlueprint: Warning: Blueprint generated class has compilation errors",
   "title": "LogBlueprint: Warning: Blueprint generated class has compilation errors 해결 방법",
-  "summary": "Unreal Engine에서 Blueprint를 컴파일할 때 노드 연결 오류나 변수 참조 문제로 인해 Compile에 실패했음을 알리는 경고 및 오류 메시지입니다.",
+  "summary": "Unreal Engine에서 Blueprint Compile 시 노드 연결 끊김이나 변수 참조 오류로 실패할 때 발생하는 메시지입니다. 컴파일러 결과 창에서 원인 노드를 확인하고 끊어진 핀을 다시 연결하거나 삭제하여 해결합니다.",
   "causes": [
-    "Blueprint 내부에 연결이 끊어진 노드나 잘못된 함수 호출이 존재할 때",
-    "참조하던 부모 클래스나 인터페이스, 구조체의 변수 타입이나 이름이 변경되었을 때",
-    "삭제된 에셋이나 함수를 Graph 내에서 계속 참조하고 있을 때"
+    "노드 연결 끊김 — Blueprint Graph 내부에서 실행 핀이나 데이터 핀이 끊어져 있는지 컴파일러 결과 확인",
+    "참조 대상 변경 — 부모 클래스나 구조체의 변수 타입·이름이 바뀌어 기존 노드가 유효하지 않은지 확인",
+    "삭제된 에셋 참조 — 이미 삭제된 함수나 에셋을 Graph가 계속 호출하고 있는지 확인"
   ],
   "steps": [
-    "Content Browser에서 오류가 발생한 Blueprint를 엽니다.",
-    "Compile 버튼을 눌러 Details 패널 또는 Compiler Results 창에서 구체적인 오류 노드와 메시지를 확인합니다.",
-    "Compile 오류 메시지에 표시된 링크를 클릭하여 문제가 발생한 노드로 이동합니다.",
-    "빨간색으로 표시되거나 끊어진 핀(Pin)을 올바르게 다시 연결하거나 불필요한 노드를 제거합니다.",
-    "상단의 Compile 버튼을 다시 눌러 오류가 사라졌는지 확인하고 Save 합니다."
+    "Content Browser에서 오류가 발생한 Blueprint 에셋을 더블클릭하여 엽니다.",
+    "상단 툴바의 Compile 버튼을 클릭하거나 F7 키를 눌러 Compiler Results 창에서 구체적인 오류 노드와 메시지를 확인합니다.",
+    "Compiler Results 창에 표시된 오류 메시지나 링크를 클릭하여 문제가 발생한 Graph 내 노드로 이동합니다.",
+    "빨간색 테두리로 표시되거나 붉은색으로 끊어진 핀(Pin)을 확인하고 올바른 타입의 핀과 다시 연결하거나 불필요한 노드를 선택 후 Delete 키로 제거합니다.",
+    "상단의 Compile 버튼을 다시 눌러 초록색 체크(✔) 아이콘으로 바뀌는지 확인하고 Save 합니다."
   ],
   "check": [
-    "Blueprint 상단의 Compile 버튼 아이콘이 빨간색 X 표시나 느낌표 없이 초록색 체크(✔) 아이콘으로 바뀝니다.",
-    "Compiler Results 창에 Compile 오류와 경고 메시지가 더 이상 나타나지 않습니다."
+    "Blueprint 에디터 상단의 Compile 버튼 아이콘에 빨간색 X 표시나 느낌표가 사라지고 초록색 체크(✔) 아이콘이 표시됩니다.",
+    "Compiler Results 창과 Output Log에 더 이상 Compile 관련 오류나 경고 메시지가 나타나지 않습니다."
   ],
   "prevent": [
     "변수나 함수 이름을 변경하기 전에 해당 요소를 참조하는 다른 블루프린트나 노드가 있는지 확인합니다.",
-    "에셋을 삭제하거나 이동할 때 반드시 Reference Viewer를 통해 의존 관계를 먼저 검토합니다."
+    "에셋을 삭제하거나 이동할 때 반드시 우클릭 후 Reference Viewer를 통해 의존 관계를 검토합니다."
   ],
   "keywords": [
     "Blueprint Compile 오류",
@@ -46,5 +46,21 @@
       "author": "Tara Lee Stories, LLC"
     }
   ],
-  "visuals_at": "2026-12-21T01:09:11+00:00"
+  "visuals_at": "2026-12-21T01:09:11+00:00",
+  "improved_at": "2026-12-21T01:39:56+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "인터페이스 함수 누락 — 구현해야 할 인터페이스 함수가 빠졌을 경우 Class Settings 패널에서 Interfaces 항목을 확인하고 누락된 함수를 구현합니다.",
+    "순환 참조 경고 — Blueprint 간 상호 참조로 Compile 순서가 꼬일 경우 공통 데이터를 독립된 구조체나 데이터 테이블로 분리합니다."
+  ],
+  "faq": [
+    {
+      "q": "컴파일 버튼을 눌렀는데 오류가 너무 많이 나와요. 어디부터 봐야 하나요?",
+      "a": "Compiler Results 창의 가장 첫 번째 줄에 나오는 오류를 먼저 해결하세요. 첫 번째 오류 때문에 연쇄적으로 발생한 경고나 오류가 많습니다."
+    },
+    {
+      "q": "노드를 다 지웠는데도 계속 컴파일 에러가 납니다.",
+      "a": "컴파일러가 캐시를 유지하고 있을 수 있으니 Blueprint 창을 닫고 프로젝트 폴더의 Intermediate 폴더를 삭제한 뒤 에디터를 다시 엽니다."
+    }
+  ]
 }
