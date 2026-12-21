@@ -1484,6 +1484,12 @@ def normalize_summary(data: dict, item: dict) -> dict:
 OFF_TOPIC_WORDS = ["hardware", "smartphone", "phone", "iphone", "galaxy", "ps5", "xbox", "nintendo switch",
                    "laptop", "gpu review", "cpu", "processor", "하드웨어", "스마트폰", "스마트 폰", "핸드폰",
                    "그래픽카드 리뷰", "프로세서"]
+# 12/21 2D·영상 편집·데이터센터·할인·감원 소식 (사장님: Premiere·Photoshop ARM 최적화 글) — 3D 어휘 2개 이상이면 통과.
+# 이미 실린 글에도 적용하는 건 이 목록만 (위 하드웨어 단어를 예전 글에 쓰면 Blender Fumaris·Godot CPU 최적화 같은 3D 글까지 내려감)
+OFF_TOPIC_NEWS_WORDS = ["procreate", "indesign", "lightroom", "kubernetes", "쿠버네티스", "nccl", "dcgm",
+                        "black friday", "블랙프라이데이", "블랙 프라이데이", "creative cloud pro", "감원"]
+OFF_TOPIC_WORDS += OFF_TOPIC_NEWS_WORDS
+OFF_TOPIC_CATEGORIES = {"Premiere Pro", "Procreate", "NVIDIA DCGM", "NVIDIA Mission Control"}  # 3D 공부와 무관한 분류
 STRONG_3D = ["blender", "3ds max", "3dsmax", "maya", "houdini", "zbrush", "substance", "unreal", "unity", "godot",
              "cinema 4d", "omniverse", "openusd", "render", "renderer", "shader", "modeling", "modelling", "rigging",
              "vfx", "nanite", "lumen", "gaussian splat", "nerf", "geometry nodes", "maxscript", "3d"]

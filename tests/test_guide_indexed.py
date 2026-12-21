@@ -124,3 +124,10 @@ def test_showcase_spam_repo():
                        "mcp-server", "motion-graphics", "explainer-video", "data-visualization", "video-generation",
                        "youtube-automation", "product-launch", "code-animation", "faceless-youtube"]}
     assert not showcase._spam_repo(many)  # 주제가 많아도 정상 작품은 통과
+
+
+def test_offtopic_news_words():
+    import core
+    assert core.off_topic_reason("Adobe Creative Cloud Pro 57% 블랙프라이데이 세일")
+    assert core.off_topic_reason("NVIDIA Mission Control 2.5 — 쿠버네티스 자동 복구")
+    assert not core.off_topic_reason("Blender 4.5와 Unreal Engine 연동 — 블랙프라이데이 애드온")  # 3D 어휘 2개면 통과

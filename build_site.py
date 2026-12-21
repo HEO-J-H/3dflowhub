@@ -196,7 +196,10 @@ def load_posts() -> list[dict]:
                 p["domain"] = "3D DCC"
             posts.append(p)
     cur = core.curation_state()  # 대시보드 에디터 선택: 숨김은 제외, 추천은 표시
-    posts = [p for p in posts if cur.get(p["id"]) != "hide"]
+    posts = [p for p in posts if cur.get(p["id"]) != "hide"
+             and p.get("category") not in core.OFF_TOPIC_CATEGORIES  # 예전에 들어온 주제 밖 글도 내림 (12/21)
+             and core.off_topic_reason(f"{p.get('title_ko', '')} {p.get('title', '')} {p.get('summary', '')}")
+             not in core.OFF_TOPIC_NEWS_WORDS]
     for p in posts:
         p["pick"] = cur.get(p["id"]) == "pick"
     posts.sort(key=lambda p: p.get("collected_at") or "", reverse=True)
