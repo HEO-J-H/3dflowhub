@@ -573,6 +573,10 @@ def _doc_url(g: dict) -> str | None:
     return u if isinstance(u, str) and u.startswith("http") else None
 
 
+# 한국어 자료가 거의 없어 검색 1등을 노릴 만한 도구 — 출처 확인(=색인 허용)을 먼저 (12/21)
+NICHE_TOOLS = {"Pixyz Studio", "NVIDIA Omniverse", "가우시안 스플래팅", "AI 3D", "3D 자동화 공정"}
+
+
 def improve_order() -> list[dict]:
     """보강 순서: 실제로 본 가이드(조회수) → 검색 노출된 가이드 → 오래된 것. 이미 보강한 것은 30일 뒤 다시."""
     perf = core._load_json(core.ROOT / "memory" / "performance.json", {})
@@ -588,7 +592,7 @@ def improve_order() -> list[dict]:
 
     def score(g):  # 2026-12-13: 원문 대조 안 된 것(공식 문서 주소 있는 것) 먼저 — 확인되면 검색 색인 대상이 됨
         v = int((views.get(g["id"]) or {}).get("views", 0)) if isinstance(views.get(g["id"]), dict) else 0
-        return (not gsc.near_queries(f"/learn/{g['id']}/"), not gsc.queries_for(f"/learn/{g['id']}/"), bool(g.get("checked_at")), not _doc_url(g), -v, not any(g["id"] in u for u in seen), g.get("at", ""))
+        return (not gsc.near_queries(f"/learn/{g['id']}/"), not gsc.queries_for(f"/learn/{g['id']}/"), bool(g.get("checked_at")), g.get("tool") not in NICHE_TOOLS, not _doc_url(g), -v, not any(g["id"] in u for u in seen), g.get("at", ""))
     return sorted(gs, key=score)
 
 

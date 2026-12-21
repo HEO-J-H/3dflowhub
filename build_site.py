@@ -1818,6 +1818,21 @@ def learn_url(g: dict) -> str:
     return f"learn/{g['id']}/"
 
 
+TOOL_KO = {"3ds Max": "맥스", "DaVinci Resolve": "다빈치 리졸브", "Substance 3D": "섭스턴스", "Unreal Engine": "언리얼",
+           "Pixyz Studio": "픽시즈", "Houdini": "후디니", "ZBrush": "지브러시", "Maya": "마야", "Unity": "유니티",
+           "Photoshop": "포토샵", "V-Ray": "브이레이", "NVIDIA Omniverse": "옴니버스"}  # 사람들이 한글로 치는 이름
+
+
+def tool_ko(tool: str) -> str:
+    """도구 한글 이름 (용어집 → 아래 표) — 없으면 빈 문자열."""
+    if tool in TOOL_KO:
+        return TOOL_KO[tool]
+    for canon, (_rx, ko) in core.GLOSSARY.items():
+        if canon.lower() == tool.lower() and ko and ko.lower() != tool.lower():
+            return ko
+    return ""
+
+
 def learn_tool_url(tool: str, group: str | None = None) -> str:
     """기초 가이드 도구별 목록 (/learn/t/blender/), 분류별 (/learn/t/blender/g/모디파이어/)."""
     return f"learn/t/{slug(tool)}/" + (f"g/{slug(group)}/" if group else "")
@@ -2064,11 +2079,16 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
                      + "".join(f'<a class="{"on" if group == x else ""}" href="{root}{learn_tool_url(tool, x)}">{e(x)}'
                                f'<span class="n">{sum(1 for g in all_t if g["group"] == x)}</span></a>' for x in groups))
             tbase = f"{root}{learn_tool_url(tool, group)}"
-            title = f"{tool} 기초 가이드" + (f" — {group}" if group else "")
+            ko = tool_ko(tool)
+            # 대문(분류 없음): 사람들이 치는 '사용법·튜토리얼·강좌'를 제목·첫 문단에 (12/21 'pixyz tutorial' 검색에 안 나옴)
+            title = (f"{tool} 기초 가이드 — {group}" if group else
+                     f"{tool} 사용법·튜토리얼 강좌 {len(all_t)}개" + (f" ({ko} 한국어)" if ko else " (한국어)"))
             body = (f'<div class="doc"><p class="crumb"><a href="{root}learn/">기초 가이드</a> › {e(tool)}'
                     + (f' › {e(group)}' if group else "") + '</p>'
                     f'<h1>{e(title)}</h1>'
-                    f'<p class="desc">{len(gs)}개 · 기능 하나씩 영상과 따라 하기로 정리했어요. 분류를 골라 좁혀 보세요.</p></div>'
+                    + (f'<p class="desc">{e(tool)}{f"({e(ko)})" if ko else ""} 사용법을 처음부터 한국어로 배우는 튜토리얼 강좌 {len(gs)}개예요. '
+                       '설치·화면 구성부터 기능 하나씩, 영상과 단계별 따라 하기로 정리했어요. 분류를 골라 좁혀 보세요.</p></div>' if not group else
+                       f'<p class="desc">{len(gs)}개 · 기능 하나씩 영상과 따라 하기로 정리했어요. 분류를 골라 좁혀 보세요.</p></div>')
                     + (tool_hub(tool, root) if n == 1 and not group else "")
                     + f'<nav class="tabs chips gl-chips" aria-label="분류">{chips}</nav>'
                     f'<div class="gl-list">{"".join(row(g, root) for g in chunk)}</div>'
@@ -2076,7 +2096,8 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(page(
                 title + (f" {n}쪽" if n > 1 else "") + f" - {SITE_TITLE}", body, root,
-                desc=f"{tool} {group or ''} 기본 기능 {len(gs)}개를 영상과 단계별 사용법으로",
+                desc=(f"{tool} {group} 기본 기능 {len(gs)}개를 영상과 단계별 사용법으로" if group else
+                      f"{tool}{f'({ko})' if ko else ''} 사용법 튜토리얼·강좌 {len(gs)}개를 한국어로. 설치부터 기능별 영상과 단계별 따라 하기까지."),
                 canonical=f"{BASE_URL}/{learn_tool_url(tool, group)}" + ("" if n == 1 else f"page/{n}/"),
                 # 2쪽 이후·가이드 5개 미만 분류는 얇은 목록 → 검색 제외(링크는 따라감). 애드센스 '가치 낮은 콘텐츠' 대응 (2026-12-08)
                 extra_head='<meta name="robots" content="noindex,follow">' if n > 1 or (group and len(gs) < 5) else ""),

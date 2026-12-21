@@ -149,3 +149,10 @@ def test_title_ok_repeat_and_failure(monkeypatch):
     def boom(*a, **k): raise RuntimeError
     monkeypatch.setattr(core, "llm", boom)
     assert guides.title_ok("a", "Blender Solidify로 두께 주기", []) is False  # 실패하면 안 바꿈
+
+
+def test_tool_ko():
+    import build_site
+    assert build_site.tool_ko("Pixyz Studio") == "픽시즈"
+    assert build_site.tool_ko("Blender") == "블렌더"
+    assert build_site.tool_ko("가우시안 스플래팅") == ""
