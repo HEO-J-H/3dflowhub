@@ -4,26 +4,27 @@
   "tool": "Substance 3D",
   "error": "Designer: [Baking] Bake failed because high-poly mesh has invalid bounding box",
   "title": "Designer: [Baking] Bake failed because high-poly mesh has invalid bounding box 해",
-  "summary": "Substance 3D Designer에서 메시 맵을 베이킹할 때 하이 폴리곤 모델의 바운딩 박스(Bounding Box) 데이터가 손상되었거나 유효하지 않아 계산을 완료할 수 없을 때 발생하는 오류입니다.",
+  "summary": "Substance 3D Designer Baking 중 하이 폴리곤 모델의 바운딩 박스 오류로 계산이 멈출 때, 3D DCC 툴에서 트랜스폼을 초기화하고 다시 익스포트하여 해결합니다.",
   "causes": [
-    "하이 폴리곤 모델을 익스포트할 때 바운딩 박스 데이터가 누락되었거나 손상된 경우",
-    "모델의 정점(Vertex) 좌표 중에 무한대(Infinity) 값이나 숫자가 아닌(NaN) 비정상적인 데이터가 포함된 경우",
-    "외부 3D DCC 툴에서 지오메트리를 극단적으로 변형한 뒤 스케일이나 트랜스폼이 초기화되지 않은 경우"
+    "하이 폴리곤 모델 익스포트 누락 — 바운딩 박스 데이터가 손상되었거나 유효하지 않은 경우",
+    "비정상 정점 데이터 — 정점 좌표에 무한대 값이나 NaN이 포함된 경우",
+    "트랜스폼 미적용 — 3D DCC에서 변형 후 스케일이나 회전 값이 초기화되지 않은 경우"
   ],
   "steps": [
-    "3ds Max, Blender, Maya 등 원본 3D DCC 툴에서 하이 폴리곤 모델을 다시 엽니다.",
-    "Blender의 경우 오브젝트를 선택하고 Ctrl+A를 눌러 'All Transforms'를 적용하여 스케일과 회전 값을 초기화합니다.",
-    "메시의 깨진 면이나 비정상적인 Vertex가 있는지 확인하고 수정(Clean up) 기능을 실행합니다.",
-    "하이 폴리곤 모델을 FBX 또는 OBJ 포맷으로 다시 익스포트합니다.",
-    "Substance 3D Designer에서 기존 하이 폴리곤 모델을 제거하고 새로 익스포트한 모델로 교체하여 Baking을 다시 시도합니다."
+    "원본 3D DCC 툴(Blender, 3ds Max, Maya 등)에서 하이 폴리곤 모델을 엽니다.",
+    "Blender는 오브젝트 모드에서 오브젝트를 선택하고 Ctrl+A를 눌러 Apply → All Transforms를 실행합니다.",
+    "메시의 깨진 면이나 비정상 정점이 있는지 확인하고 Cleanup(정리) 기능을 실행합니다.",
+    "모델을 FBX 또는 OBJ 포맷으로 다시 익스포트합니다.",
+    "Substance 3D Designer에서 기존 하이 폴리곤 모델을 제거하고 새로 익스포트한 파일을 불러옵니다.",
+    "Baking 대화 상자에서 설정을 맞춘 후 Bake 버튼을 눌러 결과를 확인합니다."
   ],
   "check": [
-    "Baking 대화 상자에서 오류 메시지가 사라지고 Baking 진행률이 정상적으로 100% 완료되는지 확인합니다.",
-    "Viewport에서 생성된 메시 맵(Normal, Curvature 등)이 깨짐 없이 올바르게 표시되는지 확인합니다."
+    "Baking 대화 상자에서 오류 메시지가 사라지고 진행률이 100% 완료되는지 확인합니다.",
+    "Viewport에서 Normal, Curvature 등의 메시 맵이 깨짐 없이 생성되는지 확인합니다."
   ],
   "prevent": [
-    "3D DCC 툴에서 모델을 익스포트하기 전 항상 트랜스폼(Transform)을 초기화하는 습관을 들입니다.",
-    "지오메트리 수정 작업 후 비정상적인 노드나 손상된 정점이 남지 않았는지 확인합니다."
+    "3D DCC 툴에서 모델을 익스포트하기 전 트랜스폼을 초기화하는 습관을 들입니다.",
+    "지오메트리 편집 작업 후 손상된 정점이나 빈 면이 남지 않았는지 점검합니다."
   ],
   "keywords": [
     "Substance Designer Baking 오류",
@@ -47,5 +48,21 @@
       "author": "Parveen 3D Artist "
     }
   ],
-  "visuals_at": "2026-11-21T14:27:55+00:00"
+  "visuals_at": "2026-11-21T14:27:55+00:00",
+  "improved_at": "2026-12-21T10:43:19+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "로우 폴리곤 모델의 바운딩 박스가 유효하지 않을 때 → 3D DCC에서 로우 폴리곤 모델을 열고 스케일 초기화 후 재익스포트합니다.",
+    "오브젝트 위치가 원점에서 멀리 떨어져 있을 때 → 3D DCC에서 오브젝트 피벗을 원점으로 정렬한 뒤 Baking을 다시 시도합니다."
+  ],
+  "faq": [
+    {
+      "q": "하이 폴리곤 모델을 다시 익스포트 했는데도 바운딩 박스 오류가 계속 발생합니다.",
+      "a": "오브젝트에 숨겨진 빈 메시나 0 크기의 폴리곤 조각이 남아 있는지 확인하세요. Outliner(아웃라이너)에서 불필요한 오브젝트를 모두 정리한 뒤 다시 익스포트해야 합니다."
+    },
+    {
+      "q": "Blender에서 스케일 초기화는 어떻게 하나요?",
+      "a": "오브젝트를 선택한 상태에서 Ctrl+A를 누르고 Apply 메뉴에서 All Transforms를 선택하면 스케일과 회전 값이 1.0과 0으로 초기화됩니다."
+    }
+  ]
 }
