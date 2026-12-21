@@ -5,19 +5,17 @@
   "group": "피시즈 스튜디오 기능",
   "name": "Create Bounding Box",
   "title": "Create Bounding Box — 선택한 부품이나 전체 어셈블리의 최소 바운딩 박스(Bounding B",
-  "summary": "Pixyz Studio의 Create Bounding Box 기능은 복잡한 CAD 모델 주변에 단순화된 육면체(Bounding Box) 바운딩 지오메트리를 생성하여, 충돌 검사나 대략적인 공간 점유 파악을 빠르게 수행하도록 돕는 최적화 도구입니다.",
+  "summary": "Pixyz Studio의 Create Bounding Box 기능은 CAD 모델 주변에 단순화된 육면체 볼륨을 생성해 충돌 검사와 공간 점유 파악을 빠르게 수행하는 최적화 도구입니다.",
   "when": [
-    "대형 CAD 어셈블리의 충돌 감지(Clash Detection) 연산 속도를 높여야 할 때",
+    "대형 CAD 어셈블리의 충돌 감지 연산 속도를 높여야 할 때",
     "실시간 렌더링이나 AR/VR 환경에서 복잡한 부품을 단순한 볼륨으로 대체할 때",
     "다운스트림 Application으로 Export 전 대략적인 크기와 공간 점유를 확인하고자 할 때"
   ],
   "steps": [
     "Pixyz Studio에서 CAD 모델이 포함된 3D 씬을 엽니다.",
-    "화면 왼쪽의 Product Structure 패널에서 바운딩 박스를 생성할 부품 또는 어셈블리를 선택합니다.",
-    "상단 메뉴 바에서 Mesh 또는 Optimize Mesh를 선택한 뒤 Create Bounding Box 기능을 실행합니다.",
-    "표시되는 대화 상자에서 바운딩 박스 생성 옵션(정확도, 계층 구조 반영 여부 등)을 설정합니다.",
-    "Execute 버튼을 눌러 실행합니다.",
-    "Viewport와 Product Structure 패널에서 새로 생성된 Bounding Box 지오메트리가 올바르게 추가되었는지 확인합니다."
+    "Product Structure 패널에서 바운딩 박스를 생성할 부품이나 어셈블리를 선택합니다.",
+    "상단 메뉴의 Mesh에서 Create Bounding Box를 실행합니다.",
+    "대화 상자에서 정확도와 정렬 옵션을 설정한 뒤 확인을 누릅니다."
   ],
   "params": [
     {
@@ -53,11 +51,20 @@
         "Create Bounding Box를 실행해 공간 점유 형태를 파악합니다.",
         "가벼워진 박스 모델을 레이아웃 Viewport에 배치하여 간섭을 검토합니다."
       ]
+    },
+    {
+      "title": "복잡한 어셈블리 경량화 데이터 Export",
+      "steps": [
+        "Export 전 외부로 노출될 필요가 없는 내부 부품들을 선택합니다.",
+        "Create Bounding Box로 각각의 부품을 단순한 볼륨으로 대체합니다.",
+        "경량화된 박스 데이터를 다른 협업 툴로 내보내어 용량을 줄입니다."
+      ]
     }
   ],
   "mistakes": [
-    "원본 부품이 유지된 채 박스가 겹쳐서 보임 → 원본 메시는 숨기기(Hide) 처리하거나 삭제하여 충돌 중복을 방지합니다.",
-    "박스가 너무 크게 생성됨 → 선택한 대상의 비정상적인 축이나 숨겨진 서브 파트가 포함되었는지 확인하고 재시도합니다."
+    "원본 부품이 유지된 채 박스가 겹쳐서 보임 → 원본 메시는 숨기기 처리하거나 삭제하여 중복을 방지합니다.",
+    "박스가 너무 크게 생성됨 → 선택한 대상의 비정상적인 축이나 숨겨진 서브 파트가 포함되었는지 확인하고 다시 시도합니다.",
+    "정렬된 방향이 어색함 → Oriented Box 옵션을 켜서 모델의 회전 축에 맞춰 박스를 재정렬합니다."
   ],
   "related": [
     "Decimate To Target",
@@ -89,5 +96,8 @@
     "Create Bounding Box"
   ],
   "at": "2026-11-24T11:50:37.874088+00:00",
-  "menu_unverified": true
+  "menu_unverified": true,
+  "improved_at": "2026-12-21T15:38:17.088751+00:00",
+  "improve_note": "메뉴 경로를 정비하고, 실무 예시 3가지를 구성했으며, 실수와 해결 방법 항목을 보완함",
+  "doc_verdict": "no_doc"
 }

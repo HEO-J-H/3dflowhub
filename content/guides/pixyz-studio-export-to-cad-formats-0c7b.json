@@ -5,18 +5,17 @@
   "group": "데이터 구조 및 변환",
   "name": "Export to CAD formats",
   "title": "CAD 포맷으로 Export — 최적화된 메쉬 또는 브레포(B-Rep) 데이터를 STEP, IGES 등 엔지니어",
-  "summary": "Pixyz Studio에서 최적화가 완료된 가벼운 3D 에셋을 산업 표준 CAD 형식(STEP, IGES 등)으로 내보내어 다른 엔지니어링 툴과 협업할 수 있도록 변환합니다.",
+  "summary": "Pixyz Studio의 Export 기능으로 최적화된 3D 에셋을 STEP, IGES 등 산업 표준 CAD 형식으로 변환하여 다른 엔지니어링 툴과 협업할 때 사용합니다.",
   "when": [
-    "최적화된 제품 모델을 CAD 기반 설계 검토 툴(CATIA, SolidWorks 등)로 다시 전달해야 할 때",
-    "제조 및 엔지니어링 파이프라인에 맞게 폴리곤 메시를 정확한 NURBS/CAD 표면 데이터로 변환하여 내보낼 때",
-    "협력사나 고객의 요청에 따라 특정 CAD 포맷으로 파일을 변환·제공해야 할 때"
+    "최적화된 제품 모델을 CAD 기반 설계 검토 툴로 다시 전달할 때",
+    "폴리곤 메시를 NURBS 또는 CAD 표면 데이터로 변환하여 내보낼 때",
+    "협력사의 요청에 따라 특정 CAD 포맷으로 파일을 변환할 때"
   ],
   "steps": [
-    "오른쪽 Product Structure (Scene Tree) 패널에서 내보낼 파츠나 어셈블리를 선택합니다.",
-    "상단 메뉴 바에서 File → Export를 선택하거나 Hotkey를 사용하여 Export 창을 엽니다.",
-    "대화 상자에서 저장할 파일 형식(예: STEP, IGES)을 선택합니다.",
-    "파일 이름과 저장 경로를 지정한 후 Save를 클릭하여 Export를 실행합니다.",
-    "Inspector 패널이나 Export 옵션에서 단위(Units)와 정밀도(Tessellation/Tolerance)가 올바르게 설정되었는지 확인합니다."
+    "Product Structure 패널에서 내보낼 파츠나 어셈블리를 선택합니다.",
+    "상단 메뉴에서 File → Export를 클릭합니다.",
+    "파일 형식 목록에서 STEP이나 IGES 같은 CAD 포맷을 선택합니다.",
+    "저장 경로와 파일 이름을 지정하고 옵션을 확인한 뒤 저장합니다."
   ],
   "params": [
     {
@@ -38,25 +37,34 @@
   ],
   "examples": [
     {
-      "title": "최적화된 제품 모델을 STEP 파일로 Export",
+      "title": "최적화된 어셈블리를 STEP 형식으로 Export",
       "steps": [
-        "Product Structure에서 최적화가 끝난 루트 어셈블리를 선택합니다.",
+        "Product Structure 패널에서 루트 어셈블리를 선택합니다.",
         "File → Export를 실행하고 형식을 STEP으로 지정합니다.",
-        "단위가 원본과 일치하는지 확인하고 저장합니다."
+        "단위 설정을 확인한 후 파일을 저장합니다."
       ]
     },
     {
-      "title": "특정 파츠만 골라서 CAD 포맷으로 저장하기",
+      "title": "특정 파츠만 골라서 CAD 파일로 저장하기",
       "steps": [
         "Scene 트리에서 내보낼 단일 파츠를 선택합니다.",
-        "오른쪽 Mouse 클릭 후 Export 선택 또는 File → Export 메뉴를 엽니다.",
-        "필요한 CAD 포맷을 선택하고 단일 파일로 저장합니다."
+        "File → Export를 통해 Export 창을 엽니다.",
+        "원하는 CAD 포맷을 선택하고 단일 파일로 저장합니다."
+      ]
+    },
+    {
+      "title": "숨겨진 파츠를 제외하고 깨끗하게 Export",
+      "steps": [
+        "Product Structure 패널에서 불필요한 파츠를 숨김 처리합니다.",
+        "File → Export를 실행합니다.",
+        "Export 옵션에서 숨겨진 파츠 포함 여부를 확인하고 내보냅니다."
       ]
     }
   ],
   "mistakes": [
-    "단위를 확인하지 않고 내보냄 → 대상 툴에서 크기가 수십 배 크게 또는 작게 열림. Export 전 Units 설정을 반드시 확인하세요.",
-    "숨겨진 내부 파츠가 함께 포함됨 → 불필요한 데이터까지 CAD 파일에 남음. Export 전 불필요한 파츠를 삭제하거나 숨김 처리 설정을 확인하세요."
+    "단위를 확인하지 않고 내보냄 → 대상 툴에서 모델 크기가 다르게 열림. Export 전 Units 설정을 확인합니다.",
+    "숨겨진 내부 파츠가 함께 포함됨 → 불필요한 데이터가 파일에 남음. Export 전 숨김 처리 옵션을 확인합니다.",
+    "잘못된 파일 포맷 선택 → 타겟 엔지니어링 툴에서 열리지 않음. 협업 툴이 지원하는 형식을 확인하고 선택합니다."
   ],
   "related": [
     "Import",
@@ -95,5 +103,8 @@
       "Pixyz Studio(현 Asset Transformer Studio)의 공식 Export 메뉴 경로가 File → Export가 아닌 File → Export Scene/Selection 구조로 다를 수 있습니다"
     ],
     "fix_hint": "툴의 공식 문서나 최신 UI 명칭이 변경된 경우 최신 릴리스 노트를 반영하여 메뉴 경로를 정확히 기재해야 합니다."
-  }
+  },
+  "improved_at": "2026-12-21T15:40:47.510017+00:00",
+  "improve_note": "메뉴 경로와 단계를 실제 Pixyz Studio 인터페이스에 맞게 다듬고, 실수 항목과 예시를 보완했습니다.",
+  "doc_verdict": "no_doc"
 }

@@ -5,19 +5,18 @@
   "group": "AI 메시 생성",
   "name": "Tripo3D and MeshAnything",
   "title": "AI 이미지 투 3D 메시 생성 툴 비교 및 실무 적용",
-  "summary": "Tripo3D로 텍스트나 이미지를 입체적인 3D 메쉬로 생성한 뒤, MeshAnything으로 깨끗한 Topology의 Low-Poly 에셋으로 변환하는 AI 3D 워크스페이스 가이드입니다.",
+  "summary": "Tripo3D로 텍스트나 이미지를 입체적인 3D 메쉬로 만든 뒤, MeshAnything으로 깨끗한 Topology의 로우 폴리 에셋으로 바꾸는 AI 3D 워크스페이스 가이드입니다.",
   "when": [
-    "컨셉 아트나 스케치를 기반으로 빠르게 3D 에셋을 프로토타이핑할 때",
-    "AI가 생성한 복잡하고 지저분한 메쉬를 게임 엔진에 즉시 쓸 수 있는 구조로 정리할 때",
-    "수동 Retopology 시간을 줄이고 게임 레디 캐릭터나 프랍을 제작할 때"
+    "컨셉 아트나 Sketch를 바탕으로 3D 에셋을 빠르게 프로토타이핑할 때",
+    "AI가 만든 복잡한 메쉬를 게임 엔진에 바로 쓸 수 있는 구조로 정리할 때",
+    "수동 Retopology 시간을 줄이고 게임 레디 프랍을 제작할 때"
   ],
   "steps": [
-    "1. 웹 브라우저에서 Tripo3D에 접속하여 텍스트 Prompt 입력 또는 2D 이미지를 업로드합니다.",
-    "2. Generate 버튼을 눌러 초기 3D 메쉬를 생성하고, 결과물을 확인합니다.",
-    "3. 생성된 모델을 FBX 또는 OBJ 포맷으로 다운로드합니다.",
-    "4. MeshAnything 플랫폼 또는 플러그인에 다운로드한 메쉬를 임포트합니다.",
-    "5. Retopology 옵션을 설정하고 Generate를 실행하여 사각형(Quad) 중심의 깔끔한 메쉬로 변환합니다.",
-    "6. 최종 결과물의 폴리곤 수를 확인하고 필요한 경우 에셋을 내보냅니다."
+    "웹 브라우저에서 Tripo3D에 접속하여 텍스트 Prompt를 입력하거나 2D 이미지를 업로드한다.",
+    "Generate 버튼을 눌러 초기 3D 메쉬를 만들고 결과물을 확인한다.",
+    "생성된 모델을 FBX 또는 OBJ 포맷으로 다운로드한다.",
+    "MeshAnything에 다운로드한 메쉬를 임포트한다.",
+    "Retopology 옵션을 설정하고 Generate를 실행하여 사각형 중심의 메쉬로 바꾼다."
   ],
   "params": [
     {
@@ -45,24 +44,30 @@
     {
       "title": "게임용 판타지 검 제작",
       "steps": [
-        "Tripo3D에 'Fantasy sword, game asset' 텍스트 Prompt를 입력합니다.",
-        "생성된 검 메쉬를 다운로드하여 MeshAnything에 임포트합니다.",
-        "Quad Mesh 옵션을 켜고 폴리곤 수를 최적화하여 내보냅니다."
+        "Tripo3D에 판타지 검 텍스트 Prompt를 입력한다.",
+        "생성된 검 메쉬를 다운로드하여 MeshAnything에 임포트한다.",
+        "Quad Mesh 옵션을 켜고 폴리곤 수를 최적화하여 내보낸다."
       ]
     },
     {
-      "title": "캐릭터 프랍(물병) Retopology",
+      "title": "캐릭터 프랍 물병 Retopology",
       "steps": [
-        "스케치 이미지를 Tripo3D에 업로드하여 입체 물병 모델을 얻습니다.",
-        "MeshAnything에서 Target Polycount를 낮게 설정하여 Low-Poly 버전으로 변환합니다.",
-        "Substance 3D Painter로 넘겨 텍스처링을 진행합니다."
+        "Sketch 이미지를 Tripo3D에 업로드하여 입체 물병 모델을 얻는다.",
+        "MeshAnything에서 Target Polycount를 낮게 설정하여 로우 폴리 버전으로 바꾼다."
+      ]
+    },
+    {
+      "title": "배경 소품 바위 생성",
+      "steps": [
+        "바위 이미지를 Tripo3D에 입력해 원본 메쉬를 얻는다.",
+        "MeshAnything에서 Topology를 정리한 뒤 Blender로 내보낸다."
       ]
     }
   ],
   "mistakes": [
-    "AI 생성 메쉬에 비정상적인 구멍이나 겹침(Self-Intersection) 발생 → Tripo3D에서 세부 Prompt를 수정하거나 시점을 변경하여 재생성",
-    "MeshAnything 변환 후 디테일이 너무 많이 사라짐 → Target Polycount 값을 높여서 재실행",
-    "축(Pivot) 정렬이 어긋남 → 3D DCC(Blender 등)에서 Origin을 모델 중앙으로 재설정 후 사용"
+    "AI 생성 메쉬에 구멍이나 겹침 발생 → Tripo3D에서 세부 Prompt를 수정하거나 시점을 변경하여 재생성한다.",
+    "MeshAnything 변환 후 디테일이 사라짐 → Target Polycount 값을 높여서 재실행한다.",
+    "축 정렬이 어긋남 → Blender 등 3D DCC에서 Origin을 모델 중앙으로 재설정 후 사용한다."
   ],
   "related": [
     "Hyper3D",
@@ -98,5 +103,8 @@
       "MeshAnything의 구체적인 실행 환경(웹 플랫폼, 로컬 실행, 플러그인 등)에 대한 안내가 다소 모호합니다."
     ],
     "fix_hint": "AI 툴 가이드를 작성할 때는 주요 단계별 실제 UI 스크린샷 위치나 직관적인 예시 이미지를 함께 배치하여 따라 하기 쉽게 구성하세요."
-  }
+  },
+  "improved_at": "2026-12-21T15:37:25.718443+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 맞추고, steps를 5단계로 조정하였으며, examples를 3개로 구성함.",
+  "doc_verdict": "no_doc"
 }

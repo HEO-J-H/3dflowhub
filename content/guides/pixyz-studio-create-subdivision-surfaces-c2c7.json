@@ -5,7 +5,7 @@
   "group": "피시즈 스튜디오 기능",
   "name": "Create Subdivision Surfaces",
   "title": "Create Subdivision Surfaces — CAD 데이터를 부드러운 서브디비전(SubD) 메쉬로 ",
-  "summary": "Pixyz Studio의 Create Subdivision Surfaces 기능은 CAD 데이터의 정밀한 NURBS/B-rep 표면을 부드러운 다각형 서브디비전 메시로 변환하여, 렌더링이나 게임 엔진에서 매끄러운 곡선과 유기적인 형태를 표현할 수 있게 해줍니다.",
+  "summary": "Pixyz Studio의 Create Subdivision Surfaces 기능은 CAD의 정밀한 NURBS 표면을 부드러운 서브디비전 메시로 변환할 때 씁니다.",
   "when": [
     "CAD 어셈블리 데이터의 거친 폴리곤 곡면을 부드럽게 시각화하고 싶을 때",
     "실무 렌더링이나 AR/VR 콘텐츠 제작을 위해 가볍고 매끄러운 메시가 필요할 때",
@@ -13,10 +13,10 @@
   ],
   "steps": [
     "왼쪽 Product Structure 패널에서 변환할 CAD 파트나 오브젝트를 선택합니다.",
-    "상단 메뉴 바에서 Mesh를 클릭한 뒤, 서브디비전 관련 변환 메뉴를 선택합니다.",
-    "대화 상자(Dialog)가 나타나면 표면의 부드러움과 허용 오차 값을 설정합니다.",
-    "오른쪽 Inspector 패널 또는 다이얼로그의 Execute 버튼을 눌러 서브디비전 생성을 실행합니다.",
-    "Viewport에서 메시가 매끄러운 곡면으로 변환되었는지 결과와 폴리곤 흐름을 확인합니다."
+    "상단 메뉴 바에서 Mesh → Create Subdivision Surfaces를 클릭합니다.",
+    "나 나타나는 대화 상자에서 Tolerance와 Sagitta 값을 설정합니다.",
+    "Execute 버튼을 눌러 서브디비전 메시 생성을 실행합니다.",
+    "Viewport에서 곡면이 부드럽게 변환되었는지 확인합니다."
   ],
   "params": [
     {
@@ -41,22 +41,31 @@
       "title": "자동차 외관 부품 곡면 부드럽게 만들기",
       "steps": [
         "Product Structure에서 차체 곡면 파트를 선택합니다.",
-        "Mesh 메뉴에서 변환 옵션을 열고 Tolerance 값을 낮게 설정합니다.",
-        "Execute를 눌러 매끄러운 곡면 메시를 생성합니다."
+        "Mesh → Create Subdivision Surfaces 메뉴를 엽니다.",
+        "Tolerance 값을 낮게 설정하고 Execute를 누릅니다."
       ]
     },
     {
       "title": "기계 파이프 및 유체 라인 최적화",
       "steps": [
         "원통형 CAD 어셈블리를 선택합니다.",
-        "Max Edge Length를 조절하여 늘어난 폴리곤을 분할합니다.",
-        "Viewport에서 실루엣이 부드럽게 유지되는지 확인합니다."
+        "Max Edge Length를 조절해 폴리곤 밀도를 맞춥니다.",
+        "Viewport에서 실루엣이 매끄러운지 확인합니다."
+      ]
+    },
+    {
+      "title": "산업용 제품 디자인 시각화",
+      "steps": [
+        "Product Structure에서 유기적 형태의 하우징을 선택합니다.",
+        "Keep Topology 옵션을 켜서 기존 연결성을 유지합니다.",
+        "Execute를 실행하여 서브디비전 메시를 얻습니다."
       ]
     }
   ],
   "mistakes": [
-    "Tolerance 값을 너무 낮게 설정함 → 폴리곤 수가 지나치게 늘어나 프로그램이 느려집니다. 적정 타협점을 찾으세요.",
-    "CAD 어셈블리의 스케일이나 단위가 맞지 않음 → 변환 결과가 찌그러집니다. 사전에 Units 설정을 확인하세요."
+    "Tolerance 값을 너무 낮게 설정함 → 폴리곤 수가 급증해 성능이 저하되므로 적정 수준을 유지합니다.",
+    "CAD 어셈블리의 스케일이나 단위가 맞지 않음 → 결과가 일그러지므로 사전에 Units를 확인합니다.",
+    "Keep Topology를 끄고 변환함 → 기존 구조가 깨져 후속 수정이 어려워지므로 필요시 활성화합니다."
   ],
   "related": [
     "Repair Mesh",
@@ -80,5 +89,8 @@
   "grounded": false,
   "images": [],
   "menu_path": [],
-  "at": "2026-11-24T11:33:33.494825+00:00"
+  "at": "2026-11-24T11:33:33.494825+00:00",
+  "improved_at": "2026-12-21T15:37:58.479286+00:00",
+  "improve_note": "메뉴 경로 보완 및 예시 3개 구성",
+  "doc_verdict": "no_doc"
 }

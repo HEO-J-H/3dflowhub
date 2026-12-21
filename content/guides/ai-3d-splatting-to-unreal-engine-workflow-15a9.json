@@ -5,19 +5,19 @@
   "group": "가우시안 스플래팅",
   "name": "Splatting to Unreal Engine workflow",
   "title": "Gaussian Splatting 데이터를 Unreal Engine으로 임포트하는 법",
-  "summary": "AI 3D 스캐닝 결과물인 3D Gaussian Splatting(.ply) 데이터를 Unreal Engine으로 가져와 실시간 환경에서 구현하고 게임 및 영상 제작에 활용하는 워크플로우입니다.",
+  "summary": "Gaussian Splatting(.ply) 데이터를 Unreal Engine으로 임포트하고 실시간 렌더링 환경에 배치하는 워크플로우입니다. AI 3D 스캔 결과물을 게임이나 영상 배경으로 활용할 때 씁니다.",
   "when": [
-    "실제 공간이나 오브젝트를 고품질 AI 스캔(Gaussian Splatting) 데이터로 빠르게 구현할 때",
+    "실제 공간이나 오브젝트를 고품질 AI 스캔 데이터로 빠르게 구현할 때",
     "Unreal Engine의 실시간 렌더링 환경에서 스캔한 3D 공간을 배경으로 활용할 때",
     "복잡한 폴리곤 모델링 없이 실사 수준의 3D 환경을 게임 엔진에 구축할 때"
   ],
   "steps": [
-    "1. AI 3D 스캔 툴(예: Luma AI, Nerfstudio 등)에서 3D Gaussian Splatting 데이터를 .ply 형식으로 Export 합니다.",
-    "2. Unreal Engine 프로젝트에서 Plugins 창을 열고, Gaussian Splatting 관련 플러그인을 활성화한 후 에디터를 재시작합니다.",
-    "3. Content Browser로 .ply 파일을 드래그 앤 드롭하여 임포트합니다.",
-    "4. 임포트된 Gaussian Splatting Asset을 레벨 Viewport로 드래그하여 배치합니다.",
-    "5. Details 패널에서 Scale, Rotation, Location을 조절하여 장면에 맞게 크기와 위치를 정렬합니다.",
-    "6. Material 및 Rendering 옵션을 조절하여 실시간 라이팅과 조화되도록 최적화합니다."
+    "1. Luma AI나 Nerfstudio 같은 AI 3D 스캔 툴에서 3D Gaussian Splatting 데이터를 .ply 형식으로 Export 한다.",
+    "2. Unreal Engine 프로젝트에서 Plugins 창을 열고 Gaussian Splatting 관련 플러그인을 활성화한 뒤 에디터를 재시작한다.",
+    "3. Content Browser로 .ply 파일을 드래그 앤 드롭해 임포트한다.",
+    "4. 임포트된 Asset을 레벨 Viewport로 드래그해 배치한다.",
+    "5. Details 패널에서 Scale, Rotation, Location을 조절해 크기와 위치를 정렬한다.",
+    "6. Material 및 Rendering 옵션을 조절해 실시간 라이팅과 조화되도록 맞춘다."
   ],
   "params": [
     {
@@ -41,24 +41,32 @@
     {
       "title": "실내 공간 스캔 배경 제작",
       "steps": [
-        "스마트폰으로 실내를 스캔하여 .ply 파일로 변환합니다.",
-        "Unreal Engine에 .ply 파일을 임포트합니다.",
-        "레벨에 배치하고 캐릭터와 상호작용할 배경 공간의 기준으로 삼습니다."
+        "스마트폰으로 실내를 스캔해 .ply 파일로 변환한다.",
+        "Unreal Engine에 .ply 파일을 임포트한다.",
+        "레벨에 배치하고 캐릭터와 상호작용할 배경 공간의 기준으로 삼는다."
       ]
     },
     {
       "title": "야외 문화재 실시간 렌더링",
       "steps": [
-        "드론 촬영본 기반의 Gaussian Splatting 데이터를 준비합니다.",
-        "Unreal Engine 프로젝트에 불러와서 디테일을 확인합니다.",
-        "Directional Light를 배치하여 실제 태양광에 따른 그림자 반응을 테스트합니다."
+        "드론 촬영본을 바탕으로 Gaussian Splatting 데이터를 준비한다.",
+        "Unreal Engine 프로젝트에 불러와 디테일을 확인한다.",
+        "Directional Light를 배치해 실제 태양광에 따른 그림자 반응을 테스트한다."
+      ]
+    },
+    {
+      "title": "가상 프로덕션 배경 구축",
+      "steps": [
+        "Studio 세트를 스캔해 Gaussian Splatting 에셋을 만든다.",
+        "Unreal Engine Virtual Studio 프로젝트에 에셋을 가져온다.",
+        "카메라 뷰에 맞춰 위치를 잡고 실시간 라이팅을 연동한다."
       ]
     }
   ],
   "mistakes": [
-    "파일 축이나 단위가 맞지 않아 오브젝트가 너무 크거나 작게 나옴 → Details 패널의 Scale 값과 Import Scale 설정을 확인하여 맞춤",
-    "Unreal Engine에서 렌더링 성능이 급격히 저하됨 → 불필요한 고해상도 스플랫 데이터를 최적화하거나 Culling 옵션을 조정",
-    "조명을 받았을 때 어색하게 보임 → Material 설정에서 Unreal 라이트 반응 옵션 및 Normal 설정 확인"
+    "파일 축이나 단위가 맞지 않아 오브젝트가 너무 크거나 작게 나옴 → Details 패널의 Scale 값과 Import Scale 설정을 확인한다.",
+    "Unreal Engine에서 렌더링 성능이 급격히 저하됨 → 고해상도 스플랫 데이터를 최적화하거나 Culling 옵션을 조정한다.",
+    "조명을 받았을 때 어색하게 보임 → Material 설정에서 Unreal Light 반응 옵션 및 Normal 설정을 확인한다."
   ],
   "related": [
     "Nanite",
@@ -88,5 +96,8 @@
     "D Gaussian Splatting",
     "Export"
   ],
-  "at": "2026-11-13T01:39:40.772040+00:00"
+  "at": "2026-11-13T01:39:40.772040+00:00",
+  "improved_at": "2026-12-21T15:37:19.560744+00:00",
+  "improve_note": "문장의 연결어미 쉼표 사용을 정돈하고, 한국어 AI 말투를 다듬어 가독성을 높였다.",
+  "doc_verdict": "no_doc"
 }

@@ -5,19 +5,18 @@
   "group": "피시즈 스튜디오 기능",
   "name": "Create Collision Mesh",
   "title": "Create Collision Mesh — 물리 엔진 및 게임 엔진용 단순화된 충돌 판정용 메쉬 생성",
-  "summary": "Pixyz Studio의 Create Collision Mesh 기능은 복잡한 CAD 데이터를 게임 엔진이나 시뮬레이션용의 단순하고 가벼운 충돌(Collision) 전용 메시로 자동 변환합니다.",
+  "summary": "Pixyz Studio의 Create Collision Mesh 기능은 복잡한 CAD 데이터를 게임 엔진과 물리 시뮬레이션용의 가벼운 충돌 전용 메시로 자동 변환합니다. CAD 모델을 게임 엔진으로 내보내 물리 충돌 판정을 적용할 때 씁니다.",
   "when": [
     "자동차나 기계 CAD 모델을 Unreal Engine 등의 게임 엔진으로 가져와 물리 충돌 판정을 적용할 때",
     "수백만 개의 폴리곤으로 이루어진 복잡한 외형을 단순화하여 Runtime 성능을 최적화할 때",
-    "보이지 않거나 물리 연산에 불필요한 내부 구조를 제거하고 외곽 형태만 유지하는 충돌 박스를 만들 때"
+    "보이지 않거나 물리 연산에 불필요한 내부 구조를 제거하고 외곽 형태를 유지하는 충돌 메시를 만들 때"
   ],
   "steps": [
-    "왼쪽 Product Structure 패널에서 충돌 메시를 생성할 CAD 파트나 어셈블리를 선택합니다.",
-    "메뉴 바에서 Mesh를 클릭하여 드롭다운 메뉴를 엽니다.",
+    "Product Structure 패널에서 충돌 메시를 생성할 CAD 파트나 어셈블리를 선택합니다.",
+    "상단 메뉴에서 Mesh를 클릭하여 메뉴를 엽니다.",
     "Mesh 메뉴에서 Create Collision Mesh를 선택합니다.",
-    "대화 상자(Dialog)가 나타나면 충돌 유형(Convex, Box 등)과 정밀도 옵션을 설정합니다.",
-    "오른쪽 Inspector 패널이나 대화 상자에서 값을 확인하고 Execute 버튼을 눌러 실행합니다.",
-    "Viewport와 Product Structure 패널에 새로 생성된 충돌 메시(Collision Mesh)가 추가되었는지 확인합니다."
+    "대화 상자에서 충돌 유형과 정밀도 옵션을 설정합니다.",
+    "Execute 버튼을 눌러 충돌 메시를 생성합니다."
   ],
   "params": [
     {
@@ -41,25 +40,32 @@
     {
       "title": "자동차 차체 물리 충돌용 메시 생성",
       "steps": [
-        "Product Structure 패널에서 차량 외관 CAD 파트들을 선택합니다.",
-        "Mesh → Create Collision Mesh를 실행합니다.",
-        "Collision Type을 Convex Hull로 설정하여 최적화된 충돌 영역을 만듭니다.",
-        "Execute를 눌러 게임 엔진 내보내기용 충돌 메시를 완성합니다."
+        "Product Structure 패널에서 차량 외관 CAD 파트를 선택합니다.",
+        "Mesh 메뉴에서 Create Collision Mesh를 실행합니다.",
+        "Collision Type을 Convex Hull로 지정하여 최적화된 충돌 영역을 만듭니다."
       ]
     },
     {
       "title": "기계 부품의 단순화된 충돌 박스 만들기",
       "steps": [
         "복잡한 내부 구조를 가진 기계 장치 어셈블리를 선택합니다.",
-        "Mesh → Create Collision Mesh를 엽니다.",
-        "Collision Type을 Box 또는 Simplified Mesh로 지정합니다.",
-        "불필요한 연산 부하를 줄이기 위해 정밀도를 낮추고 실행합니다."
+        "Create Collision Mesh 기능을 실행합니다.",
+        "Collision Type을 Box로 설정해 연산 부하를 줄입니다."
+      ]
+    },
+    {
+      "title": "게임 엔진 Export를 위한 단순 메시 생성",
+      "steps": [
+        "게임 엔진에서 사용할 소품 모델을 선택합니다.",
+        "Create Collision Mesh 대화 상자를 엽니다.",
+        "Accuracy와 Simplification 값을 조절하여 폴리곤 수를 낮춥니다."
       ]
     }
   ],
   "mistakes": [
     "원본 CAD 파트 전체에 과도하게 높은 정밀도로 충돌 메시를 생성함 → Accuracy 값을 낮추거나 Convex Hull 방식을 사용하여 폴리곤 수를 줄입니다.",
-    "시각적 렌더링용 메시와 충돌 메시가 구분되지 않음 → 생성된 충돌 메시의 속성을 확인하고 물리 엔진 전용 레이어/태그로 분리합니다."
+    "시각적 렌더링용 메시와 충돌 메시가 구분되지 않음 → 생성된 충돌 메시의 속성을 확인하고 물리 엔진 전용 레이어로 분리합니다.",
+    "내부 구조가 복잡한 파트에 세밀한 충돌 박스를 적용함 → Box 또는 단순화된 Convex Hull 옵션을 선택합니다."
   ],
   "related": [
     "Decimate To Target",
@@ -89,5 +95,8 @@
     "Create Collision Mesh"
   ],
   "at": "2026-11-24T11:52:03.343780+00:00",
-  "menu_unverified": true
+  "menu_unverified": true,
+  "improved_at": "2026-12-21T15:38:36.636542+00:00",
+  "improve_note": "메뉴 경로와 단계를 명확하게 다듬고, 예시 3개와 실수 3개를 기준에 맞게 보완함.",
+  "doc_verdict": "no_doc"
 }
