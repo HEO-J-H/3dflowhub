@@ -4,26 +4,27 @@
   "tool": "Substance 3D",
   "error": "Designer: [Cook] Error evaluating function in pixel processor node",
   "title": "Designer: [Cook] Error evaluating function in pixel processor node 오류 해결 방법",
-  "summary": "Substance 3D Designer에서 Designer: [Cook] Error evaluating function in pixel processor node 오류는 Pixel Processor 노드 내부의 커스텀 픽셀 함수나 수학적 연산식에서 예외가 발생하여 렌더링에 실패했음을 의미합니다.",
+  "summary": "Substance 3D Designer에서 Pixel Processor 노드 내부 함수 오류로 렌더링이 멈출 때, 나눗셈 분모나 샘플러 참조를 점검하고 수치 예외 처리를 추가하여 해결합니다.",
   "causes": [
-    "Pixel Processor 내부 그래프에서 0으로 나누기(Division by zero) 같은 수학적 예외 발생",
-    "존재하지 않거나 잘못된 입력 데이터(Sampler) 참조",
-    "HLSL 또는 GLSL 기반 커스텀 함수(Function) 내부의 문법 오류"
+    "0으로 나누기 — Pixel Processor 내부 연산식에서 분모가 0이 되는 상황이 발생했는지 확인합니다.",
+    "잘못된 샘플러 참조 — 입력 텍스처나 데이터가 비어 있거나 올바르지 않은 노드를 가리키고 있는지 검토합니다.",
+    "커스텀 함수 문법 오류 — HLSL 또는 GLSL 기반 함수 안의 수식이나 조건문에서 구문 문제가 생겼는지 살펴봅니다."
   ],
   "steps": [
-    "Explorer 창에서 오류가 발생한 Substance 그래프(.sbs)를 엽니다.",
-    "Graph 뷰에서 문제가 되는 Pixel Processor 노드를 찾아 더블 클릭하여 내부 하위 그래프로 진입합니다.",
-    "내부 연산 노드들을 확인하며 수학적 오류(Division, Modulo 등)를 유발할 수 있는 값이 있는지 검토합니다.",
-    "Sampler 노드가 올바른 외부 텍스처를 참조하고 있는지 확인합니다.",
-    "필요한 경우 연산식에 수치 예외 방지(Safe division 등) 처리를 추가하고, 상위 그래프로 나와 F5 키를 눌러 재연산(Re-cook)합니다."
+    "Explorer 패널에서 오류가 발생한 Substance Graph(.sbs) 파일을 엽니다.",
+    "Graph 뷰에서 문제가 발생한 Pixel Processor 노드를 더블 클릭하여 내부 함수 Graph로 들어갑니다.",
+    "내부 연산 노드들을 차례로 살펴보고 Division 이나 Modulo 노드에서 0으로 나누는 연산이 없는지 확인합니다.",
+    "Sampler 노드가 올바른 입력 이미지나 데이터 노드를 참조하고 있는지 속성을 점검합니다.",
+    "연산 결과가 0이 될 수 있는 분모에 미세 값(Epsilon)을 더하거나 조건문으로 예외 처리를 추가합니다.",
+    "상위 Graph로 돌아와 F5 키를 눌러 씬을 재연산(Re-cook)합니다."
   ],
   "check": [
-    "Graph 뷰와 2D View에서 노드의 오류 표시가 사라지고 텍스처가 정상적으로 렌더링되는지 확인합니다.",
-    "Log 패널에 더 이상 [Cook] 관련 에러 메시지가 출력되지 않는지 확인합니다."
+    "Graph 뷰와 2D View에서 노드의 빨간색 오류 표시가 사라지고 텍스처가 정상 출력되는지 확인합니다.",
+    "Log 패널에 [Cook] 관련 에러 메시지가 더 이상 나타나지 않는지 확인합니다."
   ],
   "prevent": [
-    "Pixel Processor 내부에서 나눗셈 연산을 할 때는 분모에 항상 0 방지용 미세 값(Epsilon)을 더하거나 조건문을 사용합니다.",
-    "커스텀 함수나 노드 네트워크를 수정할 때마다 중간 결과를 2D View에서 수시로 확인합니다."
+    "Pixel Processor 안에서 나눗셈을 할 때는 분모에 항상 미세한 값을 더해 0 예외를 방지합니다.",
+    "노드 네트워크를 수정할 때마다 2D View를 열어 중간 결과가 깨지지 않는지 수시로 확인합니다."
   ],
   "keywords": [
     "Substance 3D Designer 오류",
@@ -47,5 +48,21 @@
       "author": "zarus.m"
     }
   ],
-  "visuals_at": "2026-11-15T03:48:42+00:00"
+  "visuals_at": "2026-11-15T03:48:42+00:00",
+  "improved_at": "2026-12-21T13:54:45+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Pixel Processor 출력 결과가 완전히 검정색으로 나올 때 → 입력된 Sampler의 UV 좌표나 채널 연결 상태를 확인합니다.",
+    "Graph를 수정했는데도 Viewport가 갱신되지 않을 때 → F5 키를 눌러 강제로 재연산(Re-cook)합니다."
+  ],
+  "faq": [
+    {
+      "q": "Pixel Processor 내부 함수에서 0으로 나누기 오류는 어떻게 방지하나요?",
+      "a": "나눗셈 연산의 분모 쪽에 Add 노드를 연결해 아주 작은 값(예: 0.001)을 더해주거나, If-Else 조건문으로 분모가 0일 때의 값을 따로 지정합니다."
+    },
+    {
+      "q": "수정을 마친 후 그래프를 다시 연산하려면 어떤 단축키를 쓰나요?",
+      "a": "키보드 F5 키를 누르면 Substance Designer가 전체 Graph를 다시 연산(Re-cook)합니다."
+    }
+  ]
 }

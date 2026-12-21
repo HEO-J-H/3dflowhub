@@ -4,25 +4,25 @@
   "tool": "Unreal Engine",
   "error": "LogMaterial: Warning: Material expression node is disconnected",
   "title": "LogMaterial: Warning: Material expression node is disconnected 해결 방법",
-  "summary": "Unreal Engine에서 머티리얼 Graph 내의 특정 표현식 노드가 다른 노드와 연결되지 않은 채 방치되어 있을 때 출력되는 경고 메시지입니다. 주로 사용하지 않는 노드를 지우지 않았거나 연결이 끊어진 상태로 Shader가 컴파일될 때 발생합니다.",
+  "summary": "Unreal Engine 머티리얼에서 연결되지 않은 노드가 남아 있을 때 발생하는 경고를 해결하는 방법입니다. 고립된 노드를 삭제하거나 올바른 핀에 연결하여 해결합니다.",
   "causes": [
-    "머티리얼 에디터에서 노드를 생성한 후 출력 핀(Output Pin)이나 입력 핀(Input Pin)을 연결하지 않고 방치한 경우",
-    "기존에 연결되어 있던 노드를 실수로 삭제하거나 드래그하여 선이 끊어진 경우",
-    "커스텀 머티리얼 함수(Material Function) 내부에서 입력이나 출력이 누락된 경우"
+    "노드 미연결 — 머티리얼 에디터에서 노드를 생성한 뒤 입력 또는 출력 핀을 연결하지 않은 상태로 방치했을 때 발생합니다.",
+    "연결 끊김 — 기존에 연결되어 있던 노드를 수정하거나 드래그하여 선이 끊어졌을 때 발생합니다.",
+    "커스텀 함수 누락 — Material Function 내부에서 필수 입력이나 출력이 누락되었을 때 발생합니다."
   ],
   "steps": [
     "Content Browser에서 경고가 발생한 머티리얼 에셋을 더블 클릭하여 Material Editor를 엽니다.",
-    "Graph 전체를 살펴보고 테두리가 주황색이거나 연결 선이 없는 고립된 Material Expression 노드를 찾습니다.",
+    "Graph 뷰를 살펴보고 연결선이 없는 고립된 Material Expression 노드를 찾습니다.",
     "불필요한 노드라면 선택한 뒤 Delete 키를 눌러 삭제합니다.",
-    "반드시 사용해야 하는 노드라면 올바른 입력 핀과 출력 핀(예: Base Color, Roughness 등)에 연결합니다.",
-    "메뉴 바에서 Apply 버튼을 클릭하여 머티리얼을 다시 컴파일합니다."
+    "반드시 사용해야 하는 노드라면 Base Color나 Roughness 등의 올바른 핀에 연결합니다.",
+    "Material Editor 상단의 Apply 버튼을 클릭하여 머티리얼을 다시 컴파일합니다."
   ],
   "check": [
-    "Material Editor 상단 또는 Output Log 패널에서 해당 머티리얼과 관련된 Warning 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "Viewport의 미리보기 메시 및 씬 내 오브젝트에 머티리얼이 정상적으로 적용되어 렌더링되는지 확인합니다."
+    "Output Log 패널에서 해당 머티리얼의 Warning 메시지가 출력되지 않는지 확인합니다.",
+    "Viewport에서 머티리얼이 정상적으로 적용되어 렌더링되는지 확인합니다."
   ],
   "prevent": [
-    "머티리얼 작업을 마친 후에는 반드시 Compile(Apply) 버튼을 눌러 에러와 경고가 없는지 확인하는 습관을 들입니다.",
+    "머티리얼 작업을 마친 후에는 Apply 버튼을 눌러 에러와 경고가 없는지 확인하는 습관을 들입니다.",
     "사용하지 않는 임시 노드는 즉시 삭제하여 Graph를 깔끔하게 유지합니다."
   ],
   "keywords": [
@@ -47,5 +47,21 @@
       "author": "Elias Wick"
     }
   ],
-  "visuals_at": "2026-11-26T02:28:21+00:00"
+  "visuals_at": "2026-11-26T02:28:21+00:00",
+  "improved_at": "2026-12-21T13:54:43+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "LogMaterial: Warning: Compiled material cache mismatch → Derived Data Cache를 정리하고 머티리얼을 다시 컴파일합니다.",
+    "LogMaterial: Error: Infinite loop detected in material → 머티리얼 노드 간에 순환 참조가 발생했는지 확인하고 연결을 끊습니다."
+  ],
+  "faq": [
+    {
+      "q": "경고 메시지가 떠도 게임을 실행하는 데 문제가 없나요?",
+      "a": "Warning 수준의 메시지는 에디터 Compile 과정에서 출력되는 경고이므로 빌드나 실행을 막지는 않지만, 불필요한 노드로 인해 Shader Compile이 지연되거나 의도하지 않은 결과가 나올 수 있으므로 정리하는 것이 좋습니다."
+    },
+    {
+      "q": "노드가 너무 많아 고립된 노드를 찾기 어려워요.",
+      "a": "Material Editor의 Graph 뷰에서 사용하지 않는 노드는 텍스트나 테두리가 다르게 표시될 수 있으며, 디테일 패널이나 검색 기능을 활용해 필요한 노드만 추적할 수 있습니다."
+    }
+  ]
 }
