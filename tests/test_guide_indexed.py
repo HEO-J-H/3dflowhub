@@ -113,3 +113,10 @@ def test_docmap_autodesk_and_omniverse_parse(monkeypatch):
     assert docmap._autodesk("3DSMAX")[0][1].startswith("https://help.autodesk.com/cloudhelp/")
     docmap.omniverse.cache_clear()
     assert ("Extensions Manager", "https://docs.omniverse.nvidia.com/ext/mgr.html") in docmap.omniverse()
+
+
+def test_showcase_spam_repo():
+    import showcase
+    spam = {"topics": ["3d", "otoy-octanerender-2025-setup", "otoy-octanerender-2025-windows", "otoy-windows"]}
+    assert showcase._spam_repo(spam)
+    assert not showcase._spam_repo({"topics": ["threejs", "webgl", "3d"]})

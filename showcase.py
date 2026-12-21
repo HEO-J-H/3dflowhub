@@ -186,6 +186,16 @@ def _preview_image(home: str, full_name: str) -> str:
     return ""
 
 
+SPAM_TOPIC = ("-setup", "-windows", "-windows-11", "-pc", "-download", "-crack", "-free", "-keygen", "-desktop", "-pro")
+
+
+def _spam_repo(x: dict) -> bool:
+    """상용 프로그램 '설치 파일' 미끼 저장소 (12/21 Octane·Megascans 가짜 다운로드 페이지 — 악성코드 유포 흔한 수법).
+    주제(topic) 수십 개를 '이름-windows·-setup·-pc' 식으로 도배하는 게 공통 표시."""
+    ts = x.get("topics") or []
+    return len(ts) > 15 or sum(t.endswith(SPAM_TOPIC) for t in ts) >= 2
+
+
 def _github_web(n: int = 3, days: int = 21) -> list[dict]:
     """개인이 만든 3D 웹·툴 — 최근 만든 공개 저장소 중 데모 주소(homepage)가 있고 별이 붙기 시작한 것.
     홍보가 부족한 개인 작업을 소개 (사장님 2026-12-08: AI 관리자가 찾아서 게시, 개입 최소)."""
@@ -204,7 +214,7 @@ def _github_web(n: int = 3, days: int = 21) -> list[dict]:
             continue
         for x in r.json().get("items", []):
             home = (x.get("homepage") or "").strip()
-            if x["full_name"] in have or x.get("fork") or x.get("archived") or not home.startswith("https://") or _not_demo(home):
+            if x["full_name"] in have or x.get("fork") or x.get("archived") or _spam_repo(x) or not home.startswith("https://") or _not_demo(home):
                 continue
             have.add(x["full_name"])
             out.append({"id": "gh-" + x["full_name"].replace("/", "-").lower(), "kind": "web", "title": x["name"][:80],
