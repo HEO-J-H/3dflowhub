@@ -5,18 +5,17 @@
   "group": "노드",
   "name": "PolySplit SOP",
   "title": "PolySplit — 면 자르기",
-  "summary": "PolySplit SOP는 Houdini 폴리곤 면 위에 새로운 엣지를 직접 그리거나 기존 엣지를 분할해 메쉬 디테일을 추가할 때 사용하는 노드입니다.",
+  "summary": "Houdini의 PolySplit SOP 노드로 기존 폴리곤 면을 분할해 새로운 엣지와 면을 생성합니다. 복잡한 형태에 세부 디테일을 추가하거나 폴리곤 구조를 수정할 때 사용합니다.",
   "when": [
-    "복잡한 형태에 작은 디테일을 삽입하고 싶을 때",
-    "UV 시어를 만들기 위해 메쉬에 정확한 절단선을 넣을 때",
-    "기존 폴리곤을 삼각형이나 사각형으로 재구성할 때"
+    "폴리곤 면 위에 새로운 엣지를 직접 그려 디테일을 추가하고 싶을 때",
+    "엣지 루프를 삽입해 메쉬의 흐름을 정리하고 싶을 때",
+    "폴리곤 사이에 절단선을 넣어 엣지를 분할할 때"
   ],
   "steps": [
-    "Network View에서 Tab 키를 누르고 PolySplit 입력 후 노드 생성",
-    "대상 Geometry SOP 뒤에 PolySplit 노드 연결",
-    "Parameter Pane에서 Edge를 클릭해 분할할 엣지 선택",
-    "Position 슬라이더 또는 수치 직접 입력으로 새 엣지 위치 조정",
-    "필요에 따라 Split Type을 선택하고 Preserve Group 활성화"
+    "Viewport 상단의 Polygon 셰프 탭을 연다.",
+    "편집할 폴리곤 표면을 선택하고 PolySplit 도구를 클릭한다.",
+    "포인트를 클릭해 삽입하고 엣지를 따라 드래그하여 스냅한다.",
+    "Enter 키를 눌러 엣지 삽입을 완료한다."
   ],
   "params": [
     {
@@ -46,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "파이프에 작은 홈 만들기",
+      "title": "폴리곤 면에 새로운 절단선 추가하기",
       "steps": [
-        "Pipe SOP 뒤에 PolySplit 추가",
-        "분할할 파이프 측면 엣지 선택",
-        "Position을 0.5로 설정해 중앙에 홈 삽입"
+        "편집할 폴리곤 표면을 선택한다.",
+        "Polygon 셰프 탭에서 PolySplit 도구를 실행한다.",
+        "점을 클릭해 절단선을 만들고 Enter를 눌러 완료한다."
       ]
     },
     {
-      "title": "UV 시어를 위한 정확한 절단선",
+      "title": "엣지 루프 간격 조절하기",
       "steps": [
-        "UV Unwrap 전 Geometry 뒤에 PolySplit 배치",
-        "UV 경계에 맞는 엣지 선택 후 Position 조정",
-        "Preserve Group 켜서 UV 그룹 손실 방지"
+        "Polygon 셰프 탭에서 Edge Loop 도구를 선택한다.",
+        "파라미터에서 Number of loops 값을 조절해 개수를 지정한다.",
+        "엣지를 클릭해 간격이 일정한 엣지 루프를 삽입한다."
       ]
     },
     {
-      "title": "저폴리 모델에 디테일 추가",
+      "title": "스냅 기능을 활용한 정밀한 절단",
       "steps": [
-        "LowPoly Mesh 뒤에 PolySplit 삽입",
-        "디테일이 필요한 면의 엣지 선택",
-        "Position을 조정해 여러 개의 새 엣지 생성"
+        "Viewport 상단 툴바에서 Edge snap을 켠다.",
+        "Mouse 휠을 돌려 Divisions 숫자를 조절한다.",
+        "엣지 분할점에 맞춰 정확하게 엣지를 삽입한다."
       ]
     }
   ],
   "mistakes": [
-    "노드를 Geometry 뒤에 연결하지 않음 → PolySplit이 적용되지 않으니 노드 연결 순서 확인",
-    "Edge 선택을 잘못 지정 → 올바른 엣지를 다시 클릭하거나 Viewport에서 직접 재선택",
-    "Preserve Group을 끄면 기존 그룹이 사라짐 → 필요 시 Preserve Group 활성화"
+    "포인트가 엉뚱한 곳에 스냅돼요 → Ctrl 키를 누르고 엣지에서 벗어나면 스냅을 해제할 수 있다",
+    "엣지 루프 간격이 안 맞아요 → Edge Loop 도구 파라미터에서 Number of loops 값을 확인한다",
+    "10개 이상의 디바이드가 안 들어가요 → 툴바 대신 오퍼레이션 툴바의 Divisions 입력창에 직접 숫자를 입력한다"
   ],
   "related": [
     "Clip SOP",
@@ -102,7 +101,10 @@
     "PolySplit SOP"
   ],
   "at": "2026-11-07T02:20:05.123621+00:00",
-  "improved_at": "2026-12-10T04:52:16.001689+00:00",
-  "improve_note": "요약문 글자 수를 검색 최적화 기준에 맞추고 불필요한 번역투 표현과 중복을 정돈함.",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20PolySplit%20SOP"
+  "improved_at": "2026-12-21T04:01:22.420334+00:00",
+  "improve_note": "공식 문서의 Path type, Edge Loop, 셰프 도구 사용법, 뷰포트 스냅 및 디바이드 설정 방식을 반영해 단계와 실수를 수정함",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20PolySplit%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T04:01:22.420334+00:00",
+  "checked_by": "ai-doc"
 }

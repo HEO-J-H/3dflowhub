@@ -1,0 +1,38 @@
+{
+  "id": "zbrush-zplugin-dynamesh-failed-because-mesh-has-ze-4af0c",
+  "kind": "fix",
+  "tool": "ZBrush",
+  "error": "Zplugin: DynaMesh failed because mesh has zero volume or self-intersections",
+  "title": "Zplugin: DynaMesh failed because mesh has zero volume or self-intersections 해결 방",
+  "summary": "ZBrush에서 DynaMesh를 실행할 때 메쉬의 볼륨이 완전히 없거나 면이 서로 교차하여 볼륨을 계산할 수 없을 때 발생하는 오류입니다. 메쉬가 평면 형태이거나 겹쳐 있을 때 나타납니다.",
+  "causes": [
+    "메쉬가 두께가 없는 단일 플레인(Plane) 형태이거나 열려 있는 경우",
+    "메쉬의 일부 면이 서로 교차하거나(Self-intersecting) 겹쳐 있는 경우",
+    "브러시 작업 등으로 인해 오브젝트의 볼륨 수치가 0에 가까워진 경우"
+  ],
+  "steps": [
+    "Tool → Geometry → DynaMesh 메뉴에서 그룹과 Resolution 설정이 올바른지 확인합니다.",
+    "Tool → SubTool 메뉴에서 문제가 되는 메쉬가 단일 볼륨을 형성하고 있는지 확인합니다.",
+    "Tool → Deformation → Inflate 슬라이더를 약간 높여 메쉬에 두께를 부여합니다.",
+    "Tool → Geometry → MeshCheck를 실행하여 열린 구멍이나 교차된 면이 있는지 검사합니다.",
+    "오류가 지속되면 Tool → Geometry → DynaMesh를 끄고 ZRemesher를 먼저 실행해 Topology를 정리합니다."
+  ],
+  "check": [
+    "Shift 키를 누른 상태에서 캔버스를 드래그하여 DynaMesh를 다시 실행했을 때 에러 메시지 없이 볼륨이 재생성되는지 확인합니다.",
+    "Tool 속성의 폴리곤 수와 볼륨 값이 정상적으로 표시되는지 확인합니다."
+  ],
+  "prevent": [
+    "두께가 없는 평면에 DynaMesh를 적용하기 전에 크리에이트 메뉴나 ZModeler를 통해 두께를 먼저 만듭니다.",
+    "브러시로 스릴링 작업을 할 때 면이 과도하게 겹치거나 뒤집히지 않도록 주의합니다."
+  ],
+  "keywords": [
+    "ZBrush DynaMesh 오류",
+    "zero volume self intersections",
+    "다이나메시 볼륨 오류",
+    "ZBrush 면 교차 해결",
+    "DynaMesh failed"
+  ],
+  "repro": null,
+  "verified": null,
+  "at": "2026-12-21T04:00:25+00:00"
+}
