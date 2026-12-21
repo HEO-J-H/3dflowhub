@@ -2642,6 +2642,7 @@ def run_pipeline(max_items: int = 10, domains: list[str] | None = None, publish:
         import visuals
         import scorecard  # 속도는 품질 성적표가 스스로 조절
         visuals.check_post_images(40)  # 깨진 그림은 비우고 아래에서 다시 찾음
+        stats["dead_videos"] = visuals.check_videos(60)  # 삭제·비공개 된 영상 빼기 (30일마다 다시)
         stats["visuals"] = (len(visuals.backfill(scorecard.knob("visuals_refs_per_run")))
                             + visuals.backfill_posts(scorecard.knob("visuals_posts_per_run")))
     except Exception as e:  # noqa: BLE001

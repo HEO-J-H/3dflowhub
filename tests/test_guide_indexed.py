@@ -131,3 +131,11 @@ def test_offtopic_news_words():
     assert core.off_topic_reason("Adobe Creative Cloud Pro 57% 블랙프라이데이 세일")
     assert core.off_topic_reason("NVIDIA Mission Control 2.5 — 쿠버네티스 자동 복구")
     assert not core.off_topic_reason("Blender 4.5와 Unreal Engine 연동 — 블랙프라이데이 애드온")  # 3D 어휘 2개면 통과
+
+
+def test_drop_dead_videos():
+    import visuals
+    p = {"media": {"video": "https://www.youtube.com/watch?v=AAAAAAAAAAA"},
+         "videos": [{"id": "AAAAAAAAAAA"}, {"id": "BBBBBBBBBBB"}]}
+    assert visuals.drop_dead_videos(p, lambda v: v == "AAAAAAAAAAA") == 2
+    assert p["media"]["video"] == "" and p["videos"] == [{"id": "BBBBBBBBBBB"}]

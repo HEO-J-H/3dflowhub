@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime, timezone
 
@@ -138,6 +139,66 @@ def check_post_images(limit: int = 40) -> int:
             p["media"] = {**(p.get("media") or {}), "image": ""}
             p.pop("img_tried", None)  # backfill_posts 가 다시 찾음
             fixed += 1
+        core._save_json(f, p)
+    return fixed
+
+
+VIDEO_DIRS = ("posts", "guides", "fixes", "manual", "recipes", "changes")
+
+
+def _yt_id(v: str) -> str:
+    m = re.search(r"(?:v=|embed/|youtu\.be/)([\w-]{11})", v or "")
+    return m.group(1) if m else ""
+
+
+def _yt_dead(vid: str) -> bool:
+    """삭제·비공개·임베드 금지면 True. 접속 오류는 일시적일 수 있어 False."""
+    try:
+        r = requests.get("https://www.youtube.com/oembed", timeout=12,
+                         params={"url": f"https://www.youtube.com/watch?v={vid}", "format": "json"})
+    except requests.RequestException:
+        return False
+    return r.status_code in (401, 403, 404)
+
+
+def drop_dead_videos(p: dict, dead) -> int:
+    """글 하나에서 끊긴 영상을 뺌 — videos 목록은 항목 삭제, media.video 는 비움. 뺀 개수."""
+    n = 0
+    def walk(o):
+        nonlocal n
+        if isinstance(o, dict):
+            for k, v in list(o.items()):
+                if k == "videos" and isinstance(v, list):
+                    keep = [x for x in v if not (isinstance(x, dict) and x.get("id") and dead(x["id"]))]
+                    n += len(v) - len(keep)
+                    o[k] = keep
+                elif k == "video" and isinstance(v, str) and _yt_id(v) and dead(_yt_id(v)):
+                    o[k] = ""
+                    n += 1
+                else:
+                    walk(v)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+    walk(p)
+    return n
+
+
+def check_videos(limit: int = 60) -> int:
+    """붙어 있는 유튜브 영상이 아직 열리는지 — 처음 붙일 때만 보던 것을 30일마다 다시 (12/21 사장님: 영상 링크 끊김).
+    가장 오래 확인 안 한 파일부터 limit 개."""
+    from datetime import timedelta
+    month_ago = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+    files = [f for d in VIDEO_DIRS for f in (core.ROOT / "content" / d).glob("*.json")]
+    todo = []
+    for f in files:
+        p = core._load_json(f, {})
+        if isinstance(p, dict) and p.get("vid_ok", "") < month_ago and ('"videos"' in json.dumps(p) or (p.get("media") or {}).get("video")):
+            todo.append((p.get("vid_ok", ""), f, p))
+    fixed = 0
+    for _, f, p in sorted(todo, key=lambda x: x[0])[:limit]:
+        fixed += drop_dead_videos(p, _yt_dead)
+        p["vid_ok"] = _now()
         core._save_json(f, p)
     return fixed
 
