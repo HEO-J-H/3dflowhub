@@ -4,26 +4,27 @@
   "tool": "ZBrush",
   "error": "Zplugin: DynaMesh failed because mesh volume is too low or self-intersecting",
   "title": "Zplugin: DynaMesh failed because mesh volume is too low or self-intersecting 오류 ",
-  "summary": "ZBrush에서 DynaMesh를 실행할 때 메쉬의 볼륨이 너무 작거나(Too low) 면이 서로 교차하여(Self-intersecting) 볼륨 연산을 수행할 수 없을 때 발생하는 오류입니다. 메쉬의 두께를 확보하거나 겹친 부분을 정리해야 합니다.",
+  "summary": "ZBrush에서 DynaMesh 실행 시 메쉬 볼륨이 부족하거나 면이 교차하여 연산에 실패할 때 발생합니다. Tool 패널에서 두께를 늘리거나 Mesh Integrity로 오류를 수정해 해결합니다.",
   "causes": [
-    "메쉬의 두께가 너무 얇거나 볼륨이 부족하여 닫힌 공간을 형성하지 못함",
-    "스스로 교차하는(Self-intersection) 면이 존재하여 내부와 외부를 판별할 수 없음",
-    "GoZ나 외부 파일에서 임포트한 오브젝트에 비정상적인 폴리곤이나 미세한 파편이 포함됨"
+    "메쉬 볼륨 부족 — 툴 패널에서 두께가 너무 얇아 닫힌 볼륨을 형성하지 못하는 상태입니다.",
+    "자가 교차 면 — Self-intersection 면이 존재해 내부와 외부를 판별할 수 없는 상태입니다.",
+    "비정상 폴리곤 — 외부 파일이나 GoZ로 가져온 모델에 미세한 파편이나 열린 면이 섞인 상태입니다."
   ],
   "steps": [
-    "Tool Palette > Geometry > DynaMesh 메뉴에서 Resolution 값을 낮추거나 높여서 다시 시도합니다.",
-    "Tool Palette > Deformation > Inflate 슬라이더를 살짝 올려 메쉬 전체의 두께와 볼륨을 키웁니다.",
-    "Tool Palette > Geometry > Mesh Integrity 메뉴에서 Check Mesh를 눌러 오류가 있는지 확인합니다.",
+    "Tool Palette → Geometry → DynaMesh 메뉴에서 Resolution 값을 조정합니다.",
+    "Tool Palette → Deformation → Inflate 슬라이더를 양수로 올려 메쉬의 전체 두께를 키웁니다.",
+    "Tool Palette → Geometry → Mesh Integrity 메뉴에서 Check Mesh 버튼을 눌러 오류를 검사합니다.",
     "Fix Mesh 버튼을 눌러 비정상적인 Topology와 열린 면을 자동으로 수정합니다.",
-    "브러시(Standard, Inflate 등)를 사용하여 면이 겹친(Self-intersection) 부위를 부드럽게 다듬습니다."
+    "Standard 또는 Inflate 브러시로 면이 겹친 부위를 펴서 자가 교차를 해소합니다.",
+    "DynaMesh 버튼을 다시 켜서 리메시가 정상 작동하는지 확인합니다."
   ],
   "check": [
-    "DynaMesh 버튼을 다시 켰을 때 에러팝업 없이 메쉬의 리메시가 정상적으로 완료되는지 확인합니다.",
-    "Polyframe(Shift+F)을 켜고 메쉬 전체에 고르게 사각형 폴리곤(Quads)이 생성되었는지 확인합니다."
+    "DynaMesh를 재적용했을 때 에러 팝업 없이 리메시가 완료되는지 확인합니다.",
+    "Shift+F 키를 눌러 Polyframe을 켜고 메쉬에 고른 사각형 폴리곤이 생성되었는지 확인합니다."
   ],
   "prevent": [
-    "지오메트리를 생성하거나 임포트할 때 면이 서로 교차하지 않도록 두께를 충분히 유지합니다.",
-    "복잡한 디테일을 파기 전에 Mesh Integrity 기능을 주기적으로 실행하여 오류를 사전에 방지합니다."
+    "오브젝트를 생성하거나 임포트할 때 초기 두께를 충분히 확보합니다.",
+    "복잡한 스스컬프팅 작업 전후로 Mesh Integrity를 실행해 오류를 예방합니다."
   ],
   "keywords": [
     "ZBrush DynaMesh 오류",
@@ -56,5 +57,21 @@
       "해결 과정에서 DynaMesh 해상도(Resolution)를 무조건 낮추거나 높이는 것보다 볼륨 확보가 우선됨"
     ],
     "fix_hint": "ZBrush의 주요 기능과 메뉴 경로(Tool Palette > Geometry 등)가 정확한지 공식 UI 기준으로 한 번 더 검증하세요."
-  }
+  },
+  "improved_at": "2026-12-21T17:04:43+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "폴리곤 수가 너무 많아서 DynaMesh 연산 중 멈추는 경우 → Geometry 패널에서 ZRemesher로 폴리곤 수를 줄인 뒤 다시 시도합니다.",
+    "Mask가 잘못 지정되어 볼륨 연산이 왜곡되는 경우 → 빈 공간을 Ctrl+클릭하여 Mask를 해제한 뒤 리메시합니다."
+  ],
+  "faq": [
+    {
+      "q": "DynaMesh를 켰는데 메쉬가 덩어리로 뭉개져요.",
+      "a": "Resolution 값이 너무 낮거나 볼륨이 부족할 때 발생합니다. Resolution을 높이거나 Inflate로 두께를 키운 뒤 다시 시도하세요."
+    },
+    {
+      "q": "Mesh Integrity 버튼을 어디서 찾나요?",
+      "a": "Tool Palette 안의 Geometry 서브 팰릿 하단에 있는 Mesh Integrity 메뉴에서 찾을 수 있습니다."
+    }
+  ]
 }
