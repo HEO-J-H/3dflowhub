@@ -5,17 +5,18 @@
   "group": "기본 조작",
   "name": "Parameters and channel references",
   "title": "파라미터·채널 참조(ch)",
-  "summary": "Houdini의 채널 참조(Channel Reference) 기능으로 노드 속성을 다른 값에 연결해 자동화와 재사용을 구현합니다.",
+  "summary": "Houdini의 채널 참조(Channel Reference) 기능으로 노드 파라미터를 다른 값에 연결해 작업 자동화와 재사용을 구현합니다.",
   "when": [
     "다른 노드의 변수를 기반으로 속성을 제어하고 싶을 때",
     "Keyframe 없이 연속적인 변화를 만들 때",
     "복잡한 리깅·시뮬레이션에서 값 일관성을 유지할 때"
   ],
   "steps": [
-    "Network View에서 대상 노드 선택 → Parameter Pane에서 연결할 파라미터 우클릭",
-    "메뉴에서 Copy Parameter 선택",
-    "참조할 다른 노드의 파라미터 필드 우클릭 → Paste Copied → Relative Reference 선택",
-    "Parameter Pane이나 Expression Editor(Ctrl+E)에서 수식을 확인하고 조정"
+    "Network View에서 대상 노드를 선택한다.",
+    "Parameter Pane에서 연결할 파라미터를 우클릭한다.",
+    "메뉴에서 Copy Parameter를 선택한다.",
+    "참조할 다른 노드의 파라미터 필드를 우클릭한다.",
+    "Paste Copied에서 Relative Reference를 선택해 연결한다."
   ],
   "params": [
     {
@@ -47,25 +48,22 @@
     {
       "title": "다른 노드의 회전값 연동하기",
       "steps": [
-        "회전 값을 줄 노드의 파라미터 우클릭 → Copy Parameter",
-        "적용할 노드의 파라미터 우클릭 → Paste Copied → Relative Reference",
-        "Viewport에서 첫 번째 노드를 회전하면 두 번째 노드가 실시간으로 따라 움직임"
+        "회전 값을 줄 노드의 파라미터 우클릭 후 Copy Parameter를 누른다.",
+        "적용할 노드의 파라미터 우클릭 후 Paste Copied에서 Relative Reference를 선택한다."
       ]
     },
     {
       "title": "프레임 번호로 애니메이션 오프셋 만들기",
       "steps": [
-        "이동할 파라미터에 ch('node_name/tx') + $F*2 입력",
-        "프레임이 진행됨에 따라 값이 일정하게 증가하며 애니메이션 생성",
-        "수식 결과가 파라미터 필드에 녹색으로 표시되는지 확인"
+        "이동할 파라미터에 ch('node_name/tx') + $F*2 수식을 입력한다.",
+        "프레임이 진행됨에 따라 값이 일정하게 증가하는지 확인한다."
       ]
     },
     {
       "title": "전역 변수로 시뮬레이션 시작 프레임 관리하기",
       "steps": [
-        "Null 노드에 StartFrame 파라미터 생성",
-        "DOP 노드의 Start Frame 파라미터에 상대 경로 채널 참조 입력",
-        "Null 노드의 값만 수정해 전체 시뮬레이션 시작점을 일괄 변경"
+        "Null 노드에 StartFrame 파라미터를 생성한다.",
+        "DOP 노드의 Start Frame 파라미터에 상대 경로 채널 참조를 입력한다."
       ]
     }
   ],
@@ -97,6 +95,7 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-07T02:40:46.923595+00:00",
-  "improved_at": "2026-12-10T06:22:28.014448+00:00",
-  "improve_note": "후디니 채널 참조의 실제 워크플로우에 맞춰 복사·붙여넣기 기반의 단축 경로 단계로 수정하고 실무 예시 3가지를 보완함."
+  "improved_at": "2026-12-21T05:40:02.699389+00:00",
+  "improve_note": "제공된 문서 내용에 채널 참조 기능의 세부 메뉴 경로가 명시되어 있지 않아 verdict를 no_doc으로 설정합니다.",
+  "doc_verdict": "no_doc"
 }

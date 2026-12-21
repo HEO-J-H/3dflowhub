@@ -5,18 +5,18 @@
   "group": "애니메이션",
   "name": "Live Link",
   "title": "Live Link — 외부 툴 연결",
-  "summary": "Unreal Engine Live Link는 외부 3D DCC 툴이나 모션 캡처 장비의 데이터를 실시간으로 스트리밍하여 Viewport에서 확인하고 녹화할 때 사용합니다.",
+  "summary": "Unreal Engine Live Link는 외부 3D DCC 툴이나 모션 캡처 장비에서 애니메이션 데이터를 실시간으로 스트리밍하여 엔진 안에서 바로 확인할 때 사용합니다.",
   "when": [
-    "Maya나 Blender에서 애니메이션을 수정하며 Unreal Engine 렌더를 실시간으로 확인할 때",
-    "iPhone이나 모션 캡처 장비로 페이셜 애니메이션을 실시간 적용할 때",
-    "가상 제작 환경에서 카메라 Tracking 데이터를 연동할 때"
+    "Motionbuilder 같은 DCC 툴에서 애니메이션을 수정하며 Unreal Engine Viewport에서 실시간 Preview를 볼 때",
+    "모션 캡처 시스템에서 스트리밍되는 데이터를 엔진으로 실시간 전송받을 때",
+    "네트워크를 통해 카메라나 Light 등의 외부 소스 데이터를 실시간으로 연동할 때"
   ],
   "steps": [
-    "Edit 메뉴 → Plugins를 열고 필요한 Live Link 플러그인을 활성화한 뒤 엔진을 재시작합니다.",
-    "Window 메뉴 → Virtual Production → Live Link를 선택해 Live Link 패널을 엽니다.",
-    "Live Link 패널에서 + Source 버튼을 클릭하고 연결할 소스 유형을 선택합니다.",
-    "외부 3D DCC 툴이나 장비에서 Live Link 설정을 활성화하고 포트를 맞춥니다.",
-    "컴포넌트의 Details 패널에서 Live Link Subject 이름을 연결하여 구동을 확인합니다."
+    "Edit 패널 → Plugins 창을 엽니다.",
+    "Animation 카테고리에서 Live Link Plugin을 찾아 Enabled를 선택합니다.",
+    "Window 메뉴에서 Live Link를 선택해 Live Link Connection 창을 엽니다.",
+    "+ Source 버튼을 클릭하고 연결할 소스 유형을 선택합니다.",
+    "복수의 네트워크 어댑터가 있다면 Edit 패널 → Project Settings → UDP Messaging에서 Unicast Endpoint를 올바른 IP로 설정합니다."
   ],
   "params": [
     {
@@ -38,34 +38,33 @@
   ],
   "examples": [
     {
-      "title": "외부 DCC 애니메이션 실시간 스트리밍",
+      "title": "Motionbuilder 연동 실시간 Preview",
       "steps": [
-        "Maya에서 Live Link 플러그인을 설치하고 전송할 조인트를 선택한다.",
-        "Unreal Engine Live Link 패널에서 소스가 인식되는지 확인한다.",
-        "애니메이션 Blueprint에 Live Link Pose 노드를 추가해 연결한다."
+        "Motionbuilder용 Live Link 플러그인을 설정한다.",
+        "Unreal Engine에서 Live Link Connection 창을 연다.",
+        "+ Source를 통해 외부 소스를 추가해 데이터를 수신한다."
       ]
     },
     {
-      "title": "아이폰 페이셜 모션 캡처 연동",
+      "title": "메시지 버스를 통한 외부 데이터 수신",
       "steps": [
-        "Unreal Engine에서 Apple ARKit Face Support 플러그인을 활성화한다.",
-        "아이폰 앱을 통해 얼굴 데이터를 Wi-Fi 네트워크로 송출한다.",
-        "애니메이션 Blueprint에서 Live Link Evaluator로 얼굴 BlendShape를 구동한다."
+        "프로젝트 설정에서 UDP Messaging의 Unicast Endpoint를 대상 네트워크 어댑터로 지정한다.",
+        "Message Bus Source를 통해 외부 Application의 데이터를 연결한다.",
+        "Live Link Connection 창에서 수신되는 Subject 목록을 확인한다."
       ]
     },
     {
-      "title": "Virtual 카메라 Tracking 연동",
+      "title": "Package 게임 내 메시지 버스 활성화",
       "steps": [
-        "카메라 Tracking 장비의 전용 Live Link 플러그인을 설치한다.",
-        "Live Link 패널에 카메라 소스가 정상적으로 들어오는지 확인한다.",
-        "시네 카메라 컴포넌트의 Live Link Controller 설정을 활성화한다."
+        "Package 게임 실행 시 -messaging 인수를 추가한다.",
+        "네트워크를 통해 외부 소스와 데이터 스트리밍 연결을 유지한다."
       ]
     }
   ],
   "mistakes": [
-    "방화벽이나 네트워크 문제로 소스가 안 뜸 → 방화벽 예외 등록 및 동일한 로컬 네트워크 연결 확인",
-    "캐릭터 움직임이 엇나감 → DCC 툴과 Unreal Engine의 축 방향과 스케일 단위 일치시키기",
-    "데이터가 끊기거나 지연됨 → 버퍼 사이즈 조정 및 백그라운드 네트워크 트래픽 차단"
+    "복수의 네트워크 어댑터 환경에서 데이터가 수신되지 않음 → Edit 패널 → Project Settings → UDP Messaging에서 Unicast Endpoint를 올바른 IP로 변경",
+    "Package 빌드에서 메시지 버스가 동작하지 않음 → 실행 시 -messaging 인수 추가 (shipping target은 지원되지 않음)",
+    "소스가 연결되지 않음 → 외부 Application이 Unreal Engine으로 데이터를 푸시하도록 설정되어 있는지 확인"
   ],
   "related": [
     "Animation Blueprint",
@@ -97,7 +96,10 @@
     "Enabled"
   ],
   "at": "2026-11-07T08:08:41.238322+00:00",
-  "improved_at": "2026-12-10T08:02:51.425806+00:00",
-  "improve_note": "메뉴 경로를 실제 언리얼 엔진 UI 구조에 맞게 수정하고 예시 항목을 3개로 보완함",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Live%20Link"
+  "improved_at": "2026-12-21T05:40:48.512688+00:00",
+  "improve_note": "문서에 없는 외부 툴(Maya, Blender, iPhone 등) 언급을 제거하고, 공식 문서에 등장하는 Edit 패널 → Plugins, Window → Live Link, Edit 패널 → Project Settings → UDP Messaging 경로와 Message Bus Source 기반 내용으로 단계를 수정함.",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Live%20Link",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T05:40:48.512688+00:00",
+  "checked_by": "ai-doc"
 }

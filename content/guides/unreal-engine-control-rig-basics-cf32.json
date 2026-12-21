@@ -5,19 +5,18 @@
   "group": "애니메이션",
   "name": "Control Rig basics",
   "title": "Control Rig — 엔진 안 리깅",
-  "summary": "Control Rig은 Unreal Engine 내에서 리깅과 애니메이션을 실시간으로 제작·편집할 수 있는 시스템이다. 캐릭터 Prototyping이나 실시간 애니메이션 조정 작업에 쓴다.",
+  "summary": "Control Rig는 Unreal Engine에서 외부 툴 없이 캐릭터를 직접 리깅하고 실시간으로 애니메이션을 제작하는 기능이다. 엔진 안에서 커스텀 컨트롤을 만들고 시퀀서로 애니메이션을 작업할 때 쓴다.",
   "when": [
-    "간단한 캐릭터 팔·다리 움직임을 빠르게 프로토타입할 때",
-    "리얼타임 게임플레이 중에 직접 애니메이션을 조정해야 할 때",
-    "외부 DCC 툴 없이 Unreal만으로 리깅 파이프라인을 구축하고 싶을 때"
+    "외부 DCC 툴을 거치지 않고 Unreal Editor 안에서 캐릭터를 직접 리깅하고 싶을 때",
+    "Sequencer와 연동하여 실시간으로 캐릭터 애니메이션을 수정하고 조정할 때",
+    "Modular Rigging과 Full-Body IK 기능을 활용해 효율적인 애니메이션 워크플로를 구축할 때"
   ],
   "steps": [
-    "Content Browser → Mouse 우클릭 → Animation → Control Rig",
-    "대화상자에서 대상 Skeleton을 선택하고 생성",
-    "Control Rig 에디터에서 Graph 탭을 열고 뼈대 노드 배치",
-    "Transform (Modify) Bone 노드를 추가해 뼈대와 연결",
-    "Compile 버튼을 눌러 에셋을 저장",
-    "레벨의 Skeletal Mesh Actor에 컴포넌트로 추가해 확인"
+    "Content Browser 창에서 우클릭 → Animation → Control Rig 선택",
+    "생성 창에서 대상 Skeleton 에셋을 선택하여 Control Rig Asset 생성",
+    "Control Rig Editor를 열어 Rig Hierarchy 패널에서 Controls, Bones, Nulls 구조 확인",
+    "Graph 탭에서 노드를 배치하고 풀바디 IK나 스플라인 리깅 등 필요한 시스템 구성",
+    "Compile 버튼을 눌러 에셋을 저장하고 Sequencer나 Animation Blueprint에서 적용"
   ],
   "params": [
     {
@@ -47,36 +46,31 @@
   ],
   "examples": [
     {
-      "title": "팔의 FK 리깅 만들기",
+      "title": "Control Rig Asset으로 리깅 시작하기",
       "steps": [
-        "Hierarchy 노드에 UpperArm, LowerArm, Hand Bone 선택",
-        "각 Bone마다 Transform (Modify) Bone 노드 추가",
-        "노드들을 순서대로 연결해 계층 구조 유지",
-        "Compile 후 레벨에서 컨트롤을 회전시켜 팔이 움직이는지 확인"
+        "Content Browser에서 Control Rig Asset을 새로 생성",
+        "Control Rig Editor를 실행하여 Rig Hierarchy 패널 열기"
       ]
     },
     {
-      "title": "두 손목에 IK 적용하기",
+      "title": "모듈식 리깅과 뼈대 요소 구성하기",
       "steps": [
-        "IK Rig 노드(두 손목) 추가",
-        "Target Bone (Hand)과 Effector Bone (Hand) 연결",
-        "IK Weight 값을 1로 설정",
-        "컨트롤을 움직이면 손이 목표 위치에 자동으로 맞춰짐"
+        "Modular Rigging 도구를 활용해 캐릭터 뼈대 빠르게 정렬",
+        "Controls, Bones, Nulls 요소를 추가해 리그 구조 완성"
       ]
     },
     {
-      "title": "Controller 핸들 추가하기",
+      "title": "Sequencer에서 애니메이션 작업하기",
       "steps": [
-        "Rig Hierarchy 패널에서 New Control 선택",
-        "컨트롤의 셰이프와 초기 Transform 지정",
-        "Graph에서 해당 컨트롤의 변수를 드래그해 노드로 배치"
+        "생성한 Control Rig를 Sequencer 트랙에 추가",
+        "Animation Mode로 전환해 Viewport에서 직접 컨트롤을 움직이며 애니메이션 제작"
       ]
     }
   ],
   "mistakes": [
-    "컨트롤이 움직이지 않음 → Hierarchy 노드에 올바른 Skeleton이 연결됐는지, Bone 이름이 정확한지 확인",
-    "Keyframe이 저장되지 않음 → Compile 후 Save를 반드시 수행하고, Animation Blueprint에 Control Rig을 연결했는지 검증",
-    "스케일이 비정상적으로 적용 → Transform 노드에서 Scale 값을 1로 초기화하고, 필요 시 Apply Scale 사용"
+    "컨트롤이 움직이지 않음 → Rig Hierarchy 패널에서 올바른 뼈대와 노드가 연결되었는지 확인",
+    "Graph에 오류가 발생함 → Control Rig Debugging 도구를 열어 Graph 내부의 문제를 진단",
+    "애니메이션이 적용되지 않음 → Sequencer나 Animation Blueprint에 올바르게 연결되었는지 검증"
   ],
   "related": [
     "Control Rig Blueprint",
@@ -117,7 +111,10 @@
     ],
     "fix_hint": "최신 언리얼 엔진 5의 UI 변경 사항을 반영하여 메뉴 경로와 애니메이션 블루프린트 연동 과정을 더 상세히 적어주세요."
   },
-  "improved_at": "2026-12-10T06:22:36.313082+00:00",
-  "improve_note": "메뉴 경로를 최신 버전의 우클릭 생성 방식으로 맞추고, 예시 개수를 3개로 맞추었으며, 한국어 자연스러움을 높였다.",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Control%20Rig%20basics"
+  "improved_at": "2026-12-21T05:40:22.356150+00:00",
+  "improve_note": "문서에 언급된 Control Rig 에셋 생성 경로와 주요 기능(Modular Rigging, Sequencer, Debugging)을 반영하여 단계를 간소화하고, 공식 명칭에 맞게 수정함.",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Control%20Rig%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T05:40:22.356150+00:00",
+  "checked_by": "ai-doc"
 }

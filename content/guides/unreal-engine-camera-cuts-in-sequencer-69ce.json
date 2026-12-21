@@ -5,18 +5,17 @@
   "group": "시퀀서",
   "name": "Camera cuts in Sequencer",
   "title": "시퀀서 카메라 컷",
-  "summary": "Unreal Engine Sequencer의 Camera Cuts 트랙은 여러 카메라를 배치하고 원하는 시점에 맞춰 시점 전환을 편집하는 기능이다. 영화 같은 컷 편집과 Cinematic 연출을 만들 때 쓴다.",
+  "summary": "Unreal Engine Sequencer에서 여러 대의 카메라 시점을 전환하며 컷 편집을 만드는 기능이다. Cinematic 연출과 애니메이션 시퀀스를 제작할 때 쓴다.",
   "when": [
-    "하나의 씬을 다양한 앵글로 교차 편집하고 싶을 때",
-    "게임 플레이 중 실시간 컷신이나 Cinematic 카메라 연출을 구성할 때",
-    "다수의 카메라 애니메이션을 비파괴적으로 관리할 때"
+    "큐브 등 움직이는 오브젝트를 여러 앵글의 카메라로 쫓아가며 비추고 싶을 때",
+    "레벨 시퀀스 내에서 카메라 컷을 생성하고 구간 길이를 조절할 때",
+    "Cinematic 카메라를 배치하고 Viewport 시점을 전환하며 연출을 확인할 때"
   ],
   "steps": [
-    "Window 패널 → Cinematics → Sequencer를 선택해 Cinematic 트랙을 연다.",
-    "레벨에 Cinematic Camera Actor를 2대 이상 배치한다.",
-    "Sequencer 패널의 + Track 버튼을 눌러 Camera Cuts 트랙을 추가한다.",
-    "Camera Cuts 트랙의 + Camera 버튼을 클릭해 첫 번째로 사용할 카메라를 지정한다.",
-    "Timeline 헤더를 이동한 뒤, 다른 카메라로 변경하여 컷 전환을 완성한다."
+    "Content Browser에서 우클릭한 뒤 Cinematics 메뉴에서 Level Sequence를 추가하고 더블클릭해 Sequencer를 연다.",
+    "Outliner나 Viewport에서 대상 오브젝트를 선택하고 Sequencer의 + Add 버튼에서 Actor to Sequencer로 트랙을 추가한 뒤 Keyframe을 넣어 애니메이션을 만든다.",
+    "Sequencer에서 Create Camera 버튼을 클릭해 Cine Camera Actor를 만들고 Viewport 시점을 맞춘 뒤 트랙의 끝을 드래그해 숏의 길이를 조절한다.",
+    "다시 Create Camera 버튼을 눌러 두 번째 카메라를 추가하고, 새 카메라를 조작해 다음 컷의 앵글을 잡는다."
   ],
   "params": [
     {
@@ -42,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "인물 대화 씬 컷 전환",
+      "title": "움직이는 큐브를 쫓는 카메라 컷 편집",
       "steps": [
-        "A 캐릭터를 비추는 Camera 1과 B 캐릭터를 비추는 Camera 2를 레벨에 배치한다.",
-        "Sequencer의 Camera Cuts 트랙에서 구간별로 Camera 1과 Camera 2를 번갈아 할당한다.",
-        "플레이 버튼을 눌러 대화하는 시점에 맞춰 컷이 전환되는지 확인한다."
+        "SM_ChamferCube2 오브젝트를 선택하고 Sequencer에 액터 트랙으로 등록한다.",
+        "프레임 0과 마지막 프레임에 위치 Keyframe을 넣어 큐브가 이동하도록 애니메이션을 준다.",
+        "Create Camera 버튼으로 첫 번째 카메라를 만들고 프레임 50까지 숏의 길이를 맞춘다."
       ]
     },
     {
-      "title": "액션 시퀀스 멀티 앵글 연출",
+      "title": "다중 카메라 앵글 전환",
       "steps": [
-        "와이드 샷과 로우 앵글 샷 카메라를 각각 세팅한다.",
-        "Camera Cuts 트랙에서 컷 경계 지점을 드래그하여 전환 타이밍을 조절한다.",
-        "Lock Viewport to Camera Cut을 켜고 전체적인 연출 속도감을 검토한다."
+        "첫 번째 카메라 숏 구간을 설정한 뒤 Sequencer에서 Create Camera 버튼을 한 번 더 누른다.",
+        "생성된 두 번째 카메라의 위치와 회전값을 조절해 다가오는 큐브를 비추도록 세팅한다.",
+        "플레이백 헤드를 움직여 카메라가 전환되는 흐름을 확인한다."
       ]
     },
     {
-      "title": "원격 카메라 시점 교체",
+      "title": "Cinematic 카메라 트랜스폼 정밀 조정",
       "steps": [
-        "공간 내부에 감시 카메라용 Cinematic 카메라를 여러 대 설치한다.",
-        "Camera Cuts 트랙에서 시간 흐름에 따라 각 카메라 뷰를 순서대로 바인딩한다.",
-        "렌더 러너나 미리보기로 컷 흐름을 점검한다."
+        "Cine Camera Actor 트랙의 Transform 속성을 확장한다.",
+        "Location과 Rotation 수치를 입력해 카메라를 정확한 좌표에 배치한다.",
+        "Curve Editor를 열어 Keyframe 값을 세부적으로 다듬는다."
       ]
     }
   ],
   "mistakes": [
-    "Camera Cuts 트랙이 없는 상태에서 카메라를 움직임 → Sequencer에 반드시 Camera Cuts 트랙을 추가하고 카메라를 바인딩한다.",
-    "카메라가 Viewport에서 보이지 않음 → Lock Viewport to Camera Cut 버튼이 꺼져 있는지 확인하고 켠다.",
-    "컷 전환 구간이 매끄럽지 않음 → Timeline에서 컷 경계의 카메라 바인딩 위치를 정밀하게 조정한다."
+    "카메라가 생성되지 않음 → Sequencer 패널의 Create Camera 버튼을 올바르게 클릭했는지 확인한다.",
+    "카메라 시점이 Viewport에 반영되지 않음 → Cine Camera Actor 트랙의 아이콘이 켜져 있는지 확인한다.",
+    "컷의 재생 구간이 짧거나 길음 → 트랙의 우측 끝을 Mouse로 잡아당겨 숏의 길이를 조정한다."
   ],
   "related": [
     "Cinematic Camera Actor",
@@ -99,7 +98,10 @@
     "Cinematic Camera Actor"
   ],
   "at": "2026-11-07T08:19:10.427104+00:00",
-  "improved_at": "2026-12-10T08:02:56.914320+00:00",
-  "improve_note": "실무 중심의 예시 3개를 구성하고 메뉴 경로와 실수를 정비함.",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Camera%20cuts%20in%20Sequencer"
+  "improved_at": "2026-12-21T05:40:56.525931+00:00",
+  "improve_note": "원문 문서의 단계(레벨 시퀀스 생성, 큐브 애니메이션, 카메라 생성 및 숏 길이 조절)에 맞춰 단계를 재구성하고, 검색용 요약과 실수 해결 패턴을 다듬음",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Camera%20cuts%20in%20Sequencer",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-21T05:40:56.525931+00:00",
+  "checked_by": "ai-doc"
 }
