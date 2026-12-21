@@ -1,0 +1,91 @@
+{
+  "id": "3d-freecad-python-automation-55a8",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "CAD 및 제조 공정",
+  "name": "FreeCAD Python Automation",
+  "title": "프리카드 Python 자동화 — CAD 모델을 STEP에서 폴리곤 메쉬로 일괄 변환하기",
+  "summary": "FreeCAD Python 콘솔을 활용해 파라메트릭 3D 모델링과 반복 작업을 자동화하는 방법입니다. Script 하나로 형상을 생성하고 수정할 수 있습니다.",
+  "when": [
+    "반복적인 치수나 구조를 가진 기계 부품을 대량으로 생성할 때",
+    "GUI 클릭 없이 코드로 정밀한 CAD 모델을 구축할 때",
+    "외부 데이터와 연동하여 3D 모델을 자동으로 생성하는 파이프라인을 만들 때"
+  ],
+  "steps": [
+    "FreeCAD 실행 후 View 메뉴에서 Panels를 열고 Python console과 Selection view를 켭니다.",
+    "Python console 하단의 입력창에 코드를 입력하여 FreeCAD 모듈을 불러옵니다 (import FreeCAD, import Part).",
+    "Part.makeBox() 또는 Part.makeCylinder() 같은 메서드로 기본 3D 도형 객체를 생성합니다.",
+    "App.ActiveDocument.addObject() 메서드를 사용하여 생성한 형상을 현재 문서에 등록합니다.",
+    "App.ActiveDocument.recompute()를 실행하여 Viewport에 모델을 갱신하고 결과를 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Part.makeBox",
+      "desc": "지정한 가로·세로·높이 값으로 직육면체 형상을 생성합니다."
+    },
+    {
+      "name": "Part.makeCylinder",
+      "desc": "반지름과 높이 값을 기반으로 원기둥 형상을 생성합니다."
+    },
+    {
+      "name": "ActiveDocument.addObject",
+      "desc": "Script로 만든 객체를 문서의 씬 트리(Scene)에 추가합니다."
+    },
+    {
+      "name": "recompute",
+      "desc": "변경 사항을 계산하여 Viewport 화면에 즉시 반영합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "파이프 플랜지 자동 생성",
+      "steps": [
+        "Python console을 열고 원기둥 생성 코드를 작성합니다.",
+        "반지름과 높이 파라미터를 변수로 선언해 수치 조절을 쉽게 만듭니다.",
+        "반복문(for loop)을 이용해 높이가 다른 플랜지 세트를 일괄 생성합니다.",
+        "recompute를 호출해 Viewport에서 완성된 모델 배열을 확인합니다."
+      ]
+    },
+    {
+      "title": "규격화된 브래킷 모델링 Script",
+      "steps": [
+        "두 개의 상자(Box) 객체를 생성하고 크기를 다르게 설정합니다.",
+        "두 객체 간의 불리언(Boolean) 차집합 연산을 수행합니다.",
+        "결과물에 구멍이 뚫린 브래킷 형상이 만들어지는지 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Script 실행 후 모델이 보이지 않아요 → App.ActiveDocument.recompute()를 입력했는지 확인합니다.",
+    "모듈을 찾을 수 없다는 오류가 나요 → import FreeCAD와 import Part 구문이 올바르게 입력되었는지 확인합니다."
+  ],
+  "related": [
+    "IfcOpenShell",
+    "CADQuader",
+    "Geometry Nodes",
+    "MAXScript"
+  ],
+  "videos": [
+    {
+      "id": "IRn78tHCCrg",
+      "title": "How to automate 3d models using Python Code and FreeCAD | freecadcmd",
+      "author": "Dr Pi"
+    },
+    {
+      "id": "RQW723n3DkU",
+      "title": "FreeCAD & Python | Using the API for automation",
+      "author": "Dr Pi"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20FreeCAD%20Python%20Automation",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "FreeCAD",
+    "View",
+    "Panels",
+    "Python",
+    "Selection"
+  ],
+  "at": "2026-12-21T00:09:01.962665+00:00"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "3d-blender-decimate-modifier-script-c278",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "텍스처 및 UV",
+  "name": "Blender Decimate Modifier Script",
+  "title": "Blender 디시메이트 Modifier Script — 대량의 3D 모델 폴리곤 수 자동 축소하기",
+  "summary": "Blender Python Script로 Decimate Modifier를 자동 적용해 대량의 3D 모델 폴리곤 수를 일괄 줄입니다. GUI를 띄우지 않고 백그라운드에서 실행해 수백 개의 에셋을 빠르게 최적화합니다.",
+  "when": [
+    "수백 개의 고폴리곤 3D 에셋을 일괄적으로 최적화해야 할 때",
+    "게임 엔진이나 웹 뷰어 배포를 위해 자동 파이프라인을 구축할 때",
+    "반복적인 디시메이션 작업을 수동 작업 없이 일괄 처리할 때"
+  ],
+  "steps": [
+    "텍스트 편집기나 IDE를 열고 Decimate Modifier를 적용할 Python Script 파일을 작성합니다.",
+    "Script 내에서 bpy.ops.object.modifier_add(type='DECIMATE') 코드로 디시메이션 Modifier를 추가합니다.",
+    "modifier.ratio 속성 값을 조정하여 유지할 폴리곤 비율을 설정합니다.",
+    "bpy.ops.object.modifier_apply(modifier=...) 코드로 Modifier를 확정합니다.",
+    "Terminal을 열고 blender --background scene.blend --python script.py 명령어로 실행합니다."
+  ],
+  "params": [
+    {
+      "name": "ratio",
+      "desc": "원본 메시 대비 유지할 페이스의 비율을 조절합니다."
+    },
+    {
+      "name": "use_collapse_triangulate",
+      "desc": "붕괴 작업 시 삼각형화를 유지해 구조 붕괴를 막습니다."
+    },
+    {
+      "name": "symmetry_axis",
+      "desc": "대칭 모델의 구조를 유지하며 폴리곤을 줄입니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "폴더 내 모든 FBX 파일 일괄 디시메이션",
+      "steps": [
+        "지정한 폴더 경로에서 모든 FBX 파일을 읽어오는 Script를 작성합니다.",
+        "각 오브젝트를 순회하며 Decimate Modifier를 추가하고 ratio를 0.5로 설정합니다.",
+        "최적화된 파일을 동일 이름이나 새 이름으로 일괄 Export합니다."
+      ]
+    },
+    {
+      "title": "백그라운드 모드로 렌더링 전용 최적화 실행",
+      "steps": [
+        "Terminal에서 --background 인자와 함께 파이프라인 Script를 호출합니다.",
+        "GUI 창 없이 백그라운드 프로세스로 폴리곤 최적화와 렌더링을 동시에 처리합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Script 실행 시 오브젝트가 선택되지 않음 → bpy.context.view_layer.objects.active로 활성 오브젝트를 먼저 지정한다.",
+    "Modifier 적용 전 Viewport에서 수동 확인 필요 → ratio 값을 너무 낮추면 텍스처 UV와 실루엣이 깨진다."
+  ],
+  "related": [
+    "Decimate",
+    "Geometry Nodes",
+    "Python API",
+    "Background Mode"
+  ],
+  "videos": [
+    {
+      "id": "6Y_EcaKaxFw",
+      "title": "How to Reduce Poly Count in Blender | Decimate Modifier #blender3d #americanpsycho #shorts 🪓🪓🪓",
+      "author": "BlenderMania"
+    },
+    {
+      "id": "Yo03LeKOANA",
+      "title": "How to Reduce Poly Count in Blender | Decimate Modifier #blender3d #blendertutorial #bear",
+      "author": "BlenderMania"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20Blender%20Decimate%20Modifier%20Script",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "IDE",
+    "Decimate Modifier",
+    "Python Script",
+    "Script",
+    "DECIMATE",
+    "Modifier"
+  ],
+  "at": "2026-12-21T00:09:05.409234+00:00"
+}
