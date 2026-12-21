@@ -1059,7 +1059,8 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
     if force or _due(strategy, "improve_at", 90 * 60):  # 기존 기초 가이드 보강: 1.5시간마다 10개 (남는 AI 여력)
         try:
             import guides as _g
-            made = _g.improve(10)  # 12/20: 6→10 — 매일 70회 이상 남고 툴 비교 생성을 멈춘 몫까지, 애드센스 재신청(12/28) 전 공식 문서 확인을 늘림
+            log.info("바뀐 제목 검수: %d개 되돌림", _g.review_titles(40))
+            made = _g.improve(20 if core.llm_capacity_left() > 250 else 10)  # 12/21: 여력 많으면 20 — 출처 미확인 1018개를 재신청 전에 줄임. 12/20: 6→10 — 매일 70회 이상 남고 툴 비교 생성을 멈춘 몫까지, 애드센스 재신청(12/28) 전 공식 문서 확인을 늘림
             if made:
                 strategy["history"] = (strategy.get("history", []) + [{"at": _now(), "improved": made}])[-30:]
         except Exception as e:

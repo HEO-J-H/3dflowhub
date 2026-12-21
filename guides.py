@@ -592,6 +592,39 @@ def improve_order() -> list[dict]:
     return sorted(gs, key=score)
 
 
+TITLE_CHECK = ("Korean page title for a 3D tool guide. Old: {old!r}. New: {new!r}. Search words: {qs}.\n"
+               "Reply JSON {{\"ok\": true|false, \"why\": short Korean}}. ok=false if the new title renames the feature into a different one, "
+               "repeats a word, writes official names in wrong/lowercase capitalization (blender, fbx), drops the tool or feature name, "
+               "reads as awkward search-keyword stuffing, or is clickbait. Otherwise ok=true.")
+
+
+def title_ok(old: str, new: str, qs) -> bool:
+    """AI가 바꾼 제목을 다른 호출로 검수. 판단 실패(호출 오류)면 바꾸지 않는 쪽(False)."""
+    if re.search(r"\b(\w{3,})\b.*\b\1\b", new, re.I):  # 같은 단어 반복은 AI 없이 바로 거름
+        return False
+    try:
+        out = core._parse_json(core.llm(TITLE_CHECK.format(old=old, new=new, qs=qs), max_tokens=120, json_mode=True))
+    except Exception as e:  # noqa: BLE001 — 예산 초과 포함
+        core.log.info("제목 검수 실패: %s", e)
+        return False
+    return isinstance(out, dict) and out.get("ok") is True
+
+
+def review_titles(max_n: int = 40) -> int:
+    """이미 바뀐 제목(title_old 있음, 검수 전)을 검수해 어색하면 원래 제목으로 되돌림. 되돌린 수."""
+    back = 0
+    for g in [g for g in load_all() if g.get("title_old") and not g.get("title_checked")][:max_n]:
+        if not core.background_ok(2):
+            break
+        new = dict(g, title_checked=True)
+        if not title_ok(g["title_old"], g["title"], gsc.queries_for(f"/learn/{g['id']}/")):
+            new["title"] = new.pop("title_old")
+            new.pop("title_at", None)
+            back += 1
+        core._save_json(GUIDE_DIR / f"{g['id']}.json", new)
+    return back
+
+
 def improve(max_n: int = 4) -> list[str]:
     """이미 있는 가이드를 더 좋게 (애드센스 '가치 낮은 콘텐츠' 대응 — 새로 만들기보다 보강, 2026-12-01).
     예시·자주 하는 실수(→ 검색 결과 FAQ)·쓰는 때를 채우고, 단계에 틀린 메뉴 이름이 있으면 고침. 바뀐 칸만 덮어씀."""
@@ -654,6 +687,12 @@ def improve(max_n: int = 4) -> list[str]:
             new.setdefault("title_old", g.get("title"))  # 처음 제목·바꾼 때를 남김 — 클릭률 전후 비교·되돌리기용 (12/20)
             new["title_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
             new["title"] = ti
+            if not title_ok(g.get("title_old") or g.get("title", ""), ti, qs):  # 다른 AI 호출로 한 번 더 검수 — 표본 31% 어색(12/21)
+                new["title"] = g.get("title")
+                new.pop("title_at", None)
+                if new.get("title_old") == new["title"]:
+                    new.pop("title_old", None)
+            new["title_checked"] = True
         wh = [fx(_text(x)) for x in (out.get("when") or []) if x]
         if len(wh) >= 2:
             new["when"] = wh[:4]

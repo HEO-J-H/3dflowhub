@@ -139,3 +139,13 @@ def test_drop_dead_videos():
          "videos": [{"id": "AAAAAAAAAAA"}, {"id": "BBBBBBBBBBB"}]}
     assert visuals.drop_dead_videos(p, lambda v: v == "AAAAAAAAAAA") == 2
     assert p["media"]["video"] == "" and p["videos"] == [{"id": "BBBBBBBBBBB"}]
+
+
+def test_title_ok_repeat_and_failure(monkeypatch):
+    import guides, core
+    assert guides.title_ok("a", "Blender Poke Faces Poke 사용법", []) is False  # 반복은 AI 없이 거름
+    monkeypatch.setattr(core, "llm", lambda *a, **k: '{"ok": true}')
+    assert guides.title_ok("a", "Blender Solidify로 두께 주기", []) is True
+    def boom(*a, **k): raise RuntimeError
+    monkeypatch.setattr(core, "llm", boom)
+    assert guides.title_ok("a", "Blender Solidify로 두께 주기", []) is False  # 실패하면 안 바꿈
