@@ -5,17 +5,17 @@
   "group": "포인트 클라우드 및 스캔",
   "name": "Potree Converter",
   "title": "포트리 컨버터 — 대규모 포인트 클라우드를 웹 브라우저에서 렌더링하도록 자동 변환하기",
-  "summary": "Potree Converter는 대용량 3D 포인트 클라우드 데이터를 웹 브라우저에서 로딩 지연 없이 실시간으로 볼 수 있도록 변환하는 명령줄 도구입니다. 수백만 개의 점(Point)으로 이루어진 스캔 데이터를 웹 표준 포맷으로 가공합니다.",
+  "summary": "Potree Converter는 대용량 3D 포인트 클라우드 데이터를 웹 브라우저에서 로딩 지연 없이 실시간으로 볼 수 있도록 변환하는 명령줄 도구입니다. 지상 LiDAR나 드론 스캔 데이터를 웹에 공개할 때 씁니다.",
   "when": [
-    "지상 LiDAR(TLS)나 드론으로 스캔한 대형 지형 및 건축물 스캔 데이터를 웹에 공개할 때",
-    "수천만 점이 넘는 LAZ, LAS, XYZ 포맷의 포인트 클라우드를 웹 뷰어용 LOD(Level of Detail) 구조로 변환할 때",
+    "지상 LiDAR나 드론으로 스캔한 대형 지형 및 건축물 스캔 데이터를 웹에 공개할 때",
+    "수천만 점이 넘는 LAZ, LAS, XYZ 포맷의 포인트 클라우드를 웹 뷰어용 LOD 구조로 변환할 때",
     "서버 용량을 절약하기 위해 원본 포인트 클라우드를 효율적으로 분할하고 압축할 때"
   ],
   "steps": [
-    "명령 Prompt(Command Prompt) 또는 Terminal을 실행합니다.",
-    "PotreeConverter 실행 파일이 있는 경로로 이동합니다.",
-    "변환 명령어인 PotreeConverter 입력파일경로 -o 출력폴더경로를 입력합니다.",
-    "변환이 완료되면 생성된 폴더 내의 페이지를 웹 서버나 로컬 브라우저에서 실행해 결과를 확인합니다."
+    "Command Prompt 또는 Terminal을 실행한다.",
+    "PotreeConverter 실행 파일이 있는 경로로 이동한다.",
+    "변환 명령어인 PotreeConverter 입력파일경로 -o 출력폴더경로를 입력한다.",
+    "변환이 완료되면 생성된 폴더 내의 페이지를 웹 서버나 로컬 브라우저에서 실행해 결과를 확인한다."
   ],
   "params": [
     {
@@ -41,19 +41,27 @@
   ],
   "examples": [
     {
-      "title": "라스 파일 변환 및 웹 뷰어 생성",
+      "title": "LAS 파일 변환 및 HTML 뷰어 생성",
       "steps": [
-        "명령 Prompt를 엽니다.",
-        "PotreeConverter.exe C:/data/scan.las -o C:/data/web_output --generate-page를 입력합니다.",
+        "Command Prompt를 엽니다.",
+        "PotreeConverter.exe C:/data/scan.las -o C:/data/web_output --generate-page 명령을 입력합니다.",
         "변환 완료 후 C:/data/web_output 폴더의 index.html을 브라우저로 엽니다."
       ]
     },
     {
-      "title": "대용량 폴더 일괄 처리",
+      "title": "대용량 LAZ 포인트 클라우드 일괄 변환",
       "steps": [
         "여러 LAZ 파일이 담긴 디렉토리 경로를 확인합니다.",
         "명령줄에서 입력 소스를 폴더 경로로 지정하여 실행합니다.",
         "생성된 계층형 LOD 구조가 올바르게 분할되었는지 확인합니다."
+      ]
+    },
+    {
+      "title": "좌표계(SRS) 지정을 통한 위치 보정",
+      "steps": [
+        "원본 스캔 데이터의 좌표계 정보를 확인합니다.",
+        "PotreeConverter 입력파일 -o 출력폴더 --source EPSG:코드 명령을 실행합니다.",
+        "출력된 결과물의 공간 좌표가 정확하게 일치하는지 확인합니다."
       ]
     }
   ],
@@ -85,5 +93,8 @@
     "PotreeConverter"
   ],
   "at": "2026-12-22T00:03:43.336687+00:00",
-  "vid_ok": "2026-12-22T00:13:08+00:00"
+  "vid_ok": "2026-12-22T00:13:08+00:00",
+  "improved_at": "2026-12-22T01:34:29.225839+00:00",
+  "improve_note": "summary 글자 수를 90~150자로 조정하고 검색 최적화 지침에 맞춰 문체를 자연스럽게 다듬음",
+  "doc_verdict": "no_doc"
 }

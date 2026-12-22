@@ -5,18 +5,18 @@
   "group": "메쉬 최적화 및 변환",
   "name": "MeshLab Server Scripting",
   "title": "메쉬랩 서버 Scripting — MLX 필터 Script를 활용한 3D 메쉬 자동 정제 배치 작업",
-  "summary": "MeshLab Server를 활용해 Terminal Command로 대량의 3D 메시 파일을 일괄 변환하고 최적화하는 방법을 설명합니다. 반복적인 수동 작업을 줄여 파이프라인 효율을 높입니다.",
+  "summary": "MeshLab Server와 MLX 필터 Script를 활용해 대량의 3D 메시 파일을 Command로 일괄 변환하고 최적화하는 기능입니다. 수백 개의 모델을 자동으로 정제할 때 씁니다.",
   "when": [
     "수백 개의 3D 모델 형식을 일괄 변환할 때",
     "대량의 OBJ 또는 STL 파일의 면 수를 자동으로 줄일 때",
     "파이프라인 안에서 3D 메시 정리를 자동화할 때"
   ],
   "steps": [
-    "MeshLab을 설치하고 시스템 환경 변수에 등록하여 Terminal에서 meshlabserver Command를 사용할 수 있게 준비합니다.",
-    "정리 작업을 기록할 필터 Script(.mlx) 파일을 MeshLab GUI 인터페이스에서 미리 생성하거나 편집합니다.",
-    "Terminal을 열고 meshlabserver -i input.obj -o output.ply -s script.mlx 형식의 Command를 입력합니다.",
-    "실행이 완료되면 지정한 출력 경로에서 처리된 3D 파일을 확인합니다.",
-    "로그 출력을 통해 에러나 누락된 메시가 없는지 점검합니다."
+    "MeshLab을 설치하고 시스템 환경 변수에 등록하여 Terminal에서 meshlabserver Command를 쓸 수 있게 준비한다.",
+    "정리 작업을 기록할 필터 Script(.mlx) 파일을 MeshLab GUI 인터페이스에서 미리 생성하거나 편집한다.",
+    "Terminal을 열고 meshlabserver -i input.obj -o output.ply -s script.mlx 형식의 Command를 입력한다.",
+    "실행이 끝난 뒤 지정한 출력 경로에서 처리된 3D 파일을 확인한다.",
+    "로그 출력을 확인하여 에러나 누락된 메시가 없는지 점검한다."
   ],
   "params": [
     {
@@ -40,17 +40,25 @@
     {
       "title": "대량 OBJ 파일을 PLY 형식으로 일괄 변환",
       "steps": [
-        "Script 없이 변환 Command를 구성합니다.",
-        "Terminal에서 반복문 Script를 작성해 폴더 내 모든 파일을 처리합니다.",
-        "변환된 PLY 파일들의 정상 출력 여부를 확인합니다."
+        "Script 없이 변환 Command를 구성한다.",
+        "Terminal에서 반복문 Script를 작성해 폴더 안의 모든 파일을 처리한다.",
+        "변환된 PLY 파일의 정상 출력 여부를 확인한다."
       ]
     },
     {
       "title": "Script를 통한 자동 Decimation 적용",
       "steps": [
-        "MeshLab GUI에서 Quadric Edge Collapse Decimation 필터를 설정하고 .mlx로 저장합니다.",
-        "meshlabserver Command에 -s 옵션으로 해당 Script를 연결합니다.",
-        "실행 후 폴리곤 수가 줄어든 결과물을 확인합니다."
+        "MeshLab GUI에서 Quadric Edge Collapse Decimation 필터를 설정하고 .mlx로 저장한다.",
+        "meshlabserver Command에 -s 옵션으로 해당 Script를 연결한다.",
+        "실행 뒤 폴리곤 수가 줄어든 결과물을 확인한다."
+      ]
+    },
+    {
+      "title": "배치 파일로 일괄 처리 자동화",
+      "steps": [
+        "여러 파일 경로를 처리하는 배치 스크립트나 셸 Script를 작성한다.",
+        "Terminal에서 Script를 실행해 백그라운드 작업을 수행한다.",
+        "로그 파일을 통해 전체 작업의 성공 여부를 검토한다."
       ]
     }
   ],
@@ -86,5 +94,8 @@
     "Command"
   ],
   "at": "2026-12-22T00:03:55.982589+00:00",
-  "vid_ok": "2026-12-22T00:13:09+00:00"
+  "vid_ok": "2026-12-22T00:13:09+00:00",
+  "improved_at": "2026-12-22T01:34:33.492758+00:00",
+  "improve_note": "요약 문장 길이를 조건에 맞추고 불필요한 외래어 표기를 다듬었음",
+  "doc_verdict": "no_doc"
 }
