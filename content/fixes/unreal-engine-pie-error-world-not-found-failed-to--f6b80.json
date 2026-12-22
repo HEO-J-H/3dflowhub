@@ -4,26 +4,26 @@
   "tool": "Unreal Engine",
   "error": "PIE error: World not found. Failed to spawn player controller.",
   "title": "PIE error: World not found. Failed to spawn player controller. 오류 해결",
-  "summary": "PIE error: World not found. Failed to spawn player controller는 Unreal Engine에서 Play in Editor(PIE)를 실행할 때 유효한 월드(World)나 레벨이 로드되지 않았거나 스폰할 플레이어 Controller의 기본 설정을 찾지 못할 때 발생하는 오류입니다.",
+  "summary": "Unreal Engine에서 PIE 실행 시 유효한 레벨이 로드되지 않거나 플레이어 Controller를 스폰하지 못하는 오류로, 프로젝트 세팅의 맵 및 모드 설정을 확인하고 Blueprint를 컴파일하여 해결합니다.",
   "causes": [
-    "현재 열려 있거나 기본으로 지정된 레벨(Map)이 비어 있거나 손상된 경우",
-    "Project Settings의 Maps & Modes에서 Default Maps 설정이 잘못되었거나 누락된 경우",
-    "Player Controller나 Game Mode 블루프린트 컴파일 오류로 인해 인스턴스화에 실패한 경우"
+    "Default Maps 누락 — Project Settings의 Maps & Modes에서 기본 레벨 지정이 비어 있는지 확인",
+    "레벨 파일 손상 또는 부재 — Content Browser에 해당 맵 파일이 실제로 존재하는지 확인",
+    "Player Controller Compile 오류 — GameMode에 할당된 클래스 Blueprint에서 Compile 에러 발생 여부 확인"
   ],
   "steps": [
-    "Edit 패널에서 Project Settings를 엽니다.",
+    "Edit → Project Settings를 엽니다.",
     "Maps & Modes 카테고리로 이동합니다.",
     "Default Maps 항목에서 Editor Startup Map과 Game Default Map이 올바른 레벨로 지정되어 있는지 확인합니다.",
-    "지정된 레벨 파일(맵)이 Content Browser에 실제로 존재하며 열리는지 확인합니다.",
-    "GameMode Base에 할당된 Player Controller 클래스가 정상적으로 컴파일되었는지 블루프린트 에디터에서 확인합니다."
+    "Content Browser에서 지정된 맵 파일이 실제로 존재하며 정상적으로 열리는지 확인합니다.",
+    "GameMode에 할당된 Player Controller 클래스의 Blueprint 에디터를 열고 Compile 버튼을 눌러 오류를 수정합니다."
   ],
   "check": [
     "툴바의 Play 버튼을 눌렀을 때 에러 없이 에디터에서 게임이 정상적으로 실행되는지 확인합니다.",
-    "Output Log에 월드 로드 및 플레이어 Controller 스폰 관련 경고나 에러가 출력되지 않는지 확인합니다."
+    "Output Log 패널에 월드 로드 및 플레이어 스폰 관련 경고나 에러가 출력되지 않는지 확인합니다."
   ],
   "prevent": [
-    "레벨을 삭제하거나 이름을 변경할 때 Project Settings의 Default Maps 경로를 함께 업데이트합니다.",
-    "새로운 프로젝트를 생성하거나 기본 맵을 교체할 때 항상 Maps & Modes 설정을 먼저 확인합니다."
+    "레벨 파일을 삭제하거나 이름을 바꿀 때 Project Settings의 Default Maps 경로를 함께 업데이트합니다.",
+    "새로운 맵을 기본값으로 설정할 때 항상 Maps & Modes 설정을 먼저 확인합니다."
   ],
   "keywords": [
     "월드낫파운드",
@@ -48,5 +48,21 @@
     }
   ],
   "visuals_at": "2026-11-13T06:00:28+00:00",
-  "vid_ok": "2026-12-21T21:02:45+00:00"
+  "vid_ok": "2026-12-21T21:02:45+00:00",
+  "improved_at": "2026-12-22T02:28:10+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Failed to spawn player controller (World 존재) → Game Mode나 Player Controller Blueprint 내부의 스폰 로직을 확인합니다.",
+    "World not found (PIE 외에 패키징 빌드 시 발생) → Project Settings에서 Packaged Maps에 해당 레벨이 포함되어 있는지 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "맵 이름을 바꿨더니 이 오류가 나옵니다. 어떻게 해야 하나요?",
+      "a": "Project Settings의 Maps & Modes에서 Default Maps 경로가 이전 이름으로 남아 있어 발생합니다. 새 레벨 이름으로 다시 지정해 줍니다."
+    },
+    {
+      "q": "에디터에서는 되는데 패키징 빌드에서만 월드를 찾지 못합니다.",
+      "a": "Project Settings의 Packaging 항목에서 Always cook maps에 해당 레벨이 추가되어 있는지 확인합니다."
+    }
+  ]
 }

@@ -4,25 +4,27 @@
   "tool": "Blender",
   "error": "AttributeError: 'NoneType' object has no attribute 'data'",
   "title": "'NoneType' object has no attribute 'data' — 활성 오브젝트가 없을 때",
-  "summary": "Blender Python Script 실행 중 활성화된 객체가 없을 때 'NoneType' object has no attribute 'data' 오류가 발생합니다. 선택된 객체가 없는 상태에서 속성에 접근하려고 시도했기 때문입니다.",
+  "summary": "Blender Python Script 실행 중 선택된 활성 오브젝트가 없어 '.data' 속성 호출에 실패할 때 발생하는 오류입니다. bpy.context.active_object가 None을 반환하는 상황에서 객체 존재 여부를 확인하지 않아 발생하며, 조건문을 통한 예외 처리가 필요합니다.",
   "causes": [
-    "bpy.context.active_object가 None인 상태에서 .data 속성을 호출했습니다.",
-    "씬에 객체가 전혀 없거나 선택된(Active) 객체가 해제되어 있습니다.",
-    "백그라운드(Headless) 모드나 Script 자동화 중에 컨텍스트가 올바르게 설정되지 않았습니다."
+    "bpy.context.active_object가 None — 씬에 선택된 오브젝트가 없거나 모두 해제된 상태에서 .data 속성에 접근할 때 발생합니다.",
+    "씬에 오브젝트가 전혀 없음 — 새 파일이거나 모든 오브젝트가 삭제된 빈 씬에서 Script가 실행될 때 발생합니다.",
+    "백그라운드 모드 실행 — Headless 모드에서 컨텍스트가 올바르게 설정되지 않아 활성 오브젝트를 찾지 못할 때 발생합니다."
   ],
   "steps": [
-    "Script에서 bpy.context.active_object를 호출하기 전에 객체가 존재하는지 확인합니다.",
-    "오류가 발생하는 코드를 수정하여 obj = bpy.context.active_object or bpy.data.objects.get('Cube')와 같이 예외 처리를 추가합니다.",
-    "객체 존재 여부를 검사하는 조건문(if obj is not None:)을 추가하여 안전하게 .data에 접근합니다.",
-    "Blender Python 콘솔에서 직접 코드를 실행하여 선택된 객체가 없을 때도 Script가 멈추지 않는지 테스트합니다."
+    "Blender 하단의 Editor 타입 선택 버튼을 누르고 Scripting 또는 Python Console을 엽니다.",
+    "Script 편집기에서 에러가 발생한 줄의 bpy.context.active_object 호출부를 찾습니다.",
+    "오브젝트 존재 여부를 검사하는 조건문(if obj is not None:)을 추가하여 안전하게 .data에 접근하도록 코드를 수정합니다.",
+    "또는 obj = bpy.context.active_object or bpy.data.objects.get('Cube')와 같이 기본값 혹은 대체 객체를 지정합니다.",
+    "텍스트 에디터 창 상단의 Run Script 버튼을 누르거나 Alt+P Hotkey로 Script를 다시 실행합니다.",
+    "3D Viewport에서 오브젝트를 선택하지 않은 빈 상태로 Script를 실행해 에러가 나지 않는지 확인합니다."
   ],
   "check": [
-    "선택된 객체가 없는 빈 씬에서 Script를 실행했을 때 더 이상 AttributeError가 발생하지 않는지 확인합니다.",
-    "조건문이 정상적으로 동작하여 예외 상황에서도 Script가 안전하게 건너뛰거나 대체 객체를 가져오는지 확인합니다."
+    "선택된 오브젝트가 없는 빈 씬에서 Script를 실행했을 때 더 이상 AttributeError가 발생하지 않는지 확인합니다.",
+    "조건문이 정상적으로 동작하여 예외 상황에서도 Script가 멈추지 않고 안전하게 건너뛰거나 대체 객체를 가져오는지 확인합니다."
   ],
   "prevent": [
-    "bpy.context 속성을 사용할 때는 항상 객체가 None인지 확인하는 방어적 코딩(Defensive Programming) 습관을 들입니다.",
-    "하드코딩된 이름 대신 bpy.data.objects.get() 메서드를 사용하여 객체가 없을 때의 반환값을 관리합니다."
+    "bpy.context 속성을 사용할 때는 항상 오브젝트가 None인지 확인하는 방어적 코딩 습관을 들입니다.",
+    "하드코딩된 이름 대신 bpy.data.objects.get() 메서드를 사용하여 오브젝트가 없을 때의 반환값을 관리합니다."
   ],
   "keywords": [
     "Blender Python 오류",
@@ -57,5 +59,21 @@
   "visuals_at": "2026-11-02T14:26:44+00:00",
   "error_checked_at": "2026-12-20T04:53:40+00:00",
   "error_source": "https://blenderartists.org/t/522001",
-  "vid_ok": "2026-12-21T21:12:26+00:00"
+  "vid_ok": "2026-12-21T21:12:26+00:00",
+  "improved_at": "2026-12-22T02:28:13+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "AttributeError: 'NoneType' object has no attribute 'location' — 위치 값에 접근할 때 발생하며, active_object 대신 선택된 오브젝트 목록(selected_objects)이나 특정 이름의 오브젝트 존재 여부를 확인합니다.",
+    "AttributeError: 'NoneType' object has no attribute 'mode' — 에디트 모드 전환 등 컨텍스트 제어 중 활성 오브젝트가 없을 때 발생하며, bpy.ops 연산 전 대상 오브젝트를 활성화(bpy.context.view_layer.objects.active)하는 코드를 추가합니다."
+  ],
+  "faq": [
+    {
+      "q": "왜 갑자기 NoneType 오류가 발생하나요?",
+      "a": "이전에 선택되어 있던 오브젝트가 삭제되었거나 선택이 해제된 상태에서 Script가 실행되어, Python이 빈 값(None)에서 .data 속성을 찾지 못했기 때문입니다."
+    },
+    {
+      "q": "스크립트에서 특정 오브젝트를 항상 지정하게 하려면 어떻게 하나요?",
+      "a": "bpy.context.active_object 대신 bpy.data.objects['Cube']를 사용하거나 bpy.data.objects.get('Cube')를 사용하여 이름으로 직접 오브젝트를 가져오면 활성 상태와 무관하게 제어할 수 있습니다."
+    }
+  ]
 }
