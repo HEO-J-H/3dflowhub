@@ -14,7 +14,8 @@ import core
 
 DIR = core.ROOT / "content" / "projects"
 DAILY_MAX = 1
-TOOLS = ["3ds Max", "Blender", "Maya", "Houdini", "Unreal Engine", "ZBrush", "Substance 3D"]
+# 12/22: 한국어 자료가 거의 없는 틈새 도구를 앞에 — 같은 개수면 앞쪽부터 만들어 틈새에서 '결과물 나오는 실습'을 먼저 쌓음
+TOOLS = ["AI 3D", "Pixyz Studio", "가우시안 스플래팅", "NVIDIA Omniverse", "3D 자동화 공정", "3ds Max", "Blender", "Maya", "Houdini", "Unreal Engine", "ZBrush", "Substance 3D"]
 
 
 def load_all() -> list[dict]:

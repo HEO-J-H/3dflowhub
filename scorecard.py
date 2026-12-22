@@ -70,7 +70,13 @@ def measure() -> dict:
                        or any(r.get("video") for r in x.get("rows") or [])) for x in refs_all)
     seo = core._load_json(core.ROOT / "memory" / "seo_audit.json", {})
     blender_mans = [m for m in mans if m["tool"] == "Blender" and "shots" in m]
+    sc = (core._load_json(core.ROOT / "memory" / "search_console.json", {}).get("pages") or [])
     return {
+        # 12/22: 결과 지표 — '몇 개 만들었나'보다 '구글이 믿고 사람이 오나'. AI 관리자는 이 숫자가 오르는지로 판단
+        "outcome": {"guides_doc_ok": sum(g.get("doc_verdict") == "ok" for g in gs),
+                    "guides_indexed": sum(build_site.guide_indexed(g) for g in gs),
+                    "search_pages": len(sc), "search_clicks_28d": sum(int(r.get("clicks", 0)) for r in sc),
+                    "search_impressions_28d": sum(int(r.get("impressions", 0)) for r in sc)},
         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "post_image_pct": _pct(has_img, len(recent)),
         "ref_visual_pct": _pct(ref_vis, len(refs_all)),

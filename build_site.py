@@ -1398,7 +1398,8 @@ def board_pages(posts: list[dict], out_dir: Path, root: str, title: str, header:
             + f'</div>{pager}'
         d = out_dir if n == 1 else out_dir / "page" / str(n)
         d.mkdir(parents=True, exist_ok=True)
-        robots = "" if indexable else '<meta name="robots" content="noindex,follow">'
+        # 12/22: 2쪽 이후 목록은 요약 글 링크만 있는 얇은 쪽 — 검색 제외 (사이트맵에 17쪽이 올라가 있었음)
+        robots = "" if indexable and n == 1 else '<meta name="robots" content="noindex,follow">'
         rel = d.relative_to(OUT).as_posix()
         if rel == "." and n == 1:  # 홈: 브랜드 + 무엇을 하는 사이트인지 (검색 결과 제목)
             full = f"{SITE_TITLE} — AI로 3D 작업하기, 기초 툴부터 최신 AI까지"  # 사장님 결정 (2026-12-10): AI 3D 중심 운영
@@ -2100,7 +2101,7 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
                       f"{tool}{f'({ko})' if ko else ''} 사용법 튜토리얼·강좌 {len(gs)}개를 한국어로. 설치부터 기능별 영상과 단계별 따라 하기까지."),
                 canonical=f"{BASE_URL}/{learn_tool_url(tool, group)}" + ("" if n == 1 else f"page/{n}/"),
                 # 2쪽 이후·가이드 5개 미만 분류는 얇은 목록 → 검색 제외(링크는 따라감). 애드센스 '가치 낮은 콘텐츠' 대응 (2026-12-08)
-                extra_head='<meta name="robots" content="noindex,follow">' if n > 1 or (group and len(gs) < 5) else ""),
+                extra_head='<meta name="robots" content="noindex,follow">' if n > 1 or group else ""),  # 12/22: 분류별 목록(83쪽)은 도구 대문과 겹치는 얇은 목록 — 대문만 색인
                 encoding="utf-8")
 
     for t, gs in tools.items():
