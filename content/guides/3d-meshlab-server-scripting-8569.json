@@ -1,0 +1,89 @@
+{
+  "id": "3d-meshlab-server-scripting-8569",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "메쉬 최적화 및 변환",
+  "name": "MeshLab Server Scripting",
+  "title": "메쉬랩 서버 Scripting — MLX 필터 Script를 활용한 3D 메쉬 자동 정제 배치 작업",
+  "summary": "MeshLab Server를 활용해 Terminal Command로 대량의 3D 메시 파일을 일괄 변환하고 최적화하는 방법을 설명합니다. 반복적인 수동 작업을 줄여 파이프라인 효율을 높입니다.",
+  "when": [
+    "수백 개의 3D 모델 형식을 일괄 변환할 때",
+    "대량의 OBJ 또는 STL 파일의 면 수를 자동으로 줄일 때",
+    "파이프라인 안에서 3D 메시 정리를 자동화할 때"
+  ],
+  "steps": [
+    "MeshLab을 설치하고 시스템 환경 변수에 등록하여 Terminal에서 meshlabserver Command를 사용할 수 있게 준비합니다.",
+    "정리 작업을 기록할 필터 Script(.mlx) 파일을 MeshLab GUI 인터페이스에서 미리 생성하거나 편집합니다.",
+    "Terminal을 열고 meshlabserver -i input.obj -o output.ply -s script.mlx 형식의 Command를 입력합니다.",
+    "실행이 완료되면 지정한 출력 경로에서 처리된 3D 파일을 확인합니다.",
+    "로그 출력을 통해 에러나 누락된 메시가 없는지 점검합니다."
+  ],
+  "params": [
+    {
+      "name": "i",
+      "desc": "입력할 원본 3D 파일의 경로와 이름"
+    },
+    {
+      "name": "o",
+      "desc": "처리된 결과 3D 파일이 저장될 경로와 이름"
+    },
+    {
+      "name": "s",
+      "desc": "적용할 필터 Script(.mlx) 파일의 경로"
+    },
+    {
+      "name": "om",
+      "desc": "출력 파일에 포함할 요소(법선, 텍스처 좌표 등) 선택"
+    }
+  ],
+  "examples": [
+    {
+      "title": "대량 OBJ 파일을 PLY 형식으로 일괄 변환",
+      "steps": [
+        "Script 없이 변환 Command를 구성합니다.",
+        "Terminal에서 반복문 Script를 작성해 폴더 내 모든 파일을 처리합니다.",
+        "변환된 PLY 파일들의 정상 출력 여부를 확인합니다."
+      ]
+    },
+    {
+      "title": "Script를 통한 자동 Decimation 적용",
+      "steps": [
+        "MeshLab GUI에서 Quadric Edge Collapse Decimation 필터를 설정하고 .mlx로 저장합니다.",
+        "meshlabserver Command에 -s 옵션으로 해당 Script를 연결합니다.",
+        "실행 후 폴리곤 수가 줄어든 결과물을 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Command 경로 오타 → 파일 경로와 이름을 다시 확인하고 절대 경로를 사용한다",
+    "지원하지 않는 파일 형식 → MeshLab이 읽고 쓸 수 있는 확장자(.obj, .ply, .stl 등)인지 확인한다",
+    "Script(.mlx) 파일 누락 → 필터 설정 파일이 지정된 경로에 있는지 확인한다"
+  ],
+  "related": [
+    "Quadric Edge Collapse Decimation",
+    "Transform: Scale",
+    "Remove Duplicate Vertices",
+    "Compute Normal Per Vertex"
+  ],
+  "videos": [
+    {
+      "id": "l8yu_B0miXg",
+      "title": "Meshlab 2016: a new age",
+      "author": "Mister P. MeshLab Tutorials"
+    },
+    {
+      "id": "AIStw0nL6xE",
+      "title": "Meshlab basics: laptops and graphic cards",
+      "author": "Mister P. MeshLab Tutorials"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20MeshLab%20Server%20Scripting",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "MeshLab",
+    "Terminal",
+    "Command"
+  ],
+  "at": "2026-12-22T00:03:55.982589+00:00"
+}

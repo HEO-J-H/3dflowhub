@@ -1,0 +1,88 @@
+{
+  "id": "3d-openimageio-oiiotool-1e4b",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "텍스처 및 UV",
+  "name": "OpenImageIO oiiotool",
+  "title": "오픈이미지IO oiiotool — 3D 텍스처 맵 포맷 변환 및 Resolution 일괄 조절 자동화",
+  "summary": "OpenImageIO의 oiiotool은 3D Pipeline 수백 장의 텍스처를 일괄 변환, Resolution 조절, 색공간(Colorspace) 보정할 때 사용하는 강력한 명령줄(CLI) 도구입니다.",
+  "when": [
+    "수많은 UDIM 텍스처 파일의 포맷을 EXR에서 PNG로 일괄 변환할 때",
+    "렌더링 전 텍스처 Resolution를 일괄적으로 절반으로 낮춰 메모리를 아낄 때",
+    "ACES나 sRGB 등 텍스처의 색공간(Colorspace) 속성을 일괄 변경할 때"
+  ],
+  "steps": [
+    "Terminal 또는 명령 Prompt(Command Prompt)를 엽니다.",
+    "oiiotool이 설치된 경로로 이동하거나 시스템 환경 변수에 등록된 것을 확인합니다.",
+    "변환할 원본 이미지가 있는 폴더 경로와 입력 Command를 입력합니다.",
+    "출력할 파일 포맷과 저장 경로를 지정하는 옵션을 덧붙입니다.",
+    "엔터를 눌러 일괄 변환 처리를 실행하고 뷰포트나 폴더에서 결과를 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "-resize",
+      "desc": "이미지의 Resolution를 지정한 픽셀 크기나 비율로 조절합니다."
+    },
+    {
+      "name": "-ch",
+      "desc": "이미지의 컬러 채널을 재배치하거나 특정 채널만 추출합니다."
+    },
+    {
+      "name": "-d",
+      "desc": "출력 이미지의 비트 심도(Bit Depth, 예: half, uint8)를 설정합니다."
+    },
+    {
+      "name": "--colorconvert",
+      "desc": "입력 색공간을 다른 색공간으로 변환합니다."
+    },
+    {
+      "name": "-o",
+      "desc": "처리된 결과물을 저장할 경로와 파일명을 지정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "텍스처 Resolution 일괄 축소",
+      "steps": [
+        "작업 폴더의 모든 4K 텍스처를 대상으로 정합니다.",
+        "oiiotool 입력 Command에 -resize 50% 옵션을 추가합니다.",
+        "출력 폴더를 지정하고 실행하여 2K Resolution로 낮춘 복사본을 얻습니다."
+      ]
+    },
+    {
+      "title": "EXR 포맷을 PNG로 일괄 변환",
+      "steps": [
+        "렌더링된 EXR 파일들이 모여 있는 디렉토리로 이동합니다.",
+        "와일드카드를 사용해 모든 EXR 파일을 입력값으로 지정합니다.",
+        "출력 확장자를 .png로 설정하고 일괄 변환 Command를 실행합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Command 입력 시 파일 경로에 띄어쓰기가 포함됨 → 큰따옴표(\" \")로 경로를 감싸서 해결합니다.",
+    "지원하지 않는 이미지 포맷 확장자를 입력함 → 공식 문서에서 지원하는 포맷 목록을 확인하고 수정합니다."
+  ],
+  "related": [
+    "ImageMagick",
+    "Blender Texture Node",
+    "Substance Automation Toolkit",
+    "USD Asset Resolver"
+  ],
+  "videos": [
+    {
+      "id": "rbJ-4DEdGoQ",
+      "title": "OpenImageIO 2023 Virtual Town Hall",
+      "author": "Academy Software Foundation"
+    },
+    {
+      "id": "Ps6oBiYfJu4",
+      "title": "OpenImageIO Virtual Town Hall 2025",
+      "author": "Academy Software Foundation"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20OpenImageIO%20oiiotool",
+  "grounded": false,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-22T00:03:48.646199+00:00"
+}
