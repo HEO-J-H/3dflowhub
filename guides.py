@@ -256,6 +256,8 @@ def _doc_text(url: str | None) -> str:
         from bs4 import BeautifulSoup
         r = requests.get(url, headers=UA, timeout=20)
         r.raise_for_status()
+        if r.encoding and r.encoding.lower() == "iso-8859-1":  # 문자셋 안 밝힌 페이지(Maxon) — 'ZBrushâs' 처럼 깨짐 (12/22)
+            r.encoding = "utf-8"
         soup = BeautifulSoup(r.text, "html.parser")
         main = soup.find("main") or soup.find(attrs={"role": "main"}) or soup.body
         return re.sub(r"\s+", " ", main.get_text(" ") if main else "")[:6000]

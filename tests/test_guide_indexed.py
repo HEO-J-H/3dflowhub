@@ -179,3 +179,10 @@ def test_improve_skips_unreadable_doc(tmp_path, monkeypatch):
     monkeypatch.setattr(core, "llm", no_llm)
     assert guides.improve(5) == []
     assert json.loads((tmp_path / "x.json").read_text(encoding="utf-8"))["doc_verdict"] == "no_doc"
+
+
+def test_docmap_zbrush_slug(monkeypatch):
+    import docmap
+    monkeypatch.setitem(docmap.INDEXES, "ZBrush", lambda: [("dynamesh", "https://x/dynamesh.html"), ("zremesher", "https://x/zremesher.html")])
+    assert docmap.best("ZBrush", "DynaMesh")[2] == "https://x/dynamesh.html"
+    assert docmap.best("ZBrush", "ZBrush ZRemesher")[2] == "https://x/zremesher.html"

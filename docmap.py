@@ -114,6 +114,13 @@ def maya() -> list[tuple[str, str]]:
     return _autodesk("MAYAUL")
 
 
+@lru_cache(maxsize=None)
+def zbrush() -> list[tuple[str, str]]:
+    """ZBrush(Maxon, MadCap) — 화면은 스크립트지만 Sitemap.xml 의 각 쪽은 본문이 그냥 읽힘 (12/22). 제목은 주소 끝 이름."""
+    locs = re.findall(r"<loc>([^<]+)</loc>", _get("https://help.maxon.net/zbr/en-us/Sitemap.xml"))
+    return [(u.rstrip("/").rsplit("/", 1)[-1].removesuffix(".html").replace("-", " "), u) for u in locs]
+
+
 OMNI_BOOKS = ("", "usd/latest/", "extensions/latest/", "composer/latest/", "materials-and-rendering/latest/",
               "kit/docs/kit-manual/latest/", "workflows/latest/", "dev-guide/latest/")
 
@@ -144,7 +151,7 @@ OTHER_SECTIONS = (("grease_pencil", "grease"), ("/addons/", "add-on"), ("composi
 
 EXACT_ONLY = ("Unreal Engine",)
 
-INDEXES = {"Blender": blender, "Unity": unity, "Unreal Engine": unreal, "Houdini": houdini, "V-Ray": vray, "NVIDIA Omniverse": omniverse, "3ds Max": max3ds, "Maya": maya}
+INDEXES = {"Blender": blender, "Unity": unity, "Unreal Engine": unreal, "Houdini": houdini, "V-Ray": vray, "NVIDIA Omniverse": omniverse, "3ds Max": max3ds, "Maya": maya, "ZBrush": zbrush}
 
 
 def _toks(s: str) -> set[str]:
@@ -154,6 +161,8 @@ def _toks(s: str) -> set[str]:
 
 def best(tool: str, name: str) -> tuple[float, str, str] | None:
     """가이드 이름과 가장 잘 맞는 문서 (점수, 제목, 주소). 이름의 핵심 단어가 모두 제목에 있어야 후보."""
+    if tool == "ZBrush":  # 주소 이름은 'dynamesh' 처럼 붙여 씀 — DynaMesh 를 쪼개지 않게 소문자로, 도구 이름은 빼고
+        name = re.sub(r"(?i)zbrush", "", name).lower()
     want = _toks(name.replace("V-Ray", "").replace("VRay", ""))
     if not want:
         return None
