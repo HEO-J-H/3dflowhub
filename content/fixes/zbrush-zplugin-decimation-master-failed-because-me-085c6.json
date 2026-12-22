@@ -4,27 +4,27 @@
   "tool": "ZBrush",
   "error": "Zplugin: Decimation Master failed because mesh has open boundaries or non-manifold geometry",
   "title": "Zplugin: Decimation Master failed because mesh has open boundaries or non-manifo",
-  "summary": "ZBrush에서 Decimation Master를 실행할 때 메쉬에 열린 구멍(Open Boundaries)이나 비정상적인 폴리곤 구조(Non-manifold geometry)가 존재하여 폴리곤 최적화 연산을 진행할 수 없을 때 발생하는 오류입니다.",
+  "summary": "ZBrush에서 Decimation Master로 폴리곤을 줄일 때 메쉬에 열린 구멍이나 비정상적인 구조가 있어 연산이 멈추는 오류입니다. Modify Topology에서 오류를 검사하고 수정하면 해결됩니다.",
   "causes": [
-    "메쉬의 일부 면이 삭제되었거나 정상적으로 닫히지 않아 열린 구멍(Open Boundaries)이 있는 경우",
-    "하나의 엣지에 3개 이상의 면이 공유되거나 내부 면이 겹쳐 있는 등 Non-manifold geometry 구조가 포함된 경우",
-    "GoZ 등을 통해 다른 DCC 툴에서 가져온 모델링 데이터에 비정상적인 Topology가 포함된 경우"
+    "열린 구멍(Open Boundaries) — Tool > Geometry > Modify Topology > Check Mesh를 실행했을 때 메쉬가 완전히 닫히지 않고 뚫린 곳이 감지될 때 발생합니다.",
+    "Non-manifold geometry — 하나의 엣지에 3개 이상의 면이 붙어 있거나 겹친 면이 있을 때 Check Mesh 메시지로 확인할 수 있습니다.",
+    "외부 DCC 툴 데이터 유입 — Maya나 Blender 등에서 가져온 모델링에 잘못된 Topology가 섞여 있을 때 나타납니다."
   ],
   "steps": [
-    "Tool Palette에서 문제가 되는 서브툴(SubTool)을 선택합니다.",
+    "Tool Palette에서 문제가 있는 서브툴(SubTool)을 선택합니다.",
     "Tool > Geometry > Modify Topology 메뉴를 엽니다.",
-    "Check Mesh 버튼을 눌러 메쉬에 오류가 있는지 검사합니다.",
-    "Tool > Geometry > Modify Topology 메뉴에서 Close Holes 버튼을 클릭하여 열린 구멍을 메웁니다.",
-    "Tool > Geometry > Modify Topology 메뉴에서 Del & Patch 나 Fix Mesh 등의 기능을 사용하여 Non-manifold geometry를 정리합니다.",
-    "Zplugin > Decimation Master에서 Pre-process Current를 다시 실행합니다."
+    "Check Mesh 버튼을 눌러 메쉬 구조에 문제가 있는지 검사합니다.",
+    "Tool > Geometry > Modify Topology > Close Holes 버튼을 클릭하여 열린 구멍을 닫습니다.",
+    "필요한 경우 Fix Mesh 버튼을 눌러 비정상적인 폴리곤 구조를 정리합니다.",
+    "Zplugin > Decimation Master로 돌아와 Pre-process Current 버튼을 다시 실행합니다."
   ],
   "check": [
-    "Check Mesh 실행 시 뷰포트나 상단 메시지에 오류 경고가 뜨지 않는지 확인합니다.",
-    "Pre-process Current가 오류 없이 완료되고 Decimation Master 슬라이더를 조절할 수 있는지 확인합니다."
+    "Check Mesh 실행 후 Viewport 상단에 오류 메시지가 뜨지 않는지 확인합니다.",
+    "Pre-process Current 연산이 정상적으로 끝난 뒤 Decimation Master 슬라이더를 조절할 수 있는지 확인합니다."
   ],
   "prevent": [
-    "다른 DCC 툴에서 모델을 가져오기 전에 엣지 경계와 법선(Normals)을 정리합니다.",
-    "다이나믹 서브디비전이나 스컬프팅 작업 중 겹치는 면이나 얇은 두께의 열린 구조가 생기지 않도록 주의합니다."
+    "다른 DCC 툴에서 OBJ나 FBX 파일을 Export 전에 엣지 경계와 법선을 정리합니다.",
+    "스컬프팅 작업 중 겹치는 면이나 얇은 열린 구조가 생기지 않도록 브러시 조작에 주의합니다."
   ],
   "keywords": [
     "ZBrush Decimation Master 오류",
@@ -49,5 +49,21 @@
     }
   ],
   "visuals_at": "2026-12-04T04:34:27+00:00",
-  "vid_ok": "2026-12-21T20:34:45+00:00"
+  "vid_ok": "2026-12-21T20:34:45+00:00",
+  "improved_at": "2026-12-22T14:46:11+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Dynamesh 상태에서 Decimation Master가 멈출 때 → Dynamesh 해제를 확인하거나 Remesh 후 다시 시도합니다.",
+    "고해상도 서브디비전에서 메모리 부족으로 멈출 때 → Lower Resolution으로 낮춘 뒤 프리프로세스를 실행합니다."
+  ],
+  "faq": [
+    {
+      "q": "Check Mesh를 눌렀는데 어디서 오류를 보나요?",
+      "a": "Check Mesh 버튼을 누르면 ZBrush 상단 노트 영역이나 Viewport에 감지된 오류 내용이 텍스트로 표시됩니다."
+    },
+    {
+      "q": "Close Holes를 눌러도 구멍이 안 메워져요.",
+      "a": "구멍 주변의 엣지가 너무 복잡하게 엇갈려 있으면 자동으로 닫히지 않으므로 ZRemesh나 ZModeler 브러시로 직접 면을 채워야 합니다."
+    }
+  ]
 }

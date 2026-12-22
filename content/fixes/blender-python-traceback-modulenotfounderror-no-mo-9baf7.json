@@ -4,24 +4,26 @@
   "tool": "Blender",
   "error": "Python: Traceback ... ModuleNotFoundError: No module named 'mathutils'",
   "title": "Python: Traceback ... ModuleNotFoundError: No module named 'mathutils' 해결 방법",
-  "summary": "Blender 내부 Python 환경에 포함된 기하학 및 3D 수학 연산용 전용 모듈인 mathutils를 찾지 못할 때 발생하는 오류입니다. 주로 외부 Python 인터프리터를 사용하여 Blender Script를 실행하거나 잘못된 Python 경로를 참조할 때 나타납니다.",
+  "summary": "Blender 내부 Python 환경의 mathutils 모듈을 찾지 못할 때 발생하는 오류입니다. 주로 외부 Python 인터프리터로 Script를 실행하거나 경로 설정이 잘못될 때 나타나며, Blender 내장 환경이나 올바른 bpy 경로로 변경하여 해결합니다.",
   "causes": [
-    "Blender 내부 인터프리터(bpy) 대신 시스템에 설치된 일반 Python으로 Script를 실행한 경우",
-    "외부 IDE(VS Code, PyCharm 등)의 Python 인터프리터 설정이 잘못 지정된 경우",
-    "Blender 설치 파일 손상 또는 불완전한 설치로 인해 내부 모듈이 누락된 경우"
+    "시스템 Python 실행 — 외부 독립형 Python 인터프리터로 Script를 실행한 경우, 뷰포트나 시스템 콘솔에서 모듈을 찾지 못해 발생합니다.",
+    "외부 IDE 경로 오류 — VS Code나 PyCharm 등에서 인터프리터 경로를 Blender 내장 Python이 아닌 외부 경로로 지정한 경우 발생합니다.",
+    "Blender 파일 손상 — 설치 파일 손상이나 누락으로 인해 내부 Python 라이브러리가 유실된 경우 발생합니다."
   ],
   "steps": [
-    "Script를 외부 독립 실행형 Python이 아니라 Blender 내부 텍스트 에디터 또는 명령줄 인수(--python)를 통해 실행하고 있는지 확인합니다.",
-    "외부 IDE를 사용하는 경우, 인터프리터 경로를 시스템 Python이 아닌 Blender 설치 경로 내부에 있는 Python 경로(예: 3.x/python/bin/python.exe)로 변경합니다.",
-    "외부 Script에서 Blender API를 사용하려면 독립된 python.exe가 아니라 bpy 패키지를 올바르게 임포트하거나 Blender 내부 환경에서 Script를 구동하도록 수정합니다.",
-    "Blender가 정상적으로 설치되지 않았거나 파일이 손상된 경우, Blender를 완전히 재설치합니다."
+    "Blender를 실행하고 하단이나 상단 메뉴에서 Text Editor 공간을 엽니다.",
+    "Script를 외부 독립 실행형 Python이 아니라 Blender 내부 텍스트 에디터 또는 명령줄 인수(--python)를 통해 실행합니다.",
+    "외부 IDE(VS Code 등)를 사용하는 경우, 설정에서 Python 인터프리터 경로를 Blender 설치 경로 내부의 Python 실행 파일 경로로 변경합니다.",
+    "Blender 내부 Python 콘솔(Scripting 탭)로 이동합니다.",
+    "콘솔에 'import mathutils'를 입력하여 정상적으로 임포트되는지 확인합니다.",
+    "문제가 지속되면 Blender를 완전히 삭제한 후 공식 홈페이지에서 최신 버전을 다시 내려받아 재설치합니다."
   ],
   "check": [
     "Script 실행 시 Traceback 오류 없이 코드가 정상적으로 완료되는지 확인합니다.",
-    "Blender 내부 Python 콘솔에서 'import mathutils'를 입력했을 때 에러 없이 임포트되는지 확인합니다."
+    "Blender 내부 Python 콘솔에서 에러 없이 mathutils가 불러와지는지 확인합니다."
   ],
   "prevent": [
-    "Blender 전용 애드온이나 Script를 개발할 때는 항상 Blender 내부 Python 환경 또는 공식 API 구조를 기준으로 작성합니다.",
+    "Blender 전용 애드온이나 Script를 개발할 때는 항상 Blender 내부 Python 환경과 공식 API 구조를 기준으로 작성합니다.",
     "외부 IDE 연동 시 Blender Python 경로를 정확히 고정하여 설정합니다."
   ],
   "keywords": [
@@ -49,5 +51,21 @@
   "visuals_at": "2026-11-09T08:16:10+00:00",
   "error_checked_at": "2026-12-20T11:19:52+00:00",
   "error_source": "https://github.com/RoyalPrince777/on-any-postcode/pull/1244",
-  "vid_ok": "2026-12-21T20:22:37+00:00"
+  "vid_ok": "2026-12-21T20:22:37+00:00",
+  "improved_at": "2026-12-22T14:46:20+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "ModuleNotFoundError: No module named 'bpy' → 시스템 Python에서 bpy를 직접 실행하려 할 때 발생하며, Blender 내부 환경이나 Blender 전용 백그라운드 모드로 실행해야 합니다.",
+    "ImportError: DLL load failed while importing mathutils → Blender 설치 경로의 파일 손상 또는 권한 문제이므로 관리자 권한으로 재설치하거나 백신 차단 여부를 확인합니다."
+  ],
+  "faq": [
+    {
+      "q": "VS Code에서 Blender 스크립트를 실행할 때 왜 mathutils 에러가 나나요?",
+      "a": "VS Code가 시스템에 설치된 기본 Python을 사용하고 있기 때문입니다. 설정에서 인터프리터 경로를 Blender 내부 Python 경로로 지정해야 합니다."
+    },
+    {
+      "q": "Blender 내부 Python 콘솔은 어디서 열 수 있나요?",
+      "a": "상단 작업 탭에서 Scripting을 선택하거나, 레이아웃 화면에서 창을 나눠 Python Console을 선택하면 열 수 있습니다."
+    }
+  ]
 }
