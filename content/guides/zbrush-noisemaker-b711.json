@@ -5,19 +5,18 @@
   "group": "기타",
   "name": "NoiseMaker",
   "title": "NoiseMaker",
-  "summary": "ZBrush NoiseMaker는 모델 표면에 절차적(Procedural) 노이즈 패턴을 주어 피부 질감, 암석의 거친 표면, 가죽 질감 등을 빠르고 디테일하게 생성하는 기능입니다.",
+  "summary": "ZBrush NoiseMaker는 표면 함수에 강력한 3D 절차적 노이즈 제너레이터를 추가하는 기능입니다. 모델 표면에 다양한 패턴을 실시간으로 생성하거나 Mask와 색상을 혼합해 세밀한 디테일을 더할 때 사용합니다.",
   "when": [
-    "캐릭터 피부나 크리처의 미세한 모공과 주름을 자연스럽게 표현할 때",
-    "갑옷이나 무기 표면에 금속의 미세한 부식이나 스크래치 질감을 더할 때",
-    "돌, 벽돌, 콘크리트 등 건축 자재의 거칠고 불규칙한 표면을 만들 때"
+    "3D 공간에서 기존 표면 함수보다 강력한 절차적 노이즈를 모델에 생성할 때",
+    "Mask 영역을 활용해 동일한 노이즈의 크기나 강도를 다르게 섞고 싶을 때",
+    "알파 텍스처의 오프셋과 각도를 조절해 메시 전체의 패턴을 세밀하게 제어할 때"
   ],
   "steps": [
-    "ZBrush에서 디테일을 적용할 SubTool을 선택합니다. (참고: 노이즈를 선명하게 표현하려면 폴리곤 밀도가 충분해야 합니다.)",
-    "Tool 팔레트에서 Surface 메뉴를 엽니다.",
-    "Surface 서브 팔레트 아래에 있는 Noise 버튼을 클릭하여 NoiseMaker 대화 상자를 엽니다.",
-    "대화 상자에서 원하는 노이즈 프리셋을 선택하거나 세부 파라미터(Alpha, Scale, Strength 등)를 조정합니다.",
-    "OK 버튼을 눌러 노이즈 설정을 적용합니다.",
-    "Apply to Mesh 버튼을 클릭하여 모델의 지오메트리에 노이즈를 실제로 반영(변형)시킵니다."
+    "Tool Palette에서 Surface 메뉴를 엽니다.",
+    "Noise 버튼을 클릭해 NoiseMaker 대화 상자를 엽니다.",
+    "NoisePlug 버튼을 클릭해 플러그인 창을 엽니다.",
+    "목록에서 노이즈 제너레이터를 선택하고 세부 설정을 조정합니다.",
+    "설정을 마친 후 플러그인 창을 닫고 NoiseMaker 미리보기 창에서 추가 조정을 거칩니다."
   ],
   "params": [
     {
@@ -43,25 +42,35 @@
   ],
   "examples": [
     {
-      "title": "암석 표면 질감 만들기",
+      "title": "Mask 영역으로 노이즈 크기 조절하기",
       "steps": [
-        "Tool 팔레트의 Surface 메뉴에서 Noise를 엽니다.",
-        "거친 질감의 노이즈 프리셋을 선택하고 Scale을 높여 패턴을 크게 만듭니다.",
-        "Strength 값을 조절하여 바위의 파인 홈과 돌출부를 강조한 뒤 Apply to Mesh를 누릅니다."
+        "모델의 특정 영역에 Mask를 칠합니다.",
+        "Tool > Surface > Noise에서 NoiseMaker를 엽니다.",
+        "Magnify by Mask 값을 변경하여 Mask 안쪽 노이즈의 크기를 조절합니다."
       ]
     },
     {
-      "title": "가죽 장비 디테일 추가",
+      "title": "알파 텍스처로 노이즈 패턴 변형하기",
       "steps": [
-        "가죽 재질의 SubTool을 선택하고 NoiseMaker를 실행합니다.",
-        "미세한 입자의 노이즈 패턴을 선택하고 Scale을 낮게 설정합니다.",
-        "Strength를 낮게 주어 은은한 가죽 표면의 결을 생성합니다."
+        "NoiseMaker 편집기에서 알파 패턴을 불러옵니다.",
+        "인터페이스 하단의 썸네일과 알파 컨트롤을 확인합니다.",
+        "Alpha X/YScale 및 Alpha Angle 값을 조절해 패턴을 비틀거나 압축합니다."
+      ]
+    },
+    {
+      "title": "노이즈와 폴리페인트 색상 혼합하기",
+      "steps": [
+        "Color > Fill Object 명령으로 모델에 기본 색상을 채웁니다.",
+        "NoiseMaker를 열고 미리보기 창에서 색상 옵션을 설정합니다.",
+        "노이즈 제너레이터가 모델의 폴리페인트와 색상을 블렌딩하도록 지정합니다."
       ]
     }
   ],
   "mistakes": [
-    "폴리곤 밀도가 부족할 때 → Divide(Ctrl+D)를 실행해 메시의 Resolution를 높인 후 NoiseMaker를 적용합니다.",
-    "노이즈가 너무 거칠거나 안 보일 때 → Scale과 Strength 값이 모델의 크기에 맞지 않는 상태이므로 값을 조절합니다."
+    "Mask 영역의 변화가 보이지 않을 때 → Strength by Mask 값을 변경한 뒤 확인합니다.",
+    "노이즈가 실시간으로 보이지 않을 때 → Strength 설정을 0.5나 -0.5로 올린 후 NoisePlug 버튼을 누릅니다.",
+    "노이즈 설정을 다시 수정하고 싶을 때 → NoisePlug를 껐다가 다시 켜서 인터페이스를 다시 엽니다.",
+    "연산 속도가 너무 느릴 때 → Interactive Update 옵션을 끕니다."
   ],
   "related": [
     "Morph Target",
@@ -94,5 +103,10 @@
   ],
   "at": "2026-11-13T02:50:19.069597+00:00",
   "vid_ok": "2026-12-21T15:12:04+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20NoiseMaker"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20NoiseMaker",
+  "improved_at": "2026-12-22T13:17:18.774247+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 단계를 수정하고, 마스크 혼합 및 알파 컨트롤 관련 내용을 반영함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T13:17:18.774247+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,18 @@
   "group": "애니메이션",
   "name": "Biped basics",
   "title": "Biped — 바이페드 기초",
-  "summary": "Biped는 3ds Max에 내장된 인체 리깅 및 애니메이션 프리셋 시스템으로, 별도의 본 구조를 처음부터 만들지 않고도 빠르게 인체 골격을 생성하고 모션을 적용할 수 있습니다.",
+  "summary": "3ds Max의 Biped 기능을 활용해 캐릭터 메시 내부에 인체 골격을 생성하고 Figure 모드로 뼈대 비율을 조절할 때 사용합니다.",
   "when": [
-    "게임 캐릭터나 인간형 아바타의 기본 스켈레톤과 리깅을 빠르게 구축할 때",
-    "Footstep 시스템을 활용해 걷기나 뛰기 애니메이션을 효율적으로 제작할 때",
-    "FBX 모션 캡처 데이터나 외부 애니메이션을 캐릭터에 빠르게 리타겟팅할 때"
+    "인간이나 동물 형태의 캐릭터 스켈레톤을 빠르게 생성하고 리깅할 때",
+    "Footstep 시스템을 활용해 보행 및 점프 애니메이션을 제작할 때",
+    "FBX 모션 캡처 데이터나 외부 애니메이션을 캐릭터에 리타겟팅할 때"
   ],
   "steps": [
-    "Create 패널(상단 탭)에서 Systems(기하학 형태 아이콘)를 선택합니다.",
-    "Object Type 버튼에서 Biped를 클릭합니다.",
-    "Viewport 드래그 앤 드롭으로 캐릭터의 크기에 맞춰 Biped 골격을 생성합니다.",
-    "Command Panel의 Motion 탭(지점 형태 아이콘)으로 이동하여 Biped 설정을 엽니다.",
-    "Figure 모드를 켜서 캐릭터 체형에 맞게 뼈대의 위치와 비율을 조정합니다.",
-    "Figure 모드를 끄고 Viewport에서 포징이나 애니메이션 Keyframe 작업을 시작합니다."
+    "Create 패널 → Systems → Standard → Object Type rollout에서 Biped를 클릭합니다.",
+    "캐릭터의 중립 포즈(팔을 벌리고 다리를 살짝 벌린 상태)에 맞춰 Viewport에 Biped 골격을 생성합니다.",
+    "Motion 패널에서 Figure 모드를 켜고 Structure 롤아웃의 파라미터와 Move, Scale 툴로 체형과 뼈대 비율을 맞춥니다.",
+    "Center of Mass(COM)를 캐릭터 엉덩이 위치에 정렬하고 각 링크를 메시 크기에 맞게 조절합니다.",
+    "Figure 모드를 끄고 Physique 또는 Skin Modifier를 사용해 캐릭터 메시와 Biped를 연결합니다."
   ],
   "params": [
     {
@@ -47,25 +46,34 @@
   ],
   "examples": [
     {
-      "title": "인간형 캐릭터 체형 맞춤 설정",
+      "title": "캐릭터 메시에 맞게 Biped 비율 조정",
       "steps": [
-        "Motion 탭에서 Figure Mode를 활성화합니다.",
-        "Move와 Rotate 툴을 사용하여 팔다리와 척추 뼈대를 캐릭터의 메시 위치에 정확히 맞춥니다.",
-        "Figure Mode를 해제하여 포징 및 애니메이션 상태로 돌아갑니다."
+        "Create 패널에서 Biped 골격을 생성하고 캐릭터 메시 내부에 배치합니다.",
+        "Motion 패널로 이동해 Figure 모드를 활성화합니다.",
+        "Structure 롤아웃에서 척추, 팔, 다리의 링크 개수를 설정하고 Move와 Scale 툴로 뼈대를 맞춥니다."
       ]
     },
     {
-      "title": "기본 보행 애니메이션 제작",
+      "title": "대칭 포즈 복사 및 붙여넣기",
       "steps": [
-        "Motion 탭의 Footstep Mode를 켭니다.",
-        "Create Footsteps를 선택하고 Viewport에 발걸음 자국을 배치합니다.",
-        "Play 버튼을 눌러 자동으로 생성된 걷기 모션을 확인합니다."
+        "Figure 모드에서 캐릭터의 한쪽 팔이나 다리 포즈를 완성합니다.",
+        "Copy/Paste 롤아웃을 엽니다.",
+        "포즈를 복사한 뒤 반대편 뼈대에 붙여넣어 대칭을 맞춥니다."
+      ]
+    },
+    {
+      "title": "역무릎(Reverse Knee) 다리 만들기",
+      "steps": [
+        "Figure 모드를 켠 상태에서 양쪽 다리의 종아리나 허벅지 뼈대를 선택합니다.",
+        "로컬 X축을 기준으로 180도 회전시킵니다.",
+        "Figure 모드를 끄고 반대 방향으로 굽는 보행 모션을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Figure 모드를 켜지 않은 채 뼈대 위치를 이동함 → 반드시 Motion 탭에서 Figure Mode를 켠 후 뼈대를 수정해야 애니메이션 왜곡을 방지할 수 있습니다.",
-    "스킨(Skin) 바인딩 후 불필요하게 Biped 크기를 스케일 툴로 키움 → 스케일 툴 대신 Figure 모드와 파라미터 패널을 사용해 비율을 조절해야 합니다."
+    "Figure 모드를 켜지 않은 상태에서 뼈대 크기를 조절함 → Motion 패널에서 Figure 모드를 켠 후 구조 파라미터나 변형 툴을 사용해야 합니다.",
+    "Biped의 불필요한 부위를 삭제함 → Biped 부위를 삭제하면 전체가 삭제되므로 불필요한 파츠는 숨기기(Hide) 기능을 사용합니다.",
+    "캐릭터 메시와 겹친 상태에서 스켈레톤을 생성함 → 메시를 먼저 Freeze한 뒤 Figure 모드에서 COM을 기준으로 위치를 조정합니다."
   ],
   "related": [
     "Skin",
@@ -96,5 +104,10 @@
   ],
   "at": "2026-11-17T20:20:42.405769+00:00",
   "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Biped%20basics",
-  "vid_ok": "2026-12-21T18:32:10+00:00"
+  "vid_ok": "2026-12-21T18:32:10+00:00",
+  "improved_at": "2026-12-22T13:17:39.564878+00:00",
+  "improve_note": "문서 내용을 바탕으로 Biped 생성 경로, Figure 모드 설정, COM 정렬 및 대칭 복사 절차를 보완함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T13:17:39.564878+00:00",
+  "checked_by": "ai-doc"
 }

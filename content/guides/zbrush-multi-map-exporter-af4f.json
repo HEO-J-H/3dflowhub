@@ -5,19 +5,17 @@
   "group": "맵",
   "name": "Multi Map Exporter",
   "title": "Multi Map Exporter",
-  "summary": "ZBrush Multi Map Exporter는 디테일한 스컬프팅 모델에서 Normal, Displacement, Texture 등 다양한 맵을 한 번에 일괄 추출(Batch Export)할 수 있는 플러그인입니다. 여러 개의 서브툴(SubTool)이나 맵을 반복해서 수동으로 추출할 때 발생하는 시간을 크게 줄여줍니다.",
+  "summary": "ZBrush Multi Map Exporter 플러그인으로 모델의 Normal, Displacement 등 다양한 맵과 OBJ 파일을 일괄 생성하고 내보내는 방법을 확인합니다.",
   "when": [
-    "캐릭터나 프랍의 High-poly 모델에서 Normal Map과 Displacement Map을 한 번에 추출해야 할 때",
-    "여러 개의 SubTool을 가진 복잡한 에셋의 텍스처와 맵을 일괄 Export 할 때",
-    "게임 엔진이나 다른 3D DCC 툴(Blender, Maya 등)로 넘기기 전 맵 Baking 자동화가 필요할 때"
+    "여러 서브툴의 맵과 OBJ 파일을 한 번에 추출하고 싶을 때",
+    "동일한 UV 공간을 공유하는 서브툴들의 맵을 하나로 병합할 때",
+    "UDIM 타일 ID 형식이나 파일 포맷을 세밀하게 설정하여 맵을 일괄 내보낼 때"
   ],
   "steps": [
-    "상단 메뉴바에서 Zplugin → Multi Map Exporter 순서로 클릭하여 패널을 엽니다.",
-    "추출하고자 하는 맵 종류(Normal, Displacement, Cavity, Texture 등)의 체크박스를 활성화합니다.",
-    "각 맵 버튼을 클릭하여 세부 옵션(파일 형식, Resolution, Flip 등)을 설정합니다.",
-    "Export Options에서 파일 저장 경로(Dir)를 지정하고 파일명 접두사(Prefix)를 입력합니다.",
-    "하단의 Create All Maps 버튼을 클릭하여 일괄 추출을 시작합니다.",
-    "지정한 폴더에서 완성된 맵 파일들을 확인합니다."
+    "Zplugin → Multi Map Exporter 메뉴 경로로 플러그인 패널을 엽니다.",
+    "상단 5개의 스위치에서 추출할 맵 종류를 선택하고 6번째 옵션으로 OBJ Export 여부를 결정합니다.",
+    "Map Size와 Map Border를 설정한 뒤, SubTools 및 Merge Maps 옵션을 필요에 맞게 켭니다.",
+    "Export Options를 눌러 파일 포맷과 UDIM 등의 타일 형식을 지정한 후 Create All Maps를 클릭합니다."
   ],
   "params": [
     {
@@ -47,28 +45,34 @@
   ],
   "examples": [
     {
-      "title": "게임 캐릭터 Normal Map 일괄 추출",
+      "title": "보이지 않는 서브툴 제외하기",
       "steps": [
-        "SubTool 패널에서 로우폴리곤 상태(Lowest Level)를 확인합니다.",
-        "Zplugin → Multi Map Exporter를 엽니다.",
-        "Normal 체크박스를 켜고 Resolution를 2048 또는 4096으로 설정합니다.",
-        "Create All Maps를 눌러 모든 파츠의 노멀 맵을 한 번에 저장합니다."
+        "SubTool 패널에서 눈 아이콘을 꺼서 내보내지 않을 파츠를 숨깁니다.",
+        "Multi Map Exporter에서 SubTools 옵션을 켭니다.",
+        "Create All Maps를 눌러 눈이 켜진 서브툴만 맵을 추출합니다."
       ]
     },
     {
-      "title": "하드서페이스 디스플레이스먼트 맵 추출",
+      "title": "동일 UV 공간의 서브툴 병합하기",
       "steps": [
-        "디테일이 조각된 High-poly 모델의 서브디비전 레벨을 최고 단계에 둡니다.",
-        "Multi Map Exporter에서 Displacement 옵션을 활성화합니다.",
-        "32-bit 형식과 적절한 맵 사이즈를 지정합니다.",
-        "Create All Maps를 실행해 렌더러용 높이 맵을 추출합니다."
+        "눈, 치아, 몸통처럼 같은 UV 공간을 공유하는 서브툴을 준비합니다.",
+        "Multi Map Exporter에서 Merge Maps 옵션을 켭니다.",
+        "Create All Maps를 실행해 동일 크기의 맵들을 하나로 합쳐서 추출합니다."
+      ]
+    },
+    {
+      "title": "UDIM 타일 번호 지정하기",
+      "steps": [
+        "Export Options 패널을 엽니다.",
+        "UV tile ID format에서 UDIM 또는 커스텀 번호 형식을 선택합니다.",
+        "필요한 경우 UDIM output list에 쉼표로 구분된 UDIM 번호를 입력합니다."
       ]
     }
   ],
   "mistakes": [
-    "UV가 펴져 있지 않음 → UV Master나 외부 툴을 사용해 모델의 UV를 먼저 전개한 뒤 추출해야 합니다.",
-    "서브디비전 레벨이 최상단이나 최하단으로 맞지 않음 → Normal Map 추출 시에는 최하단 레벨로 이동 후 추출해야 오류가 없습니다.",
-    "지정된 경로 오류 → 저장 폴더가 올바르게 설정되지 않아 파일이 저장되지 않으므로 사전에 Dir 경로를 꼭 확인합니다."
+    "ESC 키를 눌러 강제로 플러그인을 종료함 → UV가 손실될 수 있으므로 작업을 미리 백업해야 합니다.",
+    "서브툴의 눈 아이콘 상태를 확인하지 않음 → SubTools 옵션이 켜져 있을 때 모든 서브툴을 추출하려면 눈을 모두 켜야 합니다.",
+    "맵 사이즈를 0으로 설정함 → Tool > UV Map > Map Size 슬라이더 설정값이 각 서브툴별 맵 크기로 개별 적용됩니다."
   ],
   "related": [
     "UV Master",
@@ -97,5 +101,10 @@
   ],
   "at": "2026-11-13T01:20:02.538426+00:00",
   "vid_ok": "2026-12-21T19:12:29+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Multi%20Map%20Exporter"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Multi%20Map%20Exporter",
+  "improved_at": "2026-12-22T13:15:54.595076+00:00",
+  "improve_note": "제공된 공식 문서를 바탕으로 Zplugin 메뉴 경로와 SubTools, Merge Maps, Export Options 세부 설정을 정확하게 반영했습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T13:15:54.595076+00:00",
+  "checked_by": "ai-doc"
 }

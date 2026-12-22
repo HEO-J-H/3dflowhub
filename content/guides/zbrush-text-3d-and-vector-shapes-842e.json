@@ -5,19 +5,17 @@
   "group": "기타",
   "name": "Text 3D and Vector Shapes",
   "title": "Text 3D",
-  "summary": "ZBrush의 Text 3D와 Vector Shapes는 2D 텍스트나 벡터 실루엣을 3D 메쉬로 변환하여 스컬프팅 모델에 입체적인 로고나 타이포그래피를 쉽게 추가하는 기능입니다.",
+  "summary": "ZBrush의 Text 3D와 Vector Shapes는 2D 텍스트나 SVG 벡터 실루엣을 3D 메쉬로 변환하여 스컬프팅 모델에 입체적인 로고와 타이포그래피를 추가하는 기능입니다. 모델에 로고를 각인하거나 명패를 제작할 때 유용합니다.",
   "when": [
     "캐릭터 갑옷이나 무기에 입체적인 각인이나 로고를 새길 때",
-    "제품 디자인이나 하드서페이스 모델에 타이포그래피를 넣을 때",
-    "벡터 실루엣을 기반으로 빠르게 3D 형태를 생성하고 싶을 때"
+    "제품 디자인이나 HardSurface 모델에 타이포그래피를 넣을 때",
+    "SVG 벡터 실루엣을 기반으로 빠르게 3D 형태를 생성하고 싶을 때"
   ],
   "steps": [
-    "상단 Tool 팔레트에서 기본 3D 메쉬(예: PolyMesh3D)를 선택합니다.",
-    "Tool 메뉴 하단의 SubTool 탭에서 Insert를 클릭하여 Text 3D 및 Vector Shapes를 불러옵니다.",
-    "Tool 메뉴에서 Text 3D & Vector Shapes 서브 메뉴를 열어 텍스트 내용을 입력하거나 벡터 셰이프를 선택합니다.",
-    "Font 옵션을 조정하여 원하는 서체를 선택하고 두께와 베벨 값을 설정합니다.",
-    "Gizmo 3D(Hotkey W)를 사용하여 텍스트 메쉬의 위치와 크기를 대상 모델에 맞게 배치합니다.",
-    "Live Boolean 또는 Remesh를 활용하여 메쉬를 결합하거나 스컬프팅을 진행합니다."
+    "ZPlugin Palette를 열고 Text 3D & Vector Shapes 메뉴를 선택합니다.",
+    "Text 입력창에 원하는 문구를 입력하거나 SVG 파일 불러오기 기능을 사용하여 벡터 이미지를 가져옵니다.",
+    "Font와 Depth, Bevel 옵션을 조절해 텍스트나 로고의 두께와 모서리 형태를 지정합니다.",
+    "생성된 3D 셰이프를 메쉬로 변환하여 서브툴로 배치합니다."
   ],
   "params": [
     {
@@ -45,23 +43,32 @@
     {
       "title": "SF 갑옷에 부대 마크 각인하기",
       "steps": [
-        "Insert 기능으로 벡터 셰이프 로고를 불러옵니다.",
-        "Gizmo 3D로 갑옷 표면에 로고를 살짝 파묻히도록 배치합니다.",
-        "Live Boolean을 활성화하여 갑옷 메쉬에서 로고 모양만큼 파여지도록 결합합니다."
+        "ZPlugin의 Text 3D & Vector Shapes에서 SVG 로고 파일을 불러옵니다.",
+        "Gizmo 3D로 로고 메쉬를 갑옷 표면에 배치합니다.",
+        "Live Boolean을 켜서 갑옷 메쉬와 로고를 결합합니다."
       ]
     },
     {
       "title": "타이포그래피 명패 제작하기",
       "steps": [
-        "Text 3D 메뉴에서 원하는 문구를 입력하고 Depth를 높여 입체감을 줍니다.",
+        "Text 3D 메뉴에 원하는 문구를 입력하고 Depth 값을 높여 입체감을 만듭니다.",
         "Bevel 옵션을 조절해 모서리를 부드럽게 다듬습니다.",
-        "Dynamesh를 실행해 베이스 플레이트와 텍스트를 하나의 메쉬로 합칩니다."
+        "Base 플레이트와 텍스트 메쉬를 합쳐 하나의 모델로 완성합니다."
+      ]
+    },
+    {
+      "title": "오른쪽에서 왼쪽으로 쓰는 문자 배치하기",
+      "steps": [
+        "Text 3D 메뉴에서 텍스트 방향 옵션을 설정합니다.",
+        "시스템에 설치된 유니코드 폰트를 선택해 문자를 입력합니다.",
+        "생성된 3D 텍스트를 모델 표면에 맞게 배치합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스트 메쉬가 너무 깨져서 보임 → Resolution 값을 높여 폴리곤 밀도를 늘려줍니다.",
-    "Live Boolean 적용 시 면이 뒤집힘 → Flip Normals를 실행하거나 Normal 방향을 확인합니다."
+    "텍스트 메쉬의 곡선이 거칠게 보임 → Resolution 값을 높여 폴리곤 밀도를 늘린다.",
+    "SVG 로고를 불러왔는데 형태가 깨짐 → 원본 벡터 파일의 패스 오류를 확인하고 다시 저장해 불러온다.",
+    "Live Boolean 적용 시 메쉬가 제대로 파이지 않음 → 서브툴의 정렬 상태와 노멀 방향을 확인한다."
   ],
   "related": [
     "Live Boolean",
@@ -102,5 +109,10 @@
     "fix_hint": "절차가 포함된 가이드 문서는 단계별 번호 매기기를 사용하여 아티스트가 따라 하기 쉽게 작성해주세요."
   },
   "vid_ok": "2026-12-21T17:32:06+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Text%203D%20and%20Vector%20Shapes"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Text%203D%20and%20Vector%20Shapes",
+  "improved_at": "2026-12-22T13:17:30.516419+00:00",
+  "improve_note": "문서에 언급된 ZPlugin 팔레트 위치와 SVG 파일 지원, 폰트 및 베벨 기능에 맞춰 단계와 예시를 수정했습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T13:17:30.516419+00:00",
+  "checked_by": "ai-doc"
 }

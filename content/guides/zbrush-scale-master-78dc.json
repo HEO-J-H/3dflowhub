@@ -5,18 +5,17 @@
   "group": "내보내기",
   "name": "Scale Master",
   "title": "Scale Master — 실제 크기",
-  "summary": "Scale Master는 ZBrush에서 하위 도구(SubTool)나 전체 모델의 실제 물리적 크기(미니미터·인치 등)와 비율을 정밀하게 측정하고 조절하는 플러그인입니다.",
+  "summary": "ZBrush Scale Master 플러그인으로 모델의 실제 크기와 단위를 설정하고 3D 프린팅과 스캔 데이터 작업 시 정확한 치수를 제어하는 방법을 안내합니다.",
   "when": [
-    "3D 프린팅을 위해 모델의 실제 출력 크기(mm)를 정확히 맞출 때",
-    "다른 DCC 툴(Maya, 3ds Max 등)에서 가져온 모델의 크기 단위를 맞출 때",
-    "여러 개의 SubTool 크기를 한 번에 일괄적으로 조절할 때"
+    "스캔 데이터나 외부 모델을 불러와 실제 출력 단위를 밀리미터(mm) 기준의 제네릭 단위로 맞출 때",
+    "3D 프린팅을 위해 여러 서브툴의 크기를 일관되게 조절하고 관리할 때",
+    "다른 서브툴을 정확한 치수로 병합하거나 삽입하기 위해 기준 크기를 유지할 때"
   ],
   "steps": [
-    "상단 메뉴 바에서 Zplugin → Scale Master를 클릭하여 플러그인 패널을 엽니다.",
-    "BBox Size 버튼을 눌러 현재 선택된 SubTool의 가로, 세로, 높이 실제 크기 값을 측정합니다.",
-    "New Size 입력창에 원하는 실제 치수 값을 입력합니다.",
-    "Scale SubTools 또는 Scale Scene 버튼을 클릭하여 모델의 크기를 변경합니다.",
-    "Viewport에서 모델의 크기가 변경되었는지 확인합니다."
+    "편집 모드(Edit mode)가 활성화된 상태에서 Zplugin 패널을 엽니다.",
+    "Set Scene Scale 버튼을 클릭해 대화상자에서 현재 서브툴 크기에 가장 가까운 단위를 선택합니다.",
+    "X, Y, Z 슬라이더 값을 원하는 치수로 입력한 뒤 엔터를 누릅니다.",
+    "Resize Subtool 또는 All 옵션을 선택하여 서브툴 크기를 변경합니다."
   ],
   "params": [
     {
@@ -42,26 +41,33 @@
   ],
   "examples": [
     {
-      "title": "3D 프린팅을 위한 실제 mm 크기 설정",
+      "title": "3D 프린팅을 위한 표준 mm 단위 설정",
       "steps": [
-        "Zplugin → Scale Master를 엽니다.",
-        "BBox Size를 눌러 현재 기본 크기를 확인합니다.",
-        "New Size에 원하는 출력 높이(예: 100mm)를 입력합니다.",
-        "Scale SubTools를 클릭하여 모델 크기를 확정합니다."
+        "모델을 Viewport에 불러오고 Edit 모드를 켠다.",
+        "Zplugin 메뉴에서 Scale Master를 열고 Set Scene Scale을 누른다.",
+        "목표 치수에 맞는 단위와 크기를 선택하여 씬을 변환한다."
       ]
     },
     {
-      "title": "여러 SubTool 일괄 크기 조절",
+      "title": "서브툴 전체 일괄 크기 조절",
       "steps": [
-        "조절할 여러 SubTool이 포함된 씬을 준비합니다.",
-        "Scale Master 패널에서 Scale Scene 옵션을 활성화합니다.",
-        "기준이 될 치수를 입력한 뒤 일괄 변환을 실행합니다."
+        "Set Scene Scale을 통해 기본 단위를 맞춘다.",
+        "X, Y, Z 슬라이더에 원하는 치수를 입력한다.",
+        "Resize Subtool 패널에서 All 옵션을 켠 상태로 크기 조절을 실행한다."
+      ]
+    },
+    {
+      "title": "제네릭 단위로 obj Export",
+      "steps": [
+        "Scale Master 하단의 Export 단위를 선택한다.",
+        "Export to Unit Scale, All 버튼을 사용해 파일을 출력한다."
       ]
     }
   ],
   "mistakes": [
-    "단위를 확인하지 않고 숫자를 입력함 → BBox Size로 현재 단위를 먼저 확인하고 값을 입력합니다.",
-    "일부 SubTool만 크기가 틀어짐 → 개별 SubTool 크기 조절 시 Scale SubTools와 Scale Scene의 차이를 확인합니다."
+    "값을 입력했는데 적용되지 않음 → 슬라이더에 숫자를 입력한 뒤 반드시 키보드의 Enter를 누른다.",
+    "원하지 않는 서브툴까지 크기가 바뀜 → 전체 서브툴 일괄 조절 시 Resize Subtool의 All 옵션 활성화 여부를 확인한다.",
+    "자동 통합 기능이 작동함 → Alt를 누른 채 Resize Subtool을 클릭해 자동 통일을 해제한다."
   ],
   "related": [
     "SubTool",
@@ -99,5 +105,10 @@
     "fix_hint": "ZBrush 플러그인 메뉴 경로와 버튼 이름을 정확한 공식 영문 표기로 통일하고 단계별로 구분하여 작성하세요."
   },
   "vid_ok": "2026-12-21T16:42:07+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Scale%20Master"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Scale%20Master",
+  "improved_at": "2026-12-22T13:16:14.079055+00:00",
+  "improve_note": "문서에 없는 가상의 메뉴 이름(BBox Size, New Size 등)을 실제 공식 문서에 등장하는 Set Scene Scale, X, Y, Z 슬라이더, Resize Subtool 등 올바른 명칭으로 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T13:16:14.079055+00:00",
+  "checked_by": "ai-doc"
 }

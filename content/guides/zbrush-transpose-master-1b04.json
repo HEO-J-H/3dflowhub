@@ -5,19 +5,18 @@
   "group": "기타",
   "name": "Transpose Master",
   "title": "Transpose Master — 포즈 잡기",
-  "summary": "Transpose Master는 여러 개의 SubTool이 분리된 복잡한 ZBrush 모델을 하나의 가상 SubTool로 합쳐서 동시에 포즈를 잡고, 원래 상태로 되돌릴 수 있는 플러그인입니다.",
+  "summary": "ZBrush의 Transpose Master는 여러 SubTool을 가벼운 결합 메시로 합쳐 동시에 포즈를 잡고 원래 모델로 되돌리는 플러그인입니다. 다중 파츠 캐릭터의 전체적인 동작을 쉽게 수정할 때 사용합니다.",
   "when": [
-    "갑옷과 몸체, 액세서리 등 여러 SubTool로 나뉜 캐릭터의 전체 포즈를 한 번에 바꿀 때",
-    "포즈를 수정하는 동안 메시 간의 겹침이나 간섭을 자연스럽게 맞추고 싶을 때",
-    "고해상도 모델들의 포즈를 가벼운 로우폴리곤 상태(BindPose)에서 쉽고 빠르게 조정할 때"
+    "여러 개의 SubTool로 나뉜 ZBrush 모델의 전체 포즈를 한 번에 바꿀 때",
+    "고해상도 복합 모델의 포즈를 가벼운 결합 메시 상태에서 쉽게 수정할 때",
+    "임시 메시로 수정한 포즈를 원래의 개별 SubTool 상태로 되돌리고 싶을 때"
   ],
   "steps": [
     "포즈를 잡을 여러 SubTool이 포함된 모델을 준비합니다.",
-    "상단 메뉴 바에서 Zplugin → Transpose Master를 클릭하여 패널을 엽니다.",
-    "T-Pose Mesh 버튼을 클릭하여 모든 SubTool을 하나로 결합한 로우폴리곤 포즈용 메시를 생성합니다.",
-    "Transpose line (W, E, R Hotkey)과 Mask를 사용하여 원하는 포즈를 자유롭게 잡습니다.",
-    "포즈 조절이 끝나면 Zplugin → Transpose Master 메뉴로 돌아갑니다.",
-    "UnTPose 버튼을 클릭하여 원래의 고해상도 개별 SubTool들에 변경된 포즈를 적용합니다."
+    "Zplugin 패널에서 Transpose Master 하위 메뉴를 엽니다.",
+    "TPoseMesh 버튼을 클릭하여 모든 SubTool을 결합한 로우폴리곤 메시를 생성합니다.",
+    "Lasso Mask로 필요한 부분을 분리하고 Transpose 액션 라인으로 포즈를 잡습니다.",
+    "포즈 조절이 끝나면 TPose>SubT 버튼을 눌러 원래 SubTool에 포즈를 전달합니다."
   ],
   "params": [
     {
@@ -39,26 +38,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 전신 포즈 변경하기",
+      "title": "데모 모델로 포즈 연습하기",
       "steps": [
-        "Zplugin → Transpose Master에서 T-Pose Mesh를 실행합니다.",
-        "팔과 다리 부위에 Mask를 칠하고 회전(R) 모드로 Transpose line을 배치합니다.",
-        "관절 부위를 회전시켜 자연스러운 걷기 포즈를 만듭니다.",
-        "UnTPose를 눌러 원본 고해상도 모델에 포즈를 반영합니다."
+        "DemoSoldier 모델을 불러옵니다.",
+        "Transpose Master 하위 메뉴에서 TPoseMesh를 누릅니다.",
+        "생성된 TPose1_DemoSoldier 메시에서 Mask와 액션 라인으로 포즈를 바꿉니다.",
+        "TPose>SubT를 눌러 원래 모델에 포즈를 적용합니다."
       ]
     },
     {
-      "title": "다중 부품 메카닉 모델 정렬하기",
+      "title": "여러 SubTool로 이루어진 캐릭터 포즈 바꾸기",
       "steps": [
-        "파츠가 여러 개로 나뉜 로봇 모델에 Transpose Master를 실행합니다.",
-        "전체 메시를 선택하고 이동(W) 및 스케일(E)로 구도를 잡습니다.",
-        "UnTPose를 눌러 세부 디테일이 손상되지 않은 상태로 파츠들을 이동시킵니다."
+        "다수의 SubTool로 분리된 캐릭터에 TPoseMesh를 실행합니다.",
+        "결합된 로우폴리곤 메시를 대상으로 포즈를 수정합니다.",
+        "TPose>SubT를 눌러 고해상도 원본 SubTool들로 포즈를 되돌립니다."
+      ]
+    },
+    {
+      "title": "복잡한 파츠 일괄 조작하기",
+      "steps": [
+        "액세서리가 많은 모델에 TPoseMesh를 적용합니다.",
+        "통합된 임시 메시 상태에서 전체적인 구도를 조정합니다.",
+        "작업 완료 후 TPose>SubT로 원본에 반영합니다."
       ]
     }
   ],
   "mistakes": [
-    "UnTPose를 누르기 전에 원본 SubTool을 삭제하거나 수정을 가함 → UnTPose가 작동하지 않으므로 원본 서브툴은 건드리지 않고 포즈 작업용 메시에서만 작업합니다.",
-    "마스크 경계가 선명하지 않아 포즈 변경 시 관절이 찢어짐 → Mask의 경계(Blur Mask)를 부드럽게 다듬고 포즈를 잡습니다."
+    "TPoseMesh 생성 후 원본 SubTool을 임의로 삭제함 → 원래 모델의 구조가 유지되어야 포즈를 전달할 수 있으므로 원본을 건드리지 않는다.",
+    "Mask 처리 없이 전체 메시를 변형함 → Lasso Mask로 필요한 부위를 분리한 뒤 액션 라인을 사용한다."
   ],
   "related": [
     "ZBrush Transpose",
@@ -88,5 +95,10 @@
   ],
   "at": "2026-11-13T02:40:13.536666+00:00",
   "vid_ok": "2026-12-21T18:32:08+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Transpose%20Master"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Transpose%20Master",
+  "improved_at": "2026-12-22T13:17:04.935535+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 버튼 이름을 Zplugin 하위 메뉴와 TPoseMesh, TPose>SubT에 맞게 수정함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T13:17:04.935535+00:00",
+  "checked_by": "ai-doc"
 }

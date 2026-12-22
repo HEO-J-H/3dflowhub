@@ -5,19 +5,17 @@
   "group": "스컬프트",
   "name": "Sculpt Mode basics",
   "title": "Sculpt Mode — 조각 시작하기",
-  "summary": "Sculpt Mode는 디지털 점토처럼 오브젝트를 자유롭게 변형하고 디테일을 실시간으로 조각할 수 있는 Blender의 스컬프팅 환경입니다.",
+  "summary": "Blender의 Sculpt Mode에서 Transform, Show & Hide, Fairing, Trimming, Mesh Filters 등 주요 스컬프팅 도구와 조작법을 다룹니다.",
   "when": [
-    "유기적인 캐릭터 형태를 만들 때",
-    "표면에 고해상도 디테일(주름·흉터·피부 질감)을 추가하고 싶을 때",
-    "기존 메쉬를 크게 변형해 새로운 형태를 만들 때"
+    "메쉬 형태를 자유롭게 변형하고 다듬을 때",
+    "오브젝트의 특정 영역을 숨기거나 보이게 관리할 때",
+    "복잡한 지오메트리를 다듬거나 대량의 Vertex를 정렬할 때"
   ],
   "steps": [
-    "Object Mode에서 스컬프팅할 오브젝트 선택",
-    "Ctrl+Tab → Sculpt Mode 로 전환 (또는 상단 모드 메뉴에서 Sculpt 선택)",
-    "툴바(Tool Shelf)에서 원하는 Brush 선택 (예: Draw)",
-    "Radius와 Strength를 조절하고 Viewport에서 브러시로 형태를 변형",
-    "필요 시 Dyntopo를 Enable → Detail Size 조정 후 디테일 추가",
-    "작업이 끝나면 Object Mode 로 돌아가 Apply Scale 등 최종 정리"
+    "Object Mode에서 편집할 오브젝트 선택",
+    "상단 모드 메뉴에서 Sculpt Mode로 전환",
+    "필요에 따라 Alt+W를 눌러 Face Sets 및 Visibility 메뉴 호출",
+    "브러시나 필터를 사용해 메쉬 편집 수행"
   ],
   "params": [
     {
@@ -47,36 +45,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 얼굴에 주름 만들기",
+      "title": "Face Sets를 활용해 특정 영역 숨기기",
       "steps": [
-        "Multiresolution Modifier를 추가하고 높은 레벨 설정",
-        "Sculpt Mode → Draw Brush 선택",
-        "Radius를 작게, Strength를 중간으로 설정",
-        "얼굴 표면에 짧은 스트로크로 주름을 그려 넣음"
+        "Alt+W를 눌러 Pie Menu 호출",
+        "Box Hide를 사용해 불필요한 영역 지정",
+        "Shift+H를 눌러 활성 Face Set만 남기고 숨기기"
       ]
     },
     {
-      "title": "파이프를 휘어지게 만들기",
+      "title": "Mesh Filters로 표면 부드럽게 다듬기",
       "steps": [
-        "Object Mode에서 파이프 메쉬 선택",
-        "Ctrl+Tab → Sculpt Mode",
-        "Grab Brush 선택",
-        "전체 파이프를 클릭 후 드래그해 원하는 곡선 형태로 변형"
+        "상단 메뉴에서 Mesh Filters 실행",
+        "Smooth 또는 Surface Smooth 필터 선택",
+        "Viewport에서 좌우로 드래그하여 적용"
       ]
     },
     {
-      "title": "판에 금속 스크래치 텍스처 추가",
+      "title": "Trimming으로 초기 Base 메쉬 스케치하기",
       "steps": [
-        "Sculpt Mode → Scratch Brush 선택",
-        "Strength를 낮게, Radius를 작게 설정",
-        "표면에 짧은 선을 반복해 스크래치 효과 구현"
+        "Box Trim 또는 Lasso Trim 도구 선택",
+        "제스처 입력으로 메쉬 지오메트리 제거",
+        "Voxel Remesher와 함께 활용해 기본 형태 구성"
       ]
     }
   ],
   "mistakes": [
-    "브러시 크기를 너무 작게 설정 → Radius를 키워서 다시 시도",
-    "Apply Scale를 하지 않음 → 메쉬가 비정상적으로 변형 → Object → Apply → Scale 실행",
-    "Dyntopo를 켜지 않음 → 세부 디테일을 추가할 수 없음 → Dyntopo Enable 후 Detail Size 조정"
+    "보이지 않아야 할 영역이 노출됨 → Shift+H 또는 W를 눌러 가시성 초기화",
+    "필터 효과가 반대로 적용됨 → 드래그 방향을 반대로 조절",
+    "정점 개수가 너무 많아 수정이 어려움 → Fair Positions로 평평하게 정리"
   ],
   "related": [
     "Multiresolution Modifier",
@@ -106,5 +102,10 @@
   ],
   "at": "2026-11-23T02:25:39.849997+00:00",
   "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Sculpt%20Mode%20basics",
-  "vid_ok": "2026-12-21T19:42:19+00:00"
+  "vid_ok": "2026-12-21T19:42:19+00:00",
+  "improved_at": "2026-12-22T13:17:45.514073+00:00",
+  "improve_note": "제공된 Blender 공식 문서 내용을 바탕으로 메뉴 경로, 단축키, 기능 설명의 정확성을 검증하고 어색한 표현을 정제함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T13:17:45.514073+00:00",
+  "checked_by": "ai-doc"
 }
