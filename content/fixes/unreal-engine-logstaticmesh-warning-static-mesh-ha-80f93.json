@@ -4,26 +4,26 @@
   "tool": "Unreal Engine",
   "error": "LogStaticMesh: Warning: Static mesh has invalid lightmap UVs",
   "title": "LogStaticMesh: Warning: Static mesh has invalid lightmap UVs 해결 방법",
-  "summary": "Unreal Engine에서 Static Mesh의 라이트맵 UV가 비정상적이거나 0-1 범위를 벗어날 때 발생하는 경고 메시지입니다. 라이트맵 굽기 과정에서 그림자 깨짐이나 Artifact를 유발합니다.",
+  "summary": "Unreal Engine에서 Static Mesh의 라이트맵 UV가 비정상적이거나 범위를 벗어날 때 발생하는 경고입니다. 주로 UV 누락이나 겹침이 원인이며, Static Mesh Editor에서 라이트맵 UV를 새로 생성하거나 올바른 채널을 지정하여 해결합니다.",
   "causes": [
-    "3D DCC 툴에서 UV가 정해진 UV 채널 0-1 범위를 벗어나 배치되었거나 겹쳐 있는 경우",
-    "Static Mesh에 라이트맵 UV(UV Channel 1 등)가 아예 존재하지 않는 경우",
-    "Import 설정에서 잘못된 라이트맵 채널을 지정했거나 자동 생성 옵션이 누락된 경우"
+    "UV 누락 — Static Mesh Editor의 UVs 메뉴나 Details 패널에서 UV 채널이 비어 있는지 확인합니다.",
+    "0-1 범위 이탈 — Static Mesh Editor Viewport에서 UV 채널을 선택했을 때 외곽선이 0-1 격자를 벗어났는지 확인합니다.",
+    "잘못된 채널 지정 — Build Settings의 Source Lightmap Index와 Destination Lightmap Index 설정값이 잘못되었는지 확인합니다."
   ],
   "steps": [
-    "Content Browser에서 해당 Static Mesh를 더블클릭하여 Static Mesh Editor를 엽니다.",
-    "상단 툴바의 UVs 메뉴를 클릭하여 UV 채널을 확인하고 비어 있는지 검토합니다.",
-    "상단 메뉴의 Window → Details 패널에서 Build Settings를 확장합니다.",
-    "Generate Lightmap UVs 옵션을 체크하고 Source Lightmap Index와 Destination Lightmap Index 값을 올바르게 설정합니다.",
-    "상단 툴바의 Apply Changes 버튼을 클릭하여 변경 사항을 저장하고 메시를 재빌드합니다."
+    "Content Browser에서 대상 Static Mesh를 더블클릭하여 Static Mesh Editor를 엽니다.",
+    "상단 툴바의 UVs 메뉴를 클릭하여 채널 번호에 따른 UV 배치 상태를 확인합니다.",
+    "상단 메뉴의 Window → Details 패널을 열고 Build Settings 항목을 확장합니다.",
+    "Generate Lightmap UVs 옵션을 체크하고, Source Lightmap Index와 Destination Lightmap Index 값을 알맞게 지정합니다.",
+    "상단 툴바의 Apply Changes 버튼을 클릭하여 설정을 저장하고 메시를 다시 빌드합니다."
   ],
   "check": [
-    "Output Log 창에서 LogStaticMesh 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "Static Mesh Editor Viewport에서 Lightmap 채널을 선택했을 때 UV가 0-1 범위 내에 올바르게 펼쳐져 있는지 확인합니다."
+    "Output Log 창에서 LogStaticMesh 관련 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
+    "Static Mesh Editor Viewport의 View → Show UVs에서 라이트맵 채널의 UV가 0-1 범위 안에 정렬되었는지 확인합니다."
   ],
   "prevent": [
-    "Blender나 3ds Max 등 3D DCC 툴에서 모델링 작업 시 라이트맵 전용 두 번째 UV 채널을 미리 제작합니다.",
-    "Unreal Engine Import 옵션에서 Generate Lightmap UVs를 켜두어 자동으로 UV가 생성되도록 설정합니다."
+    "3D DCC 툴에서 모델링 작업 시 라이트맵 전용 두 번째 UV 채널을 미리 제작합니다.",
+    "Unreal Engine Import 옵션에서 Generate Lightmap UVs를 활성화하여 자동 생성되도록 설정합니다."
   ],
   "keywords": [
     "invalid lightmap uvs",
@@ -48,5 +48,21 @@
     }
   ],
   "visuals_at": "2026-12-13T05:06:13+00:00",
-  "vid_ok": "2026-12-21T20:12:33+00:00"
+  "vid_ok": "2026-12-21T20:12:33+00:00",
+  "improved_at": "2026-12-22T08:35:10+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "라이트맵 Resolution가 너무 낮아 경고가 지속될 경우 → Details 패널의 General Settings에서 Min Light Map Resolution 값을 높입니다.",
+    "Lumen 조명 환경에서 그림자가 검게 깨질 경우 → Build Settings에서 Generate Lightmap UVs 대신 Nanite 지원 여부와 제너레이트 설정을 점검합니다."
+  ],
+  "faq": [
+    {
+      "q": "Generate Lightmap UVs를 켜도 경고가 사라지지 않아요.",
+      "a": "Destination Lightmap Index가 기존 UV 채널과 겹치지 않는지 확인하고, Apply Changes를 눌러 저장 후 레벨을 다시 빌드합니다."
+    },
+    {
+      "q": "라이트맵 UV는 꼭 따로 만들어야 하나요?",
+      "a": "텍스처 맵핑용 UV 채널 0번과 달리, 그림자 베이킹용 라이트맵 UV는 겹침이 없어야 하므로 엔진 내에서 생성하거나 별도 채널로 분리하는 것이 안전합니다."
+    }
+  ]
 }

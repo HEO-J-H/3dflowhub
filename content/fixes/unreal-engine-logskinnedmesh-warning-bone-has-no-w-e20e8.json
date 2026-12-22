@@ -4,26 +4,26 @@
   "tool": "Unreal Engine",
   "error": "LogSkinnedMesh: Warning: Bone has no weighting and will not animate correctly",
   "title": "LogSkinnedMesh: Warning: Bone has no weighting and will not animate correctly 해결",
-  "summary": "Unreal Engine에서 스켈레탈 메시의 특정 본(Bone)에 Vertex 가중치(Weight)가 전혀 할당되지 않아 애니메이션이 올바르게 재생되지 않을 때 발생하는 경고 메시지입니다.",
+  "summary": "Unreal Engine에서 스켈레탈 메시의 특정 본에 Vertex 가중치가 할당되지 않아 애니메이션이 왜곡될 때 발생하는 경고입니다. 원본 DCC 툴에서 웨이트를 다시 칠한 뒤 FBX를 재임포트하여 해결합니다.",
   "causes": [
-    "3D 툴(Blender, Maya 등)에서 스킨닝 작업 중 실수로 일부 본에 Vertex가 연결되지 않았거나 가중치가 0인 경우",
-    "메시를 쪼개거나 결합하는 과정에서 본 가중치 데이터가 손실되었거나 유실된 경우",
-    "Import 과정에서 본 이름(Bone Name) 불일치로 인해 가중치 매핑이 어긋난 경우"
+    "3D DCC 툴 스킨닝 오류 — Weight Paint 모드에서 특정 본에 Vertex가 전혀 연결되지 않았음을 메시지 내 본 이름을 통해 확인합니다.",
+    "메시 편집 중 데이터 손실 — 파츠 결합이나 분할 과정에서 가중치 정보가 유실되었는지 Vertex 그룹을 확인합니다.",
+    "Import 매핑 어긋남 — FBX Export 시 본 이름이나 계층 구조가 달라져 가중치 매핑이 실패했는지 확인합니다."
   ],
   "steps": [
-    "Blender나 Maya 등 원본 3D DCC 툴로 돌아가 문제가 발생한 본을 찾습니다.",
-    "Weight Paint 모드에서 해당 본을 선택하고 가중치가 누락된 Vertex 영역에 가중치를 부여합니다.",
-    "모든 본에 최소 하나 이상의 Vertex가 올바르게 웨이트(Weight)되어 있는지 확인합니다.",
-    "FBX 파일로 다시 Export를 수행합니다.",
-    "Unreal Engine Content Browser에서 기존 스켈레탈 메시를 우클릭하고 Reimport를 실행하여 수정된 파일을 불러옵니다."
+    "원본 3D DCC 툴(Blender 또는 Maya)에서 문제가 발생한 스켈레탈 메시를 다시 엽니다.",
+    "Weight Paint 모드로 진입하여 출력 로그에 언급된 본을 선택합니다.",
+    "가중치가 누락된 Vertex 영역에 브러시로 웨이트 값을 부여하여 최소 하나 이상의 본에 연결되도록 합니다.",
+    "FBX 형식으로 모델을 다시 Export합니다.",
+    "Unreal Engine Content Browser에서 기존 스켈레탈 메시를 우클릭하고 Reimport를 선택해 수정된 파일을 불러옵니다."
   ],
   "check": [
-    "Unreal Engine Output Log에서 해당 본(Bone)과 관련된 'Bone has no weighting' 경고 메시지가 더 이상 출력되지 않는지 확인합니다.",
-    "Persona(애니메이션 에디터) Viewport에서 해당 본이 포함된 애니메이션을 재생했을 때 메시가 왜곡 없이 올바르게 움직이는지 확인합니다."
+    "Unreal Engine Output Log에서 해당 본의 가중치 경고 메시지가 출력되지 않는지 확인합니다.",
+    "애니메이션 에디터 Viewport에서 본이 포함된 애니메이션을 재생해 메시가 왜곡 없이 움직이는지 확인합니다."
   ],
   "prevent": [
-    "3D DCC 툴에서 스킨닝 작업 완료 후, Unreal Engine으로 Export 전에 Clean Up 또는 Purge 기능을 통해 빈 본이나 웨이트가 없는 본을 미리 정리합니다.",
-    "스킨 바인딩 시 Max Influences 값을 확인하고 가중치가 누락된 영역이 없는지 체크합니다."
+    "3D DCC 툴에서 스킨 바인딩 완료 후 웨이트가 없는 빈 본이 있는지 미리 정리합니다.",
+    "FBX Export 전 Max Influences 설정과 본 계층 구조를 점검합니다."
   ],
   "keywords": [
     "Bone has no weighting",
@@ -48,5 +48,21 @@
     }
   ],
   "visuals_at": "2026-11-21T08:16:15+00:00",
-  "vid_ok": "2026-12-21T21:22:32+00:00"
+  "vid_ok": "2026-12-21T21:22:32+00:00",
+  "improved_at": "2026-12-22T08:35:14+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Import 시 'SkelMesh has degenerate triangles' 경고가 함께 뜰 때 → DCC 툴에서 면 정리 후 재내보내기",
+    "애니메이션 재생 시 특정 본이 꺾이거나 튀는 현상 → 가중치 값이 0인 Vertex가 있는지 Weight Paint에서 확인"
+  ],
+  "faq": [
+    {
+      "q": "어떤 본에 웨이트가 빠졌는지 어떻게 찾나요?",
+      "a": "Unreal Engine Output Log에 출력되는 경고 메시지 문구에서 대상 본(Bone) 이름을 확인하고, 원본 3D DCC 툴의 스켈레톤 트리에서 해당 이름을 검색합니다."
+    },
+    {
+      "q": "Reimport를 했는데도 경고가 계속 나옵니다.",
+      "a": "원본 DCC 툴에서 파일을 저장하고 FBX를 다시 내보낸 뒤 Unreal Engine에서 Reimport를 수행했는지 확인하고, 필요 시 엔진 캐시를 정리합니다."
+    }
+  ]
 }
