@@ -5,19 +5,17 @@
   "group": "렌더링",
   "name": "Render Settings",
   "title": "Render Settings",
-  "summary": "Maya의 Render Settings는 Arnold 렌더러 선택과 Resolution, 파일 형식, 샘플링 값을 설정해 최종 결과물의 품질과 포맷을 결정하는 패널입니다. 고해상도 이미지를 출력하거나 렌더링 노이즈를 줄일 때 엽니다.",
+  "summary": "Maya의 Render Settings는 모든 렌더러의 장면 전체 렌더 옵션을 통합 관리하는 창입니다. 렌더 레이어를 선택하고 렌더 설정을 조율할 때 엽니다.",
   "when": [
-    "작업 중인 Viewport 화면을 고해상도 이미지나 시퀀스로 출력하기 전",
-    "렌더링 노이즈를 줄이기 위해 샘플링 값을 높여야 할 때",
-    "합성 작업에 필요한 멀티채널 AOV 파일을 설정할 때"
+    "Maya에서 장면 전체의 렌더 옵션을 한 번에 설정할 때",
+    "여러 렌더 레이어마다 개별 렌더 설정을 다르게 적용할 때",
+    "작업한 렌더 설정을 Preset .json 파일로 저장하거나 불러올 때"
   ],
   "steps": [
-    "상단 메뉴바에서 Windows → Rendering Editors → Render Settings를 클릭합니다.",
-    "Render Using 드롭다운 메뉴에서 사용할 렌더러를 선택합니다.",
-    "Common 탭의 Image File Output 항목에서 파일 이름 접두사와 이미지 형식을 지정합니다.",
-    "Resolution 항목에서 가로와 세로 픽셀 값을 입력합니다.",
-    "Arnold Renderer 탭으로 이동하여 Camera와 디퓨즈, 스펙큘러 샘플링 값을 조정합니다.",
-    "상단 메뉴바의 Render → Render Sequence를 실행해 결과를 확인합니다."
+    "Windows 패널 → Rendering Editors → Render Settings 경로를 눌러 Render Settings 창을 엽니다.",
+    "Render Using 드롭다운 목록에서 사용할 렌더러를 선택합니다.",
+    "Presets 메뉴를 열어 설정을 .json 파일로 내보내거나 가져옵니다.",
+    "Render Setup 에디터의 Scene → Render Settings 항목을 눌러 설정을 조정합니다."
   ],
   "params": [
     {
@@ -47,34 +45,31 @@
   ],
   "examples": [
     {
-      "title": "HD 1080p 테스트 렌더링 설정",
+      "title": "렌더 설정 Preset Export",
       "steps": [
-        "Render Settings의 Common 탭을 엽니다.",
-        "Presets에서 HD 1080을 선택해 Resolution를 자동으로 채웁니다.",
-        "Camera (AA) 값을 낮게 설정해 빠른 속도로 테스트 이미지를 뽑습니다."
+        "Render Settings 창의 Presets 메뉴를 엽니다.",
+        "Export 버튼을 눌러 현재 설정을 .json 파일로 저장합니다."
       ]
     },
     {
-      "title": "노이즈가 심한 고품질 최종 렌더링",
+      "title": "렌더 레이어 설정 변경",
       "steps": [
-        "Render Settings에서 Arnold Renderer 탭으로 이동합니다.",
-        "Camera (AA) 값을 높여 전반적인 디테일을 선명하게 만듭니다.",
-        "필요시 Specular Samples를 높여 반사광 표면의 노이즈를 제거합니다."
+        "Render Layer 드롭다운 목록에서 수정할 레이어를 선택합니다.",
+        "마스터 레이어 대신 개별 레이어의 설정을 조정합니다."
       ]
     },
     {
-      "title": "시퀀스 애니메이션 파일 출력",
+      "title": "플러그인에서 Arnold 활성화",
       "steps": [
-        "Common 탭의 Image File Output에서 Frame/Animation ext를 name.#.ext로 바꿉니다.",
-        "Start/End Frame에 출력할 프레임 범위를 입력합니다.",
-        "Render Sequence를 실행해 프레임별 이미지 파일을 순서대로 저장합니다."
+        "Render Using 목록에 Arnold가 보이지 않는지 확인합니다.",
+        "Plug-in Manager를 열어 Arnold 플러그인을 켭니다."
       ]
     }
   ],
   "mistakes": [
-    "Resolution 비율이 잘못 설정됨 → Common 탭의 Maintain W/H Ratio 옵션을 켜고 비율을 고정합니다.",
-    "렌더링 시간은 오래 걸리는데 노이즈가 안 사라짐 → 무작정 Camera (AA)만 높이지 말고 Diffuse나 Specular 샘플을 개별적으로 확인해 높입니다.",
-    "시퀀스 파일이 덮어씌워짐 → Frame/Animation ext 옵션을 name.#.ext 형식으로 바꾸어 프레임 번호가 들어가게 설정합니다."
+    "Arnold 렌더러가 목록에 안 나타나요 → Plug-in Manager에서 Arnold 플러그인을 켭니다.",
+    "이전 렌더 설정을 다시 쓰기 번거로워요 → Presets 메뉴에서 .json 파일로 내보내고 가져와 재사용합니다.",
+    "마스터 레이어와 다른 레이어 설정을 따로 관리하고 싶어요 → Render Layer 목록에서 개별 레이어를 선택해 값을 바꿉니다."
   ],
   "related": [
     "Render View",
@@ -103,8 +98,11 @@
     "Render Settings"
   ],
   "at": "2026-11-09T10:17:24.151164+00:00",
-  "improved_at": "2026-12-11T19:49:45.374365+00:00",
-  "improve_note": "메뉴 경로 정비, 예시 3개 및 실수 항목 보완, 요약문 120자 내외로 수정",
+  "improved_at": "2026-12-22T03:14:20.927214+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 메뉴 경로와 프리셋, 렌더 레이어, Arnold 플러그인 관련 내용으로 단계를 수정함",
   "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Render%20Settings",
-  "vid_ok": "2026-12-21T15:12:08+00:00"
+  "vid_ok": "2026-12-21T15:12:08+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T03:14:20.927214+00:00",
+  "checked_by": "ai-doc"
 }
