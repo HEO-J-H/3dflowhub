@@ -5,18 +5,17 @@
   "group": "이펙트",
   "name": "Bullet and rigid bodies",
   "title": "강체 시뮬레이션",
-  "summary": "Maya의 Bullet 물리 엔진으로 강체 시뮬레이션을 설정하고 충돌과 중력을 구현하는 방법을 안내합니다. 복잡한 파편 파괴나 게임용 물리 데이터를 준비할 때 유용합니다.",
+  "summary": "Maya에서 Bullet 물리 엔진을 이용해 액티브 강체를 생성하고 초기 위치와 충돌 설정을 관리하는 방법을 안내합니다. 물리 시뮬레이션을 구현할 때 유용합니다.",
   "when": [
-    "복잡한 파편이 깨지고 부서지는 효과를 만들 때",
-    "중력과 충돌을 받는 물체의 자연스러운 움직임을 구현할 때",
-    "게임 엔진으로 내보낼 물리 시뮬레이션 데이터를 준비할 때"
+    "시뮬레이션에서 물체의 기본 위치와 회전값을 변경할 때",
+    "메시의 볼록 껍질을 기본 충돌체로 설정할 때",
+    "강체 생성 전후의 애니메이션 제약 사항을 확인하고자 할 때"
   ],
   "steps": [
-    "Windows 메뉴에서 Settings/Preferences → Plug-in Manager를 연다.",
-    "목록에서 bullet.mll(또는 bullet.so) 항목을 찾아 Loaded와 Auto Load에 체크한다.",
-    "시뮬레이션을 적용할 오브젝트를 선택하고 Create → Rigid Body → Active 또는 Passive를 실행한다.",
-    "Attribute Editor의 RigidBody 속성 탭에서 Collision Shape와 Mass 같은 물리 파라미터를 조절한다.",
-    "Timeline 하단의 재생 버튼을 눌러 시뮬레이션을 실행하고 결과를 확인한다."
+    "시뮬레이션을 적용할 메시를 선택하거나 빈 상태로 둔다.",
+    "Bullet → Create Active Rigid Body를 실행한다.",
+    "Bullet Solver의 시작 프레임과 현재 Timeline의 시간이 일치할 때 Move 및 Rotate 도구로 초기 위치와 방향을 변경한다.",
+    "bulletRigidBodyShape 노드의 Attribute Editor에서 Rigid Body Properties 섹션의 Body Type 속성을 수정한다."
   ],
   "params": [
     {
@@ -46,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "공이 바닥에 튀기는 시뮬레이션",
+      "title": "메시 오브젝트로 액티브 강체 생성",
       "steps": [
-        "구와 평면 오브젝트를 장면에 배치한다.",
-        "구를 선택하고 Create → Rigid Body → Active를 실행한다.",
-        "평면을 선택하고 Create → Rigid Body → Passive를 실행한다."
+        "화면에서 Viewport 메시를 선택한다.",
+        "Bullet → Create Active Rigid Body를 실행한다.",
+        "메시의 컨벡스 hull이 기본 콜라이더로 연결되는지 확인한다."
       ]
     },
     {
-      "title": "벽돌이 무너지는 파괴 효과",
+      "title": "박스 콜라이더로 강체 만들기",
       "steps": [
-        "여러 개의 큐브를 쌓아 벽 모양을 만든다.",
-        "큐브들을 모두 선택한 뒤 Active Rigid Body를 적용한다.",
-        "밑면 바닥에는 Passive Rigid Body를 설정해 충돌면을 만든다."
+        "선택된 오브젝트 없이 명령을 실행한다.",
+        "Bullet 메뉴에서 Create Active Rigid Body를 누른다.",
+        "기본 콜라이더 형태가 박스로 설정된 강체가 생성되는지 확인한다."
       ]
     },
     {
-      "title": "바람 부는 환경에서 물체 움직이기",
+      "title": "강체 타입 및 속성 변경",
       "steps": [
-        "Active Rigid Body가 적용된 오브젝트를 준비한다.",
-        "Create → Field → Air를 실행해 바람 필드를 생성한다.",
-        "Attribute Editor에서 Magnitude 값을 높여 물체가 밀려나는 정도를 조절한다."
+        "생성된 강체 오브젝트를 선택한다.",
+        "Attribute Editor를 연다.",
+        "bulletRigidBodyShape 탭의 Rigid Body Properties에서 Body Type 속성을 변경한다."
       ]
     }
   ],
   "mistakes": [
-    "Bullet 플러그인이 로드되지 않아 메뉴가 안 나타나요 → Plug-in Manager에서 bullet.mll 파일을 로드하고 Auto Load를 켠다.",
-    "시뮬레이션을 재생해도 물체가 가만히 있어요 → Timeline이 1프레임부터 시작하는지 확인하고 Active 상태인지 점검한다.",
-    "오브젝트가 서로 통과해 버려요 → Attribute Editor의 Collision Shape를 Box나 Mesh로 변경한다."
+    "강체 생성 전 미리 준 애니메이션이 움직이지 않아요 → 강체 생성 전에 넣은 애니메이션은 사라지므로 오브젝트를 강체로 먼저 설정한 뒤 애니메이션을 적용한다.",
+    "시뮬레이션 시작 시간이 아닌 곳에서 위치를 바꿨는데 반영이 안 돼요 → Bullet Solver의 시작 시간과 현재 시간이 같을 때만 Move와 Rotate 도구로 초기 위치와 방향을 변경할 수 있다.",
+    "원하는 콜라이더 모양이 안 나와요 → 메시를 선택하지 않으면 기본 박스가 생성되므로 메시를 선택한 상태에서 강체를 만든다."
   ],
   "related": [],
   "videos": [
@@ -100,8 +99,11 @@
     "Load"
   ],
   "at": "2026-11-10T05:11:11.673246+00:00",
-  "improved_at": "2026-12-12T12:12:36.614917+00:00",
-  "improve_note": "Plug-in Manager 파일 확장자명을 Maya 환경에 맞게 보완하고, 단계와 실수를 현업 작업 기준으로 다듬었습니다.",
+  "improved_at": "2026-12-22T08:15:08.182669+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 Bullet 메뉴의 Create Active Rigid Body 경로, Solver 시작 시간 조건, Body Type 변경 위치, 사전 애니메이션 소실 제약 사항을 정확하게 반영하여 단계를 수정함.",
   "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Bullet%20and%20rigid%20bodies",
-  "vid_ok": "2026-12-21T14:51:47+00:00"
+  "vid_ok": "2026-12-21T14:51:47+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T08:15:08.182669+00:00",
+  "checked_by": "ai-doc"
 }
