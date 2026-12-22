@@ -5,19 +5,18 @@
   "group": "조명",
   "name": "Post-processing Volume",
   "title": "후처리 Volume — Bloom·Color Grading",
-  "summary": "Unity의 Post-processing Volume은 씬 전체나 특정 구역에 bloom, color grading, ambient occlusion 같은 후가공 시각 효과를 적용하여 완성도를 높이는 컴포넌트입니다.",
+  "summary": "Unity Universal Render Pipeline(URP)에서 Post-processing Volume 컴포넌트로 씬에 Bloom, Color Adjustments 등 시각 효과를 적용하는 방법을 안내합니다.",
   "when": [
     "게임 화면에 영화 같은 색감이나 대비를 주고 싶을 때",
-    "빛 번짐(Bloom)이나 비현실적인 광원 효과를 더하고 싶을 때",
+    "빛 번짐이나 비현실적인 광원 효과를 더하고 싶을 때",
     "플레이어의 위치나 구역에 따라 다른 시각적 분위기를 연출하고 싶을 때"
   ],
   "steps": [
-    "Hierarchy 패널에서 빈 오브젝트를 우클릭하거나 생성하여 이름을 지정합니다.",
+    "Hierarchy 패널에서 빈 오브젝트를 생성합니다.",
     "Inspector 패널에서 Add Component 버튼을 클릭합니다.",
     "Volume 컴포넌트를 검색하여 추가합니다.",
-    "Profile 항목 옆의 New 버튼을 클릭해 새로운 프로필 데이터를 생성합니다.",
-    "Add Override 버튼을 눌러 원하는 후가공 효과(예: Bloom, Color Adjustments)를 추가합니다.",
-    "Global 체크 해제 후 Box Volume 등을 사용해 특정 구역에만 효과를 제한할 수 있습니다."
+    "Profile 항목 옆의 New 버튼을 클릭해 프로필 데이터를 생성합니다.",
+    "Add Override 버튼을 눌러 Bloom이나 Color Adjustments 같은 후가공 효과를 추가합니다."
   ],
   "params": [
     {
@@ -47,26 +46,34 @@
   ],
   "examples": [
     {
-      "title": "네온사인 빛 번짐(Bloom) 표현",
+      "title": "네온사인 빛 번짐 표현",
       "steps": [
         "Post-processing Volume을 생성하고 Profile을 추가합니다.",
         "Add Override에서 Bloom을 선택합니다.",
-        "Threshold 값을 낮추고 Intensity 값을 높여 밝은 네온 영역이 빛나도록 조정합니다."
+        "Threshold 값을 낮추고 Intensity 값을 높여 밝은 영역이 빛나도록 조정합니다."
       ]
     },
     {
-      "title": "시네마틱 색감(Color Adjustments) 적용",
+      "title": "Cinematic 색감 적용",
       "steps": [
         "Volume 컴포넌트에서 Color Adjustments를 추가합니다.",
         "Post Exposure로 전체 밝기를 맞추고 Contrast를 높여 대비를 줍니다.",
-        "Color Filter에서 약간의 푸른빛을 더해 차가운 분위기를 연출합니다."
+        "Color Filter에서 색상을 더해 원하는 분위기를 연출합니다."
+      ]
+    },
+    {
+      "title": "카메라 심도 표현",
+      "steps": [
+        "Volume 컴포넌트에서 Depth of Field를 추가합니다.",
+        "Focus Distance를 조절해 초점이 맺힐 거리를 설정합니다.",
+        "Aperture 값을 조절해 흐림의 정도를 바꿉니다."
       ]
     }
   ],
   "mistakes": [
-    "Global이 켜져 있는데 효과가 안 보임 → 카메라에 Post Processing 레이어 컴포넌트나 Renderer 설정을 확인하세요.",
-    "Bloom 값이 너무 과함 → Intensity를 지나치게 높이면 화면이 하얗게 타버리므로 Threshold와 함께 적절히 조절하세요.",
-    "볼륨 영역 경계가 너무 딱 떨어짐 → Box Collider 등의 Size와 Blend Distance를 조정해 부드럽게 전환되도록 만드세요."
+    "효과가 적용되지 않음 → 카메라의 URP Renderer 설정에서 후처리가 켜져 있는지 확인합니다.",
+    "Bloom 값이 너무 과함 → Intensity를 지나치게 높이면 화면이 밝아지므로 Threshold와 함께 적절히 조절합니다.",
+    "볼륨 경계가 급격하게 전환됨 → Collider의 크기와 Blend Distance를 조정해 부드럽게 바꿉니다."
   ],
   "related": [
     "Universal Render Pipeline",
@@ -100,5 +107,10 @@
     "fix_hint": "유니티 렌더 파이프라인(URP, HDRP, Built-in)에 따른 Volume 설정 및 컴포넌트 추가 경로를 명확하게 구분하여 작성해 주세요."
   },
   "doc_old": "https://www.google.com/search?q=Unity%20Post-processing%20Volume",
-  "vid_ok": "2026-12-21T15:12:09+00:00"
+  "vid_ok": "2026-12-21T15:12:09+00:00",
+  "improved_at": "2026-12-22T11:37:50.444544+00:00",
+  "improve_note": "문서에 언급된 URP Post-processing Volume 및 주요 오버라이드 항목을 기준으로 단계를 정비하고 자연스러운 한국어로 다듬음",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T11:37:50.444544+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,17 @@
   "group": "가져오기",
   "name": "Model import settings",
   "title": "모델 Import Settings — Mesh·Rig·Animation·Materials",
-  "summary": "Unity Model Import Settings는 외부 3D 모델(FBX, OBJ 등)을 프로젝트에 불러올 때 스케일, 머티리얼, 애니메이션, 최적화 방식을 설정하는 핵심 패널입니다. 에셋의 용량과 렌더링 성능을 좌우합니다.",
+  "summary": "Unity의 Model Import Settings로 외부 3D 모델을 불러와 메시, 릭, 애니메이션, 머티리얼 속성을 설정하는 방법을 설명합니다. 3D 모델을 프로젝트에 임포트하고 최적화할 때 사용합니다.",
   "when": [
-    "블루프린트나 3D 맥스에서 제작한 모델을 Unity 프로젝트로 처음 가져올 때",
-    "모델의 크기가 너무 크거나 작아서 씬에서 비율이 맞지 않을 때",
-    "캐릭터 애니메이션이나 리깅 데이터를 함께 불러와야 할 때"
+    "외부 3D 모델 파일을 Unity 프로젝트의 Project 패널에 처음 가져올 때",
+    "임포트한 3D 모델의 크기 비율이나 메시 데이터를 씬에 맞게 조절할 때",
+    "캐릭터 리깅이나 애니메이션 클립, 머티리얼 설정을 변경할 때"
   ],
   "steps": [
-    "Project 패널에서 임포트할 3D 모델 파일(FBX 등)을 선택합니다.",
-    "Inspector 패널 상단에서 Model 탭을 클릭해 전반적인 스케일과 메시 설정을 확인합니다.",
-    "Scale Factor 값을 확인하고 씬 단위에 맞게 조정한 후 하단의 Apply 버튼을 누릅니다.",
-    "Materials 탭으로 이동해 Use External Materials(Legacy) 옵션을 켜거나, Textures를 추출하여 머티리얼을 연결합니다.",
-    "Rig 탭에서 Animation Type을 Humanoid, Generic, 또는 None 중 알맞은 리깅 타입으로 설정합니다.",
-    "설정을 마친 후 Inspector 우측 하단의 Apply를 눌러 변경 사항을 모델에 반영합니다."
+    "Project 패널에서 임포트할 3D 모델 파일을 선택합니다.",
+    "Inspector 패널에서 Import Settings 창을 엽니다.",
+    "Model, Rig, Animation, Materials 탭에서 필요한 속성을 설정합니다.",
+    "설정을 마친 후 Inspector 하단의 Apply 버튼을 눌러 변경 사항을 모델에 반영합니다."
   ],
   "params": [
     {
@@ -47,26 +45,34 @@
   ],
   "examples": [
     {
-      "title": "건축 배경 모델 스케일 맞추기",
+      "title": "캐릭터 모델에 휴머노이드 릭 적용하기",
       "steps": [
-        "Project 패널에서 건물 FBX 파일 선택",
-        "Model 탭의 Scale Factor를 0.01 또는 1로 조절",
-        "Apply를 눌러 씬에 배치 후 크기 확인"
+        "Project 패널에서 캐릭터 3D 모델 선택",
+        "Inspector 패널의 Rig 탭 열기",
+        "Animation Type을 Humanoid로 변경 후 Apply 클릭"
       ]
     },
     {
-      "title": "캐릭터 애니메이션 리깅 설정",
+      "title": "모델 머티리얼 및 텍스처 추출하기",
       "steps": [
-        "Rig 탭에서 Animation Type을 Humanoid로 변경",
-        "Configure 버튼을 눌러 본 맵핑 상태 확인",
-        "Apply 후 Animation 탭에서 클립 확인"
+        "Project 패널에서 모델 선택",
+        "Inspector 패널의 Materials 탭으로 이동",
+        "머티리얼과 텍스처 추출 옵션 설정 후 저장"
+      ]
+    },
+    {
+      "title": "모델 스케일 및 메시 설정 조정",
+      "steps": [
+        "Project 패널에서 3D 모델 파일 선택",
+        "Model 탭에서 Scale Factor와 메시 옵션 확인",
+        "설정 변경 후 Apply 클릭"
       ]
     }
   ],
   "mistakes": [
-    "Scale Factor를 맞추지 않아 모델이 너무 크게 생성됨 → 원본 제작 툴의 단위를 확인하고 Scale Factor를 수정 후 Apply",
-    "텍스처가 깨지거나 하얗게 나옴 → Materials 탭에서 Extract Textures를 눌러 텍스처를 프로젝트 폴더로 추출",
-    "Script 메시 조작 시 에러 발생 → Read/Write Enabled 옵션을 체크 후 Apply"
+    "임포트한 모델이 씬에서 너무 크거나 작게 나옴 → Project 패널에서 모델을 선택하고 Model 탭의 Scale Factor를 조정한 뒤 Apply를 누른다",
+    "텍스처나 머티리얼이 올바르게 표시되지 않음 → Materials 탭에서 머티리얼과 텍스처 추출 설정을 확인한다",
+    "Script로 메시를 조작할 때 에러가 발생함 → Model 탭에서 Read/Write Enabled 옵션을 체크하고 Apply를 누른다"
   ],
   "related": [
     "FBX Export",
@@ -106,5 +112,10 @@
     ],
     "fix_hint": "외부 도구 설정을 작성할 때는 공식 문서에 명시된 기능과 탭 이름만 사용하고 구글 검색 URL 대신 공식 문서 링크를 기재하세요."
   },
-  "vid_ok": "2026-12-21T17:52:07+00:00"
+  "vid_ok": "2026-12-21T17:52:07+00:00",
+  "improved_at": "2026-12-22T11:37:29.283092+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Project 패널 선택 및 Inspector 패널의 Model, Rig, Animation, Materials 탭 구조에 맞게 단계를 수정함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T11:37:29.283092+00:00",
+  "checked_by": "ai-doc"
 }

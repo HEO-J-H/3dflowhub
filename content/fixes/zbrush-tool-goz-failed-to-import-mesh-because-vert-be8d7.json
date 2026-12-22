@@ -4,17 +4,17 @@
   "tool": "ZBrush",
   "error": "Tool: GoZ failed to import mesh because vertex order was modified",
   "title": "Tool: GoZ failed to import mesh because vertex order was modified 오류 해결",
-  "summary": "ZBrush에서 외부 3D 프로그램(Maya, Blender 등)으로 보냈던 메쉬를 GoZ를 통해 다시 가져올 때, 정점 순서(Vertex Order)나 Topology가 수정되어 원래 메쉬와 일치하지 않을 때 발생하는 오류입니다.",
+  "summary": "ZBrush에서 외부 3D 프로그램으로 보낸 메쉬를 GoZ로 다시 가져올 때 정점 순서나 Topology가 달라져 일치하지 않을 때 발생합니다. 외부 편집에서 정점을 추가·삭제하거나 구조가 바뀌었는지 확인하고 원본 Topology를 유지한 상태로 작업을 수정해야 합니다.",
   "causes": [
-    "외부 프로그램에서 모델링 편집 중 Vertex를 추가·삭제하거나 면을 재구성하여 정점 인덱스가 변경된 경우",
-    "외부 프로그램에서 메쉬를 미러링(Mirror)하거나 대칭(Symmetry) 작업을 거쳐 정점 순서가 뒤바뀐 경우",
-    "외부 프로그램에서 오브젝트를 완전히 새로 만들거나 별도의 메쉬와 결합(Combine/Join)한 경우"
+    "정점 추가·삭제 — 외부 프로그램에서 모델링 편집 중 Vertex를 추가하거나 삭제하여 정점 인덱스가 변경된 경우 SubTool 패널에서 메쉬 상태를 확인합니다.",
+    "정점 순서 변경 — 외부 프로그램에서 미러링이나 대칭 작업을 거쳐 정점 순서가 뒤바뀐 경우 작업 내역(History)을 살펴봅니다.",
+    "메쉬 재구성 — 외부 프로그램에서 오브젝트를 새로 만들거나 별도의 메쉬와 결합(Join)한 경우 아웃라이너나 Viewport에서 오브젝트 구성을 확인합니다."
   ],
   "steps": [
     "ZBrush에서 원본 SubTool을 선택합니다.",
-    "외부 프로그램으로 메쉬를 다시 Export 전인 상태의 원본 데이터를 확인합니다.",
-    "외부 프로그램에서 정점 순서를 변경하는 작업(Topology 수정, 면 분할, 메쉬 합치기 등)을 취소하거나 원본 정점 구조를 유지한 상태로 수정 작업을 진행합니다.",
-    "필요한 경우 ZBrush의 Project History나 Morph Target 기능을 활용해 디테일을 복원합니다.",
+    "외부 프로그램으로 메쉬를 다시 보내기 전의 원본 데이터를 확인합니다.",
+    "외부 프로그램에서 정점 순서를 변경하는 Topology 수정, 면 분할, 메쉬 합치기 등의 작업을 취소하거나 원본 정점 구조를 유지한 상태로 수정 작업을 진행합니다.",
+    "필요한 경우 ZBrush의 Tool 메뉴 안의 Morph Target 기능을 활용해 디테일을 복원합니다.",
     "GoZ 버튼을 다시 눌러 ZBrush로 메쉬를 정상적으로 임포트합니다."
   ],
   "check": [
@@ -48,5 +48,21 @@
     }
   ],
   "visuals_at": "2026-12-02T04:17:25+00:00",
-  "vid_ok": "2026-12-21T19:54:28+00:00"
+  "vid_ok": "2026-12-21T19:54:28+00:00",
+  "improved_at": "2026-12-22T11:39:07+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "오브젝트 이름이 변경된 경우 → GoZ 설정에서 올바른 경로와 파일명을 다시 지정합니다.",
+    "스케일이나 회전 값이 틀어진 경우 → 외부 프로그램과 ZBrush에서 각각 Transform의 All Reset 또는 Apply Scale을 수행합니다."
+  ],
+  "faq": [
+    {
+      "q": "외부 프로그램에서 꼭 구조를 바꿔야 하는데 어떻게 하나요?",
+      "a": "Topology가 바뀌었다면 기존 SubTool에 GoZ로 덮어쓰는 대신, 새 메쉬로 임포트한 뒤 ZBrush의 Project나 SubProject 기능을 이용해 디테일을 투영(Project)해야 합니다."
+    },
+    {
+      "q": "GoZ 연동 경로가 자꾸 끊어집니다.",
+      "a": "Preferences 메뉴의 GoZ 항목에서 외부 Software 경로(Maya, Blender 등)가 올바르게 지정되어 있는지 확인하고 경로를 다시 잡아줍니다."
+    }
+  ]
 }

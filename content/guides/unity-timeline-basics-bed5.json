@@ -5,19 +5,18 @@
   "group": "카메라",
   "name": "Timeline basics",
   "title": "Timeline — 컷신 만들기",
-  "summary": "Unity Timeline은 게임 내 오브젝트의 움직임, 카메라 컷, 사운드, Particle 등을 시각적인 트랙 형태로 정밀하게 제어하는 시퀀서 도구입니다. 영화 같은 컷씬이나 복잡한 연출을 코딩 없이 직관적으로 만들 때 사용합니다.",
+  "summary": "Unity Timeline은 Cinematic 컷신과 게임플레이 연출, 사운드, 복잡한 Particle 효과를 Visual 트랙 형태로 제어하는 패키지입니다. 영화 같은 인트로를 구성하거나 오브젝트 인터랙션을 만들 때 사용합니다.",
   "when": [
-    "게임 내에서 카메라가 움직이는 시네마틱 컷씬이나 인트로 연출을 만들 때",
-    "캐릭터의 애니메이션, 오디오, Effect 재생 타이밍을 하나의 Timeline에서 정밀하게 맞출 때",
-    "문이 열리거나 발판이 움직이는 등의 레벨 오브젝트 인터랙션 연출을 만들 때"
+    "게임 내에서 카메라가 전환되는 Cinematic 컷신이나 인트로 연출을 구성할 때",
+    "캐릭터 애니메이션과 Audio, 효과 재생 시점을 하나의 Timeline에서 정밀하게 맞출 때",
+    "문이 열리거나 발판이 움직이는 레벨 오브젝트 인터랙션을 연출할 때"
   ],
   "steps": [
-    "Hierarchy 창에서 우클릭 후 Create Empty를 눌러 빈 오브젝트를 만들고 이름을 'TimelineManager'로 지정합니다.",
-    "상단 메뉴 Bar에서 Window → Sequencing → Timeline을 선택하여 Timeline 창을 엽니다.",
-    "TimelineManager 오브젝트를 선택한 상태로 Timeline 창의 빈 곳에서 Create를 클릭하여 새로운 Timeline Asset 파일(.playable)을 생성합니다.",
-    "Timeline 창 왼쪽의 + 버튼을 클릭하여 Animation Track, Audio Track, Activation Track 등 필요한 트랙을 추가합니다.",
-    "Project 창의 애니메이션 클립이나 오브젝트를 해당 트랙으로 드래그 앤 드롭하여 배치하고, Timeline 헤더를 이동하며 타이밍을 조절합니다.",
-    "Scene 뷰와 Game 뷰에서 재생(Space) 버튼을 눌러 연출 결과를 확인합니다."
+    "Window 메뉴에서 Sequencing → Timeline을 선택해 Timeline 창을 엽니다.",
+    "Hierarchy에서 Timeline을 재생할 게임 오브젝트를 선택합니다.",
+    "Timeline 창에서 Create를 눌러 새로운 Timeline Asset과 Playable Director 컴포넌트를 생성합니다.",
+    "Timeline 창의 좌측 상단 + 버튼을 눌러 Animation Track이나 Audio Track 등의 트랙을 추가합니다.",
+    "프로젝트의 에셋을 트랙으로 끌어다 놓고 Timeline 헤더를 이동해 타이밍을 조절합니다."
   ],
   "params": [
     {
@@ -43,25 +42,34 @@
   ],
   "examples": [
     {
-      "title": "시네마틱 카메라 컷씬 만들기",
+      "title": "Cinematic 카메라 컷신 만들기",
       "steps": [
-        "Timeline에 Cinemachine Track을 추가합니다.",
-        "가상 카메라(Virtual Camera) 오브젝트를 트랙에 바인딩합니다.",
-        "클립의 길이를 조절하고 여러 개의 카메라를 배치해 시점이 전환되는 컷씬을 구성합니다."
+        "Timeline에 Cinemachine 트랙을 추가한다.",
+        "가상 카메라 오브젝트를 해당 트랙에 바인딩한다.",
+        "클립 길이를 조절하고 여러 카메라를 배치해 시점을 전환한다."
       ]
     },
     {
-      "title": "오프닝 문 열림 연출",
+      "title": "문 열림 연출 만들기",
       "steps": [
-        "Timeline에 Animation Track을 추가하고 문 오브젝트를 연결합니다.",
-        "Record(빨간색 버튼)를 활성화하고 Timeline을 이동하며 문이 회전하는 Keyframe을 만듭니다.",
-        "게임 시작 시 Playable Director의 Play on Awake 옵션을 켜서 바로 실행되게 합니다."
+        "Animation 트랙을 추가하고 문 오브젝트를 연결한다.",
+        "녹화 버튼을 켜고 Timeline을 이동해 문이 열리는 Keyframe을 만든다.",
+        "Playable Director의 Play on Awake 옵션을 켠다."
+      ]
+    },
+    {
+      "title": "Audio 시퀀스 재생하기",
+      "steps": [
+        "Audio 트랙을 생성한다.",
+        "사운드 클립을 트랙 위로 드래그 앤 드롭한다.",
+        "재생 헤드를 움직여 소리가 들리는 타이밍을 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "씬의 오브젝트가 바인딩되지 않아 에러가 남 → Timeline 창의 트랙 헤더 영역에 실제 씬 오브젝트를 드래그하여 연결해 줍니다.",
-    "재생해도 아무 변화가 없음 → Playable Director 컴포넌트의 Play on Awake가 꺼져 있거나 Script로 호출되지 않은 상태인지 확인합니다."
+    "씬의 오브젝트가 바인딩되지 않아 에러가 남 → Timeline 창의 트랙 헤더에 실제 씬 오브젝트를 드래그하여 연결한다.",
+    "재생해도 변화가 없음 → Playable Director 컴포넌트의 Play on Awake가 켜져 있는지 확인한다.",
+    "애니메이션이 튀는 현상이 발생함 → 클립의 시작과 끝에 Ease In과 Ease Out 구간을 추가한다."
   ],
   "related": [
     "Cinemachine",
@@ -91,5 +99,10 @@
   ],
   "at": "2026-11-12T03:19:52.766966+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Timeline%20basics",
-  "vid_ok": "2026-12-21T16:33:25+00:00"
+  "vid_ok": "2026-12-21T16:33:25+00:00",
+  "improved_at": "2026-12-22T11:38:03.242595+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 윈도우 메뉴 경로와 단계를 간결하게 다듬고 예시와 실수를 보완함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T11:38:03.242595+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,18 @@
   "group": "물리",
   "name": "Rigidbody and Colliders",
   "title": "Rigidbody·Collider — 물리 기초",
-  "summary": "Unity의 Rigidbody와 Collider는 3D 오브젝트에 중력, 무게, 물리 충돌 같은 물리 법칙을 부여하는 핵심 컴포넌트입니다. 가상 공간에서 서로 부딪히고 자연스럽게 떨어지는 시뮬레이션을 만듭니다.",
+  "summary": "Unity의 Rigidbody와 Collider로 3D 오브젝트에 물리 충돌과 경계를 설정하는 기능입니다. 게임 오브젝트 간의 충돌 영역을 잡고 시뮬레이션을 구현할 때 씁니다.",
   "when": [
-    "캐릭터나 소품이 바닥에 떨어지거나 벽에 부딪히게 만들 때",
-    "당구공이나 볼링핀처럼 여러 오브젝트가 서로 밀고 튕겨 나가는 상호작용이 필요할 때",
-    "문이나 상자 등 물리력을 받아 열리거나 움직이는 Interactive 오브젝트를 만들 때"
+    "오브젝트가 서로 부딪히는 물리 충돌 영역을 설정할 때",
+    "비운동학적 Rigidbody에 Mesh Collider를 적용할 때",
+    "복잡한 메쉬 형태의 충돌 정확도를 높이려 할 때"
   ],
   "steps": [
-    "Hierarchy 창에서 물리적 상호작용을 적용할 3D 모델(Mesh) 오브젝트를 선택합니다.",
-    "Inspector 패널 하단의 Add Component 버튼을 클릭합니다.",
-    "검색창에 'Rigidbody'를 입력하고 선택하여 오브젝트에 무게와 중력을 부여합니다.",
-    "다시 Add Component를 클릭하고 오브젝트 형태에 맞는 Collider(예: Box Collider, Sphere Collider, Mesh Collider)를 추가합니다.",
-    "Scene 뷰에서 초록색 외곽선으로 표시되는 Collider의 크기와 위치를 오브젝트에 맞게 조절합니다.",
-    "상단의 Play 버튼을 눌러 Viewport에서 오브젝트가 중력에 의해 떨어지고 충돌하는지 확인합니다."
+    "Hierarchy 창에서 물리적 상호작용을 적용할 3D 오브젝트를 선택합니다.",
+    "Inspector 패널에서 Add Component 버튼을 클릭합니다.",
+    "Rigidbody를 검색해 추가하여 물리와 중력 계산을 활성화합니다.",
+    "다시 Add Component를 클릭하여 오브젝트 형태에 맞는 Collider를 추가합니다.",
+    "Mesh Collider를 사용하는 경우 Convex 속성을 활성화합니다."
   ],
   "params": [
     {
@@ -47,26 +46,31 @@
   ],
   "examples": [
     {
-      "title": "탁자에 놓인 컵과 사물들",
+      "title": "기본 형태의 충돌체 설정",
       "steps": [
-        "컵 오브젝트에 Rigidbody와 Mesh Collider를 추가합니다.",
-        "탁자 오브젝트에는 Rigidbody 없이 Box Collider만 추가하여 고정합니다.",
-        "Play를 눌러 컵이 탁자 위로 떨어져 안정적으로 멈추는지 확인합니다."
+        "오브젝트에 Rigidbody와 Box Collider를 추가합니다.",
+        "두 GameObjects 모두에 Collider가 부착되었는지 확인합니다."
       ]
     },
     {
-      "title": "튕겨 나가는 공 만들기",
+      "title": "메쉬 콜라이더 볼록화 설정",
       "steps": [
-        "Sphere 오브젝트에 Rigidbody와 Sphere Collider를 추가합니다.",
-        "Project 창에서 Create → Physics Material을 생성하고 Bounciness 값을 높입니다.",
-        "Sphere의 Collider 컴포넌트 내 Material 항목에 방금 만든 물리 재질을 드래그하여 넣습니다."
+        "Mesh Collider가 추가된 비운동학적 오브젝트를 선택합니다.",
+        "Inspector에서 Convex 속성을 체크하여 Runtime 오류를 방지합니다."
+      ]
+    },
+    {
+      "title": "정확한 충돌을 위한 복합 콜라이더 구성",
+      "steps": [
+        "여러 개의 Primitive Collider를 수동으로 조합해 메쉬 형태를 만듭니다.",
+        "V-HACD 같은 자동 도구로 근사 볼록 형태를 생성합니다."
       ]
     }
   ],
   "mistakes": [
-    "Rigidbody가 없는 오브젝트끼리 충돌함 → 최소 한 개의 오브젝트에는 Rigidbody가 있어야 물리 충돌이 계산됩니다.",
-    "오브젝트가 공중에 멈춰 있거나 떨어지지 않음 → Is Kinematic 옵션이 켜져 있는지 확인하고 체크를 해제합니다.",
-    "캐릭터가 바닥을 뚫고 떨어짐 → 바닥 오브젝트에 Collider가 누락되었거나 비활성화되어 있는지 확인합니다."
+    "비운동학적 Rigidbody에 기본 Mesh Collider를 적용함 → Mesh Collider의 Convex 속성을 켜서 충돌 외곽선을 생성한다.",
+    "한쪽 오브젝트에만 Collider가 있음 → 충돌하는 두 GameObject 모두에 Collider가 있어야 계산된다.",
+    "Collider가 없는 Rigidbody 오브젝트가 통과함 → 물리 엔진은 두 오브젝트 모두에 Collider가 부착된 경우에만 충돌을 계산한다."
   ],
   "related": [
     "GameObject and Components",
@@ -98,5 +102,10 @@
   ],
   "at": "2026-11-13T00:09:34.820493+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Rigidbody%20and%20Colliders",
-  "vid_ok": "2026-12-21T16:53:30+00:00"
+  "vid_ok": "2026-12-21T16:53:30+00:00",
+  "improved_at": "2026-12-22T11:38:24.026568+00:00",
+  "improve_note": "Unity 문서의 'Configure Colliders' 내용을 바탕으로 Rigidbody와 Collider의 필수 조건 및 Convex 설정 절차를 구체화했습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T11:38:24.026568+00:00",
+  "checked_by": "ai-doc"
 }
