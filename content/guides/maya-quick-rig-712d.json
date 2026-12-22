@@ -5,18 +5,17 @@
   "group": "리깅",
   "name": "Quick Rig",
   "title": "Quick Rig — 빠른 리그",
-  "summary": "Maya의 Quick Rig는 HumanIK 기반 자동 리깅 도구로, 캐릭터 메시에 몇 번의 클릭만으로 기본 스켈레톤과 컨트롤 리그를 생성할 때 쓴다.",
+  "summary": "Maya의 Quick Rig는 biped 캐릭터 메시를 HumanIK 기반 스켈레톤과 리그에 빠르게 연결하는 도구로, 자동 또는 단계별 방식을 쓸 때 쓴다.",
   "when": [
-    "간단한 휴머노이드 캐릭터를 빠르게 리깅할 때",
-    "HumanIK 캐릭터 정의가 없어 처음부터 시작할 때",
-    "Prototype 모델에 빠른 애니메이션 테스트가 필요할 때"
+    "biped 캐릭터 메시에 빠르게 기본 리그를 추가할 때",
+    "원클릭 자동 기능으로 즉시 애니메이션 가능한 상태를 만들 때",
+    "단계별 방식을 통해 리깅 과정을 세밀하게 제어할 때"
   ],
   "steps": [
-    "Windows → Animation Editors → HumanIK 열기",
-    "HumanIK 패널에서 Quick Rig 탭 선택",
-    "Character 이름 입력 후 Create New 클릭",
-    "메시를 선택하고 Define Skeleton 단계에서 Auto Mapping 진행",
-    "Create Rig를 눌러 컨트롤 리그 생성"
+    "Windows → Animation Editors → HumanIK 실행",
+    "HumanIK 창의 Start Pane에서 Quick Rig Tool 선택",
+    "One-Click 방식을 골라 Auto-Rig 실행",
+    "또는 Step-By-Step 방식을 골라 단계별로 진행"
   ],
   "params": [
     {
@@ -46,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "휴머노이드 캐릭터 자동 리깅",
+      "title": "원클릭 자동 리깅 실행",
       "steps": [
-        "캐릭터 오브젝트를 씬에 불러온다",
-        "Quick Rig 패널에서 Create New를 눌러 스켈레톤 정의를 시작한다",
-        "Auto Mapping으로 본 위치를 잡고 Create Rig를 실행한다"
+        "씬에 Y-up 방향의 biped 캐릭터 메시를 준비한다",
+        "HumanIK 창의 Start Pane에서 Quick Rig Tool을 연다",
+        "One-Click 옵션의 Auto-Rig를 클릭하여 리기를 마친다"
       ]
     },
     {
-      "title": "스켈레톤 수동 매핑 수정",
+      "title": "메시 선택 후 지오메트리 등록",
       "steps": [
-        "자동 매핑 결과가 어긋난 부위를 확인한다",
-        "Manual Mapping으로 전환해 관절 위치를 직접 지정한다",
-        "다시 Create Rig를 눌러 리그를 갱신한다"
+        "씬에서 리깅할 캐릭터 메시들을 선택한다",
+        "Geometry 영역에서 Add Selected Meshes를 눌러 목록에 넣는다",
+        "눈이나 액세서리 같은 보조 메시가 있다면 Select All Meshes로 함께 포함한다"
       ]
     },
     {
-      "title": "Controller 크기 조절",
+      "title": "메시 상태에 따른 임베딩 방식 지정",
       "steps": [
-        "리그 생성 후 Viewport에서 Controller가 너무 작게 보일 때 설정을 연다",
-        "Settings 패널에서 Control Size 값을 높인다",
-        "조절된 Controller 크기로 애니메이션 작업을 진행한다"
+        "Guides 영역의 Embed Method를 확인한다",
+        "메시 상태에 맞춰 Perfect Mesh나 Watertight mesh 등을 고른다",
+        "가이드를 조절해 관절 위치를 맞춘다"
       ]
     }
   ],
   "mistakes": [
-    "스켈레톤 매핑 오류 → Auto Mapping 대신 Manual Mapping으로 각 본을 직접 지정",
-    "컨트롤 크기가 너무 작음 → Settings 패널의 Control Size 값 높이기",
-    "리깅 후 스킨 가중치 틀어짐 → Bind Skin 및 Smooth Bind 재적용 후 Weight Paint 확인"
+    "구멍이 뚫린 메시에서 세그멘테이션 오류 발생 → Watertight mesh나 Imperfect mesh 방식을 선택",
+    "보조 메시가 누락됨 → Select All Meshes를 사용하여 눈과 액세서리 포함",
+    "방향 설정 오류 → 캐릭터 메시가 Y-up 월드스페이스와 Z축 정면을 향하도록 배치"
   ],
   "related": [
     "HumanIK",
@@ -103,8 +102,11 @@
     "Quick Rig"
   ],
   "at": "2026-11-10T04:01:35.019893+00:00",
-  "improved_at": "2026-12-12T08:52:00.454728+00:00",
-  "improve_note": "메뉴 경로를 정확히 수정하고, 검색 결과용 요약 글자 수를 맞추었으며, 예시와 실수를 자연스러운 한국어 구어체로 다듬음.",
+  "improved_at": "2026-12-22T06:34:45.489163+00:00",
+  "improve_note": "공식 문서의 Quick Rig 메뉴 경로, One-Click 및 Step-By-Step 구조, Geometry 및 Embed Method 내용을 반영하여 수정함.",
   "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Quick%20Rig",
-  "vid_ok": "2026-12-21T15:04:23+00:00"
+  "vid_ok": "2026-12-21T15:04:23+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T06:34:45.489163+00:00",
+  "checked_by": "ai-doc"
 }

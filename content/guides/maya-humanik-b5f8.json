@@ -5,17 +5,17 @@
   "group": "리깅",
   "name": "HumanIK",
   "title": "HumanIK — 캐릭터 리그",
-  "summary": "HumanIK는 Maya에 내장된 인간형 캐릭터 리깅 및 모션 리타게팅 시스템으로, 스켈레톤을 정의하고 컨트롤 리그를 자동으로 생성할 때 쓴다.",
+  "summary": "HumanIK는 Maya에 내장된 전신 역기네마틱스와 리타게팅 시스템으로, 서로 다른 체형 간 애니메이션을 전환하고 캐릭터 포즈를 편집할 때 쓴다.",
   "when": [
-    "인간형 캐릭터의 리깅과 포즈 편집을 빠르게 끝내고 싶을 때",
-    "다른 체형의 캐릭터 간 애니메이션을 재사용할 때",
-    "실시간으로 관절을 움직이며 애니메이션을 수정할 때"
+    "휴머노이드 캐릭터의 전신 리깅과 포즈 편집을 빠르게 끝내고 싶을 때",
+    "크기와 비율이 다른 캐릭터 간 애니메이션을 재사용할 때",
+    "Maya와 MotionBuilder 간에 캐릭터 에셋과 모션을 연동할 때"
   ],
   "steps": [
-    "Window → Animation Editors → HumanIK 창을 열고 Create Character Definition 버튼을 클릭한다.",
-    "Skeleton Definition 탭에서 각 관절 슬롯을 더블클릭하거나 우클릭해 씬의 본과 매핑한다.",
-    "Control Rig 탭에서 Generate Control Rig를 눌러 애니메이션 제어용 Controller를 생성한다.",
-    "HumanIK 패널과 Viewport에서 Controller를 조작해 캐릭터 포즈를 잡거나 리타게팅을 수행한다."
+    "Plug-in Manager 창에서 mayaHIK 플러그인이 로드되어 있는지 확인한다.",
+    "HumanIK 창의 Definition 탭을 열어 캐릭터 스켈레톤 정의를 생성하고 잠근다.",
+    "Control Rig 탭에서 컨트롤 리그를 생성해 애니메이션 제어 환경을 구축한다.",
+    "필요한 경우 Source 메뉴를 통해 다른 캐릭터의 모션을 리타게팅한다."
   ],
   "params": [
     {
@@ -47,31 +47,29 @@
     {
       "title": "휴머노이드 캐릭터 리깅",
       "steps": [
-        "HumanIK 패널에서 Create New Character Definition을 실행한다.",
-        "Skeleton Definition 탭에서 캐릭터의 골격을 표준 본 구조에 맞게 연결한다.",
-        "Generate Control Rig를 실행해 즉시 움직일 수 있는 Controller를 만든다."
+        "Plug-in Manager에서 mayaHIK 플러그인을 활성화한다.",
+        "HumanIK 창의 Definition 탭에서 스켈레톤 정의를 생성한다."
       ]
     },
     {
       "title": "모션 리타게팅 적용",
       "steps": [
-        "소스 캐릭터와 타깃 캐릭터 모두 HumanIK 정의와 컨트롤 Rig를 각각 생성한다.",
-        "HumanIK 패널의 Retargeting 메뉴에서 소스 캐릭터를 지정한다.",
-        "타깃 캐릭터의 HumanIK 패널에서 소스를 선택하고 모션을 전송한다."
+        "각 캐릭터마다 HumanIK 스켈레톤 정의를 생성한다.",
+        "리타게팅 설정을 통해 캐릭터 간 애니메이션을 전송한다."
       ]
     },
     {
-      "title": "포즈 반전 및 대칭 편집",
+      "title": "MotionBuilder 연동",
       "steps": [
-        "HumanIK 패널에서 Edit → Mirror 툴을 연다.",
-        "대칭 복사할 축을 선택하고 포즈를 반전시킨다."
+        "Maya에서 캐릭터와 리그를 제작한다.",
+        "해당 리그를 MotionBuilder로 보내 모션 캡처 데이터를 처리한다."
       ]
     }
   ],
   "mistakes": [
-    "Controller가 생성되지 않아요 → Control Rig 탭에서 Generate Control Rig를 눌렀는지 확인한다.",
-    "본 매핑이 어긋나요 → Skeleton Definition에서 각 관절의 연결 상태를 다시 확인하고 매칭한다.",
-    "포즈를 잡을 때 캐릭터가 찌그러져요 → 본 조절 전 Transform 값을 초기화한다."
+    "HumanIK 메뉴가 보이지 않아요 → Plug-in Manager에서 mayaHIK 플러그인을 수동으로 로드한다.",
+    "리타게팅이 안 돼요 → 각 캐릭터마다 올바른 HumanIK 스켈레톤 정의가 설정되었는지 확인한다.",
+    "컨트롤 리그가 생성되지 않아요 → Definition 탭에서 스켈레톤 정의가 올바르게 완료되고 잠겼는지 확인한다."
   ],
   "related": [
     "Character Set",
@@ -101,8 +99,11 @@
     "Create Character Definition"
   ],
   "at": "2026-11-10T03:51:02.929211+00:00",
-  "improved_at": "2026-12-12T07:11:33.697864+00:00",
-  "improve_note": "Maya HumanIK의 메뉴 경로와 리깅 절차를 검증하고, 검색 설명과 실무 예시를 간결한 문장으로 다듬음",
+  "improved_at": "2026-12-22T06:34:41.071154+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 플러그인 로드 경로 및 HumanIK 정의 단계의 설명 오류를 수정함",
   "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20HumanIK",
-  "vid_ok": "2026-12-21T19:12:25+00:00"
+  "vid_ok": "2026-12-21T19:12:25+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T06:34:41.071154+00:00",
+  "checked_by": "ai-doc"
 }
