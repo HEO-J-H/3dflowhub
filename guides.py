@@ -602,9 +602,24 @@ TITLE_CHECK = ("Korean page title for a 3D tool guide. Old: {old!r}. New: {new!r
                "reads as awkward search-keyword stuffing, or is clickbait. Otherwise ok=true.")
 
 
+CASE_WORDS = {"blender", "maya", "zbrush", "houdini", "unity", "unreal", "fbx", "gltf", "obj", "usd", "modifier", "node", "pixyz", "v-ray"}
+
+
+def bad_case(old: str, new: str) -> bool:
+    """공식명 소문자 표기(blender, Mirror modifier) — 검수 AI가 놓쳐서 코드로 거름 (12/22).
+    옛 제목에 대문자로 있던 영어 단어를 소문자로 바꿨거나, 공식명 목록 단어가 소문자로 시작하면 True."""
+    olds = {w for w in re.findall(r"[A-Za-z][A-Za-z0-9-]*", old)}
+    for w in re.findall(r"[A-Za-z][A-Za-z0-9-]*", new):
+        if w.islower() and (w.lower() in CASE_WORDS or any(o.lower() == w and o != w for o in olds)):
+            return True
+    return False
+
+
 def title_ok(old: str, new: str, qs) -> bool:
     """AI가 바꾼 제목을 다른 호출로 검수. 판단 실패(호출 오류)면 바꾸지 않는 쪽(False)."""
     if re.search(r"\b(\w{3,})\b.*\b\1\b", new, re.I):  # 같은 단어 반복은 AI 없이 바로 거름
+        return False
+    if bad_case(old, new):
         return False
     try:
         out = core._parse_json(core.llm(TITLE_CHECK.format(old=old, new=new, qs=qs), max_tokens=120, json_mode=True))

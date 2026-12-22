@@ -156,3 +156,11 @@ def test_tool_ko():
     assert build_site.tool_ko("Pixyz Studio") == "픽시즈"
     assert build_site.tool_ko("Blender") == "블렌더"
     assert build_site.tool_ko("가우시안 스플래팅") == ""
+
+
+def test_bad_case():
+    import guides
+    assert guides.bad_case("Mirror — 대칭", "Blender Mirror modifier로 대칭")
+    assert guides.bad_case("Poke Faces", "blender poke faces 사용법")
+    assert not guides.bad_case("Mirror — 대칭", "Blender Mirror Modifier로 대칭")
+    assert not guides.bad_case("FBX·glTF Export", "Blender FBX·glTF 내보내기(Export) 방법")
