@@ -5,17 +5,18 @@
   "group": "애니메이션",
   "name": "Avatar Mask",
   "title": "Avatar Mask — 휴머노이드 Avatar의 특정 신체 부위만 애니메이션이 적용되도록 마스킹하는 에셋",
-  "summary": "Unity의 Avatar Mask는 캐릭터 Avatar의 특정 신체 부위(상체, 하체, 손 등)를 마스킹하여, 해당 부위에만 별도의 애니메이션을 적용하거나 덮어쓸 수 있도록 분리해 주는 기능입니다.",
+  "summary": "Unity의 Avatar Mask 창은 애니메이션을 마스킹할 신체 부위나 트랜스폼 경로를 정의할 때 씁니다. Humanoid body map이나 Transform hierarchy를 선택해 특정 부위만 애니메이션을 제어합니다.",
   "when": [
-    "달리면서 상체로는 총을 쏘거나 아이템을 사용하는 등 두 가지 애니메이션을 동시에 재생하고 싶을 때",
-    "캐릭터의 하체는 제자리 걸음을 유지하면서 상체만 피격 리액션을 취하게 만들고 싶을 때",
-    "특정 신체 부위(예: 얼굴 표정이나 손가락)에만 애니메이션 레이어를 따로 적용하여 관리하고 싶을 때"
+    "달리면서 상체로 총을 쏘는 등 두 가지 애니메이션을 동시에 재생하고 싶을 때",
+    "캐릭터의 특정 신체 부위만 애니메이션 레이어를 따로 분리하여 적용할 때",
+    "사용하지 않는 본의 애니메이션 커브를 제외하여 메모리와 CPU 연산 부하를 줄이고 싶을 때"
   ],
   "steps": [
-    "Project 창 빈 공간을 우클릭하고 Create > Avatar Mask를 선택하여 새 Mask 에셋을 생성합니다.",
-    "생성된 Avatar Mask 에셋을 더블클릭하여 Inspector 패널에서 설정 창을 엽니다.",
-    "Humanoid 탭을 선택하고 상하체 및 신체 부위별 아이콘을 클릭하여 Mask를 활성화하거나 비활성화합니다.",
-    "Animator 창으로 이동하여 새로운 Animation Layer를 추가하고, 설정한 Avatar Mask 에셋을 Layer의 Mask 슬롯에 드래그하여 연결합니다."
+    "Project 창에서 Mouse 우클릭 후 Create → Avatar Mask를 선택해 새 Mask 에셋을 생성한다.",
+    "생성한 Avatar Mask 에셋을 선택하여 Inspector 패널에서 설정을 연다.",
+    "Humanoid 탭에서 신체 부위별 아이콘을 클릭하여 초록색(포함) 또는 빨간색(제외)으로 마스킹 범위를 지정한다.",
+    "Generic 아바타나 세밀한 제어가 필요할 때는 Transform 탭에서 Import Skeleton을 실행하고 원하는 본을 선택한다.",
+    "Animator 창의 Layer 설정에서 Mask 슬롯에 해당 Avatar Mask 에셋을 연결한다."
   ],
   "params": [
     {
@@ -39,24 +40,31 @@
     {
       "title": "이동 중 상체 사격 모션 적용",
       "steps": [
-        "Project 창에서 Create > Avatar Mask로 상체 전용 Mask를 생성합니다.",
-        "Avatar Mask 설정에서 하체 부위의 체크를 해제하여 상체만 남깁니다.",
-        "Animator의 Base Layer 위에 새 레이어를 만들고 해당 Mask를 적용합니다.",
-        "새 레이어에 사격 애니메이션 클립을 배치합니다."
+        "Avatar Mask를 생성하고 Humanoid 탭에서 하체 부위를 클릭해 제외한다.",
+        "Animator 창에서 새 애니메이션 레이어를 추가한다.",
+        "레이어의 Mask 슬롯에 방금 만든 Mask를 연결하여 상체에만 사격 애니메이션이 재생되도록 설정한다."
       ]
     },
     {
-      "title": "서브 Avatar 부위별 제어",
+      "title": "손동작 개별 제어",
       "steps": [
-        "Avatar Mask 에셋을 선택하고 Transform 탭으로 전환합니다.",
-        "캐릭터 뼈대 계층에서 손 부위 노드를 드래그하여 추가합니다.",
-        "손 동작 애니메이션 레이어에 Mask를 연결하여 손만 따로 제어합니다."
+        "Avatar Mask의 Transform 탭에서 대상 Avatar를 할당한다.",
+        "Import Skeleton 버튼을 눌러 뼈대 계층 구조를 불러온다.",
+        "손 부위의 본을 개별적으로 체크하여 손에만 적용되는 Mask를 완성한다."
+      ]
+    },
+    {
+      "title": "애니메이션 메모리 최적화",
+      "steps": [
+        "사용하지 않는 신체 부위의 애니메이션 커브를 Mask로 제외한다.",
+        "불필요한 커브 데이터가 제거되어 Runtime 메모리 오버헤드가 줄어드는 것을 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "Mask를 적용했는데 애니메이션이 섞이지 않음 → Animator 레이어의 Blending 모드가 Override로 되어 있는지 확인하고 Additive나 Mask 설정을 점검하세요.",
-    "일부 뼈대가 움직이지 않고 굳어버림 → Avatar Mask에서 필수 관절 부위의 체크가 실수로 해제되었는지 확인하세요."
+    "Mask를 적용했는데 애니메이션이 전체에 그대로 나옴 → Animator 레이어의 Mask 슬롯에 올바른 Avatar Mask 에셋이 연결되었는지 확인한다.",
+    "손이나 발의 IK 곡선이 튀거나 어색함 → Avatar Mask 설정 하단의 IK 핸즈 및 피트 토글 상태를 점검한다.",
+    "Transform 뼈대가 보이지 않음 → Transform 탭에서 Avatar 레퍼런스가 올바르게 지정되었는지 확인하고 Import Skeleton을 다시 누른다."
   ],
   "related": [
     "Animation Layers",
@@ -96,5 +104,10 @@
     "fix_hint": "도입부의 문장 중복을 정리하고, Animator 창의 Layer 설정 과정을 단계별 번호로 명확히 나누어 작성하세요."
   },
   "doc_old": "https://www.google.com/search?q=Unity%20Avatar%20Mask",
-  "vid_ok": "2026-12-21T14:51:46+00:00"
+  "vid_ok": "2026-12-21T14:51:46+00:00",
+  "improved_at": "2026-12-22T16:38:01.872783+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Humanoid 탭과 Transform 탭의 설정 절차 및 최적화 효과를 정확하게 반영하여 단계를 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T16:38:01.872783+00:00",
+  "checked_by": "ai-doc"
 }

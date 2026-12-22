@@ -5,19 +5,17 @@
   "group": "모델링",
   "name": "SubTool",
   "title": "ZBrush SubTool 관리 및 다중 메쉬 편집 기초 가이드",
-  "summary": "ZBrush의 SubTool은 하나의 툴(Tool) 안에 여러 개의 독립된 오브젝트를 레이어처럼 관리하는 핵심 시스템입니다. 복잡한 캐릭터 모델링에서 파츠별로 디테일을 나누어 작업할 때 필수적으로 사용합니다.",
+  "summary": "ZBrush의 SubTool 기능을 활용해 여러 독립된 폴리곤 오브젝트를 관리하고 분할하는 방법입니다. 복잡한 캐릭터 모델링에서 파츠별로 디테일을 나누어 작업할 때 유용합니다.",
   "when": [
-    "캐릭터의 갑옷, 무기, 얼굴 등 파츠를 분리하여 세밀하게 스컬프팅할 때",
-    "파츠별로 서로 다른 서브디비전(Subdivision) 레벨을 적용하여 효율적으로 관리할 때",
-    "파츠 간의 겹침이나 간섭 없이 깔끔하게 모형을 조립하고 수정할 때"
+    "캐릭터의 복잡한 갑옷이나 소품을 독립된 파츠로 나누어 세밀하게 조절할 때",
+    "폴리곤 수 한계를 극복하기 위해 여러 오브젝트를 결합하여 전체 디테일을 높일 때",
+    "그룹이나 숨겨진 영역을 기준으로 하나의 메쉬를 여러 개의 SubTool로 쪼갤 때"
   ],
   "steps": [
-    "ZBrush 우측의 툴 Palette에서 SubTool 패널을 열어 현재 등록된 서브툴 목록을 확인합니다.",
-    "상단의 Append 버튼을 클릭하여 라이브러리에서 다른 메쉬를 새로운 SubTool로 추가합니다.",
-    "화면에서 직접 Alt + 클릭하거나 SubTool 목록에서 이름을 클릭하여 작업할 대상을 활성화합니다.",
-    "Duplicate 버튼을 눌러 선택한 서브툴을 복제하거나, Delete 버튼으로 불필요한 파츠를 삭제합니다.",
-    "Merge 드롭다운 메뉴를 사용하여 인접한 서브툴들을 하나로 병합합니다.",
-    "Viewport에서 활성화된 서브툴이 원하는 위치와 크기로 수정되었는지 확인합니다."
+    "Tool Palette에서 SubTool 하위 패널을 펼쳐 현재 등록된 폴리곤 오브젝트 목록을 확인합니다.",
+    "Append 또는 Insert 버튼을 눌러 새로운 메쉬를 불러오고, 리스트에서 클릭하여 활성화합니다.",
+    "눈 아이콘을 켜고 끄거나 Solo 모드를 실행하여 특정 SubTool의 가시성을 조절합니다.",
+    "Split Hidden이나 Groups Split 기능을 사용하여 메쉬를 독립된 SubTool로 분할합니다."
   ],
   "params": [
     {
@@ -47,25 +45,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 투구와 얼굴 파츠 분리하기",
+      "title": "ZBrush Primitives를 메쉬로 변환하여 추가하기",
       "steps": [
-        "SubTool 패널에서 얼굴 메쉬를 선택하고 Append를 눌러 투구 메쉬를 추가합니다.",
-        "Move(W), Scale(E) 기즈모를 사용하여 투구의 크기와 위치를 얼굴에 맞게 조절합니다.",
-        "서로 다른 SubTool로 분리되어 있어 얼굴 스컬프팅 시 투구에 영향을 주지 않는지 확인합니다."
+        "SubTool 하위 패널에서 Append 또는 Insert 버튼을 클릭합니다.",
+        "팝업 메뉴에서 원하는 기본형 모델을 선택합니다.",
+        "기본형이 자동으로 폴리메쉬로 변환되어 스컬프팅 가능한 상태가 되는지 확인합니다."
       ]
     },
     {
-      "title": "복잡한 소품 결합 및 정리하기",
+      "title": "ListAll로 많은 SubTool 빠르게 찾기",
       "steps": [
-        "손잡이와 날(Blade)이 각각 다른 SubTool로 나뉘어 있는 검 모델을 준비합니다.",
-        "SubTool 패널에서 날을 선택한 뒤 MergeDown을 눌러 손잡이와 하나로 병합합니다.",
-        "Merge 과정에서 디비전 레벨 경고가 뜨면 모두 Delete Lower/Higher로 정리한 후 병합을 완료합니다."
+        "SubTool이 3개 이상 등록된 상태에서 키보드 Hotkey N을 누릅니다.",
+        "화면에 나타나는 알파벳 순서의 팝업 메뉴를 확인합니다.",
+        "목록에서 원하는 SubTool을 선택하여 곧바로 활성화합니다."
+      ]
+    },
+    {
+      "title": "Groups Split으로 폴리그룹 분할하기",
+      "steps": [
+        "서로 다른 폴리그룹이 지정된 메쉬를 SubTool 목록에서 선택합니다.",
+        "Split 하위 메뉴에서 Groups Split 버튼을 클릭합니다.",
+        "각 폴리그룹이 개별 SubTool로 나누어 생성되었는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "서브디비전 레벨이 남아 있는 상태에서 Merge나 SubTool Master 기능을 사용함 → Delete Lower 또는 All을 실행해 레벨을 정리한 뒤 다시 병합합니다.",
-    "원하지 않는 SubTool이 활성화된 상태에서 스컬프팅 브러시를 적용함 → SubTool 패널에서 작업할 대상을 정확히 클릭해 활성화했는지 확인합니다."
+    "SubTool을 삭제했는데 복구하고 싶어요 → 삭제된 SubTool은 복구할 수 없으므로 실행 전 주의가 필요합니다.",
+    "ListAll Hotkey N을 눌렀는데 메뉴가 안 떠요 → SubTool이 3개 미만이면 목록이 표시되지 않으므로 개수를 확인합니다.",
+    "Delete를 눌렀는데 툴 Palette에서 모델이 사라졌어요 → 마지막 남은 SubTool을 삭제하면 툴 자체가 제거되므로 Star로 대체됩니다."
   ],
   "related": [
     "SubTool Master",
@@ -104,5 +111,10 @@
     ],
     "fix_hint": "ZBrush의 SubTool 관리 및 병합 과정에서 발생하는 구체적인 경고 메시지와 대처 방법을 공식 메뉴 기준으로 명확하게 서술하세요."
   },
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20SubTool"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20SubTool",
+  "improved_at": "2026-12-22T16:42:43.038772+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 메뉴 경로, 단축키 N(ListAll), Primitives 자동 변환, 삭제 시 복구 불가 등의 사실을 정확하게 반영하고 오류를 수정했습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T16:42:43.038772+00:00",
+  "checked_by": "ai-doc"
 }

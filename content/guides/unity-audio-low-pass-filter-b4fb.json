@@ -5,19 +5,17 @@
   "group": "오디오",
   "name": "Audio Low Pass Filter",
   "title": "Audio 로우 패스 필터 — 장애물 뒤나 물속에 있을 때 고주파 사운드를 차단하는 효과",
-  "summary": "Unity의 Audio Low Pass Filter는 특정 주파수 이상의 고음역대를 차단하여 소리가 멀리서 들리거나 벽 너머에서 들리는 듯한 먹먹한 효과를 주는 컴포넌트입니다. 게임 속 공간감과 거리감을 실시간으로 연출할 때 사용합니다.",
+  "summary": "Unity의 Audio Low Pass Filter는 특정 주파수 이상의 고음역대를 제거하여 소리가 멀리서 들리거나 장애물 너머에서 들리는 듯한 효과를 주는 컴포넌트다. 공간감이나 거리감을 연출할 때 사용한다.",
   "when": [
-    "플레이어가 건물 내부로 들어갔을 때 야외 소리를 웅장하고 답답하게 만들 때",
-    "캐릭터가 물속에 잠겼을 때 외부 사운드를 먹먹하게 표현할 때",
-    "멀리 있는 오브젝트에서 들리는 소리의 고음역을 감쇠시켜 거리감을 줄 때"
+    "장애물 뒤에 있는 오브젝트의 고음역 사운드를 차단할 때",
+    "안개 효과와 어울리는 먹먹한 사운드를 연출할 때",
+    "거리별 주파수 감쇠로 공간감을 표현할 때"
   ],
   "steps": [
-    "Hierarchy 패널에서 Audio Source 컴포넌트가 부착된 게임 오브젝트를 선택합니다.",
-    "Inspector 패널 하단의 Add Component 버튼을 클릭합니다.",
-    "검색창에 'Audio Low Pass Filter'를 입력하고 선택하여 추가합니다.",
-    "Inspector 패널에 추가된 Audio Low Pass Filter 컴포넌트를 확인합니다.",
-    "Cutoff Frequency 값을 조절하여 차단할 주파수 대역을 설정합니다.",
-    "Scene을 Play하고 Viewport에서 소리가 웅장하게 변하는지 확인합니다."
+    "Hierarchy 패널에서 소리를 재생할 게임 오브젝트를 선택한다.",
+    "Inspector 패널 하단의 Add Component 버튼을 클릭한다.",
+    "Audio Low Pass Filter를 검색하여 컴포넌트를 추가한다.",
+    "Inspector 패널에서 Cutoff Frequency와 Lowpass Resonance Q 값을 조절한다."
   ],
   "params": [
     {
@@ -31,25 +29,32 @@
   ],
   "examples": [
     {
-      "title": "벽 너머 실내 공간 연출",
+      "title": "문 뒤 공간 연출",
       "steps": [
-        "Audio 소스가 있는 게임 오브젝트에 Audio Low Pass Filter를 추가합니다.",
-        "Cutoff Frequency를 1500Hz 이하로 낮춰 고음역을 차단합니다.",
-        "플레이어가 문을 열면 Script로 필터를 비활성화하여 소리를 선명하게 되돌립니다."
+        "Audio Source가 있는 오브젝트에 Audio Low Pass Filter를 추가한다.",
+        "Cutoff Frequency를 낮춰 고음역을 차단한다.",
+        "문을 열고 닫는 상태에 따라 Cutoff Frequency 값을 변경한다."
       ]
     },
     {
-      "title": "수중 잠수 사운드",
+      "title": "안개 효과와 사운드 연출",
       "steps": [
-        "물속에 들어가는 트리거 영역에 Script를 배치합니다.",
-        "트리거 진입 시 Audio Low Pass Filter의 Cutoff Frequency를 600Hz까지 급격히 낮춥니다.",
-        "먹먹한 수중 사운드 효과를 완성합니다."
+        "Visual 안개 효과가 있는 지역에 Audio Listener를 배치한다.",
+        "Audio Listener에 Audio Low Pass Filter를 추가한다.",
+        "필터를 활성화하여 거리에 따른 고주파 사운드를 감쇠시킨다."
+      ]
+    },
+    {
+      "title": "거리별 사운드 감쇠",
+      "steps": [
+        "Rolloff 곡선을 활용해 Audio Source와 Audio Listener 사이의 거리를 설정한다.",
+        "거리에 따라 Cutoff Frequency가 자동으로 조절되도록 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "Cutoff Frequency를 너무 낮게 설정하여 소리가 아예 들리지 않음 → 값을 1000Hz 이상으로 높여 소리를 복구합니다.",
-    "Audio Source가 없는 오브젝트에 필터를 추가함 → Audio Source 컴포넌트가 먼저 부착되어 있는지 확인합니다."
+    "Cutoff Frequency 값이 너무 낮아 소리가 안 들림 → 기본값인 5000.0Hz 부근으로 값을 높인다.",
+    "필터가 적용되지 않음 → Audio Source나 Audio Listener에 컴포넌트가 올바르게 부착되었는지 확인한다."
   ],
   "related": [
     "Audio Source",
@@ -78,5 +83,10 @@
   ],
   "at": "2026-12-01T00:09:08.012957+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Audio%20Low%20Pass%20Filter",
-  "vid_ok": "2026-12-21T16:53:25+00:00"
+  "vid_ok": "2026-12-21T16:53:25+00:00",
+  "improved_at": "2026-12-22T16:41:28.677709+00:00",
+  "improve_note": "공식 문서의 속성 범위와 설명에 맞춰 단계를 간소화하고 실무 예시를 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T16:41:28.677709+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,18 @@
   "group": "애니메이션",
   "name": "Root Motion",
   "title": "루트 모션 — 애니메이션의 이동값을 캐릭터 트랜스포트에 실제로 반영하는 설정",
-  "summary": "Unity Root Motion은 캐릭터의 애니메이션 데이터에 포함된 위치 이동 값을 활용해 게임 오브젝트의 Transform을 직접 제어하는 기능입니다. 애니메이션과 물리 이동의 어긋남을 막고 자연스러운 움직임을 만듭니다.",
+  "summary": "Unity Animation 시스템에서 Root Motion 기능을 활용해 애니메이션 클립의 위치와 회전 값을 캐릭터 이동에 반영하는 방법을 다룹니다.",
   "when": [
-    "제자리에서 걷거나 뛰는 애니메이션을 실제 월드 좌표 이동으로 전환할 때",
-    "달리기 중 급정지나 점프 등 발 미끄러짐(Foot Slipping) 없이 정밀한 착지가 필요할 때",
-    "몬스터나 캐릭터가 공격 모션 중 앞으로 전진하는 거리감을 애니메이션에 정확히 맞출 때"
+    "제자리에서 걷는 애니메이션 클립을 실제 월드 좌표 이동으로 전환할 때",
+    "달리기나 점프 동작에서 발 미끄러짐 없이 정확한 이동 거리를 맞출 때",
+    "애니메이션 클립의 회전과 높이 변화를 캐릭터 트랜스폼에 적용할 때"
   ],
   "steps": [
-    "Project 창에서 애니메이션 FBX 파일을 선택하고 Inspector 창에서 Rig 탭을 확인합니다.",
-    "Animation 탭으로 이동하여 스크롤을 내려 Root Transform 설정 영역을 찾습니다.",
-    "Root Transform Rotation과 Root Transform Position(Y) 등의 Bake 옵션을 필요에 맞게 조정합니다.",
-    "Hierarchy 창에서 캐릭터(Animator 컴포넌트 포함)를 선택하고 Inspector에서 Apply Root Motion 옵션을 체크합니다.",
-    "애니메이션 재생 시 캐릭터가 애니메이션 움직임에 따라 올바르게 이동하는지 Scene 뷰에서 확인합니다.",
-    "필요한 경우 Animator Controller와 Script를 연동해 OnAnimatorMove() 함수로 위치 값을 직접 제어합니다."
+    "Project 창에서 애니메이션 FBX 파일을 선택합니다.",
+    "Inspector 패널에서 Animation 탭을 엽니다.",
+    "스크롤을 내려 Root Transform Rotation, Root Transform Position (Y), Root Transform Position (XZ) 설정을 찾습니다.",
+    "Bake into Pose 옵션을 조정하여 모션의 회전과 위치 값을 포즈에 고정할지 결정합니다.",
+    "Based Upon과 Offset 값을 설정하여 클립의 방향을 지정합니다."
   ],
   "params": [
     {
@@ -47,26 +46,32 @@
   ],
   "examples": [
     {
-      "title": "제자리 걷기 애니메이션을 월드 이동으로 전환하기",
+      "title": "직진 보행 애니메이션의 방향 설정",
       "steps": [
-        "애니메이션 Import Settings의 Animation 탭을 엽니다.",
-        "Root Transform Position (XZ)의 Bake Into Pose를 끕니다.",
-        "Inspector에서 Apply Root Motion을 체크해 Viewport에서 전진하는지 확인합니다."
+        "애니메이션 클립의 Animation 탭을 엽니다.",
+        "Root Transform Rotation의 Based Upon을 Body Orientation으로 설정합니다.",
+        "Straight walk 클립에서 초록색 표시등이 켜지는지 확인합니다."
       ]
     },
     {
-      "title": "제자리 공격 모션 중 전진 거리 제어하기",
+      "title": "루트 회전 고정하기",
       "steps": [
-        "공격 애니메이션의 이동 구간만 Bake Into Pose를 끕니다.",
-        "캐릭터 Controller Script에서 OnAnimatorMove()를 오버라이드합니다.",
-        "애니메이션 루트 모션 속도와 캐릭터 이동 속도를 동기화합니다."
+        "Root Transform Rotation에서 Bake into Pose를 체크합니다.",
+        "캐릭터 오브젝트가 클립에 의해 회전하지 않고 일정한 방향을 유지하는지 확인합니다."
+      ]
+    },
+    {
+      "title": "높이 변화 고정하기",
+      "steps": [
+        "Root Transform Position (Y) 항목을 선택합니다.",
+        "Bake into Pose를 체크하여 Y축 컴포넌트가 일정하게 유지되도록 합니다."
       ]
     }
   ],
   "mistakes": [
-    "Apply Root Motion이 꺼져 있음 → 캐릭터가 애니메이션을 재생하지만 제자리에 멈춰 있는 경우, Animator 컴포넌트의 Apply Root Motion을 체크합니다.",
-    "Root Motion이 켜져 있으나 루트 본이 없음 → 'Root motion is enabled on skeletal mesh but no root bone found' 경고가 발생하며, 3D 모델링 툴에서 최상위 루트 본 구조를 확인하고 재임포트합니다.",
-    "지면 아래로 가라앉거나 공중에 뜸 → Root Transform Position (Y)의 Bake Into Pose 설정을 올바르게 조정하여 높이 값을 맞춥니다."
+    "회전 값이 이상하게 적용됨 → Based Upon 설정이 올바르지 않은 경우, 스트레이프 모션에는 Offset을 수동으로 조절합니다.",
+    "캐릭터 높이가 흔들림 → Root Transform Position (Y)의 Bake into Pose가 꺼져 있어 높이가 변하므로, 체크하여 고정합니다.",
+    "회전이 적용되지 않음 → Root Transform Rotation의 Bake into Pose가 켜져 있어 회전이 차단된 경우이므로 옵션을 해제합니다."
   ],
   "related": [
     "Animator",
@@ -105,5 +110,10 @@
     "fix_hint": "유니티 루트 모션 설정 과정과 주요 파라미터 역할을 명확한 순서대로 정리하여 학습 가이드의 완성도를 높입니다."
   },
   "doc_old": "https://www.google.com/search?q=Unity%20Root%20Motion",
-  "vid_ok": "2026-12-21T18:51:59+00:00"
+  "vid_ok": "2026-12-21T18:51:59+00:00",
+  "improved_at": "2026-12-22T16:40:57.340409+00:00",
+  "improve_note": "제공된 공식 문서 텍스트에 등장하는 Root Transform, Bake into Pose, Based Upon, Offset, Root Transform Rotation, Root Transform Position (Y) 내용을 바탕으로 메뉴 경로와 설정 단계를 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T16:40:57.340409+00:00",
+  "checked_by": "ai-doc"
 }

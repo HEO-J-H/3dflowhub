@@ -5,19 +5,19 @@
   "group": "UI 및 그래픽",
   "name": "Sorting Group",
   "title": "Sorting Group — 렌더러 컴포넌트들을 그룹으로 묶어 렌더링 순서와 정렬 레이어를 일괄 관리하는 컴",
-  "summary": "Unity의 Sorting Group은 2D 스프라이트와 UI 요소들의 렌더링 순서를 계층 구조 단위로 일괄 관리하는 컴포넌트입니다. 복잡한 캐릭터나 UI 프리팹의 겹침 현상을 체계적으로 정리할 수 있습니다.",
+  "summary": "Unity의 Sorting Group은 2D GameObjects 그룹의 렌더링 순서를 결정하는 컴포넌트입니다. 복잡한 캐릭터나 하위 스프라이트들의 레이어 꼬임 현상을 체계적으로 정리할 때 씁니다.",
   "when": [
     "여러 개의 스프라이트로 구성된 2D 캐릭터 프리팹의 앞뒤 관계를 통째로 관리할 때",
-    "UI 패널이나 팝업창 내부에 포함된 여러 요소들이 다른 오브젝트와 꼬이지 않게 렌더링 순서를 묶고 싶을 때",
-    "Particle 효과와 2D 스프라이트가 겹치는 위치에서 정확한 레이어 순서를 보장해야 할 때"
+    "부모 오브젝트 단위로 Sorting Layer와 Order in Layer를 한꺼번에 적용하고 싶을 때",
+    "계층 구조 내 3D 오브젝트를 2D처럼 정렬하거나 루트 기준으로 렌더링 위치를 고정할 때"
   ],
   "steps": [
-    "Hierarchy 창에서 Sorting Group을 적용할 부모 GameObject를 선택합니다.",
-    "Inspector 창 하단의 Add Component 버튼을 클릭합니다.",
-    "검색창에 Sorting Group을 입력하고 컴포넌트를 추가합니다.",
-    "Sorting Layer 드롭다운에서 원하는 렌더링 레이어를 선택합니다.",
-    "Order in Layer 값을 조절하여 부모 단위의 전체 렌더링 순서를 결정합니다.",
-    "뷰포트나 Game 뷰에서 하위 스프라이트들이 올바른 순서로 겹쳐지는지 확인합니다."
+    "Hierarchy 창에서 2D GameObjects 그룹의 부모 GameObject를 선택한다.",
+    "Inspector 패널에서 Add Component를 누른다.",
+    "Sorting Group 컴포넌트를 검색해 추가한다.",
+    "Sorting Layer 드롭다운에서 원하는 렌더링 레이어를 선택한다.",
+    "Order in Layer 값을 입력해 세부 정렬 순서를 지정한다.",
+    "Sorting Type 옵션에서 Default, Sort at Root, Sort 3D as 2D 중 정렬 방식을 고른다."
   ],
   "params": [
     {
@@ -33,23 +33,31 @@
     {
       "title": "2D 캐릭터 파츠 묶음 정렬",
       "steps": [
-        "캐릭터의 루트 GameObject에 Sorting Group을 추가합니다.",
-        "Sorting Layer를 Characters로 설정합니다.",
-        "머리, 몸통, 무기 등의 하위 스프라이트들은 로컬 Order 값만 조정합니다."
+        "캐릭터 루트 오브젝트에 Sorting Group을 추가한다.",
+        "Sorting Layer를 지정해 배경과 분리한다.",
+        "하위 스프라이트들의 상대적 순서를 유지하며 그룹 전체를 관리한다."
       ]
     },
     {
-      "title": "UI 팝업창 레이어 분리",
+      "title": "루트 기준으로 그룹 정렬하기",
       "steps": [
-        "팝업창 루트 오브젝트에 Sorting Group을 추가합니다.",
-        "Order in Layer 값을 배경 UI보다 높은 숫자로 설정합니다.",
-        "팝업 내부의 버튼과 텍스트가 배경 뒤로 파묻히는 현상을 방지합니다."
+        "Sorting Type을 Sort at Root로 변경한다.",
+        "상위 Sorting Group의 영향을 무시하고 최상위 레벨에서 정렬되도록 설정한다."
+      ]
+    },
+    {
+      "title": "3D 오브젝트를 2D처럼 정렬하기",
+      "steps": [
+        "그룹 내 3D GameObjects가 포함된 프리팹에 Sorting Group을 추가한다.",
+        "Sorting Type을 Sort 3D as 2D로 설정한다.",
+        "z값을 무시하고 2D와 동일한 기준으로 정렬한다."
       ]
     }
   ],
   "mistakes": [
-    "하위 스프라이트에만 Order in Layer를 주고 부모에 Sorting Group을 안 쓴 경우 → 루트 GameObject에 Sorting Group 컴포넌트를 추가하세요.",
-    "서로 다른 Sorting Group 간의 순서가 꼬이는 경우 → 각 부모 Sorting Group의 Order in Layer 값을 명확하게 분리하세요."
+    "하위 오브젝트와 부모의 레이어가 섞여서 정렬이 깨져요 → 부모 GameObject에 Sorting Group을 추가해 자식들을 하나의 그룹으로 묶는다.",
+    "상위 그룹의 영향을 받아 정렬 위치가 의도와 달라져요 → Sorting Type을 Sort at Root로 설정해 부모 Sorting Group을 무시한다.",
+    "3D 오브젝트의 z값이 2D 정렬을 방해해요 → Sorting Type을 Sort 3D as 2D로 변경해 z값을 무시하고 정렬한다."
   ],
   "related": [
     "Sprite Renderer",
@@ -79,5 +87,10 @@
   ],
   "at": "2026-11-28T00:27:26.474404+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Sorting%20Group",
-  "vid_ok": "2026-12-21T14:51:45+00:00"
+  "vid_ok": "2026-12-21T14:51:45+00:00",
+  "improved_at": "2026-12-22T16:39:40.506148+00:00",
+  "improve_note": "제공된 Unity 공식 문서 내용을 바탕으로 Sorting Layer, Order in Layer, Sorting Type 속성과 단계를 정리함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T16:39:40.506148+00:00",
+  "checked_by": "ai-doc"
 }
