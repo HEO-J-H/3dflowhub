@@ -5,17 +5,18 @@
   "group": "모델링",
   "name": "Shadowbox",
   "title": "ShadowBox — 실루엣으로 형태",
-  "summary": "ZBrush의 ShadowBox 기능으로 2D 실루엣 드로잉을 3차원 Base 메쉬로 변환하는 방법을 안내합니다. 복잡한 형태나 HardSurface 초안을 잡을 때 씁니다.",
+  "summary": "ZBrush의 ShadowBox 기능으로 2D 실루엣 드로잉을 3차원 Base 메쉬로 변환하는 방법을 안내합니다. 복잡한 형태나 초기 모델링 초안을 빠르게 잡을 때 씁니다.",
   "when": [
-    "복잡한 Base 메쉬를 2D 실루엣 드로잉으로 빠르게 만들고 싶을 때",
-    "대칭 구조의 기계 부품이나 갑옷 외형을 직관적으로 잡을 때",
-    "원하는 두께를 가진 입체 형태를 Mask 드로잉만으로 생성할 때"
+    "복잡한 3D 모델의 뼈대가 될 Base 메쉬를 빠르게 만들고 싶을 때",
+    "2D 실루엣 드로잉만으로 직관적인 입체 형태의 초안을 잡을 때",
+    "정밀한 스컬프팅에 앞서 대략적인 볼륨과 비율을 먼저 구성할 때"
   ],
   "steps": [
-    "Tool 패널 → Initialize → ShadowBox를 눌러 메쉬 생성",
-    "Tool 패널의 ShadowBox 슬라이더로 Resolution 조절",
-    "Ctrl 키를 누른 채 캔버스에 Mask를 그려 측면·정면·상단 실루엣 편집",
-    "Geometry 패널에서 Resolution을 높여 디테일 스컬프팅 진행"
+    "Polymesh3D 오브젝트를 선택한 상태에서 Tool 패널 → Geometry → ShadowBox 메뉴로 이동합니다.",
+    "ShadowBox를 켜기 전에 Tool 패널의 Geometry 아래 Resolution 슬라이더로 Resolution를 설정합니다.",
+    "P Hotkey를 눌러 원근 뷰를 직교 뷰로 전환하고, 투영면의 Mask가 잘 보이도록 Ghost 투명도를 켭니다.",
+    "Ctrl 키를 누른 채 캔버스에 Mask를 그려 세 면의 실루엣을 편집합니다.",
+    "모델 형태가 완성되면 ShadowBox 버튼을 꺼서 편집 모드를 종료하고 스컬프팅을 시작합니다."
   ],
   "params": [
     {
@@ -43,32 +44,33 @@
     {
       "title": "기본 형태 빠르게 빚기",
       "steps": [
-        "Tool 패널에서 큐빅 메쉬 선택",
-        "Initialize → ShadowBox를 켜서 3면 드로잉 모드 진입",
-        "Ctrl 키로 각 면에 실루엣 Mask를 그려 메쉬 생성"
+        "Polymesh3D 오브젝트를 선택하고 Tool 패널의 Geometry 메뉴에서 ShadowBox를 켭니다.",
+        "Ctrl + Alt 키를 누른 채 캔버스 전체를 드래그해 기존 Mask를 모두 지웁니다.",
+        "Ctrl 키와 Mask 브러시로 정면과 측면 평면에 원하는 실루엣을 그립니다."
       ]
     },
     {
-      "title": "대칭 구조의 갑옷 파츠 만들기",
+      "title": "낮은 Resolution로 초안 잡기",
       "steps": [
-        "Transform 패널에서 X축 Symmetry 활성화",
-        "ShadowBox 상태에서 정면 투영면에 대칭 Mask 드로잉",
-        "두께와 형태를 실시간으로 확인하며 두꺼운 패널 완성"
+        "ShadowBox 활성화 전 Resolution 값을 낮게 설정하여 불필요한 폴리곤 생성을 막습니다.",
+        "단순한 스트로크로 기본 형태의 Base 메쉬를 먼저 생성합니다.",
+        "ShadowBox를 끈 뒤 ZBrush 브러시와 서브디비전을 활용해 세부 형태를 다듬습니다."
       ]
     },
     {
-      "title": "HardSurface Base 메쉬 제작",
+      "title": "단단한 모서리의 HardSurface 제작",
       "steps": [
-        "ShadowBox Resolution을 적절히 높여 격자 선명도 확보",
-        "직선 Mask와 도형 브러시를 조합해 기계적 형태 빚기",
-        "Polygroup 경계를 활용해 HardSurface 스컬프팅 준비"
+        "직교 뷰 상태에서 작업 면이 캔버스에 정확히 마주 보도록 정렬합니다.",
+        "Mask 사각형 브러시와 LazyMouse 기능을 조합해 깔끔하고 반듯한 선을 긋습니다.",
+        "여러 투영면에 겹치는 Mask 영역을 조절해 입체적인 기계 부품의 초안을 완성합니다."
       ]
     }
   ],
   "mistakes": [
-    "ShadowBox 결과물이 너무 각져 보여요 → Tool → Initialize의 Resolution 값을 높여 Resolution를 올린다",
-    "Mask가 지워지지 않아요 → Ctrl 키를 누른 채 Mask 영역 바깥을 드래그해 해당 영역을 지운다",
-    "입체 형태가 한쪽 면에만 반영돼요 → 캔버스 빈 곳을 드래그해 시점을 돌려가며 다른 투영면에 Mask를 그린다"
+    "ShadowBox 결과물이 너무 거칠고 각져 보여요 → Resolution 설정이 너무 낮기 때문이므로, 활성화 전 Resolution를 높이거나 세부 스컬프팅 단계에서 브러시로 다듬는다.",
+    "원본 3D 모델이 사라졌어요 → ShadowBox는 기존 메쉬를 대체하는 편집 모드이므로, 시작하기 전에 미리 Clone을 만들어 원본을 보존한다.",
+    "Mask가 잘 지워지지 않아요 → Ctrl + Alt 키를 누른 채 전체 영역을 드래그하거나 일반 Mask 브러시로 원하지 않는 부분을 지운다",
+    "입체 형태가 찌그러져요 → ShadowBox 안팎을 여러 번 드나들면 투영 계산으로 인해 수정 사항이 손실될 수 있으므로 안에서 작업을 최대한 마친다"
   ],
   "related": [
     "Render",
@@ -96,8 +98,11 @@
     "ShadowBox"
   ],
   "at": "2026-11-09T01:37:55.244674+00:00",
-  "improved_at": "2026-12-21T23:54:00.299185+00:00",
-  "improve_note": "ShadowBox 관련 메뉴 경로와 실수를 정비하고, 자연스러운 한국어 표현으로 다듬음",
+  "improved_at": "2026-12-22T09:58:50.707120+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 잘못된 메뉴 경로(Initialize 등)와 부정확한 파라미터(Box Size 등)를 수정하고 실제 ZBrush 4 문서 기준의 Geometry 메뉴 경로와 Resolution 설정 과정으로 바로잡았습니다.",
   "vid_ok": "2026-12-21T18:42:05+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Shadowbox"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Shadowbox",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T09:58:50.707120+00:00",
+  "checked_by": "ai-doc"
 }

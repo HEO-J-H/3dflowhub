@@ -5,17 +5,18 @@
   "group": "모델링",
   "name": "Smooth brush",
   "title": "Smooth — 매끄럽게(Shift)",
-  "summary": "ZBrush의 Smooth 브러시는 스컬프팅 과정에서 거칠어진 표면을 부드럽게 문지르며 노이즈를 제거하고 형태를 정돈하는 기본 도구로, 다이나메시 실행 후나 경계선 부위를 자연스럽게 연결할 때 쓴다.",
+  "summary": "ZBrush의 Smooth Brush Modifiers 기능으로 스무딩 브러시의 작동 방식을 설정하는 방법이다. 브러시 크기, 최소 포인트 수, 가중치 모드를 조절해 표면을 정돈할 때 쓴다.",
   "when": [
-    "다이나메시나 래비어메시 실행 후 울퉁불퉁해진 표면을 다듬을 때",
-    "클레이 빌드나 댐스표 브러시로 작업한 경계선을 부드럽게 연결할 때",
-    "불필요한 디테일을 지우고 매끈한 기본 볼륨을 다시 잡을 때"
+    "ZBrush의 Smooth 브러시 세부 설정으로 표면 다듬기 방식을 제어할 때",
+    "스트로크 방향이나 폴리그룹 경계를 유지하며 노이즈를 정돈할 때",
+    "스무딩 알고리즘의 작동 방식을 서브디비전이나 밸런스 기준으로 변경할 때"
   ],
   "steps": [
-    "키보드에서 Shift 키를 누릅니다.",
-    "Shift 키를 유지한 상태로 ZBrush Viewport의 모델 표면 위를 드래그합니다.",
-    "브러시가 일시적으로 Smooth 브러시로 전환되면서 거친 노이즈가 정리되는지 확인합니다.",
-    "Shift 키를 떼어 원래 사용하던 브러시로 돌아갑니다."
+    "브러시 Palette 하위의 Brush > Smooth Brush Modifiers 메뉴를 엽니다.",
+    "Alt Brush Size 슬라이더로 Shift 키를 누를 때 적용될 브러시 크기 변화를 설정합니다.",
+    "Min Connected Pts 슬라이더를 조절하여 스무딩이 적용될 최소 포인트 개수를 맞춥니다.",
+    "Weighted Smooth Mode에서 표면 상호작용 방식을 9가지 모드 중 선택합니다.",
+    "Weight Strength 슬라이더를 조정하여 선택한 모드의 강도를 제어합니다."
   ],
   "params": [
     {
@@ -33,33 +34,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 얼굴 피부 매끄럽게 다듬기",
+      "title": "폴리곤 밀도에 따른 스무딩 제어하기",
       "steps": [
-        "Standard 브러시로 콧등과 광대 라인을 거칠게 스케치합니다.",
-        "Shift 키를 눌러 Smooth 브러시로 전환합니다.",
-        "경계선 부위를 부드럽게 문질러 자연스러운 피부 굴곡을 만듭니다."
+        "Brush > Smooth Brush Modifiers 메뉴를 엽니다.",
+        "Min Connected Pts 슬라이더를 높여 큰 브러시 크기에서도 세밀한 스무딩만 적용되도록 설정합니다.",
+        "모델 표면을 스무딩하여 특정 영역의 변화를 억제합니다."
       ]
     },
     {
-      "title": "HardSurface 모서리 부드럽게 정리하기",
+      "title": "스트로크 방향으로만 스무딩 적용하기",
       "steps": [
-        "TrimDynamic 브러시로 평면을 깎아냅니다.",
-        "Shift 키를 눌러 Smooth 브러시로 모서리 주변의 미세한 튀어나옴을 정리합니다."
+        "Weighted Smooth Mode를 Stroke Direction으로 설정합니다.",
+        "스트로크를 따라 모델 표면을 정리합니다.",
+        "디테일 손실을 최소화하면서 마지막 브러시 스트로크 자국을 부드럽게 다듬습니다."
       ]
     },
     {
-      "title": "다이나메시 실행 후 표면 정돈하기",
+      "title": "그룹 경계와 모서리 유지하며 다듬기",
       "steps": [
-        "Dynamesh를 실행하여 메쉬 구조를 재정렬합니다.",
-        "울퉁불퉁해진 영역에 Shift 키를 누른 채 브러시를 문지릅니다.",
-        "볼륨 손실을 줄이면서 매끈한 표면을 확보합니다."
+        "Weighted Smooth Mode에서 Groups Border 또는 Creased Edges 모드를 선택합니다.",
+        "Weight Strength 슬라이더로 강도를 조절합니다.",
+        "폴리그룹 경계와 주름진 모서리 형태를 유지한 채 표면을 매끄럽게 정돈합니다."
       ]
     }
   ],
   "mistakes": [
-    "전체 모델을 과도하게 문지름 → 주요 형태와 날카로운 디테일이 무너짐. 꼭 필요한 부분만 부분적으로 Shift 문지르기",
-    "너무 낮은 폴리곤 상태에서 강하게 스무딩함 → 메쉬가 찌그러짐. Divide를 높이거나 Dynamesh로 밀도 확보 후 사용",
-    "브러시 선택 메뉴를 복잡하게 찾음 → Shift 키를 누르면 임시로 Smooth 브러시가 활성화되므로 별도의 Palette 조작이 불필요함"
+    "스무딩이 전체적으로 너무 강하게 적용됨 → Min Connected Pts 슬라이더를 높여 적용 범위를 좁힌다.",
+    "그룹 경계선이 뭉개짐 → Weighted Smooth Mode를 Groups Border로 설정해 경계선을 유지한다.",
+    "모서리가 부드럽게 변해 날카로움이 사라짐 → Creased Edges 모드를 켜서 크리스 라인을 보호한다."
   ],
   "related": [
     "Dynamesh",
@@ -88,8 +90,11 @@
     "Smooth"
   ],
   "at": "2026-11-09T00:35:36.839276+00:00",
-  "improved_at": "2026-12-21T22:17:35.401202+00:00",
-  "improve_note": "문맥을 정돈하고 어색한 표현을 다듬음",
+  "improved_at": "2026-12-22T09:58:29.718865+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Smooth Brush Modifiers의 실제 슬라이더와 모드 설정 값으로 단계를 수정함",
   "vid_ok": "2026-12-21T15:44:55+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Smooth%20brush"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Smooth%20brush",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T09:58:29.718865+00:00",
+  "checked_by": "ai-doc"
 }
