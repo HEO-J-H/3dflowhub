@@ -5,19 +5,18 @@
   "group": "물리 및 시뮬레이션",
   "name": "Cloth",
   "title": "클로스 — 의류나 깃발 등 천의 자연스러운 물리 움직임과 바람 반응을 시뮬레이션하는 컴포넌트",
-  "summary": "Unity Cloth는 게임 엔진 내에서 캐릭터의 의복이나 깃발 등에 물리 법칙을 적용하여 자연스러운 천의 움직임과 주름을 실시간으로 시뮬레이션하는 컴포넌트입니다.",
+  "summary": "Unity Cloth는 게임 내에서 캐릭터의 의복이나 깃발 등에 물리 법칙을 적용하여 천의 움직임과 주름을 실시간으로 시뮬레이션하는 컴포넌트입니다. 망토가 휘날리거나 깃발이 바람에 날리는 연출에 사용합니다.",
   "when": [
-    "캐릭터가 이동하거나 달릴 때 코트나 망토가 바람에 휘날리도록 만들 때",
-    "깃발이나 커튼 등 주변 환경 오브젝트가 물리적으로 움직이게 만들 때",
-    "천 재질의 액세서리가 캐릭터의 동작에 맞춰 자연스럽게 흔들리게 할 때"
+    "캐릭터가 이동할 때 코트나 망토가 자연스럽게 휘날리도록 만들 때",
+    "깃발이나 커튼 등 주변 환경 오브젝트가 물리적으로 움직이게 할 때",
+    "천 재질의 액세서리가 캐릭터 동작에 맞춰 흔들리게 할 때"
   ],
   "steps": [
-    "Hierarchy 창에서 천 시뮬레이션을 적용할 Skinned Mesh Renderer가 포함된 캐릭터 오브젝트를 선택합니다.",
-    "Inspector 패널 하단의 Add Component 버튼을 클릭합니다.",
-    "검색창에 Cloth를 입력하고 선택하여 컴포넌트를 추가합니다.",
-    "Inspector의 Cloth 패널에서 Edit Cloth를 클릭하여 시뮬레이션에 사용할 Vertex를 선택합니다.",
-    "Constraints 탭에서 Max Distance 값을 조절하여 천이 늘어나는 범위를 설정합니다.",
-    "Scene 뷰에서 결과를 확인하며 Stretchy, Bending 등의 물리 속성 값을 미세 조정합니다."
+    "Hierarchy 창에서 천 시뮬레이션을 적용할 Skinned Mesh Renderer가 포함된 캐릭터나 오브젝트를 선택한다.",
+    "Inspector 패널 하단의 Add Component를 클릭한다.",
+    "검색창에 Cloth를 입력하여 컴포넌트를 추가한다.",
+    "Inspector의 Cloth 패널에서 Edit Cloth를 선택해 시뮬레이션에 사용할 Vertex를 지정한다.",
+    "Constraints 탭에서 Max Distance와 Stretchy 값을 조절해 천의 물리 범위를 설정한다."
   ],
   "params": [
     {
@@ -49,24 +48,32 @@
     {
       "title": "캐릭터 망토 휘날림 구현",
       "steps": [
-        "망토 오브젝트에 Cloth 컴포넌트를 추가합니다.",
-        "Edit Cloth 모드에서 망토가 캐릭터 어깨에 고정될 상단 Vertex의 Max Distance를 0으로 설정합니다.",
-        "하단으로 갈수록 Max Distance 값을 높여 자유롭게 움직이도록 칠합니다."
+        "망토 오브젝트에 Cloth 컴포넌트를 추가한다.",
+        "Edit Cloth 모드에서 망토가 어깨에 고정될 상단 Vertex의 Max Distance를 0으로 설정한다.",
+        "하단 영역은 Max Distance 값을 높여 자유롭게 움직이도록 지정한다."
       ]
     },
     {
       "title": "바람에 흔들리는 깃발",
       "steps": [
-        "깃대와 맞닿은 깃발의 왼쪽 모서리 버텍스들을 고정(Max Distance = 0)합니다.",
-        "나머지 영역의 Max Distance 값을 높여 바람에 잘 날리도록 설정합니다.",
-        "Wind Zone을 생성하여 깃발이 바람 방향에 맞춰 펄럭이게 연동합니다."
+        "깃대와 맞닿은 깃발의 모서리 Vertex를 고정한다.",
+        "나머지 영역의 Max Distance 값을 높여 바람에 잘 날리도록 설정한다.",
+        "Wind Zone을 배치해 깃발이 바람 방향에 맞춰 펄럭이도록 연동한다."
+      ]
+    },
+    {
+      "title": "천 재질의 의상 세팅",
+      "steps": [
+        "캐릭터 의상 메쉬에 Cloth 컴포넌트를 추가한다.",
+        "Capsule Colliders 목록에 캐릭터의 신체 콜라이더를 등록한다.",
+        "Stretching Stiffness와 Bending Stiffness 값을 조절해 옷의 뻣뻣함을 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "메쉬의 폴리곤 수가 너무 적은 경우 → 충분한 세그먼트(폴리곤)를 가진 메쉬를 임포트하여 부드러운 주름이 잡히도록 합니다.",
-    "옷이 캐릭터 몸을 그대로 통과하는 경우 → Capsule Colliders 속성을 설정하여 캐릭터의 팔다리 콜라이더와 충돌하도록 지정합니다.",
-    "맥스 디스턴스 설정 누락으로 천이 고정되지 않고 떨어지는 경우 → Edit Cloth 모드에서 고정할 영역의 Vertex 선택 후 Max Distance를 0으로 설정합니다."
+    "메쉬의 폴리곤 수가 너무 적은 경우 → 충분한 Vertex를 가진 메쉬를 사용해 부드러운 주름이 잡히도록 한다.",
+    "옷이 캐릭터 몸을 그대로 통과하는 경우 → Capsule Colliders 속성에 캐릭터의 팔다리 콜라이더를 추가한다.",
+    "맥스 디스턴스 설정 누락으로 천이 고정되지 않고 떨어지는 경우 → Edit Cloth 모드에서 고정할 영역의 Vertex를 선택하고 Max Distance를 0으로 설정한다."
   ],
   "related": [
     "Skinned Mesh Renderer",
@@ -98,5 +105,10 @@
   ],
   "at": "2026-11-25T00:43:01.034092+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Cloth",
-  "vid_ok": "2026-12-21T18:42:08+00:00"
+  "vid_ok": "2026-12-21T18:42:08+00:00",
+  "improved_at": "2026-12-22T15:00:05.431891+00:00",
+  "improve_note": "문서에 com.unity.modules.cloth 내장 패키지로 등재된 Cloth 기능을 바탕으로, 단계와 예시를 자연스러운 한국어 평서문으로 다듬음.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T15:00:05.431891+00:00",
+  "checked_by": "ai-doc"
 }

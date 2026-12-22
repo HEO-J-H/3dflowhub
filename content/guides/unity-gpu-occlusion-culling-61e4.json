@@ -5,18 +5,17 @@
   "group": "프로젝트 최적화",
   "name": "GPU Occlusion Culling",
   "title": "GPU 오클루전 컬링 — GPU를 활용하여 시야에서 벗어난 오브젝트의 렌더링을 생략하는 최적화 기능",
-  "summary": "Unity의 GPU Occlusion Culling은 카메라 시야에서 가려진 오브젝트를 CPU 대신 GPU에서 빠르게 판단하여 렌더링 부하를 덜어주는 고성능 최적화 기능입니다. 복잡한 대형 씬에서 프레임 레이트를 극적으로 높여줍니다.",
+  "summary": "Unity의 GPU Occlusion Culling은 CPU 대신 GPU를 사용하여 카메라 시야에서 가려진 오브젝트를 렌더링에서 제외하는 최적화 기능입니다. 수많은 오브젝트가 배치된 씬에서 렌더링 성능을 개선할 때 씁니다.",
   "when": [
-    "오픈월드나 대형 실내 건축 시각화처럼 수많은 오브젝트가 배치된 씬에서 프레임 저하가 발생할 때",
-    "기존 CPU 기반 Occlusion Culling으로 인해 오히려 CPU 연산 병목 현상이 생길 때",
-    "모바일 기기나 저사양 하드웨어 환경에서 렌더링 성능을 극한까지 끌어올려야 할 때"
+    "많은 오브젝트가 서로 가려져 있는 씬에서 렌더링 속도를 높여야 할 때",
+    "GPU Resident Drawer를 활성화한 프로젝트에서 컬링 부움을 최적화할 때",
+    "깊이 텍스트(depth texture) 기반으로 오브젝트 가시성을 판별하고 싶을 때"
   ],
   "steps": [
-    "Project 창에서 Mouse 우클릭 후 Rendering Settings 또는 관련 파이프라인 설정(URP / HDRP)을 엽니다.",
-    "Camera 컴포넌트 또는 렌더링 파이프라인 에셋에서 Occlusion Culling 옵션을 활성화합니다.",
-    "씬에 배치된 정적 오브젝트(벽, 기둥 등)를 선택하고 Inspector 패널 우측 상단의 Static 드롭다운에서 Occluder Static 또는 Occludee Static을 체크합니다.",
-    "Window 메뉴에서 Rendering → Occlusion Culling을 선택하여 Occlusion 창을 엽니다.",
-    "오른쪽 아래의 Bake 버튼을 눌러 컬링 데이터를 생성하고 Viewport에서 결과를 확인합니다."
+    "GPU Resident Drawer를 활성화합니다.",
+    "활성 Universal Renderer 에셋을 엽니다.",
+    "Renderer 설정에서 GPU Occlusion 옵션을 활성화합니다.",
+    "Rendering Statistics 오버레이나 Rendering Debugger로 컬링 결과를 확인합니다."
   ],
   "params": [
     {
@@ -42,25 +41,34 @@
   ],
   "examples": [
     {
-      "title": "대형 실내 복도 최적화",
+      "title": "동일한 메시를 사용하는 다중 오브젝트 씬",
       "steps": [
-        "벽과 문 구조물에 Occluder Static을 적용합니다.",
-        "복도 안쪽에 배치된 소품들에 Occludee Static을 체크합니다.",
-        "Bake를 실행하여 코너를 돌았을 때 보이지 않는 방 내부 연산이 제외되는지 확인합니다."
+        "여러 오브젝트가 같은 메시를 사용하도록 배치합니다.",
+        "Universal Renderer에서 GPU Occlusion을 켭니다.",
+        "렌더링 통계에서 드로우 콜과 속도 향상을 확인합니다."
       ]
     },
     {
-      "title": "도시 빌딩 군 렌더링 가속",
+      "title": "복잡한 오클루전 구조의 실내 씬",
       "steps": [
-        "대형 빌딩 메시들에 Occluder Static을 설정합니다.",
-        "빌딩 사이에 가려진 가로등과 차량에 Occludee Static을 부여합니다.",
-        "카메라 이동 시 시야각 바깥의 빌딩들이 렌더링에서 빠지는지 프레임 레이트로 검증합니다."
+        "오브젝트가 겹쳐서 가려지는 영역을 구성합니다.",
+        "Rendering Debugger를 열어 오클루전 상태를 확인합니다.",
+        "프레임 레이트 변화를 모니터링합니다."
+      ]
+    },
+    {
+      "title": "화면 공간 경계 반경이 작은 씬",
+      "steps": [
+        "작은 크기의 가려진 오브젝트들이 밀집한 구역을 배치합니다.",
+        "다운샘플된 깊이 버퍼 수준에 따라 컬링이 올바르게 작동하는지 검사합니다.",
+        "추가적인 GPU 설정 부하와 렌더링 시간 이득을 비교합니다."
       ]
     }
   ],
   "mistakes": [
-    "움직이는 동적 오브젝트(Dynamic Object)에 Static을 체크함 → Dynamic Occlusion Culling 설정 또는 별도 처리 적용",
-    "Bake를 수행하지 않아 씬 변경 사항이 반영되지 않음 → 씬을 수정할 때마다 Occlusion 창에서 다시 Bake 실행"
+    "GPU Resident Drawer를 켜지 않고 GPU Occlusion을 활성화함 → Universal Renderer 설정 전에 GPU Resident Drawer를 먼저 켭니다",
+    "오클루전 효과가 미미한 씬에서 무리하게 켜서 성능이 떨어짐 → 씬의 가려짐 정도를 파악하고 렌더링 통계 오버레이로 속도 이득을 검증합니다",
+    "얇거나 길쭉한 오브젝트가 제대로 컬링되지 않음 → 바운딩 구체 근사 방식을 이해하고 오브젝트 형태에 따른 컬링 특성을 확인합니다"
   ],
   "related": [
     "Occlusion Culling",
@@ -86,5 +94,10 @@
   "menu_path": [],
   "at": "2026-11-26T00:38:16.929553+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20GPU%20Occlusion%20Culling",
-  "vid_ok": "2026-12-21T19:32:23+00:00"
+  "vid_ok": "2026-12-21T19:32:23+00:00",
+  "improved_at": "2026-12-22T15:03:31.976937+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 기존에 혼동되던 전통적 Occlusion Culling 메뉴 경로를 제거하고, URP의 GPU Resident Drawer 및 Universal Renderer 기반 GPU Occlusion 활성화 절차로 전면 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T15:03:31.976937+00:00",
+  "checked_by": "ai-doc"
 }

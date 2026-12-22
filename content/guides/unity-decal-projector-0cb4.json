@@ -5,19 +5,19 @@
   "group": "시각 효과",
   "name": "Decal Projector",
   "title": "데칼 프로젝터 — 3D 표면에 핏자국, 흠집, 그래피티 등의 디테일 텍스처를 투영하는 기능",
-  "summary": "Unity Decal Projector는 3D 오브젝트 표면에 스티커처럼 텍스처를 투영해 디테일을 추가하는 컴포넌트입니다.",
+  "summary": "Unity URP Decal Projector는 3D 오브젝트 표면에 머티리얼을 스티커처럼 투영해 디테일을 더하는 기능입니다. 바닥과 벽면에 흠집이나 자국을 추가할 때 씁니다.",
   "when": [
-    "벽·바닥에 총탄 자국·흠집 등 모델링 수정 없이 디테일을 넣을 때",
-    "건물 외벽에 낙서·포스터 등 2D 요소를 빠르게 배치하고 싶을 때",
-    "임시 UI 표시·범위 표시 등 게임 플레이 중 시각적 마크가 필요할 때"
+    "벽이나 바닥에 흠집·자국 등 모델링 수정 없이 디테일을 넣을 때",
+    "건물 외벽에 포스터나 낙서 등 그래픽 요소를 배치할 때",
+    "표면에 투영할 텍스처의 크기와 위치를 Scene 뷰에서 세밀하게 조절할 때"
   ],
   "steps": [
-    "Project Window → Create → Decal Projector (또는 Hierarchy 우클릭 → 3D Object → Decal Projector)",
-    "Hierarchy에서 생성된 Decal Projector를 선택",
-    "Inspector에서 Decal Material 필드에 Decal 전용 머티리얼을 할당",
-    "Transform 툴로 위치·회전·스케일을 표면에 맞게 조정",
-    "Inspector의 Size와 Angle 값을 원하는 크기·기울기로 설정",
-    "필요 시 Draw Distance와 Fade Scale 로 가시 범위와 페이드 강도를 조절"
+    "Hierarchy 뷰 우클릭 → Light 또는 3D Object 메뉴에서 Decal Projector 생성",
+    "Scene 뷰에서 Decal Projector를 선택해 투영 방향과 바운딩 박스 확인",
+    "Inspector 뷰의 Material 필드에 Decal Material 타입 Shader가 적용된 머티리얼 할당",
+    "Scene 뷰 툴바에서 Decal Projector Scale, Crop, Pivot/UV 툴을 선택해 투영 상자와 UV 정렬",
+    "Inspector 뷰에서 Width, Height, Projection Depth 값을 조절해 투영 범위 조정",
+    "Pivot 값을 수정해 투영 박스 중심과 피벗 위치 변경"
   ],
   "params": [
     {
@@ -45,8 +45,37 @@
       "desc": "투명 영역을 포함할지 여부"
     }
   ],
-  "examples": [],
-  "mistakes": [],
+  "examples": [
+    {
+      "title": "벽면에 균열 텍스처 투영하기",
+      "steps": [
+        "Decal Projector를 생성하고 균열 텍스처가 포함된 URP Decal 머티리얼 할당",
+        "Scale 툴로 프로젝터 박스 크기를 벽면 크기에 맞게 조절",
+        "Projection Depth를 줄여서 뒷면 벽까지 투영되지 않도록 조정"
+      ]
+    },
+    {
+      "title": "바닥에 오일 자국 배치하기",
+      "steps": [
+        "바닥 오브젝트 위쪽에 Decal Projector를 배치하고 흰색 화살표 방향을 바닥으로 향하게 회전",
+        "Crop 툴을 사용해 머티리얼 UV 손가락 없이 박스 크기만 변경",
+        "Pivot/UV 툴로 텍스처 중심 위치를 바닥의 특정 지점에 맞춤"
+      ]
+    },
+    {
+      "title": "복잡한 메시 구조물에 데칼 맞추기",
+      "steps": [
+        "Root GameObject가 기울어진 상태에서 Decal Projector의 Scale Mode 확인",
+        "Width와 Height 값을 조절해 투영 영역의 종횡비 수정",
+        "Projection Depth를 늘려 곡면이나 굴곡진 메시 표면에 텍스처 투영"
+      ]
+    }
+  ],
+  "mistakes": [
+    "머티리얼을 GameObject에 직접 할당함 → Decal Projector 컴포넌트를 거치지 않으면 데칼이 투영되지 않으므로 컴포넌트에 머티리얼을 넣는다",
+    "루트 오브젝트가 기울어져서 데칼이 왜곡됨 → 직교 투영 특성상 루트가 스큐되면 스케일이 올바르지 않으므로 Transform 회전을 초기화한다",
+    "데칼이 표면에 나타나지 않음 → Material에 Decal Material 타입의 Shader Graph가 적용되었는지 확인한다"
+  ],
   "related": [],
   "videos": [
     {
@@ -81,5 +110,10 @@
     "fix_hint": "메뉴 경로와 컴포넌트 생성 단계를 명확하게 다듬고, 유니티 렌더 파이프라인 환경에 맞는 셰이더 선택 내용을 보완하세요."
   },
   "doc_old": "https://www.google.com/search?q=Unity%20Decal%20Projector",
-  "vid_ok": "2026-12-21T18:42:09+00:00"
+  "vid_ok": "2026-12-21T18:42:09+00:00",
+  "improved_at": "2026-12-22T14:56:48.490974+00:00",
+  "improve_note": "문서의 공식 툴과 속성(Scale, Crop, Pivot/UV, Width, Height, Projection Depth, Material 등)을 반영해 스텝과 파라미터를 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T14:56:48.490974+00:00",
+  "checked_by": "ai-doc"
 }

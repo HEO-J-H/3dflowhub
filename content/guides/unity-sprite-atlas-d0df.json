@@ -5,19 +5,17 @@
   "group": "UI 및 그래픽스",
   "name": "Sprite Atlas",
   "title": "스프라이트 아틀라스 — 여러 장의 2D 스프라이트 이미지를 하나의 텍스처로 자동 병합하여 드로우 콜을 줄이는",
-  "summary": "Unity의 Sprite Atlas는 여러 개의 개별 스프라이트(이미지)를 하나의 큰 텍스처 아틀라스로 자동 병합하여 관리하는 기능입니다. Runtime 시 드로우 콜(Draw Call)을 줄이고 최적화하는 데 필수적입니다.",
+  "summary": "Unity의 Sprite Atlas로 여러 스프라이트를 하나의 텍스처로 자동 병합하는 기능입니다. 2D 프로젝트의 렌더링 성능과 메모리를 최적화할 때 사용합니다.",
   "when": [
-    "2D UI나 스프라이트가 많아 렌더링 성능(드로우 콜)을 최적화하고 싶을 때",
-    "비슷한 카테고리의 2D 그래픽 에셋을 하나의 파일로 묶어서 관리하고 싶을 때",
-    "메모리 대역폭을 절약하고 텍스처 스왑을 줄여야 하는 모바일 게임을 제작할 때"
+    "2D UI나 스프라이트가 많아 렌더링 성능과 드로우 콜을 최적화할 때",
+    "비슷한 카테고리의 2D 그래픽 에셋을 하나의 파일로 묶어서 관리할 때",
+    "메모리 대역폭을 절약하고 텍스처 스왑을 줄여야 하는 게임을 제작할 때"
   ],
   "steps": [
-    "Project 창에서 우클릭 후 Create → 2D → Sprite Atlas를 선택하여 아틀라스 에셋을 생성합니다.",
-    "생성된 Sprite Atlas를 선택하고 Inspector 패널에서 이름과 설정을 확인합니다.",
-    "Objects for Packing 목록에 아틀라스에 포함할 스프라이트 폴더나 개별 스프라이트 에셋을 드래그하여 추가합니다.",
-    "Inspector 패널의 Pack Preview 버튼을 눌러 아틀라스에 텍스처들이 올바르게 배치되었는지 미리 확인합니다.",
-    "Packing Settings와 Texture Settings에서 포맷, 최대 크기(Max Size), 패딩(Padding) 값을 프로젝트에 맞게 조절합니다.",
-    "Inspector 하단의 Pack 버튼을 눌러 최종 아틀라스 텍스처를 생성합니다."
+    "메인 메뉴에서 Assets → Create → 2D → Sprite Atlas를 선택해 아틀라스 에셋을 생성한다.",
+    "Project 창에서 생성한 스프라이트 아틀라스 에셋을 선택한다.",
+    "Project 창의 스프라이트, 텍스처 또는 폴더를 Inspector 패널의 Objects for Packing에 드래그하여 추가한다.",
+    "Inspector 패널 하단의 Pack Preview를 선택해 미리보기 창에서 텍스처 배치를 확인한다."
   ],
   "params": [
     {
@@ -49,24 +47,32 @@
     {
       "title": "UI 아이콘 묶음 최적화",
       "steps": [
-        "Project 창에서 UI 아이콘들이 모여 있는 폴더를 생성합니다.",
-        "Sprite Atlas를 만들고 Objects for Packing에 해당 폴더를 통째로 드래그합니다.",
-        "Pack Preview를 눌러 아이콘들이 하나의 텍스처에 잘 들어갔는지 확인합니다."
+        "Project 창에서 UI 아이콘들이 모여 있는 폴더를 연다.",
+        "Sprite Atlas 에셋을 만들고 Objects for Packing에 해당 폴더를 드래그한다.",
+        "Pack Preview를 눌러 아이콘들이 하나의 텍스처에 잘 들어갔는지 확인한다."
       ]
     },
     {
       "title": "캐릭터 파츠 스프라이트 병합",
       "steps": [
-        "2D 애니메이션에 사용되는 파츠별 스프라이트(머리, 몸통, 팔 등)를 준비합니다.",
-        "Sprite Atlas를 생성하고 개별 스프라이트들을 리스트에 등록합니다.",
-        "Max Texture Size를 적절히 설정하여 화질 저하를 방지합니다."
+        "2D 애니메이션에 사용하는 파츠별 스프라이트를 준비한다.",
+        "Sprite Atlas를 생성하고 개별 스프라이트나 폴더를 Objects for Packing에 등록한다.",
+        "Pack Preview를 눌러 병합된 상태를 확인한다."
+      ]
+    },
+    {
+      "title": "텍스처 최적화를 위한 설정",
+      "steps": [
+        "패킹할 원본 텍스처에서 Read/Write를 비활성화한다.",
+        "Tight Packing을 켜서 투명한 픽셀 공간을 줄인다.",
+        "Sprite Editor에서 Custom Outline과 Secondary Textures를 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "스프라이트를 추가했는데 반영되지 않음 → Objects for Packing에 폴더를 넣은 뒤 반드시 Pack Preview나 Pack 버튼을 눌렀는지 확인합니다.",
-    "UI에 텍스처 깨짐이나 모서리 색상 번짐(Bleeding) 발생 → Sprite Atlas 설정에서 Padding 값을 기본값보다 약간 높여서 간격을 확보합니다.",
-    "아틀라스 크기가 너무 커서 빌드 에러 발생 → Max Texture Size를 낮추거나 스프라이트 개수를 나누어 여러 개의 Sprite Atlas로 분리합니다."
+    "스프라이트를 추가했는데 렌더링에 반영되지 않음 → Project 창에서 스프라이트 아틀라스 에셋을 선택하고 Objects for Packing에 에셋이나 폴더가 올바르게 등록되었는지 확인한다.",
+    "스프라이트가 여러 아틀라스에 중복으로 포함됨 → 하나의 스프라이트를 여러 아틀라스에 넣지 않도록 오브젝트 배치를 정리한다.",
+    "세컨더리 텍스처 조합에 빈 공간이 발생함 → Sprite Editor의 Secondary Textures 탭에서 묶으려는 스프라이트들의 세컨더리 텍스처 개수가 일치하는지 확인한다."
   ],
   "related": [
     "Sprite Renderer",
@@ -96,5 +102,10 @@
   ],
   "at": "2026-11-25T00:43:09.996153+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Sprite%20Atlas",
-  "vid_ok": "2026-12-21T15:44:58+00:00"
+  "vid_ok": "2026-12-21T15:44:58+00:00",
+  "improved_at": "2026-12-22T15:02:02.783620+00:00",
+  "improve_note": "공식 문서의 메뉴 경로(Assets > Create > 2D > Sprite Atlas)와 Objects for Packing 등록 방식을 반영하고, 불필요한 추측성 표현을 정리함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T15:02:02.783620+00:00",
+  "checked_by": "ai-doc"
 }

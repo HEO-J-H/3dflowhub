@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Render Texture",
   "title": "Render Texture — 카메라 출력을 텍스처로 저장해 UI·미니맵·Post 프로세싱 등에 활용",
-  "summary": "Render Texture는 카메라 출력이나 기타 그래픽을 텍스처로 저장해 실시간 재사용이 가능한 버퍼입니다.",
+  "summary": "Unity에서 Runtime에 생성 및 업데이트되는 Render Texture를 만들어 카메라 뷰를 텍스처로 렌더링하고 게임 오브젝트의 머티리얼에 적용하는 방법을 설명합니다.",
   "when": [
-    "실시간 미니맵이나 보안 카메라 화면을 만들 때",
-    "Post 프로세싱 효과(블러·워터 디스토션 등)를 별도 텍스처에 적용할 때",
-    "다중 패스 렌더링(리플렉션·Post 프로세스)에서 중간 결과를 저장할 때"
+    "카메라 뷰를 게임 오브젝트에 실시간으로 표시할 때",
+    "카메라의 렌더링 결과를 텍스처로 활용할 때",
+    "커스텀 렌더 텍스처나 Shader와 연동해 텍스처를 조작할 때"
   ],
   "steps": [
-    "Assets → Create → Render Texture 클릭하여 새 Render Texture 생성",
-    "Inspector에서 Width·Height 값을 원하는 Resolution로 설정하고 Format(예: ARGB32) 선택",
-    "Camera 컴포넌트 → Target Texture 필드에 만든 Render Texture 드래그",
-    "Material을 만든 뒤 Shader 속성에 새 Texture를 할당(예: _MainTex)",
-    "필요 시 Script에서 Graphics.Blit 로 렌더링 결과를 텍스처에 복사"
+    "Project Windows에서 우클릭 후 메뉴 열기",
+    "Assets → Create → Rendering → Render Texture 선택",
+    "생성된 Render Texture를 선택하여 설정 확인",
+    "카메라 컴포넌트의 Target Texture 필드에 Render Texture 연결",
+    "Render Texture를 게임 오브젝트의 머티리얼에 적용"
   ],
   "params": [
     {
@@ -46,15 +46,35 @@
   ],
   "examples": [
     {
-      "title": "실시간 미니맵",
+      "title": "카메라 뷰를 머티리얼에 적용",
       "steps": [
         "Render Texture 생성",
-        "메인 카메라의 Target Texture에 할당",
-        "UI Canvas에 RawImage 추가 후 Texture에 할당"
+        "카메라의 Target Texture에 연결",
+        "게임 오브젝트 머티리얼의 텍스처 슬롯에 할당"
+      ]
+    },
+    {
+      "title": "실시간 화면 송출",
+      "steps": [
+        "전용 카메라 생성",
+        "Render Texture 출력 설정",
+        "오브젝트 표면에 실시간 반영"
+      ]
+    },
+    {
+      "title": "텍스처 자산 관리",
+      "steps": [
+        "Assets 메뉴에서 렌더 텍스처 생성",
+        "프로젝트 폴더에 저장",
+        "필요한 머티리얼과 연동"
       ]
     }
   ],
-  "mistakes": [],
+  "mistakes": [
+    "카메라 화면이 오브젝트에 나오지 않아요 → Target Texture 필드에 올바른 Render Texture가 연결되었는지 확인",
+    "텍스처 Resolution가 깨져 보여요 → Render Texture의 Width와 Height 값이 너무 낮지 않은지 확인",
+    "머티리얼에 텍스처가 반영되지 않아요 → 해당 머티리얼의 텍스처 슬롯 설정을 다시 확인"
+  ],
   "related": [],
   "videos": [
     {
@@ -78,5 +98,10 @@
   ],
   "at": "2026-11-24T00:50:40.361441+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Render%20Texture",
-  "vid_ok": "2026-12-21T17:52:02+00:00"
+  "vid_ok": "2026-12-21T17:52:02+00:00",
+  "improved_at": "2026-12-22T14:57:15.057114+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Render Texture 생성 경로(Assets > Create > Rendering > Render Texture)와 활용 방식을 검증하여 수정했습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T14:57:15.057114+00:00",
+  "checked_by": "ai-doc"
 }

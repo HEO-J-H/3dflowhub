@@ -5,19 +5,17 @@
   "group": "오디오 및 사운드",
   "name": "Audio Spatializer",
   "title": "Audio 스페이셜라이저 — 3D 공간에서 소리의 방향성과 거리감, 잔향을 정밀하게 구현하는 3차원 사운드 기능",
-  "summary": "Unity의 Audio Spatializer는 사운드 소스에 3D 공간감을 부여하여, 청취자(Audio Listener)의 위치와 방향에 따라 소리의 거리와 방향을 실시간으로 계산해 들려주는 기능입니다.",
+  "summary": "Unity의 Audio Spatializer는 XR 프로젝트에서 서드파티 Audio 공간화 플러그인을 활성화하여 3차원 사운드의 방향성과 거리감을 구현할 때 사용합니다.",
   "when": [
-    "플레이어가 다가갈 때 소리가 점점 커지는 모닥불이나 엔진 소리를 구현할 때",
-    "적 캐릭터가 플레이어의 뒤나 측면에서 접근할 때 방향성을 알려주는 효과음을 낼 때",
-    "건물 안팎이나 장애물에 의해 소리가 왜곡되고 전달되는 몰입형 환경을 만들 때"
+    "프로젝트에 서드파티 Audio 스페이셜라이저 플러그인을 추가할 때",
+    "VR 및 XR 환경에서 몰입감 있는 3D 공간 음향을 구성할 때",
+    "마이크로소프트, 메타, 스팀 등의 외부 Audio SDK를 Unity에 연동할 때"
   ],
   "steps": [
-    "Hierarchy 패널에서 3D 사운드를 발생시킬 오브젝트를 선택하거나 빈 공간을 우클릭하여 Create Empty를 누릅니다.",
-    "Inspector 패널 하단의 Add Component 버튼을 클릭하고 Audio Source를 검색해 추가합니다.",
-    "Audio Source 컴포넌트의 Audio Clip 슬롯에 재생할 사운드 파일을 드래그하여 연결합니다.",
-    "Spatial Blend 파라미터의 슬라이더를 0(2D)에서 1(3D) 방향으로 완전히 밀어 3D 공간 음향을 활성화합니다.",
-    "Inspector 패널의 Add Component에서 서드파티 Audio Spatializer 플러그인(예: Oculus Spatializer 등)을 추가합니다.",
-    "Scene 뷰에서 사운드 오브젝트 주변의 3D 사운드 감쇠 영역(Sphere Gizmo)을 확인하며 설정을 완료합니다."
+    "Unity 프로젝트의 XR Package 및 Audio 설정에서 Audio Spatializer 지원 여부를 확인합니다.",
+    "프로젝트 환경에 맞는 서드파티 Audio 스페이셜라이저 플러그인과 관련 SDK를 설치합니다.",
+    "Audio 소스 컴포넌트 또는 프로젝트 Audio 설정에서 해당 스페이셜라이저 플러그인을 활성화합니다.",
+    "타겟 플랫폼(Windows, Android 등)에 맞춰 플러그인 파라미터와 공간 음향 옵션을 조정합니다."
   ],
   "params": [
     {
@@ -47,19 +45,24 @@
   ],
   "examples": [
     {
-      "title": "움직이는 순찰 로봇의 경보음",
+      "title": "Meta XR Audio SDK 플러그인 연동",
       "steps": [
-        "로봇 오브젝트에 Audio Source를 추가하고 경보음 클립을 할당합니다.",
-        "Spatial Blend 값을 1로 설정하여 완전한 3D 사운드로 전환합니다.",
-        "Max Distance를 조절해 로봇 근처에서만 경보음이 들리도록 제한합니다."
+        "Meta 개발자 문서에 따라 Meta XR Audio SDK를 프로젝트에 가져옵니다.",
+        "Audio 설정에서 Meta Spatializer를 활성화하여 3D 사운드를 적용합니다."
       ]
     },
     {
-      "title": "동굴 속 물방울 떨어지는 소리",
+      "title": "Steam Audio를 활용한 공간 음향 설정",
       "steps": [
-        "동굴 내부 특정 위치에 빈 오브젝트를 만들고 Audio Source를 부착합니다.",
-        "Loop 옵션을 체크하여 물방울 소리가 반복 재생되도록 설정합니다.",
-        "Logarithmic Rolloff와 적절한 Min/Max Distance로 동굴 안에서만 소리가 울리게 합니다."
+        "Valve GitHub에서 제공하는 Steam Audio Unity Integration Package를 설치합니다.",
+        "프로젝트 Audio 설정에서 Steam Audio 플러그인을 선택하고 연동을 완료합니다."
+      ]
+    },
+    {
+      "title": "Microsoft Spatializer 사운드 적용",
+      "steps": [
+        "Windows 및 Android 플랫폼을 지원하는 Microsoft Spatializer Package를 추가합니다.",
+        "Audio 컴포넌트에서 해당 플러그인을 선택해 공간 음향을 활성화합니다."
       ]
     }
   ],
@@ -104,5 +107,10 @@
     "fix_hint": "공식 UI 명칭과 개념을 정확히 반영하여 초보자도 쉽게 따라 할 수 있도록 구성합니다."
   },
   "doc_old": "https://www.google.com/search?q=Unity%20Audio%20Spatializer",
-  "vid_ok": "2026-12-21T17:02:40+00:00"
+  "vid_ok": "2026-12-21T17:02:40+00:00",
+  "improved_at": "2026-12-22T15:01:51.630470+00:00",
+  "improve_note": "제공된 공식 문서(Audio spatializer reference)의 서드파티 오디오 스페이셜라이저 목록과 가이드 내용에 맞춰 단계를 수정함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T15:01:51.630470+00:00",
+  "checked_by": "ai-doc"
 }

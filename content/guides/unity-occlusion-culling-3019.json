@@ -5,19 +5,17 @@
   "group": "최적화",
   "name": "Occlusion Culling",
   "title": "오클루전 컬링 — 카메라에 보이지 않는 오브젝트를 렌더링에서 제외하여 성능을 높이는 최적화 기능",
-  "summary": "Unity의 Occlusion Culling은 카메라 시야에서 완전히 가려져 보이지 않는 오브젝트를 렌더링 연산에서 제외하여 프레임 레이트를 극적으로 높여주는 핵심 최적화 기능입니다.",
+  "summary": "Unity의 Occlusion Culling 기능을 활용해 카메라 시야에서 가려진 오브젝트를 렌더링에서 제외하고 최적화하는 방법을 설명합니다.",
   "when": [
-    "실내 건축 인테리어처럼 벽이나 문으로 가려진 방이 많은 씬을 제작할 때",
-    "복잡한 도시 환경이나 미로처럼 시야각이 제한된 대규모 레벨을 최적화할 때",
-    "모바일 기기나 저사양 플랫폼에서 원활한 프레임 레이트를 유지해야 할 때"
+    "복도와 방으로 나뉜 실내 구조에서 보이지 않는 오브젝트의 렌더링 연산을 줄일 때",
+    "GPU 오버드로로 인해 렌더링 성능이 저하되는 프로젝트를 최적화할 때",
+    "카메라 시야각 바깥이나 다른 오브젝트 뒤에 숨겨진 렌더러를 제외할 때"
   ],
   "steps": [
-    "씬에 배치된 벽, 바닥, 기둥 등 시야를 가리는 오브젝트들을 선택하고 Inspector 패널 우측 상단의 Static 드롭다운에서 Occluder Static을 체크합니다.",
-    "카메라에 의해 가려질 대상 오브젝트들을 선택하고 Static 드롭다운에서 Occludee Static을 체크합니다.",
-    "Window 메뉴에서 Rendering → Occlusion Culling을 선택하여 오클루전 컬링 Windows를 엽니다.",
-    "Occlusion Culling Windows의 Bake 탭으로 이동하여 Smallest Occluder, Smallest Hole, Backface Threshold 값을 씬 규모에 맞게 설정합니다.",
-    "하단의 Bake 버튼을 눌러 PVS(Potentially Visible Set) 데이터를 생성합니다.",
-    "Scene 뷰 상단의 Occlusion 시각화 토글을 켜서 컬링 영역이 올바르게 계산되었는지 확인합니다."
+    "Scene 뷰에서 시야를 가리는 오브젝트를 선택한다.",
+    "Inspector 패널 상단의 Static 드롭다운을 연다.",
+    "Occluder Static 옵션을 체크하여 다른 오브젝트를 가리는 용도로 지정한다.",
+    "가려질 대상 오브젝트를 선택하고 Static 드롭다운에서 Occludee Static을 체크한다."
   ],
   "params": [
     {
@@ -35,25 +33,30 @@
   ],
   "examples": [
     {
-      "title": "실내 복도와 방 구조 최적화",
+      "title": "실내 복도 구조 최적화",
       "steps": [
-        "모든 복도 벽과 문에 Occluder Static을 설정합니다.",
-        "방 내부의 가구와 소품들에 Occludee Static을 설정합니다.",
-        "Occlusion Culling Windows에서 Bake를 실행하여 문 닫힌 방의 오브젝트가 렌더링되지 않도록 합니다."
+        "벽과 문 등 시야를 막는 구조물에 Occluder Static을 설정한다.",
+        "방 내부의 소품과 가구에 Occludee Static을 설정한다."
       ]
     },
     {
-      "title": "오픈월드 지형 구조물 가리기",
+      "title": "동적 오브젝트 컬링 관리",
       "steps": [
-        "거대한 암석과 산악 지형 메시를 Occluder Static으로 지정합니다.",
-        "지형 뒤편에 숨겨진 세부 오브젝트들을 Occludee Static으로 지정합니다.",
-        "플레이어 시야가 암석에 가려질 때 뒤쪽 연산이 생략되는지 확인합니다."
+        "움직이는 오브젝트는 정적 설정에서 제외한다.",
+        "정적 구조물 사이에 동적 오브젝트가 가려지는지 확인한다."
+      ]
+    },
+    {
+      "title": "메모리 및 Runtime 성능 점검",
+      "steps": [
+        "컬링 데이터가 Runtime 메모리에 로드되는지 확인한다.",
+        "CPU 연산 오버헤드와 GPU 최적화 효과를 비교한다."
       ]
     }
   ],
   "mistakes": [
-    "동적으로 움직이는 캐릭터나 오브젝트에 Static을 체크함 → Dynamic 오브젝트는 Occlusion Culling 대상이 아니므로 Static을 해제하고 Occlusion Area나 Light Probe 그룹을 활용합니다.",
-    "Smallest Occluder 값을 지나치게 작게 설정함 → Bake 데이터 용량이 폭발적으로 증가하므로 씬 크기에 맞는 적당한 값을 유지합니다."
+    "동적으로 움직이는 오브젝트에 Static을 설정함 → Dynamic 오브젝트는 Static 체크를 해제한다.",
+    "프러스텀 컬링과 오클루전 컬링을 혼동함 → 오클루전 컬링은 다른 오브젝트에 가려진 렌더러를 추가로 제외한다."
   ],
   "related": [
     "Frustum Culling",
@@ -86,5 +89,10 @@
   ],
   "at": "2026-11-24T00:08:03.486741+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Occlusion%20Culling",
-  "vid_ok": "2026-12-21T16:53:26+00:00"
+  "vid_ok": "2026-12-21T16:53:26+00:00",
+  "improved_at": "2026-12-22T14:56:42.469698+00:00",
+  "improve_note": "Unity 6.7 문서 내용을 바탕으로 오클루전 컬링의 개념과 설정 방법을 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T14:56:42.469698+00:00",
+  "checked_by": "ai-doc"
 }

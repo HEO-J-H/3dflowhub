@@ -5,19 +5,17 @@
   "group": "셰이더 및 시각 효과",
   "name": "Custom Render Texture",
   "title": "커스텀 렌더 텍스처 — Shader와 Script를 활용해 텍스처를 실시간으로 업데이트하고 시뮬레이션하는 기능",
-  "summary": "Custom Render Texture는 Shader와 머티리얼을 활용해 실시간으로 텍스처를 업데이트하고 시뮬레이션할 수 있는 Unity의 강력한 기능입니다. 텍스처 자체를 캔버스 삼아 동적인 효과를 만들 때 사용합니다.",
+  "summary": "Custom Render Texture는 Shader와 머티리얼을 활용해 텍스처를 갱신하고 시뮬레이션을 생성하는 Unity 기능입니다. 여러 단계를 거치는 시뮬레이션을 구현할 때 사용합니다.",
   "when": [
-    "캐릭터가 걸어갈 때 바닥에 물결이나 발자국이 남는 시뮬레이션을 구현할 때",
-    "실시간으로 움직이는 커스텀 웨이트 맵이나 페인트 텍스처가 필요할 때",
-    "표면 위로 비가 내리거나 파도가 치는 듯한 동적 노멀 맵을 만들 때"
+    "여러 Custom Render Texture를 연결해 다단계 시뮬레이션을 생성할 때",
+    "커스텀 렌더 텍스처에 호환되는 머티리얼을 할당해 텍스처 내용을 업데이트할 때",
+    "머티리얼이나 텍스처 초기화 모드를 활용해 텍스처 간 의존성을 계산할 때"
   ],
   "steps": [
-    "Project 창에서 우클릭 후 Create → Render Texture를 선택하여 새로운 렌더 텍스처를 생성합니다.",
-    "Inspector 패널에서 Texture Dimension을 Custom으로 변경하여 Custom Render Texture로 전환합니다.",
-    "Initialization Source를 Material 또는 Texture로 설정하여 초기 텍스처 상태를 지정합니다.",
-    "Update Mode를 OnDemand 또는 Realtime으로 설정하여 텍스처가 갱신되는 주기를 지정합니다.",
-    "Material 속성에 텍스처를 계산할 커스텀 Shader(Shader Graph 또는 Surface Shader)를 연결합니다.",
-    "Scene에 배치한 오브젝트의 머티리얼에 이 Custom Render Texture를 할당하여 결과를 확인합니다."
+    "Assets 패널에서 Mouse 우클릭 후 Create → Rendering → Custom Render Texture를 선택하여 새로운 자산을 생성합니다.",
+    "생성한 Custom Render Texture의 Material 속성에 호환되는 머티리얼을 할당합니다.",
+    "다른 Custom Render Texture를 생성한 뒤, 기존 Custom Render Texture를 Material 또는 Initialization Mode → Texture의 입력으로 지정합니다.",
+    "Unity가 Inspector 패널의 Material 및 Initialization Mode → Texture 속성을 참조하여 업데이트 순서를 자동으로 계산하도록 설정합니다."
   ],
   "params": [
     {
@@ -43,25 +41,31 @@
   ],
   "examples": [
     {
-      "title": "실시간 발자국 시뮬레이션",
+      "title": "다단계 시뮬레이션 연결",
       "steps": [
-        "Custom Render Texture의 Update Mode를 OnDemand로 설정합니다.",
-        "캐릭터의 위치 정보를 받는 Script를 작성하여 특정 좌표에 브러시 형태로 텍스처를 그립니다.",
-        "결과 텍스처를 지형 머티리얼의 Height 또는 Normal Map에 연결하여 움푹 파인 발자국을 표현합니다."
+        "첫 번째 Custom Render Texture를 생성하고 기본 머티리얼을 연결합니다.",
+        "두 번째 Custom Render Texture의 Initialization Mode 속성에서 Texture 항목을 첫 번째 텍스처로 지정합니다."
       ]
     },
     {
-      "title": "동적 수면 파문 효과",
+      "title": "머티리얼 기반 업데이트",
       "steps": [
-        "Shader Graph를 이용해 파문(Ripple) 방정식을 계산하는 커스텀 Shader를 제작합니다.",
-        "Custom Render Texture의 Material에 해당 Shader를 할당하고 Update Mode를 Realtime으로 둡니다.",
-        "물체와 충돌하는 지점에 이벤트를 발생시켜 파문 텍스처가 지속적으로 퍼져나가도록 갱신합니다."
+        "Custom Render Texture 자산의 Inspector를 엽니다.",
+        "Material 슬롯에 텍스처 파라미터를 연산할 호환 머티리얼을 드래그하여 할당합니다."
+      ]
+    },
+    {
+      "title": "업데이트 순서 자동 계산",
+      "steps": [
+        "연결된 Custom Render Texture들의 입력 관계를 구성합니다.",
+        "Unity가 검사기 창의 속성을 바탕으로 의존성을 파악하여 올바른 순서로 갱신하는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Update Mode가 Realtime으로 과도하게 설정됨 → 필요한 순간에만 갱신되도록 OnDemand로 바꾸고 Script에서 텍스처의 Update()를 호출합니다.",
-    "Shader Graph에서 UV 좌표계가 잘못 설정됨 → Custom Render Texture 전용 UV 노드를 사용하고 있는지 확인합니다."
+    "메뉴 경로를 찾을 수 없음 → Assets 창 우클릭 후 Create → Rendering → Custom Render Texture를 선택합니다.",
+    "시뮬레이션 순서가 어긋남 → 머티리얼 및 Initialization Mode 설정에서 입력 대상을 올바르게 지정하여 Unity가 의존성을 자동으로 계산하게 합니다.",
+    "머티리얼이 업데이트되지 않음 → Custom Render Texture 자산의 Material 속성에 호환되는 머티리얼이 연결되어 있는지 확인합니다."
   ],
   "related": [
     "Shader Graph",
@@ -94,5 +98,10 @@
   ],
   "at": "2026-11-25T00:33:17.463796+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Custom%20Render%20Texture",
-  "vid_ok": "2026-12-21T17:12:13+00:00"
+  "vid_ok": "2026-12-21T17:12:13+00:00",
+  "improved_at": "2026-12-22T15:00:02.203377+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 메뉴 경로(Assets > Create > Rendering > Custom Render Texture)와 Custom Render Texture 체인 연결 방법을 정확하게 반영하도록 수정함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T15:00:02.203377+00:00",
+  "checked_by": "ai-doc"
 }

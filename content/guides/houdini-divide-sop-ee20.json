@@ -5,18 +5,17 @@
   "group": "노드",
   "name": "Divide SOP",
   "title": "Divide — 면 나누기·보로노이 선",
-  "summary": "Divide SOP는 폴리곤 메쉬의 면을 삼각형·사각형·Grid·브리지 등으로 나누어 새로운 패턴을 만들 수 있는 노드입니다.",
+  "summary": "Divide SOP는 Geometry Nodes에서 폴리곤을 삼각형이나 사각형으로 나누고 비평면 폴리곤을 정리할 때 쓰는 기능입니다.",
   "when": [
-    "복잡한 메쉬를 일정한 패턴으로 분할하고 싶을 때",
-    "보로노이·Grid 형태의 절단이 필요할 때",
-    "다음 단계인 Subdivide나 PolyExtrude 등에서 균일한 면을 만들고 싶을 때"
+    "오목한 폴리곤이나 비평면 폴리곤을 정리하고 싶을 때",
+    "폴리곤을 삼각형이나 사각형 Grid 패턴으로 분할할 때",
+    "다각형 면을 듀얼 메쉬로 변환하거나 공유 에지를 제거할 때"
   ],
   "steps": [
-    "Network View에서 Tab 키를 누르고 “Divide”를 검색해 Divide SOP를 생성한다",
-    "Divide SOP를 원하는 입력 SOP(예: File SOP)와 연결한다",
-    "파라미터 창(Parameter Pane)에서 Mode를 선택한다 (Triangulate·Quad·Grid·Bridge)",
-    "필요한 옵션(Rows·Columns·Angle·Preserve Groups 등)을 설정한다",
-    "Viewport에서 결과를 확인하고 필요 시 다른 SOP와 연결한다"
+    "Network View에서 Tab 키를 누르고 Divide 노드를 검색해 생성한다",
+    "Divide SOP를 정리하거나 분할할 Geometry Nodes와 연결한다",
+    "Parameter Pane에서 Convex Polygons나 Triangulate Non-Planar 등 필요한 분할 옵션을 켠다",
+    "Viewport에서 메쉬 상태를 확인하고 필요한 파라미터 값을 조정한다"
   ],
   "params": [
     {
@@ -46,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "파이프 표면에 삼각형 패턴 만들기",
+      "title": "오목한 폴리곤 정리하기",
       "steps": [
-        "파이프 모델에 Divide SOP를 연결한다",
-        "Mode를 Triangulate, Angle을 30° 로 설정한다",
-        "Viewport에서 삼각형 패턴이 생긴 것을 확인한다"
+        "Geometry Nodes에 Divide SOP를 연결한다",
+        "Convex Polygons 옵션을 켠다",
+        "Viewport에서 오목한 면이 볼록한 폴리곤들로 나뉘는지 확인한다"
       ]
     },
     {
-      "title": "바닥 타일링을 Grid 형태로 만들기",
+      "title": "비평면 Primitive 삼각형화하기",
       "steps": [
-        "평면 메쉬에 Divide SOP를 연결한다",
-        "Mode를 Grid, Rows 10, Columns 10 으로 설정한다",
-        "Bridge 옵션을 켜면 인접 면 사이에 연결 면이 생성된다"
+        "변형된 메쉬에 Divide SOP를 연결한다",
+        "Triangulate Non-Planar 옵션을 켠다",
+        "허용 오차 슬라이더를 조절해 평면이 아닌 면만 삼각형으로 바꾼다"
       ]
     },
     {
-      "title": "두 메쉬 사이에 브리지 생성",
+      "title": "공유 에지 제거로 매니폴드 확인하기",
       "steps": [
-        "두 메쉬를 Merge SOP로 합친 뒤 Divide SOP를 연결한다",
-        "Mode를 Bridge 로 선택한다",
-        "Viewport에서 메쉬 사이에 새로운 면(Bridge)이 생긴 것을 확인한다"
+        "깨진 조각 모델에 Divide SOP를 연결한다",
+        "Remove Shared Edges 옵션을 켠다",
+        "닫힌 매니폴드 지오메트리라면 결과 메쉬가 사라지는지 확인한다"
       ]
     }
   ],
   "mistakes": [
-    "Rows·Columns 값을 0으로 두면 분할되지 않음 → 최소 1 이상으로 설정한다",
-    "Mode를 바꾸고 파라미터를 업데이트하지 않아 이전 설정이 남음 → 파라미터 창에서 값을 다시 입력하거나 노드를 재연결한다",
-    "원본 메쉬가 사라져 다른 SOP와 연결이 끊김 → Keep Original 옵션을 켜서 원본을 유지한다"
+    "Remove Shared Edges를 켰는데 메쉬가 남아 있어요 → 닫힌 매니폴드 지오메트리가 아니거나 공유 에지 조건이 맞지 않아서입니다. 메쉬의 Topology를 확인한다.",
+    "Convex Polygons를 켰더니 삼각형에 찌그러진 조각이 생겨요 → Don’t Generate Slivers 옵션을 켜서 퇴화된 폴리곤 출력을 방지한다.",
+    "Rest Geometry 입력을 썼는데 볼록화 결과가 이상해요 → 메인 입력과 Rest 지오메트리의 포인트 인덱스가 서로 일치하는지 확인한다."
   ],
   "related": [
     "Subdivide SOP",
@@ -103,5 +102,10 @@
   ],
   "at": "2026-11-25T02:35:15.565788+00:00",
   "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Divide%20SOP",
-  "vid_ok": "2026-12-21T17:02:37+00:00"
+  "vid_ok": "2026-12-21T17:02:37+00:00",
+  "improved_at": "2026-12-22T15:03:01.604480+00:00",
+  "improve_note": "문서에 없는 파라미터와 모드를 공식 문서 내용인 Convex Polygons, Triangulate Non-Planar, Remove Shared Edges 등으로 교체함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T15:03:01.604480+00:00",
+  "checked_by": "ai-doc"
 }

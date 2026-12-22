@@ -5,19 +5,19 @@
   "group": "애니메이션",
   "name": "Animation Rigging",
   "title": "애니메이션 리깅 — 2상자 구조나 역운동학(IK)을 활용해 Runtime에 본(Bone)을 동적으로 제어하는 Package",
-  "summary": "Unity Animation Rigging Package는 Runtime 중에 캐릭터 스켈레톤의 IK(Inverse Kinematics)와 절차적 애니메이션을 실시간으로 제어할 수 있게 해 주는 강력한 도구입니다.",
+  "summary": "Unity Animation Rigging Package는 Animation C# Jobs를 기반으로 Runtime 중에 캐릭터 스켈레톤의 IK와 절차적 애니메이션을 실시간 제어할 때 사용합니다.",
   "when": [
     "캐릭터의 발이 울퉁불퉁한 지형에 자연스럽게 밀착되도록 조정할 때",
     "손이 특정 오브젝트나 무기를 정확하게 잡고 있도록 위치를 고정할 때",
     "카메라를 바라보며 고개를 돌리는 등의 절차적 시선 처리가 필요할 때"
   ],
   "steps": [
-    "Package Manager에서 Animation Rigging Package를 설치합니다.",
-    "Hierarchy 창에서 캐릭터 아머리(Armature) 최상단 오브젝트에 Rig Builder 컴포넌트를 추가합니다.",
-    "캐릭터 아래에 빈 GameObject를 만들고 Rig 컴포넌트를 추가한 뒤, Rig Builder의 Rig Layers에 드래그하여 등록합니다.",
-    "Rig 오브젝트 하위에 Two Bone IK Constraint 등의 제약 조건(Constraint) 오브젝트를 생성합니다.",
-    "Constraint 컴포넌트의 Root, Mid, Tip Bone에 각각 해당하는 뼈를 연결하고, Target과 Hint 트랜스포프를 지정합니다.",
-    "Play 모드로 진입하여 Target을 이동시키며 IK가 정상적으로 동작하는지 확인합니다."
+    "Window 메뉴에서 Package Manager를 실행합니다.",
+    "Packages 드롭다운을 Unity Registry로 변경한 뒤 Animation Rigging Package를 찾아 설치합니다.",
+    "Hierarchy 창에서 캐릭터의 Armature 또는 최상단 본 오브젝트를 선택하고 Rig Builder 컴포넌트를 추가합니다.",
+    "캐릭터 아래에 빈 GameObject를 만들고 Rig 컴포넌트를 추가한 다음, Rig Builder의 Rig Layers 목록에 드래그하여 등록합니다.",
+    "Rig 오브젝트 하위에 Two Bone IK Constraint 등의 제약 조건 오브젝트를 생성하고 필요한 본과 타겟을 연결합니다.",
+    "Play 모드로 전환해 IK 계산 및 제어 상태를 확인합니다."
   ],
   "params": [
     {
@@ -49,24 +49,32 @@
     {
       "title": "발 지형 맞춤 (Foot IK)",
       "steps": [
-        "캐릭터 양쪽에 Two Bone IK Constraint를 각각 생성합니다.",
-        "레이캐스트(Raycast)를 이용해 발 밑 지형의 높이를 구합니다.",
-        "Target 오브젝트의 높이를 지형에 맞춰 실시간으로 이동시킵니다."
+        "캐릭터 양쪽 다리에 Two Bone IK Constraint를 각각 생성합니다.",
+        "레이캐스트를 사용해 발 아래 지형의 높이를 측정합니다.",
+        "Target 오브젝트의 위치를 지형 높이에 맞춰 실시간으로 갱신합니다."
       ]
     },
     {
       "title": "무기 파지 (Weapon Grip)",
       "steps": [
-        "손목 뼈를 Tip Bone으로 설정하는 IK Constraint를 생성합니다.",
-        "무기 오브젝트에 부착된 특정 위치 트랜스포프를 Target으로 지정합니다.",
-        "애니메이션 재생 중에도 손이 무기 손잡이 위치를 정확히 유지하도록 합니다."
+        "손목 본을 Tip Bone으로 설정하는 IK Constraint를 생성합니다.",
+        "손이 고정될 무기 오브젝트의 특정 위치를 Target으로 지정합니다.",
+        "애니메이션 재생 중 손이 무기 손잡이 위치를 정확히 유지하도록 합니다."
+      ]
+    },
+    {
+      "title": "시선 처리 (Look At)",
+      "steps": [
+        "머리 본에 Multi-Aim Constraint 컴포넌트를 추가합니다.",
+        "캐릭터가 주시할 대상 오브젝트를 Source 객체로 등록합니다.",
+        "가중치를 조절해 자연스럽게 고개가 돌아가도록 설정합니다."
       ]
     }
   ],
   "mistakes": [
-    "Rig Builder 컴포넌트를 추가하지 않음 → Rig Layers에 레이어를 등록하고 초기화해야 Runtime에 작동합니다.",
-    "Bone 할당 순서 오류 → Root, Mid, Tip 뼈를 잘못된 슬롯에 넣으면 관절이 엉뚱한 방향으로 꺾입니다.",
-    "스케일 불일치 → 캐릭터 루트의 Scale이 1이 아닐 경우 IK 계산이 틀어지므로 반드시 Scale을 1로 Apply(정리)해야 합니다."
+    "Rig Builder 컴포넌트를 추가하지 않음 → Rig Layers에 레이어를 등록하고 빌드 과정을 거쳐야 Runtime에 작동합니다.",
+    "본 할당 순서 오류 → Root, Mid, Tip 본을 잘못된 슬롯에 배치하면 관절이 비정상적으로 꺾입니다.",
+    "스케일 불일치 → 캐릭터 루트의 스케일 값이 1이 아닐 경우 IK 계산이 어긋나므로 트랜스폼 값을 정리해야 합니다."
   ],
   "related": [
     "Two Bone IK Constraint",
@@ -95,5 +103,10 @@
   ],
   "at": "2026-11-25T00:02:49.033530+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Animation%20Rigging",
-  "vid_ok": "2026-12-21T15:22:03+00:00"
+  "vid_ok": "2026-12-21T15:22:03+00:00",
+  "improved_at": "2026-12-22T14:57:59.500800+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 패키지 설치 경로와 컴포넌트 구성 단계를 정돈하고, 예시와 실수를 자연스러운 한국어로 다듬음",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T14:57:59.500800+00:00",
+  "checked_by": "ai-doc"
 }
