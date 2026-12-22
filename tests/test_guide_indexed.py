@@ -164,3 +164,18 @@ def test_bad_case():
     assert guides.bad_case("Poke Faces", "blender poke faces 사용법")
     assert not guides.bad_case("Mirror — 대칭", "Blender Mirror Modifier로 대칭")
     assert not guides.bad_case("FBX·glTF Export", "Blender FBX·glTF 내보내기(Export) 방법")
+
+
+def test_improve_skips_unreadable_doc(tmp_path, monkeypatch):
+    import guides, core, json
+    g = {"id": "x", "tool": "Maya", "group": "a", "name": "n", "title": "t", "doc": "https://help.autodesk.com/x", "steps": ["a"] * 4}
+    monkeypatch.setattr(guides, "GUIDE_DIR", tmp_path)
+    monkeypatch.setattr(guides, "improve_order", lambda: [g])
+    monkeypatch.setattr(guides, "_doc_text", lambda u: " ")
+    monkeypatch.setattr(guides.gsc, "queries_for", lambda u: [])
+    monkeypatch.setattr(guides.gsc, "near_queries", lambda u: [])
+    monkeypatch.setattr(core, "background_ok", lambda n=1: True)
+    def no_llm(*a, **k): raise AssertionError("AI 호출됨")
+    monkeypatch.setattr(core, "llm", no_llm)
+    assert guides.improve(5) == []
+    assert json.loads((tmp_path / "x.json").read_text(encoding="utf-8"))["doc_verdict"] == "no_doc"

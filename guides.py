@@ -650,11 +650,22 @@ def improve(max_n: int = 4) -> list[str]:
     if not core.background_ok(max_n + 2):
         return []
     done = []
-    for g in improve_order()[:max_n]:
+    calls = skipped = 0
+    for g in improve_order():
+        if calls >= max_n or skipped >= max_n * 4:
+            break
         qs = gsc.queries_for(f"/learn/{g['id']}/")  # 실제로 이 가이드가 노출된 검색어 (2026-12-20)
         near = gsc.near_queries(f"/learn/{g['id']}/")  # 검색 2페이지 근처 검색어 — 본문이 이 질문에 답하게
         doc = _doc_text(_doc_url(g))
         doc = doc if len(doc.strip()) >= 400 else ""  # 검색 주소·JS 페이지는 빈 글(공백 1자) — 그걸 문서로 넘겨 AI가 문서 없이 '확인'을 줬음 (12/14)
+        if not doc and not qs and not near:
+            # 12/22: 하루 보강 200개 중 164개가 문서 못 읽음(Maya·ZBrush JS 매뉴얼) — 색인 허용을 못 얻는 호출이라 AI 안 부름.
+            # 문서 주소는 주 1회 docmap 이 다시 찾음. 30일 뒤 다시 차례.
+            core._save_json(GUIDE_DIR / f"{g['id']}.json", {**g, "doc_verdict": "no_doc",
+                            "improved_at": datetime.now(timezone.utc).isoformat(), "improve_note": "문서 못 읽음 — AI 안 씀"})
+            skipped += 1
+            continue
+        calls += 1
         prompt = (
             f"Improve this Korean 3D tool guide for {g['tool']} — {g['name']}. Keep facts conservative; "
             + (f"official documentation (ground truth):\n{doc[:5000]}\n" if doc else "only well-established facts.\n")
