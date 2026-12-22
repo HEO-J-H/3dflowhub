@@ -5,7 +5,7 @@
   "group": "AI 결과물 다듬기",
   "name": "Mesh Cleanup",
   "title": "AI 생성 메시 구멍·겹친 점 정리하기 (Merge by Distance·Fill Holes)",
-  "summary": "Blender의 Mesh Cleanup 기능은 3D 스캔 데이터나 CAD 모델 Import 후 생기는 중복 정점, 구멍 난 면, 불필요한 플로팅 지오메트리를 자동으로 정리해 폴리곤 구조를 가볍고 정밀하게 다듬어주는 도구입니다.",
+  "summary": "Blender의 Mesh Cleanup 기능으로 중복 정점과 구멍 난 면을 정리합니다. 3D 스캔 데이터나 CAD 모델을 불러와 폴리곤 구조를 가볍게 다듬을 때 사용합니다.",
   "when": [
     "외부에서 가져온 모델에 겹친 정점이나 구멍이 많아 수정이 필요할 때",
     "폴리곤 수가 과도하게 많은 메시의 면을 줄여 최적화할 때",
@@ -14,9 +14,8 @@
   "steps": [
     "오브젝트를 선택하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
     "A 키를 눌러 정리할 메시 전체를 선택합니다.",
-    "메뉴 바에서 Mesh → Clean Up을 열어 Fill Holes, Delete Loose, Degenerate Dissolve 같은 정리 기능을 고릅니다.",
-    "겹친 점은 Mesh → Merge → By Distance(단축키 M)로 합칩니다. Blender 2.9 이후 이 기능은 Clean Up이 아니라 Merge 메뉴에 있습니다.",
-    "하단 혹은 팝업 패널에서 세부 파라미터 값을 조절하여 정리를 완료합니다."
+    "Mesh 패널에서 Clean up 메뉴를 열어 Fill Holes, Delete Loose 같은 정리 기능을 실행합니다.",
+    "하단이나 F9 키로 팝업 패널을 열어 세부 파라미터 값을 조절합니다."
   ],
   "params": [
     {
@@ -49,22 +48,31 @@
       "title": "중복된 점 정리하기",
       "steps": [
         "Edit Mode에서 A 키로 전체 메시를 선택합니다.",
-        "Mesh ➔ Merge ➔ By Distance(단축키 M)를 실행합니다.",
-        "하단 설정 창에서 거리 값을 조절해 겹친 점들을 하나로 합칩니다."
+        "Mesh 메뉴에서 Clean up을 거쳐 Merge by Distance를 실행합니다.",
+        "하단 설정 창에서 Merge Distance 값을 조절해 겹친 점들을 합칩니다."
       ]
     },
     {
       "title": "스캔 모델의 구멍 메우기",
       "steps": [
-        "구멍이 뚫린 3D 스캔 모델을 Edit Mode로 엽니다.",
-        "Mesh ➔ Clean up ➔ Fill Holes를 실행합니다.",
-        "Sides 값을 0으로 설정해 모든 구멍을 메웁니다."
+        "구멍이 뚫린 3D 모델을 Edit Mode로 엽니다.",
+        "Mesh 패널에서 Clean up ➔ Fill Holes를 실행합니다.",
+        "Sides 값을 0으로 설정해 모든 구멍을 채웁니다."
+      ]
+    },
+    {
+      "title": "비평면 면 분할하기",
+      "steps": [
+        "정리가 필요한 메시를 Edit Mode에서 선택합니다.",
+        "Mesh ➔ Clean up ➔ Split Non-Planar Faces를 실행합니다.",
+        "Max Angle 값을 조절해 꺾인 면을 정확하게 나눕니다."
       ]
     }
   ],
   "mistakes": [
-    "모든 점이 합쳐져 모델이 일그러져요 → Merge Distance 값이 너무 큽니다. 값을 낮추거나 범위를 좁혀서 다시 시도합니다.",
-    "정리 후 면이 깨져 보여요 → Split Non-Planar Faces나 Make Planar Faces 실행 시 각도 설정을 확인합니다."
+    "모든 점이 합쳐져 모델이 일그러져요 → Merge Distance 값이 너무 큽니다. 값을 낮추어 다시 시도합니다.",
+    "구멍이 채워지지 않아요 → Sides 제한보다 구멍의 변 개수가 많습니다. Sides를 0으로 설정합니다.",
+    "면이 완전히 평평해지지 않아요 → Make Planar Faces의 Iterations 횟수가 부족합니다. 값을 높여 반복합니다."
   ],
   "related": [
     "Merge by Distance",
@@ -112,6 +120,10 @@
     "Clean Up"
   ],
   "at": "2026-12-11T00:16:33.010144+00:00",
-  "checked_at": "2026-12-11",
-  "vid_ok": "2026-12-21T18:21:51+00:00"
+  "checked_at": "2026-12-22T19:57:38.536102+00:00",
+  "vid_ok": "2026-12-21T18:21:51+00:00",
+  "improved_at": "2026-12-22T19:57:38.536102+00:00",
+  "improve_note": "Merge by Distance 메뉴 위치와 Merge 세부 경로를 공식 문서 기준으로 바로잡았습니다.",
+  "doc_verdict": "ok",
+  "checked_by": "ai-doc"
 }

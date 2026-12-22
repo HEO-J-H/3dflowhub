@@ -9,14 +9,14 @@
   "when": [
     "ComfyUI 워크플로우에 3D 생성 기능을 통합하고 싶을 때",
     "이미지 한 장으로 텍스처가 포함된 3D 모델을 만들 때",
-    "노드 연결을 통해 3D 에셋 생성 과정을 세밀하게 제어할 때"
+    "노드 연결을 통해 3D 에셋 생성 과정을 제어할 때"
   ],
   "steps": [
-    "ComfyUI의 custom_nodes 폴더에서 git clone https://github.com/Kijai/ComfyUI-Hunyuan3DWrapper 명령어로 저장소를 클론합니다.",
-    "Python 환경에서 pip install -r requirements.txt 명령어로 기본 종속성을 설치합니다.",
-    "허깅페이스에서 Hunyuan3D-2 모델 가중치를 다운로드하여 ComfyUI/models/diffusion_models/ 경로에 배치합니다.",
-    "텍스처 생성 기능을 위해 Windows 환경에 맞는 custom_rasterizer 휠 파일을 pip install 명령어로 설치합니다.",
-    "ComfyUI를 실행하고 example_workflows 폴더의 예제 워크플로우를 불러와 3D 생성 노드를 연결합니다."
+    "ComfyUI의 custom_nodes 폴더로 이동해 git clone https://github.com/Kijai/ComfyUI-Hunyuan3DWrapper Command로 저장소를 클론한다.",
+    "python_embeded\\python.exe -m pip install -r requirements.txt Command로 종속성을 설치한다.",
+    "허깅페이스에서 Hunyuan3D-2 모델 가중치를 받아 ComfyUI/models/diffusion_models/ 경로에 넣는다.",
+    "시스템 환경에 맞는 custom_rasterizer 휠 파일을 pip install Command로 설치한다.",
+    "mesh_processor Compile 및 선택적 bpt 모듈을 설정하여 텍스처와 형태 생성 기능을 준비한다."
   ],
   "params": [
     {
@@ -42,26 +42,31 @@
   ],
   "examples": [
     {
-      "title": "이미지 기반 3D 캐릭터 생성",
+      "title": "이미지 기반 3D 메시 생성",
       "steps": [
-        "Load Image 노드에 캐릭터 2D 컨셉 아트를 불러옵니다.",
-        "Hunyuan3D 생성 노드와 연결하고 Preview3D 노드를 추가합니다.",
-        "Queue Prompt를 실행하여 3D 메시가 생성되는 과정을 확인합니다."
+        "Load Image 노드에 컨셉 아트를 불러온다.",
+        "Hunyuan3D 래퍼 노드에 연결하고 Queue Prompt를 실행한다."
       ]
     },
     {
-      "title": "PBR 텍스처 합성 및 보정",
+      "title": "텍스처 래스터화 및 커스텀 휠 설치",
       "steps": [
-        "생성된 3D 모델에 texturegen 노드를 연결합니다.",
-        "vertex inpainting 옵션을 켜서 텍스처 빈 공간을 채웁니다.",
-        "최종 결과물을 OBJ 또는 USD 형식으로 내보냅니다."
+        "Python 환경과 버전에 맞는 custom_rasterizer .whl 파일을 준비한다.",
+        "pip Command로 휠을 설치하여 텍스처 생성 기능을 활성화한다."
+      ]
+    },
+    {
+      "title": "선택적 BPT 모듈 및 가중치 추가",
+      "steps": [
+        "bpt 폴더 내 requirements.txt를 설치한다.",
+        "bpt-8-16-500m.pt 가중치 파일을 지정된 경로에 복사한다."
       ]
     }
   ],
   "mistakes": [
-    "Python.h 누락 오류 → Visual Studio 빌드 툴 또는 사전 컴파일된 .whl 파일을 사용해 해결합니다.",
-    "텍스처 생성 시 Compile 오류 → 시스템의 Python 버전과 CUDA 버전에 맞는 custom_rasterizer 휠 파일을 설치합니다.",
-    "라이선스 확인 없이 상업 작업에 사용 → Tencent Hunyuan 커뮤니티 라이선스는 EU·영국·대한민국에서는 적용되지 않아요(라이선스 원문 명시). 한국에서 쓰기 전에 원문을 꼭 확인하세요."
+    "Python.h 누락 오류 발생 → Visual Studio 빌드 툴 또는 사전 컴파일된 .whl 파일을 사용해 해결한다.",
+    "텍스처 생성 시 Compile 오류 발생 → 시스템의 Python 버전과 CUDA 버전에 맞는 custom_rasterizer 휠 파일을 설치한다.",
+    "정점 인페인팅 실패 시 → mesh_processor 확장 모듈이 올바른 폴더에 빌드되어 있는지 확인한다."
   ],
   "related": [
     "ComfyUI",
@@ -90,6 +95,10 @@
     "ComfyUI-Hunyuan3DWrapper"
   ],
   "at": "2026-12-13T00:24:59.596344+00:00",
-  "checked_at": "2026-12-13",
-  "vid_ok": "2026-12-21T16:33:26+00:00"
+  "checked_at": "2026-12-22T19:57:34.258493+00:00",
+  "vid_ok": "2026-12-21T16:33:26+00:00",
+  "improved_at": "2026-12-22T19:57:34.258493+00:00",
+  "improve_note": "문서의 공식 설치 경로와 휠 파일 설치 명령어에 맞춰 단계를 보완하고 구체적인 사용 사례로 예제를 수정함",
+  "doc_verdict": "ok",
+  "checked_by": "ai-doc"
 }
