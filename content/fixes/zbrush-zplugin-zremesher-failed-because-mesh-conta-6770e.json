@@ -4,26 +4,28 @@
   "tool": "ZBrush",
   "error": "Zplugin: ZRemesher failed because mesh contains open boundary edges",
   "title": "Zplugin: ZRemesher failed because mesh contains open boundary edges 오류 해결 방법",
-  "summary": "ZBrush에서 ZRemesher를 실행할 때 메쉬에 열린 경계 엣지(Open Boundary Edges)가 존재하여 Retopology 연산을 진행할 수 없을 때 발생하는 오류입니다. 메쉬가 완전한 닫힌 볼륨(Closed Volume) 형태가 아닐 때 주로 발생합니다.",
+  "summary": "ZBrush에서 ZRemesher 실행 시 메쉬에 뚫린 구멍이나 열린 경계 엣지가 있을 때 발생하는 오류입니다. Tool Palette의 Modify Topology에서 구멍을 막아 해결합니다.",
   "causes": [
-    "메쉬의 일부 면(Polygon)이 삭제되었거나 구멍이 뚫려 있는 경우",
-    "Extrude나 Insert Mesh 등으로 생성된 지오메트리에 캡(Cap)이 닫히지 않은 경우",
-    "Intersection이나 Slice 브러시 작업 중 비정상적인 열린 면이 생성된 경우"
+    "메쉬의 일부 폴리곤이 삭제되었거나 구멍이 뚫려 있는 경우 — Tool Palette의 PolyF(PolyFrame)를 켜서 뚫린 면이 색상 누락으로 보이는지 확인합니다.",
+    "Extrude나 Insert Mesh 작업 후 끝부분이 닫히지 않은 경우 — 뚫린 경계선 주변에 붉은색 마젠타 테두리가 있는지 살펴봅니다.",
+    "Boolean이나 Slice 작업 중 비정상적인 열린 면이 생성된 경우 — 툴의 단면 부근을 확대하여 뚫린 공간이 있는지 확인합니다."
   ],
   "steps": [
-    "Tool Palette -> Geometry -> Modify Topology 메뉴를 엽니다.",
-    "Close Holes 버튼을 클릭하여 열린 구멍과 경계 엣지를 자동으로 막아줍니다.",
-    "구멍이 너무 크거나 복잡하여 자동으로 닫히지 않는 경우, ZModeler 브러시의 QGrid나 Close 기능 또는 CurveBridge를 사용해 수동으로 엣지를 연결합니다.",
-    "Tool Palette -> Geometry -> Mesh Integrity 메뉴에서 Check Mesh를 눌러 숨겨진 오류가 있는지 확인합니다.",
-    "문제가 발견되면 Fix Mesh를 클릭하여 비정상적인 지오메트리를 정리합니다."
+    "오른쪽 Palette에서 Tool -> Geometry 메뉴를 엽니다.",
+    "Geometry 하위의 Modify Topology 드롭다운을 클릭합니다.",
+    "Modify Topology 패널에서 Close Holes 버튼을 클릭하여 열린 구멍을 자동으로 막아줍니다.",
+    "구멍이 너무 크거나 복잡해 자동으로 막히지 않으면, ZModeler 브러시(Hotkey B, C, Z)를 선택한 뒤 뚫린 엣지 위에서 Mouse 우클릭하여 Close나 Bridge를 실행해 수동으로 연결합니다.",
+    "Tool -> Geometry -> Mesh Integrity 메뉴를 열고 Check Mesh 버튼을 클릭합니다.",
+    "오류가 감지되면 바로 아래에 있는 Fix Mesh 버튼을 클릭해 비정상 지오메트리를 정리합니다.",
+    "ZRemesher를 다시 실행하여 Retopology가 정상적으로 진행되는지 확인합니다."
   ],
   "check": [
-    "Tool Palette -> Geometry -> Modify Topology에서 Close Holes를 다시 눌렀을 때 'No holes found' 메시지가 나오는지 확인합니다.",
-    "ZRemesher를 다시 실행했을 때 오류 창 없이 정상적으로 Retopology 연산이 진행되는지 확인합니다."
+    "Tool -> Geometry -> Modify Topology에서 Close Holes를 다시 눌렀을 때 상단에 'No holes found' 메시지가 표시되는지 확인합니다.",
+    "ZRemesher 버튼을 눌렀을 때 오류 창 없이 연산이 시작되는지 확인합니다."
   ],
   "prevent": [
-    "모델링 작업 중 대칭(Symmetry) 영역이나 잘려나간 단면에 뚫린 구멍이 없는지 수시로 확인합니다.",
-    "Boolean이나 Slice 작업을 수행한 직후에는 항상 Modify Topology의 Close Holes나 Mesh Integrity를 실행하는 습관을 들입니다."
+    "Boolean이나 Slice 작업을 마친 직후에는 곧바로 Modify Topology의 Close Holes를 실행하는 습관을 들입니다.",
+    "ZModeler나 Insert Mesh로 새 지오메트리를 붙일 때 경계 부위가 단단히 닫혔는지 수시로 확인합니다."
   ],
   "keywords": [
     "ZRemesher failed because mesh contains open boundary edges",
@@ -48,5 +50,21 @@
     }
   ],
   "visuals_at": "2026-11-30T06:45:45+00:00",
-  "vid_ok": "2026-12-21T20:12:27+00:00"
+  "vid_ok": "2026-12-21T20:12:27+00:00",
+  "improved_at": "2026-12-22T17:52:45+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Open Boundary Edges 오류는 없으나 ZRemesher 도중 멈춤 — 메쉬에 남아있는 부딪힌 면(Self-Intersection)이나 극단적인 폴리곤 왜곡이 원인일 수 있으므로 Dynamesh를 한 차례 적용하거나 Polish 설정을 조정합니다.",
+    "Mesh Integrity 검사에서 복구할 수 없는 심각한 Topology 오류 감지 — Tool -> Geometry -> Dynamesh를 재적용하여 Topology를 깨끗하게 재정렬한 뒤 ZRemesher를 시도합니다."
+  ],
+  "faq": [
+    {
+      "q": "Close Holes를 눌렀는데도 구멍이 막히지 않아요.",
+      "a": "구멍의 경계가 너무 복잡하거나 엣지가 서로 꼬여 있으면 자동 툴이 인식하지 못합니다. ZModeler 브러시로 직접 엣지를 브릿지(Bridge)하거나 지오메트리를 정리한 뒤 다시 시도해 보세요."
+    },
+    {
+      "q": "ZRemesher를 쓰기 전에 꼭 거쳐야 하는 필수 준비 작업이 있나요?",
+      "a": "메쉬에 뚫린 구멍이 없고 노멀(Normal) 방향이 올바른지 확인하는 것이 좋습니다. Tool -> Display Properties에서 Flip을 눌러 안팎이 뒤집히지 않았는지 점검하세요."
+    }
+  ]
 }

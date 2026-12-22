@@ -1,0 +1,72 @@
+{
+  "title_ko": "3DIS: 3DGS 장면에서 실시간 Hybrid 재조명을 위한 3D 중요도 샘플링",
+  "title": "3DIS: Real-Time Hybrid Relighting via 3D Importance Sampling from 3DGS Scenes",
+  "url": "https://arxiv.org/abs/2612.34372v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "3DGS",
+    "Relighting",
+    "Importance Sampling",
+    "Gaussian Splatting",
+    "Mesh Insertion"
+  ],
+  "summary": "3D Gaussian Splatting(3DGS) 장면에서 다중 HDR 프로브와 가상 점광원(VPL)을 이용해 재사용 가능한 3D 조명 필드를 재구성하고, 조명이 일치하는 3D 메시 삽입과 실시간 재조명을 구현합니다.",
+  "insight": "이 기술이 상용화되면 아티스트가 3DGS 스캔 환경에 새로운 3D 모델을 배치할 때 매번 수동으로 조명을 맞추던 번거로움을 크게 줄일 수 있을 것으로 보입니다. 객체가 움직일 때 그림자와 반사가 실시간으로 반응하므로 AR·VR 및 Interactive 시각화 제작 워크플로우를 크게 단축할 수 있는 가능성이 있습니다.",
+  "try_it": [
+    "저자의 공식 프로젝트 리포지터리(https://github.com/YouJ-SEU/3DIS)에 접속하여 소스코드와 구현 방식을 확인해 볼 수 있습니다."
+  ],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "기존 3D Gaussian Splatting(3DGS)은 시점별 외형 재현에는 탁월하지만, 장면의 조명 정보를 명시적으로 제공하지 않아 독립적으로 생성한 3D 메시 객체를 삽입할 때 조명이 일치하지 않는 문제가 있습니다. 단일 환경 맵이나 독립적인 HDR 맵 추정은 공간적인 조명 변화나 일관된 밝기를 처리하기 어렵고 위치에 종속적입니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "장면의 여러 공간 위치에서 RGB-D 관측을 수행하여 공유되는 3D 조명 필드를 재구성합니다. 2D 중요도 샘플링 개념을 3D로 확장하여, 3DGS 장면에서 추출한 복잡한 조명 기여도(창문의 직접 조명, 간접 반사 등)를 가상 점광원(Virtual Point Light, VPL) 집합으로 근사합니다."
+    },
+    {
+      "heading": "방법 (단계)",
+      "body": "1. Offline 단계에서 3DGS 장면 내 여러 프로브 위치에서 RGB-D Panorama를 렌더링하고 PanoLight를 사용해 HDR 조명을 추정합니다. 2. 시맨틱 광원 제약과 HDR 중요도 샘플링을 결합해 가상 점광원(VPL) 집합을 구성합니다. 3. 광원 에너지와 색상을 단계적으로 최적화하여 공간적 일관성을 높입니다. 4. 온라인 단계에서 묵시적/물리기반(PBR) Shading과 깊이 큐맵(Depth Cubemap) 기반 그림자를 결합한 실시간 Hybrid 렌더링을 수행합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "ComGS 벤치마크와 커스텀 Blender 렌더링 메시 삽입 벤치마크 실험을 통해, 제안된 방법이 주변 환경과 조명이 자연스럽게 일치하는 객체 삽입을 달성하고 대화형 객체 이동 중에도 실시간 재조명을 지원함을 입증했습니다."
+    },
+    {
+      "heading": "Limitations · 아직 못 하는 것",
+      "body": "본 논문은 3DGS 장면의 기존 외형 표현을 수정하지 않고 외부 점광원 설정을 추정하는 방식을 사용하므로, 복잡한 동적 반사나 실시간 전역 조명(Global Illumination)의 완전한 동적 변화 처리에는 한계가 있을 수 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "본 연구에서 제안하는 3D 조명 필드는 무엇을 기반으로 재구성되나요?",
+      "a": "다중 HDR 프로브에서 추정된 정보와 시맨틱 광원 제약, 그리고 3DGS 장면에서 쿼리한 로컬 RGB-D 관측을 바탕으로 재구성됩니다."
+    },
+    {
+      "q": "삽입된 객체의 그림자와 가시성은 어떻게 처리되나요?",
+      "a": "깊이 큐맵(Depth Cubemap)을 이용한 그림자 가시성(visibility)과 PCF 필터링을 통해 그림자 경계를 부드럽게 처리하여 렌더링합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.34372v1/teaser_comic_style.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-22T17:50:12.671875+00:00",
+  "notion_id": "",
+  "id": "2026-12-22-0e4a8754228a8a37",
+  "img_tried": true,
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/YouJ-SEU/3DIS",
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-22T17:50:51+00:00"
+}

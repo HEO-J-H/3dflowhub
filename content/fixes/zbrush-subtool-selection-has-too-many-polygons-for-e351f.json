@@ -4,26 +4,28 @@
   "tool": "ZBrush",
   "error": "SubTool selection has too many polygons for this operation",
   "title": "SubTool selection has too many polygons 경고와 폴리곤 줄이기",
-  "summary": "SubTool selection has too many polygons for this operation ZBrush에서 서브툴(SubTool)의 폴리곤 수가 현재 수행하려는 작업(ZRemesher, Dynamesh, Project 등)의 허용 용량을 초과했을 때 발생하는 경고 메시지입니다.",
+  "summary": "ZBrush에서 SubTool selection has too many polygons 경고는 서브툴의 폴리곤 수가 너무 많아 ZRemesher나 Dynamesh 연산을 처리할 수 없을 때 발생합니다. 디비전 레벨을 낮추거나 Decimation Master로 폴리곤을 정리해 해결합니다.",
   "causes": [
-    "ZRemesher 실행 시 Target Polygons 값이 현재 폴리곤 수 대비 터무니없이 낮거나 하이폴리곤 메쉬의 밀도가 너무 높을 때",
-    "Dynamesh Resolution가 너무 높게 설정된 상태에서 연산을 수행할 때",
-    "Divide나 Sculptris Pro 등으로 인해 불필요하게 폴리곤(Polycount)이 과도하게 증폭되었을 때"
+    "디비전 레벨 과다 — Tool Palette의 Geometry 탭에서 SDiv 슬라이더나 Polycount 정보로 확인합니다.",
+    "Dynamesh Resolution 설정 과다 — Dynamesh 서브 탭의 Resolution 값이 너무 높게 설정되어 있는지 확인합니다.",
+    "Decimation Master 미적용 — 고밀도 하이폴리곤 상태에서 연산을 시도했는지 확인합니다."
   ],
   "steps": [
-    "Tool 팔레트에서 Geometry 탭을 엽니다.",
-    "Lower Res 버튼을 눌러 디비전(Subdivision) 레벨을 낮추거나, SDiv 슬라이더를 더 낮은 단계로 이동합니다.",
-    "Decimation Master 플러그인을 사용하여 필요 없는 폴리곤 구조를 가볍게 줄입니다(Pre-process Current 누른 뒤 Decimate Current 실행).",
-    "ZRemesher를 사용할 경우 ZRemesher 서브 탭에서 Target Polygons 값을 적절히 조절하거나 반(Half)으로 낮춰서 다시 시도합니다.",
-    "Dynamesh를 사용할 경우 Resolution 값을 낮춘 뒤 다시 Remesh를 실행합니다."
+    "Tool Palette에서 Geometry 탭을 엽니다.",
+    "Lower Res 버튼을 누르거나 SDiv 슬라이더를 낮춰서 디비전 레벨을 줄입니다.",
+    "Decimation Master 플러그인을 열고 ZPlugins 메뉴에서 찾습니다.",
+    "Pre-process Current 버튼을 눌러 메쉬를 분석합니다.",
+    "Decimate Current 버튼을 눌러 폴리곤 구조를 가볍게 줄입니다.",
+    "ZRemesher를 사용할 경우 ZRemesher 서브 탭에서 Target Polygons 값을 조절합니다.",
+    "Dynamesh를 사용할 경우 Resolution 값을 낮춘 뒤 Remesh를 다시 실행합니다."
   ],
   "check": [
-    "상단 메뉴의 Polycount 정보에서 폴리곤 수가 줄어들었는지 확인합니다.",
-    "문제가 되었던 기능(ZRemesher 등)을 다시 실행했을 때 경고창 없이 정상적으로 연산이 완료되는지 확인합니다."
+    "상단 Polycount 정보에서 총 폴리곤 수가 줄어들었는지 확인합니다.",
+    "ZRemesher나 Dynamesh를 다시 실행했을 때 경고창 없이 연산이 완료되는지 확인합니다."
   ],
   "prevent": [
-    "작업 중 불필요하게 높은 밀도로 디비전(Divide)을 올리지 않고, 형태를 잡을 때(Blockout)는 낮은 레벨을 유지합니다.",
-    "고해상도 디테일 작업 전에는 Decimation Master나 ZRemesher로 메쉬 구조를 미리 최적화합니다."
+    "형태를 잡는 Blockout 단계에서는 불필요하게 디비전을 올리지 않고 낮은 레벨을 유지합니다.",
+    "고해상도 디테일 작업 전에 Decimation Master나 ZRemesher로 메쉬를 최적화합니다."
   ],
   "keywords": [
     "ZBrush 폴리곤 초과",
@@ -54,5 +56,21 @@
     "defects": [],
     "fix_hint": "ZBrush의 서브툴 폴리곤 초과 경고 해결 과정과 Decimation Master, ZRemesher의 실제 메뉴 경로가 정확하게 서술되어 있습니다."
   },
-  "vid_ok": "2026-12-21T20:34:46+00:00"
+  "vid_ok": "2026-12-21T20:34:46+00:00",
+  "improved_at": "2026-12-22T17:52:48+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "Dynamesh 실행 시 멈춤 현상 발생 → Resolution 값을 낮추고 다시 시도합니다.",
+    "ZRemesher 실행 시 연산이 너무 오래 걸림 → Target Polygons 값을 절반으로 낮춥니다."
+  ],
+  "faq": [
+    {
+      "q": "폴리곤을 줄이면 디테일이 사라지지 않나요?",
+      "a": "Decimation Master를 사용하면 형태와 디테일을 최대한 유지하면서 불필요한 폴리곤만 효율적으로 줄여줍니다."
+    },
+    {
+      "q": "디비전 레벨을 낮추면 기존 스컬프팅이 사라지나요?",
+      "a": "Lower Res로 낮춰도 Higher Res에 있던 디테일은 데이터로 남아 있으므로 다시 올리면 복구됩니다."
+    }
+  ]
 }
