@@ -1,0 +1,54 @@
+{
+  "title_ko": "Gaussian Splatting 3D 초해상도 LBTD 논문 분석",
+  "title": "Latent Bridge Trajectory Distillation for 3D Super-Resolution",
+  "url": "https://arxiv.org/abs/2612.34705v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "3D Gaussian Splatting",
+    "Super-Resolution",
+    "ICLR 2027",
+    "논문 리뷰",
+    "NeRF"
+  ],
+  "summary": "저해상도 관측에서 고해상도 신규 뷰를 복원하는 기존 Gaussian Splatting의 한계를 보완하기 위해 LBTD(Latent Bridge Trajectory Distillation) 방법론을 제안한 ICLR 2027 논문입니다.",
+  "insight": "기존 노이즈 기반 디퓨전 복원 방식과 3D Gaussian Splatting 최적화 과정의 정합성 문제를 해결하기 위해 LR 앵커 경로를 도입했습니다. PSNR 기준 기존 3DSR 대비 0.31-0.89 dB 향상된 성능을 보여주며, 더 적은 Primitive로 선명한 디테일을 복원합니다.",
+  "try_it": [],
+  "sections": [
+    {
+      "heading": "기존 Gaussian Splatting 초해상도의 한계",
+      "body": "저해상도 관측 데이터에서 고해상도 뷰를 합성하는 작업은 본질적으로 여러 해답이 존재하는 ill-posed 문제입니다. 기존 방법들은 사전 학습된 복원 프라이어를 최적화 과정에 도입해 왔으나, 노이즈에서 고해상도로 이어지는 디퓨전 궤적이 저해상도 기반의 최적화와 잘 맞지 않는 문제가 있었습니다."
+    },
+    {
+      "heading": "LBTD 멀티뷰 레이턴트 브릿지 구조",
+      "body": "연구팀이 제안한 LBTD는 저해상도 관측값을 고해상도 분포로 직접 연결하는 멀티뷰 레이턴트 브릿지를 사용합니다. 또한 크로스뷰 어댑터를 통해 카메라 포즈가 가장 가까운 뷰끼리 상호 보완적인 정보를 교환하여 일관된 디테일 복원을 돕습니다."
+    },
+    {
+      "heading": "트래젝토리 증류와 디테일 인식 Gaussian",
+      "body": "연속적인 3D Gaussian Splatting 최적화 단계 전반에 걸쳐 일관된 브릿지 궤적을 유지합니다. 중간 단계에서 깨끗한 고해상도 이미지를 추정하고 업데이트된 렌더링을 피드백하여 궤적을 발전시키며, 초해상도 감독이 구조적 디테일을 드러내는 방향으로 세밀한 Primitive를 할당합니다."
+    },
+    {
+      "heading": "실험 결과 및 성능 검증",
+      "body": "실험을 통해 LBTD는 기존 3DSR 대비 PSNR 지표에서 0.31-0.89 dB 우수한 성능을 기록했습니다. 더 적은 수의 Gaussian을 사용하면서도 왜곡이 적고 선명한 고해상도 렌더링 결과물을 생성합니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "LBTD는 어떤 문제를 해결하기 위해 제안되었나요?",
+      "a": "기존 디퓨전 기반 복원 방법과 저해상도 관측에서 시작되는 3D Gaussian Splatting 최적화 간의 궤적 불일치 및 뷰 간 일관성 저하 문제를 해결하기 위해 개발되었습니다."
+    },
+    {
+      "q": "LBTD의 성능은 기존 방식과 비교해 어떠한가요?",
+      "a": "기존 3DSR 모델 대비 PSNR 수치가 0.31-0.89 dB 높으며, 더 적은 Gaussian Primitive를 사용하면서도 왜곡이 적고 선명한 디테일을 복원합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.34705v1/qualitative_dl3dv_multiview.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-22T17:06:54.869858+00:00",
+  "notion_id": "",
+  "id": "2026-12-22-b9dc23fe13909258",
+  "img_tried": true
+}
