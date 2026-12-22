@@ -186,3 +186,15 @@ def test_docmap_zbrush_slug(monkeypatch):
     monkeypatch.setitem(docmap.INDEXES, "ZBrush", lambda: [("dynamesh", "https://x/dynamesh.html"), ("zremesher", "https://x/zremesher.html")])
     assert docmap.best("ZBrush", "DynaMesh")[2] == "https://x/dynamesh.html"
     assert docmap.best("ZBrush", "ZBrush ZRemesher")[2] == "https://x/zremesher.html"
+
+
+def test_content_json_all_parse():
+    """12/22: 깨진 병합 표시(<<<<<<<)가 든 가이드가 커밋됐는데 load_all 이 조용히 건너뛰어 아무도 몰랐음."""
+    import glob, json
+    bad = []
+    for f in glob.glob("content/**/*.json", recursive=True):
+        try:
+            json.load(open(f, encoding="utf-8"))
+        except Exception:
+            bad.append(f)
+    assert bad == []
