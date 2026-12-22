@@ -4,23 +4,24 @@
   "tool": "Maya",
   "error": "Error: The file type is not supported",
   "title": "Error: The file type is not supported 열기 오류 해결법",
-  "summary": "Error: The file type is not supported 오류는 Maya가 지원하지 않는 파일 포맷을 열려고 하거나, 파일 형식이 손상되었을 때 발생하는 메시지입니다.",
+  "summary": "Maya에서 지원하지 않는 형식을 열거나 하위 버전 호환성 문제로 발생하는 Error: The file type is not supported 오류의 원인과 해결 방법을 설명합니다.",
   "causes": [
-    "최신 버전의 Maya에서 저장된 파일을 하위 버전에서 열려고 할 때",
-    "지원하지 않는 외부 3D 파일 포맷(.obj, .fbx, .abc 등이 아닌 파일)을 직접 임포트하려고 할 때",
-    "파일 경로 또는 파일명에 허용되지 않는 특수문자나 한글이 포함된 경우",
-    "플러그인(예: USD, Arnold, Substance 등)이 로드되지 않아 해당 포맷을 인식하지 못할 때"
+    "상위 버전 파일 호환 — 원본 Maya 버전을 확인하여 하위 버전에서 열고 있는지 파악합니다.",
+    "지원하지 않는 포맷 — 임포트하려는 파일 확장자가 Maya 기본 지원 형식인지 검토합니다.",
+    "경로 문자열 문제 — 파일 경로에 한글이나 특수문자가 포함되었는지 확인합니다.",
+    "미로드 플러그인 — Plug-in Manager에서 해당 포맷 관련 플러그인이 로드되었는지 점검합니다."
   ],
   "steps": [
-    "메뉴 바에서 File > Open Scene 또는 File > Import를 실행하여 파일 확장자가 Maya에서 지원하는 형식(.ma, .mb, .fbx, .obj)인지 확인합니다.",
-    "상위 버전 Maya 파일을 하위 버전에서 열어야 하는 경우, 원본 Maya에서 File > Export All을 통해 .fbx나 .obj 또는 .ma(ASCII) 형식으로 내보낸 뒤 불러옵니다.",
-    "Windows 설정이나 Maya 환경 설정에서 한글 경로 및 특수문자가 포함된 폴더명을 피하고, 영문 경로로 파일을 이동한 후 다시 엽니다.",
-    "Windows의 경우 File > Settings/Preferences > Plug-in Manager에서 문제가 되는 포맷 관련 플러그인(예: objExport.mll, fbxmaya.mll)이 Loaded 및 Auto Load로 체크되어 있는지 확인합니다.",
-    "그래도 해결되지 않는 경우 새 씬을 열고 File > Import를 통해 문제가 된 파일을 참조(Reference) 형태로 불러올 수 있는지 확인합니다."
+    "메뉴 바에서 File > Open Scene 또는 File > Import를 실행하여 파일 확장자를 확인합니다.",
+    "상위 버전 Maya 파일인 경우, 원본 파일에서 File > Export All을 통해 .fbx 또는 .ma 형식으로 내보냅니다.",
+    "파일 경로 및 폴더명을 영문으로 변경한 뒤 다시 파일을 엽니다.",
+    "메뉴 바에서 Windows > Settings/Preferences > Plug-in Manager를 엽니다.",
+    "Plug-in Manager 창에서 fbxmaya.mll 또는 objExport.mll 항목의 Loaded와 Auto Load를 체크합니다.",
+    "새 씬을 연 후 File > Import를 통해 파일을 다시 불러옵니다."
   ],
   "check": [
-    "뷰포트에 모델링 데이터와 계층 구조가 정상적으로 로드되는지 확인합니다.",
-    "Script Editor에 Error 메시지가 더 이상 출력되지 않는지 확인합니다."
+    "Viewport에 모델링 데이터와 계층 구조가 정상적으로 로드되는지 확인합니다.",
+    "Script Editor에 오류 메시지가 출력되지 않는지 확인합니다."
   ],
   "prevent": [
     "다른 3D Software와 협업할 때는 호환성이 높은 .fbx 또는 .obj 포맷을 사용합니다.",
@@ -59,5 +60,21 @@
   },
   "error_checked_at": "2026-12-21T11:51:20+00:00",
   "error_source": "https://github.com/mynotif/mynotif-frontend/issues/295",
-  "vid_ok": "2026-12-21T21:02:48+00:00"
+  "vid_ok": "2026-12-21T21:02:48+00:00",
+  "improved_at": "2026-12-22T20:57:34+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "하위 버전에서 상위 버전 파일을 열 때 경고가 발생하는 경우 — .ma(Maya ASCII) 형식으로 변환하여 텍스트 편집기로 버전을 수정하거나 최신 버전에서 내보냅니다.",
+    "참조(Reference) 파일 로드 중 형식을 인식하지 못하는 경우 — Reference Editor에서 경로를 확인하고 누락된 플러그인이 로드되어 있는지 점검합니다."
+  ],
+  "faq": [
+    {
+      "q": "하위 버전 Maya에서 상위 버전 파일을 열 수 있나요?",
+      "a": "기본적으로 불가능합니다. 상위 버전 Maya에서 File > Export All을 통해 .ma(ASCII) 또는 .fbx 형식으로 내보낸 뒤 하위 버전에서 불러와야 합니다."
+    },
+    {
+      "q": "플러그인이 비활성화되어 있으면 어떻게 하나요?",
+      "a": "Windows > Settings/Preferences > Plug-in Manager에서 해당 포맷의 .mll 파일을 찾아 Loaded와 Auto Load에 체크하면 활성화됩니다."
+    }
+  ]
 }
