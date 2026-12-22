@@ -5,20 +5,18 @@
   "group": "애니메이션",
   "name": "Set Driven Key",
   "title": "Set Driven Key",
-  "summary": "Maya Set Driven Key는 하나의 오브젝트 움직임(Driver)에 연동해 다른 오브젝트(Driven)가 특정 비율로 변하도록 설정하는 애니메이션 도구로, 핸들과 바퀴나 문과 문고리 같은 복잡한 기계 장치와 캐릭터 리깅을 자동화할 때 쓴다.",
+  "summary": "Maya Set Driven Key 창(Animation 메뉴 셋의 Key → Set Driven Key → Set)을 열어 하나의 오브젝트 속성으로 다른 오브젝트 속성을 구동하도록 연동할 때 쓴다.",
   "when": [
-    "자동차 핸들을 돌릴 때 바퀴가 회전하도록 연동할 때",
-    "캐릭터의 턱을 벌릴 때 입술 주변의 Blend Shape가 열릴 때",
-    "문이 열릴 때 문고리가 특정 각도로 내려가는 동작을 자동화할 때"
+    "Driver 오브젝트와 드라이븐 오브젝트의 속성을 연결할 때",
+    "로드 메뉴에서 현재 선택한 오브젝트를 드라이버나 드라이븐으로 지정할 때",
+    "옵션 메뉴에서 로드 시 기존 목록 유지나 셰이프 노드 로드 여부를 바꿀 때"
   ],
   "steps": [
-    "상단 메뉴 세트를 Animation 또는 Rigging으로 전환한다.",
-    "Animation → Set Driven Key → Set [옵션 박스]를 연다.",
-    "기준이 될 오브젝트를 선택하고 Set Driven Key 창의 Driver에 Load Driver를 클릭한다.",
-    "변형될 대상 오브젝트를 선택하고 Driven에 Load Driven을 클릭한다.",
-    "Driver 채널과 Driven 채널을 각각 선택한 뒤 초기 상태에서 Key를 누른다.",
-    "Viewport에서 Driver를 움직인 후 Driven을 원하는 값으로 조절하고 다시 Key를 누른다.",
-    "Graph Editor에서 애니메이션 커브를 확인하고 Viewport에서 재생하여 검증한다."
+    "상단 메뉴 셋을 Animation으로 전환한다.",
+    "Key → Set Driven Key → Set 경로로 창을 연다.",
+    "Driver 오브젝트를 선택하고 Load Driver를 클릭한다.",
+    "드라이븐 오브젝트를 선택하고 Load Driven을 클릭한다.",
+    "Driver와 드라이븐의 채널을 각각 선택한 뒤 Key를 누른다."
   ],
   "params": [
     {
@@ -44,35 +42,31 @@
   ],
   "examples": [
     {
-      "title": "자동차 핸들과 앞바퀴 회전 연동",
+      "title": "Driver 오브젝트 로드하기",
       "steps": [
-        "핸들 Controller를 Driver로, 앞바퀴 그룹을 Driven으로 지정한다.",
-        "기본 상태에서 양쪽 모두 Key를 누른다.",
-        "핸들을 90도 회전시킨 후 바퀴를 꺾은 상태에서 Key를 누른다.",
-        "핸들을 돌려 바퀴가 자연스럽게 연동되는지 확인한다."
+        "씬에서 Driver로 사용할 오브젝트를 선택한다.",
+        "Load > Current Driver를 클릭하거나 Load Driver 버튼을 누른다."
       ]
     },
     {
-      "title": "문 열림과 문고리 회전 연동",
+      "title": "셰이프 노드만 로드하기",
       "steps": [
-        "문 패널을 Driver로, 문고리를 Driven으로 지정한다.",
-        "문이 닫힌 상태에서 Key를 누른다.",
-        "문이 열리는 도중 문고리가 내려가는 위치를 잡고 Key를 누른다."
+        "Options 메뉴에서 Load Shapes를 켠다.",
+        "Load Driver 또는 Load Driven을 클릭해 셰이프 속성만 표시한다."
       ]
     },
     {
-      "title": "캐릭터 눈꺼풀과 눈동자 연동",
+      "title": "키 가능한 속성 확인하기",
       "steps": [
-        "눈동자 조절 Controller를 Driver로, 눈꺼풀 본을 Driven으로 지정한다.",
-        "시선이 정면을 볼 때 Key를 누른다.",
-        "눈동자가 위아래로 움직일 때 눈꺼풀이 따라오도록 조절하고 Key를 누른다."
+        "Options 메뉴에서 Show Non-Keyable Attributes를 켠다.",
+        "오브젝트의 키 가능 및 비키 가능 속성 목록을 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "Driver와 Driven 채널을 반대로 지정함 → Set Driven Key 창에서 대상을 확인하고 다시 로드한다.",
-    "초기 기본값 키를 누락함 → 0점 상태에서 Key를 먼저 누른 후 변형 상태를 입력한다.",
-    "스케일이나 회전 값이 Locked 상태임 → Channel Box에서 채널 잠금을 해제한다."
+    "Driver와 드라이븐 목록이 지워짐 → Options 메뉴에서 Clear On Load를 끈다.",
+    "변환 노드 대신 셰이프 속성이 나옴 → Options 메뉴에서 Load Shapes가 켜져 있는지 확인하고 끈다.",
+    "비키 가능 속성이 보이지 않음 → Options 메뉴에서 Show Non-Keyable Attributes를 켠다."
   ],
   "related": [
     "Set Key",
@@ -102,8 +96,11 @@
     "Set"
   ],
   "at": "2026-11-10T02:20:20.790541+00:00",
-  "improved_at": "2026-12-12T03:51:42.767672+00:00",
-  "improve_note": "메뉴 경로를 화살표 표기로 통일하고, 문장 종결을 단정조로 정돈했으며 예시 3가지를 구체적으로 구성함.",
+  "improved_at": "2026-12-22T04:55:17.356063+00:00",
+  "improve_note": "문서에 있는 메뉴 경로와 옵션 설명을 바탕으로 단계와 실수를 수정함",
   "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Set%20Driven%20Key",
-  "vid_ok": "2026-12-21T18:42:12+00:00"
+  "vid_ok": "2026-12-21T18:42:12+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T04:55:17.356063+00:00",
+  "checked_by": "ai-doc"
 }

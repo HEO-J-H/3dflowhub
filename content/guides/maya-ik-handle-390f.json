@@ -5,18 +5,17 @@
   "group": "리깅",
   "name": "IK Handle",
   "title": "IK Handle",
-  "summary": "Maya IK Handle은 스켈레톤 체인에 역기 운동학을 적용하는 기능이다. 사람이나 크리처의 다리 관절 끝을 잡고 자연스러운 포즈를 잡을 때 쓴다.",
+  "summary": "Maya의 IK Handle 속성과 솔버 설정 기능을 사용해 스켈레톤 체인의 역기하학적 움직임을 제어하고 관절 포즈를 정확하게 잡을 때 활용한다.",
   "when": [
-    "사람이나 크리처의 다리와 팔처럼 끝부분을 고정하고 움직여야 할 때",
-    "바닥에 닿는 발이 미끄러지지 않도록 고정할 때",
-    "로봇 팔이나 기계 장치처럼 끝단을 기준으로 연쇄적인 관절 움직임을 만들 때"
+    "캐릭터의 발을 바닥에 고정하고 골반을 움직여 자연스러운 포즈를 잡을 때",
+    "다중 IK Handle이 있는 체인에서 우선순위와 가중치를 조절해 계산 순서를 정할 때",
+    "IK와 FK 애니메이션 모드를 전환하거나 스플라인 IK 커브로 부드러운 관절을 제어할 때"
   ],
   "steps": [
-    "상단 메뉴 세트를 Animation 또는 Rigging으로 전환한다.",
-    "메뉴바에서 Skeleton → Create IK Handle 옵션 박스를 연다.",
-    "옵션에서 IK Solver를 설정한다.",
-    "뷰포트나 Outliner에서 시작 관절을 클릭한 후 끝 관절을 클릭하여 IK Handle을 생성한다.",
-    "Outliner에서 생성된 ikHandle1을 선택하고 W 키를 눌러 이동시키며 관절이 움직이는지 확인한다."
+    "Attribute Editor를 열어 IK Handle Attributes를 확인한다.",
+    "Snap Enable 속성을 켜서 IK handle을 끝 조인트 위치에 맞춘다.",
+    "Priority와 Weight 값을 설정해 여러 IK handle의 계산 순서와 영향력을 정한다.",
+    "IK Solver 항목에서 Single-Chain 또는 Rotate-Plane 솔버를 선택한다."
   ],
   "params": [
     {
@@ -42,33 +41,31 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 걷기 사이클 발목 고정",
+      "title": "다리 조인트 위치 고정하기",
       "steps": [
-        "골반부터 발끝까지 이어지는 다리 조인트 체인을 준비한다.",
-        "Create IK Handle 도구로 고관절부터 발목까지 연결한다.",
-        "발목 IK Handle을 바닥 위치에 고정하고 애니메이션 키를 입력한다."
+        "다리 조인트에 생성된 IK handle을 선택한다.",
+        "Attribute Editor에서 Stickiness를 켜서 다른 관절을 움직일 때 발이 제자리에 머물도록 한다."
       ]
     },
     {
-      "title": "로봇 팔 끝단 제어",
+      "title": "IK와 FK 애니메이션 블렌딩하기",
       "steps": [
-        "다중 관절로 구성된 로봇 팔 조인트를 생성한다.",
-        "첫 관절과 마지막 손목 조인트 사이에 ikSCsolver 기반 IK Handle을 생성한다.",
-        "IK Handle을 타겟 목표 지점에 스냅하여 정확한 위치를 맞춘다."
+        "IK handle의 Ik Blend 속성 값을 조절한다.",
+        "값을 0과 1 사이로 설정해 IK와 FK 애니메이션을 섞는다."
       ]
     },
     {
-      "title": "달리기 동작 중 발 미끄럼 방지",
+      "title": "스플라인 IK 체인 롤 설정하기",
       "steps": [
-        "발뒤꿈치와 발끝에 각각 IK Handle을 배치한다.",
-        "애니메이션 동안 발이 지면에 닿아 있는 프레임에서 위치를 고정한다."
+        "스플라인 IK Handle의 속성창을 연다.",
+        "Roll 속성을 조인트 체인의 시작 관절부터 전체적으로 회전시킨다."
       ]
     }
   ],
   "mistakes": [
-    "시작 관절과 끝 관절을 반대로 선택함 → Create IK Handle 시 반드시 루트 관절을 먼저 클릭하고 끝 관절을 클릭한다.",
-    "IK Handle이 조인트 계층 구조 밖에 생성됨 → 생성 후 적절한 Controller 그룹 하위로 parent(P 키) 시켜 정리한다.",
-    "관절이 꺾이는 방향이 어긋남 → ikRPsolver 사용 시 Pole Vector Constraint를 추가하여 무릎이나 팔꿈치의 꺾이는 방향을 바로잡는다."
+    "Stickiness가 켜져 있어도 Keyframe이 있으면 기능이 무시됨 → Keyframe이 없는 상태에서 Stickiness를 활성화한다.",
+    "우선순위가 작동하지 않음 → Priority는 동일한 조인트 체인에 둘 이상의 IK Handle이 있을 때만 유효하므로 계층 구조를 확인한다.",
+    "POWeight 설정 후 방향이 맞지 않음 → 값을 0과 1 사이로 조절하여 위치와 방향의 우선순위를 맞춘다."
   ],
   "related": [
     "Pole Vector Constraint",
@@ -98,8 +95,11 @@
     "Create IK Handle"
   ],
   "at": "2026-11-10T02:49:45.923438+00:00",
-  "improved_at": "2026-12-12T05:31:19.875673+00:00",
-  "improve_note": "메뉴 경로의 화살표 표기를 정비하고, 예시를 3개로 맞추었으며, 어색한 한국어 표현과 불필요한 반복을 정돈함.",
+  "improved_at": "2026-12-22T04:55:27.448219+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 IK Handle의 속성(Snap Enable, Stickiness, Priority, Weight, POWeight, Ik Blend 등)에 맞게 단계와 예시를 수정함.",
   "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20IK%20Handle",
-  "vid_ok": "2026-12-21T15:31:48+00:00"
+  "vid_ok": "2026-12-21T15:31:48+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T04:55:27.448219+00:00",
+  "checked_by": "ai-doc"
 }

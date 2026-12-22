@@ -5,19 +5,18 @@
   "group": "애니메이션",
   "name": "Dope Sheet",
   "title": "Dope Sheet",
-  "summary": "Maya의 Dope Sheet는 애니메이션 Keyframe의 타이밍과 간격을 스프레드시트 형태로 확인하고 수정하는 기능입니다. 여러 오브젝트의 전체적인 템포를 조절하거나 등장 타이밍을 맞출 때 사용합니다.",
+  "summary": "Maya의 Dope Sheet Editor로 대규모 애니메이션 Keyframe 타이밍을 편집하고 전체적인 템포를 조절하는 방법을 안내합니다. 다수의 키를 한 번에 이동하거나 스케일할 때 사용합니다.",
   "when": [
-    "캐릭터나 오브젝트의 전체 애니메이션 속도를 빠르게 하거나 느리게 늘리고 싶을 때",
-    "여러 오브젝트의 등장 타이밍이나 동작 간격을 한 화면에서 비교하고 맞출 때",
-    "특정 구간의 Keyframe을 통째로 복사하거나 다른 시간대로 이동할 때"
+    "장면 전체의 애니메이션 타이밍을 뒤로 미루거나 빠르게 조정할 때",
+    "회전 채널이나 특정 애니메이션 구간의 속도를 줄이고 싶을 때",
+    "복잡한 Keyframe 그룹을 통째로 선택해 다른 시간대로 옮길 때"
   ],
   "steps": [
-    "애니메이션이 설정된 오브젝트를 선택합니다.",
-    "Windows 메뉴 → Animation Editors → Dope Sheet 경로로 창을 엽니다.",
-    "좌측 계층 구조에서 애니메이션 채널을 확인합니다.",
-    "Timeline 영역에서 Mouse 드래그로 원하는 Keyframe을 선택합니다.",
-    "선택한 Keyframe의 테두리 핸들을 좌우로 이동해 타이밍을 조절합니다.",
-    "플레이 버튼이나 Hotkey Alt+V를 눌러 애니메이션을 재생합니다."
+    "메인 메뉴 바에서 Windows → Animation Editors → Dope Sheet 경로로 Dope Sheet Editor를 엽니다.",
+    "Select Tool (Hotkey: Q)을 선택하여 View area에서 편집할 Keyframe을 드래그하여 지정합니다.",
+    "Move Tool (Hotkey: W)을 선택하고 더블 아로(double arrow) 커서를 이용해 선택한 Keyframe을 새로운 위치로 드래그합니다.",
+    "Scale Tool (Hotkey: R)을 사용하여 선택한 Keyframe 영역을 좌우로 늘리거나 줄여 타이밍 비율을 조정합니다.",
+    "Insert Keys Tool을 선택하고 원하는 위치를 클릭하여 새로운 키를 삽입합니다."
   ],
   "params": [
     {
@@ -43,34 +42,34 @@
   ],
   "examples": [
     {
-      "title": "오브젝트 등장 타이밍 전체 지연시키기",
+      "title": "애니메이션 전체 타이밍 뒤로 밀기",
       "steps": [
-        "Windows → Animation Editors → Dope Sheet를 엽니다.",
-        "Summary 바를 드래그하여 모든 Keyframe을 선택합니다.",
-        "선택된 Keyframe 블록을 우측 뒤쪽 프레임으로 드래그합니다."
+        "Select Tool (Hotkey: Q)을 선택하고 Dope Sheet View area에서 Keyframe 그룹을 드래그하여 지정합니다.",
+        "Move Tool (Hotkey: W)을 활성화합니다.",
+        "더블 아로 커서가 나타나면 원하는 프레임 위치로 드래그하여 전체 타이밍을 이동합니다."
       ]
     },
     {
-      "title": "특정 동작 재생 속도 조절하기",
+      "title": "Keyframe 간격 비율 조절하기",
       "steps": [
-        "Dope Sheet에서 조절할 구간의 Keyframe을 박스 드래그로 선택합니다.",
-        "선택 영역 우측 끝에 나타나는 크기 조절 핸들을 잡습니다.",
-        "안쪽이나 바깥쪽으로 드래그하여 애니메이션 속도를 바꿉니다."
+        "Scale Tool (Hotkey: R)을 선택합니다.",
+        "View area에서 스케일할 키프레임들을 드래그하여 선택합니다.",
+        "더블 아로 커서로 좌우를 늘리거나 줄여 애니메이션 재생 속도를 조절합니다."
       ]
     },
     {
-      "title": "특정 채널 타이밍 개별 수정하기",
+      "title": "특정 채널 잠그기 및 값 편집하기",
       "steps": [
-        "좌측 계층 구조를 펼쳐 특정 채널 항목을 찾습니다.",
-        "해당 채널의 Keyframe만 Mouse로 지정합니다.",
-        "원하는 시간 위치로 Keyframe을 이동합니다."
+        "Dope Sheet outliner에서 채널의 Lock 아이콘을 클릭해 값을 고정합니다.",
+        "Keyframe을 더블 클릭하여 새 값을 직접 입력합니다.",
+        "Shift 키와 더블 클릭을 조합하여 여러 키에 동일한 값을 한 번에 지정합니다."
       ]
     }
   ],
   "mistakes": [
-    "Keyframe이 선택되지 않은 상태에서 이동을 시도함 → Dope Sheet 안에서 빨간색 막대 형태의 Keyframe이 정확히 선택되었는지 확인 후 이동합니다.",
-    "전체 Summary가 아닌 특정 채널만 움직여 타이밍이 어긋남 → 전체 오브젝트 간격을 맞출 때는 최상단 Summary 바를 활용해 함께 이동합니다.",
-    "Hotkey 동작이 안 됨 → Viewport와 Dope Sheet 창 중 올바른 영역에 Mouse 포인터가 있는지 확인합니다."
+    "이동 툴이 아닌 선택 툴 상태에서 키를 옮기려 함 → Move Tool (Hotkey: W)을 먼저 선택한 뒤 더블 아로 커서로 드래그합니다.",
+    "서브프레임 키 값을 확인하려는데 그냥 지나침 → 별 모양(starred) 아이콘이 표시된 서브프레임 키 위에 Mouse를 올려 시간과 값을 확인합니다.",
+    "잠긴 채널의 값이 수정되지 않음 → outliner의 Lock 아이콘을 다시 클릭하거나 J Hotkey를 눌러 채널을 해제합니다."
   ],
   "related": [
     "Graph Editor",
@@ -101,8 +100,11 @@
     "Dope Sheet"
   ],
   "at": "2026-11-10T01:10:51.451257+00:00",
-  "improved_at": "2026-12-12T00:40:46.844847+00:00",
-  "improve_note": "summary 글자 수를 90~150자 범위로 맞추고, steps를 Maya 표준 메뉴 경로와 동작 순서에 맞게 다듬었으며, examples를 정확히 3개로 구성했습니다.",
+  "improved_at": "2026-12-22T04:54:49.088903+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 뷰 영역 조작, Move/Scale/Insert 툴 사용법 및 단축키(Q, W, R) 경로를 정확하게 반영하여 수정함.",
   "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Dope%20Sheet",
-  "vid_ok": "2026-12-21T18:13:56+00:00"
+  "vid_ok": "2026-12-21T18:13:56+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T04:54:49.088903+00:00",
+  "checked_by": "ai-doc"
 }
