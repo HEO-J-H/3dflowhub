@@ -1,0 +1,95 @@
+{
+  "title_ko": "SampleSplat: 장면 인지형 공간 샘플링 기반 피드포워드 3D Gauss Splatting",
+  "title": "SampleSplat: Efficient Feed-Forward 3D Gaussian Splatting via Scene-Aware Spatial Sampling",
+  "url": "https://arxiv.org/abs/2612.34595v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "3D Gaussian Splatting",
+    "Feed-Forward",
+    "Spatial Sampling",
+    "Novel View Synthesis",
+    "DL3DV-10K"
+  ],
+  "summary": "SampleSplat은 입력 픽셀 Grid와 Gauss 수의 강결합을 해제하고, 장면 인지형 확률적 샘플링을 통해 가변 뷰와 단안 입력에서도 효율적인 3D 재구성을 지원하는 피드포워드 프레임워크입니다.",
+  "insight": "이 기술이 발전하면 향후 3D 아티스트들이 스마트폰 등으로 촬영한 단일 이미지나 다양한 뷰의 사진을 수동 정렬이나 복잡한 최적화 과정 없이 실시간에 가깝게 고품질 3D 자산으로 변환할 수 있는 가능성이 열립니다. 특히 복잡한 경계나 디테일에만 Gaussian 예산을 효율적으로 배분하므로 웹 및 실시간 엔진용 3D 모델 제작 워크플로우를 크게 단축할 수 있을 것으로 기대됩니다.",
+  "try_it": [],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "기존 피드포워드 3D Gaussian Splatting(3DGS) 방법들은 픽셀당 고정된 수의 Gaussian을 할당하여 표현 능력이 입력 Resolution와 뷰 개수에 강하게 결합됩니다. 이로 인해 다양한 뷰 구성이나 Resolution 변화에 유연하게 대응하기 어렵고, 불필요한 영역에도 균일하게 Gaussian이 할당되어 계산 비용과 노이즈가 증가하는 문제가 있습니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "SampleSplat은 Gauss 생성 과정을 입력 픽셀 Grid에서 분리하여 '장면 인지형 확률적 샘플링(scene-aware probabilistic sampling)'을 도입합니다. 3D VFM(Depth Anything 3)의 기하학적 특징과 외형 특징을 융합하여 3D 앵커를 구축하고, 재구성 감독(reconstruction supervision)만을 통해 앵커 선택 확률과 공간 오프셋을 학습합니다."
+    },
+    {
+      "heading": "방법 (단계)",
+      "body": "1) 기하학적 특징과 지역 외형 특징을 정렬 및 융합하여 공유 공간 Grid에 3D 앵커를 생성합니다. 2) 확률 헤드를 통해 각 앵커의 선택 확률을 예측하고, Geometry 헤드를 통해 정규화된 오프셋 평균과 표준편차를 예측합니다. 3) 공유 예산 내에서 Gaussian 중심을 적응적으로 샘플링하고 속성을 디코딩하여 3D Gauss 표현을 구축합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "DL3DV-10K 데이터셋에서 단안, 희소 뷰(sparse-view), 밀집 뷰(dense-view) 설정 전반에 걸쳐 SOTA 성능을 달성했습니다. 단안 입력 시 540×960 Resolution에서 90.97 ms의 속도를 기록했으며, 단 두 개의 입력 뷰만으로 25.09 dB를 달성했습니다."
+    },
+    {
+      "heading": "Limitations · 아직 못 하는 것",
+      "body": "논문에서는 명시적인 복잡도 라벨이나 수작업 복잡도 측정 없이 재구성 감독만으로 학습을 진행하나, 완벽한 포즈 추정이 어려운 캐주얼 캡처 환경이나 극단적인 노이즈 조건에서의 한계 등에 대해서는 추가적인 검증이 필요할 수 있습니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "논문 본문에서는 arXiv:2612.34595v1으로 등록되어 있으며, HTML Report 및 GitHub 이슈 링크(https://github.com/arXiv/html_feedback, https://github.com/brucemiller/LaTeXML)가 언급되어 있으나 공식 소스 코드 저장소 링크는 본문 텍스트 내에 직접 명시되지 않았습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "SampleSplat은 어떤 입력 뷰 설정을 지원하나요?",
+      "a": "단안 입력(monocular input)을 포함한 가변 뷰 입력과 유연한 입력 Resolution를 단일 모델 내에서 지원합니다."
+    },
+    {
+      "q": "Gaussian 할당은 어떤 방식으로 이루어지나요?",
+      "a": "수작업 복잡도 측정 없이, 재구성 감독(reconstruction supervision)을 통해 학습되는 장면 인지형 확률적 샘플링 모듈로 할당됩니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.34595v1/fig/comp_gs.jpg",
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.34595v1/fig/comp_gs.jpg",
+        "caption": "Figure 1: (a) Performance and Gaussian efficiency under variable-view inputs. (b) Rendering quality vs. #GS. SampleSplat maintains high rendering quality while using fewer Gaussians across both settings.",
+        "caption_ko": "그림 1: (a) 가변 뷰 입력에 따른 성능과 가우스 효율성. (b) 렌더링 품질과 가우스 수(#GS)의 비교. SampleSplat은 적은 가우시안을 사용하면서도 높은 품질을 유지합니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.34595v1/fig/exist_method.jpg",
+        "caption": "Figure 2: Overview of existing strategies for flexible Gaussian organization. The comparison of model capabilities and settings highlights SampleSplat as the most flexible framework, supporting flexible input sizes, variable-view inputs, unified modeling, and explicit Gaussian-budget control.",
+        "caption_ko": "그림 2: 유연한 가우스 구성을 위한 기존 전략 개요. SampleSplat은 유연한 입력 크기, 가변 뷰, 통합 모델링 및 명시적 예산 제어를 지원합니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.34595v1/fig/pipeline.jpg",
+        "caption": "Figure 3: Overview of SampleSplat. (a) Geometry-Aware Scene Representation: Geometric features from a 3D VFM are fused with local appearance features to form a unified scene representation. (b) Scene-Aware Gaussian Sampling: Sampling probabilities, offset means, and standard deviations are predicted",
+        "caption_ko": "그림 3: SampleSplat의 개요. (a) 기하학적 인식 장면 표현 (b) 장면 인지형 가우스 샘플링 (c) 가우스 디코딩 및 렌더링"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.34595v1/fig/mono_vis.jpg",
+        "caption": "Figure 4: Qualitative comparison of monocular novel-view synthesis on DL3DV. SampleSplat produces renderings with finer textures and sharper object boundaries while preserving the original input resolution.",
+        "caption_ko": "그림 4: DL3DV 데이터셋에서의 단안 신규 뷰 합성 정성적 비교. SampleSplat은 원본 해상도를 유지하면서 더 정교한 텍스처와 날카로운 경계를 생성합니다."
+      }
+    ]
+  },
+  "collected_at": "2026-12-22T17:16:58.925252+00:00",
+  "notion_id": "",
+  "id": "2026-12-22-e62abbd330b44779",
+  "img_tried": true,
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-22T17:18:00+00:00"
+}

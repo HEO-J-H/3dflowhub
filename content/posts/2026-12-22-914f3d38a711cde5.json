@@ -1,5 +1,5 @@
 {
-  "title_ko": "Gaussian Splatting 에러 측정 Framework DUET 논문",
+  "title_ko": "동적 3D Gaussian Splatting의 예측 오차와 관측 지지도 분리 Framework DUET",
   "title": "DUET: Separating Predictive Error and Observation Support in Dynamic Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.34987v1",
   "domain": "AI 3D",
@@ -7,54 +7,91 @@
   "topic": "연구·논문",
   "tags": [
     "Gaussian Splatting",
-    "DUET",
-    "DyCheck",
-    "N3DV",
-    "AI 3D"
+    "Dynamic 3D",
+    "Uncertainty",
+    "Observation Support",
+    "DUET"
   ],
-  "summary": "동적 Gaussian Splatting에서 예측 오차와 학습 관측 부족을 분리하여 측정하는 DUET Framework를 제안합니다.",
-  "insight": "저장된 동적 Gaussian Splatting 모델에 두 개의 후처리 출력 지표를 부착해 예측 오차와 관측 부족을 각각 분리하여 측정합니다. DyCheck 및 N3DV 데이터셋 테스트 결과, 예측 오차 점수는 렌더링 오차 순위에 강하지만 데이터 부족 영역 탐지에는 약한 반면 지원 점수는 0.85~0.91의 AUROC 성능을 보여 두 지표를 독립적으로 보고하고 상황에 맞게 결합하는 방식을 제안합니다.",
-  "try_it": [
-    "동적 Gaussian Splatting 파이프라인에서 렌더링 결과만으로 품질을 판단하기 어려운 영역을 분리하여 분석한다.",
-    "모델 불확실성 기반의 예측 오차 점수와 학습 뷰 기반의 관측 지원 점수를 각각 독립적으로 산출한다.",
-    "낮은 지원도로 판별된 영역에 새로운 카메라 뷰나 프레임을 추가하여 재구성 정확도를 높인다."
-  ],
+  "summary": "동적 3D Gaussian 재구성에서 예측 오차와 학습 뷰 관측 지지도를 별도로 측정해 실패 원인을 구별하는 DUET Framework를 제안합니다.",
+  "insight": "이 연구는 향후 3D 스캔 및 재구성 Pipeline '렌더링이 깨지는 이유가 데이터 부족인지 알고리즘 오차인지'를 정량적으로 진단하는 데 기여할 수 있습니다. 3D 아티스트와 실무자가 추가 촬영(카메라 배치)이 필요한 영역을 정확히 파악하여 데이터 수집 효율을 높이는 데 활용될 가능성이 있습니다.",
+  "try_it": [],
   "sections": [
     {
-      "heading": "동적 Gaussian Splatting의 한계와 DUET Framework",
-      "body": "동적 Gaussian Splatting은 시간에 따라 변하는 장면을 효율적으로 재구성하지만 렌더링 결과만으로는 예측이 부정확한 영역이나 학습 관측 증거가 부족한 영역을 명확히 알기 어렵다. DUET은 동결된 동적 Gaussian 재구성 결과물에 두 가지 후처리 출력을 연결해 이 실패 모드들을 연구한다."
+      "heading": "무엇을 풀려는가",
+      "body": "동적 3D Gaussian Splatting(Dynamic Gaussian Splatting)은 시간 변화에 따른 장신구를 효율적으로 재구성하지만, 렌더링 결과만으로는 예측이 부정확한 영역인지 아니면 학습 관측 데이터가 부족해서인지 구분하지 못합니다. 논문은 이 두 가지 실패 모드(예측 오차와 관측 부족)가 언제 분리되고 결합되어야 하는지 연구합니다."
     },
     {
-      "heading": "예측 오차 점수와 관측 지원 점수의 분리",
-      "body": "첫 번째 점수는 모델 유래 불확실성 신호에서 예측 오차를 추정하고, 두 번째 점수는 학습 뷰 증거를 바탕으로 관측 지원도를 측정한다. DyCheck 백본 테스트에서 예측 오차 점수는 렌더링 오차 순위 매기기에는 유효했으나 데이터 부족 영역을 식별하는 데는 한계가 있었다."
+      "heading": "핵심 아이디어",
+      "body": "동결된 동적 Gaussian 재구성에 사후(post-hoc) 출력 두 개를 부착하는 DUET Framework를 도입합니다. 하나는 모델 기반 불확실성 신호로부터 예측 오차를 추정하고, 다른 하나는 학습 뷰 증거로부터 관측 지지도(observation support)를 측정합니다."
     },
     {
-      "heading": "데이터셋 평가 및 실험 결과",
-      "body": "관측 지원 점수는 이미지 기반 가시성 레이블 대비 0.85에서 0.91 사이의 AUROC를 기록하며 뛰어난 성능을 보였다. 5개의 학습 카메라를 사용한 N3DV 실험에서는 예측 오차 점수가 제한된 중복 영역 감지에서 무작위 수준에 가까워진 반면 지원 점수는 높은 정확도를 유지했다."
+      "heading": "방법 (단계)",
+      "body": "재구성 백본을 고정한 채 6개의 예측 프로브(잔차, 변형 감도, 기하학적 감도 등)와 1개의 지지도 점수 U_occ를 구성합니다. U_occ는 Gaussian 트래젝토리(trajectory)를 따라 학습 뷰 기여도를 누적하고 가려짐(occlusion)을 고려하여 계산됩니다."
     },
     {
-      "heading": "추가 프레임 수집과 오차 감소 효과",
-      "body": "예측 오차가 동일할 때 새로 수집된 프레임은 정제 전용 대조군에 비해 지원도가 낮은 영역에서 L1 오차를 더욱 크게 감소시켰다. 이 결과는 관측이 부족한 영역을 식별하여 추가 데이터를 확보하는 방식이 재구성 품질 개선에 직접적으로 기여함을 보여준다."
+      "heading": "결과 (논문 수치)",
+      "body": "DyCheck에서 지지도 점수는 이미지 유도 가시성(covisibility) 레이블에 대해 0.85 ~ 0.91 AUROC를 기록했습니다. 매칭된 정제 전용 대조군에서 새로 추가된 프레임은 잘 지원되는 영역보다 저지원 영역에서 L1 오차를 17.7 × 10⁻³ 더 줄였습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "U_occ는 피팅된 Gaussian으로부터 계산된 프록시이기 때문에 실제 지원 레이블과 어긋날 수 있습니다. 떠다니는 입자(floater)나 잘못 배치된 지형은 실제 장면 내용이 지원되지 않는 곳에서도 학습 뷰 기여도를 누적할 수 있습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문에서는 별도의 코드 공개 링크를 본문 중에 명시하지 않았으며, GitHub 이슈 관련 Template 링크만 언급되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "DUET Framework는 어떤 역할을 하나요?",
-      "a": "동적 Gaussian Splatting 모델에서 예측 오차와 학습 데이터의 관측 지원 부족 문제를 분리하여 측정하는 두 가지 후처리 지표를 제공합니다."
+      "q": "DUET은 어떤 두 가지 출력을 제공합니까?",
+      "a": "모델 유도 불확실성 신호로 예측 오차를 추정하는 스코어와, 학습 뷰 증거로부터 관측 지지도를 측정하는 스코어 두 가지를 제공합니다."
     },
     {
-      "q": "두 지표는 어떻게 활용해야 하나요?",
-      "a": "연구팀은 두 지표가 서로 다른 실패 모드를 포착하므로 각각 따로 보고하고 정확한 판단이 필요한 상황에서 결합하여 사용할 것을 권장합니다."
+      "q": "관측 지지도 점수 U_occ는 어떻게 계산됩니까?",
+      "a": "Gaussian 궤적을 따라 학습 뷰 기여도를 누적하고 오클루전(occlusion)을 고려하여 계산됩니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2612.34987v1/duet_architecture.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.34987v1/duet_architecture.png",
+        "caption": "Figure 1 : The proposed DUET analysis framework. The reconstruction is built with the training frames and frozen. We fuse six predictive probes from held-out frames with spatio-temporal context. The seventh post-hoc signal, U occ U_{\\mathrm{occ}} , is handled separately as the support output and is ",
+        "caption_ko": "그림 1: 제안하는 DUET 분석 프레임워크. 재구성은 학습 프레임으로 빌드되고 동결됩니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.34987v1/fig2_duet.png",
+        "caption": "Figure 2 : Task separation using MoSca on DyCheck cameras. Rows are apple, wheel and teddy. The fused score tracks error more closely than the single residual channel, while U occ U_{\\mathrm{occ}} varies smoothly with viewpoint coverage more than with error. Red boxes mark error regions flagged only",
+        "caption_ko": "그림 2: DyCheck 카메라에서 MoSca를 사용한 작업 분리 비교."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.34987v1/nvidia_maps.png",
+        "caption": "Figure 3 : NVIDIA Dynamic Scenes maps for Balloon1, Jumping, and\nUmbrella in Standard protocol. The error block shows ground truth, prediction, | error | |\\mathrm{error}| , U pred U_{\\mathrm{pred}} , PRIMU, and U res U_{\\mathrm{res}} . The support block shows the\nnon-covisibility mask and U occ U_{\\",
+        "caption_ko": "그림 3: 표준 프로토콜에서의 NVIDIA Dynamic Scenes 맵."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.34987v1/routing_examples.png",
+        "caption": "Figure S.1 : Ground truth, initial MoSca renders and the four predicted states on Jumping and Balloon2, NVIDIA sparse protocol, camera 4 at time 5.\nThe same camera 2 thresholds used in the acquisition-benefit analysis define the states.",
+        "caption_ko": "보충 그림 S.1: NVIDIA 스파스 프로토콜의 Jumping 및 Balloon2에서의 초기 렌더 및 예측 상태."
+      }
+    ]
   },
   "collected_at": "2026-12-22T16:56:35.671528+00:00",
   "notion_id": "",
   "id": "2026-12-22-914f3d38a711cde5",
   "img_tried": true,
   "enriched": "2026-12-22",
-  "img_ok": "2026-12-22T17:06:55+00:00"
+  "img_ok": "2026-12-22T17:06:55+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-22T17:18:18+00:00"
 }

@@ -1,0 +1,18 @@
+<!-- TITLE: SampleSplat Gaussian Splatting 씬 인식 샘플링 | TAGS: SampleSplat,3D Gaussian Splatting,Gaussian Splatting,DL3DV-10K,피드포워드,연구·논문 | CATEGORY: AI 3D/가우시안 스플래팅 | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — SampleSplat은 씬 인식 공간 샘플링을 통해 픽셀 정렬 한계를 극복하고 Gaussian 예산을 효율적으로 배분하는 피드포워드 3D Gaussian Splatting 프레임워크입니다.</p>
+<p style="color:#888;">분류: AI 3D › 가우시안 스플래팅 › 연구·논문</p>
+<h2>픽셀 정렬 방식의 한계 극복과 SampleSplat</h2>
+<p>기존 피드포워드 3D Gaussian Splatting은 픽셀 정렬형 Gaussian 할당 방식을 사용하여 표현 능력이 입력 Resolution와 뷰 개수에 종속되는 문제가 있었습니다. SampleSplat은 Gaussian 생성을 입력 픽셀 Grid에서 분리하여 씬 인식 확률적 샘플링 방식을 도입했습니다. 이를 통해 씬 복잡도에 맞추어 Gaussian 예산을 유연하게 할당할 수 있습니다.</p>
+<h2>이미지 특징과 추정된 지오메트리를 활용한 3D 앵커</h2>
+<p>모델은 이미지 특징과 추정된 지오메트리를 바탕으로 3D 앵커를 구축합니다. 샘플링 모듈은 앵커 선택과 공간 오프셋을 함께 학습하여 공유된 예산 안에서 Gaussian을 최적의 위치에 배치합니다. 수작업으로 정한 복잡도 측정 기준이나 보조 레이블 없이 오직 재구성 감독 학습만으로 엔드투엔드 학습이 이루어집니다.</p>
+<h2>다양한 뷰와 Resolution를 지원하는 유연한 입력</h2>
+<p>SampleSplat은 단안 입력을 포함한 가변 뷰 입력과 유연한 입력 Resolution를 단일 모델 안에서 처리할 수 있습니다. DL3DV-10K 데이터셋 실험 결과 다양한 설정에서 최고 수준의 노벨 뷰 합성 성능을 보여주었습니다. 특히 Native Resolution 540x960 환경에서 단안 재구성이 90.97ms 만에 수행됩니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">단안 입력 기준으로 540x960 Resolution에서 90.97ms의 재구성 속도를 기록하며 씬 복잡도에 따라 Gaussian을 적응적으로 배치합니다. 수작업 복잡도 지표나 보조 레이블 없이 재구성 감독 학습만으로 엔드투엔드 학습을 지원합니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. SampleSplat은 어떤 문제를 해결하기 위한 기술인가요?</b><br/>A. 기존 피드포워드 3D Gaussian Splatting이 픽셀 정렬 방식 때문에 입력 Resolution와 뷰 개수에 따라 표현력이 제한되던 문제를 해결합니다. 씬 인식 공간 샘플링을 통해 씬 복잡도에 맞춰 Gaussian 예산을 적응적으로 배분합니다.</p>
+<p><b>Q. 단안 입력 처리 속도는 어느 정도인가요?</b><br/>A. DL3DV-10K 데이터셋 실험에서 540x960 Native Resolution 기준 단안 재구성에 90.97ms가 소요됩니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-22-b9dc23fe13909258.html">Gaussian Splatting 3D 초해상도 LBTD 논문 분석</a></li><li><a href="https://3dflowhub.kr/p/2026-12-22-914f3d38a711cde5.html">Gaussian Splatting 에러 측정 Framework DUET 논문</a></li><li><a href="https://3dflowhub.kr/p/2026-12-21-b50656d2f9d64a78.html">VanishGS — 소멸 유도 왜곡 측정을 통한 3D Gaussian Splatting 프라루닝</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2612.34595v1" target="_blank" rel="noopener nofollow">SampleSplat: Efficient Feed-Forward 3D Gaussian Splatting via Scene-Aware Spatial Sampling</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>
