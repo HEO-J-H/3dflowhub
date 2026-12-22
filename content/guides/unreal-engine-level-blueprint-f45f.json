@@ -5,18 +5,17 @@
   "group": "블루프린트",
   "name": "Level Blueprint",
   "title": "Level Blueprint",
-  "summary": "Unreal Engine의 Level Blueprint는 특정 맵 전용의 글로벌 로직을 처리하는 시각적 Script 시스템입니다. 레벨에 배치된 액터나 컷씬 트리거 등 해당 맵에서만 작동하는 이벤트를 제어할 때 씁니다.",
+  "summary": "Unreal Engine의 Level Blueprint 기능으로 특정 맵 전용 글로벌 이벤트를 스크립팅할 때 쓴다. 레벨 스트리밍과 액터 참조를 제어한다.",
   "when": [
-    "특정 레벨이 시작될 때 배경음악을 재생하거나 컷씬을 트리거할 때",
-    "맵에 배치된 특정 액터를 직접 참조해 이벤트를 제어할 때",
-    "레벨 단위로만 유지되는 간단한 게임 규칙이나 트리거 박스 상호작용을 만들 때"
+    "특정 레벨 전용의 시퀀서나 레벨 스트리밍을 제어할 때",
+    "레벨에 배치된 특정 액터 Instance를 참조해 이벤트를 연결할 때",
+    "맵 단위의 글로벌 이벤트와 컷씬 트리거를 구성할 때"
   ],
   "steps": [
-    "Unreal Engine 에디터 상단 툴바에서 Blueprints 버튼을 클릭합니다.",
-    "드롭다운 메뉴에서 Open Level Blueprint를 선택해 에디터를 엽니다.",
-    "Event Graph 창의 빈 공간에서 우클릭 후 원하는 Event 노드(예: Event BeginPlay)를 검색해 추가합니다.",
-    "노드의 실행 핀(Execution Pin)을 드래그해 원하는 기능 노드와 연결합니다.",
-    "Compile 버튼을 누르고 Viewport에서 Play를 눌러 결과를 확인합니다."
+    "Level Editor 툴바에서 Blueprints 버튼을 클릭합니다.",
+    "Open Level Blueprint를 선택해 Blueprint Editor를 엽니다.",
+    "Graph Editor 빈 공간에서 우클릭하고 필요한 Event나 액터 참조를 추가합니다.",
+    "실행 핀과 타겟 핀을 연결해 로직을 구성한 뒤 컴파일합니다."
   ],
   "params": [
     {
@@ -38,27 +37,34 @@
   ],
   "examples": [
     {
-      "title": "레벨 진입 시 사운드 재생",
+      "title": "액터 참조를 Graph에 추가하기",
       "steps": [
-        "Level Blueprint를 엽니다.",
-        "Event BeginPlay 노드를 배치합니다.",
-        "Play Sound 2D 노드를 추가하고 BeginPlay와 연결합니다.",
-        "Sound 슬롯에서 재생할 Audio 에셋을 선택합니다."
+        "Level Viewport나 World Outliner에서 대상 액터를 선택합니다.",
+        "Level Blueprint를 열고 Graph 빈 공간을 우클릭합니다.",
+        "Create a reference to [SelectedActor]를 선택해 노드를 배치합니다."
       ]
     },
     {
-      "title": "트리거 박스로 문 열기 이벤트",
+      "title": "월드 아웃라이너 드래그로 참조 만들기",
       "steps": [
-        "레벨에 Trigger Box를 배치한 상태에서 Level Blueprint를 엽니다.",
-        "Viewport에서 Trigger Box를 우클릭하고 Add Event → Collision → Add OnActorBeginOverlap을 선택합니다.",
-        "출력 핀에서 Cast To 노드를 연결해 캐릭터를 판별합니다.",
-        "목표 액터의 커스텀 이벤트나 함수를 호출해 동작을 실행합니다."
+        "World Outliner 탭에서 액터를 선택합니다.",
+        "Level Blueprint Graph 창으로 액터를 드래그 앤 드롭합니다.",
+        "생성된 액터 참조 노드의 핀을 연결합니다."
+      ]
+    },
+    {
+      "title": "레벨 Blueprint에 액터 이벤트 추가하기",
+      "steps": [
+        "레벨에서 대상 액터를 우클릭합니다.",
+        "컨텍스트 메뉴의 Level Blueprint 항목에서 원하는 Event를 선택합니다.",
+        "열린 레벨 Blueprint에서 해당 이벤트 노드를 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "레벨이 바뀔 때 로직이 유지되지 않아요 → Level Blueprint는 다른 맵으로 이동하면 사라지므로, 재사용할 로직은 Blueprint Actor로 만듭니다.",
-    "배치된 액터를 참조할 수 없어요 → 레벨 Viewport에서 해당 액터를 먼저 선택한 뒤 Level Blueprint 우클릭 메뉴에서 Create Reference를 선택합니다."
+    "새로운 레벨 Blueprint를 직접 만들고 싶어요 → 에디터 인터페이스를 통해 새 Level Blueprint를 생성할 수 없으며 기본 제공되는 것을 사용합니다.",
+    "배치된 액터 참조를 가져올 수 없어요 → 레벨 뷰포트나 월드 아웃라이너에서 액터를 먼저 선택한 후 우클릭 메뉴에서 참조를 생성합니다.",
+    "레벨 Blueprint 에디터 패널이 보이지 않아요 → Blueprint Editor는 Graph Editor, My Blueprints, Details, Class Defaults 패널만 사용합니다."
   ],
   "related": [
     "Blueprint Actor",
@@ -88,5 +94,10 @@
   ],
   "at": "2026-12-16T00:21:34.703880+00:00",
   "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Level%20Blueprint",
-  "vid_ok": "2026-12-21T16:22:04+00:00"
+  "vid_ok": "2026-12-21T16:22:04+00:00",
+  "improved_at": "2026-12-22T18:17:51.881864+00:00",
+  "improve_note": "공식 문서의 레벨 블루프린트 오픈 경로, 액터 참조 생성 방식(우클릭 및 드래그 앤 드롭), 이벤트 추가 방식을 반영하여 수정함.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T18:17:51.881864+00:00",
+  "checked_by": "ai-doc"
 }

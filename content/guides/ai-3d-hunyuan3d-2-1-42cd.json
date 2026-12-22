@@ -5,18 +5,18 @@
   "group": "AI 메시 생성",
   "name": "Hunyuan3D 2.1",
   "title": "Hunyuan3D 2.1로 텍스처 있는 3D 모델 만들기",
-  "summary": "Hunyuan3D 2.1은 이미지나 텍스트에서 물리 기반 렌더링(PBR) 재질이 포함된 고품질 3D 에셋을 생성하는 오픈소스 AI 3D 모델입니다. 형태 생성과 텍스처 합성을 분리하여 정밀한 결과물을 제공합니다.",
+  "summary": "Hunyuan3D 2.1은 이미지나 텍스트에서 물리 기반 렌더링(PBR) 재질이 포함된 고품질 3D 에셋을 생성하는 오픈소스 AI 3D 모델이다. 형태 생성과 텍스처 합성을 분리하여 정밀한 결과물을 만들 때 쓴다.",
   "when": [
     "2D 컨셉 아트나 제품 사진을 기반으로 빠르게 3D 모델을 만들 때",
     "금속이나 플라스틱 등 사실적인 PBR 질감이 포함된 3D 에셋이 필요할 때",
     "오픈소스 환경에서 로컬 GPU를 활용해 3D 생성 파이프라인을 구축할 때"
   ],
   "steps": [
-    "Python 3.10 환경에서 PyTorch를 먼저 설치합니다: pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124 — 그다음 pip install -r requirements.txt",
-    "hy3dpaint/custom_rasterizer 및 DifferentiableRenderer 경로에서 커스텀 렌더러를 컴파일합니다.",
-    "Hunyuan3DDiTFlowMatchingPipeline을 불러와 이미지 입력으로 텍스처가 없는 기본 3D 메시를 생성합니다.",
-    "Hunyuan3DPaintPipeline을 실행하여 생성된 메시에 PBR 텍스처를 입힙니다.",
-    "python3 gradio_app.py 명령어로 로컬에서 Gradio 웹 인터페이스를 실행해 결과를 확인합니다."
+    "Python 3.10 환경에서 PyTorch 2.5.1+cu124 버전을 설치한다: pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124",
+    "의존성 Package를 설치한다: pip install -r requirements.txt",
+    "hy3dpaint/custom_rasterizer 및 DifferentiableRenderer 경로에서 커스텀 렌더러를 컴파일한다.",
+    "Hunyuan3D-Shape와 Hunyuan3DPaint 파이프라인을 불러와 이미지에서 형태와 PBR 텍스처를 생성한다.",
+    "gradio_app.py 파일을 실행하여 로컬 웹 인터페이스에서 결과를 확인한다."
   ],
   "params": [
     {
@@ -40,24 +40,31 @@
     {
       "title": "이미지에서 PBR 3D 에셋 생성하기",
       "steps": [
-        "assets/demo.png 경로에 원본 이미지를 준비합니다.",
-        "Python Script에서 shape_pipeline을 호출해 형태(Shape)를 생성합니다.",
-        "paint_pipeline을 실행하여 PBR 재질이 적용된 최종 3D 메시를 얻습니다."
+        "assets/demo.png 경로에 원본 이미지를 준비한다.",
+        "Python Script에서 shape 모델을 호출해 형태를 생성한다.",
+        "paint 모델을 실행하여 PBR 재질이 적용된 최종 3D 메시를 얻는다."
       ]
     },
     {
       "title": "로컬 Gradio 웹 앱 실행하기",
       "steps": [
-        "Terminal에서 gradio_app.py 파일을 실행합니다.",
-        "브라우저에서 로컬 주소로 접속하여 웹 UI 인터페이스를 엽니다.",
-        "웹 화면에서 이미지를 업로드하고 3D 생성 결과를 실시간으로 확인합니다."
+        "Terminal에서 gradio_app.py 파일을 실행한다.",
+        "브라우저에서 로컬 주소로 접속한다.",
+        "웹 화면에서 이미지를 업로드하고 3D 생성 결과를 확인한다."
+      ]
+    },
+    {
+      "title": "Real-ESRGAN 가중치 다운로드하기",
+      "steps": [
+        "wget Command로 RealESRGAN_x4plus.pth 파일을 내려받는다.",
+        "파일을 hy3dpaint/ckpt 경로에 배치한다."
       ]
     }
   ],
   "mistakes": [
-    "VRAM 부족 오류 → 모양 생성 10GB, 텍스처 21GB, 둘 다 29GB가 필요해요(README 기준). gradio_app.py 를 --low_vram_mode 로 실행하거나 모양만 먼저 만듭니다.",
-    "Compile 오류 발생 → PyTorch 버전과 CUDA Driver 버전이 요구사항(PyTorch 2.5.1+cu124)과 일치하는지 확인합니다.",
-    "라이선스 확인 없이 상업 작업에 사용 → Tencent Hunyuan 커뮤니티 라이선스는 EU·영국·대한민국에서는 적용되지 않아요(라이선스 원문 명시). 한국에서 쓰기 전에 원문을 꼭 확인하세요."
+    "VRAM 부족 오류 → 모양 생성은 10GB, 텍스처 생성은 21GB, 전체는 29GB가 필요하다. --low_vram_mode 옵션을 쓰거나 단계를 나누어 실행한다.",
+    "Compile 오류 발생 → PyTorch와 CUDA Driver 버전이 README에 명시된 요구사항과 일치하는지 확인한다.",
+    "실행 파일 경로 오류 → hy3dpaint 폴더 내부의 custom_rasterizer 및 DifferentiableRenderer Compile Script를 올바른 순서로 실행했는지 확인한다."
   ],
   "related": [
     "ComfyUI-Hunyuan3d-2-1",
@@ -88,6 +95,10 @@
     "Hunyuan3DDiTFlowMatchingPipeline"
   ],
   "at": "2026-12-12T00:00:17.563661+00:00",
-  "checked_at": "2026-12-13",
-  "vid_ok": "2026-12-21T18:02:00+00:00"
+  "checked_at": "2026-12-22T18:18:09.745723+00:00",
+  "vid_ok": "2026-12-21T18:02:00+00:00",
+  "improved_at": "2026-12-22T18:18:09.745723+00:00",
+  "improve_note": "원문 문서의 설치 명령어와 모델 용량 정보를 바탕으로 오타를 수정하고, 단계와 실수를 문서 내용에 맞게 다듬음",
+  "doc_verdict": "ok",
+  "checked_by": "ai-doc"
 }

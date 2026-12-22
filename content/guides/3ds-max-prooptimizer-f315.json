@@ -5,19 +5,18 @@
   "group": "AI 결과물 다듬기",
   "name": "ProOptimizer",
   "title": "AI 생성 모델 폴리곤 줄이기 (ProOptimizer)",
-  "summary": "3ds Max ProOptimizer는 모델의 형태를 최대한 유지하면서 폴리곤 개수를 줄여주는 비파괴적 최적화 모디파이어입니다. 고해상도 모델의 용량을 줄이고 Viewport 성능을 높일 때 씁니다.",
+  "summary": "3ds Max ProOptimizer Modifier는 오브젝트의 형태를 유지하면서 Vertex 개수를 줄여주는 최적화 도구입니다. 씬의 메모리 요구량을 낮추고 Viewport 표시와 렌더링 속도를 개선할 때 사용합니다.",
   "when": [
-    "스캔 데이터나 ZBrush 고밀도 스컬프팅 모델의 폴리곤 수를 낮출 때",
-    "게임 엔진이나 실시간 렌더링에 맞게 에셋 용량을 줄일 때",
-    "원거리 LOD(Level of Detail) 모델을 빠르게 제작할 때"
+    "오브젝트의 Vertex 개수를 줄여 씬 메모리 요구량을 낮출 때",
+    "폴리곤이 많은 모델을 단순화하여 Viewport 표시 속도와 렌더링 시간을 개선할 때",
+    "오브젝트의 외형과 머티리얼 정보를 유지하면서 용량을 최적화할 때"
   ],
   "steps": [
-    "Viewport에서 최적화할 3D 오브젝트를 선택합니다.",
-    "우측 Command Panel에서 Modify 탭으로 이동합니다.",
-    "Modifier List 드롭다운을 열고 ProOptimizer를 선택해 적용합니다.",
-    "Parameters 롤아웃에서 Calculate 버튼을 클릭하여 현재 메시 구조를 분석합니다.",
-    "Vertex % 값을 낮추거나 Vertex Count를 조절하여 원하는 폴리곤 수준을 맞춥니다.",
-    "결과를 확인한 후 필요하면 Keep Textures나 Keep Material Boundaries를 켭니다."
+    "Viewport에서 오브젝트를 선택합니다.",
+    "Modify 패널 → Modifier List → ProOptimizer 경로로 Modifier를 적용합니다.",
+    "Optimization Level 롤아웃에서 컨트롤을 조절해 메시를 최적화합니다.",
+    "Optimization Options에서 재질과 맵 경계 유지 여부를 설정합니다.",
+    "필요에 따라 Symmetry나 Advanced 옵션을 적용합니다."
   ],
   "params": [
     {
@@ -47,26 +46,31 @@
   ],
   "examples": [
     {
-      "title": "하이폴리곤 스캔 모델 최적화",
+      "title": "밀도가 높은 3D 모델 최적화",
       "steps": [
-        "스캔 데이터 오브젝트를 선택하고 ProOptimizer Modifier를 적용합니다.",
-        "Calculate를 눌러 메시를 분석합니다.",
-        "Vertex %를 30%까지 낮추어 폴리곤을 대폭 줄입니다."
+        "오브젝트를 선택하고 Modifier List에서 ProOptimizer를 적용합니다.",
+        "Optimization Level 롤아웃에서 최적화 수치를 조절합니다."
       ]
     },
     {
-      "title": "게임 배경용 소품 용량 줄이기",
+      "title": "재질 경계가 있는 오브젝트 정리",
       "steps": [
-        "배경 프롭 오브젝트에 ProOptimizer를 적용합니다.",
-        "Keep Textures와 Keep Material Boundaries를 체크합니다.",
-        "텍스처 깨짐 없이 Vertex Count를 목표치로 맞춥니다."
+        "ProOptimizer를 적용한 오브젝트를 선택합니다.",
+        "Optimization Options 롤아웃에서 머티리얼과 맵핑 정보를 유지하도록 설정합니다."
+      ]
+    },
+    {
+      "title": "대칭 구조 모델 정돈",
+      "steps": [
+        "대칭 형태의 오브젝트를 선택하고 ProOptimizer를 적용합니다.",
+        "Symmetry Options 롤아웃에서 지정한 평면을 기준으로 대칭을 유지합니다."
       ]
     }
   ],
   "mistakes": [
-    "Calculate를 누르지 않고 값을 조절함 → 먼저 Calculate 버튼을 눌러 메시를 분석해야 합니다.",
-    "텍스처가 있는 모델에서 UV가 깨짐 → Parameters에서 Keep Textures 옵션을 켜야 합니다.",
-    "Modifier 스택을 정리하지 않아 용량이 줄지 않음 → Collapse To나 Edit Poly로 변환해 최적화를 확정합니다."
+    "Modifier 목록에서 찾지 못함 → Modify 패널의 Modifier List에서 ProOptimizer를 선택합니다.",
+    "메시 최적화 중 재질이나 맵핑이 손상됨 → Optimization Options 롤아웃에서 관련 옵션을 확인합니다.",
+    "대칭 형태가 틀어짐 → Symmetry Options 롤아웃의 평면 설정을 점검합니다."
   ],
   "related": [
     "Optimize",
@@ -98,5 +102,10 @@
   ],
   "at": "2026-12-11T00:06:08.637587+00:00",
   "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20ProOptimizer",
-  "vid_ok": "2026-12-21T16:22:05+00:00"
+  "vid_ok": "2026-12-21T16:22:05+00:00",
+  "improved_at": "2026-12-22T18:17:04.404088+00:00",
+  "improve_note": "공식 문서의 메뉴 경로와 롤아웃 구조에 맞춰 단계를 수정하고, 일반 지식 기반의 표현을 문서 내용으로 교체함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-22T18:17:04.404088+00:00",
+  "checked_by": "ai-doc"
 }

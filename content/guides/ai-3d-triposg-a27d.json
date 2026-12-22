@@ -5,19 +5,19 @@
   "group": "AI 메시 생성",
   "name": "TripoSG",
   "title": "TripoSG — 이미지에서 정밀한 3D 형태 만들기",
-  "summary": "TripoSG는 대규모 정류 흐름(Rectified Flow) 모델을 활용해 단 한 장의 2D 이미지나 낙서에서 고품질의 3D 메시를 빠르고 정확하게 생성하는 오픈소스 AI 모델입니다.",
+  "summary": "TripoSG는 대규모 정류 흐름 모델을 활용해 단 한 장의 2D 이미지나 낙서에서 고품질의 3D 메시를 빠르고 정확하게 생성하는 오픈소스 AI 모델입니다.",
   "when": [
-    "콘셉트 아트나 일러스트를 기반으로 빠른 3D 형태를 시제품으로 만들 때",
-    "복잡한 Topology와 미세한 기하학적 세부 사항을 가진 3D 에셋을 추출할 때",
-    "낙서와 텍스트 Prompt를 조합하여 새로운 3D 캐릭터나 구조를 설계할 때"
+    "콘셉트 아트나 Illustration를 기반으로 빠른 3D 형태를 시제품으로 만들 때",
+    "복잡한 기하학적 세부 사항을 가진 3D 에셋을 추출할 때",
+    "낙서와 텍스트 Prompt를 조합하여 새로운 3D 구조를 설계할 때"
   ],
   "steps": [
-    "Terminal을 열고 저장소를 클론합니다: git clone https://github.com/VAST-AI-Research/TripoSG.git 후 cd TripoSG",
-    "Conda 가상환경을 생성하고 활성화합니다: conda create -n tripoSG python=3.10 후 conda activate tripoSG",
-    "PyTorch 및 필수 Package를 설치합니다: pip install torch torchvision --index-url https://download.pytorch.org/whl/{your-cuda-version} 후 pip install -r requirements.txt",
-    "이미지 입력 경로와 출력 경로를 지정하여 3D 메시 생성 Script를 실행합니다: python -m scripts.inference_triposg --image-input assets/example_data/hjswed.png --output-path ./output.glb",
-    "폴리곤 수를 제한하려면 --faces 옵션을 추가해 실행합니다: python -m scripts.inference_triposg --image-input assets/example_data/hjswed.png --faces 5000 --output-path ./output.glb",
-    "뷰포트나 3D DCC 툴에서 결과물 .glb 파일을 불러와 형태를 확인합니다."
+    "git clone Command로 TripoSG 저장소를 클론한 뒤 cd TripoSG로 이동합니다.",
+    "conda create Command로 Python 3.10 환경을 만들고 활성화합니다.",
+    "pip install로 PyTorch 및 requirements.txt에 명시된 필수 Package를 설치합니다.",
+    "python -m scripts.inference_triposg Command로 이미지 입력 경로와 출력 경로를 지정해 3D 메시를 생성합니다.",
+    "필요에 따라 --faces 옵션을 추가해 폴리곤 면 개수를 제한합니다.",
+    "생성된 .glb 파일을 3D 뷰어에서 불러와 형태를 확인합니다."
   ],
   "params": [
     {
@@ -43,26 +43,34 @@
   ],
   "examples": [
     {
-      "title": "2D 캐릭터 일러스트를 3D 모델로 변환하기",
+      "title": "2D 캐릭터 Illustration를 3D 모델로 변환하기",
       "steps": [
-        "배경이 제거된 캐릭터 이미지를 assets/example_data/ 폴더에 준비합니다.",
-        "Terminal에서 TripoSG 추론 명령어를 입력합니다.",
-        "생성된 .glb 파일을 Blender로 가져와 필요 없는 면을 다듬습니다."
+        "캐릭터 이미지를 준비하고 저장소 경로에 배치합니다.",
+        "인증 및 추론 Command를 Terminal에 입력합니다.",
+        "출력된 .glb 파일을 확인합니다."
       ]
     },
     {
       "title": "낙서와 Prompt로 날개 달린 고양이 만들기",
       "steps": [
         "날개 모양의 낙서 이미지를 준비합니다.",
-        "낙서 전용 추론 Script에 Prompt와 함께 입력합니다: python -m scripts.inference_triposg_scribble --image-input assets/example_scribble_data/cat_with_wings.png --prompt \"a cat with wings\" --output-path output.glb",
-        "결과물 모델의 Topology를 확인하고 텍스처 작업을 진행합니다."
+        "Script를 실행해 Prompt를 함께 입력합니다.",
+        "결과물 모델의 형태를 확인합니다."
+      ]
+    },
+    {
+      "title": "VAE 모듈을 활용한 표면 데이터 추론하기",
+      "steps": [
+        "코드 내 VAE 모듈 관련 주석을 해제합니다.",
+        "torch-cluster를 설치합니다.",
+        "추론 Script를 실행해 결과 데이터를 얻습니다."
       ]
     }
   ],
   "mistakes": [
     "CUDA 버전 불일치 오류 → PyTorch 설치 시 본인 시스템에 맞는 CUDA 버전을 정확히 지정한다.",
-    "VRAM 부족 오류 → README 기준 최소 8GB VRAM의 CUDA GPU가 필요해요. 그보다 작으면 실행이 어렵습니다.",
-    "배경 분리 실패 → 입력 이미지에 투명 채널이 없거나 배경이 복잡하면 RMBG 모델이 오동작할 수 있으므로 배경을 미리 제거한다."
+    "VRAM 부족 오류 → 최소 8GB VRAM의 CUDA GPU가 필요하므로 사양을 확인한다.",
+    "의존성 Package 누락 오류 → requirements.txt에 명시된 라이브러리를 빠짐없이 설치한다."
   ],
   "related": [
     "Hunyuan3D",
@@ -91,6 +99,10 @@
     "TripoSG"
   ],
   "at": "2026-12-13T00:04:11.598181+00:00",
-  "checked_at": "2026-12-13",
-  "vid_ok": "2026-12-21T17:52:07+00:00"
+  "checked_at": "2026-12-22T18:19:49.694640+00:00",
+  "vid_ok": "2026-12-21T17:52:07+00:00",
+  "improved_at": "2026-12-22T18:19:49.694640+00:00",
+  "improve_note": "공식 문서의 설치 및 추론 명령어와 파라미터 내용을 대조하여 단계와 실수를 수정함",
+  "doc_verdict": "ok",
+  "checked_by": "ai-doc"
 }
