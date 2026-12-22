@@ -4,21 +4,22 @@
   "tool": "Unreal Engine",
   "error": "LogInit: Display: RandInit() failed due to invalid platform parameters",
   "title": "LogInit: Display: RandInit() failed due to invalid platform parameters 오류 해결 방법",
-  "summary": "LogInit: Display: RandInit() failed due to invalid platform parameters 오류는 Unreal Engine이 초기화 과정에서 난수 생성기(Random Number Generator)를 설정할 때 플랫폼 파라미터가 잘못되었거나 인식되지 않아 발생합니다.",
+  "summary": "LogInit: Display: RandInit() failed due to invalid platform parameters 오류는 Unreal Engine 초기화 시 난수 생성기 플랫폼 파라미터 충돌이나 설정 손상으로 발생합니다. Saved와 Intermediate 캐시를 삭제하고 DefaultEngine.ini를 점검하여 해결합니다.",
   "causes": [
-    "지원하지 않거나 손상된 타겟 플랫폼 설정으로 프로젝트를 빌드하거나 실행할 때",
-    "Engine 또는 Project 설정 파일(DefaultEngine.ini 등)의 난수 관련 구성이 손상되었을 때",
-    "오래된 엔진 버전에서 최신 플랫폼 SDK와의 충돌이 발생할 때"
+    "지원하지 않거나 손상된 타겟 플랫폼 설정으로 빌드할 때 — Output Log에서 초기화 실패 로그 확인",
+    "Config/DefaultEngine.ini 파일의 난수 및 플랫폼 구성이 손상되었을 때 — 설정 파일 내용 직접 점검",
+    "오래된 엔진 버전과 최신 플랫폼 SDK가 충돌할 때 — 프로젝트 빌드 파일 재생성으로 해결"
   ],
   "steps": [
-    "프로젝트 폴더 내의 Saved 디렉토리와 Intermediate 디렉토리를 삭제하여 캐시된 설정 및 빌드 파일을 초기화합니다.",
-    "Config/DefaultEngine.ini 파일을 열어 플랫폼 관련 파라미터나 잘못 수정된 설정 값이 있는지 확인하고 수정합니다.",
-    "Unreal Editor를 닫고 해당 .uproject 파일을 우클릭하여 Generate Visual Studio project files를 실행한 뒤 다시 빌드합니다.",
-    "Epic Games Launcher를 통해 엔진 설치 파일의 무결성 검사(Verify)를 진행하여 누락되거나 손상된 파일을 복구합니다."
+    "프로젝트 폴더로 이동하여 Saved 디렉토리와 Intermediate 디렉토리를 삭제합니다.",
+    "Config 폴더에서 DefaultEngine.ini 파일을 텍스트 편집기로 엽니다.",
+    "파일 내 플랫폼 관련 파라미터나 잘못 수정된 설정 값이 있는지 확인하고 수정합니다.",
+    "Unreal Editor를 닫고 해당 .uproject 파일을 우클릭하여 Generate Visual Studio project files를 실행합니다.",
+    "Visual Studio에서 솔루션을 다시 빌드하거나 Epic Games Launcher에서 엔진 설치 파일의 Verify를 진행합니다."
   ],
   "check": [
     "Unreal Editor를 다시 실행했을 때 Output Log에 더 이상 RandInit 관련 에러가 출력되지 않는지 확인합니다.",
-    "프로젝트가 정상적으로 로드되며 플레이(Play) 버튼을 눌렀을 때 크래시 없이 실행되는지 확인합니다."
+    "프로젝트가 정상적으로 로드되며 Play 버튼을 눌렀을 때 크래시 없이 실행되는지 확인합니다."
   ],
   "prevent": [
     "프로젝트 설정(Project Settings)이나 플랫폼 관련 설정 파일을 직접 수정할 때는 백업을 유지합니다.",
@@ -47,5 +48,21 @@
     }
   ],
   "visuals_at": "2026-11-16T01:02:23+00:00",
-  "vid_ok": "2026-12-21T20:02:42+00:00"
+  "vid_ok": "2026-12-21T20:02:42+00:00",
+  "improved_at": "2026-12-22T05:34:32+00:00",
+  "improve_tries": 1,
+  "variants": [
+    "타겟 플랫폼 SDK 누락으로 인한 빌드 실패 — Epic Games 런처에서 해당 플랫폼 컴포넌트 추가 설치",
+    "INI 파일 손상으로 인한 편집기 크래시 — Config 폴더를 백업 후 삭제하고 기본 설정으로 복원"
+  ],
+  "faq": [
+    {
+      "q": "Saved 폴더와 Intermediate 폴더를 지워도 프로젝트가 안전한가요?",
+      "a": "네, 안전합니다. 두 폴더는 캐시와 임시 빌드 파일을 담고 있어 삭제해도 프로젝트를 열거나 빌드할 때 자동으로 다시 생성됩니다."
+    },
+    {
+      "q": "에러가 계속 발생하면 어떻게 해야 하나요?",
+      "a": "Epic Games Launcher에서 엔진 무결성 검사를 진행하고, 소스 코드 프로젝트라면 Visual Studio에서 깨끗하게 다시 빌드(Rebuild)를 수행합니다."
+    }
+  ]
 }
