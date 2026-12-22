@@ -1,0 +1,20 @@
+<!-- TITLE: AI 3D 절단 시뮬레이션 NeuralCut 논문 분석 | TAGS: AI 3D,절단 시뮬레이션,Gaussian Splatting,ICLR 2027,Neural Network 스키닝,연구·논문 | CATEGORY: AI 3D/기타 AI 3D | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — ICLR 2027에 채택된 NeuralCut은 고비용의 전체 공간 시뮬레이션 데이터 없이도 절단 변형을 실시간으로 처리하는 새로운 학습 프레임워크입니다.</p>
+<p style="color:#888;">분류: AI 3D › 기타 AI 3D › 연구·논문</p>
+<h2>절단 변형의 물리적 한계 극복</h2>
+<p>변형 가능한 물체를 자를 때 발생하는 변위 불연속성은 저차원 시뮬레이션에서 큰 난제였습니다. NeuralCut은 Neural Network 스키닝을 활용해 전체 공간의 변형을 컴팩트한 부분 공간으로 압축 표현합니다.</p>
+<h2>절단 인식 스칼라 리프팅 좌표</h2>
+<p>절단으로 인한 불연속성을 나타내기 위해 공간 좌표에 절단 종속 스칼라 리프팅 좌표를 결합하는 기하학적 리프팅 및 제한 공식을 개발했습니다. 이 좌표는 절단 양쪽을 분리하는 동시에 경계에서는 부드럽게 소멸하여 경계 부근의 연속성을 유지합니다.</p>
+<h2>데이터 없는 물리 기반 자기 지도 학습</h2>
+<p>비싼 전체 공간 시뮬레이션 궤적 없이 물리 기반 자기 지도 학습을 통해 스키닝 필드를 학습합니다. 훈련 목적 함수는 절단 인식 몬테카를로 중요도 샘플링으로 추정된 예상 포텐셜 에너지를 최소화합니다.</p>
+<h2>Gaussian Splatting 및 메쉬 지원</h2>
+<p>다양한 3D 오브젝트와 절단 구성 전반에서 실시간 저차원 절단 시뮬레이션을 구현하며 메쉬와 Gaussian Splatting을 모두 지원합니다. 트랜스포머 기반 모델과의 결합을 통해 절단 조건부 Neural Network 스키닝의 교차 오브젝트 일반화 성능을 보여줍니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">기존 시뮬레이션과 달리 데이터 없이 물리 기반 자기 지도 학습을 활용하므로 대규모 학습 데이터셋 구축 비용을 덜어냅니다. 실시간 Gaussian Splatting과 메쉬 절단 시뮬레이션이 필요한 Robotics 및 Interactive 콘텐츠 제작 환경에 적용할 수 있습니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. NeuralCut은 어떤 데이터를 필요로 하나요?</b><br/>A. 사전 구축된 비용 큰 전체 공간 시뮬레이션 데이터나 궤적 없이, 물리 기반 자기 지도 학습 방식을 사용합니다.</p>
+<p><b>Q. 어떤 3D 포맷과 시뮬레이션을 지원하나요?</b><br/>A. 전통적인 3D 메쉬와 Gaussian Splatting을 모두 지원하며, 다양한 절단 구성과 로봇 상호작용 시뮬레이션에 활용할 수 있습니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-19-832ee775bea1e158.html">AI 3D 투사 기술 동적 프로젝션 색상 텍스처 정렬</a></li><li><a href="https://3dflowhub.kr/p/2026-12-19-a26ebba802bf4b3f.html">Pantin: 단일 정적 3D 형태에서 연속 표현으로 관절 운동 예측하기</a></li><li><a href="https://3dflowhub.kr/p/2026-12-14-5d7f91f14a474668.html">AI 3D 의료 영상 모델 위치 이해도 검증 LesionCompass 논문</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2612.34570v1" target="_blank" rel="noopener nofollow">NeuralCut: Data-Free Learning of Neural Reduced-Order Cut Simulation</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>
