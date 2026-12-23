@@ -1,0 +1,97 @@
+{
+  "title_ko": "DyGS-Dataset: 고화질 및 시간적 안정성을 갖춘 동적 3DGS 데이터셋",
+  "title": "DyGS-Dataset: A High-Fidelity and Temporal-stable Dynamic 3DGS Dataset",
+  "url": "https://arxiv.org/abs/2612.37418v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "Dynamic 3DGS",
+    "Dataset",
+    "Gaussian Splatting",
+    "Compression",
+    "Free-viewpoint Rendering"
+  ],
+  "summary": "DyGS-Dataset은 동적 3D Gaussian Splatting(3DGS) 연구를 위해 프레임별로 명시적 Gauss 자산을 정렬하여 제공하는 최초의 Native 동적 3DGS 데이터셋입니다.",
+  "insight": "이 데이터셋은 동적 3DGS 알고리즘을 개발하거나 압축 및 스트리밍 파이프라인을 테스트하는 연구자들에게 표준화된 벤치마크를 제공할 수 있습니다. 향후 실시간 게임 엔진이나 메타버스 플랫폼에서 동적 3D 에셋을 직접 다루고 최적화하는 워크플로우를 구축하는 데 유용한 기초 자료가 될 가능성이 있습니다.",
+  "try_it": [
+    "Hugging Face에서 DyGS-Dataset 다운로드하기 공식 Hugging Face 저장소(https://huggingface.co/datasets/LeeXiangNO1/DyNativeGaussian_sequence)에 접속하여 네이티브 동적 가우스 자산 시퀀스를 확인하고 다운로드할 수 있습니다."
+  ],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "기존의 동적 3D 시나리오 데이터셋은 주로 비디오나 동기화된 다중 뷰(multi-view) 관측값으로 제공되어, 재구성된 동적 Gauss Primitive를 직접 다루는 에셋 수준의 연구(렌더링, 압축, 상호작용 등)를 시작하기 전에 별도의 재구성 및 Export 단계를 거쳐야 하는 데이터 공백 문제가 있었습니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "시간적으로 정렬된 명시적 Gauss 자산(explicit Gaussian assets)을 기본 배포 단위로 삼아, 추가적인 재구성 과정 없이 곧바로 에셋 수준의 연구와 응용이 가능하도록 표준화된 데이터셋을 제공합니다."
+    },
+    {
+      "heading": "방법 (단계)",
+      "body": "데이터셋은 2단계 파이프라인으로 구축됩니다. 첫째, 캘리브레이션된 다중 뷰 캡처로부터 I/P 프레임 전략을 적용해 시간적으로 일관된 앵커 기반 교사(teacher) 시퀀스를 재구성합니다. 둘째, 각 프레임을 명시적으로 확장하고 시점 종속 색상 브랜치를 저차 구면 조화 함수(spherical harmonics)로 증류하여 표준 GraphDECO 호환 Native 3DGS 자산으로 변환합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "논문에서는 렌더링 충실도, 시간적 안정성(temporal behavior), 프록시 지오메트리를 활용한 기하학적 유용성, 그리고 LightGaussian 기반 압축(compression) 베이스라인 등 다각적인 정량적·정성적 검증 결과를 제시합니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "본 논문에서는 Native 동적 Gauss 자산의 구축과 시맨틱/압축 검증에 초점을 맞추었으며, 복잡한 비정상적(non-rigid) 모션이나 극단적인 가옥 환경에서의 한계 및 추가적인 스트리밍 최적화 과제는 남겨져 있습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "데이터셋은 공개되어 있으며 Hugging Face(https://huggingface.co/datasets/LeeXiangNO1/DyNativeGaussian_sequence)를 통해 다운로드할 수 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "DyGS-Dataset은 어떤 형태로 자산을 제공하나요?",
+      "a": "비디오나 다중 뷰 관측값에 머무르지 않고, 시간순으로 정리된 GraphDECO 호환의 Native 3DGS PLY Gauss 자산 시퀀스로 제공됩니다."
+    },
+    {
+      "q": "데이터셋 구축을 위한 교사(teacher) 모델은 어떤 방식을 사용하나요?",
+      "a": "I/P 프레임 전략을 사용하는 앵커 기반(anchor-based) 동적 재구성 디자인을 채택하여 프레임 간 외형 표류(appearance drift)를 줄이고 시간적 안정성을 높입니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.37418v1/tasks.png",
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.37418v1/tasks.png",
+        "caption": "Figure 1: Representative task diversity in DyGS-Dataset. The figure highlights native dynamic Gaussian assets together with semantic augmentation, geometry utility, and compression, showing that the dataset supports multiple asset-level research uses rather than only static rendering.",
+        "caption_ko": "그림 1: DyGS-Dataset이 지원하는 대표적인 작업 다양성 (네이티브 동적 가우스 자산, 시맨틱 확장, 지오메트리 유틸리티, 압축 등)"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.37418v1/pipeline.png",
+        "caption": "Figure 2: Overview of the DyGS-Dataset construction pipeline. We first reconstruct a temporally coherent anchor-based teacher sequence from calibrated multi-view captures using an I/P-frame strategy. We then convert each teacher frame into a native dynamic 3DGS asset by explicitly expanding the teac",
+        "caption_ko": "그림 2: DyGS-Dataset 구축 파이프라인 개요 (앵커 기반 교사 시퀀스 재구성 후 네이티브 3DGS 자산으로 변환)"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.37418v1/dataset.png",
+        "caption": "Figure 3: Qualitative overview of dataset diversity in DyGS-Dataset. From left to right: MeetRoom captures indoor daily activities; N3DV focuses on multi-view cooking dynamics; Dunhuang combines large-amplitude limb motion with non-rigid performance motion; and VRU features fast sports motion. Toget",
+        "caption_ko": "그림 3: DyGS-Dataset의 데이터셋 다양성 정성적 개요 (MeetRoom, N3DV, Dunhuang, VRU)"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.37418v1/figures/ball-holder.png",
+        "caption": "Figure 4: Example of semantic augmentation on a dynamic sports scene. The query targets the current ball holder and retrieves the corresponding athlete across multiple timestamps and viewpoints. The highlighted regions show that the semantic augmentation layer can support temporally varying, entity-",
+        "caption_ko": "그림 4: 동적 스포츠 장면에 적용된 시맨틱 증강 예시 (공을 가진 선수를 여러 타임스탬프와 시점에서 추적)"
+      }
+    ]
+  },
+  "collected_at": "2026-12-23T16:40:27.018515+00:00",
+  "notion_id": "",
+  "id": "2026-12-23-d7d9491d479bbc8e",
+  "img_tried": true,
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-23T16:40:45+00:00"
+}
