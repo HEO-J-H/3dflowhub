@@ -19,7 +19,15 @@ TOOLS = ["AI 3D", "Pixyz Studio", "가우시안 스플래팅", "NVIDIA Omniverse
 
 
 def load_all() -> list[dict]:
-    return [x for x in (core._load_json(f, None) for f in sorted(DIR.glob("*.json"))) if isinstance(x, dict)] if DIR.exists() else []
+    """숨긴 가이드 단계는 빼고, 4단계 미만이 되면 내보내지 않음 — 숨긴 가이드 링크로 배포가 9시간 멈춤 (12/23)."""
+    cur, out = core.curation_state(), []
+    for f in sorted(DIR.glob("*.json")):
+        x = core._load_json(f, None)
+        if isinstance(x, dict):
+            x["steps"] = [s for s in x.get("steps") or [] if cur.get("learn:" + s["guide_id"]) != "hide"]
+            if len(x["steps"]) >= 4:
+                out.append(x)
+    return out
 
 
 def _next_tool() -> str:
@@ -29,7 +37,9 @@ def _next_tool() -> str:
 
 def make(tool: str) -> dict | None:
     import guides
-    gs = [g for g in guides.load_all() if g.get("tool") == tool and len(g.get("steps") or []) >= 4]
+    cur = core.curation_state()
+    gs = [g for g in guides.load_all() if g.get("tool") == tool and len(g.get("steps") or []) >= 4
+          and cur.get("learn:" + g["id"]) != "hide"]
     if len(gs) < 6:
         return None
     menu = [{"id": g["id"], "name": g["name"], "group": g.get("group", ""), "title": g["title"]} for g in gs][:120]

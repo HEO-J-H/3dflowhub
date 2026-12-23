@@ -43,7 +43,9 @@ def load_all() -> list[dict]:
 def make(tool: str) -> dict | None:
     import guides
     import projects
-    gs = [g for g in guides.load_all() if g.get("tool") == tool and len(g.get("steps") or []) >= 4]
+    cur = core.curation_state()
+    gs = [g for g in guides.load_all() if g.get("tool") == tool and len(g.get("steps") or []) >= 4
+          and cur.get("learn:" + g["id"]) != "hide"]
     if len(gs) < 12:
         return None
     menu = [{"id": g["id"], "name": g["name"], "group": g.get("group", "")} for g in gs][:160]

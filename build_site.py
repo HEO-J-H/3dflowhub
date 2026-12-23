@@ -2868,7 +2868,8 @@ def build_roadmaps() -> int:
     import guides as _g
     import roadmaps as _r
     import projects as _p
-    by = {g["id"]: g for g in _g.load_all()}
+    cur = core.curation_state()
+    by = {g["id"]: g for g in _g.load_all() if cur.get("learn:" + g["id"]) != "hide"}
     pjs = {x["id"]: x for x in _p.load_all()}
     items = _r.load_all()
     for x in items:

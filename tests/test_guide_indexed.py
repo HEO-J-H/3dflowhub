@@ -214,3 +214,12 @@ def test_unity_package_stub_not_evidence(monkeypatch):
         assert [u for _, u in docmap.unity()] == ["https://docs.unity3d.com/Manual/class-Cloth.html"]
     finally:
         docmap.unity.cache_clear()
+
+
+def test_projects_drop_hidden_guides(monkeypatch, tmp_path):
+    import core, projects, json
+    monkeypatch.setattr(projects, "DIR", tmp_path)
+    for n, k in (("a", 5), ("b", 4)):
+        (tmp_path / f"{n}.json").write_text(json.dumps({"id": n, "steps": [{"guide_id": f"g{i}", "do": ""} for i in range(k)]}), encoding="utf-8")
+    monkeypatch.setattr(core, "curation_state", lambda: {"learn:g0": "hide"})
+    assert [(x["id"], len(x["steps"])) for x in projects.load_all()] == [("a", 4)]
