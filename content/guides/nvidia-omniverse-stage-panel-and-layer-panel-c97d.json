@@ -5,18 +5,18 @@
   "group": "USD Composer",
   "name": "Stage panel and layer panel",
   "title": "Stage·Layer 패널 사용법",
-  "summary": "NVIDIA Omniverse의 Stage 패널과 Layer 패널은 USD 기반 씬 구조와 비파괴적 협업 편집을 관리하는 기능이다. 여러 작업자가 하나의 씬을 분할 편집하거나 원본을 유지한 채 변형을 덮어씌울 때 쓴다.",
+  "summary": "NVIDIA Omniverse의 Stage 패널과 Layer 패널은 USD 기반 씬 구조와 Live 협업 편집을 관리하는 기능이다. 여러 작업자가 레이어를 나눠 편집하거나 델타 변경 사항을 비파괴적으로 관리할 때 쓴다.",
   "when": [
-    "여러 아티스트가 동시에 하나의 USD 씬을 분할 편집할 때",
-    "원본 지오메트리를 수정하지 않고 오버라이드 레이어로 변형이나 재질을 덮어씌울 때",
-    "대규모 환경 씬에서 수많은 에셋의 레퍼런스 구조를 정리할 때"
+    "여러 아티스트가 동시에 하나의 씬을 Live로 분할 편집할 때",
+    "오버라이드 레이어를 생성해 원본을 유지한 채 변형을 덮어씌울 때",
+    "대규모 환경 씬에서 여러 USD 서브 레이어를 관리할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 앱을 켜고 상단 Window 메뉴를 연다.",
-    "Window → Stage를 눌러 Stage 패널을 띄우고 USD Primitive 계층 구조를 확인한다.",
-    "Window → Layers를 눌러 Layer 패널을 열고 서브 레이어를 추가한다.",
-    "Layer 패널에서 편집할 레이어를 활성화한다.",
-    "Stage 패널에서 오브젝트를 고르고 속성을 변경해 활성 레이어에 반영한다."
+    "NVIDIA Omniverse 앱을 실행하고 상단 Window 메뉴를 연다.",
+    "Window → Stage를 골라 Stage 패널을 띄우고 USD Primitive 계층 구조를 확인한다.",
+    "Window → Layers를 골라 Layer 패널을 연다.",
+    "Create SubLayer를 눌러 새 레이어를 추가하고 위치를 지정한다.",
+    "Layer 패널에서 특정 레이어를 우클릭하고 Set Authoring Layer를 골라 활성 편집 레이어로 지정한다."
   ],
   "params": [
     {
@@ -42,34 +42,34 @@
   ],
   "examples": [
     {
-      "title": "레이어를 이용한 파트별 협업",
+      "title": "서브 레이어를 생성해 파트별로 작업하기",
       "steps": [
-        "Layers 패널에서 모델링 레이어와 라이팅 레이어를 각각 만든다.",
-        "라이팅 레이어를 활성화하고 조명을 배치한다.",
-        "모델링 레이어를 잠가 원본 형태가 바뀌지 않도록 보호한다."
+        "Layer 패널에서 Create SubLayer를 눌러 새 레이어를 만든다.",
+        "해당 레이어를 우클릭하고 Set Authoring Layer를 눌러 활성화한다.",
+        "Stage 패널에서 오브젝트를 추가하고 편집 사항이 해당 레이어에 기록되는지 확인한다."
       ]
     },
     {
-      "title": "비파괴 오버라이드 적용",
+      "title": "레이어 잠금 기능으로 원본 보호하기",
       "steps": [
-        "Stage 패널에서 에셋을 고르고 오버라이드용 서브 레이어를 추가한다.",
-        "머티리얼이나 트랜스폼 값을 바꿔 오버라이드 레이어에 저장한다.",
-        "레이어 순서를 변경해 수정 사항의 적용 여부를 제어한다."
+        "Layers 패널에서 보호할 레이어의 자물쇠 아이콘을 누른다.",
+        "다른 사용자의 편집이 제한된 상태에서 Stage 패널의 요소를 확인한다.",
+        "필요시 잠금을 해제해 수정 권한을 되돌린다."
       ]
     },
     {
-      "title": "외부 에셋 레퍼런스 연결",
+      "title": "Live 세션과 세션 레이어 활용하기",
       "steps": [
-        "Stage 패널에서 빈 프레미티브를 선택하거나 우클릭한다.",
-        "참조할 외부 USD 파일을 레퍼런스로 불러온다.",
-        "Layers 패널에서 레퍼런스 파일이 서브 레이어 구조에 올바르게 들어왔는지 확인한다."
+        "Live 세션을 시작해 자동으로 생성된 Live Session 레이어를 확인한다.",
+        "세션 동안 발생하는 델타 변경 사항이 임시로 저장되는지 본다.",
+        "세션 종료 후 변경 사항을 새 레이어에 병합한다."
       ]
     }
   ],
   "mistakes": [
-    "활성 레이어를 확인하지 않고 수정함 → Layer 패널에서 편집할 레이어가 Active 상태인지 확인하고 작업한다.",
-    "레퍼런스된 원본 에셋을 직접 수정하려 함 → Stage 패널에서 직접 고치는 대신 서브 레이어나 오버라이드를 활용한다.",
-    "레이어 저장 경로가 잘못됨 → 외부 참조 파일의 상대 경로와 절대 경로 설정을 확인한다."
+    "직접 Import SubLayer로 파일을 불러와 삭제함 → SubLayer 파일 자체에서 영구 삭제되므로 새 레이어를 만들고 드래그해 레퍼런스로 불러온다.",
+    "권한 없는 레이어를 편집함 → 우클릭 메뉴에서 Set Authoring Layer를 골라 올바른 레이어가 활성화되었는지 확인한다.",
+    "루트 레이어에 직접 내용을 작성함 → 실수로 하위 레이어를 덮어쓰지 않도록 루트 레이어는 비워 둔다."
   ],
   "related": [
     "USD",
@@ -103,10 +103,13 @@
     ],
     "fix_hint": "USD Composer의 실제 UI 레이아웃을 보여주는 스크린샷이나 이미지 참조 경로를 함께 제공하세요."
   },
-  "improved_at": "2026-12-16T17:16:43.887748+00:00",
-  "improve_note": "Stage 패널과 Layer 패널의 메뉴 경로 및 단계를 자연스러운 한국어로 다듬고 오탈자를 수정함",
+  "improved_at": "2026-12-23T17:34:32.566112+00:00",
+  "improve_note": "제공된 공식 문서 내용을 반영하여 Authoring Layer 설정 방법, SubLayer 생성 및 레퍼런스 권장 방식을 보완함",
   "vid_ok": "2026-12-21T14:51:45+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Stage%20panel%20and%20layer%20panel"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Stage%20panel%20and%20layer%20panel",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:34:32.566112+00:00",
+  "checked_by": "ai-doc"
 }

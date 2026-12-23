@@ -5,17 +5,18 @@
   "group": "OpenUSD",
   "name": "Exporting glTF from USD",
   "title": "USD 에서 glTF 내보내기",
-  "summary": "NVIDIA Omniverse의 USD 파일을 웹과 외부 Application에서 쓰는 표준 포맷인 glTF로 변환해 내보내는 기능이다. 3D 에셋을 가볍게 공유할 때 쓴다.",
+  "summary": "NVIDIA Omniverse의 Asset Converter 확장 프로그램(omni.kit.asset_converter)을 이용해 USD 파일을 glTF 포맷으로 변환하고 내보내는 기능이다. Python Script로 에셋을 대량 변환하거나 형식을 바꿀 때 쓴다.",
   "when": [
-    "Omniverse에서 작업한 USD 에셋을 웹 뷰어에서 실시간으로 보여줄 때",
-    "다른 DCC 툴이나 게임 엔진으로 가벼운 glTF/GLB 포맷을 전달할 때",
-    "포트폴리오용 3D 모델을 웹에 임베드하거나 AR로 공유할 때"
+    "Python Script를 통해 USD 에셋을 glTF 포맷으로 자동 변환할 때",
+    "텍스처와 애니메이션 옵션을 제어하며 에셋을 내보낼 때",
+    "Omniverse 환경에서 외부 3D 포맷과 USD 간 상호 변환을 구현할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 앱을 실행하고 glTF로 내보낼 USD 스테이지를 연다.",
-    "File 메뉴에서 Export를 선택한다.",
-    "파일 형식 드롭다운에서 glTF 또는 GLB를 선택한다.",
-    "Export 설정 창에서 텍스처 임베딩과 애니메이션 포함 여부를 확인한 뒤 Save를 누른다."
+    "Script Editor나 확장 프로그램 환경에서 omni.kit.asset_converter Python 인터페이스를 연다.",
+    "convert 비동기 함수 내에서 asset_converter.get_instance()를 호출해 변환기 Instance를 가져온다.",
+    "AssetConverterContext 클래스로 텍스처 임베딩이나 애니메이션 포함 여부 등 필요한 옵션을 설정한다.",
+    "create_converter_task 메서드에 입력 경로와 출력 경로를 전달해 변환 작업을 생성한다.",
+    "await task.wait_until_finished()를 실행해 USD와 glTF 간 변환 완료를 기다린다."
   ],
   "params": [
     {
@@ -41,34 +42,34 @@
   ],
   "examples": [
     {
-      "title": "웹 쇼핑몰용 3D 제품 시각화",
+      "title": "Python 코드로 USD를 glTF로 변환",
       "steps": [
-        "Omniverse에서 제품 USD 모델의 머티리얼을 정리한다.",
-        "File 메뉴의 Export에서 GLB 포맷을 고른다.",
-        "Embed Textures를 켜고 용량을 최적화해 내보낸다."
+        "omni.kit.asset_converter 모듈을 임포트한다.",
+        "변환 컨텍스트 객체를 생성하고 필요한 속성을 지정한다.",
+        "비동기 함수를 실행해 에셋을 내보낸다."
       ]
     },
     {
-      "title": "웹 브라우저 AR 배포",
+      "title": "텍스처 임베딩 설정 적용",
       "steps": [
-        "모바일 AR에 알맞은 로우 폴리곤 USD 에셋을 준비한다.",
-        "glTF Export 옵션에서 애니메이션과 머티리얼을 포함시킨다.",
-        "만들어진 GLB 파일을 웹 서버에 올려 확인한다."
+        "AssetConverterContext Instance를 생성한다.",
+        "embed_textures 속성을 True로 설정한다.",
+        "변환 작업을 생성하고 대기한다."
       ]
     },
     {
-      "title": "실시간 웹 3D 뷰어 연동",
+      "title": "진행률 콜백 함수 연동",
       "steps": [
-        "씬 내의 불필요한 지오메트리를 정리한다.",
-        "glTF Export 설정에서 좌표계 축을 대상 뷰어에 맞춘다.",
-        "파일을 내보내 웹 뷰어에 불러온다."
+        "progress_callback 함수를 정의해 현재 단계와 전체 단계를 출력한다.",
+        "create_converter_task의 인자로 콜백 함수를 전달한다.",
+        "비동기 변환을 실행해 진행 상황을 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처 경로 유실 → Export 전 설정에서 Embed Textures 옵션이 켜져 있는지 확인한다.",
-    "스케일 및 좌표계 오류 → Export 설정에서 Up Axis 방향을 대상 플랫폼과 맞춘다.",
-    "애니메이션 누락 → Export 옵션에서 Export Animation이 선택되었는지 점검한다."
+    "변환 실패 시 상태 코드 미확인 → task.get_status()와 task.get_error_message()를 호출해 에러 메시지를 확인한다.",
+    "지원하지 않는 CAD 포맷 입력 → RVT나 DWG 파일은 CAD Converter 확장 프로그램을 먼저 사용한다.",
+    "스켈레톤 변환 오류 → glTF는 재귀 스켈레톤을 지원하지 않으므로 구조를 단순화한다."
   ],
   "related": [
     "USD",
@@ -82,11 +83,14 @@
   "images": [],
   "menu_path": [],
   "at": "2026-10-30T02:05:20.532470+00:00",
-  "improved_at": "2026-12-16T15:39:41.579319+00:00",
-  "improve_note": "단계(steps)를 자연스럽게 병합하고 어색한 표현을 수정함",
+  "improved_at": "2026-12-23T17:34:27.151743+00:00",
+  "improve_note": "공식 문서의 파이썬 프로그래밍 가이드 및 지원 기능 내용을 바탕으로 스텝과 실수 해결 내용을 수정함",
   "vid_ok": "2026-12-21T16:33:23+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Exporting%20glTF%20from%20USD",
-  "visuals_at": "2026-12-23T14:00:23+00:00"
+  "visuals_at": "2026-12-23T14:00:23+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:34:27.151743+00:00",
+  "checked_by": "ai-doc"
 }

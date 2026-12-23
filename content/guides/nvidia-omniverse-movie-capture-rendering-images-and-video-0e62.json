@@ -5,18 +5,17 @@
   "group": "USD Composer",
   "name": "Movie Capture (rendering images and video)",
   "title": "Movie Capture — 이미지·영상 출력",
-  "summary": "NVIDIA Omniverse Movie Capture 기능으로 Viewport 화면을 고화질 이미지와 애니메이션 영상으로 출력합니다. 실시간 렌더링 결과나 패스 Tracing 시퀀스를 파일로 저장할 때 사용합니다.",
+  "summary": "NVIDIA Omniverse Movie Capture 확장 기능으로 Viewport 화면을 고화질 이미지와 애니메이션 영상으로 출력합니다. 실시간 렌더링 결과나 시퀀스를 파일로 저장할 때 사용합니다.",
   "when": [
-    "실시간 Viewport 품질 그대로 4K 이상의 고해상도 시퀀스 영상을 추출할 때",
+    "Viewport 화면을 4K 이상의 고해상도 시퀀스 영상으로 추출할 때",
     "포토실얼한 패스 Tracing 결과물을 이미지 시퀀스로 저장할 때",
-    "애니메이션 Timeline을 기반으로 깨끗한 프레임 단위 영상을 렌더링할 때"
+    "애니메이션 Timeline을 기반으로 프레임 단위 영상을 렌더링할 때"
   ],
   "steps": [
-    "Omniverse 앱 상단 메뉴에서 Window → Render → Movie Capture를 골라 패널을 엽니다.",
-    "Capture Type에서 이미지 시퀀스나 비디오 형식을 지정합니다.",
-    "Output Path에서 결과물을 저장할 폴더 경로와 파일 이름을 입력합니다.",
-    "Resolution과 Framerate를 설정해 Resolution와 초당 프레임 수를 맞춥니다.",
-    "Start Capture 버튼을 눌러 렌더링 작업을 시작합니다."
+    "상단 메뉴에서 Window → Extensions Manager를 골라 창을 엽니다.",
+    "검색창에 Movie Capture를 입력해 omni.kit.window.movie_maker 결과를 찾고 토글을 눌러 활성화합니다.",
+    "상단 메뉴에서 Rendering → Movie Capture를 골라 패널을 엽니다.",
+    "Camera, Capture Range, Resolution 등을 설정한 뒤 Capture Sequence나 Capture Current Frame을 눌러 렌더링을 시작합니다."
   ],
   "params": [
     {
@@ -42,34 +41,31 @@
   ],
   "examples": [
     {
-      "title": "건축 Interior 4K 정지화면 추출",
+      "title": "건축 Interior 정지화면 캡처",
       "steps": [
-        "Path Tracer 모드를 켜서 실내 조명과 반사를 사실적으로 맞춥니다.",
-        "Movie Capture 패널에서 Capture Type을 Image로 바꿉니다.",
-        "Resolution을 3840x2160 Resolution로 지정하고 캡처를 실행합니다."
+        "Render Preset에서 RTX Accurate를 골라 조명과 반사를 맞춥니다.",
+        "Capture Current Frame을 눌러 현재 Viewport 화면을 단일 이미지로 저장합니다."
       ]
     },
     {
-      "title": "제품 디자인 턴테이블 영상 제작",
+      "title": "제품 애니메이션 영상 출력",
       "steps": [
-        "제품 회전 애니메이션 Timeline이 올바르게 재생되는지 확인합니다.",
-        "Movie Capture 패널에서 Video 형식을 고르고 프레임 레이트를 맞춥니다.",
-        "Start Capture를 누른 뒤 애니메이션이 끝날 때까지 대기합니다."
+        "Capture Range에서 Start와 End 범위를 지정해 영상 길이를 맞춥니다.",
+        "Path 항목에서 저장할 폴더와 파일 형식을 설정한 뒤 Capture Sequence를 실행합니다."
       ]
     },
     {
-      "title": "패스 Tracing 애니메이션 시퀀스 저장",
+      "title": "Omniverse Farm 렌더 큐 제출",
       "steps": [
-        "Render Settings에서 Path Tracer를 켜고 샘플링 값을 조절합니다.",
-        "Capture Type을 ImageSequence로 설정하여 프레임별 파일로 나눕니다.",
-        "Start Capture를 실행해 전체 Timeline 구간을 렌더링합니다."
+        "Queue instance를 설정하고 필요한 Task comment를 입력합니다.",
+        "Submit to Queue 버튼을 눌러 백그라운드나 원격 렌더링으로 작업을 넘깁니다."
       ]
     }
   ],
   "mistakes": [
-    "노이즈가 심하게 발생함 → Accumulation Frames 값을 높이거나 Path Tracer 샘플링 설정을 확인합니다.",
-    "영상이 끊기거나 속도가 이상함 → 프로젝트 Timeline의 Framerate와 Movie Capture 설정값이 일치하는지 확인합니다.",
-    "렌더링 파일이 저장되지 않음 → Output Path의 폴더 쓰기 권한과 경로에 허용되지 않은 특수문자가 있는지 확인합니다."
+    "메뉴에 Movie Capture가 보이지 않음 → Extensions Manager에서 omni.kit.window.movie_maker 확장이 켜져 있는지 확인합니다.",
+    "렌더링 중 모션 블러가 어색함 → Subframes per frame 값을 조절해 계산 Precision를 높입니다.",
+    "파일이 저장되지 않음 → Path 경로에 지정한 폴더가 올바른지 확인합니다."
   ],
   "related": [
     "Path Tracer",
@@ -94,8 +90,8 @@
     "Movie Capture"
   ],
   "at": "2026-10-31T01:51:35.831887+00:00",
-  "improved_at": "2026-12-17T01:24:25.238229+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-23T17:34:55.392931+00:00",
+  "improve_note": "공식 문서의 확장 기능 활성화 경로(Window > Extensions Manager)와 메뉴 경로(Rendering > Movie Capture)를 반영하여 단계를 수정함",
   "qa_at": "2026-12-11T23:00:08+00:00",
   "qa": {
     "score": 9,
@@ -105,5 +101,8 @@
   "vid_ok": "2026-12-21T15:04:22+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Movie%20Capture%20%28rendering%20images%20and%20video%29"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Movie%20Capture%20%28rendering%20images%20and%20video%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:34:55.392931+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,17 +5,18 @@
   "group": "OpenUSD",
   "name": "Converting FBX and OBJ to USD",
   "title": "FBX·OBJ 를 USD 로 변환",
-  "summary": "NVIDIA Omniverse에서 기존 FBX와 OBJ 파일을 협업과 실시간 레이트레이싱에 최적화된 범용 USD 형식으로 변환합니다. 에셋을 파이프라인에 가져올 때 씁니다.",
+  "summary": "NVIDIA Omniverse Asset Converter 확장을 활용해 FBX와 OBJ 파일을 범용 USD 형식으로 변환합니다. 외부 3D 에셋을 파이프라인에 가져올 때 씁니다.",
   "when": [
-    "기존 DCC 툴에서 제작한 FBX, OBJ 에셋을 NVIDIA Omniverse 파이프라인에 가져올 때",
-    "대규모 프로젝트에서 여러 아티스트가 USD 기반으로 실시간 협업 작업을 할 때",
-    "실시간 렌더링과 시뮬레이션을 위해 USD의 레이어 및 참조 기능을 활용하고자 할 때"
+    "FBX와 OBJ 포맷의 3D 에셋을 NVIDIA Omniverse 파이프라인으로 가져올 때",
+    "Python Script로 대량의 3D 에셋을 자동 변환하고자 할 때",
+    "USD 변환 과정에서 머티리얼과 애니메이션 포함 여부를 세밀하게 제어할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Launcher를 실행하고 USD Composer를 엽다.",
-    "File 메뉴에서 Import를 선택해 변환할 FBX 또는 OBJ 파일을 지정한다.",
-    "변환 설정 창에서 Up 축, 스케일 단위, 머티리얼 옵션을 목적에 맞게 조정한다.",
-    "File 메뉴에서 Save As를 눌러 변환된 .usd, .usda, 또는 .usdc 파일을 저장한다."
+    "Python Script에서 import omni.kit.asset_converter 를 호출해 Asset Converter 확장을 불러온다.",
+    "asset_converter.get_instance()를 실행해 컨버터 Instance를 생성한다.",
+    "AssetConverterContext 객체를 생성하고 ignore_animations 나 smooth_normals 같은 변환 옵션을 설정한다.",
+    "converter.create_converter_task에 입력 경로와 출력 경로를 전달해 변환 태스크를 생성한다.",
+    "task.wait_until_finished()를 호출하여 비동기 변환 작업이 완료될 때까지 대기한다."
   ],
   "params": [
     {
@@ -41,34 +42,34 @@
   ],
   "examples": [
     {
-      "title": "건축 외관 시각화 FBX 파일 변환",
+      "title": "Python으로 FBX 파일을 USD로 변환하기",
       "steps": [
-        "3ds Max에서 내보낸 대형 건물 FBX 파일을 준비한다.",
-        "USD Composer에 파일을 불러와 Z-Up 축이 정확히 맞는지 확인한다.",
-        "USD 형식으로 저장하여 실시간 패스 Tracing 환경에서 구동한다."
+        "변환 Script 파일에 입력 파일 경로와 출력 파일 경로를 지정한다.",
+        "asyncio를 사용해 비동기 변환 함수를 실행한다.",
+        "변환 완료 후 생성된 .usd 파일의 정상 작동 여부를 확인한다."
       ]
     },
     {
-      "title": "캐릭터 OBJ 에셋 라이브러리 구축",
+      "title": "애니메이션을 제외하고 지오메트리만 변환하기",
       "steps": [
-        "외부 DCC 툴에서 제작해 OBJ로 추출한 모델을 불러온다.",
-        "오브젝트 표면의 머티리얼 정보를 USD 구조로 정리한다.",
-        "서버에 업로드해 팀원들과 공유한다."
+        "AssetConverterContext Instance를 만든다.",
+        "context.ignore_animations 속성을 True로 설정한다.",
+        "설정을 반영하여 컨버터 태스크를 생성하고 실행한다."
       ]
     },
     {
-      "title": "프롭 에셋 USD 변환",
+      "title": "변환 진행 상황 모니터링하기",
       "steps": [
-        "소품 OBJ 파일을 준비한다.",
-        "USD 포맷으로 변환해 저장한다.",
-        "레퍼런스 기능으로 메인 씬에 불러와 배치한다."
+        "진행률을 출력하는 progress_callback 함수를 작성한다.",
+        "create_converter_task 함수의 인자로 콜백 함수를 전달한다.",
+        "콘솔 출력창을 통해 변환 단계와 전체 단계를 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "축 방향 불일치로 모델이 누워버린다 → 변환 설정에서 Z-Up 또는 Y-Up 방향을 원본 DCC 툴과 동일하게 맞춘다.",
-    "텍스처 경로가 깨져서 검은색으로 나온다 → 상대 경로 설정을 확인한 뒤 텍스처 폴더를 USD 파일과 같은 디렉토리에 배치한다.",
-    "애니메이션 데이터가 유실된다 → FBX Export 시 트랜스폼 옵션이 켜져 있는지 확인하고 변환한다."
+    "변환 실패 시 에러 원인을 모른다 → task.get_status()와 task.get_error_message()를 호출해 오류 메시지를 확인한다.",
+    "스케일과 단위가 맞지 않는다 → use_meter_as_world_unit 속성을 활성화해 단위를 미터로 맞춘다.",
+    "불필요한 애니메이션이 포함된다 → ignore_animations 속성을 True로 설정해 애니메이션을 제외한다."
   ],
   "related": [
     "USD",
@@ -88,10 +89,13 @@
   "images": [],
   "menu_path": [],
   "at": "2026-10-30T01:55:27.482348+00:00",
-  "improved_at": "2026-12-16T15:39:14.781562+00:00",
-  "improve_note": "실제 Omniverse UI 구조와 메뉴 경로를 검토해 불확실한 단축키와 명령어를 정돈하고, 한국어 표현을 자연스럽게 다듬었다.",
+  "improved_at": "2026-12-23T17:34:24.808153+00:00",
+  "improve_note": "공식 문서의 Asset Converter 파이썬 API 및 컨텍스트 옵션 내용을 반영하여 단계를 수정함",
   "vid_ok": "2026-12-21T19:42:20+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Converting%20FBX%20and%20OBJ%20to%20USD"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Converting%20FBX%20and%20OBJ%20to%20USD",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:34:24.808153+00:00",
+  "checked_by": "ai-doc"
 }

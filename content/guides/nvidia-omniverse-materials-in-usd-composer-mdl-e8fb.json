@@ -5,18 +5,17 @@
   "group": "USD Composer",
   "name": "Materials in USD Composer (MDL)",
   "title": "MDL 재질 입히기",
-  "summary": "NVIDIA Omniverse USD Composer에서 MDL 재질을 적용하고 편집하는 기능입니다. 사실적인 표면 표현이 필요할 때 씁니다.",
+  "summary": "NVIDIA Omniverse USD Composer에서 Python Script와 키 Command로 MDL 재질을 생성하고 적용하는 기능입니다. USD 기반 Pipeline 물리적 재질을 코드로 제어할 때 씁니다.",
   "when": [
-    "건축 시각화에서 실제와 같은 유리, 금속, 콘크리트 재질을 표현할 때",
-    "USD 기반 Pipeline 여러 3D 도구 간의 재질 호환성이 필요할 때",
-    "RTX 실시간 패스 Tracing 환경에서 물리적으로 정확한 라이팅과 반사를 확인할 때"
+    "USD Python API로 Material prim과 Shader prim을 직접 생성할 때",
+    "omni.kit.commands로 원격 또는 로컬 MDL 파일을 불러올 때",
+    "서브 아덴티파이어를 지정하여 MDL 파일 안의 특정 재질을 선택할 때"
   ],
   "steps": [
-    "USD Composer를 실행하고 Stage 창에서 재질을 입힐 3D 모델을 선택한다.",
-    "Content 창이나 Materials 패널을 열어 원하는 MDL 재질을 찾는다.",
-    "재질을 드래그하여 Viewport의 모델이나 Material 바인딩 영역에 놓는다.",
-    "Property 패널에서 선택한 MDL 재질의 파라미터를 조정한다.",
-    "Viewport 상단의 렌더러를 RTX Real-Time 또는 RTX Path Traced로 전환해 결과를 확인한다."
+    "USD Python 환경에서 Sdf.Path를 정의하고 UsdShade.Material.Define으로 머티리얼을 생성한다.",
+    "UsdShade.Shader.Define을 이용해 Shader 프리미을 만들고 소스 자산으로 MDL 파일을 지정한다.",
+    "sourceAsset:subIdentifier에 MDL 안의 재질 이름을 입력한다.",
+    "omni.kit.commands.execute로 CreateMdlMaterialPrimCommand Command를 실행해 재질 프리미을 만든다."
   ],
   "params": [
     {
@@ -42,34 +41,32 @@
   ],
   "examples": [
     {
-      "title": "금속 파이프 재질 적용",
+      "title": "Python으로 MDL 재질 생성하기",
       "steps": [
-        "Materials 패널에서 Metal 카테고리를 연다.",
-        "Brushed Aluminum MDL 재질을 파이프 모델에 드래그해 적용한다.",
-        "Property 패널에서 Roughness 값을 높여 거친 금속 느낌을 낸다."
+        "Sdf.Path로 머티리얼 경로를 지정한다.",
+        "UsdShade.Material.Define으로 스테이지에 머티리얼을 정의한다.",
+        "Shader 프리미을 생성하고 sourceAsset 속성에 MDL 파일을 연결한다."
       ]
     },
     {
-      "title": "투명 유리 창문 설정",
+      "title": "서브 아덴티파이어 지정하기",
       "steps": [
-        "Glass 카테고리에서 Clear Glass MDL을 창문 메시(Mesh)에 드롭한다.",
-        "Index of Refraction 값을 1.5로 맞춰 유리의 굴절을 표현한다.",
-        "RTX Path Traced 렌더러로 전환해 빛의 투과를 확인한다."
+        "shader.SetSourceAsset 속성에 mdl 소스 타입을 지정한다.",
+        "shader.SetSourceAssetSubIdentifier 메서드로 MDL 내부의 재질 이름을 호출한다."
       ]
     },
     {
-      "title": "목재 바닥 재질 편집",
+      "title": "킷 Command로 재질 프리미 만들기",
       "steps": [
-        "Wood 카테고리에서 원하는 MDL 재질을 바닥 모델에 적용한다.",
-        "Property 패널의 Tiling 파라미터를 조절해 나뭇결 패턴의 크기를 맞춘다.",
-        "Roughness 값을 낮춰 광택이 나는 마감으로 바꾼다."
+        "omni.kit.commands 모듈을 임포트한다.",
+        "CreateMdlMaterialPrimCommand Command를 실행하여 지정한 경로에 MDL 재질을 생성한다."
       ]
     }
   ],
   "mistakes": [
-    "재질이 적용되었는데 회색으로 보임 → RTX Path Traced 렌더러나 라이팅 환경이 켜져 있는지 확인한다.",
-    "텍스처 스케일이 너무 크거나 작음 → UV 좌표 스케일이나 MDL의 Tiling 파라미터를 조절한다.",
-    "투명 재질 뒤가 검게 나옴 → Max Ray Depth 설정이 너무 낮지 않은지 확인한다."
+    "재질 경로가 올바르지 않음 → Sdf.Path의 프리미 경로가 유효한지 확인한다.",
+    "서브 아덴티파이어를 찾지 못함 → MDL 파일 내부의 재질 이름과 일치하는지 확인한다.",
+    "렌더 출력 연결이 누락됨 → mtl.CreateSurfaceOutput에 올바른 Shader 소스가 연결되었는지 확인한다."
   ],
   "related": [
     "USD",
@@ -109,11 +106,14 @@
     ],
     "fix_hint": "UI 메뉴 경로와 파라미터 조절 단계를 실제 Omniverse 인터페이스 기준으로 더 상세히 기술해 주세요."
   },
-  "improved_at": "2026-12-16T20:33:33.721639+00:00",
-  "improve_note": "문서가 제공되지 않아 일반적인 NVIDIA Omniverse USD Composer 사용법을 기준으로 자연스러운 한국어로 정돈했습니다.",
+  "improved_at": "2026-12-23T17:34:42.589117+00:00",
+  "improve_note": "제공된 공식 문서(Python 스크립트 및 Kit 명령 코드를 기반으로 한 MDL 재질 생성)와 일치하도록 steps와 examples를 수정함.",
   "vid_ok": "2026-12-21T19:12:34+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Materials%20in%20USD%20Composer%20%28MDL%29",
-  "visuals_at": "2026-12-23T14:10:08+00:00"
+  "visuals_at": "2026-12-23T14:10:08+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:34:42.589117+00:00",
+  "checked_by": "ai-doc"
 }

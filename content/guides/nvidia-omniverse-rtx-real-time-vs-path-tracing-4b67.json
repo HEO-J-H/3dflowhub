@@ -5,17 +5,17 @@
   "group": "USD Composer",
   "name": "RTX Real-Time vs Path Tracing",
   "title": "RTX 실시간과 패스 트레이싱 차이",
-  "summary": "NVIDIA Omniverse Viewport에서 RTX Real-Time과 Path Tracing 렌더링 모드를 전환해 작업 속도와 최종 고품질 결과물을 비교할 때 사용합니다.",
+  "summary": "NVIDIA Omniverse RTX Renderer에서 RTX Real-Time과 Path Tracing 모드를 설정하고 AOV와 Multi Matte를 제어하는 방법을 설명합니다.",
   "when": [
-    "작업 중 신속한 인터랙션과 라이팅 확인이 필요할 때",
-    "최종 렌더링을 위해 물리적으로 정확한 빛의 반사와 굴절을 표현할 때",
-    "반사나 유리 재질이 포함된 복잡한 씬의 최종 시각화를 검토할 때"
+    "실시간 성능과 물리 기반 패스 Tracing 품질을 전환할 때",
+    "렌더링 제품(RenderProduct) 외부에 AOV 패스를 출력할 때",
+    "Multi Matte 채널을 이용해 특정 메쉬와 재질을 마스킹할 때"
   ],
   "steps": [
     "NVIDIA Omniverse 기반 Application을 엽니다.",
-    "Viewport 상단의 렌더링 모드 메뉴를 클릭합니다.",
-    "실시간 작업 시 RTX Real-Time을 선택해 빠른 반응 속도를 확보합니다.",
-    "최종 품질 검토 시 RTX Path Tracing을 선택해 정확한 패스 Tracing 결과를 확인합니다."
+    "Edit 패널에서 Preferences 메뉴를 엽니다.",
+    "Rendering 항목 아래의 RTX Renderers 설정을 엽니다.",
+    "시작 시 활성화할 RTX Real-Time 2.0 또는 RTX Interactive Path Tracing 모드를 지정합니다."
   ],
   "params": [
     {
@@ -37,31 +37,32 @@
   ],
   "examples": [
     {
-      "title": "실시간 레이아웃 및 애니메이션 작업",
+      "title": "렌더 모드 기본값 설정",
       "steps": [
-        "Viewport 렌더 모드를 RTX Real-Time으로 설정합니다.",
-        "오브젝트를 배치하고 애니메이션 Keyframe을 잡으며 퍼포먼스를 유지합니다."
+        "Edit 메뉴에서 Preferences를 엽니다.",
+        "Rendering 카테고리의 RTX Renderers로 이동합니다.",
+        "원하는 렌더 모드를 활성화하여 Application 재시작 시 적용합니다."
       ]
     },
     {
-      "title": "건축 Interior 최종 라이팅 검토",
+      "title": "AOV 깊이 범위 최적화",
       "steps": [
-        "창문을 통한 자연광과 실내 조명을 세팅합니다.",
-        "Viewport 렌더 모드를 RTX Path Tracing으로 전환하여 간접 조명과 유리 반사를 확인합니다."
+        "패스 Tracing AOV 설정에서 Minimum Z-Depth와 Maximum Z-Depth 값을 입력합니다.",
+        "깊이 범위를 좁혀 Precision를 높입니다."
       ]
     },
     {
-      "title": "제품 디자인 재질 마감 검수",
+      "title": "Multi Matte 채널 구성",
       "steps": [
-        "금속과 유리 재질이 조합된 제품 모델을 불러옵니다.",
-        "Path Tracing 모드에서 표면의 미세한 반사와 굴절을 검토합니다."
+        "Multi Matte 채널 개수를 지정합니다.",
+        "재질 prim에 uniform int multimatte_id 속성을 추가하여 ID를 할당합니다."
       ]
     }
   ],
   "mistakes": [
-    "Path Tracing 모드에서 심한 노이즈 발생 → Denoiser 옵션을 활성화하거나 Samples Per Pixel 값을 높여 해결한다.",
-    "실시간 모드에서 거울 반사가 어둡게 나옴 → Reflection 프로젝션이나 인바이런먼트 라이팅 세팅을 확인한다.",
-    "패스 Tracing에서 렌더링이 멈춘 것처럼 보임 → 샘플 수와 바운스 값이 높을 때 생기는 대기 시간이므로 완료될 때까지 기다린다."
+    "Viewport 외의 렌더 제품 캡처 시 Multi Matte 출력 안 됨 → 각 RenderProduct에 omni:rtx:pt:multimatte:channelCount 속성을 설정한다.",
+    "재질에 Multi Matte ID가 적용되지 않음 → Material prim에 uniform int multimatte_id 속성이 추가되었는지 확인한다.",
+    "시작 시 지정한 모드가 켜지지 않음 → Preferences UI나 시작 명령줄 인수가 올바르게 입력되었는지 확인한다."
   ],
   "related": [
     "USD",
@@ -96,10 +97,13 @@
     ],
     "fix_hint": "소프트웨어 및 UI 메뉴명을 정식 영문 표기법에 맞춰 일관되게 작성하세요."
   },
-  "improved_at": "2026-12-16T23:53:56.736873+00:00",
-  "improve_note": "요약문을 검색 최적화 기준인 90~150자로 다듬고, 불필요한 AI식 표현과 문장 부호를 정돈함",
+  "improved_at": "2026-12-23T17:34:52.652415+00:00",
+  "improve_note": "공식 문서의 RTX Renderer 설정 경로와 AOV, Multi Matte 관련 내용으로 단계와 파라미터를 수정했습니다.",
   "vid_ok": "2026-12-21T17:12:08+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20RTX%20Real-Time%20vs%20Path%20Tracing"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20RTX%20Real-Time%20vs%20Path%20Tracing",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:34:52.652415+00:00",
+  "checked_by": "ai-doc"
 }

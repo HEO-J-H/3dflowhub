@@ -5,18 +5,17 @@
   "group": "USD Composer",
   "name": "Camera animation with Sequencer",
   "title": "시퀀서로 카메라 애니메이션",
-  "summary": "NVIDIA Omniverse Sequencer는 여러 카메라 컷과 애니메이션 트랙을 Timeline에서 비파괴적으로 관리하는 툴입니다. 영화 같은 컷 편집과 Cinematic 연출을 만들 때 사용합니다.",
+  "summary": "NVIDIA Omniverse Sequencer는 여러 클립과 카메라 컷을 Timeline에 배치해 Cinematic 영상을 만드는 애니메이션 툴입니다. 복수의 카메라 컷을 전환하거나 에셋 애니메이션을 편집할 때 사용합니다.",
   "when": [
-    "다양한 카메라 앵글을 전환하며 Cinematic 영상을 연출할 때",
-    "애니메이션 트랙, 라이팅, Audio를 하나의 Timeline에서 동기화할 때",
-    "USD 기반 씬에서 다수의 카메라 컷과 샷을 효율적으로 관리할 때"
+    "여러 카메라 앵글을 컷 편집하여 Cinematic 영상을 연출할 때",
+    "애셋 클립과 Audio 샘플을 Timeline에서 정렬할 때",
+    "상위 트랙 우선순위를 활용해 카메라 뷰를 제어할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 상단 메뉴에서 Window → Animation → Sequencer를 선택해 Sequencer 패널을 엽니다.",
-    "Sequencer 패널 빈 곳에서 우클릭해 Add → Level Sequence를 선택하여 새 시퀀스를 생성합니다.",
-    "씬에 배치한 카메라를 Sequencer 패널로 드래그 앤 드롭해 애니메이션 트랙을 추가합니다.",
-    "Camera Cut 트랙에 카메라를 지정하고 Timeline 마커와 Keyframe을 조작해 컷 편집과 애니메이션을 완성합니다.",
-    "재생 버튼을 눌러 카메라 컷 전환 상태를 확인합니다."
+    "Sequencer 인터페이스에서 + 버튼을 누르고 Shot Track을 선택해 숏 트랙을 추가합니다.",
+    "스테이지나 Viewport에서 카메라를 선택한 뒤 숏 트랙을 우클릭하고 Use Selected as Shot을 선택합니다.",
+    "Sequencer Camera 버튼을 눌러 Viewport 카메라 선택을 숏 트랙으로 전환합니다.",
+    "플레이헤드를 드래그해 Timeline에 따라 Viewport 카메라가 전환되는지 확인하고 Play 버튼으로 재생합니다."
   ],
   "params": [
     {
@@ -42,33 +41,33 @@
   ],
   "examples": [
     {
-      "title": "다중 카메라 컷 편집",
+      "title": "숏 트랙에 카메라 할당하기",
       "steps": [
-        "씬에 카메라 A와 카메라 B를 생성합니다.",
-        "Sequencer에 두 카메라를 추가하고 Camera Cut 트랙을 분할합니다.",
-        "프레임 구간별로 Camera Cut 트랙에 각 카메라를 할당해 컷을 전환합니다."
+        "Sequencer의 + 버튼을 클릭하고 Shot Track을 추가합니다.",
+        "스테이지에서 카메라를 선택하거나 Viewport에서 카메라를 지정합니다.",
+        "트랙을 우클릭하고 Use Selected as Shot을 선택해 카메라를 연결합니다."
       ]
     },
     {
-      "title": "카메라 패닝 애니메이션",
+      "title": "Timeline 타이밍 조절하기",
       "steps": [
-        "Sequencer에 카메라를 추가하고 Transform 트랙을 활성화합니다.",
-        "시작 프레임에서 카메라 위치에 Keyframe을 입력합니다.",
-        "이동할 프레임으로 Timeline을 옮기고 카메라를 이동시켜 Keyframe을 추가합니다."
+        "클립 중앙을 클릭하여 Timeline 위에서 좌우로 드래그합니다.",
+        "클립 핸들을 늘리거나 줄여서 타이밍을 맞춥니다."
       ]
     },
     {
-      "title": "시퀀스 프레임 설정",
+      "title": "Audio 트랙 추가 및 정렬",
       "steps": [
-        "Sequencer 패널 설정에서 Frame Rate를 원하는 값으로 지정합니다.",
-        "Playback Range 핸들을 조절해 렌더링 및 재생 구간을 설정합니다."
+        "Sequencer의 + 버튼을 누르고 Audio Track을 선택합니다.",
+        "스테이지에서 사운드 프림을 Audio 트랙으로 드래그합니다.",
+        "Play 버튼을 눌러 Timeline에 맞춰 소리가 재생되는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Camera Cut 트랙에 카메라가 할당되지 않음 → Sequencer 설정에서 Camera Cut 슬롯에 활성 카메라를 연결합니다.",
-    "애니메이션 Keyframe이 저장되지 않음 → 오토 키 설정 상태를 확인하거나 수동으로 Keyframe을 추가합니다.",
-    "재생 구간이 잘못 설정됨 → Playback Range 핸들을 조정해 원하는 프레임 구간을 지정합니다."
+    "카메라가 Viewport에서 전환되지 않음 → Sequencer Camera 버튼을 켜서 파란색(활성화) 상태로 만듭니다.",
+    "클립의 앞뒤가 잘려 나감 → In/Out 핸들을 과도하게 조절했기 때문이므로 핸들 위치를 재조정합니다.",
+    "원하는 카메라가 재생되지 않음 → 트랙 순서에서 상위에 있는 카메라가 우선권을 가지므로 트랙 위치를 변경합니다."
   ],
   "related": [
     "USD",
@@ -100,10 +99,13 @@
     "Level Sequence"
   ],
   "at": "2026-10-31T01:59:39.633007+00:00",
-  "improved_at": "2026-12-17T01:24:40.100568+00:00",
-  "improve_note": "메뉴 경로와 문체 오류를 다듬고 자연스러운 한국어 가이드 형태로 정비함",
+  "improved_at": "2026-12-23T17:34:58.157732+00:00",
+  "improve_note": "문서에 없는 가상의 창 열기 단계를 제거하고, 숏 트랙 생성 및 카메라 할당 과정을 공식 문서 절차에 맞게 수정함",
   "vid_ok": "2026-12-21T15:31:53+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Camera%20animation%20with%20Sequencer"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Camera%20animation%20with%20Sequencer",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:34:58.157732+00:00",
+  "checked_by": "ai-doc"
 }

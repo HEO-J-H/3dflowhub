@@ -5,18 +5,17 @@
   "group": "USD Composer",
   "name": "Flow (smoke and fire)",
   "title": "Flow — 연기·불 효과",
-  "summary": "NVIDIA Omniverse의 Flow 기능으로 실시간 볼륨 시뮬레이션을 실행해 사실적인 연기와 불꽃을 만드는 방법을 다룬다. 폭발이나 화재 같은 시각 효과를 빠르게 연출할 때 쓴다.",
+  "summary": "NVIDIA Omniverse Flow의 Simulate Properties 기능으로 실시간 볼륨 시뮬레이션을 설정하여 사실적인 연기와 불꽃을 만드는 방법을 다룬다. 폭발이나 화재 같은 시각 효과를 빠르게 연출할 때 쓴다.",
   "when": [
-    "장면 내에서 폭발이나 화재 같은 실시간 시각 효과가 필요할 때",
-    "모닥불이나 횃불에서 피어오르는 자연스러운 연기와 불꽃을 표현할 때",
-    "건축 시각화에서 굴뚝 연기나 화재 대피 시뮬레이션을 가볍게 연출할 때"
+    "장면 내에서 화재 같은 실시간 시각 효과가 필요할 때",
+    "모닥불에서 피어오르는 자연스러운 연기와 불꽃을 표현할 때",
+    "건축 시각화에서 굴뚝 연기를 연출할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Composer 앱을 연다.",
-    "Stage 패널에서 우클릭 후 Create → Volume → Flow를 골라 볼륨 이미터를 만든다.",
-    "Property 패널에서 Flow 설정을 찾아 시뮬레이션 영역과 바운딩 박스를 지정한다.",
-    "Timeline의 Play 버튼을 눌러 연기와 불꽃이 움직이는 모습을 확인한다.",
-    "Materials 패널에서 Shader 파라미터를 다듬어 색상과 밀도를 조정한다."
+    "Omniverse 앱의 Stage 패널에서 빈 곳을 우클릭한다.",
+    "Create → Volume → Flow를 골라 시뮬레이션 볼륨을 생성한다.",
+    "Property 패널에서 Simulate Properties 설정을 열어 시뮬레이션 영역을 지정한다.",
+    "Timeline의 재생 버튼을 눌러 연기와 불꽃이 시뮬레이션되는 모습을 확인한다."
   ],
   "params": [
     {
@@ -48,32 +47,32 @@
     {
       "title": "모닥불 연출",
       "steps": [
-        "장면 중앙에 작은 원형 영역으로 Flow 이미터를 배치한다.",
-        "Temperature와 Fuel 값을 높여 화염을 만든다.",
-        "Dissipation 값을 조절해 연기가 위로 올라가며 흩어지게 만든다."
+        "장면 중앙에 Flow 이미터를 배치한다.",
+        "Temperature와 Fuel 값을 조절해 화염을 만든다.",
+        "Dissipation 값을 조정해 연기가 위로 흩어지게 만든다."
       ]
     },
     {
       "title": "굴뚝 연기",
       "steps": [
-        "굴뚝 출구 모양에 맞춰 Flow 이미터의 크기를 좁게 설정한다.",
-        "Buoyancy를 높여 연기가 곧바로 위로 솟구치게 한다.",
-        "Vorticity를 낮추어 차분한 연기 흐름을 만든다."
+        "출구 형태에 맞춰 Flow 이미터의 크기를 맞춘다.",
+        "Buoyancy를 높여 연기가 위로 솟구치게 만든다.",
+        "Vorticity를 낮추어 차분한 흐름을 만든다."
       ]
     },
     {
       "title": "폭발 화염",
       "steps": [
         "폭발 지점에 큰 규모의 Flow 이미터를 배치한다.",
-        "초기 Fuel과 Temperature 값을 높여 강한 충격을 만든다.",
-        "Voxel Size를 낮추어 화염의 세밀한 디테일을 살린다."
+        "초기 Fuel과 Temperature 값을 높여 충격을 준다.",
+        "Resolution를 조절해 화염의 세밀한 디테일을 살린다."
       ]
     }
   ],
   "mistakes": [
-    "Voxel Size를 너무 낮게 설정함 → GPU 메모리 부족으로 프레임 드랍 발생하므로 적절한 값으로 타협",
-    "Dissipation 값이 너무 낮음 → 연기가 사라지지 않고 화면에 쌓여 렌더링이 무거워지므로 값을 높여 소멸시킴",
-    "Fuel 공급이 부족함 → 불꽃이 제대로 피어오르지 않고 금방 꺼지므로 값을 높여 유지 시간을 늘림"
+    "Resolution를 지나치게 높게 설정함 → GPU 메모리 부족으로 프레임 드랍이 발생하므로 적절한 수준으로 유지한다.",
+    "Dissipation 값이 너무 낮음 → 연기가 사라지지 않고 화면에 쌓여 무거워지므로 값을 높여 소멸시킨다.",
+    "Fuel 공급이 부족함 → 불꽃이 금방 꺼지므로 값을 높여 유지 시간을 늘린다."
   ],
   "related": [
     "USD",
@@ -104,10 +103,13 @@
     "Flow"
   ],
   "at": "2026-11-01T00:03:33.601740+00:00",
-  "improved_at": "2026-12-17T03:04:25.045523+00:00",
-  "improve_note": "메뉴 경로와 단계를 표준 명칭에 맞게 다듬고 한국어 표현을 자연스럽게 수정함",
+  "improved_at": "2026-12-23T17:35:03.120190+00:00",
+  "improve_note": "공식 문서의 Flow Simulate Properties 항목을 반영하여 단계를 보완하고 자연스러운 한국어로 다듬음.",
   "vid_ok": "2026-12-21T18:51:59+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Flow%20%28smoke%20and%20fire%29"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Flow%20%28smoke%20and%20fire%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:35:03.120190+00:00",
+  "checked_by": "ai-doc"
 }

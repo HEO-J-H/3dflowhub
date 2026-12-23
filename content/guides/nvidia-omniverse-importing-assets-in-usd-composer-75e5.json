@@ -5,17 +5,17 @@
   "group": "USD Composer",
   "name": "Importing assets in USD Composer",
   "title": "자산 불러오기",
-  "summary": "NVIDIA Omniverse USD Composer에서 외부 3D 에셋을 USD 포맷으로 불러와 씬을 구성할 때 쓰는 기능입니다. 다른 DCC 툴에서 만든 모델링을 실시간 레이트레이싱 환경으로 통합할 때 사용합니다.",
+  "summary": "NVIDIA Omniverse USD Composer에서 Asset Importer를 이용해 외부 3D 포맷을 USD로 불러오는 기능입니다. FBX, OBJ, glTF 파일을 변환해 실시간 씬에 배치할 때 사용합니다.",
   "when": [
-    "3ds Max, Blender, Maya 등에서 제작한 모델링을 실시간 Viewport로 가져올 때",
-    "USD 포맷을 활용해 팀원들과 3D 씬과 에셋을 공유할 때",
-    "대규모 배경 씬에 다양한 소품 에셋을 배치할 때"
+    "FBX, OBJ, glTF 포맷의 외부 3D 에셋을 USD Composer로 가져올 때",
+    "에셋 변환 시 머티리얼, 카메라, Light 설정을 함께 불러와야 할 때",
+    "메시 병합이나 월드 단위 설정을 통일해 에셋을 정리할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse USD Composer를 실행한 뒤 Stage를 연다.",
-    "File 메뉴에서 Import를 선택한다.",
-    "가져올 에셋 파일을 지정하고 Up Axis와 Scale 옵션을 맞춘다.",
-    "Stage 창에서 계층 구조를 살펴보고 Transform 툴로 위치와 크기를 정돈한다."
+    "NVIDIA Omniverse USD Composer를 실행하고 씬을 연다.",
+    "Content Browser 패널의 빈 공간을 Mouse 우클릭한다.",
+    "메뉴에서 Import and Convert를 선택해 변환할 파일을 고른다.",
+    "대화상자에서 재질, 카메라, Light, 단위를 설정한 뒤 변환을 완료한다."
   ],
   "params": [
     {
@@ -37,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "건축 시각화에 가구 에셋 배치하기",
+      "title": "FBX 에셋을 USD로 변환해 불러오기",
       "steps": [
-        "건축 기본 씬 USD 파일을 연다.",
-        "Content 브라우저에서 의자 USD 에셋을 찾는다.",
-        "Viewport 안으로 드래그 앤 드롭해 배치한다."
+        "Content Browser를 Mouse 우클릭한다.",
+        "Import and Convert를 골라 FBX 파일을 선택한다.",
+        "대화상자에서 필요한 옵션을 체크하고 변환한다."
       ]
     },
     {
-      "title": "FBX 캐릭터 에셋을 USD로 변환하기",
+      "title": "머티리얼을 UsdPreviewSurface로 변환하기",
       "steps": [
-        "File 메뉴에서 Import를 연다.",
-        "캐릭터 FBX 파일을 선택한다.",
-        "Import 옵션에서 재질 변환을 확인하고 불러온다."
+        "Import and Convert 창을 연다.",
+        "Use Materials와 UsdPreviewSurface 옵션을 모두 체크한다.",
+        "에셋을 불러와 머티리얼 형식을 확인한다."
       ]
     },
     {
-      "title": "대형 배경 씬에 나무 에셋 복제하기",
+      "title": "스태틱 메시 병합하기",
       "steps": [
-        "나무 USD 에셋을 씬에 가져온다.",
-        "Instance 옵션을 켜서 메모리 사용량을 줄인다.",
-        "복제 도구로 숲 배경을 채운다."
+        "불러올 에셋 파일을 지정한다.",
+        "옵션에서 Merge Static Meshes를 체크한다.",
+        "에셋을 단일 메시로 변환해 가져온다."
       ]
     }
   ],
   "mistakes": [
-    "단위 설정 불일치로 에셋 크기가 맞지 않음 → Import 옵션에서 Scale 값을 확인하고 수정한다.",
-    "텍스처 경로가 깨져서 에셋이 검게 보임 → 텍스처 경로를 상대 경로로 재지정한다.",
-    "축 방향이 달라 모델이 누워 보임 → Import 옵션에서 Up Axis 설정을 확인한다."
+    "USD Composer에서 메뉴를 찾지 못함 → Content Browser를 Mouse 우클릭하여 Import and Convert를 선택한다.",
+    "에셋 크기가 너무 작거나 큼 → 대화상자에서 Meter as World Unit 옵션을 확인하여 월드 단위를 맞춘다.",
+    "머티리얼이 MDL 대신 다른 형태로 들어옴 → UsdPreviewSurface 옵션 체크 여부를 확인한다."
   ],
   "related": [
     "USD (Universal Scene Description)",
@@ -84,10 +84,13 @@
   "images": [],
   "menu_path": [],
   "at": "2026-10-31T00:19:13.454815+00:00",
-  "improved_at": "2026-12-16T18:53:29.700075+00:00",
-  "improve_note": "문단 형식을 다듬고 단계와 실수를 자연스럽게 수정함",
+  "improved_at": "2026-12-23T17:34:37.445237+00:00",
+  "improve_note": "공식 문서의 Asset Importer 기능에 맞춰 콘텐츠 브라우저 우클릭 경로와 Use Materials, UsdPreviewSurface, Meter as World Unit 등의 실제 파라미터 및 단계를 수정함",
   "vid_ok": "2026-12-21T18:13:52+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Importing%20assets%20in%20USD%20Composer"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Importing%20assets%20in%20USD%20Composer",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:34:37.445237+00:00",
+  "checked_by": "ai-doc"
 }

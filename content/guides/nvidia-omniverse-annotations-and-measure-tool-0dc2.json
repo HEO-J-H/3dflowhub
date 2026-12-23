@@ -5,18 +5,17 @@
   "group": "USD Composer",
   "name": "Annotations and measure tool",
   "title": "주석·치수 재기",
-  "summary": "NVIDIA Omniverse의 Annotations and measure tool을 사용하여 3D 씬 내 객체 간 거리와 크기를 측정하고 주석을 남기는 방법입니다. CAD 데이터 검토나 레이아웃 검증 시 활용합니다.",
+  "summary": "NVIDIA Omniverse의 Measure Tool 익스텐션을 사용하여 3D 씬 내 객체 간 거리, 각도, 면적을 측정하고 공유하는 방법입니다. 디자인 검토나 레이아웃 검증 시 활용합니다.",
   "when": [
-    "3D 씬 내 두 객체 사이의 거리를 측정할 때",
-    "디자인 리뷰 중 특정 부위에 메모와 주석을 남길 때",
-    "프로젝트에서 모델의 스케일을 시각적으로 확인할 때"
+    "3D 씬 내 객체 간 거리를 정밀하게 측정할 때",
+    "Live 콜라보레이션 세션에서 다른 사용자와 측정값을 실시간으로 공유할 때",
+    "모델의 각도나 면적을 검증할 때"
   ],
   "steps": [
-    "Omniverse 앱을 실행하고 작업할 3D 씬을 엽니다.",
-    "상단 툴바에서 Measure Tool 아이콘을 클릭합니다.",
-    "첫 번째 측정 지점을 클릭하여 지정합니다.",
-    "두 번째 측정 지점을 클릭해 거리를 확인합니다.",
-    "Annotations 툴을 이용해 측정 결과 옆에 메모를 추가합니다."
+    "Extension Manager를 열고 Measure를 검색해 Measure Tool 익스텐션을 설치합니다.",
+    "상단 메인 메뉴의 Tools에서 Measure를 선택하거나, Viewport 하단의 네비게이션 바에서 툴을 활성화합니다.",
+    "Measure 패널의 Sub-tool Selector에서 Point-to-point나 Angle 같은 원하는 측정 툴을 선택합니다.",
+    "Viewport를 좌클릭하여 첫 번째 측정 기준점을 지정하고, 필요한 지점을 추가로 클릭하여 측정값을 생성합니다."
   ],
   "params": [
     {
@@ -38,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "건축 씬 내부 통로 너비 검증",
+      "title": "두 객체 사이의 직선 거리 측정",
       "steps": [
-        "Measure Tool을 활성화합니다.",
-        "복도 양쪽 벽면 표면을 각각 클릭합니다.",
-        "표시된 Distance 값을 확인합니다."
+        "Measure 패널에서 Point-to-point 툴을 활성화합니다.",
+        "첫 번째 객체 지점을 좌클릭합니다.",
+        "두 번째 객체 지점을 좌클릭하여 거리를 확인합니다."
       ]
     },
     {
-      "title": "Client 피드백을 위한 주석 작성",
+      "title": "표면 사이의 각도 확인",
       "steps": [
-        "Annotations 툴을 선택합니다.",
-        "수정이 필요한 3D 모델 부위에 주석을 배치합니다.",
-        "텍스트 필드에 수정 요청 사항을 입력합니다."
+        "Measure 패널에서 Angle 툴을 선택합니다.",
+        "첫 번째 표면 지점을 클릭합니다.",
+        "두 번째 지점을 클릭해 각도를 계산합니다."
       ]
     },
     {
-      "title": "기계 부품 간격 확인",
+      "title": "다중 점을 연결한 치수 확인",
       "steps": [
-        "Snap 옵션을 켜고 정밀 모드를 활성화합니다.",
-        "부품의 인접한 Vertex 두 개를 클릭합니다.",
-        "측정된 간격이 규격에 맞는지 검토합니다."
+        "Multi Point 툴을 활성화합니다.",
+        "연속으로 지점을 좌클릭해 여러 구간의 치수를 연결합니다.",
+        "우클릭이나 Enter를 눌러 측정을 완료합니다."
       ]
     }
   ],
   "mistakes": [
-    "스냅이 켜져 있지 않아 허공에 측정점이 찍힘 → Snap 옵션을 켜고 Vertex나 Edge를 클릭하세요.",
-    "단위 설정이 달라 크기가 다르게 보임 → 툴 옵션에서 단위를 다시 확인하세요.",
-    "주석이 보이지 않음 → Viewport 레이어 설정에서 Annotations 가시성이 켜져 있는지 확인하세요."
+    "측정 툴이 보이지 않음 → Extension Manager에서 Measure 익스텐션이 설치 및 활성화되어 있는지 확인하세요.",
+    "측정이 완료되지 않음 → 임의의 점을 사용하는 측정은 우클릭이나 Enter를 눌러 완료해야 합니다.",
+    "측정점이 엉뚱한 위치에 찍힘 → Placement 영역의 Constrain to 옵션을 설정해 축 평면을 고정하세요."
   ],
   "related": [
     "USD",
@@ -92,10 +91,13 @@
     "Surface"
   ],
   "at": "2026-11-01T00:13:17.204197+00:00",
-  "improved_at": "2026-12-17T04:44:24.748987+00:00",
-  "improve_note": "제공된 정보의 사실관계를 점검하고 자연스러운 문장으로 다듬었습니다.",
+  "improved_at": "2026-12-23T17:35:05.458666+00:00",
+  "improve_note": "제공된 공식 문서를 바탕으로 Extension Manager 활성화 방법, 메뉴 경로, 하위 측정 툴 사용법 및 완료 조작 방식을 정확하게 수정함",
   "vid_ok": "2026-12-21T16:33:24+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Annotations%20and%20measure%20tool"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Annotations%20and%20measure%20tool",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T17:35:05.458666+00:00",
+  "checked_by": "ai-doc"
 }
