@@ -70,9 +70,10 @@ _PANEL = "color-mix(in srgb, currentColor 4%, transparent)"
 st.markdown(("""<style>
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
-:root{--clay:__CLAY__;--panel:__PANEL__;--accent:#FD3A25;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root{--page:#EDECEC;--clay:__CLAY__;--panel:__PANEL__;--accent:#FD3A25;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,select{font-family:"Urbanist","Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif !important}
-.block-container{max-width:1180px;padding-top:2.2rem !important}
+.block-container{max-width:1440px;padding:64px 2rem 2rem !important}
+.block-container>[data-testid="stVerticalBlock"]{gap:.6rem}
 h1{font-size:clamp(1.6rem,3vw,2.3rem) !important;font-weight:800 !important;letter-spacing:-.03em;padding:.1rem 0 .2rem !important}
 h2{font-size:1.3rem !important;font-weight:700 !important;letter-spacing:-.02em}
 h3{font-size:1.1rem !important;font-weight:700 !important;letter-spacing:-.01em}
@@ -103,6 +104,15 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline:3px soli
 [data-testid="stTabs"] [role="tab"][aria-selected="true"]{background:var(--accent)}
 [data-testid="stTabs"] [role="tab"][aria-selected="true"] p{color:#fff;font-weight:700}
 [data-testid="stTabs"] [data-baseweb="tab-highlight"],[data-testid="stTabs"] [data-baseweb="tab-border"]{display:none}
+/* 탭은 맨 위에 붙어 따라옴 — 어디까지 내려가도 한 번에 이동 (12/23 사장님: 탭을 찾으려고 스크롤했음) */
+[data-testid="stTabs"] [role="tablist"]{position:sticky;top:60px;z-index:50;background:var(--st-background-color,var(--page));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+[data-testid="stTabs"] [role="tablist"]::after,[data-testid="stTabs"] .react-aria-SelectionIndicator{display:none}
+[data-testid="stTabs"] [role="tab"]{flex:none}
+/* 한눈에 보는 줄: 제목은 한 줄로 자르고, 숫자는 오른쪽 */
+.dash-h{padding-bottom:6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.dash-h b{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}.dash-h span{opacity:.7;font-size:.88rem}
+.rows{margin:0;padding:0;list-style:none}.rows li{display:flex;gap:10px;align-items:center;min-height:36px;margin:0;border-top:1px solid rgba(128,128,128,.18);font-size:.92rem}
+.rows li:first-child{border-top:0}.rows .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rows .n{font-weight:700;white-space:nowrap}
+.rows .ic{flex:none;width:1.4em;text-align:center}.rows a{color:inherit;text-decoration:none}.rows a:hover{text-decoration:underline}
 /* 세그먼트(사이트 선택 등) */
 [data-testid="stButtonGroup"] button{border-radius:999px !important;min-height:40px}
 [data-testid="stButtonGroup"] button[aria-checked="true"],[data-testid="stButtonGroup"] button[kind*="Active"]{background:#18181B !important;color:#fff !important}
@@ -132,9 +142,11 @@ section[data-testid="stSidebar"] h3{font-size:15px;margin-top:6px}
   [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]){flex-wrap:wrap !important;gap:8px !important}
   [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="stColumn"]{
     flex:1 1 calc(50% - 8px) !important;min-width:calc(50% - 8px) !important;width:auto !important}
+  .st-key-kpi [data-testid="stMetricDelta"]{font-size:.75rem}
   [data-testid="stTabs"] [role="tab"]{padding:0 12px}
   [data-testid="stTabs"] [role="tab"] p{font-size:.88rem}
 }
+@media (prefers-color-scheme: dark){:root{--page:#09090B}}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>""").replace("__CLAY__", _CLAY).replace("__PANEL__", _PANEL), unsafe_allow_html=True)
 
@@ -306,7 +318,7 @@ def job_panel() -> None:
 import altair as alt  # noqa: E402
 
 DOMAIN_COLORS = {"3D DCC": "#1f5fbf", "AI 3D": "#7cc4fa", "Game Engine": "#e8423f", "VFX": "#f6a5a5",
-                 "기초 가이드": "#18181B"}
+                 "기초 가이드": "#7C7C87"}  # 검정은 다크 모드에서 안 보임
 
 
 def vbars(wide: pd.DataFrame, y_title: str, height: int = 220, line: pd.Series | None = None,
@@ -337,10 +349,10 @@ def vbars(wide: pd.DataFrame, y_title: str, height: int = 220, line: pd.Series |
 def hbars(series: pd.Series, x_title: str = "", height: int = 300) -> None:
     """가로 막대 (긴 이름도 잘리지 않게 왼쪽 글자 폭 확보), 큰 값이 위."""
     d = series.rename("값").rename_axis("이름").reset_index()
-    base = alt.Chart(d).encode(y=alt.Y("이름:N", sort="-x", title=None, axis=alt.Axis(labelLimit=260)),
-                               x=alt.X("값:Q", title=x_title or None),
+    base = alt.Chart(d).encode(y=alt.Y("이름:N", sort="-x", title=None, axis=alt.Axis(labelLimit=260, labelOverlap=False)),
+                               x=alt.X("값:Q", title=x_title or None, scale=alt.Scale(domainMax=float(d["값"].max() or 1) * 1.15, nice=False)),
                                tooltip=["이름:N", alt.Tooltip("값:Q", title=x_title or "값")])
-    chart = base.mark_bar(color="#4f8cff", cornerRadiusEnd=3) + base.mark_text(align="left", dx=4).encode(text="값:Q")
+    chart = base.mark_bar(color="#4f8cff", cornerRadiusEnd=3) + base.mark_text(align="left", dx=4, color="#85858F").encode(text="값:Q")
     st.altair_chart(chart.properties(height=height), width="stretch")
 
 import sites as _sites  # noqa: E402
@@ -412,12 +424,16 @@ def cached_token_expiry() -> str:
     return str(exp) if exp else ""
 
 
-def show_alerts() -> list[dict]:
+def get_alerts() -> list[dict]:
     import alerts
     from datetime import date as _date
     exp = cached_token_expiry()
-    items = alerts.collect(core.load_config(), load_runs(), (load_remote_memory().get("runs") or [{}])[-1],
-                           _date.fromisoformat(exp) if exp else None)
+    return alerts.collect(core.load_config(), load_runs(), (load_remote_memory().get("runs") or [{}])[-1],
+                          _date.fromisoformat(exp) if exp else None)
+
+
+def show_alerts(items: list[dict]) -> None:
+    import alerts
     urgent = [a for a in items if a["level"] in ("error", "warning")]
     for a in urgent[:4]:
         (st.error if a["level"] == "error" else st.warning)(f"**{a['title']}** — {a['detail']}", icon=alerts.ICON[a["level"]])
@@ -427,7 +443,6 @@ def show_alerts() -> list[dict]:
             for a in rest:
                 st.markdown(f"{alerts.ICON[a['level']]} **{a['title']}**  \n<span style='opacity:.7'>{a['detail']}</span>",
                             unsafe_allow_html=True)
-    return items
 
 
 @st.cache_data(ttl=300)
@@ -451,17 +466,21 @@ def _kst_day(ts: str):
         return None
 
 
-def do_now_box() -> None:
-    """맨 위 '지금 내가 할 일' — 사람만 할 수 있는 일만, 한 줄씩 (없으면 한 줄)."""
+def my_todo() -> tuple[list[dict], int]:
+    """사람만 할 수 있는 일, 홍보 쉬는 중이라 숨긴 수."""
     try:
         import manager
         todo = manager.manual_todo()
     except Exception:
-        todo = []
-    hidden = 0
-    if cfg.get("promo_paused"):  # 홍보 쉬는 중엔 '홍보 게시' 할 일로 재촉하지 않음 (설정·기록 탭 › 홍보 접기에서 관리)
-        keep = [p for p in todo if not re.search(r"홍보|게시|포스팅", p.get("title", ""))]
-        hidden, todo = len(todo) - len(keep), keep
+        return [], 0
+    if not cfg.get("promo_paused"):
+        return todo, 0
+    keep = [p for p in todo if not re.search(r"홍보|게시|포스팅", p.get("title", ""))]  # 홍보 쉬는 중엔 재촉하지 않음
+    return keep, len(todo) - len(keep)
+
+
+def do_now_box(todo: list[dict], hidden: int) -> None:
+    """'지금 내가 할 일' — 사람만 할 수 있는 일만, 한 줄씩 (없으면 한 줄)."""
     if not todo:
         st.success("✅ 지금 직접 할 일이 없습니다 — AI 관리자가 처리 중"
                    + (f" (홍보 쉬는 중이라 홍보 게시 {hidden}건은 숨김)" if hidden else ""))
@@ -483,13 +502,16 @@ def do_now_box() -> None:
                 st.markdown(rows(todo[3:]), unsafe_allow_html=True)
 
 
-def claude_box() -> None:
-    """'💬 Claude에게 부탁할 일' — Claude 가 남긴 다음 할 일. 부탁 문구 오른쪽 위 복사 버튼 → 대화창에 붙여 넣기."""
+def claude_items() -> list[dict]:
     try:
         import manager
-        items = manager.claude_todo()
+        return manager.claude_todo()
     except Exception:
-        items = []
+        return []
+
+
+def claude_box(items: list[dict]) -> None:
+    """'💬 Claude에게 부탁할 일' — Claude 가 남긴 다음 할 일. 부탁 문구 오른쪽 위 복사 버튼 → 대화창에 붙여 넣기."""
     if not items:
         return
 
@@ -509,12 +531,20 @@ def claude_box() -> None:
 
 
 # ─────────────────────────── 본문 ───────────────────────────
-st.title("큐레이션 현황판")
-st.markdown(f'<p class="glance">{datetime.now(KST):%Y년 %m월 %d일 %H:%M} 기준 · 할 일과 이상 신호를 먼저 보여 줍니다</p>',
-            unsafe_allow_html=True)
-do_now_box()
-claude_box()
-alert_items = show_alerts()
+def rows_html(items: list[tuple]) -> str:
+    """(아이콘, 제목, 오른쪽 값[, 주소]) → 한 줄씩. 긴 제목은 잘리고 마우스를 올리면 전부 보임."""
+    from html import escape as h
+    out = ""
+    for ic, t, n, *url in items:
+        name = f'<a href="{h(url[0])}" target="_blank" rel="noopener">{h(t)}</a>' if url and url[0] else h(t)
+        out += f'<li title="{h(t)}"><span class="ic" aria-hidden="true">{ic}</span><span class="t">{name}</span><span class="n">{h(str(n))}</span></li>'
+    return f'<ul class="rows">{out}</ul>'
+
+
+st.markdown(f'<div class="dash-h"><b>큐레이션 현황판</b><span>{datetime.now(KST):%m월 %d일 %H:%M} 기준</span></div>', unsafe_allow_html=True)
+todo_items, todo_hidden = my_todo()
+ask_items = claude_items()
+alert_items = get_alerts()
 with st.sidebar:
     n_urgent = sum(a["level"] != "info" for a in alert_items)
     st.caption(f"🔔 알림 {len(alert_items)}개" + (f" · 확인 필요 {n_urgent}개" if n_urgent else ""))
@@ -523,14 +553,18 @@ today = datetime.now(KST).strftime("%Y-%m-%d")
 if not df.empty:
     df["수집일"] = pd.to_datetime(df["수집일"], errors="coerce", utc=True).dt.tz_convert("Asia/Seoul")
 
-# 2026-12-20 개편: 자주 → 가끔 → 거의 안 씀 순서로 4개 탭. 같은 숫자는 한 곳에만, 쓰지 않는 기능(홍보·티스토리·고단가 점수)은 접어 둠
-t_home, t_seo, t_ai, t_cfg = st.tabs(["🏠 오늘", "🔎 검색·수익", "🤖 AI 관리자", "🛠 설정·기록"])
+# 2026-12-23 개편(사장님): 탭을 맨 위에 고정, 할 일·알림은 전용 탭으로, 홈은 한 화면 대시보드. 같은 숫자는 한 곳에만
+t_home, t_do, t_seo, t_ai, t_cfg = st.tabs(["🏠 한눈에", "✅ 할 일", "🔎 검색·수익", "🤖 AI 관리자", "🛠 설정·기록"])
 PROMO_ON = not cfg.get("promo_paused")
-# 홈 = 예전 '오늘' + '개요·수익' — 휴먼 인터페이스 순서: ① 결정할 일 ② 오늘 숫자 ③ 추이 ④ 무엇이 읽히나 ⑤ 나머지는 접기
-with t_home:
-    h_kpi = st.container()
-    h_trend = st.container()
-    h_read = st.container()
+with t_do:
+    do_now_box(todo_items, todo_hidden)
+    show_alerts(alert_items)
+    claude_box(ask_items)
+with t_home:  # 숫자 → 추이 + 지금 볼 것 → 읽힌 것 + 순위 + 유입
+    h_kpi = st.container(key="kpi")
+    h_now, h_trend = (c.container() for c in st.columns([1, 2]))  # 휴대폰에선 위아래로 쌓이므로 급한 것이 먼저
+    h_read, h_top, h_ref = (c.container() for c in st.columns(3))
+    h_more = st.expander("🗂 자세히 — 날짜별 유입 경로·오늘 올린 것")
     with st.expander("🛰 관제 화면 — 허브·게이지로 전체 상태 한눈에"):
         try:
             import control_center as _cc
@@ -684,8 +718,7 @@ with h_trend:
         perf = core._load_json(core.ROOT / "memory" / "performance.json", {})
 
         with st.container(border=True):
-            st.markdown("**최근 14일 콘텐츠·방문 추이** <span style='color:#f59e0b'>━ 방문(오른쪽 축)</span>",
-                        unsafe_allow_html=True)
+            _trend_h = st.empty()
             # 날짜 단위 막대: 시간축(03 AM …)은 의미 없음 → 14일을 빠짐없이 '10/19 (월)' 글자 축으로, 수집 없는 날은 0
             days = pd.date_range(end=pd.Timestamp.now(tz="Asia/Seoul").normalize(), periods=14, freq="D").date
             daily = (df.assign(날짜=df["수집일"].dt.date).groupby(["날짜", "도메인"]).size().unstack(fill_value=0)
@@ -703,11 +736,11 @@ with h_trend:
             first = min((k for k, v in visits_by_day.items() if v), default="")
             visits = pd.Series({lbl: (visits_by_day.get(str(d), 0) if str(d) >= first else None)
                                 for lbl, d in zip(daily.index, days)}, dtype="float") if visits_by_day else None
-            vbars(daily, "올린 콘텐츠", line=visits, line_title="방문")
+            vbars(daily, "올린 콘텐츠", line=visits, line_title="방문", height=200)
             _ng = int(daily["기초 가이드"].sum()) if "기초 가이드" in daily else 0
-            st.caption(f"14일 합계 {int(daily.values.sum())}건(소식 {int(daily.values.sum()) - _ng} · 기초 가이드 {_ng}) · 하루 평균 {daily.values.sum() / 14:.1f}건"
-                       + (f" · 방문 14일 합계 {int(visits.sum(skipna=True))}회" if visits is not None
-                          else " · 날짜별 방문은 다음 방문 통계 수집(3시간마다) 후 함께 표시됩니다"))
+            _trend_h.markdown("**14일 콘텐츠·방문 추이** <span style='color:#f59e0b'>━ 방문(오른쪽 축)</span>", unsafe_allow_html=True,
+                              help=f"14일 합계 {int(daily.values.sum())}건 (소식 {int(daily.values.sum()) - _ng} · 기초 가이드 {_ng}) · 하루 평균 {daily.values.sum() / 14:.1f}건"
+                              + (f" · 방문 {int(visits.sum(skipna=True))}회" if visits is not None else ""))
         with h_dist:
             a, b = st.columns(2)
             with a, st.container(border=True):
@@ -1755,7 +1788,6 @@ with h_show:
                     st.rerun()
 
 with h_kpi:
-    st.subheader("📈 오늘")
     from zoneinfo import ZoneInfo as _ZI
     _today = datetime.now(_ZI("Asia/Seoul")).date()
     done_k = _mgr.done_today(kst=True)  # 한국 날짜 0시 기준
@@ -1769,31 +1801,47 @@ with h_kpi:
     except Exception:
         _fx = 0
     _made = done_k["news"] + done_k["guides"] + done_k["roundups"] + done_k["recipes"] + _fx
-    v1, v2, v3, v4 = st.columns(4)
+    v1, v2, v3, v4, v5 = st.columns(5)
     v1.metric("오늘 방문", f"{_v_today}회" if _v_today is not None else "집계 전",
-              (f"{_v_today - _v_yday:+d} 어제 대비" if (_v_today is not None and _v_yday is not None) else None),
-              help=f"GoatCounter 3시간마다 갱신 (마지막 {str(_pg.get('at', ''))[11:16] or '-'}) · 하루 중간 값")
-    v2.metric("오늘 올린 콘텐츠", f"{_made}개", help="소식 + 기초 가이드 + 도구별 정리 + 오류 해결·바뀐 점")
+              (f"{_v_today - _v_yday:+d} 어제보다" if (_v_today is not None and _v_yday is not None) else None),
+              help=f"GoatCounter 30분마다 갱신 (마지막 {str(_pg.get('at', ''))[11:16] or '-'}) · 하루 중간 값")
+    v2.metric("오늘 올린 콘텐츠", f"{_made}개", f"소식 {done_k['news']} · 가이드 {done_k['guides']}", delta_color="off", delta_arrow="off", help="소식 + 기초 가이드 + 도구별 정리 + 오류 해결·바뀐 점")
     _sc = core._load_json(core.ROOT / "memory" / "search_console.json", {}).get("pages") or []
     v3.metric("구글 검색 (28일)", f"노출 {sum(r['impressions'] for r in _sc):,}" if _sc else "집계 전",
-              f"클릭 {sum(r['clicks'] for r in _sc)}" if _sc else None, delta_color="off",
+              f"클릭 {sum(r['clicks'] for r in _sc)}" if _sc else None, delta_color="off", delta_arrow="off",
               help="Search Console 하루 1번 수집 · 자세한 검색어는 🔎 검색·수익 탭")
-    v4.metric("AI 남은 여력", f"{core.llm_capacity_left()}회", help=f"매일 {core.llm_reset_kst()[-5:]} 리셋 (한국 시간)")
+    v4.metric("AI 남은 여력", f"{core.llm_capacity_left()}회", f"오늘 {core.llm_usage_today() + sum(core.llm_fallback_usage().values())}회 사용",
+              delta_color="off", delta_arrow="off", help=f"매일 {core.llm_reset_kst()[-5:]} 리셋 (한국 시간)")
+    _n_warn = sum(a["level"] in ("error", "warning") for a in alert_items)
+    v5.metric("확인할 것", f"{len(todo_items) + _n_warn}건", f"할 일 {len(todo_items)} · 알림 {_n_warn}", delta_color="off", delta_arrow="off", help="내가 할 일 + 주의 알림 · 자세한 내용은 ✅ 할 일 탭")
+
+with h_now, st.container(border=True):
+    st.markdown("**지금 볼 것** <small>— 자세히는 ✅ 할 일 탭</small>", unsafe_allow_html=True)
+    import alerts as _al
+    _soon = (datetime.now(KST) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    _now = ([(_al.ICON[a["level"]], a["title"], "") for a in alert_items if a["level"] in ("error", "warning")]
+            + [("🙋", p["title"], "내 할 일") for p in todo_items]
+            + [("💬", p["title"], p["due"][5:].replace("-", "/")) for p in ask_items if p.get("due") and p["due"] <= _soon])
+    if _now:
+        st.markdown(rows_html(_now[:6]), unsafe_allow_html=True)
+        if len(_now) > 6:
+            st.caption(f"외 {len(_now) - 6}건")
+    else:
+        st.success("지금 볼 것이 없습니다 — AI 관리자가 처리 중")
+
+with h_more:
     import monetize as _mon
     _rd = core._load_json(core.ROOT / "memory" / "performance.json", {}).get("refs_daily") or {}
-    _rl = _mon.refs_line(_rd.get(str(_today)))
-    st.markdown(f"**오늘 어디에서 왔나** — {_rl}" if _rl else "**오늘 어디에서 왔나** — 아직 집계 전")
     if _rd:
-        with st.expander("날짜별 유입 경로 (최근 14일)"):
-            _rows = [{"날짜": d[5:], "검색·AI": sum((x.get("groups") or {}).get(g, 0) for g in _mon.SEARCH_GROUPS), **(x.get("groups") or {}),
-                      "어느 사이트": ", ".join(f"{k} {v}" for k, v in sorted((x.get("sites") or {}).items(), key=lambda kv: -kv[1])[:4])}
-                     for d, x in sorted(_rd.items(), reverse=True)[:14]]
-            _df = pd.DataFrame(_rows)
-            _num = [c for c in _df.columns if c not in ("날짜", "어느 사이트")]
-            _df[_num] = _df[_num].fillna(0).astype(int)
-            st.dataframe(_df[["날짜", *_num, "어느 사이트"]], width="stretch", hide_index=True)
-            st.caption("'직접 접속'은 주소 입력·즐겨찾기·카톡처럼 출처를 알 수 없는 방문입니다. 사장님 방문을 빼려면 쓰는 기기마다 "
-                       "https://3dflowhub.kr/#toggle-goatcounter 를 한 번만 여세요.")
+        _rows = [{"날짜": d[5:], "검색·AI": sum((x.get("groups") or {}).get(g, 0) for g in _mon.SEARCH_GROUPS), **(x.get("groups") or {}),
+                  "어느 사이트": ", ".join(f"{k} {v}" for k, v in sorted((x.get("sites") or {}).items(), key=lambda kv: -kv[1])[:4])}
+                 for d, x in sorted(_rd.items(), reverse=True)[:14]]
+        _df = pd.DataFrame(_rows)
+        _num = [c for c in _df.columns if c not in ("날짜", "어느 사이트")]
+        _df[_num] = _df[_num].fillna(0).astype(int)
+        st.dataframe(_df[["날짜", *_num, "어느 사이트"]], width="stretch", hide_index=True)
+        st.caption("'직접 접속'은 주소 입력·즐겨찾기·카톡처럼 출처를 알 수 없는 방문입니다. 사장님 방문을 빼려면 쓰는 기기마다 "
+                   "https://3dflowhub.kr/#toggle-goatcounter 를 한 번만 여세요.")
     st.caption(f"오늘 올린 것 — 소식 {done_k['news']} · 기초 가이드 {done_k['guides']} · 오류 해결·바뀐 점 {_fx} · "
                f"도구별 정리 {done_k['roundups']} · 품질 보강 {done_k['enriched']}")
     st.caption(f"한국 시간 {_today:%m/%d} 0시부터 · 최근 30일 방문 {_pg.get('pv_30d', '-')}회")
@@ -1802,35 +1850,40 @@ with h_kpi:
                   f" · 정리 {int(plan_t['alloc'].get('roundups', 0) * 100)}%" if plan_t.get("alloc") else ""))
 
 
-with h_read:
-    st.subheader("👀 무엇이 읽히나 (최근 30일)")
-    pg = core._load_json(core.ROOT / "memory" / "performance.json", {}).get("pages") or {}
-    import monetize as _mon
+pg = core._load_json(core.ROOT / "memory" / "performance.json", {}).get("pages") or {}
+with h_read, st.container(border=True):
+    st.markdown("**무엇이 읽히나** <small>— 30일</small>", unsafe_allow_html=True,
+                help="'글'은 본문을 연 횟수, '목록'은 고르는 화면을 연 횟수. 사장님이 둘러본 것도 섞일 수 있어요.")
     _rg = _mon.read_groups(pg)
     if _rg:
-        hbars(pd.Series(_rg), "조회수", height=60 + 32 * len(_rg))
-        st.caption("'글'은 본문을 연 횟수, '목록'은 고르는 화면을 연 횟수입니다. 사장님이 둘러본 것도 섞일 수 있어요.")
+        hbars(pd.Series(_rg), height=280)
     else:
-        st.caption("콘텐츠 종류별 조회수는 다음 방문 통계 수집(3시간마다) 후 표시됩니다")
-    v1, v2, v3 = st.columns(3)
-    with v1, st.container(border=True):
-        st.markdown("**많이 읽힌 기초 가이드**")
-        top_l = sorted((pg.get("learn") or {}).values(), key=lambda v: -v["views"])[:5]
-        for v in top_l:
-            st.markdown(f"- {v['title'].replace(' - 3dflowhub', '')} · {v['views']}회")
-        if not top_l:
-            st.caption("아직 데이터 없음")
-    with v2, st.container(border=True):
-        st.markdown("**많이 읽힌 소식**")
-        top_p = sorted((pg.get("posts") or {}).values(), key=lambda v: -v["views"])[:5]
-        for v in top_p:
-            st.markdown(f"- {v['title'].replace(' - 3dflowhub', '')} · {v['views']}회")
-        if not top_p:
-            st.caption("아직 데이터 없음")
-    with v3, st.container(border=True):
-        st.markdown("**많이 본 AI 3D 페이지**")
-        top_a = [x for x in pg.get("other_top") or [] if x["path"].strip("/").split("/")[0] in _mon.READ_GROUPS["🧊 AI 3D"]][:5]
-        for x in top_a:
-            st.markdown(f"- {x['title'].replace(' - 3dflowhub', '')} · {x['views']}회")
-        if not top_a:
-            st.caption("아직 데이터 없음")
+        st.caption("다음 방문 통계 수집(30분마다) 후 표시됩니다")
+
+with h_top, st.container(border=True):
+    st.markdown("**많이 본 페이지** <small>— 30일</small>", unsafe_allow_html=True)
+    _kind = st.segmented_control("종류", ["AI 3D", "가이드", "소식"], default="AI 3D", key="top_kind", label_visibility="collapsed") or "AI 3D"
+    if _kind == "AI 3D":
+        _top = [(x["title"], x["views"], x["path"].strip("/") + "/") for x in pg.get("other_top") or []
+                if x["path"].strip("/").split("/")[0] in _mon.READ_GROUPS["🧊 AI 3D"]]
+    else:
+        _top = [(v["title"], v["views"], f"learn/{k}/" if _kind == "가이드" else f"p/{k}.html")
+                for k, v in (pg.get("learn" if _kind == "가이드" else "posts") or {}).items()]
+    _top = sorted(_top, key=lambda x: -x[1])[:6]
+    if _top:
+        st.markdown(rows_html([(i, t.replace(" - 3dflowhub", ""), f"{n}회", SITE_URL + u) for i, (t, n, u) in enumerate(_top, 1)]),
+                    unsafe_allow_html=True)
+    else:
+        st.caption("아직 데이터 없음")
+
+with h_ref, st.container(border=True):
+    _rt = (_rd.get(str(_today)) or {}).get("groups") or {}
+    st.markdown(f"**어디에서 왔나** <small>— {'오늘' if _rt else '30일 상위 경로'}</small>", unsafe_allow_html=True,
+                help="'직접 접속'은 주소 입력·즐겨찾기·카톡처럼 출처를 알 수 없는 방문")
+    if not _rt:  # 오늘 값이 없으면 30일 상위 10개 경로를 같은 이름으로 묶음
+        for _n, _c in pg.get("refs") or []:
+            _rt[_mon.ref_group(_n)] = _rt.get(_mon.ref_group(_n), 0) + _c
+    if _rt:
+        hbars(pd.Series(_rt), height=280)
+    else:
+        st.caption("아직 데이터 없음")
