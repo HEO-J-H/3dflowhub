@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Symmetry modifier",
   "title": "Symmetry — 좌우 대칭 모델링",
-  "summary": "3ds Max Symmetry Modifier는 선택한 오브젝트를 지정한 축을 기준으로 대칭 복제하고 하나의 메쉬로 결합하는 기능입니다. 캐릭터나 차량처럼 양쪽이 동일한 구조를 효율적으로 제작할 때 씁니다.",
+  "summary": "3ds Max Symmetry Modifier는 선택한 오브젝트를 지정한 축을 기준으로 대칭 복제하고 Vertex를 결합하는 기능입니다. 캐릭터나 차량 모델링에서 양쪽 구조를 효율적으로 제작할 때 씁니다.",
   "when": [
-    "대칭 형태의 오브젝트를 효율적으로 제작할 때",
-    "인간형 캐릭터의 팔이나 차량 바디처럼 양쪽이 동일한 구조를 작업할 때",
-    "중앙선 기준 대칭 편집을 유지하면서 한쪽 면만 수정할 때"
+    "캐릭터나 차량처럼 양쪽이 동일한 구조를 효율적으로 모델링할 때",
+    "중앙선을 기준으로 메쉬를 대칭 복제하고 자동으로 결합할 때",
+    "대칭 축을 따라 메쉬를 자르고 실시간 편집을 반영할 때"
   ],
   "steps": [
-    "대칭의 기준이 될 축에 맞추어 오브젝트의 피벗 위치를 정렬",
-    "Modify 패널 → Modifier List → Symmetry 적용",
-    "Modifier Stack에서 Axis를 X, Y, Z 중 대칭 축으로 설정",
-    "필요에 따라 Flip을 체크해 복제 방향을 뒤집고 Offset으로 간격을 조정"
+    "Perspective Viewport에서 오브젝트를 생성합니다.",
+    "Modify 패널 → Modifier List → Symmetry를 선택하여 적용합니다.",
+    "Modifier Stack에서 Symmetry 하위의 Mirror 계층을 확장하고, Viewport에서 기즈모를 이동하여 대칭 위치를 맞춥니다.",
+    "Parameters 롤아웃에서 Mirror Axis를 X, Y, Z 중 선택하고 Slice Along Mirror와 Weld Seam 옵션을 설정합니다."
   ],
   "params": [
     {
@@ -41,27 +41,27 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 팔 한쪽 모델링 후 대칭 복사",
+      "title": "주전자 모델 대칭 복제",
       "steps": [
-        "캐릭터의 왼쪽 팔 영역만 모델링하고 중심축 정렬 확인",
-        "Modifier List에서 Symmetry 적용 후 Axis를 X축으로 설정",
-        "Flip 체크박스를 토글하여 올바른 방향으로 대칭 복제",
-        "Symmetry 상단에 Edit Poly를 올려 전체적인 연결부 다듬기"
+        "Perspective Viewport에서 티팟을 생성합니다.",
+        "Modify 패널에서 Symmetry를 적용합니다.",
+        "Modifier Stack에서 Mirror를 선택하고 X축을 따라 기즈모를 이동해 대칭 형태를 확인합니다."
       ]
     },
     {
-      "title": "자동차 외형 좌우 대칭 제작",
+      "title": "박스 모델링 대칭 작업",
       "steps": [
-        "차량의 절반만 모델링한 뒤 중앙 절단면 버텍스들이 축에 딱 맞도록 정렬",
-        "Symmetry 적용 후 알맞은 축 선택",
-        "Offset 값을 조절해 중앙 틈새가 벌어지지 않도록 밀착"
+        "박스 Primitive를 생성하고 Editable Poly로 변환합니다.",
+        "Symmetry Modifier를 적용한 뒤 Mirror 기즈모를 이동합니다.",
+        "Edit Poly 서브오브젝트 레벨에서 원본을 수정해 대칭 결과를 확인합니다."
       ]
     },
     {
-      "title": "방사형 구조의 원형 오브젝트 제작",
+      "title": "방사형 대칭 타입 활용",
       "steps": [
-        "부채꼴 모양의 기본 지오메트리 조각 하나를 준비",
-        "Symmetry를 적용하고 Angle 값을 조절하여 회전 대칭 형태 구성"
+        "지오메트리에 Symmetry를 적용합니다.",
+        "Parameters 롤아웃에서 Symmetry Type을 Radial로 변경합니다.",
+        "Count와 Mirror Symmetry 옵션을 조절해 대칭 구조를 만듭니다."
       ]
     }
   ],
@@ -97,10 +97,13 @@
     "Modifier List",
     "Symmetry"
   ],
-  "improved_at": "2026-12-13T20:08:10.580131+00:00",
-  "improve_note": "메뉴 경로를 'Modify 패널 → Modifier List → Symmetry'로 구체화하고 요약문을 100자 이상으로 맞춤",
+  "improved_at": "2026-12-23T20:51:37.095311+00:00",
+  "improve_note": "문서에 없는 잘못된 파라미터(Offset, Segments, Angle 등)를 제거하고, 실제 문서에 있는 Mirror 축, Slice Along Mirror, Weld Seam 등의 내용과 프로시저 단계로 수정함.",
   "vid_ok": "2026-12-21T19:42:24+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Symmetry%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Symmetry%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T20:51:37.095311+00:00",
+  "checked_by": "ai-doc"
 }

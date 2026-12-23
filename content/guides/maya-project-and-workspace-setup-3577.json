@@ -5,18 +5,19 @@
   "group": "기본 조작",
   "name": "Project and workspace setup",
   "title": "프로젝트 설정",
-  "summary": "Maya의 Project and Workspace Setup은 씬 파일과 텍스처, 렌더 결과물 같은 에셋을 체계적인 폴더 구조로 관리하는 기능으로, 새로운 작업을 시작하거나 협업할 때 사용합니다.",
+  "summary": "Maya의 Project Window 기능은 씬 파일과 에셋을 체계적인 폴더 구조로 관리하는 기능으로, 새로운 프로젝트를 시작하거나 작업 경로를 설정할 때 사용합니다.",
   "when": [
-    "새로운 3D 애니메이션이나 모델링 작업을 처음 시작할 때",
-    "다른 작업자와 파일을 주고받으며 협업할 때",
-    "텍스처 누락이나 렌더링 경로 오류를 방지하고 싶을 때"
+    "새로운 모델링이나 애니메이션 작업을 시작하여 전용 폴더 구조를 만들 때",
+    "다른 작업자와 파일을 주고받으며 텍스처나 씬 경로를 일치시킬 때",
+    "프로젝트 루트 디렉터리를 설정하고 기본 하위 폴더를 자동 생성할 때"
   ],
   "steps": [
-    "Maya를 실행하고 상단 메뉴 바에서 File > Project Window를 선택한다.",
-    "Project Window 창에서 New 버튼을 클릭하여 프로젝트 이름을 입력한다.",
-    "Location 항목에서 상위 디렉터리를 지정한 후 Accept를 클릭한다.",
-    "File > Set Project를 실행하여 방금 생성한 메인 프로젝트 폴더를 선택한다.",
-    "File > Save Scene을 통해 씬 파일을 프로젝트 폴더 내의 scenes 폴더에 저장한다."
+    "Maya 상단 메뉴에서 File → Project Window를 클릭한다.",
+    "Project Window 창에서 New 버튼을 클릭한다.",
+    "Current Project 텍스트 상자에 새 프로젝트 이름을 입력한다.",
+    "Location 항목 우측의 찾아보기 아이콘을 눌러 프로젝트 루트 디렉터리를 지정한다.",
+    "Accept를 클릭하여 프로젝트 폴더와 하위 디렉터리를 생성한다.",
+    "File → Set Project를 실행하여 방금 생성한 프로젝트 폴더를 작업 공간으로 지정한다."
   ],
   "params": [
     {
@@ -46,33 +47,31 @@
   ],
   "examples": [
     {
-      "title": "새로운 3D 프로젝트를 처음 생성할 때",
+      "title": "새로운 3D 애니메이션 프로젝트 폴더 구조를 처음 만들 때",
       "steps": [
-        "File > Project Window를 열고 New를 클릭한다.",
-        "Name에 이름을 입력하고 Location 경로를 지정한 뒤 Accept를 누른다.",
-        "File > Set Project를 통해 해당 프로젝트 폴더를 작업 공간으로 지정한다."
+        "File → Project Window를 열고 New를 클릭한다.",
+        "프로젝트 이름과 저장할 상위 디렉터리를 지정한 뒤 Accept를 누른다."
       ]
     },
     {
-      "title": "다른 작업자에게 전달받은 프로젝트를 열 때",
+      "title": "다른 작업자에게 전달받은 프로젝트를 열어 작업할 때",
       "steps": [
         "전달받은 프로젝트 폴더를 로컬 드라이브에 배치한다.",
-        "Maya에서 File > Set Project를 실행한다.",
-        "프로젝트의 메인 루트 폴더를 선택하고 Set 버튼을 눌러 경로를 연결한다."
+        "File → Set Project를 실행하고 프로젝트 메인 루트 폴더를 선택한다."
       ]
     },
     {
-      "title": "작업 중 텍스처 파일을 올바른 위치에 정리할 때",
+      "title": "프로젝트 설정 창에서 기본 위치 설정을 초기화할 때",
       "steps": [
-        "이미지 소스를 프로젝트 폴더 내의 sourceimages 폴더로 이동한다.",
-        "Maya 씬 내에서 텍스처 경로를 sourceimages 기준으로 다시 연결한다."
+        "Project Window에서 Edit → Clear Settings를 선택해 현재 설정된 경로를 지운다.",
+        "기본값으로 되돌리려면 Edit → Reset Settings를 클릭한다."
       ]
     }
   ],
   "mistakes": [
-    "프로젝트를 설정하지 않고 파일을 임의의 위치에 저장함 → File > Set Project를 실행하여 올바른 프로젝트 폴더를 다시 지정한다.",
-    "텍스처 이미지가 누락되어 오브젝트가 보라색으로 표시됨 → 이미지 파일을 sourceimages 폴더로 이동하고 텍스처 경로를 다시 연결한다.",
-    "다른 작업자의 파일을 받았으나 Set Project를 하지 않아 렌더 경로가 깨짐 → File > Set Project로 프로젝트 루트 폴더를 정확히 지정한다."
+    "프로젝트를 생성하지 않고 임의의 경로에 씬 파일을 저장함 → File → Set Project를 실행하여 올바른 메인 폴더를 지정한다.",
+    "프로젝트 위치 설정을 잘못 지정함 → Project Window의 Edit 메뉴에서 Reset Settings를 선택해 기본값으로 복원한다.",
+    "다른 작업자의 파일을 받았으나 Set Project를 누르지 않음 → 프로젝트 루트 폴더를 다시 지정하여 텍스처와 에셋 경로를 맞춘다."
   ],
   "related": [
     "File Path Editor",
@@ -101,8 +100,8 @@
     "Project Window"
   ],
   "at": "2026-11-07T09:29:24.559096+00:00",
-  "improved_at": "2026-12-13T20:07:59.189098+00:00",
-  "improve_note": "단계 문장을 단정형 종결로 다듬고 한국어 어색한 표현을 수정함",
+  "improved_at": "2026-12-23T20:51:20.321791+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Project Window 실행 방법, 이름 및 위치 지정, Accept를 통한 폴더 생성 절차를 정확하게 반영하여 수정함",
   "qa_at": "2026-12-03T09:50:31+00:00",
   "qa": {
     "score": 10,
@@ -112,5 +111,8 @@
   "vid_ok": "2026-12-21T17:52:02+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Project%20and%20workspace%20setup"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Project%20and%20workspace%20setup",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T20:51:20.321791+00:00",
+  "checked_by": "ai-doc"
 }

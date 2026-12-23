@@ -5,18 +5,17 @@
   "group": "렌더링 및 최적화",
   "name": "Render Elements",
   "title": "Render Elements — 합성(Compositing)을 위해 라이팅, 반사, 그림자 등을 패스별로 따",
-  "summary": "V-Ray Render Elements는 렌더 결과를 Diffuse, Specular, Reflection 등 개별 레이어로 분리해 합성에 활용할 수 있게 하는 기능입니다. 후반 작업 시 라이팅과 그림자를 독립적으로 제어할 때 씁니다.",
+  "summary": "V-Ray Render Elements는 렌더링 결과를 Diffuse나 Reflection 등 개별 레이어로 분리해 합성에 활용하는 기능입니다. 후반 작업 시 라이팅과 그림자를 독립적으로 제어할 때 씁니다.",
   "when": [
-    "후반 작업 시 라이팅, 반사, 그림자 등을 개별적으로 제어하고 싶을 때",
-    "특정 오브젝트나 재질만 골라서 색감 및 밝기를 정밀하게 보정해야 할 때",
-    "다양한 렌더 요소를 레이어별로 나눠 효율적인 파이프라인을 구축할 때"
+    "렌더링 결과물의 라이팅, 반사, 그림자 등을 패스별로 나눠 합성하고 싶을 때",
+    "후반 작업에서 특정 오브젝트나 재질의 색감을 독립적으로 정밀하게 보정할 때",
+    "멀티패스 합성을 통해 렌더링 수정 빈도를 줄이고 효율적인 파이프라인을 구축할 때"
   ],
   "steps": [
     "Render Setup 창을 엽니다.",
-    "V-Ray 탭으로 이동하여 Render Elements 항목을 펼칩니다.",
-    "Add 버튼을 클릭하여 원하는 Element를 선택합니다.",
-    "추가된 Element를 선택하고 Enabled 옵션이 켜져 있는지 확인합니다.",
-    "렌더링을 실행한 뒤 VFB 드롭다운 메뉴에서 각 패스별 결과를 확인합니다."
+    "Render Elements 탭으로 이동합니다.",
+    "Add 버튼을 클릭하여 필요한 V-Ray render element를 선택합니다.",
+    "V-Ray VFB를 활성화하여 렌더링을 진행한 뒤 VFB 채널 드롭다운에서 결과를 확인합니다."
   ],
   "params": [
     {
@@ -38,32 +37,34 @@
   ],
   "examples": [
     {
-      "title": "Diffuse 패스를 활용한 부분 색보정",
+      "title": "Diffuse 패스를 활용한 색보정",
       "steps": [
-        "Diffuse Element를 추가하고 렌더링을 진행합니다.",
-        "VFB에서 Diffuse 패스를 EXR 이미지로 저장합니다.",
-        "합성 프로그램에서 해당 패스를 불러와 특정 오브젝트의 색상을 보정합니다."
+        "Render Elements 목록에 Diffuse 요소를 추가합니다.",
+        "렌더링을 실행하여 VFB에서 Diffuse 채널을 확인합니다.",
+        "합성 프로그램에서 Diffuse 패스를 불러와 특정 영역의 색상을 보정합니다."
       ]
     },
     {
-      "title": "Reflection 패스를 이용한 반사광 강조",
+      "title": "Reflection 패스를 이용한 반사광 조절",
       "steps": [
-        "Reflection Element를 추가하여 렌더링합니다.",
-        "합성 프로그램에서 Reflection 레이어의 블렌드 모드와 투명도를 조절합니다."
+        "Reflection 요소를 Render Elements에 추가합니다.",
+        "렌더링을 진행한 뒤 반사 성분만 독립적으로 분리된 레이어를 확인합니다.",
+        "합성 Software에서 Reflection 레이어의 강도와 블렌드 모드를 조절합니다."
       ]
     },
     {
-      "title": "MultiMatte를 활용한 빠른 Mask 추출",
+      "title": "Cryptomatte를 통한 Mask 추출",
       "steps": [
-        "MultiMatte Element를 추가하고 객체의 Material ID나 Object ID를 설정합니다.",
-        "렌더링 후 생성된 컬러 채널 Mask를 이용하여 특정 객체만 선택하여 보정합니다."
+        "Cryptomatte 요소를 Render Elements에 추가합니다.",
+        "렌더링을 완료하고 EXR 포맷으로 이미지를 저장합니다.",
+        "합성 프로그램에서 Cryptomatte 플러그인을 사용하여 오브젝트 Mask를 손쉽게 추출합니다."
       ]
     }
   ],
   "mistakes": [
-    "Element를 추가했으나 Enabled가 꺼져 있음 → Element 목록에서 해당 항목을 선택하고 Enabled 옵션을 체크한 뒤 재렌더링합니다.",
-    "별도 파일로 저장되지 않고 VFB에만 나타남 → Output File 경로를 지정하여 EXR 포맷으로 자동 저장되도록 설정합니다.",
-    "알파 채널이나 Mask가 빗나감 → MultiMatte나 Object ID 설정 값이 올바르게 지정되었는지 확인합니다."
+    "V-Ray VFB를 쓰는데 Render Elements 탭의 항목들이 꺼져 있음 → V-Ray VFB를 사용할 때는 3ds Max 기본 Render Elements 설정이 비활성화되는 것이 정상이며, 요소들은 V-Ray VFB 자체에 저장됩니다.",
+    "채널 영역이 계단 현상이나 노이즈처럼 보임 → V-Ray는 RGB 컬러 채널을 기준으로 안티알리아싱을 처리하므로 상대적으로 샘플이 적은 일부 채널에서는 거칠어 보일 수 있습니다.",
+    "렌더링 속도가 지나치게 느려짐 → 과도한 렌더 요소를 추가하면 메모리 사용량이 늘어나므로 필요한 패스만 골라서 추가합니다."
   ],
   "related": [
     "V-Ray Frame Buffer",
@@ -91,9 +92,12 @@
     "Render Setup"
   ],
   "at": "2026-11-17T01:48:00.165415+00:00",
-  "improved_at": "2026-12-14T18:51:42.879481+00:00",
-  "improve_note": "단계와 설명을 자연스러운 한국어로 다듬고 단문 위주로 재구성함",
+  "improved_at": "2026-12-23T20:51:26.699578+00:00",
+  "improve_note": "V-Ray 공식 문서 내용을 바탕으로 3ds Max와 V-Ray 렌더 요소의 연동 방식 및 VFB 작동 원리에 맞춰 내용을 보완함",
   "doc_old": "https://docs.chaos.com/display/VMAX/Render+Elements",
   "vid_ok": "2026-12-21T19:32:25+00:00",
-  "vid_fit": true
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T20:51:26.699578+00:00",
+  "checked_by": "ai-doc"
 }
