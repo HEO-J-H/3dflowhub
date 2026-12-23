@@ -1,5 +1,5 @@
 {
-  "title_ko": "3D-Forensics: NeRF·Gaussian Splatting 합성물 스펙트럼 탐지",
+  "title_ko": "NeRF와 3DGS 합성 이미지 탐지하는 3D-Forensics",
   "title": "3D-Forensics: Spectral Detection of NeRF and 3D Gaussian Splatting Synthesis",
   "url": "https://arxiv.org/abs/2612.37198v1",
   "domain": "AI 3D",
@@ -8,44 +8,89 @@
   "tags": [
     "NeRF",
     "3D Gaussian Splatting",
-    "스펙트럼 분석",
-    "딥페이크 탐지",
-    "AI 포렌식"
+    "Image Forensics",
+    "Spectral Analysis",
+    "Transformer"
   ],
-  "summary": "NeRF와 3D Gaussian Splatting으로 렌더링된 가짜 이미지와 조작된 합성물을 스펙트럼 특성으로 판별하는 3D-Forensics Framework가 발표되었습니다.",
-  "insight": "실제 사진과 AI로 렌더링된 결과물 사이의 미세한 스펙트럼 불일치를 활용해 평균 95%가 넘는 정확도로 실제와 렌더링을 구분합니다. 생성된 3D 자산의 위변조 여부를 가려야 하는 보안 및 미디어 검증 작업에 적용할 수 있습니다.",
+  "summary": "본 논문은 Neural Radiance Fields(NeRF)와 3D Gaussian Splatting(3DGS) 기반으로 렌더링되거나 조작된 이미지를 스펙트럼 분석을 통해 탐지하는 프레임워크인 3D-Forensics를 제안합니다.",
+  "insight": "3D 아티스트와 실무자 관점에서, 향후 고품질 NeRF나 3DGS 결과물의 진위 여부나 저작권 보호, 그리고 무단 도용 여부를 가려내는 보안 솔루션 구축에 중요한 기반이 될 수 있습니다. 또한 향후 생성된 3D 콘텐츠의 신뢰성을 검증하는 자동화 파이프라인에 활용될 가능성이 있습니다.",
   "try_it": [],
   "sections": [
     {
-      "heading": "3D-Forensics Framework와 스펙트럼 분석 개요",
-      "body": "신경 방사 필드와 Gaussian Splatting 기반의 3D 장면 합성 기술이 발전하면서 이를 악용한 딥페이크 범죄와 이미지 조작 우려가 커지고 있습니다. 연구팀은 렌더링된 이미지가 카메라로 촬영한 실제 사진과 구분되는 내재적 스펙트럼 특성을 지닌다는 점에 착안했습니다. 다양한 렌더링 기법을 분석한 결과 넓고 가변적인 스펙트럼 불일치가 나타나는 것을 확인했습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "최근 NeRF와 3DGS를 이용한 3D scene synthesis 기술이 발전하면서, 딥페이크나 신원 도용 같은 악의적 조작 범죄에 악용될 가능성이 커졌습니다. 기존의 CNN, GAN, Diffusion 모델 탐지기는 업샘플링 연산의 인공물을 기반으로 하므로, 업샘플링 없이 최적화된 3D 표현에서 직접 렌더링하는 NeRF 및 3DGS 이미지에는 효과적이지 않다는 문제가 있습니다."
     },
     {
-      "heading": "실제 이미지와 렌더링 결과물 분류 성능",
-      "body": "제안된 3D-Forensics Framework는 1차원 스펙트럼 분포를 학습하여 가볍고 빠르게 작동합니다. 실제 사진과 렌더링 이미지를 판별하는 작업에서 탐지기는 평균 95.06%의 정확도를 기록했습니다. 또한 수정되거나 조작되지 않은 렌더링 원본과 편집된 합성물을 구분하는 작업에서는 92.26%의 평균 정확도를 달성했습니다."
+      "heading": "핵심 아이디어",
+      "body": "연구진은 카메라로 촬영한 실제 사진과 NeRF/3DGS로 렌더링된 이미지 사이에 고유한 스펙트럼 특성 차이가 존재함을 밝혔습니다. 기존 생성 모델과 달리 3D 합성 이미지는 넓고 가변적인 스펙트럼 불일치를 보이며, 이를 바탕으로 컴팩트한 1차원 스펙트럼 분포를 학습하는 가벼운 프레임워크인 3D-Forensics를 설계했습니다."
     },
     {
-      "heading": "3D-Rends 및 3D-Fakes 벤치마크 데이터셋",
-      "body": "연구팀은 3D 이미지 포렌식 연구를 위해 두 가지 새로운 벤치마크 데이터셋을 구축했습니다. 3D-Rends는 72개 장면에 걸쳐 8천 장의 실제 및 렌더링 이미지를 포함하며 실물과 합성 판별의 기준을 제시합니다. 3D-Fakes는 12개 장면에 걸쳐 6천 장의 렌더링 및 편집 이미지로 구성되어 편집 여부 판별 성능을 검증합니다."
+      "heading": "방법 (단계)",
+      "body": "먼저 입력 이미지에 Discrete Fourier Transform(DFT, ℱ(u, v))을 적용해 주파수 영역으로 변환합니다. 그다음 Azimuthal Integration(𝒢(r))을 통해 2D 전력 스펙트럼을 원형 경로를 따라 등방성 평균화하여 1차원 스펙트럼 표현을 추출합니다. 마지막으로 이 스펙트럼 표현을 Transformer와 어텐션 메커니즘에 입력하여 실제 사진, 렌더링된 이미지, 조작된 이미지를 분류합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "연구진은 72개 씬에 걸친 8k 규모의 real-vs-rendered 데이터셋인 3D-Rends 와 12개 씬에 걸친 6k 규모의 rendered-vs-edited 데이터셋인 3D-Fakes 를 새로 구축했습니다. 실험 결과, 3D-Forensics는 real-vs-rendered 탐지 태스크에서 평균 정확도 95.06%, rendered-vs-edited 탐지 태스크에서 평균 정확도 92.26%를 달성하여 기존 탐지기들보다 각각 19%와 25% 이상 높은 성능을 보였습니다."
+    },
+    {
+      "heading": "아직 못 하는 것 (Limitations)",
+      "body": "논문 본문에서는 3D 합성 이미지의 넓고 가변적인 스펙트럼 불일치를 분석하고 이를 탐지하는 데 집중하였으나, 극도로 정교하게 후가공된 조작 이미지나 새로운 유형의 렌더링 아키텍처에서의 일반화 성능 한계에 대해서는 추가적인 연구가 필요할 수 있습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문에서는 NeRF/3DGS 이미지 포렌식 전용 벤치마크인 3D-Rends와 3D-Fakes 데이터셋 구축을 보고하고 있으며, 본문 내 GitHub 관련 링크 안내를 통해 관련 이슈 및 소스 코드 접근을 지원합니다."
     }
   ],
   "faq": [
     {
-      "q": "3D-Forensics는 어떤 문제를 해결하기 위한 기술인가요?",
-      "a": "NeRF와 3D Gaussian Splatting으로 만들어진 사실적인 3D 합성물과 가짜 이미지를 악용하는 범죄를 막기 위해 실제 사진과 렌더링 이미지를 구별하는 포렌식 도구입니다."
+      "q": "3D-Forensics는 어떤 입력 데이터를 사용하나요?",
+      "a": "카메라로 촬영한 실제 이미지와 NeRF 또는 3DGS로 렌더링되거나 조작된 이미지를 입력으로 사용합니다."
     },
     {
-      "q": "실제와 렌더링을 판별하는 정확도는 어느 정도인가요?",
-      "a": "실제 사진과 렌더링 이미지 분류 작업에서 평균 95.06%, 렌더링 원본과 조작된 합성물 간의 비교에서는 평균 92.26%의 정확도를 기록했습니다."
+      "q": "기존 생성 모델 탐지기와 차이점은 무엇인가요?",
+      "a": "기존 탐지기는 CNN/GAN/Diffusion 모델의 업샘플링 연산에서 발생하는 스펙트럼 인공물을 주로 보지만, 3D-Forensics는 업샘플링이 없는 NeRF/3DGS의 3D 표현 기반 렌더링 특성에 맞춘 1차원 스펙트럼 분포와 Transformer 기반 분류를 사용합니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2612.37198v1/fig1.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.37198v1/fig1.png",
+        "caption": "Figure 1 : Potential misuse scenarios exploiting NeRF- and 3DGS-based synthesis. Left: Original input sources. Middle: Misuse scenarios, including object removal, prompt-based editing, and face swapping. Right: Photorealistic, manipulated images could be exploited for fraudulent or political manipul",
+        "caption_ko": "그림 1: NeRF 및 3DGS 기반 합성 이미지가 악용될 수 있는 잠재적 시나리오 (객체 제거, 프롬프트 기반 편집, 얼굴 스와핑)"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.37198v1/classifier.png",
+        "caption": "Figure 3 : Overall framework. The input image I i I_{i} is transformed into its spectral representation 𝐳 i \\mathbf{z}_{i} using Discrete Fourier Transform ℱ ⁡ ( ⋅ ) \\mathcal{F}(\\cdot) and Azimuthal Integration 𝒢 ⁡ ( ⋅ ) \\mathcal{G}(\\cdot) , before being processed by Transformers. The resulting spec",
+        "caption_ko": "그림 2: 실제 이미지와 NeRF/3DGS 합성 이미지 간의 스펙트럼 분포 비교"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.37198v1/fig/DSCF0784.JPG",
+        "caption": "(a) Camera-captured image",
+        "caption_ko": "그림 3: 3D-Forensics의 전체 프레임워크 구조"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.37198v1/fig/DSCF0784.JPG",
+        "caption": "(a) Camera-captured image",
+        "caption_ko": ""
+      }
+    ]
   },
   "collected_at": "2026-12-23T16:50:23.821384+00:00",
   "notion_id": "",
   "id": "2026-12-23-9899c148cf6662aa",
   "img_tried": true,
-  "img_ok": "2026-12-23T17:00:29+00:00"
+  "img_ok": "2026-12-23T17:00:29+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-23T17:51:10+00:00"
 }
