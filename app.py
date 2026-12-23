@@ -142,7 +142,7 @@ section[data-testid="stSidebar"] h3{font-size:15px;margin-top:6px}
   [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]){flex-wrap:wrap !important;gap:8px !important}
   [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="stColumn"]{
     flex:1 1 calc(50% - 8px) !important;min-width:calc(50% - 8px) !important;width:auto !important}
-  .st-key-kpi [data-testid="stMetricDelta"]{font-size:.75rem}
+  [class*="st-key-kpi"] [data-testid="stMetricDelta"]{font-size:.75rem}
   [data-testid="stTabs"] [role="tab"]{padding:0 12px}
   [data-testid="stTabs"] [role="tab"] p{font-size:.88rem}
 }
@@ -573,7 +573,11 @@ with t_home:  # 숫자 → 추이 + 지금 볼 것 → 읽힌 것 + 순위 + 유
         except Exception as _e:  # noqa: BLE001
             st.caption(f"관제 화면을 그리지 못했어요: {_e}")
 with t_seo:
-    h_detail = st.container()  # 검색 유입·광고 수익·방문 (예전 '자세히' 접기)
+    # 숫자 → 검색어·기회·페이지 → 가끔 쓰는 것은 접기 (12/23 대시보드화)
+    s_kpi = st.container(key="kpi_seo")
+    s_q, s_opp, s_pages = (c.container() for c in st.columns(3))
+    s_rev = st.expander("💰 광고 수익 기록")
+    s_set = st.expander("⚙️ 사이트 연결·수익화 준비")
     h_dist = st.expander("📊 도구 분포·최근 글")
 with t_ai:
     h_dec = st.container()
@@ -584,7 +588,6 @@ with t_cfg:
     t_set = st.container()
     t_dev = st.expander("🧰 개발자용 기록 — 수집 결과·실행 기록·추천 오픈소스·진화 현황·교훈")
     t_promo = st.expander("📣 홍보 · 티스토리 · 카페" + ("" if PROMO_ON else " (쉬는 중)"))
-t_rev = h_detail
 
 def render_niche_performance_dashboard() -> None:
     """Streamlit 현황판에 고단가 실무 3D 콘텐츠의 도메인별 성과 요약과 오프토픽 차단 현황을 시각화하는 렌더링 함수."""
@@ -1277,75 +1280,10 @@ with t_promo:
                 st.download_button("HTML 다운로드", body, file_name=f.name, key=f.name)
 
 # ─────────────────────────── 광고 수익 ───────────────────────────
-with t_rev:
-    st.divider()
-    st.header("💰 수익·방문")
-    perf = core._load_json(core.ROOT / "memory" / "performance.json", {})
-    pages_perf = perf.get("pages") or {}
-    latest = perf.get("latest", {})
-    site_url = "https://3dflowhub.kr/"
-
-    # ── 1) 메인 채널: GitHub Pages ─────────────────────────────
-    st.subheader("🌐 GitHub Pages (메인 채널)")
-    n_posts = len(list(core.POSTS_DIR.glob("*.json")))
-    g1, g2, g3, g4 = st.columns(4)
-    g1.metric("게시 글", f"{n_posts}개")
-    g2.metric("최근 30일 방문(조회)", pages_perf.get("pv_30d", "미연결") if pages_perf else "미연결")
-    g3.metric("발행 제한", "없음")
-    g4.metric("광고", "적용됨" if cfg.get("adsense_client") else "미적용")
-    st.link_button("사이트 열기", site_url)
-    if pages_perf.get("posts"):
-        top = sorted(pages_perf["posts"].items(), key=lambda kv: -kv[1]["views"])[:15]
-        st.dataframe(pd.DataFrame([{"글": v["title"] or k, "조회수": v["views"], "주소": f"{site_url}p/{k}.html"}
-                                   for k, v in top]), width="stretch", hide_index=True,
-                     column_config={"주소": st.column_config.LinkColumn()})
-        if pages_perf.get("refs"):
-            st.caption("유입 경로: " + " · ".join(f"{n} {c}" for n, c in pages_perf["refs"]))
-        st.caption(f"수집: {pages_perf.get('at', '-')} (GitHub 자동 수집, 6시간마다) · 조회수는 노션 Views 에 합산되어 AI 학습에 쓰입니다.")
-
-    with st.expander("⚙️ 사이트 방문 통계·광고 연결 설정", expanded=not pages_perf):
-        # 먼저 '지금 상태'를 보여 주고, 아직 안 된 것만 방법을 안내 (이미 끝난 일을 처음부터 다시 하지 않게)
-        snaps = core._load_json(core.ROOT / "memory" / "performance.json", {}).get("pages_snapshots") or []
-        gc_ok, gc_token_ok = bool(cfg.get("goatcounter_code")), bool(snaps)
-        steps = [
-            ("방문 통계 (GoatCounter)", gc_ok and gc_token_ok,
-             f"연결됨 — 통계 화면: https://{cfg.get('goatcounter_code')}.goatcounter.com (로그인해서 보기만 하면 됩니다)",
-             "goatcounter.com 가입 → 아래 칸에 사이트 코드 → 저장. 그다음 GoatCounter Settings → API 에서 토큰(Read statistics) "
-             "→ GitHub Secrets `GOATCOUNTER_TOKEN` 등록" if not gc_ok else
-             "사이트 코드는 연결됨 — GoatCounter Settings → API 토큰(Read statistics)을 GitHub Secrets `GOATCOUNTER_TOKEN` 에 등록하면 조회수가 들어옵니다"),
-            ("애드센스", bool(cfg.get("adsense_client")),
-             "광고 코드·ads.txt 연결됨 — 승인 여부는 adsense.google.com → 사이트에서 확인 (승인 전엔 광고가 비어 보임)",
-             "애드센스 가입 후 게시자 ID(pub-… 또는 ca-pub-…)를 아래 칸에 넣고 저장"),
-            ("뉴스레터 (Buttondown)", bool(cfg.get("newsletter_buttondown")),
-             "사용자 이름 연결됨 — Buttondown 계정이 승인돼야 구독 칸이 동작합니다 (승인 전엔 칸을 비우면 사이트에서 숨김)",
-             "buttondown.com 가입 → 사용자 이름(Settings → General → Username)을 아래 칸에 넣고 저장"),
-            ("검색엔진 등록", bool(cfg.get("naver_site_verification") or cfg.get("google_site_verification")),
-             "구글 서치콘솔(HTML 파일)·네이버 서치어드바이저 연결됨 — 각 서비스에서 사이트맵 제출만 확인",
-             "서치콘솔·서치어드바이저의 HTML 태그를 아래 ④ 칸에 붙여넣고 저장"),
-        ]
-        for name, ok, done_txt, todo_txt in steps:
-            st.markdown(f"{'✅' if ok else '⬜'} **{name}** — {done_txt if ok else todo_txt}")
-        st.caption("값을 바꿀 때만 아래 칸을 고치고 저장하세요. 이미 ✅ 인 항목은 할 일이 없습니다.")
-        sc1, sc2, sc3 = st.columns(3)
-        gc_code = sc1.text_input("GoatCounter 사이트 코드", cfg.get("goatcounter_code", ""), placeholder="3dflowhub")
-        ad_client = sc2.text_input("AdSense 게시자 ID", cfg.get("adsense_client", ""), placeholder="ca-pub-0000000000000000")
-        nl_user = sc3.text_input("Buttondown 사용자 이름", cfg.get("newsletter_buttondown", ""), placeholder="3dflowhub")
-        st.markdown("**④ 검색엔진 등록** — 구글 서치콘솔·네이버 서치어드바이저에서 받은 **HTML 태그**(`<meta …>` 통째로 붙여넣어도 됨)")
-        sv1, sv2 = st.columns(2)
-        g_ver = sv1.text_input("구글 소유 확인 태그", cfg.get("google_site_verification", ""),
-                               placeholder='<meta name="google-site-verification" content="…">')
-        n_ver = sv2.text_input("네이버 소유 확인 태그", cfg.get("naver_site_verification", ""),
-                               placeholder='<meta name="naver-site-verification" content="…">')
-        if st.button("💾 사이트 설정 저장 (GitHub 반영 → 사이트 재배포)"):
-            core.save_config({**core.load_config(), "goatcounter_code": gc_code.strip(), "adsense_client": ad_client.strip(),
-                              "newsletter_buttondown": nl_user.strip(),
-                              "google_site_verification": g_ver.strip(), "naver_site_verification": n_ver.strip()})
-            err = core.git_sync(["config.json"], "chore(config): 사이트 통계·광고 설정")
-            if err:
-                st.error(err)
-            else:
-                st.success("저장됨 — 다음 사이트 배포부터 적용됩니다.")
-
+perf = core._load_json(core.ROOT / "memory" / "performance.json", {})
+pages_perf = perf.get("pages") or {}
+latest = perf.get("latest", {})
+with s_set:
     # 휴먼 인터페이스: 끝난 일은 접고 남은 일만 앞에 (진행률로 한눈에)
     _base = (core.load_config().get("site_base_url") or __import__("build_site").BASE_URL)
     checks = [
@@ -1369,6 +1307,48 @@ with t_rev:
             st.markdown(f"✅ {label}")
 
     st.divider()
+    # 먼저 '지금 상태'를 보여 주고, 아직 안 된 것만 방법을 안내 (이미 끝난 일을 처음부터 다시 하지 않게)
+    snaps = core._load_json(core.ROOT / "memory" / "performance.json", {}).get("pages_snapshots") or []
+    gc_ok, gc_token_ok = bool(cfg.get("goatcounter_code")), bool(snaps)
+    steps = [
+        ("방문 통계 (GoatCounter)", gc_ok and gc_token_ok,
+         f"연결됨 — 통계 화면: https://{cfg.get('goatcounter_code')}.goatcounter.com (로그인해서 보기만 하면 됩니다)",
+         "goatcounter.com 가입 → 아래 칸에 사이트 코드 → 저장. 그다음 GoatCounter Settings → API 에서 토큰(Read statistics) "
+         "→ GitHub Secrets `GOATCOUNTER_TOKEN` 등록" if not gc_ok else
+         "사이트 코드는 연결됨 — GoatCounter Settings → API 토큰(Read statistics)을 GitHub Secrets `GOATCOUNTER_TOKEN` 에 등록하면 조회수가 들어옵니다"),
+        ("애드센스", bool(cfg.get("adsense_client")),
+         "광고 코드·ads.txt 연결됨 — 승인 여부는 adsense.google.com → 사이트에서 확인 (승인 전엔 광고가 비어 보임)",
+         "애드센스 가입 후 게시자 ID(pub-… 또는 ca-pub-…)를 아래 칸에 넣고 저장"),
+        ("뉴스레터 (Buttondown)", bool(cfg.get("newsletter_buttondown")),
+         "사용자 이름 연결됨 — Buttondown 계정이 승인돼야 구독 칸이 동작합니다 (승인 전엔 칸을 비우면 사이트에서 숨김)",
+         "buttondown.com 가입 → 사용자 이름(Settings → General → Username)을 아래 칸에 넣고 저장"),
+        ("검색엔진 등록", bool(cfg.get("naver_site_verification") or cfg.get("google_site_verification")),
+         "구글 서치콘솔(HTML 파일)·네이버 서치어드바이저 연결됨 — 각 서비스에서 사이트맵 제출만 확인",
+         "서치콘솔·서치어드바이저의 HTML 태그를 아래 ④ 칸에 붙여넣고 저장"),
+    ]
+    for name, ok, done_txt, todo_txt in steps:
+        st.markdown(f"{'✅' if ok else '⬜'} **{name}** — {done_txt if ok else todo_txt}")
+    st.caption("값을 바꿀 때만 아래 칸을 고치고 저장하세요. 이미 ✅ 인 항목은 할 일이 없습니다.")
+    sc1, sc2, sc3 = st.columns(3)
+    gc_code = sc1.text_input("GoatCounter 사이트 코드", cfg.get("goatcounter_code", ""), placeholder="3dflowhub")
+    ad_client = sc2.text_input("AdSense 게시자 ID", cfg.get("adsense_client", ""), placeholder="ca-pub-0000000000000000")
+    nl_user = sc3.text_input("Buttondown 사용자 이름", cfg.get("newsletter_buttondown", ""), placeholder="3dflowhub")
+    st.markdown("**④ 검색엔진 등록** — 구글 서치콘솔·네이버 서치어드바이저에서 받은 **HTML 태그**(`<meta …>` 통째로 붙여넣어도 됨)")
+    sv1, sv2 = st.columns(2)
+    g_ver = sv1.text_input("구글 소유 확인 태그", cfg.get("google_site_verification", ""),
+                           placeholder='<meta name="google-site-verification" content="…">')
+    n_ver = sv2.text_input("네이버 소유 확인 태그", cfg.get("naver_site_verification", ""),
+                           placeholder='<meta name="naver-site-verification" content="…">')
+    if st.button("💾 사이트 설정 저장 (GitHub 반영 → 사이트 재배포)"):
+        core.save_config({**core.load_config(), "goatcounter_code": gc_code.strip(), "adsense_client": ad_client.strip(),
+                          "newsletter_buttondown": nl_user.strip(),
+                          "google_site_verification": g_ver.strip(), "naver_site_verification": n_ver.strip()})
+        err = core.git_sync(["config.json"], "chore(config): 사이트 통계·광고 설정")
+        if err:
+            st.error(err)
+        else:
+            st.success("저장됨 — 다음 사이트 배포부터 적용됩니다.")
+
     # ── 2) 보조 채널: 티스토리 ─────────────────────────────────
 with t_promo:
     with st.expander("📝 티스토리 (보조 채널 · 하루 3개 발행)"):
@@ -1391,51 +1371,66 @@ with t_promo:
                          column_config={"주소": st.column_config.LinkColumn()})
         st.caption(f"수집: {latest.get('at', '-')}")
 
-    st.divider()
-    # ── 3) 광고 수익 (채널별) ──────────────────────────────────
-with t_rev:
-    st.subheader("🔎 구글 검색 유입 (Search Console)")
-    import gsc
-    sc = core._load_json(gsc.GSC_PATH, {})
-    if sc.get("queries"):
-        st.caption(f"최근 {sc.get('days', 28)}일 · 갱신 {ago(sc.get('at', ''))} — AI가 이 검색어를 키워드·전략에 반영합니다")
-        _q = pd.DataFrame(sc["queries"])
-        k1, k2, k3 = st.columns(3)
-        k1.metric("검색어", f"{len(_q)}개")
-        k2.metric("노출", int(_q.get("impressions", pd.Series(dtype=int)).sum()))
-        k3.metric("클릭", int(_q.get("clicks", pd.Series(dtype=int)).sum()))
-        _site = sc.get("site", "")
-        if _site.startswith("sc-domain:"):
-            st.caption(f"✅ 새 도메인 속성({_site.removeprefix('sc-domain:')})에서 정상 수집 중"
-                       + (" — 옮긴 지 얼마 안 돼 데이터가 적어요. 보통 2~4주 뒤부터 쌓입니다." if len(_q) < 10 else ""))
-        elif _site:
-            st.warning(f"예전 주소({_site})에서 읽는 중 — 새 속성 권한 확인 필요: {sc.get('error', '')}")
-        elif len(_q) < 10:
-            st.caption("ℹ️ 새 도메인(3dflowhub.kr)으로 옮긴 지 얼마 안 돼 데이터가 적어요. 보통 2~4주 뒤부터 쌓입니다.")
-        g1, g2 = st.columns(2)
-        with g1:
-            st.markdown("**노출 많은 검색어**")
-            _q = pd.DataFrame(sc["queries"]).sort_values(["impressions", "clicks"], ascending=False)  # 제목대로 노출 많은 순
-            _q["ctr"] = _q["ctr"] * 100
-            st.dataframe(_q.rename(columns={
-                "key": "검색어", "clicks": "클릭", "impressions": "노출", "ctr": "클릭률", "position": "평균 순위"}).head(20),
-                hide_index=True, width="stretch",
-                column_config={"클릭률": st.column_config.NumberColumn(format="%.0f%%", help="클릭 ÷ 노출 — 검색 결과에 보인 횟수 중 눌린 비율"),
-                               "평균 순위": st.column_config.NumberColumn(format="%.1f", help="1~10위가 첫 페이지")})
-        with g2:
-            st.markdown("**기회 검색어** (노출 많고 8~20위 — 더 좋은 글로 순위 상승 여지)")
-            opp = gsc.opportunities()
-            if opp:
-                st.dataframe(pd.DataFrame(opp).rename(columns={"key": "검색어", "impressions": "노출",
-                                                               "position": "평균 순위"})[["검색어", "노출", "평균 순위"]],
-                             hide_index=True, width="stretch")
-            else:
-                st.caption("아직 없음")
-    else:
-        st.info("아직 연결되지 않았습니다. GitHub Secret `GSC_SERVICE_ACCOUNT` 를 등록하면 하루 한 번 자동 수집됩니다 "
-                "(설정 방법은 gsc.py 맨 위 안내).")
+import gsc
+sc = core._load_json(gsc.GSC_PATH, {})
+_qs, _ps = sc.get("queries") or [], sc.get("pages") or []
 
-    st.subheader("💰 광고 수익")
+
+_gname = {f"/learn/{g['id']}/": f"{g.get('tool', '')} · {g.get('name', '')}" for g in __import__("guides").load_all()} if _ps else {}
+_gname.update({"/": "홈", "/learn/": "기초 가이드 목록", "/fix/": "오류 해결 목록"})
+
+
+def _rank_rows(items: list[dict], page: bool = False) -> str:
+    def label(u: str) -> str:
+        path = u.replace("https://3dflowhub.kr", "")
+        return _gname.get(path, path)
+    return rows_html([(i, label(x["key"]) if page else x["key"],
+                       f"{x['impressions']}회 · {x.get('position') or 0:.0f}위", *([x["key"]] if page else []))
+                      for i, x in enumerate(items, 1)])
+
+
+with s_kpi:
+    _imp, _clk = sum(x["impressions"] for x in _ps), sum(x["clicks"] for x in _ps)
+    _first = sum(1 for x in _qs if (x.get("position") or 99) <= 10)
+    _sum = pd.read_csv(REVENUE_CSV)["revenue"].sum() if REVENUE_CSV.exists() else 0
+    c1, c2, c3, c4, c5 = st.columns(5)
+    _d = {"delta_color": "off", "delta_arrow": "off"}
+    c1.metric("구글 노출 (28일)", f"{_imp:,}회" if _ps else "집계 전", f"갱신 {ago(sc.get('at', ''))}" if _ps else None, **_d,
+              help="검색 결과에 우리 페이지가 보인 횟수. 하루 한 번 수집")
+    c2.metric("구글 클릭 (28일)", f"{_clk}회" if _ps else "집계 전", f"클릭률 {_clk / _imp * 100:.1f}%" if _imp else None, **_d)
+    c3.metric("첫 페이지 검색어", f"{_first}개", f"검색어 {len(_qs)}개 중", **_d, help="평균 순위 10위 안에 든 검색어")
+    c4.metric("30일 방문", f"{pages_perf.get('pv_30d', '-')}회", f"하루 평균 {(pages_perf.get('pv_30d') or 0) / 30:.0f}회", **_d)
+    c5.metric("누적 수익", f"{_sum:,.0f}원", "직접 입력한 값", **_d, help="애드센스 승인 뒤 아래 '광고 수익 기록'에 넣으면 더해집니다")
+    if not _qs:
+        st.info("아직 연결되지 않았습니다. GitHub Secret `GSC_SERVICE_ACCOUNT` 를 등록하면 하루 한 번 자동 수집됩니다 (설정 방법은 gsc.py 맨 위 안내).")
+    elif sc.get("site") and not sc["site"].startswith("sc-domain:"):
+        st.warning(f"예전 주소({sc['site']})에서 읽는 중 — 새 속성 권한 확인 필요: {sc.get('error', '')}")
+
+with s_q, st.container(border=True):
+    st.markdown("**많이 보인 검색어** <small>— 노출 · 순위</small>", unsafe_allow_html=True, help="AI가 이 검색어를 키워드·전략에 반영합니다")
+    _sorted = sorted(_qs, key=lambda x: (-x["impressions"], -x["clicks"]))
+    st.markdown(_rank_rows(_sorted[:8]), unsafe_allow_html=True)
+with s_opp, st.container(border=True):
+    st.markdown("**순위를 올릴 만한 검색어** <small>— 8~20위</small>", unsafe_allow_html=True,
+                help="많이 보이는데 순위가 8~20위인 검색어. 글을 보강하면 클릭이 늘 여지가 큽니다")
+    _opp = gsc.opportunities(8)
+    if _opp:
+        st.markdown(_rank_rows(_opp), unsafe_allow_html=True)
+    else:
+        st.caption("아직 없음")
+with s_pages, st.container(border=True):
+    st.markdown("**검색에 많이 보인 페이지** <small>— 누르면 열림</small>", unsafe_allow_html=True)
+    st.markdown(_rank_rows(sorted(_ps, key=lambda x: -x["impressions"])[:8], page=True), unsafe_allow_html=True)
+if _qs:
+    with t_seo, st.expander(f"🔎 검색어 전체 {len(_qs)}개 — 클릭률까지"):
+        _q = pd.DataFrame(_sorted)
+        _q["ctr"] = _q["ctr"] * 100
+        st.dataframe(_q.rename(columns={"key": "검색어", "clicks": "클릭", "impressions": "노출", "ctr": "클릭률", "position": "평균 순위"}),
+                     hide_index=True, width="stretch",
+                     column_config={"클릭률": st.column_config.NumberColumn(format="%.0f%%", help="클릭 ÷ 노출"),
+                                    "평균 순위": st.column_config.NumberColumn(format="%.1f", help="1~10위가 첫 페이지")})
+
+with s_rev:
     st.caption("애드센스 API 는 OAuth 앱 승인이 필요해 일별 수익을 직접 입력/CSV 업로드합니다. 채널별로 기록하면 RPM 을 따로 계산합니다.")
     rev = pd.read_csv(REVENUE_CSV, parse_dates=["date"]) if REVENUE_CSV.exists() else pd.DataFrame(
         {"date": pd.to_datetime([]), "revenue": [], "channel": []})
