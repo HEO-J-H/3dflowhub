@@ -133,6 +133,13 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
         cur = [r for r in runs if str(r.get("name", "")).startswith("3dflowhub auto")]
         if cur and cur[0].get("conclusion") == "failure":
             out.append(_alert("error", "자동 수집 실패", "GitHub Actions 의 최근 실행이 실패했습니다 — 실행 기록 확인"))
+        pages = next((r for r in runs if r.get("name") == "3dflowhub pages" and r.get("conclusion") in ("success", "failure")), {})
+        if pages.get("conclusion") == "failure":  # 12/23: 배포가 9시간 멈췄는데 아무도 몰랐음
+            out.append(_alert("error", "사이트 배포 실패", "새 글이 사이트에 안 올라가고 있습니다 — Claude 에게 '배포 실패 고치기'라고 하세요. "
+                              + (pages.get("html_url") or ""), 0, "pages"))
+    tg = core._load_json(core.ROOT / "memory" / "telegram.json", {}).get("last_run") or {}
+    if tg.get("error"):
+        out.append(_alert("warning", "텔레그램 알림이 안 가고 있음", f"봇 토큰 확인 필요: {tg.get('token_check', '')}", None, "telegram"))
     if last_run and last_run.get("at"):
         try:
             hours = (datetime.now(timezone.utc) - datetime.fromisoformat(last_run["at"])).total_seconds() / 3600

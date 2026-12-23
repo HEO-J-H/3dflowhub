@@ -203,6 +203,48 @@ def check_videos(limit: int = 60) -> int:
     return fixed
 
 
+def review_videos(max_calls: int = 5, size: int = 40) -> int:
+    """붙어 있는 영상이 그 쪽 주제를 가르치는지 AI로 한 번씩 확인하고 다른 주제면 뺌 (12/23 사장님: 명령줄 가이드에 수동 사용법 영상).
+    공개 가이드에 영상이 하나도 안 남으면 visuals_at 을 지워 backfill 이 다시 찾게 함. 뺀 개수."""
+    import guides
+    cur = core.curation_state()
+    batch: list[tuple] = []
+    calls = cut = 0
+
+    def flush() -> None:
+        nonlocal calls, cut
+        items = [{"key": f"{i}-{j}", "page": page, "video": v.get("title", "")}
+                 for i, (_, p, page) in enumerate(batch) for j, v in enumerate(p["videos"])]
+        ok = guides.videos_fit(items)
+        calls += 1
+        for i, (f, p, _) in enumerate(batch):
+            got = [ok.get(f"{i}-{j}") for j in range(len(p["videos"]))]
+            if None in got:  # 판정이 빠지면 그대로 두고 다음에 다시
+                continue
+            p["videos"] = [v for v, k in zip(p["videos"], got) if k]
+            p["vid_fit"] = True
+            cut += got.count(False)
+            if not p["videos"] and f.parent.name == "guides":
+                p.pop("visuals_at", None)
+            core._save_json(f, p)
+        batch.clear()
+
+    for d in VIDEO_DIRS:
+        for f in sorted((core.ROOT / "content" / d).glob("*.json")):
+            p = core._load_json(f, {})
+            if not isinstance(p, dict) or not p.get("videos") or p.get("vid_fit") or (d == "guides" and cur.get("learn:" + f.stem) == "hide"):
+                continue
+            page = " — ".join(str(p[k]) for k in ("tool", "name", "error", "title_ko", "title") if p.get(k))[:200]
+            batch.append((f, p, page))
+            if sum(len(b[1]["videos"]) for b in batch) >= size:
+                if calls >= max_calls or not core.background_ok(2):
+                    return cut
+                flush()
+    if batch and calls < max_calls and core.background_ok(2):
+        flush()
+    return cut
+
+
 def backfill_posts(limit: int = 30) -> int:
     n = 0
     for f in sorted(core.POSTS_DIR.glob("*.json"), reverse=True):
@@ -237,6 +279,8 @@ def backfill(limit: int = 12) -> list[str]:
            [(x, for_recipe, recipes.RECIPE_DIR) for x in recipes.load_all()] +            [(x, for_guide, guides.GUIDE_DIR) for x in guides.load_all() if not x.get("videos")]  # 영상 없는 기초 가이드
     done = []
     for x, fn, d in [j for j in jobs if not j[0].get("visuals_at")][:limit]:
+        if not core.background_ok(3):  # 영상 고르기에 AI 를 씀 — 여력 없을 때 빈손으로 '찾음' 표시하지 않게
+            break
         try:
             x = fn(x)
         except Exception as e:  # noqa: BLE001 — 그림이 없어도 페이지는 그대로

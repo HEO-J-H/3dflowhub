@@ -223,3 +223,48 @@ def test_projects_drop_hidden_guides(monkeypatch, tmp_path):
         (tmp_path / f"{n}.json").write_text(json.dumps({"id": n, "steps": [{"guide_id": f"g{i}", "do": ""} for i in range(k)]}), encoding="utf-8")
     monkeypatch.setattr(core, "curation_state", lambda: {"learn:g0": "hide"})
     assert [(x["id"], len(x["steps"])) for x in projects.load_all()] == [("a", 4)]
+
+
+def test_review_videos(monkeypatch, tmp_path):
+    import core, guides, visuals, json
+    d = tmp_path / "content" / "guides"
+    d.mkdir(parents=True)
+    vid = lambda *t: [{"id": x, "title": x} for x in t]
+    for n, v in (("a", vid("good", "bad")), ("b", vid("bad")), ("c", vid("unknown")), ("h", vid("bad"))):
+        (d / f"{n}.json").write_text(json.dumps({"id": n, "name": n, "videos": v, "visuals_at": "x"}), encoding="utf-8")
+    monkeypatch.setattr(core, "ROOT", tmp_path)
+    monkeypatch.setattr(core, "curation_state", lambda: {"learn:h": "hide"})
+    monkeypatch.setattr(core, "background_ok", lambda n=1: True)
+    monkeypatch.setattr(guides, "videos_fit", lambda items: {i["key"]: i["video"] == "good" for i in items if i["video"] != "unknown"})
+    assert visuals.review_videos(5) == 2
+    g = {n: json.loads((d / f"{n}.json").read_text(encoding="utf-8")) for n in "abch"}
+    assert [v["id"] for v in g["a"]["videos"]] == ["good"] and "visuals_at" in g["a"]
+    assert g["b"]["videos"] == [] and "visuals_at" not in g["b"]   # 다시 찾게
+    assert g["c"]["videos"] and "vid_fit" not in g["c"]            # 판정 빠지면 그대로
+    assert g["h"]["videos"]                                        # 숨긴 가이드는 안 봄
+
+
+def test_find_videos_judged(monkeypatch):
+    import guides, core
+    class R:
+        ok = True
+        def __init__(s, t="", j=None): s.text, s._j = t, j
+        def json(s): return s._j
+    def get(url, params=None, **k):
+        if "results" in url:
+            return R('"videoId":"aaaaaaaaaaa" "videoId":"bbbbbbbbbbb"')
+        return R(j={"title": "RealityScan command line" if "bbb" in params["url"] else "RealityScan tutorial reality scan"})
+    monkeypatch.setattr(guides.requests, "get", get)
+    monkeypatch.setattr(guides, "videos_fit", lambda items: {i["key"]: "command" in i["video"] for i in items})
+    assert [v["id"] for v in guides.find_videos("RealityScan command line tutorial")] == ["bbbbbbbbbbb"]
+    def boom(items): raise core.LLMBudgetExceeded("x")
+    monkeypatch.setattr(guides, "videos_fit", boom)
+    assert guides.find_videos("RealityScan command line tutorial") == []
+
+
+def test_videos_fit_needs_two_rejections(monkeypatch):
+    import guides, core, json
+    ans = iter([{"a": True, "b": False, "c": False, "d": False}, {"b": True, "c": False}])
+    monkeypatch.setattr(core, "llm", lambda *a, **k: json.dumps({"r": next(ans)}))
+    items = [{"key": k, "page": "p", "video": "v"} for k in "abcd"]
+    assert guides.videos_fit(items) == {"a": True, "b": True, "c": False}  # d: 재심 답 없음 → 판정 없음

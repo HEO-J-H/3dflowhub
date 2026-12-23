@@ -222,8 +222,52 @@ def _video_words(query: str) -> list[str]:
     return list(dict.fromkeys(p.lower() for p in parts if len(p) > 2 and p.lower() not in _STOP))
 
 
+VIDEO_CHECK = """You check whether YouTube videos belong on a learning page. For each item decide from the video title whether the video
+teaches THAT page's specific topic. Different wording, plural or language is fine ("How to retopologize" fits "Retopology modifier").
+Answer false when the video is only about the same software but another feature, a general introduction/installation of the software
+(unless the page itself is about basics/installation), another program, or an event/news talk. If the page is about command line, scripting,
+API or automation, a video of normal manual (GUI) use is false.
+Items: {items}
+Return JSON {{"r": {{"<key>": true|false}}}} with every key."""
+
+
+VIDEO_RECHECK = """A strict reviewer rejected these YouTube videos for these learning pages. Overturn wrong rejections.
+Return true when the page's specific topic (the feature, tool, node, error or subject it is named after) is itself a main subject of the video
+title, even if the video is an introduction to that topic, covers it together with a related topic, or uses other wording.
+Return false when the title only shares the software name, a generic word (SOP, modifier, CAD, import, tutorial, install), or another feature,
+and false for ordinary manual (GUI) use when the page is about command line, scripting, API or automation.
+Items: {items}
+Return JSON {{"r": {{"<key>": true|false}}}} with every key."""
+
+
+def _ask_fit(prompt: str, items: list[dict]) -> dict[str, bool]:
+    raw = core.llm(prompt.format(items=json.dumps(items, ensure_ascii=False)),
+                   max_tokens=100 + 20 * len(items), json_mode=True, temperature=0)
+    try:
+        out = core._parse_json(raw)
+    except ValueError:  # 깨진 JSON — 판정 없음으로
+        return {}
+    r = out.get("r") if isinstance(out, dict) else None
+    keys = {i["key"] for i in items}
+    return {k: v for k, v in r.items() if k in keys and isinstance(v, bool)} if isinstance(r, dict) else {}
+
+
+def videos_fit(items: list[dict]) -> dict[str, bool]:
+    """[{key, page, video}] → {key: 이 쪽 주제를 가르치는 영상인가}. 제목 단어 2개만 맞으면 통과하던 규칙이
+    'RealityScan command line' 에 수동 사용법 영상을 붙였음 (12/23 사장님 제보). 판정 못 받은 key 는 빠짐."""
+    r = _ask_fit(VIDEO_CHECK, items)
+    no = [i for i in items if r.get(i["key"]) is False]
+    if no:  # 한 번 판정은 맞는 영상(Nanite and Lumen 등)도 뺐음 — 탈락은 두 번 다 아니어야. 재심 답이 없으면 판정 없음
+        again = _ask_fit(VIDEO_RECHECK, no)
+        for i in no:
+            r.pop(i["key"])
+            if i["key"] in again:
+                r[i["key"]] = again[i["key"]]
+    return r
+
+
 def find_videos(query: str, n: int = 2) -> list[dict]:
-    """유튜브 검색 → 임베드 가능한 영상 n개 (제목·채널은 oEmbed 로 확인)."""
+    """유튜브 검색 → 임베드 가능하고 주제가 맞는 영상 n개 (제목·채널은 oEmbed, 주제는 AI 판정). 판정 못 하면 안 붙임."""
     try:
         r = requests.get("https://www.youtube.com/results", params={"search_query": query}, headers=UA, timeout=20)
         ids = list(dict.fromkeys(re.findall(r'"videoId":"([\w-]{11})"', r.text)))[:10]
@@ -244,9 +288,16 @@ def find_videos(query: str, n: int = 2) -> list[dict]:
         if words and sum(w in title.lower() for w in words) < min(2, len(words)):
             continue  # 주제와 덜 맞는 영상 제외
         out.append({"id": vid, "title": title, "author": meta.get("author_name", "")})
-        if len(out) >= n:
+        if len(out) >= 6:
             break
-    return out
+    if not out:
+        return []
+    try:
+        ok = videos_fit([{"key": v["id"], "page": query, "video": v["title"]} for v in out])
+    except Exception as e:  # noqa: BLE001 — 예산 초과 포함
+        core.log.info("영상 판정 실패: %s", e)
+        return []
+    return [v for v in out if ok.get(v["id"])][:n]
 
 
 # Unity 'com.unity.*' 쪽은 이름·버전뿐인 패키지 소개 — 근거로 쓰니 10개가 잘못 통과하고 코루틴 가이드가 딴 주제로 바뀜 (12/23)

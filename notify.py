@@ -193,12 +193,23 @@ def outgoing(state: dict) -> list[tuple[str, list | None]]:
                              f"<i>{esc(r['msg'][:200])}</i>", None))
     try:
         import alerts
-        for a in alerts.collect():
+        for a in alerts.collect(runs=_runs()):
             if a.get("level") in ("error", "warning") and _new(state, f"alert:{a.get('key') or a['title']}:{_now()[:10]}"):
                 msgs.append((f"⚠️ <b>{esc(a['title'])}</b>\n{esc(a.get('detail', ''))[:300]}", None))
     except Exception:
         pass
     return msgs
+
+
+def _runs() -> list[dict]:
+    """GitHub Actions 최근 실행 — 자동 수집·사이트 배포 실패 알림용. 못 읽으면 빈 목록."""
+    token = os.getenv("GITHUB_TOKEN", "")
+    try:
+        r = requests.get(f"https://api.github.com/repos/{os.getenv('GITHUB_REPOSITORY', 'HEO-J-H/3dflowhub')}/actions/runs?per_page=30",
+                         headers={"Authorization": f"Bearer {token}"} if token else {}, timeout=15)
+        return r.json().get("workflow_runs") or []
+    except (requests.RequestException, ValueError):
+        return []
 
 
 def daily_summary() -> str:
