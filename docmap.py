@@ -195,9 +195,11 @@ def best(tool: str, name: str) -> tuple[float, str, str] | None:
 
 
 PICK = """Match Korean 3D-learning guides for {tool} to official documentation pages.
+"about" is the guide's title and first steps: use it to tell which feature, mode and program it means.
 For each guide pick the ONE candidate page that documents how to use the guide's named feature (for a name joining two features, the page
 of the first one or a page covering both). Answer -1 when no candidate is clearly about that feature: a page about another feature that
-shares a word, a release note / what's new page, an index of links, or a developer/API page for a non-scripting guide is NOT a match.
+shares a word (Terrain Details vs the package manager Details panel, Extrude polygons vs Extrude surfaces, exporting from Blender vs a material
+exporter), a release note / what's new page, an index of links, or a developer/API page for a non-scripting guide is NOT a match.
 Guides with numbered candidates: {items}
 Return JSON {{"r": {{"<guide key>": <candidate number or -1>}}}} with every key."""
 
@@ -212,16 +214,16 @@ def candidates(tool: str, name: str, n: int = 20) -> list[tuple[str, str]]:
         if any(w in url.lower() and w.strip("/") not in name.lower() for w in ("mobile", "/gtk/")):
             continue  # Lumen → 모바일용 Lumen, VFX Graph → GraphView 개발 문서로 가던 것
         have = stem(_toks(low(title)))
-        k = len(want & have)
+        k = len(want & have) or any(len(w) >= 3 and h.startswith(w) for w in want for h in have)  # Vol → Volume
         if k:
             scored.append((-k, len(have), title, url))
     return [(t, u) for _, _, t, u in sorted(set(scored))[:n]]
 
 
-def pick(tool: str, names: list[str]) -> list[tuple[str, str] | None]:
+def pick(tool: str, names: list[str], about: list[str] | None = None) -> list[tuple[str, str] | None]:
     """목차 후보에서 AI 가 고른 문서 (12/23: 'Extrude and Bevel' 같은 묶음 이름은 best() 의 단어 일치로 못 찾음). 없으면 None."""
     cands = [candidates(tool, n) for n in names]
-    items = {str(i): {"guide": n, "candidates": {j: f"{t} ({u.rstrip('/').rsplit('/', 2)[-2]})" for j, (t, u) in enumerate(c)}}
+    items = {str(i): {"guide": n, "about": (about or names)[i], "candidates": {j: f"{t} ({u.rstrip('/').rsplit('/', 2)[-2]})" for j, (t, u) in enumerate(c)}}
              for i, (n, c) in enumerate(zip(names, cands)) if c}
     out: list[tuple[str, str] | None] = [None] * len(names)
     if not items:
@@ -255,7 +257,7 @@ def pick_docs(max_calls: int = 5, size: int = 10, tools: tuple = (), apply: bool
             part = gs[k:k + size]
             calls += 1
             try:
-                got = pick(tool, [g["name"] for g in part])
+                got = pick(tool, [g["name"] for g in part], [f"{g.get('title', '')} / {' / '.join((g.get('steps') or [])[:3])}"[:250] for g in part])
             except (requests.RequestException, core.LLMBudgetExceeded, RuntimeError, ValueError) as e:
                 core.log.info("문서 고르기 실패 %s: %s", tool, e)
                 break
