@@ -5,18 +5,17 @@
   "group": "카메라 및 노출",
   "name": "V-Ray Denoiser",
   "title": "V-Ray Denoiser — AI 또는 딥러닝 기술을 활용해 렌더링 이미지의 잔여 노이즈를 자동으로 부드럽",
-  "summary": "V-Ray Denoiser는 렌더링 후 이미지의 노이즈를 자동으로 제거해 깨끗한 결과물을 빠르게 얻을 수 있게 해줍니다.",
+  "summary": "V-Ray Denoiser는 렌더링된 뷰티 이미지와 렌더 엘리먼트의 노이즈 영역을 감지하고 부드럽게 다듬는 기능입니다. 낮은 샘플 수로 렌더링 시간을 단축하거나 후가공에서 깔끔한 결과물이 필요할 때 사용합니다.",
   "when": [
-    "샘플 수를 낮게 설정해 렌더 시간을 단축하고 싶을 때",
-    "인테리어·제품 등 정밀한 디테일이 필요하지만 노이즈가 눈에 띄는 경우",
-    "애니메이션 시퀀스의 일관된 노이즈 제거가 필요할 때",
-    "ArchDaily 갤러리 레퍼런스를 참고하여 자연광 및 인공 조명 렌더링을 깔끔하게 다듬고 싶을 때"
+    "샘플 수를 낮게 설정해 렌더링 시간을 줄이고 싶을 때",
+    "렌더링 완료 후 노이즈 제거 설정을 바꿔가며 빠르게 결과를 확인하고 싶을 때",
+    "애니메이션 시퀀스에서 프레임 블렌딩을 통해 깜빡임을 줄이고 싶을 때"
   ],
   "steps": [
-    "Render Setup (F10) → Render Elements 탭에서 Add를 눌러 VRayDenoiser를 추가합니다.",
-    "VRayDenoiser 요소의 Engine을 V-Ray(기본) 또는 NVIDIA AI·Intel Open Image Denoise 중에서 고릅니다 (버전에 따라 항목이 다를 수 있음).",
-    "Preset과 Strength·Radius는 기본값으로 두고 렌더합니다.",
-    "V-Ray Frame Buffer에서 노이즈 제거 결과를 확인하고, 필요하면 Strength를 조정해 다시 적용합니다."
+    "Render Setup 창을 엽니다.",
+    "Render Elements 탭으로 이동합니다.",
+    "Add 버튼을 눌러 VRayDenoiser를 추가합니다.",
+    "필요에 따라 Engine 항목에서 Default V-Ray denoiser, NVIDIA AI denoiser, Intel Open Image Denoise 중 하나를 선택합니다."
   ],
   "params": [
     {
@@ -46,37 +45,34 @@
   ],
   "examples": [
     {
-      "title": "인테리어 조명 렌더링 노이즈 제거",
+      "title": "Interior 씬에서 V-Ray Denoiser로 노이즈 제거하기",
       "steps": [
-        "샘플 수를 64로 낮게 설정",
-        "V-Ray Denoiser 활성화 → Strength 0.8, Radius 0.5 적용",
-        "렌더 후 VFB에서 Apply 클릭",
-        "노이즈가 사라진 깨끗한 실내 이미지 확인"
+        "Render Setup창의 Render Elements 탭에서 Add 버튼을 눌러 VRayDenoiser를 추가합니다.",
+        "Default V-Ray denoiser 엔진을 선택하여 렌더링을 진행합니다.",
+        "V-Ray Frame Buffer에서 노이즈가 제거된 결과를 확인합니다."
       ]
     },
     {
-      "title": "제품 렌더링에서 빠른 결과 얻기",
+      "title": "NVIDIA AI denoiser로 빠르게 결과 확인하기",
       "steps": [
-        "샘플 수 32, Adaptive Subdivision 사용",
-        "Denoiser Type을 Intel Open Image Denoise로 선택",
-        "Strength 0.7, Radius 0.4 설정",
-        "렌더 후 바로 VFB에서 자동 적용 확인"
+        "Render Elements 탭에서 VRayDenoiser를 추가합니다.",
+        "Engine을 NVIDIA AI denoiser로 설정합니다.",
+        "렌더링을 수행하여 빠르게 노이즈가 제거된 이미지를 얻습니다."
       ]
     },
     {
-      "title": "ArchDaily 갤러리 레퍼런스 기반 조명 및 디노이징 워크플로우",
+      "title": "애니메이션 렌더링에서 독립형 도구 활용하기",
       "steps": [
-        "V-Ray Sun 및 V-Ray Sky/HDRI 맵을 배치해 자연광과 외부 환경 구성",
-        "V-Ray Material을 이용해 실제 재료 특성에 맞게 Reflectivity와 Refraction 설정",
-        "V-Ray Frame Buffer의 Region Render로 특정 영역 테스트",
-        "V-Ray Denoiser를 활성화해 갤러리처럼 노이즈 없는 깨끗한 최종 결과물 확인"
+        "V-Ray for 3ds Max 설치 시 포함된 standalone vdenoise tool을 실행합니다.",
+        "프레임 블렌딩을 적용하여 애니메이션 시퀀스의 깜빡임을 줄입니다.",
+        "일관된 노이즈 제거 결과물이 반영된 프레임들을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "샘플 수를 너무 낮게 잡고 Denoiser만 켜면 디테일이 흐려짐 → 샘플 수를 최소 32~64로 유지하고 Strength를 낮게 조정",
-    "VFB에서 Denoiser를 활성화하지 않아 렌더 결과가 그대로 표시 → VFB Settings → Denoiser → Enable 체크",
-    "Denoiser Output을 Color만 선택해 알베도·노멀 정보를 무시 → 알베도·노멀도 포함해 잡음 감소 효과 극대화"
+    "NVIDIA AI denoiser를 사용하는데 CPU로 렌더링함 → NVIDIA AI denoiser는 실제 렌더링 방식과 관계없이 시스템에 NVIDIA GPU가 있어야 작동합니다.",
+    "애니메이션 작업에 NVIDIA AI denoiser를 그대로 사용함 → NVIDIA AI denoiser는 프레임 간 노이즈 제거를 지원하지 않아 깜빡임이 생길 수 있으므로 스탠드얼론 툴을 사용합니다.",
+    "여러 개의 VRayDenoiser 요소를 추가하려고 함 → 현재 씬에서는 하나의 VRayDenoiser Render Element만 계산할 수 있습니다."
   ],
   "related": [
     "V-Ray Frame Buffer",
@@ -96,7 +92,7 @@
       "author": "3d.artist.Mashayekhi"
     }
   ],
-  "doc": "https://docs.chaos.com/display/VMAX/VRayDenoiser",
+  "doc": "https://documentation.chaos.com/space/VMAX/113575403/VRayDenoiser",
   "grounded": false,
   "images": [],
   "menu_path": [
@@ -121,10 +117,12 @@
       ]
     }
   ],
-  "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20Denoiser",
+  "doc_old": "https://docs.chaos.com/display/VMAX/VRayDenoiser",
   "vid_ok": "2026-12-21T19:32:23+00:00",
-  "doc_verdict": "no_doc",
-  "improved_at": "2026-12-22T13:17:32.236422+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-23T12:58:05.653433+00:00",
+  "improve_note": "문서에 명시된 Render Setup 창 → Render Elements 탭 → Add 버튼 경로와 세 가지 엔진 정보를 반영하여 단계를 수정함.",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T12:58:05.653433+00:00",
+  "checked_by": "ai-doc"
 }

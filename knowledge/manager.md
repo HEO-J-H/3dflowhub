@@ -117,3 +117,5 @@
 - (12/23) 이름이 묶음('Extrude and Bevel')이거나 흔한 가이드는 단어 일치로 공식 문서를 못 찾는다 → docmap.pick_docs 가 공식 목차 후보 20개 중 AI 로 고르고 본문이 읽히는 것만 연결(주 1회). 대조 결과가 not_found 면 연결을 되돌린다. 연결됐다고 확인된 게 아니라, 원문 대조(improve)를 통과해야 ok.
 
 - (12/23) 오류 문구의 출처는 '그 프로그램 이야기'여야 한다. 흔한 문구(Permission denied, open edges)가 남의 GitHub 저장소에 걸려 20개 중 4개가 틀렸음 → refs._about 가 GitHub·StackOverflow 글에 프로그램 이름이 있는지 확인.
+
+- (12/23) 공식 문서 사이트는 이사한다. V-Ray(docs.chaos.com → documentation.chaos.com)는 옛 주소가 오류 없이 첫 화면으로 넘어가 85개가 조용히 대조 불가였음. 한 툴의 가이드가 전부 no_doc 이면 문서 주소가 살아 있는지 직접 열어 본다. 새 Chaos 문서는 주소 끝에 .md 를 붙여 본문을 읽는다.

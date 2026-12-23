@@ -309,8 +309,13 @@ def _doc_text(url: str | None) -> str:
         return ""
     try:
         from bs4 import BeautifulSoup
-        r = requests.get(url, headers=UA, timeout=20)
+        md = "//documentation.chaos.com/space/" in url  # 화면은 스크립트지만 주소 끝에 .md 를 붙이면 본문 (사이트가 안내하는 공식 글자판)
+        r = requests.get(url + ".md" if md else url, headers=UA, timeout=20)
         r.raise_for_status()
+        if md:
+            r.encoding = "utf-8"
+            t = re.sub(r"\A---.*?\n---\n|!\[[^\]]*\]\([^)]*\)|</?[a-z][^>]*>|[*#|]+", " ", r.text, flags=re.S)
+            return re.sub(r"\s+", " ", t).strip()[:6000]
         if r.encoding and r.encoding.lower() == "iso-8859-1":  # 문자셋 안 밝힌 페이지(Maxon) — 'ZBrushâs' 처럼 깨짐 (12/22)
             r.encoding = "utf-8"
         soup = BeautifulSoup(r.text, "html.parser")

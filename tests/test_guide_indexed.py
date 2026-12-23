@@ -294,3 +294,17 @@ def test_pick_docs(monkeypatch, tmp_path):
     a, b = (json.loads((tmp_path / f"{i}.json").read_text(encoding="utf-8")) for i in "ab")
     assert a["doc"].endswith("bevel.htm") and "doc_verdict" not in a and a["doc_old"]
     assert b["doc_verdict"] == "no_doc" and b["doc_pick_at"]
+
+
+def test_chaos_docs_moved(monkeypatch):
+    import docmap, guides
+    seen = []
+
+    class R:
+        text = "---\ntitle: x\n---\n<span style=\"a\">Radius</span> – **edge** width ![](https://a/b.png)"
+        encoding = None
+        def raise_for_status(self): pass
+    monkeypatch.setattr(guides.requests, "get", lambda u, **k: seen.append(u) or R())
+    assert guides._doc_text("https://documentation.chaos.com/space/VMAX/1/VRayDirt") == "Radius – edge width"
+    assert seen == ["https://documentation.chaos.com/space/VMAX/1/VRayDirt.md"]
+    assert docmap._unlinked("https://docs.chaos.com/display/VMAX/VRayDirt") and not docmap._unlinked("https://documentation.chaos.com/space/VMAX/1/VRayDirt")

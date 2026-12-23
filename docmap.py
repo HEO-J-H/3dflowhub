@@ -11,6 +11,7 @@ import re
 import sys
 import time
 from functools import lru_cache
+from urllib.parse import unquote_plus
 
 import requests
 
@@ -85,8 +86,14 @@ def houdini() -> list[tuple[str, str]]:
 
 @lru_cache(maxsize=None)
 def vray() -> list[tuple[str, str]]:
-    xml = _get("https://docs.chaos.com/sitemap.xml", timeout=120)
-    return [(u.rsplit("/", 1)[-1].replace("+", " "), u) for u in re.findall(r"<loc>(https://docs\.chaos\.com/display/VMAX/[^<]+)", xml)]
+    """Chaos 문서가 docs.chaos.com → documentation.chaos.com 으로 이사 — 옛 주소는 전부 첫 화면으로 넘어감 (12/23)."""
+    xml = _get("https://documentation.chaos.com/sitemap.xml", timeout=120)
+    return [(unquote_plus(u.rsplit("/", 1)[-1]), u) for u in re.findall(r"<loc>(https://documentation\.chaos\.com/space/VMAX/\d+/[^<]+)", xml)]
+
+
+def _unlinked(u: str) -> bool:
+    """실제 문서로 연결 안 된 주소 — 검색 결과 주소, 이사 가서 죽은 주소."""
+    return any(k in u for k in ("query=", "/search", "google.com", "docs.chaos.com/display/"))
 
 
 def _autodesk(product: str) -> list[tuple[str, str]]:
@@ -237,7 +244,7 @@ def pick_docs(max_calls: int = 5, size: int = 10, tools: tuple = (), apply: bool
     todo: dict[str, list[dict]] = {}
     for g in guides.load_all():
         u = g.get("doc") or ""
-        if (g["tool"] in INDEXES and (not tools or g["tool"] in tools) and ("query=" in u or "/search" in u or "google.com" in u)
+        if (g["tool"] in INDEXES and (not tools or g["tool"] in tools) and _unlinked(u)
                 and hidden.get("learn:" + g["id"]) != "hide" and g.get("doc_pick_at", "") < old):
             todo.setdefault(g["tool"], []).append(g)
     changed, missed, calls = [], [], 0
@@ -270,12 +277,14 @@ def run(apply: bool = False) -> dict:
     changed, missed, failed = [], [], set()
     for g in guides.load_all():
         u = g.get("doc") or ""
-        if g["tool"] not in INDEXES or not ("query=" in u or "/search" in u or "google.com" in u):
+        if g["tool"] not in INDEXES or not _unlinked(u):
             continue
         if g["tool"] in failed:
             continue
         try:
-            m = best(g["tool"], g["name"])
+            moved = unquote_plus(u.rsplit("/", 1)[-1]).lower() if "docs.chaos.com/display/" in u else None  # 이사한 문서는 같은 제목으로
+            m = next(((1.0, t, x) for t, x in vray() if t.lower() == moved), None) if moved else None
+            m = m or best(g["tool"], g["name"])
         except requests.RequestException as e:  # 목차를 못 읽으면 그 도구는 이번 실행에서 다시 시도 안 함
             core.log.info("문서 목차 못 읽음 %s: %s", g["tool"], e)
             failed.add(g["tool"])
