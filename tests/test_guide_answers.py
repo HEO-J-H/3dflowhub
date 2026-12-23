@@ -24,3 +24,35 @@ def test_near_guide_with_answers_not_picked_again(monkeypatch):
     assert guides.improve_order() == [g]
     g["answers"] = []
     assert guides.improve_order() == []
+
+
+def test_missing_answers_retried_once(monkeypatch, tmp_path):
+    g = {"id": "a", "tool": "Blender", "name": "Bevel", "title": "t", "doc": "https://docs.blender.org/x.html", "steps": ["1", "2", "3", "4"]}
+    monkeypatch.setattr(guides, "GUIDE_DIR", tmp_path)
+    monkeypatch.setattr(guides, "improve_order", lambda: [g])
+    monkeypatch.setattr(guides, "_doc_text", lambda *a: "Bevel " * 100)
+    monkeypatch.setattr(guides.gsc, "near_queries", lambda p, n=5: ["bevel"])
+    monkeypatch.setattr(guides.gsc, "queries_for", lambda p, n=5: [])
+    monkeypatch.setattr(guides.core, "background_ok", lambda n=0: True)
+    monkeypatch.setattr(guides.core, "llm", lambda *a, **k: '{"verdict": "ok", "steps": ["1", "2", "3", "4"]}')
+    assert guides.improve(1) == []
+    saved = guides.core._load_json(tmp_path / "a.json", {})
+    assert saved["improve_miss"] and "answers" not in saved
+    g.update(saved)
+    assert guides.improve(1) == ["t"]
+    saved = guides.core._load_json(tmp_path / "a.json", {})
+    assert saved["answers"] == [] and "improve_miss" not in saved
+
+
+def test_wrong_doc_does_not_rewrite_guide(monkeypatch, tmp_path):
+    g = {"id": "a", "tool": "Blender", "name": "Mesh Symmetry", "title": "t", "doc": "https://docs.blender.org/x.html", "steps": ["Edit Mode"] * 4}
+    monkeypatch.setattr(guides, "GUIDE_DIR", tmp_path)
+    monkeypatch.setattr(guides, "improve_order", lambda: [g])
+    monkeypatch.setattr(guides, "_doc_text", lambda *a: "Symmetry " * 100)
+    monkeypatch.setattr(guides.gsc, "near_queries", lambda p, n=5: [])
+    monkeypatch.setattr(guides.gsc, "queries_for", lambda p, n=5: [])
+    monkeypatch.setattr(guides.core, "background_ok", lambda n=0: True)
+    monkeypatch.setattr(guides.core, "llm", lambda *a, **k: '{"verdict": "not_found", "steps": ["Sculpt", "Sculpt", "Sculpt", "Sculpt"]}')
+    guides.improve(1)
+    saved = guides.core._load_json(tmp_path / "a.json", {})
+    assert saved["steps"] == ["Edit Mode"] * 4 and saved["doc_verdict"] == "not_found"

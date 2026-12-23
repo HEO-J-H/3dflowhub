@@ -780,7 +780,8 @@ def improve(max_n: int = 4) -> list[str]:
             + "Current guide JSON:\n" + json.dumps({k: g.get(k) for k in ("title", "summary", "when", "steps", "params",
                                                                             "examples", "mistakes")}, ensure_ascii=False)
             + "\nReturn JSON with only these keys, improved in natural Korean (keep English UI names):\n"
-              ' "steps": 4-7 steps — fix any wrong menu path or shortcut,\n'
+              ' "steps": 4-7 steps — fix any wrong menu path or shortcut. One sequence a beginner follows from creating it to seeing the result: '
+              'never drop the creation/start step, never list alternative ways to open the same thing as successive steps,\n'
               ' "examples": exactly 3 {"title","steps": 2-4 strings} concrete practical use cases,\n'
               ' "mistakes": 3-4 strings "common mistake → how to fix",\n'
               ' "when": 3 strings,\n'
@@ -797,7 +798,8 @@ def improve(max_n: int = 4) -> list[str]:
             + ' "summary": 90-150 Korean chars for search results — what it does + when to use it, tool and feature names included,\n'
               ' "checked": short Korean note of what you corrected (or "확인함 — 수정 없음"),\n'
               ' "verdict": "ok" ONLY if the documentation text above itself names this feature and its menu/command names, and every step (after your fixes) agrees with it — general knowledge does not count, '
-              '"not_found" if the documentation does not mention this feature or contradicts it, "no_doc" if no documentation was given')
+              '"not_found" if the documentation does not mention this feature, contradicts it, or covers a different mode/feature than the current guide '
+              '(e.g. Sculpt Mode page for an Edit Mode guide) — never rewrite the guide to match such a page, "no_doc" if no documentation was given')
         try:
             out = core._parse_json(core.llm(prompt, system="You are a meticulous senior 3D instructor and editor."
                                             + core.playbook("seo_writing", "humanize_ko", limit=7000),
@@ -809,8 +811,12 @@ def improve(max_n: int = 4) -> list[str]:
             continue
         if not isinstance(out, dict):
             continue
+        need = {"verdict"} | ({"answers"} if near and doc and not g.get("answers") else set())
+        if need - out.keys() and not g.get("improve_miss"):  # 예비 AI 가 칸을 빼먹은 답 — '완료'로 저장하지 않고 한 번만 다시 (12/23 표본 4개 중 1개)
+            core._save_json(GUIDE_DIR / f"{g['id']}.json", {**g, "improve_miss": True})
+            continue
         fx = core.fix_terms
-        new = dict(g)
+        new = {k: v for k, v in g.items() if k != "improve_miss"}
         st = [fx(_text(x)) for x in (out.get("steps") or []) if x]
         if 4 <= len(st) <= 8:
             new["steps"] = st
@@ -844,6 +850,9 @@ def improve(max_n: int = 4) -> list[str]:
         new["improved_at"] = datetime.now(timezone.utc).isoformat()
         new["improve_note"] = str(out.get("checked", ""))[:200]
         verdict = str(out.get("verdict", "")).strip() if doc else "no_doc"
+        if verdict == "not_found":  # 엉뚱한 문서에 맞춰 쓴 글은 버림 — Edit Mode 대칭 글이 Sculpt Mode 글로 바뀌었음 (12/23)
+            new = {**{k: v for k, v in g.items() if k != "improve_miss"}, "improved_at": new["improved_at"],
+                   "improve_note": new["improve_note"], "answers": g.get("answers") or []}
         new["doc_verdict"] = verdict
         if verdict == "ok":  # 공식 문서로 확인됨 → 검색 색인 대상 (build_site.guide_indexed)
             new["checked_at"], new["checked_by"] = new["improved_at"], "ai-doc"
