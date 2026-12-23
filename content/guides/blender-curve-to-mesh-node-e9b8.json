@@ -4,8 +4,8 @@
   "domain": "3D DCC",
   "group": "지오메트리 노드",
   "name": "Curve to Mesh node",
-  "title": "Blender Curve to Mesh 노드로 커브를 메쉬로 변환하기",
-  "summary": "Blender Geometry Nodes의 Curve to Mesh 기능을 사용해 곡선 데이터에 단면을 부여하고 입체적인 폴리곤 메쉬로 바꾸는 방법입니다. 파이프나 전선을 모델링할 때 씁니다.",
+  "title": "Blender 커브를 메쉬로 변환하기 — Convert와 Curve to Mesh",
+  "summary": "Blender에서 커브를 메쉬로 바꾸는 두 가지 방법입니다. 한 번에 바꾸는 Object → Convert → Mesh와, 커브를 계속 고칠 수 있는 Curve to Mesh 노드의 차이와 사용법을 정리했습니다.",
   "when": [
     "Curve로 그린 경로를 두께가 있는 3D 파이프나 케이블로 바꿀 때",
     "Geometry Nodes 안에서 커브를 메쉬 구조로 바꿔 추가 모델링을 이어갈 때",
@@ -27,6 +27,10 @@
     {
       "name": "Profile Curve",
       "desc": "커브의 단면 모양을 결정하는 프로파일 곡선 입력 데이터입니다."
+    },
+    {
+      "name": "Scale",
+      "desc": "커브의 각 지점에서 단면 크기를 조절합니다. 줄기처럼 굵기가 변하는 형태에 씁니다."
     },
     {
       "name": "Fill Caps",
@@ -61,7 +65,7 @@
   ],
   "mistakes": [
     "단면이 보이지 않고 선만 유지됨 → Curve to Mesh 노드의 Profile Curve 입력에 Curve Circle 등의 단면 셰이프가 연결되어 있는지 확인합니다.",
-    "파이프 표면이 각져 보임 → 원본 Curve의 Resolution 값을 높이거나 Resample Curve 노드를 앞에 추가합니다.",
+    "파이프 단면이 각져 보임 → Profile Curve에 연결한 Curve Circle의 Resolution을 높입니다. 휘어지는 방향이 각지면 원본 커브의 Resolution을 높입니다.",
     "튜브 양 끝이 뚫려 있음 → Curve to Mesh 노드의 Fill Caps 옵션을 체크합니다."
   ],
   "related": [
@@ -90,13 +94,34 @@
     "Geometry Nodes"
   ],
   "at": "2026-11-04T15:10:56.279535+00:00",
-  "improved_at": "2026-12-20T12:49:40.855689+00:00",
-  "improve_note": "문서의 단계와 UI 명칭을 확인하고 한국어 표현을 다듬음",
+  "improved_at": "2026-12-23T14:04:42.211858+00:00",
+  "improve_note": "검색한 사람이 찾는 Object → Convert → Mesh 방법을 추가하고 두 방법의 차이를 공식 문서로 확인",
   "title_old": "Curve to Mesh — 커브에 단면",
-  "title_at": "2026-12-20T12:49:40+00:00",
+  "title_at": "2026-12-23T14:04:42.211858+00:00",
   "title_checked": true,
   "vid_ok": "2026-12-21T19:02:09+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Curve%20to%20Mesh%20node"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Curve%20to%20Mesh%20node",
+  "answers": [
+    {
+      "q": "블렌더에서 커브를 메쉬로 바로 바꾸려면?",
+      "a": "Object Mode에서 커브를 선택하고 Object → Convert → Mesh를 누릅니다. 바꾼 뒤에는 커브로 편집할 수 없으니, 먼저 Shift+D로 복제해 두면 안전합니다."
+    },
+    {
+      "q": "Convert와 Curve to Mesh 노드 중 무엇을 쓰나요?",
+      "a": "모양이 정해졌고 점·면을 직접 편집하거나 내보낼 거라면 Convert가 간단합니다. 경로나 굵기를 나중에 또 바꿀 거라면 원본 커브가 남는 Geometry Nodes의 Curve to Mesh 노드가 맞습니다."
+    },
+    {
+      "q": "변환했더니 면 없이 선만 나와요.",
+      "a": "커브에 단면이 없어서입니다. Convert 전에 커브의 Object Data Properties → Geometry → Bevel에서 Depth를 올려 굵기를 주세요. 노드에서는 Profile Curve에 Curve Circle을 연결합니다."
+    },
+    {
+      "q": "변환된 메쉬의 면이 너무 많아요.",
+      "a": "변환할 때 커브에 설정된 해상도가 그대로 메쉬가 됩니다. Convert 전에 커브의 Resolution과 Bevel의 Resolution을 낮추세요."
+    }
+  ],
+  "checked_at": "2026-12-23T14:04:42.211858+00:00",
+  "checked_by": "claude-doc",
+  "doc_verdict": "ok"
 }

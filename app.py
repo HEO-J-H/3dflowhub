@@ -70,7 +70,7 @@ _PANEL = "color-mix(in srgb, currentColor 4%, transparent)"
 st.markdown(("""<style>
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
-:root{--page:#EDECEC;--clay:__CLAY__;--panel:__PANEL__;--accent:#FD3A25;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root{--clay:__CLAY__;--panel:__PANEL__;--accent:#FD3A25;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,select{font-family:"Urbanist","Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif !important}
 .block-container{max-width:1440px;padding:64px 2rem 2rem !important}
 .block-container>[data-testid="stVerticalBlock"]{gap:.6rem}
@@ -105,7 +105,7 @@ button:focus-visible,a:focus-visible,[role="tab"]:focus-visible{outline:3px soli
 [data-testid="stTabs"] [role="tab"][aria-selected="true"] p{color:#fff;font-weight:700}
 [data-testid="stTabs"] [data-baseweb="tab-highlight"],[data-testid="stTabs"] [data-baseweb="tab-border"]{display:none}
 /* 탭은 맨 위에 붙어 따라옴 — 어디까지 내려가도 한 번에 이동 (12/23 사장님: 탭을 찾으려고 스크롤했음) */
-[data-testid="stTabs"] [role="tablist"]{position:sticky;top:60px;z-index:50;background:var(--st-background-color,var(--page));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+[data-testid="stTabs"] [role="tablist"]{position:sticky;top:60px;z-index:50;background:light-dark(#EDECEC,#09090B);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 [data-testid="stTabs"] [role="tablist"]::after,[data-testid="stTabs"] .react-aria-SelectionIndicator{display:none}
 [data-testid="stTabs"] [role="tab"]{flex:none}
 /* 한눈에 보는 줄: 제목은 한 줄로 자르고, 숫자는 오른쪽 */
@@ -146,7 +146,6 @@ section[data-testid="stSidebar"] h3{font-size:15px;margin-top:6px}
   [data-testid="stTabs"] [role="tab"]{padding:0 12px}
   [data-testid="stTabs"] [role="tab"] p{font-size:.88rem}
 }
-@media (prefers-color-scheme: dark){:root{--page:#09090B}}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>""").replace("__CLAY__", _CLAY).replace("__PANEL__", _PANEL), unsafe_allow_html=True)
 

@@ -615,6 +615,7 @@ pre.code{max-height:520px;overflow:auto;padding:14px;border-radius:12px;backgrou
 a.read{opacity:.62}a.read .t::after,a.read .kicker::after{content:" · 읽음";font-weight:400;color:var(--muted);font-size:12px}
 #saved-list .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .aiby{font-size:13px;color:var(--muted);margin:2px 0 14px}.aiby a{text-decoration:underline;display:inline-block;padding:10px 4px;margin:-10px -4px}.aiby .ok{color:#248a3d}
+.qa{padding:4px 18px 14px;border-radius:var(--r-lg);border:1px solid var(--line);margin:16px 0}.qa h2{margin-top:14px}.qa h3{margin:14px 0 4px;font-size:1rem}.qa p{margin:0}
 .optip{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:14px 0}
 .optip b{display:block;margin-bottom:4px}.optip p{margin:0;white-space:pre-line}
 .assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0 26px}
@@ -1876,7 +1877,7 @@ def related_posts_for_guide(g: dict, posts: list[dict], n: int = 3) -> list[dict
 
 def guide_faq(g: dict) -> dict | None:
     """'자주 하는 실수 → 해결' 을 FAQPage 구조화 데이터로 (검색 결과에 질문·답 펼침)."""
-    qa = []
+    qa = [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in g.get("answers") or []]
     for m in g.get("mistakes") or []:
         if "→" in m:
             q, a = [x.strip() for x in m.split("→", 1)]
@@ -2010,6 +2011,7 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
             + (f' · 작성 {e(g["at"][:10])}' if g.get("at") else "")
             + ' · ' + report_button("[3dflowhub] 가이드 오류 제보: " + g["title"][:40], "오류 제보") + '</p>'
             + f'<p class="lead">{e(g.get("summary", ""))}</p>' + updates_html(g)
+            + (f'<section class="qa"><h2>빠른 답</h2>{"".join(f"<h3>{e(x["q"])}</h3><p>{e(x["a"])}</p>" for x in g["answers"])}</section>' if g.get("answers") else "")
             + (f'<div class="optip"><b>✍️ 운영자 실무 팁</b><p>{e(g["tip"])}</p></div>' if g.get("tip") else "")
             + (f'<div class="vids{" two" if len(vids) > 1 else ""}">{"".join(yt_facade(v) for v in vids)}</div>' if vids else "")
             + (f'<h2>이럴 때 씁니다</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in g.get("when", []))}</ul>' if g.get("when") else "")
@@ -2038,7 +2040,7 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
         article = [{"@context": "https://schema.org", "@type": "TechArticle", "headline": g["title"][:110],
                     "description": (g.get("summary") or "")[:300], "inLanguage": "ko-KR", "url": g_url,
                     "mainEntityOfPage": g_url, "datePublished": iso_tz(g.get("at") or ""),
-                    "dateModified": iso_tz(g.get("at") or ""), "about": f'{g["tool"]} {g["name"]}',
+                    "dateModified": iso_tz(g.get("checked_at") or g.get("at") or ""), "about": f'{g["tool"]} {g["name"]}',
                     "proficiencyLevel": "Beginner",
                     "author": {"@type": "Organization", "name": SITE_TITLE, "url": BASE_URL + "/"},
                     "publisher": {"@type": "Organization", "name": SITE_TITLE, "url": BASE_URL + "/"}},

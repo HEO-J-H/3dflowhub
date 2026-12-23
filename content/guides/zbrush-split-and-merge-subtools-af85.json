@@ -12,31 +12,39 @@
     "작업이 끝난 여러 개의 SubTool을 하나로 합쳐서 최종 출력이나 다이나믹 레토폴로지를 걸고 싶을 때"
   ],
   "steps": [
-    "우측 Tray에서 SubTool 패널을 엽니다.",
-    "분리하거나 합칠 대상 SubTool을 선택합니다.",
-    "부위를 쪼갤 때는 SubTool 패널 하단의 Split 메뉴를 펼쳐 Split Groups 등을 실행합니다.",
-    "오브젝트를 합칠 때는 합칠 대상 중 상위에 있는 SubTool을 선택하고 Merge Down 또는 Merge Visible을 클릭합니다."
+    "Tool → SubTool 패널을 열고 나누거나 합칠 SubTool을 선택합니다.",
+    "나눌 때는 Split을 펼쳐 기준을 고릅니다. 폴리그룹은 Groups Split, 떨어진 덩어리는 Split To Parts, 마스크는 Split Masked Points입니다.",
+    "두 개를 합칠 때는 목록에서 위아래로 붙여 놓고, 위쪽을 선택한 뒤 Merge → MergeDown을 누릅니다.",
+    "여러 개를 합칠 때는 합칠 것만 눈 아이콘을 켜고 MergeVisible을 누른 뒤, Tool 팔레트에 새로 생긴 Merged_ Tool을 선택합니다."
   ],
   "params": [
     {
-      "name": "Split Groups",
-      "desc": "폴리그룹(Polygroup) 경계면을 기준으로 SubTool을 각각 독립된 파츠로 쪼갭니다."
+      "name": "Groups Split",
+      "desc": "폴리그룹마다 새 SubTool로 나눕니다. 가장 높은 서브디비전에서 실행하면 단계가 유지됩니다."
+    },
+    {
+      "name": "Split To Parts",
+      "desc": "떨어져 있는 메시 덩어리를 각각 SubTool로 나눕니다."
     },
     {
       "name": "Split To Similar Parts",
-      "desc": "대칭(Sym) 상태이거나 유사한 구조의 메시를 대칭축 기준으로 분리합니다."
+      "desc": "메시 덩어리의 버텍스 수를 기준으로 나눕니다. InsertMesh·Topology 브러시를 쓴 뒤 유용합니다."
     },
     {
-      "name": "Merge Down",
-      "desc": "선택한 SubTool을 바로 아래에 있는 SubTool과 하나로 합칩니다."
+      "name": "Split Hidden",
+      "desc": "숨긴 부분과 보이는 부분을 두 SubTool로 나눕니다."
     },
     {
-      "name": "Merge Visible",
-      "desc": "현재 눈(Visibility)이 켜져 있는 모든 SubTool을 하나의 메시로 통합합니다."
+      "name": "Split Masked Points",
+      "desc": "마스크한 부분과 나머지를 두 SubTool로 나눕니다."
     },
     {
-      "name": "Flatten",
-      "desc": "Merge 시 하위 부위의 트랜스폼 정보를 유지하며 병합합니다."
+      "name": "MergeDown",
+      "desc": "선택한 SubTool을 목록에서 바로 아래 것과 합칩니다."
+    },
+    {
+      "name": "MergeVisible",
+      "desc": "보이는 SubTool을 모두 합쳐 Tool 팔레트에 'Merged_'로 시작하는 새 Tool을 만듭니다."
     }
   ],
   "examples": [
@@ -44,7 +52,7 @@
       "title": "캐릭터와 의상 분리하기",
       "steps": [
         "전신 모델에서 의상 부위에 폴리그룹을 지정한다.",
-        "SubTool 패널의 Split 메뉴에서 Split Groups를 실행한다.",
+        "SubTool 패널의 Split에서 Groups Split을 실행한다.",
         "몸체와 의상이 각각 별도의 SubTool로 나뉘었는지 확인한다."
       ]
     },
@@ -52,7 +60,7 @@
       "title": "소품 부속품 병합하기",
       "steps": [
         "칼날과 손잡이로 나뉜 소품 SubTool들을 정렬한다.",
-        "상위에 있는 SubTool을 선택하고 Merge Down을 실행한다.",
+        "위쪽 SubTool을 선택하고 MergeDown을 실행한다.",
         "두 부위가 하나의 SubTool로 합쳐졌는지 확인한다."
       ]
     },
@@ -60,15 +68,15 @@
       "title": "여러 오브젝트 한꺼번에 합치기",
       "steps": [
         "합칠 SubTool들의 눈 아이콘을 켠다.",
-        "SubTool 메뉴에서 Merge Visible을 클릭한다.",
-        "통합된 새로운 SubTool이 생성되었는지 확인한다."
+        "SubTool → Merge에서 MergeVisible을 클릭한다.",
+        "Tool 팔레트에서 'Merged_'로 시작하는 새 Tool을 선택해 결과를 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "폴리그룹이 나뉘지 않은 상태에서 Split Groups를 실행함 → Ctrl+W Hotkey로 폴리그룹을 먼저 생성한 뒤 분리한다.",
-    "병합 후 메시에 구멍이 생김 → Merge Visible 실행 후 다이나메스를 적용해 Topology를 정리한다.",
-    "원하지 않는 서브툴이 합쳐짐 → Merge Visible 실행 전 병합하지 않을 SubTool의 눈 아이콘을 끈다."
+    "Groups Split을 눌러도 나뉘지 않음 → 폴리그룹이 하나뿐인 상태입니다. 나눌 부분을 마스크하고 Ctrl+W로 폴리그룹을 만든 뒤 다시 실행합니다.",
+    "MergeVisible을 눌렀는데 그대로인 것 같음 → 원본은 남고 새 Tool이 만들어집니다. Tool 팔레트에서 Merged_ Tool을 선택합니다.",
+    "합쳤는데 표면이 이어지지 않음 → Merge는 한 SubTool로 묶을 뿐입니다. 하나로 이어진 표면이 필요하면 DynaMesh를 적용합니다."
   ],
   "related": [
     "SubTool",
@@ -92,9 +100,10 @@
   "grounded": false,
   "images": [],
   "menu_path": [
-    "Tray",
+    "Tool",
     "SubTool",
-    "Split"
+    "Merge",
+    "MergeDown"
   ],
   "at": "2026-11-08T09:22:55.239780+00:00",
   "qa_at": "2026-11-11T02:34:56+00:00",
@@ -103,13 +112,30 @@
     "defects": [],
     "fix_hint": "ZBrush의 SubTool Split 및 Merge 기능 설명 시 공식 메뉴명과 단축키(Ctrl+W 등)를 정확하게 유지합니다."
   },
-  "improved_at": "2026-12-20T12:49:13.095031+00:00",
-  "improve_note": "ZBrush 공식 기능 명칭과 메뉴 경로를 유지하고, 문장의 호흡을 자연스럽게 다듬었음",
+  "improved_at": "2026-12-23T14:04:42.211858+00:00",
+  "improve_note": "공식 문서와 대조해 틀린 옵션(Flatten, Similar Parts 설명)과 MergeVisible 결과를 바로잡고 빠른 답 추가",
   "title_old": "Split·Merge",
   "title_at": "2026-12-20T12:49:13+00:00",
   "vid_ok": "2026-12-21T15:22:02+00:00",
   "title_checked": true,
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Split%20and%20Merge%20SubTools"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Split%20and%20Merge%20SubTools",
+  "answers": [
+    {
+      "q": "ZBrush에서 서브툴 두 개를 합치려면?",
+      "a": "합칠 두 SubTool을 목록에서 위아래로 붙이고, 위쪽을 선택한 뒤 Tool → SubTool → Merge → MergeDown을 누릅니다."
+    },
+    {
+      "q": "여러 서브툴을 한 번에 합치려면?",
+      "a": "합칠 것만 눈 아이콘을 켜고 MergeVisible을 누릅니다. 지금 Tool이 바뀌는 것이 아니라 Tool 팔레트에 Merged_로 시작하는 새 Tool이 생깁니다."
+    },
+    {
+      "q": "서브툴 하나를 여러 개로 나누려면?",
+      "a": "폴리그룹대로 나누려면 Split의 Groups Split, 서로 떨어진 덩어리대로 나누려면 Split To Parts를 누릅니다."
+    }
+  ],
+  "checked_at": "2026-12-23T14:04:42.211858+00:00",
+  "checked_by": "claude-doc",
+  "doc_verdict": "ok"
 }

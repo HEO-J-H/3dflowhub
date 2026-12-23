@@ -171,7 +171,7 @@ def test_improve_skips_unreadable_doc(tmp_path, monkeypatch):
     g = {"id": "x", "tool": "Maya", "group": "a", "name": "n", "title": "t", "doc": "https://help.autodesk.com/x", "steps": ["a"] * 4}
     monkeypatch.setattr(guides, "GUIDE_DIR", tmp_path)
     monkeypatch.setattr(guides, "improve_order", lambda: [g])
-    monkeypatch.setattr(guides, "_doc_text", lambda u: " ")
+    monkeypatch.setattr(guides, "_doc_text", lambda u, *a: " ")
     monkeypatch.setattr(guides.gsc, "queries_for", lambda u: [])
     monkeypatch.setattr(guides.gsc, "near_queries", lambda u: [])
     monkeypatch.setattr(core, "background_ok", lambda n=1: True)
@@ -285,7 +285,7 @@ def test_pick_docs(monkeypatch, tmp_path):
     monkeypatch.setitem(docmap.INDEXES, "Maya", lambda: [("Bevel options", "https://d/x/bevel.htm"), ("Bridge edges", "https://d/x/bridge.htm")])
     monkeypatch.setattr(guides, "GUIDE_DIR", tmp_path)
     monkeypatch.setattr(guides, "load_all", lambda: gs)
-    monkeypatch.setattr(guides, "_doc_text", lambda u: "x" * 500)
+    monkeypatch.setattr(guides, "_doc_text", lambda u, *a: "x" * 500)
     monkeypatch.setattr(core, "curation_state", lambda: {})
     monkeypatch.setattr(core, "background_ok", lambda n=1: True)
     monkeypatch.setattr(core, "llm", lambda *a, **k: '{"r": {"0": 0, "1": -1, "2": 0}}')

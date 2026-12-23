@@ -304,7 +304,18 @@ def find_videos(query: str, n: int = 2) -> list[dict]:
 STUB_DOC = re.compile(r"docs\.unity3d\.com/.*Manual/com\.unity\.")
 
 
-def _doc_text(url: str | None) -> str:
+def doc_part(doc: str, name: str, n: int = 5000) -> str:
+    """긴 문서는 앞머리 + 기능 이름이 가장 많이 나오는 구간 — 앞 5천 자만 읽어 ZBrush Split·Merge 설명을 못 보고 틀린 옵션을 '확인'했음 (12/23)."""
+    if len(doc) <= n:
+        return doc
+    head, size = 1200, n - 1200
+    words = [w for w in re.findall(r"[a-z0-9]{3,}", name.lower()) if w not in ("and", "the", "modifier", "node")]
+    low = doc.lower()
+    at = max(range(head, max(head, len(doc) - size) + 1, 400), key=lambda i: sum(low.count(w, i, i + size) for w in words))
+    return doc[:head] + " … " + doc[at:at + size]
+
+
+def _doc_text(url: str | None, limit: int = 6000) -> str:
     if not url or STUB_DOC.search(url):
         return ""
     try:
@@ -315,12 +326,12 @@ def _doc_text(url: str | None) -> str:
         if md:
             r.encoding = "utf-8"
             t = re.sub(r"\A---.*?\n---\n|!\[[^\]]*\]\([^)]*\)|</?[a-z][^>]*>|[*#|]+", " ", r.text, flags=re.S)
-            return re.sub(r"\s+", " ", t).strip()[:6000]
+            return re.sub(r"\s+", " ", t).strip()[:limit]
         if r.encoding and r.encoding.lower() == "iso-8859-1":  # 문자셋 안 밝힌 페이지(Maxon) — 'ZBrushâs' 처럼 깨짐 (12/22)
             r.encoding = "utf-8"
         soup = BeautifulSoup(r.text, "html.parser")
         main = soup.find("main") or soup.find(attrs={"role": "main"}) or soup.body
-        return re.sub(r"\s+", " ", main.get_text(" ") if main else "")[:6000]
+        return re.sub(r"\s+", " ", main.get_text(" ") if main else "")[:limit]
     except Exception:
         return ""
 
@@ -411,7 +422,7 @@ def _tool_en(tool: str) -> str:
 def make_guide(tool: str, group: str, name: str, title_ko: str, url: str | None) -> dict | None:
     domain = next((d for d, cats in core.SEED_CATEGORIES.items() if any(tool in c for c in cats)), "3D DCC")
     videos = find_videos(f"{tool} {name} tutorial") or find_videos(f"{_tool_en(tool)} {name} tutorial") or find_videos(f"{name} tutorial")
-    doc = _doc_text(url)
+    doc = doc_part(_doc_text(url, 60000), name, 6000)
     site = _site_context(f"{tool} {name} {title_ko}")
     prompt = (site + (
         f"Write a Korean beginner-to-intermediate reference guide for: {tool} — {name}.\n"
@@ -666,7 +677,8 @@ def improve_order() -> list[dict]:
     cur = core.curation_state()
     searched_cut = "2026-12-20T12"  # 검색어 반영(제목·2페이지 보강)을 넣은 시각 — 그 전에 보강된 검색 노출 가이드는 30일을 기다리지 않고 한 번 더
     gs = [g for g in load_all() if ((g.get("improved_at") or "") < cut or (not g.get("doc_verdict") and _doc_url(g))
-                                    or ((g.get("improved_at") or "") < searched_cut and gsc.queries_for(f"/learn/{g['id']}/")))
+                                    or ((g.get("improved_at") or "") < searched_cut and gsc.queries_for(f"/learn/{g['id']}/"))
+                                    or ("answers" not in g and _doc_url(g) and gsc.near_queries(f"/learn/{g['id']}/")))  # 첫 페이지 끝: 검색 질문에 바로 답하기 (12/23)
           and cur.get("learn:" + g["id"]) != "hide"]  # 원문 없이 보강만 됐던 것도 한 번은 대조
 
     def score(g):  # 2026-12-13: 원문 대조 안 된 것(공식 문서 주소 있는 것) 먼저 — 확인되면 검색 색인 대상이 됨
@@ -735,7 +747,7 @@ def improve(max_n: int = 4) -> list[str]:
             break
         qs = gsc.queries_for(f"/learn/{g['id']}/")  # 실제로 이 가이드가 노출된 검색어 (2026-12-20)
         near = gsc.near_queries(f"/learn/{g['id']}/")  # 검색 2페이지 근처 검색어 — 본문이 이 질문에 답하게
-        doc = _doc_text(_doc_url(g))
+        doc = doc_part(_doc_text(_doc_url(g), 60000), g["name"])
         doc = doc if len(doc.strip()) >= 400 else ""  # 검색 주소·JS 페이지는 빈 글(공백 1자) — 그걸 문서로 넘겨 AI가 문서 없이 '확인'을 줬음 (12/14)
         if not doc and not qs and not near:
             # 12/22: 하루 보강 200개 중 164개가 문서 못 읽음(Maya·ZBrush JS 매뉴얼) — 색인 허용을 못 얻는 호출이라 AI 안 부름.
@@ -761,6 +773,10 @@ def improve(max_n: int = 4) -> list[str]:
                  '(keep the tool and feature name; no clickbait). Write official names with official capitalization '
                  '(Blender, Weighted Normal, FBX — never lowercase search-style like "blender poke face"), keep shortcuts as written '
                  '(Separate (P)), never repeat a word, and never rename the feature into a different one,\n' if qs else "")
+            + (f' "answers": 2-4 {{"q","a"}} — direct answers to what people searched ({near}). q = the question in natural Korean, '
+               'a = 1-3 Korean sentences giving the exact menu path or shortcut first. If the searchers want a different feature than this guide '
+               '(e.g. "convert curve to mesh" on a node guide), answer that too — but only facts the documentation text above states; otherwise omit,\n'
+               if near and doc and not g.get("answers") else "")
             + ' "summary": 90-150 Korean chars for search results — what it does + when to use it, tool and feature names included,\n'
               ' "checked": short Korean note of what you corrected (or "확인함 — 수정 없음"),\n'
               ' "verdict": "ok" ONLY if the documentation text above itself names this feature and its menu/command names, and every step (after your fixes) agrees with it — general knowledge does not count, '
@@ -768,7 +784,7 @@ def improve(max_n: int = 4) -> list[str]:
         try:
             out = core._parse_json(core.llm(prompt, system="You are a meticulous senior 3D instructor and editor."
                                             + core.playbook("seo_writing", "humanize_ko", limit=7000),
-                                            max_tokens=1600, json_mode=True))
+                                            max_tokens=2400, json_mode=True))
         except core.LLMBudgetExceeded:
             break
         except Exception as e:  # noqa: BLE001
@@ -788,6 +804,9 @@ def improve(max_n: int = 4) -> list[str]:
         mi = [fx(_text(x)) for x in (out.get("mistakes") or []) if x and "→" in _text(x)]
         if len(mi) >= len(g.get("mistakes") or []):
             new["mistakes"] = mi[:4]
+        if near and not g.get("answers"):  # 빈 목록도 저장 — 같은 가이드를 매번 다시 고르지 않게
+            new["answers"] = [{"q": fx(str(x["q"])).strip(), "a": fx(str(x["a"])).strip()} for x in (out.get("answers") or [])
+                              if doc and isinstance(x, dict) and x.get("q") and len(str(x.get("a", ""))) >= 20][:4]
         sm = fx(str(out.get("summary", ""))).strip()
         if 60 <= len(sm) <= 170:  # 검색 결과 설명 (SEO 규칙에 맞춰 다듬은 것)
             new["summary"] = sm
@@ -822,5 +841,6 @@ def improve(max_n: int = 4) -> list[str]:
             core._save_json(GUIDE_DIR / f"{g['id']}.json", new)
             done.append(g["title"])
         else:
-            core._save_json(GUIDE_DIR / f"{g['id']}.json", {**g, "improved_at": new["improved_at"], "improve_note": "보강 실패 — 다음 차례에 다시"})
+            core._save_json(GUIDE_DIR / f"{g['id']}.json", {**g, "improved_at": new["improved_at"], "improve_note": "보강 실패 — 다음 차례에 다시",
+                                                                "answers": g.get("answers") or []})
     return done
