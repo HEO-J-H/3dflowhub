@@ -5,17 +5,17 @@
   "group": "USD Composer",
   "name": "Snap and align tools",
   "title": "스냅·정렬 도구",
-  "summary": "NVIDIA Omniverse에서 오브젝트의 위치와 방향을 정밀하게 맞추는 Snap 및 Align 도구입니다. 복잡한 3D 장면에 에셋을 정확하고 빠르게 배치할 때 씁니다.",
+  "summary": "NVIDIA Omniverse에서 지오메트리, Primitive, Grid에 오브젝트를 정밀하게 맞추는 Snap Tool 기능입니다. 복잡한 3D 장면에 에셋을 정확하고 빠르게 배치할 때 씁니다.",
   "when": [
-    "여러 개의 건축 부재나 프롭을 빈틈없이 붙여야 할 때",
-    "특정 오브젝트의 표면에 다른 오브젝트의 면을 정렬할 때",
-    "Grid 기준점에 맞춰 에셋을 빠르게 배치할 때"
+    "오브젝트를 Grid 교차점에 맞춰 정확하게 배치할 때",
+    "다른 오브젝트의 표면, 정점, 모서리에 에셋을 붙일 때",
+    "여러 오브젝트를 선택해 상대적 간격을 유지하며 이동할 때"
   ],
   "steps": [
-    "Omniverse Viewport 상단 툴바에서 Snap 및 Align 아이콘을 활성화합니다.",
-    "정렬하거나 스냅할 소스 오브젝트를 선택합니다.",
-    "Align 패널을 열어 정렬 기준축인 X, Y, Z를 지정합니다.",
-    "대상 오브젝트를 지정해 위치와 회전을 일치시킵니다."
+    "툴바나 트랜스폼 컨텍스트 메뉴에서 자석 아이콘을 누르거나 S 키를 눌러 Snap Tool을 활성화한다.",
+    "Mouse 우클릭으로 Snap Rollout을 열어 Curve, Edge, Grid, Prim, Surface, Vertex 중 원하는 스냅 모드를 선택한다.",
+    "Explicit Transform 모드 외의 다른 모드에서는 피벗의 매니퓰레이터를 사용해 선택한 오브젝트를 이동한다.",
+    "여러 오브젝트를 선택한 상태라면 Keep Spacing 옵션을 켜서 상대적 간격을 유지하며 그룹으로 이동한다."
   ],
   "params": [
     {
@@ -41,34 +41,33 @@
   ],
   "examples": [
     {
-      "title": "벽면에 액자 걸기",
+      "title": "Grid에 맞춰 오브젝트 배치하기",
       "steps": [
-        "액자 오브젝트를 선택한다.",
-        "Snap to Surface 기능을 켠다.",
-        "벽면 오브젝트 위로 액자를 이동해 표면에 밀착시킨다."
+        "툴바의 자석 아이콘이나 S 키를 눌러 Snap Tool을 켠다.",
+        "Snap Rollout에서 Grid 모드를 선택한다.",
+        "오브젝트를 이동해 Grid 교차점에 맞춘다."
       ]
     },
     {
-      "title": "건축 기둥 간격 맞추기",
+      "title": "표면에 에셋 붙이기",
       "steps": [
-        "기준이 되는 기둥을 배치한다.",
-        "Grid Snap 간격을 설정한다.",
-        "Move 툴로 Grid 선에 맞춰 기둥을 복제한다."
+        "Snap Rollout에서 Surface 모드를 선택한다.",
+        "배치할 오브젝트를 이동해 다른 오브젝트 표면에 밀착시킨다."
       ]
     },
     {
-      "title": "바닥에 소품 배치하기",
+      "title": "다중 오브젝트 간격 유지하며 이동하기",
       "steps": [
-        "배치할 소품을 선택한다.",
-        "Snap to Grid 기능을 켠다.",
-        "바닥 면을 기준으로 위치를 맞춘다."
+        "여러 오브젝트를 함께 선택한다.",
+        "Keep Spacing 옵션을 활성화한다.",
+        "상대적 간격을 유지한 채 그룹으로 이동한다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 피벗 위치가 엉뚱한 곳에 있음 → 피벗을 바닥으로 재설정 후 스냅 사용",
-    "스냅이 작동하지 않음 → 툴바에서 Snap 기능이 켜져 있는지 확인",
-    "표면 정렬 시 에셋이 파묻힘 → Bounding Box 옵션과 Offset 값 조정"
+    "스냅이 작동하지 않음 → 툴바의 자석 아이콘이나 S 키로 Snap Tool이 켜져 있는지 확인한다.",
+    "변형 핸들을 잡고 움직여서 스냅이 안 됨 → Explicit Transform 외의 모드에서는 피벗의 매니퓰레이터를 사용해 이동한다.",
+    "USD Explorer에서 특정 모드가 안 됨 → Curve, Edge, Vertex 모드는 USD Explorer에서 지원하지 않으므로 다른 모드를 사용한다."
   ],
   "related": [
     "Transform Gizmo",
@@ -97,10 +96,13 @@
     "Align"
   ],
   "at": "2026-11-01T00:23:59.554116+00:00",
-  "improved_at": "2026-12-17T04:44:29.747508+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-23T19:10:32.501321+00:00",
+  "improve_note": "공식 문서의 Snap Tool 활성화 방법, S 키 단축키, 모드별 상세 내용(Explicit Transform, Grid, Surface, Keep Spacing 등)에 맞춰 내용을 수정함.",
   "vid_ok": "2026-12-21T18:52:01+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Snap%20and%20align%20tools"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Snap%20and%20align%20tools",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:10:32.501321+00:00",
+  "checked_by": "ai-doc"
 }

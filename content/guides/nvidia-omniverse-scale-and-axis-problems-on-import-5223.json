@@ -5,18 +5,17 @@
   "group": "문제 해결",
   "name": "Scale and axis problems on import",
   "title": "불러오니 크기·방향이 틀릴 때",
-  "summary": "NVIDIA Omniverse에서 3D 에셋을 임포트할 때 발생하는 단위 및 축 불일치 문제를 해결하여 다른 DCC 툴과 씬 크기를 통일합니다.",
+  "summary": "NVIDIA Omniverse에서 UsdGeom.SetStageUpAxis로 USD 스테이지의 수직 축 메타데이터를 설정하여 다른 DCC 툴과 축 방향을 맞추는 방법을 설명합니다.",
   "when": [
-    "Blender나 3ds Max에서 만든 모델을 Omniverse USD 파일로 내보냈을 때 크기가 너무 크거나 작을 때",
-    "임포트한 에셋의 상단 방향이 뒤집혀 있거나 누워 있을 때",
-    "USD Composer Viewport에서 다른 파트들과 기준 단위가 맞지 않을 때"
+    "Blender나 3ds Max에서 가져온 3D 모델의 수직 축이 맞지 않을 때",
+    "USD 스테이지의 기본 업축을 Y축에서 Z축으로 변경하려 할 때",
+    "임포트한 에셋의 방향을 Python Script로 제어할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 프로젝트 파일 열기",
-    "Stage 패널에서 문제가 있는 에셋 선택",
-    "Property 패널에서 Transform 항목 찾기",
-    "Up-Axis 및 Scale 값 조정",
-    "변경 사항 저장"
+    "pxr 라이브러리에서 Usd 및 UsdGeom 모듈 임포트하기",
+    "Usd.Stage.CreateInMemory() 메서드로 메모리 내 USD 스테이지 생성하기",
+    "UsdGeom.SetStageUpAxis 함수와 UsdGeom.Tokens의 축 토큰을 이용해 업축 설정하기",
+    "UsdGeom.GetStageUpAxis 함수로 스테이지에 올바른 업축이 적용되었는지 확인하기"
   ],
   "params": [
     {
@@ -38,35 +37,32 @@
   ],
   "examples": [
     {
-      "title": "Blender 캐릭터 에셋이 누워있을 때 축 변경하기",
+      "title": "Python으로 USD 스테이지 업축을 Z축으로 설정하기",
       "steps": [
-        "USD Composer에서 캐릭터 에셋 선택",
-        "Property 패널에서 Up-Axis 설정 변경",
-        "Rotation 값에서 X축 회전 보정 적용",
-        "Viewport에서 정렬 상태 확인"
+        "Usd.Stage.CreateInMemory로 새 스테이지 생성",
+        "UsdGeom.Tokens.z를 이용해 업축 토큰 지정",
+        "UsdGeom.SetStageUpAxis에 스테이지와 토큰 전달"
       ]
     },
     {
-      "title": "건축 씬에서 10배 크게 들어온 가구 크기 맞추기",
+      "title": "설정된 업축 메타데이터를 USDA 문자열로 확인하기",
       "steps": [
-        "문제의 가구 Prim 선택",
-        "Property 패널의 Scale 항목 찾기",
-        "값을 조절하여 실제 미터 단위 크기로 축소"
+        "stage.GetRootLayer().ExportToString() 호출",
+        "출력된 USD ASCII 데이터에서 upAxis 설정 확인"
       ]
     },
     {
-      "title": "미터 단위가 맞지 않아 오브젝트가 작게 보일 때",
+      "title": "UsdGeom.GetStageUpAxis로 현재 업축 검증하기",
       "steps": [
-        "Stage 패널에서 루트 프림 선택",
-        "Property 패널에서 Meters Per Unit 설정 확인",
-        "단위 비율을 수정하여 씬 크기 통일"
+        "UsdGeom.GetStageUpAxis 함수에 스테이지 전달",
+        "반환된 값이 지정한 축 토큰과 일치하는지 확인"
       ]
     }
   ],
   "mistakes": [
-    "DCC 툴에서 Apply Scale을 하지 않고 Export → USD Composer에서 Scale 파라미터로 잡기 힘든 왜곡 발생. DCC에서 크기 초기화 후 재내보내기",
-    "Z-up 툴과 Y-up 툴 간의 변환 오류 무시 → Import 옵션에서 올바른 축 매핑 적용하기",
-    "단위 미설정으로 인한 크기 오류 → Meters Per Unit 값을 확인하고 씬에 맞게 수정하기"
+    "잘못된 토큰 지정 → UsdGeom.Tokens.z 대신 유효하지 않은 문자열 입력 시 발생. UsdGeom.Tokens에 정의된 토큰 사용하기",
+    "스테이지 객체 누락 → 함수 호출 시 올바른 Usd.Stage Instance를 전달하지 않으면 오류 발생. 스테이지 생성 여부 먼저 확인하기",
+    "업축 메타데이터 불일치 → 기존 오브젝트의 회전값은 자동으로 바뀌지 않으므로 필요 시 추가 변환 적용하기"
   ],
   "related": [
     "USD",
@@ -93,10 +89,13 @@
     "Window"
   ],
   "at": "2026-11-02T00:47:45.523678+00:00",
-  "improved_at": "2026-12-17T19:07:21.922932+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-23T19:11:16.678603+00:00",
+  "improve_note": "공식 문서의 Python API 및 UsdGeom.SetStageUpAxis 사용법을 반영해 절차와 설명을 수정함.",
   "vid_ok": "2026-12-21T17:22:26+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Scale%20and%20axis%20problems%20on%20import"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Scale%20and%20axis%20problems%20on%20import",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:11:16.678603+00:00",
+  "checked_by": "ai-doc"
 }

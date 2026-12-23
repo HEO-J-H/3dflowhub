@@ -5,17 +5,17 @@
   "group": "개발",
   "name": "Kit Python commands and undo",
   "title": "Kit 명령·실행 취소",
-  "summary": "NVIDIA Omniverse Kit 환경에서 Python Script로 실행한 명령어를 작업 역사에 기록하고 되돌리기를 구현하는 방법입니다. 커스텀 툴 개발 시 실행 취소 기능을 지원할 때 씁니다.",
+  "summary": "NVIDIA Omniverse Kit의 Commands Extension에서 UI 작업을 Python 코드로 변환하는 기능입니다. UI 조작에 대응하는 Python Command를 확인하고 클립보드에 복사할 때 씁니다.",
   "when": [
-    "Python Script로 다수의 USD 프림을 생성하거나 수정할 때",
-    "커스텀 툴 개발 중 Undo/Redo 기능을 지원해야 할 때",
-    "복잡한 일괄 처리 작업 후 작업을 안전하게 되돌리고 싶을 때"
+    "Omniverse UI 조작을 대응하는 Python 코드로 변환할 때",
+    "실행된 Command를 히스토리에서 검색하고 클립보드에 복사할 때",
+    "커스텀 툴 개발 과정에서 Command 기록을 확인하고 관리할 때"
   ],
   "steps": [
-    "Window 패널에서 Developer 메뉴를 열고 Script Editor를 선택합니다.",
-    "omni.kit.commands 모듈을 임포트합니다.",
-    "omni.kit.commands.execute() 함수로 명령어를 실행합니다.",
-    "Ctrl+Z를 눌러 실행 취소가 정상 동작하는지 테스트합니다."
+    "상단 메뉴 바에서 Window → Commands를 클릭하여 Commands Extension 창을 엽니다.",
+    "Search commands 입력창에서 실행할 작업을 검색합니다.",
+    "Top-level commands 또는 Selected commands 버튼을 클릭하여 파이프라인 Script를 클립보드에 복사합니다.",
+    "복사한 Python Script를 Script Editor에 붙여넣어 작업을 재현합니다."
   ],
   "params": [
     {
@@ -33,34 +33,31 @@
   ],
   "examples": [
     {
-      "title": "USD 프림 생성",
+      "title": "Command 검색",
       "steps": [
-        "Script Editor 창을 엽니다.",
-        "omni.kit.commands.execute('CreatePrim', prim_type='Cube') 코드를 작성합니다.",
-        "코드를 실행하여 큐브를 생성하고 Undo 스택에 등록합니다."
+        "Commands 창의 검색창에 찾고자 하는 Command 키워드를 입력합니다.",
+        "실행된 UI 작업과 매칭되는 Python Command를 확인합니다."
       ]
     },
     {
-      "title": "속성 변경",
+      "title": "Script 복사",
       "steps": [
-        "오브젝트 트랜스폼 값을 변경하는 코드를 작성합니다.",
-        "omni.kit.commands.execute 함수로 감싸서 실행합니다.",
-        "Ctrl+Z로 이전 위치로 돌아가는지 확인합니다."
+        "히스토리 목록에서 원하는 Command를 선택합니다.",
+        "Selected commands를 눌러 해당 Python Script만 클립보드로 복사합니다."
       ]
     },
     {
-      "title": "커스텀 명령어 등록",
+      "title": "히스토리 초기화",
       "steps": [
-        "BaseCommand 클래스를 상속받아 커스텀 클래스를 작성합니다.",
-        "do()와 undo() 메서드를 구현하여 실행과 복원 로직을 정의합니다.",
-        "omni.kit.commands.register_command() 함수로 시스템에 등록합니다."
+        "Commands 창 상단의 Clear History를 클릭합니다.",
+        "기록된 모든 Command 히스토리를 비웁니다."
       ]
     }
   ],
   "mistakes": [
-    "일반 Python 내장 함수나 USD API를 직접 호출함 → Undo 스택에 등록되지 않으므로 항상 omni.kit.commands를 사용하세요.",
-    "커스텀 명령어 정의 시 undo/redo 메서드를 누락함 → BaseCommand 클래스를 상속받아 두 메서드를 모두 구현하세요.",
-    "명령어 인자 형식이 잘못됨 → execute 함수의 인자값 타입을 확인하여 올바른 값을 전달하세요."
+    "Commands 창을 찾지 못함 → 상단 메뉴 바의 Window에서 Commands를 선택하세요.",
+    "전체 Script가 복사됨 → 특정 Command만 복사하려면 히스토리에서 항목을 선택한 뒤 Selected commands를 누르세요.",
+    "히스토리가 비워지지 않음 → Clear History 버튼을 클릭하여 기록을 초기화하세요."
   ],
   "related": [
     "Script Editor",
@@ -84,10 +81,13 @@
     "Developer"
   ],
   "at": "2026-11-01T10:54:52.479376+00:00",
-  "improved_at": "2026-12-17T14:16:38.053258+00:00",
-  "improve_note": "summary 글자 수를 90~150자로 조정하고 steps와 examples의 문장을 간결하게 다듬음",
+  "improved_at": "2026-12-23T19:10:54.949528+00:00",
+  "improve_note": "제공된 공식 문서(Command History) 내용을 바탕으로 메뉴 경로를 Window > Commands로 수정하고 불필요한 가상 API 내용을 제거함.",
   "vid_ok": "2026-12-21T16:22:02+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Kit%20Python%20commands%20and%20undo"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Kit%20Python%20commands%20and%20undo",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:10:54.949528+00:00",
+  "checked_by": "ai-doc"
 }

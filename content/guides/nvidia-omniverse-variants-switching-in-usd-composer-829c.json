@@ -5,18 +5,17 @@
   "group": "USD Composer",
   "name": "Variants switching in USD Composer",
   "title": "Variant 전환하기",
-  "summary": "NVIDIA Omniverse USD Composer의 Variant Set 기능으로 하나의 모델 데이터에서 다양한 디자인 옵션을 실시간으로 바꿉니다. 여러 파일을 따로 관리하지 않고 효율적으로 전환할 때 씁니다.",
+  "summary": "NVIDIA Omniverse USD Composer에서 Variant Editor를 활용해 USD 파일의 Variant와 Variant Set을 추가, 삭제, 수정하는 기능을 설명합니다. 여러 디자인 옵션을 하나의 에셋으로 관리할 때 씁니다.",
   "when": [
-    "Client 미팅에서 자동차 컬러나 휠 디자인을 실시간으로 바꿔가며 보여줄 때",
-    "건축 실내 시각화에서 마감재 옵션을 빠르게 비교할 때",
-    "게임 캐릭터나 프롭의 파츠 교체 버전을 한 파일로 묶어 관리할 때"
+    "하나의 USD 파일 안에서 여러 디자인 옵션을 효율적으로 전환할 때",
+    "Client 미팅에서 자동차 컬러나 마감재를 실시간으로 바꿀 때",
+    "프림과 속성을 Variant Set으로 묶어 체계적으로 관리할 때"
   ],
   "steps": [
-    "USD Composer를 실행하고 Variant Set이 포함된 USD 파일을 불러온다.",
-    "Stage 패널에서 Variant Set이 설정된 프림을 선택한다.",
-    "Properties 패널에서 Variant Sets 목록을 확인한다.",
-    "드롭다운 메뉴에서 원하는 Variant 옵션을 골라 Viewport에 즉시 반영한다.",
-    "필요시 애니메이션 Timeline과 연동해 프레임별로 Variant가 바뀌도록 설정한다."
+    "Extension Manager를 열고 Variant Editor를 검색하여 설치하고 활성화한다.",
+    "Tools 패널에서 Variants → Variant Editor를 선택해 Variant Editor 창을 연다.",
+    "창 상단의 Variant Set Prim Location 필드에서 대상 프림을 지정한다.",
+    "좌측 Variant Set List에서 Variant Set을 추가하고, 우측 Prim List에서 프림과 속성을 관리한다."
   ],
   "params": [
     {
@@ -38,34 +37,31 @@
   ],
   "examples": [
     {
-      "title": "자동차 외장 컬러 및 휠 교체",
+      "title": "자동차 외장 컬러 변동 세트 구성",
       "steps": [
-        "Stage 패널에서 자동차 메인 바디 프림을 선택한다.",
-        "Properties 패널의 Variant Sets에서 PaintColor를 Red에서 Blue로 바꾼다.",
-        "휠 프림을 선택하고 WheelStyle Variant를 Sport로 전환한다."
+        "Stage나 Viewport에서 자동차 프림을 우클릭하고 Add → Add Variant를 선택한다.",
+        "Variant Editor 좌측 목록에서 새로운 Variant Set과 Variant를 추가한다."
       ]
     },
     {
-      "title": "실내 가구 마감재 변경",
+      "title": "실내 가구 마감재 옵션 관리",
       "steps": [
-        "Stage 패널에서 식탁 프림을 선택한다.",
-        "Properties 패널의 Variant Sets에서 Material 속성을 찾는다.",
-        "옵션을 Oak에서 Walnut으로 변경해 목재 톤을 바꾼다."
+        "Content Browser에서 에셋을 우클릭하고 Create Variant Set을 선택한다.",
+        "Variant Editor 창에서 세부 프림과 속성을 추가해 마감재를 연결한다."
       ]
     },
     {
-      "title": "건축물 창호 옵션 비교",
+      "title": "건축물 창호 디자인 전환 설정",
       "steps": [
-        "Stage 패널에서 건물 외벽 프림 그룹을 선택한다.",
-        "Properties 패널의 Variant Sets에서 WindowFrame 옵션을 연다.",
-        "프레임 재질을 알루미늄에서 우드 타입으로 전환한다."
+        "Properties 패널의 Variants 섹션에서 Edit Variant 버튼을 눌러 에디터를 호출한다.",
+        "Variant 목록에서 특정 옵션을 선택해 프림 속성을 변경한다."
       ]
     }
   ],
   "mistakes": [
-    "잘못된 프림 선택 → Stage 패널에서 Variant Set이 정의된 정확한 프림을 선택했는지 확인한다.",
-    "파일 저장 시 설정 유실 → USD 파일이 올바른 레이어 구조로 저장되었는지 확인한다.",
-    "옵션이 비활성화된 경우 → 속성 잠금 상태나 읽기 전용 레이어 여부를 점검한다."
+    "참조(Reference)나 페이로드(Payload) 내부의 Variant가 편집되지 않아요 → 원본 파일에서 직접 편집해야 한다.",
+    "변경 사항이 유지되지 않고 되돌리기(Undo/Redo)가 안 돼요 → 현재 Variant Editor는 Undo/Redo를 지원하지 않으므로 주의해서 작업한다.",
+    "다른 레이어의 Variant가 수정되지 않아요 → 현재 작성 레이어(Authoring Layer)에 있는 Variant만 수정할 수 있는지 확인한다."
   ],
   "related": [
     "USD",
@@ -91,10 +87,13 @@
     "defects": [],
     "fix_hint": "USD Composer의 Variant 전환 가이드로서 Stage 및 Properties 패널 경로와 활용 사례가 정확하게 작성되었습니다."
   },
-  "improved_at": "2026-12-17T06:15:05.993980+00:00",
-  "improve_note": "한국어 AI 투를 정제하고 검색용 요약문을 가이드라인에 맞게 조정함",
+  "improved_at": "2026-12-23T19:10:35.027920+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 단계를 수정하고, 실행 및 설정 과정을 바로잡았다.",
   "vid_ok": "2026-12-21T15:22:01+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Variants%20switching%20in%20USD%20Composer"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Variants%20switching%20in%20USD%20Composer",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:10:35.027920+00:00",
+  "checked_by": "ai-doc"
 }

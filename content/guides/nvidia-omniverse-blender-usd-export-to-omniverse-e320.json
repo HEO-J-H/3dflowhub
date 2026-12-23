@@ -5,18 +5,18 @@
   "group": "연결",
   "name": "Blender USD export to Omniverse",
   "title": "Blender → USD → Omniverse",
-  "summary": "NVIDIA Omniverse와 Blender 간 USD 포맷을 활용해 3D 에셋을 내보내고 실시간 협업 파이프라인을 구축하는 방법입니다. 로컬 작업물을 USD로 변환하여 에셋을 공유할 때 씁니다.",
+  "summary": "Blender의 USD Exporter를 활용해 3D 에셋을 USD 파일로 내보내고 NVIDIA Omniverse에서 활용하는 방법입니다. 씬 데이터를 외부로 공유할 때 씁니다.",
   "when": [
-    "Blender에서 제작한 3D 에셋을 NVIDIA Omniverse 플랫폼으로 내보내 실시간 렌더링 및 시뮬레이션을 할 때",
-    "여러 Designer가 동시에 같은 씬을 수정하는 실시간 공동 작업 파이프라인을 구축할 때",
-    "USD 포맷을 활용해 복잡한 3D 씬 데이터와 재질을 다른 DCC 툴과 공유할 때"
+    "Blender에서 제작한 3D 씬과 에셋을 USD 포맷으로 변환해 NVIDIA Omniverse로 가져올 때",
+    "애니메이션 데이터를 포함해 USD 파일로 내보낼 때",
+    "선택된 오브젝트만 골라서 USD 에셋으로 저장할 때"
   ],
   "steps": [
-    "Blender에서 File 메뉴 → Export → Universal Scene Description (.usd, .usda, .usdc) 경로를 누릅니다.",
+    "Blender에서 File → Export → Universal Scene Description (.usd, .usda, .usdc) 경로를 누릅니다.",
     "Export USD 창에서 저장할 파일 경로와 이름을 지정합니다.",
-    "Include 패널에서 UVs, Normals, Materials 옵션을 체크합니다.",
+    "필요에 따라 Include Selection Only 또는 Animation 옵션을 설정합니다.",
     "오른쪽 상단의 Export USD 버튼을 클릭해 파일을 저장합니다.",
-    "NVIDIA Omniverse 앱을 실행하고 File 메뉴에서 내보낸 USD 파일을 불러옵니다."
+    "NVIDIA Omniverse 앱에서 내보낸 USD 파일을 불러옵니다."
   ],
   "params": [
     {
@@ -46,35 +46,31 @@
   ],
   "examples": [
     {
-      "title": "건축 시각화 에셋 전송",
+      "title": "USD 파일로 에셋 Export",
       "steps": [
-        "Blender에서 건물 모델링과 기본 머티리얼을 세팅합니다.",
-        "File 메뉴에서 USD Export 옵션을 실행합니다.",
-        "Materials 옵션을 켠 후 USD 파일로 저장합니다.",
-        "NVIDIA Omniverse에서 USD 파일을 열고 실시간 패스 Tracing 렌더링을 확인합니다."
+        "Blender에서 내보낼 모델링 오브젝트를 선택합니다.",
+        "File → Export 메뉴에서 USD 형식을 선택해 저장합니다."
       ]
     },
     {
-      "title": "실시간 에셋 검토",
+      "title": "선택된 오브젝트만 제한하여 Export",
       "steps": [
-        "Blender에서 소품 모델링의 스케일과 트랜스폼을 정리합니다.",
-        "USD 포맷으로 에셋을 내보냅니다.",
-        "Omniverse 뷰어에 파일을 불러와 라이팅과 표면 질감을 점검합니다."
+        "Export USD 설정 패널을 엽니다.",
+        "Include Selection Only 옵션을 켠 뒤 파일을 저장합니다."
       ]
     },
     {
-      "title": "다중 DCC 파이프라인 연동",
+      "title": "애니메이션 데이터 포함하여 Export",
       "steps": [
-        "Blender 캐릭터 모델의 뼈대와 메시를 USD로 변환합니다.",
-        "Nucleus 서버 환경에 맞추어 에셋 경로를 정돈합니다.",
-        "Omniverse 기반 다른 시뮬레이션 툴과 데이터를 연동합니다."
+        "애니메이션이 포함된 씬에서 USD Export 패널을 엽니다.",
+        "Animation 옵션을 체크하고 USD 파일로 저장합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 스케일이 찌그러져 나옴 → 오브젝트 모드에서 Ctrl+A를 누른 뒤 Apply Scale을 실행하고 다시 내보낸다.",
-    "텍스처나 머티리얼이 깨짐 → USD Export 설정에서 Materials 옵션이 켜져 있는지 확인하고 텍스처 경로를 점검한다.",
-    "애니메이션이 재생되지 않음 → Export 설정의 Animation 옵션이 켜져 있는지 확인한다."
+    "텍스처나 파일 경로가 어긋남 → Relative Paths 옵션을 확인하거나 절대 경로를 사용한다.",
+    "보이지 않던 오브젝트가 출력됨 → Blender USD Exporter는 현재 보이고 지원되는 모든 오브젝트를 내보내므로 불필요한 오브젝트는 숨긴다.",
+    "애니메이션 프레임이 잘림 → Animation 옵션이 켜져 있는지 확인한다."
   ],
   "related": [
     "Universal Scene Description",
@@ -104,10 +100,13 @@
     "defects": [],
     "fix_hint": "공식 영문 UI 경로와 트러블슈팅 가이드를 명확하게 유지하여 작성합니다."
   },
-  "improved_at": "2026-12-17T07:46:59.330770+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-23T19:10:45.828117+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 지원하지 않는 옵션을 수정하고, 실제 문서에 명시된 기능 위주로 단계를 간소화함.",
   "vid_ok": "2026-12-21T19:12:23+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Blender%20USD%20export%20to%20Omniverse"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Blender%20USD%20export%20to%20Omniverse",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:10:45.828117+00:00",
+  "checked_by": "ai-doc"
 }

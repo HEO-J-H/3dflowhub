@@ -5,17 +5,17 @@
   "group": "USD Composer",
   "name": "Performance tips for large scenes",
   "title": "큰 장면 가볍게 다루기",
-  "summary": "NVIDIA Omniverse에서 거대한 3D 씬을 다룰 때 발생하는 병목을 줄이고 실시간 성능을 최적화하는 가이드입니다. 복잡한 지오메트리와 많은 수의 Instance를 효율적으로 관리합니다.",
+  "summary": "NVIDIA Omniverse Kit Extension인 Scene Optimizer로 USD 수준에서 거대한 3D 씬을 가볍게 최적화하는 방법을 다룹니다.",
   "when": [
-    "수백만 개 이상의 폴리건과 에셋이 포함된 대규모 건축 도시 시각화 신을 작업할 때",
-    "실시간 패스 Tracing이나 Viewport 네비게이션 시 프레임 레이트가 떨어질 때",
-    "협업 중 여러 부서에서 가져온 USD 에셋이 메모리를 과도하게 점유할 때"
+    "수백만 개 이상의 폴리건과 에셋이 포함된 대규모 씬을 작업할 때",
+    "실시간 Viewport 탐색 중 프레임 레이트가 떨어질 때",
+    "USD 에셋이 메모리를 과도하게 점유할 때"
   ],
   "steps": [
-    "Omniverse Viewport 설정에서 Display Quality를 낮추거나 필요한 렌더 패스만 켠다.",
-    "Stage 패널에서 불필요한 Light와 숨겨진 오브젝트를 비활성화하여 드로우 콜을 줄인다.",
-    "대량의 반복 오브젝트는 Instanceable 기능을 켜서 USD Instancing으로 바꾼다.",
-    "메모리 절약을 위해 고해상도 텍스처는 UDIM을 쓰거나 압축 포맷(TX/KTX2)으로 변환해 로드한다."
+    "Extensions 메뉴에서 Scene Optimizer 키트 익스텐션을 활성화한다.",
+    "Stage 패널에서 최적화할 USD 에셋을 선택한다.",
+    "Scene Optimizer 인터페이스에서 최적화할 프로세스 옵션을 개별 또는 조합하여 설정한다.",
+    "실행 버튼을 눌러 씬을 가벼운 표현으로 변환하고 Viewport 성능을 확인한다."
   ],
   "params": [
     {
@@ -44,31 +44,28 @@
       "title": "대규모 숲 신 최적화",
       "steps": [
         "Stage 패널에서 나무 에셋들을 선택한다.",
-        "속성 창에서 Instanceable 체크박스를 켠다.",
-        "카메라 거리별로 LOD 모델을 연결해 원거리 나무의 폴리건 부하를 줄인다."
+        "Scene Optimizer를 열어 인스턴스화 옵션을 적용한다."
       ]
     },
     {
       "title": "도시 건축물 신 실시간 프레임 확보",
       "steps": [
-        "Viewport 설정에서 RTX Real-Time 모드로 바꾼다.",
-        "반사와 그림자의 최대 샘플 수를 낮춘다.",
-        "보이지 않는 백그라운드 건물은 Visibility를 꺼서 렌더 연산에서 뺀다."
+        "도시 에셋을 Stage 패널에서 선택한다.",
+        "Scene Optimizer 기능으로 복잡한 지오메트리를 가벼운 표현으로 바꾼다."
       ]
     },
     {
-      "title": "대형 Interior 씬 텍스처 메모리 최적화",
+      "title": "대형 Interior 씬 메모리 최적화",
       "steps": [
-        "Texture Compression 옵션을 확인한다.",
-        "원시 텍스처를 TX 또는 KTX2 포맷으로 변환한다.",
-        "Omniverse Material Editor에서 압축된 텍스처로 다시 연결한다."
+        "실내 에셋이 포함된 USD 단위를 선택한다.",
+        "Scene Optimizer를 실행해 씬을 가볍게 변환한다."
       ]
     }
   ],
   "mistakes": [
-    "모든 에셋을 개별 지오메트리로 로드함 → Instanceable을 켜서 USD Instance 활용하기",
-    "원인 모를 렉 발생 시 텍스처 Resolution 확인 안 함 → 고해상도 원본 텍스처를 압축 포맷으로 교체하기",
-    "숨겨진 오브젝트를 씬에 그대로 둠 → Stage 패널에서 비활성화하여 드로우 콜 줄이기"
+    "모든 에셋을 개별 지오메트리로 로드함 → Scene Optimizer의 최적화 프로세스로 USD 표현 가볍게 만들기",
+    "원인 모를 렉 발생 시 씬 구조 확인 안 함 → Scene Optimizer 툴로 복잡한 씬 정리하기",
+    "무거운 씬을 그대로 렌더링함 → 익스텐션을 켜서 가벼운 표현으로 변환하기"
   ],
   "related": [
     "USD Instancing",
@@ -82,11 +79,14 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-01T01:04:01.306253+00:00",
-  "improved_at": "2026-12-17T06:15:26.614127+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-23T19:10:39.737718+00:00",
+  "improve_note": "공식 문서의 Scene Optimizer 킷 익스텐션 내용을 반영하여 단계와 기능을 수정함",
   "vid_ok": "2026-12-21T18:32:06+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Performance%20tips%20for%20large%20scenes",
-  "visuals_at": "2026-12-23T14:10:27+00:00"
+  "visuals_at": "2026-12-23T14:10:27+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:10:39.737718+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,18 +5,17 @@
   "group": "개발",
   "name": "Streaming a Kit app to the browser",
   "title": "Kit 앱을 브라우저로 스트리밍",
-  "summary": "NVIDIA Omniverse Kit 기반 앱을 웹 브라우저로 실시간 스트리밍하여 고성능 Workstation 없이도 어디서나 3D 씬을 확인하고 협업할 때 쓰는 기능입니다.",
+  "summary": "NVIDIA Omniverse Streaming을 사용하여 Kit 기반 앱을 웹 브라우저나 커스텀 웹 앱으로 실시간 스트리밍하고 RTX 렌더링 화면을 확인할 때 쓰는 기능입니다.",
   "when": [
-    "클라이언트나 팀원에게 별도의 프로그램 설치 없이 웹으로 실시간 3D 결과물을 보여줄 때",
-    "사양 제한이 있는 노트북에서 Omniverse Kit 기반 앱을 가볍게 구동할 때",
-    "원격지에서 웹 브라우저를 통해 다중 사용자가 동시에 3D 씬을 검토할 때"
+    "NVIDIA Omniverse Kit 기반 앱을 웹 브라우저로 실시간 스트리밍할 때",
+    "개발 중인 Kit 앱을 로컬 환경에서 테스트하고 디버깅할 때",
+    "웹 기반 커스텀 Application에 RTX 렌더링 화면을 연동할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse Launcher를 실행하고 원하는 Kit 기반 앱을 설치합니다.",
-    "스트리밍할 3D 씬을 열고, Window 메뉴에서 Extensions 패널을 엽니다.",
-    "Extensions 검색창에서 WebRTC 관련 익스텐션을 찾아 활성화합니다.",
-    "스트리밍 서버 패널에서 IP 주소와 포트 번호를 확인합니다.",
-    "Client PC의 웹 브라우저를 열고 해당 주소로 접속해 3D 화면을 확인합니다."
+    "Omniverse Kit 앱을 빌드하고 컨테이너화하여 스트리밍 환경을 준비합니다.",
+    "로컬 환경에서 컨테이너화된 Kit 앱을 실행하여 스트리밍 기능을 테스트하고 디버깅합니다.",
+    "NVIDIA RTX 렌더링 화면을 스트리밍 서버를 통해 송출합니다.",
+    "Client의 웹 브라우저에서 스트리밍 주소로 접속해 3D 화면을 확인합니다."
   ],
   "params": [
     {
@@ -42,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "원격 Client 실시간 디자인 리뷰",
+      "title": "로컬 환경에서 Kit 앱 스트리밍 테스트",
       "steps": [
-        "사무실 Workstation에서 Omniverse 씬과 스트리밍 서버를 켭니다.",
-        "Client에게 웹 접속 링크를 전달합니다.",
-        "Client가 브라우저로 접속해 실시간으로 화면을 돌려보며 피드백을 줍니다."
+        "컨테이너화된 Kit 앱을 로컬 환경에서 실행합니다.",
+        "웹 브라우저를 열어 로컬 스트리밍 주소로 접속합니다.",
+        "렌더링 화면과 지연 시간을 확인합니다."
       ]
     },
     {
-      "title": "모바일 기기에서 3D 에셋 확인",
+      "title": "웹 브라우저로 3D 씬 원격 검토",
       "steps": [
-        "Omniverse Kit 앱에서 스트리밍 설정을 활성화합니다.",
-        "태블릿이나 스마트폰의 브라우저에 접속 주소를 입력합니다.",
-        "터치 제스처로 3D 모델의 디테일과 재질을 확인합니다."
+        "서버에서 스트리밍 중인 Kit 앱에 접속 링크를 생성합니다.",
+        "웹 브라우저를 통해 원격지에서 접속합니다.",
+        "실시간으로 렌더링된 3D 씬을 확인합니다."
       ]
     },
     {
-      "title": "사무실 외부 협업 회의",
+      "title": "커스텀 웹 앱과 Kit 앱 연동",
       "steps": [
-        "회의실 노트북에서 원격 Workstation의 스트리밍 주소로 접속합니다.",
-        "대형 화면에 웹 브라우저를 띄워 실시간 렌더링 결과물을 공유합니다.",
-        "참석자들이 수정 사항을 제안하면 작업자가 즉시 반영합니다."
+        "개발 중인 커스텀 웹 기반 앱을 준비합니다.",
+        "Omniverse Streaming을 통해 RTX 렌더링 화면을 연결합니다.",
+        "웹 Application 내에서 스트리밍 화면을 구동합니다."
       ]
     }
   ],
   "mistakes": [
-    "방화벽이나 라우터 설정 문제로 접속이 안 됨 → 포트포워딩 설정 및 방화벽 예외 허용 확인",
-    "네트워크 지연으로 화면이 끊김 → Bitrate 값을 낮추거나 Resolution 조정",
-    "익스텐션 충돌로 스트리밍이 멈춤 → Extensions 패널에서 WebRTC 관련 Package 재시작"
+    "웹 브라우저에서 화면이 나타나지 않음 → 컨테이너 실행 상태와 네트워크 포트 확인",
+    "스트리밍 지연이 발생함 → 로컬 스트리밍 환경과 네트워크 연결 상태 점검",
+    "연결이 차단됨 → 방화벽 설정 및 스트리밍 서버 접속 권한 확인"
   ],
   "related": [
     "USD",
@@ -107,10 +106,13 @@
     "defects": [],
     "fix_hint": "공식 영문 UI 메뉴 경로와 설정을 정확하게 유지하며 실무 활용 사례를 명확히 작성합니다."
   },
-  "improved_at": "2026-12-17T14:17:41.619127+00:00",
-  "improve_note": "문서 미제공으로 일반적인 Omniverse WebRTC 스트리밍 절차에 맞춰 다듬음",
+  "improved_at": "2026-12-23T19:10:59.761121+00:00",
+  "improve_note": "제공된 공식 문서(Kit Application Streaming) 내용에 맞춰 빌드 및 컨테이너화, 로컬 스트리밍, 웹 브라우저 송출 단계로 내용을 수정했습니다.",
   "vid_ok": "2026-12-21T16:53:28+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Streaming%20a%20Kit%20app%20to%20the%20browser"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Streaming%20a%20Kit%20app%20to%20the%20browser",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:10:59.761121+00:00",
+  "checked_by": "ai-doc"
 }

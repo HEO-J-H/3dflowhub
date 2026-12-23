@@ -5,18 +5,19 @@
   "group": "AI",
   "name": "ACE digital humans overview",
   "title": "디지털 휴먼(ACE) 개념",
-  "summary": "NVIDIA Omniverse ACE(Avatar Cloud Engine) 마이크로서비스로 지능형 3D 디지털 휴먼과 실시간 AI Avatar를 제작하고 구동할 때 쓴다.",
+  "summary": "NVIDIA Omniverse RTX 실시간 렌더러로 사실적인 디지털 휴먼을 설정하고 피부 재질과 서브서피스 散射를 구현할 때 쓴다.",
   "when": [
-    "실시간 대화가 가능한 Interactive NPC나 가상 비서를 제작할 때",
-    "Audio 파일만으로 고품질 립싱크와 페이셜 애니메이션을 자동으로 생성할 때",
-    "클라우드 기반 AI 모델을 활용해 디지털 휴먼 반응 속도를 최적화할 때"
+    "실사 수준의 디지털 휴먼 캐릭터를 Omniverse 무대에 불러올 때",
+    "OmniSurfaceBase 재질로 피부 반사와 서브서피스 스캐터링을 설정할 때",
+    "UDIM 텍스처 시퀀스와 복합 유틸리티 맵을 적용해 렌더링 디테일을 높일 때"
   ],
   "steps": [
-    "Omniverse Launcher를 열고 Nucleus 서버와 Audio2Face 익스텐션을 설치한다.",
-    "Audio2Face 패널에서 USD 포맷의 3D 캐릭터 모델을 불러온다.",
-    "소스 Audio 파일을 입력하거나 실시간 마이크 입력을 연결한다.",
-    "Audio2Face AI 네트워크를 켜서 음성에 맞춰 캐릭터 입모양과 표정이 움직이는지 확인한다.",
-    "필요한 경우 USD 파이프라인을 거쳐 외부 엔진으로 캐릭터를 내보낸다."
+    "Viewport Resolution를 UHD 또는 HD로 설정하고 파일 브라우저 우측 상단 옵션 메뉴에서 Display UDIM Sequence를 켠다.",
+    "USD Composer를 열고 Window 브라우저 창에서 예제 씬을 두 번 클릭해 불러온다.",
+    "비트맵 텍스처 노드를 생성하고 디퓨즈 반사 컬러 파일 경로를 지정한 뒤 컬러 스페이스를 raw로 바꾼다.",
+    "텍스처를 OmniSurfaceBase 노드의 diffuseReflectionColor와 subsurfaceScatteringColor 슬롯에 연결한다.",
+    "복합 유틸리티 맵을 생성하고 채널별 스페큘러 거칠기, 서브서피스 가중치, 스페큘러 가중치를 설정한다.",
+    "Subsurface Radius와 Scale 값을 조정해 피부 散射 깊이를 설정한다."
   ],
   "params": [
     {
@@ -38,34 +39,34 @@
   ],
   "examples": [
     {
-      "title": "게임 NPC 실시간 대화 구현",
+      "title": "클레어 디지털 휴먼 기본 씬 열기",
       "steps": [
-        "LLM 마이크로서비스와 Audio2Face를 ACE 파이프라인으로 연결한다.",
-        "플레이어 음성 입력을 텍스트로 바꾼 뒤 AI 응답을 생성한다.",
-        "생성된 응답 Audio를 Audio2Face에 전달해 실시간 표정을 출력한다."
+        "USD Composer를 실행한다.",
+        "Window 브라우저 창에서 예제 탭을 연다.",
+        "클레어 예제 USD 파일을 두 번 클릭해 씬을 불러온다."
       ]
     },
     {
-      "title": "Audio 기반 자동 립싱크 제작",
+      "title": "피부 재질 및 SSS 설정",
       "steps": [
-        "Audio2Face에 캐릭터 USD 파일을 임포트한다.",
-        "대사 음성 파일을 Timeline에 로드한다.",
-        "AI Baking 기능을 이용해 애니메이션 Keyframe으로 바꾼다."
+        "비트맵 텍스처 노드를 만들어 피부 디퓨즈 맵을 연결한다.",
+        "컬러 스페이스를 raw로 맞춘다.",
+        "OmniSurfaceBase 노드의 피부 散射 슬롯에 연결한다."
       ]
     },
     {
-      "title": "가상 비서 Avatar 스트리밍",
+      "title": "입술 반사 가중치 추가",
       "steps": [
-        "클라우드 환경에 ACE 마이크로서비스를 배포한다.",
-        "Client Application과 실시간 스트리밍 세션을 연결한다.",
-        "음성 합성 결과를 3D Avatar 실시간 애니메이션으로 출력한다."
+        "립 Mask 텍스처 노드를 생성한다.",
+        "스페큘러 맵과 립 Mask를 Add Float 노드로 더한다.",
+        "결과를 Specular Weight에 연결한다."
       ]
     }
   ],
   "mistakes": [
-    "Audio 샘플레이트 불일치로 립싱크가 밀림 → Audio 소스를 44.1kHz 또는 48kHz WAV 파일로 통일한다.",
-    "USD 캐릭터 페이셜 리깅 구조가 표준과 달라 인식되지 않음 → Omniverse 권장 페이셜 스키마와 블렌드쉐이프 구조를 적용한다.",
-    "실시간 렌더링 부하로 프레임이 떨어짐 → 캐릭터 메시 폴리곤 수를 줄이고 LOD 설정을 조정한다."
+    "UDIM 텍스처가 깨져서 보임 → 옵션 메뉴에서 Display UDIM Sequence를 켠다.",
+    "피부 散射 범위가 너무 넓음 → Subsurface Scale 값을 0.22로 낮춘다.",
+    "입술 반사가 눈에 띄지 않음 → 립 Mask 밝기를 0.3으로 설정하고 Add 노드로 합친다."
   ],
   "related": [
     "Audio2Face",
@@ -101,11 +102,14 @@
     "defects": [],
     "fix_hint": "공식 영문 UI 이름과 파라미터 역할을 명확하게 유지하며 실무 따라하기 흐름을 완성하세요."
   },
-  "improved_at": "2026-12-17T17:29:36.717892+00:00",
-  "improve_note": "summary 글자 수를 요건에 맞추고 단계 표현을 간결하게 다듬음",
+  "improved_at": "2026-12-23T19:11:07.758167+00:00",
+  "improve_note": "제공된 문서 내용을 바탕으로 Omniverse RTX 렌더러에서의 디지털 휴먼 씬 설정, UDIM 텍스처 활성화, OmniSurfaceBase 재질 연결 및 Subsurface Scattering 설정 과정으로 단계를 전면 수정함.",
   "vid_ok": "2026-12-21T15:22:02+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20ACE%20digital%20humans%20overview",
-  "visuals_at": "2026-12-23T14:30:04+00:00"
+  "visuals_at": "2026-12-23T14:30:04+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:11:07.758167+00:00",
+  "checked_by": "ai-doc"
 }

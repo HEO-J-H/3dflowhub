@@ -5,17 +5,17 @@
   "group": "연결",
   "name": "3ds Max to Omniverse (USD export)",
   "title": "3ds Max → Omniverse 보내기",
-  "summary": "3ds Max 작업물을 USD 파일 형식으로 내보내 NVIDIA Omniverse에서 실시간 협업과 시각화를 진행하는 방법입니다. 물리 기반 렌더링 환경에서 에셋을 공유할 때 씁니다.",
+  "summary": "3ds Max에서 USD Export 설정을 조정하여 NVIDIA Omniverse 에셋으로 변환하는 방법입니다. 표준화된 USD 파일로 파이프라인 에셋을 공유할 때 씁니다.",
   "when": [
-    "3ds Max에서 제작한 모델링과 애니메이션을 Omniverse 실시간 뷰어로 가져올 때",
-    "팀원들과 USD 기반 파이프라인으로 3D 에셋을 공유하고 피드백을 받을 때",
-    "이기종 DCC 툴 간의 데이터를 표준화된 USD 파일로 통합할 때"
+    "3ds Max 제작 씬을 USD 포맷으로 변환해 Omniverse 파이프라인에 올릴 때",
+    "지오메트리와 USD Preview Surface 재질 옵션을 함께 내보내고 싶을 때",
+    "이기종 3D Application 간 에셋 재사용을 위해 USD Primvar 설정을 맞출 때"
   ],
   "steps": [
-    "3ds Max에서 USD 포맷으로 내보낼 오브젝트를 선택한다.",
-    "File 메뉴에서 Export → Export Selected를 선택한다.",
-    "파일 형식에서 USD를 지정하고 옵션 창을 연다.",
-    "Geometry와 Materials 항목을 설정한 뒤 저장한다."
+    "3ds Max에서 File 메뉴 → Export → Export를 선택한다.",
+    "파일 형식(Files of type) 드롭다운에서 USD (.usd, .usda, .usdc) 또는 USDZ Package를 지정한다.",
+    "저장 폴더를 지정한 뒤 USD Exporter 대화상자에서 내보낼 지오메트리와 머티리얼 옵션을 설정한다.",
+    "설정 확인 후 Export를 눌러 USD 파일 저장을 완료한다."
   ],
   "params": [
     {
@@ -45,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "건축 시각화 에셋 전송",
+      "title": "USD Preview Surface 재질 Export",
       "steps": [
-        "3ds Max에서 건물 모델링과 카메라를 선택한다.",
-        "USD Export를 실행해 Geometry와 Cameras를 체크한다.",
-        "Omniverse에서 USD를 열고 실시간 패스 Tracing으로 확인한다."
+        "3ds Max에서 대상 오브젝트를 선택하고 USD Export 창을 연다.",
+        "Materials 그룹에서 USD Preview Surface 옵션을 활성화한다.",
+        "Export를 눌러 USD 에셋을 저장하고 Omniverse에서 재질 적용 상태를 확인한다."
       ]
     },
     {
-      "title": "캐릭터 애니메이션 공유",
+      "title": "Hidden Objects 포함 여부 설정",
       "steps": [
-        "리깅과 애니메이션이 완료된 캐릭터를 선택한다.",
-        "USD Export 옵션에서 Animation 항목을 활성화한다.",
-        "Omniverse에 업로드해 팀원들과 재생 테스트를 진행한다."
+        "숨겨진 오브젝트가 포함된 씬에서 USD Export 대화상자를 연다.",
+        "Hidden Objects 옵션을 켜고 Use USD Visibility 체크 여부를 결정한다.",
+        "내보낸 USD 파일의 계층 구조와 표시 상태를 점검한다."
       ]
     },
     {
-      "title": "라이팅 및 재질 검토",
+      "title": "Material Switcher로 변형 구성하기",
       "steps": [
-        "씬에 배치된 Light와 머티리얼을 점검한다.",
-        "Materials와 Lights 옵션을 켜고 USD를 내보낸다.",
-        "Omniverse 뷰어에서 렌더링 결과와 질감을 확인한다."
+        "Slate Material Editor에서 Material Switcher를 설정한다.",
+        "USD Exporter에서 variants set 또는 active material only 중 원하는 Export 방식을 고른다.",
+        "USD 파일을 저장해 머티리얼 변형이 올바르게 생성되었는지 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "스케일이 맞지 않거나 너무 작게 나옴 → 3ds Max System Unit Setup을 확인하고 USD Export 옵션의 Scale을 조정한다.",
-    "텍스처 경로가 깨져서 보임 → 상대 경로 대신 텍스처를 올바른 폴더에 정리하거나 통일된 경로로 지정한다.",
-    "애니메이션이 내보내지지 않음 → Export Options에서 Animation 체크박스가 꺼져 있는지 확인한다."
+    "숨겨진 오브젝트의 상하관계로 인해 예상치 못한 표시 상태가 됨 → USD Visibility 옵션과 USD 상속 스키마 설정을 확인한다.",
+    "맵 채널 이름이 맞지 않음 → Primvar 이름이 알파벳, 숫자, 언더스코어만 포함하는지 점검한다.",
+    "USD Exporter 설정이 세션 종료 후 초기화됨 → 3ds Max 현재 세션 내에서만 설정이 유지된다는 점을 염두에 두고 Export를 진행한다."
   ],
   "related": [
     "USD",
@@ -100,10 +100,13 @@
     "File"
   ],
   "at": "2026-11-01T01:23:18.613981+00:00",
-  "improved_at": "2026-12-17T07:46:46.483134+00:00",
-  "improve_note": "실제 3ds Max의 File 메뉴 및 Export Selected 경로에 맞게 단계를 구체화하고 정비함",
+  "improved_at": "2026-12-23T19:10:43.091143+00:00",
+  "improve_note": "공식 문서의 USD Exporter 경로, 파일 형식 드롭다운, 머티리얼 및 Primvar 설정 내용을 반영하여 단계를 수정함",
   "vid_ok": "2026-12-21T18:21:57+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%203ds%20Max%20to%20Omniverse%20%28USD%20export%29"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%203ds%20Max%20to%20Omniverse%20%28USD%20export%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:10:43.091143+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,18 +5,17 @@
   "group": "연결",
   "name": "Substance materials in Omniverse",
   "title": "Substance 재질을 Omniverse 로",
-  "summary": "NVIDIA Omniverse에서 Adobe Substance 3D 재질(SBSAR) 파일을 불러와 실시간으로 텍스처를 적용하고 파라미터를 수정할 때 씁니다.",
+  "summary": "NVIDIA Omniverse에서 MDL 및 MaterialX 기반 재질을 설정하고 검증 및 색공간을 관리할 때 씁니다.",
   "when": [
-    "Adobe Substance 3D 재질(.sbsar)을 Omniverse 씬에 바로 적용할 때",
-    "실시간 Viewport에서 재질 파라미터를 즉시 수정하고 싶을 때",
-    "USD Pipeline에서 일관된 머티리얼을 쓸 때"
+    "Omniverse 씬에 MDL 또는 MaterialX 기반 재질을 적용할 때",
+    "USD 생태계에서 에셋 검증(Asset Validation)을 수행할 때",
+    "텍스처 슬롯의 컬러 스페이스(Color Space)를 설정할 때"
   ],
   "steps": [
-    "Content Browser에서 .sbsar 파일을 불러옵니다.",
-    "적용할 오브젝트로 파일을 드래그 앤 드롭합니다.",
-    "Stage 패널에서 오브젝트를 선택하고 Details 패널에서 머티리얼 속성을 엽니다.",
-    "Parameters 탭에서 Resolution와 타일링 값을 조절합니다.",
-    "RTX Viewport에서 렌더링 결과를 확인합니다."
+    "Content Browser에서 사용할 MDL 재질 에셋을 확인합니다.",
+    "Windows 메뉴 → Utilities → Asset Validator 경로로 에셋 검증 도구를 엽니다.",
+    "Validator를 실행하여 누락된 바인딩이나 경로 문제를 확인하고 수정합니다.",
+    "텍스처 슬롯의 Color Space 드롭다운에서 sRGB 또는 RAW를 선택합니다."
   ],
   "params": [
     {
@@ -46,34 +45,31 @@
   ],
   "examples": [
     {
-      "title": "콘크리트 바닥 재질 적용",
+      "title": "MDL 에셋 경로 설정",
       "steps": [
-        "바닥 메쉬를 Viewport에 배치합니다.",
-        "콘크리트 .sbsar 파일을 메쉬에 드래그 앤 드롭합니다.",
-        "타일링 값을 조절해 바닥 크기에 맞춘 뒤 거칠기를 수정합니다."
+        "MDL 에셋 경로가 올바른지 확인합니다.",
+        "모호한 경로 앞에 ./를 추가하여 상대 경로로 설정합니다."
       ]
     },
     {
-      "title": "금속 파이프 부식 표현",
+      "title": "컬러 스페이스 지정",
       "steps": [
-        "파이프 모델을 Stage 패널에서 선택합니다.",
-        "철재 .sbsar 재질을 할당합니다.",
-        "파라미터에서 녹 발생량을 높여 부식 효과를 줍니다."
+        "텍스처 슬롯 설정을 엽니다.",
+        "Base 컬러는 sRGB, 노멀이나 러프니스 같은 데이터 이미지는 RAW로 지정합니다."
       ]
     },
     {
-      "title": "가죽 소파 표면 질감 조절",
+      "title": "에셋 검증 실행",
       "steps": [
-        "가죽 모델을 Viewport에 불러옵니다.",
-        "가죽 .sbsar 파일을 적용합니다.",
-        "노멀 스케일을 조절해 가죽의 입체감을 살립니다."
+        "Windows 메뉴에서 Utilities 및 Asset Validator를 선택합니다.",
+        "씬 내 바인딩 오류와 텍스처 파일 누락 여부를 검사합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처가 깨지거나 늘어나는 현상 → UV Mapping이 잘못되었거나 Tiling 값이 부적절하므로 UV를 확인하고 Tiling을 다시 설정합니다.",
-    "SBSAR 파라미터가 보이지 않는 경우 → 호환되지 않는 버전일 수 있으므로 Substance 확장 기능과 Omniverse를 업데이트합니다.",
-    "텍스처 로딩이 느린 경우 → Resolution 값이 너무 높으므로 Resolution를 낮추고 캐시를 정리합니다."
+    "MDL 에셋 경로를 찾지 못하는 경우 → 경로에 절대 경로를 쓰거나 모호한 경로 앞에 ./를 붙여 상대 경로로 지정한다.",
+    "색상 출력이 어둡거나 왜곡되는 경우 → Color Space 설정이 잘못되었으므로 데이터 맵은 RAW, 컬러 맵은 sRGB로 변경한다.",
+    "오래된 에셋에서 바인딩 오류가 발생하는 경우 → Windows ‣ Utilities ‣ Asset Validator를 실행해 문제를 수정한다."
   ],
   "related": [
     "Substance 3D Extension",
@@ -93,10 +89,13 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-01T02:33:31.586633+00:00",
-  "improved_at": "2026-12-17T10:57:32.599260+00:00",
-  "improve_note": "summary 글자 수를 90~150자 사이로 맞추고 전반적인 문장을 자연스럽게 다듬음",
+  "improved_at": "2026-12-23T19:10:48.084362+00:00",
+  "improve_note": "제공된 공식 문서(MDL, Asset Validation, Color Space) 내용을 바탕으로 Substance 전용 파라미터 대신 문서에 언급된 MDL 경로 규칙, Asset Validator 확장 기능, 컬러 스페이스 설정 절차로 수정함",
   "vid_ok": "2026-12-21T17:32:08+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Substance%20materials%20in%20Omniverse"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Substance%20materials%20in%20Omniverse",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:10:48.084362+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,17 @@
   "group": "디지털 트윈",
   "name": "Product configurator with variants",
   "title": "제품 컨피규레이터 만들기",
-  "summary": "NVIDIA Omniverse의 USD 기반 실시간 레이 Tracing과 Variants 기능을 활용해, 하나의 3D 자산 안에서 다양한 소재와 색상을 실시간 전환하는 제품 컨피규레이터 구축 방법입니다. 커스텀 옵션 시연이 필요할 때 유용합니다.",
+  "summary": "NVIDIA Omniverse에서 USD의 Variant 기능과 Action Graph를 활용해 제품 컨피규레이터를 구축하고 다양한 옵션을 실시간으로 전환하는 방법입니다. 커스텀 옵션 시연이 필요할 때 유용합니다.",
   "when": [
-    "자동차, 가구, 의류 등 커스텀 옵션이 많은 제품을 실시간으로 보여주어야 할 때",
-    "여러 Designer가 동시에 USD 파일과 머티리얼 변경 사항을 협업하여 검토할 때",
-    "웹 브라우저나 클라우드를 통해 Client에게 다양한 디자인 베리에이션을 즉시 시연할 때"
+    "웹 페이지나 도구에서 사용자가 특정 제품의 다양한 옵션을 선택하고 시각화해야 할 때",
+    "다양한 디자인 대안을 비파괴적으로 전환하거나 확장할 수 있는 구조가 필요할 때",
+    "데이터 기반 제품 컨피규레이터 구성을 프로젝트에 도입하고자 할 때"
   ],
   "steps": [
-    "1. 3ds Max, Blender 등에서 제작한 모델링을 USD 포맷으로 내보냅니다.",
-    "2. NVIDIA Omniverse Create 또는 View 앱을 실행하고 USD 스테이지를 엽니다.",
-    "3. Content Browser에서 서로 다른 머티리얼과 파츠를 USD Prims 구조로 정돈합니다.",
-    "4. Properties 패널에서 Variant Sets를 생성하고 각 옵션을 정의합니다.",
-    "5. Omniverse Kit 기반의 UI 앱 Template을 연결하거나 내장된 UI 구성을 활용해 드롭다운과 버튼으로 Variant를 제어합니다.",
-    "6. RTX Renderer를 켜고 실시간 물리 기반 렌더링 품질을 최종 확인합니다."
+    "1. USD 자산 내에 VariantSets와 Variant를 준비하여 시각적 옵션을 구성합니다.",
+    "2. NVIDIA Omniverse에서 데이터 기반 제품 컨피규레이터 예제를 엽니다.",
+    "3. Action Graph 노드를 활용해 시각 옵션 변경과 로직을 연결합니다.",
+    "4. 컨피규레이터를 구동하여 다양한 제품 옵션을 실시간으로 확인합니다."
   ],
   "params": [
     {
@@ -46,31 +44,31 @@
       "title": "자동차 외장 컬러 및 휠 커스텀 컨피규레이터",
       "steps": [
         "차체 USD 메시에 Car_Color Variant Set 추가",
-        "Red, Black, White MDL 머티리얼을 각 Variant에 바인딩",
-        "휠 파츠에 Wheel_Type Variant Set 생성 후 알로이와 스포크 휠 연결"
+        "Red, Black, White MDL 머티리얼 바인딩",
+        "휠 파츠에 Wheel_Type Variant Set 연결"
       ]
     },
     {
       "title": "가구 패브릭 및 다리 소재 변경 컨피규레이터",
       "steps": [
-        "소파 패브릭 메시에 Fabric_Variant Set 생성",
-        "벨벳, 린넨, 가죽 머티리얼을 옵션별로 등록",
-        "다리 오브젝트에 Wood와 Metal Variant Set 연결"
+        "소파 패브릭 메시에 Fabric Variant Set 생성",
+        "벨벳, 린넨, 가죽 머티리얼 옵션 등록",
+        "다리 오브젝트에 Wood와 Metal Variant 연결"
       ]
     },
     {
-      "title": "스마트폰 후면 마감 및 프레임 옵션 컨피규레이터",
+      "title": "스마트폰 마감 및 프레임 옵션 컨피규레이터",
       "steps": [
-        "스마트폰 바디 메시에 Frame_Finish Variant Set 추가",
-        "티타늄, 알루미늄, 스테인리스 머티리얼 적용",
-        "후면 유리 패널에 실버, 골드, 그래파이트 색상 Variant 바인딩"
+        "스마트폰 바디 메시에 Frame Finish Variant Set 추가",
+        "티타늄과 알루미늄 머티리얼 적용",
+        "후면 패널 색상 Variant 바인딩"
       ]
     }
   ],
   "mistakes": [
-    "USD로 Export 전 원본 DCC 툴에서 스케일과 피벗이 정렬되지 않음 → DCC 툴에서 Freeze Transform과 Center Pivot을 먼저 수행한 뒤 USD Export 진행",
-    "Variant 전환 시 머티리얼 경로가 깨짐 → 절대 경로 대신 USD 레이어 기반의 상대 경로 또는 Omniverse Nucleus 서버 경로 활용",
-    "실시간 렌더링 시 노이즈가 심함 → RTX Renderer 패널에서 Denoiser 설정을 활성화하여 깔끔한 화면 확보"
+    "Variant에 포함할 자산이 준비되지 않음 → USD 파일 내에 Variant와 VariantSets가 올바르게 정의되어 있는지 확인한다.",
+    "옵션 전환 로직이 작동하지 않음 → Action Graph 노드 연결 상태를 점검하고 옵션 변경 신호가 올바르게 전달되는지 확인한다.",
+    "시각적 옵션이 반영되지 않음 → 데이터 기반 컨피규레이터 예제 설정을 다시 확인한다."
   ],
   "related": [
     "USD",
@@ -90,8 +88,8 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-01T13:15:48.666251+00:00",
-  "improved_at": "2026-12-17T17:29:29.808215+00:00",
-  "improve_note": "요약문의 길이를 90~150자 범위로 조정하고, 단계와 실수를 매끄러운 한국어 표현으로 다듬었습니다.",
+  "improved_at": "2026-12-23T19:11:04.718919+00:00",
+  "improve_note": "제공된 공식 문서(Pixar USD 및 Omniverse Product Configurator 개요)의 내용에 맞춰 단계를 4단계로 간소화하고, 문서에 언급된 VariantSets, Action Graph, 데이터 기반 컨피규레이터 개념을 반영했습니다.",
   "qa_at": "2026-12-07T04:17:26+00:00",
   "qa": {
     "score": 9,
@@ -101,5 +99,8 @@
   "vid_ok": "2026-12-21T15:04:18+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Product%20configurator%20with%20variants"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20Product%20configurator%20with%20variants",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T19:11:04.718919+00:00",
+  "checked_by": "ai-doc"
 }
