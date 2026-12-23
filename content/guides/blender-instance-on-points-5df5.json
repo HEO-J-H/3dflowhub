@@ -7,16 +7,16 @@
   "title": "Blender Instance on Points로 점마다 복제하기",
   "summary": "Blender Geometry Nodes의 Instance on Points 노드로 포인트 위치마다 3D 에셋을 가볍게 복제하는 방법을 설명한다. 대규모 지형에 나무나 풀을 배치할 때 쓴다.",
   "when": [
-    "지형 위에 나무나 바위 같은 3D 에셋을 성능 저하 없이 대량으로 배치할 때",
-    "규칙적인 Grid 위에 반복 요소를 채울 때",
-    "산란 시뮬레이션 결과물에 실제 3D 모델을 연결할 때"
+    "지형 위에 나무나 바위 같은 3D 에셋을 데이터 중복 없이 대량으로 배치할 때",
+    "규칙적인 Grid 지오메트리 위에 반복 요소를 채울 때",
+    "포인트 Domain 데이터에 맞춰 에셋을 산란시킬 때"
   ],
   "steps": [
-    "대상 오브젝트를 선택하고 Modifier Properties 패널에서 Add Modifier → Geometry Nodes를 클릭해 새로운 노드 네트워크를 만든다.",
-    "Geometry Nodes 에디터로 진입해 Viewport에서 Shift+A 키를 누른다.",
-    "검색창에 Instance on Points를 입력하고 노드를 생성해 Group Input과 Group Output 사이에 배치한다.",
-    "Instance on Points 노드의 Instance 입력에 복제할 3D 오브젝트나 Object Info 노드를 연결한다.",
-    "Points 입력에 Distribute Points on Faces 노드를 연결해 기준이 될 면 위에 포인트를 생성한다."
+    "대상 오브젝트를 선택하고 Modifier Properties 패널에서 Add Modifier → Geometry Nodes를 클릭해 노드 네트워크를 만든다.",
+    "Geometry Nodes 에디터로 이동해 Shift+A 키를 누르고 검색창에 Instance on Points를 입력한다.",
+    "Instance on Points 노드를 Group Input과 Group Output 사이에 배치한다.",
+    "Instance 입력에 복제할 3D 지오메트리나 Object Info 노드를 연결한다.",
+    "Points 입력에 Distribute Points on Faces 노드를 연결해 지오메트리 표면에 포인트를 생성한다."
   ],
   "params": [
     {
@@ -50,7 +50,7 @@
       "steps": [
         "바닥 지형에 Geometry Nodes 수정자를 추가한다.",
         "Distribute Points on Faces 노드로 지형 표면에 포인트를 뿌린다.",
-        "Instance on Points 노드에 풀 모델의 Object Info를 연결한다."
+        "Instance on Points 노드에 풀 모델의 지오메트리를 연결한다."
       ]
     },
     {
@@ -63,15 +63,15 @@
     {
       "title": "컬렉션 에셋 무작위 배치",
       "steps": [
-        "여러 개체로 구성된 Collection Info 노드를 준비한다.",
-        "Instance on Points 노드의 Instance에 연결하고 Pick Instance를 체크한다."
+        "Collection Info 노드를 준비해 Instance 리스트를 구성한다.",
+        "Instance on Points 노드의 Instance에 연결하고 Pick Instances를 활성화한다."
       ]
     }
   ],
   "mistakes": [
-    "소스 오브젝트의 중심점이 엉뚱한 곳에 있어 배치 위치가 어긋남 → Object 모드에서 Set Origin을 사용해 중심점을 재설정한다.",
-    "Instance 개수가 너무 많아 Viewport 속도가 느려짐 → 컬렉션 단위로 인스턴스화하거나 표시 방식을 간소화한다.",
-    "스케일 값이 0으로 설정되어 오브젝트가 보이지 않음 → Scale 파라미터가 0인지 확인하고 기본값 1로 수정한다."
+    "Instance가 보이지 않음 → Scale 파라미터가 0으로 설정되었는지 확인하고 기본값 1로 수정한다.",
+    "메타볼 오브젝트가 인스턴스화되지 않음 → Metaball 오브젝트는 지원되지 않으므로 지원되는 지오메트리 타입으로 변경한다.",
+    "Light 같은 오브젝트가 복제되지 않음 → 지오메트리가 없는 오브젝트 타입은 Object Info 노드를 함께 사용한다."
   ],
   "related": [
     "Distribute Points on Faces",
@@ -103,13 +103,26 @@
     "Instance"
   ],
   "at": "2026-11-04T14:39:27.551665+00:00",
-  "improved_at": "2026-12-20T12:49:32.711629+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-23T14:20:37.237087+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 파라미터명을 정확히 맞추고 불필요한 단정 표현을 다듬음",
   "title_old": "Instance on Points — 점마다 복제",
   "title_at": "2026-12-20T12:49:32+00:00",
   "vid_ok": "2026-12-21T15:04:24+00:00",
   "title_checked": true,
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Instance%20on%20Points"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Instance%20on%20Points",
+  "answers": [
+    {
+      "q": "Blender에서 Instance on Points 노드는 어디서 찾나요?",
+      "a": "Geometry Nodes 에디터에서 Shift+A 키를 누르고 검색창에 Instance on Points를 입력해 생성한다."
+    },
+    {
+      "q": "Instance를 실제 오브젝트로 바꾸려면 어떻게 하나요?",
+      "a": "Make Instances Real 연산자를 사용해 이 노드로 생성한 Instance를 오브젝트로 변환할 수 있다."
+    }
+  ],
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T14:20:37.237087+00:00",
+  "checked_by": "ai-doc"
 }

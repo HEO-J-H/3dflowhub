@@ -5,11 +5,11 @@
   "group": "재질",
   "name": "Texture Coordinate and Mapping",
   "title": "Mapping — 텍스처 위치·크기",
-  "summary": "Texture Coordinate와 Mapping 노드로 쉐이더의 텍스처 좌표를 선택하고 변환합니다. UV나 Object 등 다양한 기준으로 위치와 크기를 조절할 때 사용합니다.",
+  "summary": "Texture Coordinate와 Mapping 노드로 쉐이더의 좌표계를 선택하고 변환합니다. UV나 Generated 등 다양한 기준으로 텍스처의 위치, 회전, 크기를 조절할 때 사용합니다.",
   "when": [
-    "UV가 없거나 모델의 텍스처 재배치가 필요할 때",
-    "텍스처를 객체 공간에 맞춰 자연스럽게 배치하고 싶을 때",
-    "텍스처의 반복 횟수와 크기, 오프셋을 자유롭게 조정하고 싶을 때"
+    "UV가 없어 모델에 텍스처를 자연스럽게 배치하기 어려울 때",
+    "Generated나 Object 좌표로 텍스처 위치와 크기를 조절하고 싶을 때",
+    "Mapping 노드로 텍스처의 반복 횟수와 오프셋을 바꿀 때"
   ],
   "steps": [
     "Shader Editor 열기",
@@ -39,34 +39,31 @@
   ],
   "examples": [
     {
-      "title": "객체 전체에 동일한 텍스처 반복 적용",
+      "title": "Generated 출력으로 텍스처 반복 설정",
       "steps": [
         "Texture Coordinate 노드의 Generated 출력을 Mapping 노드의 Vector 입력에 연결",
-        "Mapping 노드의 Scale 값을 X와 Y 방향 모두 5로 설정",
-        "Mapping 노드의 출력을 Image Texture 노드의 Vector 입력에 연결"
+        "Mapping 노드의 Scale 값을 X와 Y 방향 모두 5로 설정"
       ]
     },
     {
-      "title": "UV가 없는 기본 큐브에 텍스처 맞추기",
+      "title": "Object 출력을 이용해 텍스처 배치",
       "steps": [
         "Texture Coordinate 노드의 Object 출력을 Mapping 노드의 Vector 입력에 연결",
-        "Mapping 노드의 Rotation Z 값을 90도로 설정",
-        "Mapping 노드의 출력을 Image Texture 노드의 Vector 입력에 연결"
+        "Mapping 노드의 Rotation Z 값을 90도로 설정"
       ]
     },
     {
-      "title": "텍스처 위치 조정하기",
+      "title": "UV 좌표로 텍스처 위치 조정",
       "steps": [
         "Texture Coordinate 노드의 UV 출력을 Mapping 노드의 Vector 입력에 연결",
-        "Mapping 노드의 Location X 값을 0.2, Y 값을 -0.1로 설정",
-        "Image Texture 노드에 연결한 뒤 Viewport에서 결과 확인"
+        "Mapping 노드의 Location X 값을 0.2로 설정"
       ]
     }
   ],
   "mistakes": [
-    "UV 대신 Generated 출력 사용으로 인한 텍스처 왜곡 → 목적에 맞는 출력으로 변경",
     "Scale 값을 0으로 설정해 텍스처가 보이지 않음 → Scale 값을 1 이상의 적절한 값으로 조정",
-    "Mapping 노드와 Image Texture 노드 사이의 Vector 연결 누락 → Mapping 출력을 다음 노드의 Vector 입력에 정확히 연결"
+    "Mapping 노드와 Image Texture 노드 사이의 Vector 연결 누락 → Mapping 노드의 Vector 출력을 Image Texture 노드의 Vector 입력에 연결",
+    "UV가 없는 상태에서 UV 출력을 사용해 텍스처가 안 나옴 → Generated 또는 Object 출력으로 변경"
   ],
   "related": [
     "UV Map",
@@ -95,11 +92,24 @@
     "Texture Coordinate"
   ],
   "at": "2026-11-02T02:18:38.480084+00:00",
-  "improved_at": "2026-12-20T12:49:29.129562+00:00",
-  "improve_note": "검색 유입 키워드 반영 및 자연스러운 문체로 다듬음",
+  "improved_at": "2026-12-23T14:20:33.898997+00:00",
+  "improve_note": "공식 문서의 Texture Coordinate 출력값 항목과 Mapping 노드 연동 방식을 반영하여 단계와 실수를 수정함",
   "title_checked": true,
   "vid_ok": "2026-12-21T16:14:27+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Texture%20Coordinate%20and%20Mapping"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Texture%20Coordinate%20and%20Mapping",
+  "answers": [
+    {
+      "q": "Blender에서 텍스처 맵핑 위치를 바꾸려면 어떻게 하나요?",
+      "a": "Shader Editor에서 Shift+A를 눌러 Texture Coordinate 노드와 Mapping 노드를 추가한 뒤, 좌표 출력을 Mapping 노드의 Vector에 연결하고 Location 값을 조절합니다."
+    },
+    {
+      "q": "Texture Coordinate 노드의 Object 출력은 무엇인가요?",
+      "a": "Object는 객체 공간을 좌표 원천으로 사용하는 출력이며, 빈 오브젝트(Empty) 등을 활용해 텍스처 위치를 쉽게 배치할 때 씁니다."
+    }
+  ],
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T14:20:33.898997+00:00",
+  "checked_by": "ai-doc"
 }
