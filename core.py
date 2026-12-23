@@ -590,6 +590,7 @@ def git_sync(commit_paths: list[str] | None = None, message: str = "") -> str:
 def heal_json_conflicts(root: Path) -> list[str]:
     """autostash 되돌리기가 content/*.json 에서 충돌하면 칸 단위로 합침 — 내가 바꾼 칸은 내 것, 나머지는 서버 것.
     표시(<<<<<<<)가 남은 JSON 이 그대로 커밋돼 글이 깨지던 문제 (12/23 두 번째)."""
+    import subprocess
     def out(*a: str) -> str:
         return subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, encoding="utf-8").stdout or ""
     healed = []
