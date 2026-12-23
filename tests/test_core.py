@@ -838,7 +838,7 @@ def test_manager_review_decide_apply(monkeypatch, tmp_path):
 def test_guides_generate_and_render(monkeypatch, tmp_path):
     import guides, build_site
     monkeypatch.setattr(guides, "GUIDE_DIR", tmp_path / "guides")
-    monkeypatch.setattr(guides, "find_videos", lambda q, n=2: [{"id": "MP0iUACTy6s", "title": "Bend", "author": "K"}])
+    monkeypatch.setattr(guides, "find_videos", lambda *q, n=2: [{"id": "MP0iUACTy6s", "title": "Bend", "author": "K"}])
     monkeypatch.setattr(core, "llm_budget_left", lambda: 999)
     fake = {"summary": "휘게 함", "when": ["파이프"], "steps": ["Modifier List 에서 Bend", "Angle 조절", "Direction 조절", "Limit 설정"],
             "params": [{"name": "Angle", "desc": "각도"}, {"name": "Direction", "desc": "방향"}], "examples": [{"title": "파이프", "steps": ["a"]}],

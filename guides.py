@@ -266,8 +266,8 @@ def videos_fit(items: list[dict]) -> dict[str, bool]:
     return r
 
 
-def find_videos(query: str, n: int = 2) -> list[dict]:
-    """유튜브 검색 → 임베드 가능하고 주제가 맞는 영상 n개 (제목·채널은 oEmbed, 주제는 AI 판정). 판정 못 하면 안 붙임."""
+def _search_videos(query: str, n: int = 6) -> list[dict]:
+    """유튜브 검색 → 임베드되고 제목 단어가 맞는 후보 (AI 안 씀)."""
     try:
         r = requests.get("https://www.youtube.com/results", params={"search_query": query}, headers=UA, timeout=20)
         ids = list(dict.fromkeys(re.findall(r'"videoId":"([\w-]{11})"', r.text)))[:10]
@@ -288,16 +288,33 @@ def find_videos(query: str, n: int = 2) -> list[dict]:
         if words and sum(w in title.lower() for w in words) < min(2, len(words)):
             continue  # 주제와 덜 맞는 영상 제외
         out.append({"id": vid, "title": title, "author": meta.get("author_name", "")})
-        if len(out) >= 6:
+        if len(out) >= n:
             break
-    if not out:
-        return []
+    return out
+
+
+def find_videos_many(pages: dict[str, list[str]], n: int = 2) -> dict[str, list[dict]] | None:
+    """{키: [검색어, 예비 검색어…]} → {키: 영상 n개}. 후보를 다 모아 AI 판정은 한 번에 — 쪽마다·검색어마다 따로 불러
+    하루 AI 의 절반을 영상 판정이 썼음 (12/23). 판정 자체를 못 하면 None."""
+    cands: dict[str, list[dict]] = {}
+    for key, queries in pages.items():
+        found: dict[str, dict] = {}
+        for q in queries:
+            if len(found) < n:  # 앞 검색어로 모자랄 때만 예비 검색어
+                found.update({v["id"]: v for v in _search_videos(q) if v["id"] not in found})
+        cands[key] = list(found.values())[:6]
+    items = [{"key": f"{i}-{v['id']}", "page": pages[k][0], "video": v["title"]} for i, (k, vs) in enumerate(cands.items()) for v in vs]
     try:
-        ok = videos_fit([{"key": v["id"], "page": query, "video": v["title"]} for v in out])
+        ok = videos_fit(items) if items else {}
     except Exception as e:  # noqa: BLE001 — 예산 초과 포함
         core.log.info("영상 판정 실패: %s", e)
-        return []
-    return [v for v in out if ok.get(v["id"])][:n]
+        return None
+    return {k: [v for v in vs if ok.get(f"{i}-{v['id']}")][:n] for i, (k, vs) in enumerate(cands.items())}
+
+
+def find_videos(*queries: str, n: int = 2) -> list[dict]:
+    """영상 n개 (제목·채널은 oEmbed, 주제는 AI 판정). 둘째 검색어부터는 예비. 판정 못 하면 안 붙임."""
+    return (find_videos_many({"x": list(queries)}, n) or {}).get("x", [])
 
 
 # Unity 'com.unity.*' 쪽은 이름·버전뿐인 패키지 소개 — 근거로 쓰니 10개가 잘못 통과하고 코루틴 가이드가 딴 주제로 바뀜 (12/23)
@@ -421,7 +438,7 @@ def _tool_en(tool: str) -> str:
 
 def make_guide(tool: str, group: str, name: str, title_ko: str, url: str | None) -> dict | None:
     domain = next((d for d, cats in core.SEED_CATEGORIES.items() if any(tool in c for c in cats)), "3D DCC")
-    videos = find_videos(f"{tool} {name} tutorial") or find_videos(f"{_tool_en(tool)} {name} tutorial") or find_videos(f"{name} tutorial")
+    videos = find_videos(f"{tool} {name} tutorial", f"{_tool_en(tool)} {name} tutorial", f"{name} tutorial")
     doc = doc_part(_doc_text(url, 60000), name, 6000)
     site = _site_context(f"{tool} {name} {title_ko}")
     prompt = (site + (

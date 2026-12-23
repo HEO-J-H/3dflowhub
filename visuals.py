@@ -53,7 +53,7 @@ def for_compare(x: dict) -> dict:
 def for_fix(x: dict) -> dict:
     import guides
     err = re.sub(r"[\"'`]", "", x.get("error", ""))[:70]
-    x["videos"] = guides.find_videos(f"{x['tool']} {err} fix", n=2) or guides.find_videos(f"{x['tool']} {x['title'][:40]}", n=1)
+    x["videos"] = guides.find_videos(f"{x['tool']} {err} fix", f"{x['tool']} {x['title'][:40]}")
     return x
 
 
@@ -65,16 +65,9 @@ def for_change(x: dict) -> dict:
     return x
 
 
-def for_guide(x: dict) -> dict:
-    import guides
-    if not x.get("videos"):
-        x["videos"] = guides.find_videos(f"{x['tool']} {x['name']} tutorial") or guides.find_videos(f"{x['tool']} {x['name']}", n=1)
-    return x
-
-
 def for_recipe(x: dict) -> dict:
     import guides
-    x["videos"] = guides.find_videos(f"{x['host']} {x['title'][:50]}", n=1) or guides.find_videos(f"{x['host']} {x.get('category', '')} tutorial", n=1)
+    x["videos"] = guides.find_videos(f"{x['host']} {x['title'][:50]}", f"{x['host']} {x.get('category', '')} tutorial", n=1)
     return x
 
 
@@ -272,13 +265,25 @@ def backfill(limit: int = 12) -> list[str]:
     import guides
     import recipes
     import refs
+    hidden = core.curation_state()
     jobs = [(x, for_manual, manual.DIR) for x in manual.load_all()] + \
            [(x, for_compare, compare.DIR) for x in compare.load_all()] + \
            [(x, for_fix, refs.FIX_DIR) for x in refs.load("fix")] + \
            [(x, for_change, refs.CHANGE_DIR) for x in refs.load("change")] + \
-           [(x, for_recipe, recipes.RECIPE_DIR) for x in recipes.load_all()] +            [(x, for_guide, guides.GUIDE_DIR) for x in guides.load_all() if not x.get("videos")]  # 영상 없는 기초 가이드
+           [(x, for_recipe, recipes.RECIPE_DIR) for x in recipes.load_all()] +\
+           [(x, None, guides.GUIDE_DIR) for x in guides.load_all() if not x.get("videos") and hidden.get("learn:" + x["id"]) != "hide"]  # 영상 없는 기초 가이드
     done = []
-    for x, fn, d in [j for j in jobs if not j[0].get("visuals_at")][:limit]:
+    todo = [j for j in jobs if not j[0].get("visuals_at")][:limit]
+    gs = [x for x, _, d in todo if d == guides.GUIDE_DIR]  # 기초 가이드는 한 번에 모아 판정
+    if gs and core.background_ok(3):
+        got = guides.find_videos_many({g["id"]: [f"{g['tool']} {g['name']} tutorial", f"{g['tool']} {g['name']}"] for g in gs})
+        for g in gs if got is not None else []:  # 판정을 못 했으면 표시하지 않고 다음에 다시
+            new = {**g, "videos": got[g["id"]], "visuals_at": _now()}
+            if new["videos"]:
+                new["vid_fit"] = True  # 방금 판정함 — review_videos 가 또 묻지 않게
+            core._save_json(guides.GUIDE_DIR / f"{g['id']}.json", new)
+            done.append(g["id"])
+    for x, fn, d in [j for j in todo if j[2] != guides.GUIDE_DIR]:
         if not core.background_ok(3):  # 영상 고르기에 AI 를 씀 — 여력 없을 때 빈손으로 '찾음' 표시하지 않게
             break
         try:

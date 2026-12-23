@@ -268,7 +268,11 @@ PURPOSE_LABEL = {"core": "소식 요약·번역", "evolve": "자율 진화", "gu
                  "staff": "AI 팀", "site_manager": "사이트별 관리자", "manager": "AI 관리자", "qa": "품질 검사",
                  "showcase": "작품 소개", "weekly_mail": "주간 메일", "roundups": "도구별 정리", "fixes": "오류 해결",
                  "enrich": "글 보강", "recipes": "레시피", "events": "공모전", "radar": "AI 3D 레이더", "selfheal": "자동 복구",
-                 "gsc": "검색 유입", "alerts": "알림", "monetize": "수익"}
+                 "gsc": "검색 유입", "alerts": "알림", "monetize": "수익",
+                 "manual": "상세 설명서", "refs": "오류 해결·변경점", "refresh": "옛 글 갱신", "aisetup": "AI 작업 환경", "projects": "프로젝트",
+                 # '기초 가이드 143회' 중 130회가 영상 검사였음 — 하는 일별로 나눠 보여 줌 (12/23)
+                 "guides._ask_fit": "영상이 글과 맞는지 확인", "guides.improve": "가이드 보강", "guides.make_guide": "새 가이드 쓰기",
+                 "guides.title_ok": "가이드 제목 검수"}
 
 
 def ai_purpose_panel() -> None:
@@ -279,7 +283,7 @@ def ai_purpose_panel() -> None:
         return
     by_mod: dict[str, int] = {}
     for who, n in data.items():
-        mod = who.split(".")[0]
+        mod = who if who in PURPOSE_LABEL else who.split(".")[0]
         by_mod[mod] = by_mod.get(mod, 0) + int(n)
     total = sum(by_mod.values()) or 1
     top = sorted(by_mod.items(), key=lambda kv: -kv[1])
@@ -292,8 +296,8 @@ def ai_purpose_panel() -> None:
             made = manager.done_today()
         except Exception:  # noqa: BLE001
             pass
-        if by_mod.get("guides", 0) >= 30 and not made.get("guides"):
-            st.warning(f"기초 가이드에 {by_mod['guides']}회 썼는데 오늘 만든 가이드 0개 — 주제가 품질 기준에서 계속 떨어지는지 확인")
+        if by_mod.get("guides.make_guide", 0) >= 30 and not made.get("guides"):
+            st.warning(f"새 가이드에 {by_mod['guides.make_guide']}회 썼는데 오늘 만든 가이드 0개 — 주제가 품질 기준에서 계속 떨어지는지 확인")
         st.caption("AI 하루 기준(16~17시 리셋) · 함수별 자세히: memory/llm_purpose.json")
 
 
