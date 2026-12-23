@@ -1779,6 +1779,21 @@ with h_kpi:
               f"클릭 {sum(r['clicks'] for r in _sc)}" if _sc else None, delta_color="off",
               help="Search Console 하루 1번 수집 · 자세한 검색어는 🔎 검색·수익 탭")
     v4.metric("AI 남은 여력", f"{core.llm_capacity_left()}회", help=f"매일 {core.llm_reset_kst()[-5:]} 리셋 (한국 시간)")
+    import monetize as _mon
+    _rd = core._load_json(core.ROOT / "memory" / "performance.json", {}).get("refs_daily") or {}
+    _rl = _mon.refs_line(_rd.get(str(_today)))
+    st.markdown(f"**오늘 어디에서 왔나** — {_rl}" if _rl else "**오늘 어디에서 왔나** — 아직 집계 전")
+    if _rd:
+        with st.expander("날짜별 유입 경로 (최근 14일)"):
+            _rows = [{"날짜": d[5:], "검색·AI": sum((x.get("groups") or {}).get(g, 0) for g in _mon.SEARCH_GROUPS), **(x.get("groups") or {}),
+                      "어느 사이트": ", ".join(f"{k} {v}" for k, v in sorted((x.get("sites") or {}).items(), key=lambda kv: -kv[1])[:4])}
+                     for d, x in sorted(_rd.items(), reverse=True)[:14]]
+            _df = pd.DataFrame(_rows)
+            _num = [c for c in _df.columns if c not in ("날짜", "어느 사이트")]
+            _df[_num] = _df[_num].fillna(0).astype(int)
+            st.dataframe(_df[["날짜", *_num, "어느 사이트"]], width="stretch", hide_index=True)
+            st.caption("'직접 접속'은 주소 입력·즐겨찾기·카톡처럼 출처를 알 수 없는 방문입니다. 사장님 방문을 빼려면 쓰는 기기마다 "
+                       "https://3dflowhub.kr/#toggle-goatcounter 를 한 번만 여세요.")
     st.caption(f"오늘 올린 것 — 소식 {done_k['news']} · 기초 가이드 {done_k['guides']} · 오류 해결·바뀐 점 {_fx} · "
                f"도구별 정리 {done_k['roundups']} · 품질 보강 {done_k['enriched']}")
     st.caption(f"한국 시간 {_today:%m/%d} 0시부터 · 최근 30일 방문 {_pg.get('pv_30d', '-')}회")

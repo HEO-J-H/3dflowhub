@@ -619,6 +619,7 @@ def snapshot() -> dict:
                    "real ceiling, so raising the budget adds no capacity. Extra capacity comes from fallback "
                    "providers (Groq etc.) or fewer wasted calls.",
         "site_views_30d": perf.get("pv_30d"), "top_referrers": perf.get("refs"),
+        "visits_by_source_7d": {d: x.get("groups") for d, x in sorted((core._load_json(core.ROOT / "memory" / "performance.json", {}).get("refs_daily") or {}).items())[-7:]},
         "editor_picks": sum(v == "pick" for v in cur.values()), "editor_hidden": sum(v == "hide" for v in cur.values()),
         "reader_interest": strategy.get("tool_interest", {}), "search_console": search,
         "roundup_pages": len(list(core.ROUNDUP_DIR.glob("*.json"))) if core.ROUNDUP_DIR.exists() else 0,

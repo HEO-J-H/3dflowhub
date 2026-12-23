@@ -13,8 +13,9 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -157,6 +158,67 @@ def fetch_pages_stats(days: int = 30) -> dict | None:
             "refs": [(r.get("name") or "(직접)", r.get("count", 0)) for r in refs.get("stats", [])]}
 
 
+REF_GROUPS = [("AI 답변", r"chatgpt|openai|perplexity|gemini|claude\.ai|copilot"), ("네이버 검색", r"search\.naver"),
+              ("구글 검색", r"^google$|(^|//|\.)google\.[a-z.]+(/|$)"), ("다른 검색", r"bing|duckduckgo|search\.daum|search\.brave|yahoo|zum\.com|yandex|ecosia"),
+              ("사이트 안 이동", r"^(https?://)?((www\.)?3dflowhub\.kr|heo-j-h\.github\.io/3dflowhub)")]
+SEARCH_GROUPS = ("구글 검색", "네이버 검색", "다른 검색", "AI 답변")
+
+
+def ref_group(name: str) -> str:
+    if not name or name == "(직접)":
+        return "직접 접속"
+    return next((g for g, rx in REF_GROUPS if re.search(rx, name, re.I)), "다른 사이트")
+
+
+def fetch_daily_refs(old: dict, days: int = 7, keep: int = 120) -> dict:
+    """하루 단위 유입 경로 {날짜(한국): {groups: {구글 검색: n…}, sites: {다른 사이트 이름: n}, done}} (12/23 사장님 요청).
+    오늘은 매번 새로, 지난 날은 하루가 끝난 뒤 한 번만 받아 확정. 하루라도 실패하면 그날은 전 값을 두고 다음에 다시."""
+    import time
+    import requests
+    code = (core._load_json(core.CONFIG_PATH, {}).get("goatcounter_code") or "").strip()
+    out = dict(old or {})
+    if not (code and GC_TOKEN):
+        return out
+    now = datetime.now(ZoneInfo("Asia/Seoul"))
+    today = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    for i in range(days):
+        d0 = today - timedelta(days=i)
+        key = d0.strftime("%Y-%m-%d")
+        if (out.get(key) or {}).get("done"):
+            continue
+        fmt = lambda t: t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            r = requests.get(f"https://{code}.goatcounter.com/api/v0/stats/toprefs", timeout=20,
+                             params={"start": fmt(d0), "end": fmt(d0 + timedelta(hours=23)), "limit": 100},  # 끝 시각도 포함해 세므로 23시까지
+                             headers={"Authorization": f"Bearer {GC_TOKEN}", "Content-Type": "application/json"})
+            r.raise_for_status()
+            rows = r.json().get("stats") or []
+        except (requests.RequestException, ValueError) as e:
+            core.log.info("하루 유입 경로 못 받음 %s: %s", key, str(e)[:120])
+            break
+        groups: dict[str, int] = {}
+        sites: dict[str, int] = {}
+        for x in rows:
+            name, n = str(x.get("name") or ""), int(x.get("count", 0))
+            g = ref_group(name)
+            groups[g] = groups.get(g, 0) + n
+            if g == "다른 사이트":
+                sites[name[:80]] = sites.get(name[:80], 0) + n
+        out[key] = {"groups": groups, "sites": sites, **({"done": True} if i else {})}
+        time.sleep(0.3)  # GoatCounter 는 초당 4회까지
+    return {k: out[k] for k in sorted(out)[-keep:]}
+
+
+def refs_line(day: dict | None) -> str:
+    """'밖에서 20회 — 직접 접속 18 · 구글 검색 1 …' (사이트 안 이동은 따로)."""
+    g = dict((day or {}).get("groups") or {})
+    if not g:
+        return ""
+    inner = g.pop("사이트 안 이동", 0)
+    parts = " · ".join(f"{k} {v}" for k, v in sorted(g.items(), key=lambda kv: -kv[1]))
+    return f"밖에서 {sum(g.values())}회" + (f" ({parts})" if parts else "") + f" · 사이트 안 이동 {inner}회"
+
+
 def sync_pages_views_to_notion() -> int:
     """GitHub Pages 조회수를 티스토리 조회수와 합쳐 노션 Views 로 기록."""
     client = core._notion()
@@ -182,6 +244,7 @@ def collect_pages() -> dict | None:
         return None
     perf = core._load_json(PERF_PATH, {"snapshots": []})
     perf["pages"] = stats
+    perf["refs_daily"] = fetch_daily_refs(perf.get("refs_daily") or {})
     perf["pages_snapshots"] = (perf.get("pages_snapshots", []) + [{"at": stats["at"], "pv_30d": stats["pv_30d"]}])[-120:]
     core._save_json(PERF_PATH, perf)
     stats["notion_updated"] = sync_pages_views_to_notion()
