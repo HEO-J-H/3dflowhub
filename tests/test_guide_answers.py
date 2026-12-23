@@ -56,3 +56,18 @@ def test_wrong_doc_does_not_rewrite_guide(monkeypatch, tmp_path):
     guides.improve(1)
     saved = guides.core._load_json(tmp_path / "a.json", {})
     assert saved["steps"] == ["Edit Mode"] * 4 and saved["doc_verdict"] == "not_found"
+
+
+def test_raw_search_words_are_not_questions(monkeypatch, tmp_path):
+    g = {"id": "a", "tool": "Blender", "name": "Bevel", "title": "t", "doc": "https://docs.blender.org/x.html", "steps": ["1", "2", "3", "4"]}
+    monkeypatch.setattr(guides, "GUIDE_DIR", tmp_path)
+    monkeypatch.setattr(guides, "improve_order", lambda: [g])
+    monkeypatch.setattr(guides, "_doc_text", lambda *a: "Bevel " * 100)
+    monkeypatch.setattr(guides.gsc, "near_queries", lambda p, n=5: ["bevel"])
+    monkeypatch.setattr(guides.gsc, "queries_for", lambda p, n=5: [])
+    monkeypatch.setattr(guides.core, "background_ok", lambda n=0: True)
+    a = "Edit Mode에서 Ctrl+B를 누르고 마우스를 움직입니다."
+    monkeypatch.setattr(guides.core, "llm", lambda *x, **k: guides.json.dumps(
+        {"verdict": "ok", "answers": [{"q": "blender bevel", "a": a}, {"q": "모서리를 깎으려면?", "a": a}]}))
+    guides.improve(1)
+    assert [x["q"] for x in guides.core._load_json(tmp_path / "a.json", {})["answers"]] == ["모서리를 깎으려면?"]

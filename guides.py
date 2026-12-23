@@ -791,7 +791,7 @@ def improve(max_n: int = 4) -> list[str]:
                  '(keep the tool and feature name; no clickbait). Write official names with official capitalization '
                  '(Blender, Weighted Normal, FBX — never lowercase search-style like "blender poke face"), keep shortcuts as written '
                  '(Separate (P)), never repeat a word, and never rename the feature into a different one,\n' if qs else "")
-            + (f' "answers": 2-4 {{"q","a"}} — direct answers to what people searched ({near}). q = the question in natural Korean, '
+            + (f' "answers": 2-4 {{"q","a"}} — direct answers to what people searched ({near}). q = a full natural Korean question ending with "?" (never the raw search words), each answering a different need; no trivia like how many panels there are, '
                'a = 1-3 Korean sentences giving the exact menu path or shortcut first. If the searchers want a different feature than this guide '
                '(e.g. "convert curve to mesh" on a node guide), answer that too — but only facts the documentation text above states; otherwise omit,\n'
                if near and doc and not g.get("answers") else "")
@@ -829,7 +829,7 @@ def improve(max_n: int = 4) -> list[str]:
             new["mistakes"] = mi[:4]
         if near and not g.get("answers"):  # 빈 목록도 저장 — 같은 가이드를 매번 다시 고르지 않게
             new["answers"] = [{"q": fx(str(x["q"])).strip(), "a": fx(str(x["a"])).strip()} for x in (out.get("answers") or [])
-                              if doc and isinstance(x, dict) and x.get("q") and len(str(x.get("a", ""))) >= 20][:4]
+                              if doc and isinstance(x, dict) and re.search(r"[가-힣].*\?\s*$", str(x.get("q", ""))) and len(str(x.get("a", ""))) >= 20][:4]
         sm = fx(str(out.get("summary", ""))).strip()
         if 60 <= len(sm) <= 170:  # 검색 결과 설명 (SEO 규칙에 맞춰 다듬은 것)
             new["summary"] = sm
