@@ -219,6 +219,26 @@ def refs_line(day: dict | None) -> str:
     return f"밖에서 {sum(g.values())}회" + (f" ({parts})" if parts else "") + f" · 사이트 안 이동 {inner}회"
 
 
+READ_GROUPS = {"🧊 AI 3D": ("ai-3d", "ai-setup", "ai-made", "radar"), "🏠 홈": ("(홈)",), "📰 소식 글": ("p",), "🗂 소식 목록": ("c", "page"),
+               "🏆 공모전·게임 잼": ("events",), "⚖️ 툴 비교": ("compare",), "🧭 도구별 정리": ("guide",), "🛠 오류 해결": ("fix",)}
+
+
+def read_groups(pages: dict) -> dict[str, int]:
+    """'무엇이 읽히나' — 주소 구역을 사이트 메뉴 이름으로 묶음 (12/23: '홈·기타' 하나가 73%라 아무것도 안 보였음). 합계는 구역 합계와 같음."""
+    sec = dict(pages.get("by_section") or {})
+    if not sec:
+        return {}
+    learn = sec.pop("learn", 0)
+    body = min(learn, (pages.get("by_kind") or {}).get("guides", 0))
+    out = {"📚 가이드 글": body, "🗂 가이드 목록": learn - body}
+    for name, keys in READ_GROUPS.items():
+        out[name] = sum(sec.pop(k, 0) for k in keys)
+    out = dict(sorted(((k, v) for k, v in out.items() if v), key=lambda kv: -kv[1]))
+    if sum(sec.values()):
+        out["그 밖"] = sum(sec.values())
+    return out
+
+
 def sync_pages_views_to_notion() -> int:
     """GitHub Pages 조회수를 티스토리 조회수와 합쳐 노션 Views 로 기록."""
     client = core._notion()

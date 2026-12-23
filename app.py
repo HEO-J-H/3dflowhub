@@ -1805,14 +1805,14 @@ with h_kpi:
 with h_read:
     st.subheader("👀 무엇이 읽히나 (최근 30일)")
     pg = core._load_json(core.ROOT / "memory" / "performance.json", {}).get("pages") or {}
-    kinds = pg.get("by_kind") or {}
-    if kinds:
-        kdf = pd.DataFrame({"조회수": {"📰 소식": kinds.get("news", 0), "📚 기초 가이드": kinds.get("guides", 0),
-                                      "🧭 도구별 정리": kinds.get("roundups", 0), "🏠 홈·기타": kinds.get("other", 0)}})
-        hbars(kdf["조회수"], "조회수", height=200)
+    import monetize as _mon
+    _rg = _mon.read_groups(pg)
+    if _rg:
+        hbars(pd.Series(_rg), "조회수", height=60 + 32 * len(_rg))
+        st.caption("'글'은 본문을 연 횟수, '목록'은 고르는 화면을 연 횟수입니다. 사장님이 둘러본 것도 섞일 수 있어요.")
     else:
         st.caption("콘텐츠 종류별 조회수는 다음 방문 통계 수집(3시간마다) 후 표시됩니다")
-    v1, v2 = st.columns(2)
+    v1, v2, v3 = st.columns(3)
     with v1, st.container(border=True):
         st.markdown("**많이 읽힌 기초 가이드**")
         top_l = sorted((pg.get("learn") or {}).values(), key=lambda v: -v["views"])[:5]
@@ -1826,4 +1826,11 @@ with h_read:
         for v in top_p:
             st.markdown(f"- {v['title'].replace(' - 3dflowhub', '')} · {v['views']}회")
         if not top_p:
+            st.caption("아직 데이터 없음")
+    with v3, st.container(border=True):
+        st.markdown("**많이 본 AI 3D 페이지**")
+        top_a = [x for x in pg.get("other_top") or [] if x["path"].strip("/").split("/")[0] in _mon.READ_GROUPS["🧊 AI 3D"]][:5]
+        for x in top_a:
+            st.markdown(f"- {x['title'].replace(' - 3dflowhub', '')} · {x['views']}회")
+        if not top_a:
             st.caption("아직 데이터 없음")
