@@ -121,3 +121,5 @@
 - (12/23) 공식 문서 사이트는 이사한다. V-Ray(docs.chaos.com → documentation.chaos.com)는 옛 주소가 오류 없이 첫 화면으로 넘어가 85개가 조용히 대조 불가였음. 한 툴의 가이드가 전부 no_doc 이면 문서 주소가 살아 있는지 직접 열어 본다. 새 Chaos 문서는 주소 끝에 .md 를 붙여 본문을 읽는다.
 
 - (12/23) 표기만 다른 같은 기능(V-Ray Light Mtl / VRayLightMtl)은 가이드 하나로. guides.topic_key 가 새로 만들기 전에 막는다. 합칠 때는 지우지 말고 숨김 + merged_into(남긴 가이드 id) → 옛 주소가 남긴 글로 넘어감. 문서가 같아도 배울 내용이 다르면(Remesh 모디파이어 / 조각용 Voxel Remesh) 합치지 않는다.
+
+- (12/23) AI 3D 메뉴의 첫 화면은 /ai-3d/ (AI 3D란·도구 비교·다듬기). 웹 서비스 가격·상업 사용은 content/ai3d_services.json, 무료 프로그램은 content/ai3d_licenses.json 만 고치면 된다. 공식 요금 페이지에서 직접 읽은 것만 적고, 못 읽으면 '공식 사이트에서 확인'으로 둔다. 가격은 한 달에 한 번 다시 확인하고 checked 날짜를 바꾼다.

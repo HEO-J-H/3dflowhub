@@ -1021,7 +1021,7 @@ SEARCH_SYNONYMS = {
 SEARCH_STOP = ["너무", "많음", "많아요", "많은", "어떻게", "해요", "하는법", "하는", "방법", "법", "안됨", "안돼요", "왜", "돼요",
                "고치기", "고쳐요", "하기", "좀", "에서", "모델", "모델이", "ai로", "만든", "생성"]
 
-AI_CHIPS = [("ai-setup/", "AI 작업 환경 만들기"), ("ai-made/", "AI로 만든 3D 웹·툴"), ("radar/", "AI 3D 레이더")]
+AI_CHIPS = [("ai-3d/", "AI 3D 시작하기"), ("ai-setup/", "AI 작업 환경 만들기"), ("ai-made/", "AI로 만든 3D 웹·툴"), ("radar/", "AI 3D 레이더")]
 
 SEARCH_JS = ""  # 검색은 static/search.js (한/영 자판 변환·여러 단어·키보드 이동)
 
@@ -1089,7 +1089,8 @@ SITE_MENU = [
                ("guide/", "🧭", "도구별 정리", "도구별 소식·자료 한곳에")]),
     ("문제 해결", [("fix/", "🛠", "오류 해결", "오류 메시지로 원인과 해결"),
                  ("changes/", "🆕", "버전별 바뀐 점", "새 버전에서 달라진 것")]),
-    ("AI 3D", [("ai-setup/", "🧩", "AI로 3D 작업 환경 만들기", "블렌더·언리얼 MCP·스킬·로컬 AI 3D 생성"),
+    ("AI 3D", [("ai-3d/", "🧊", "AI 3D 시작하기", "AI 3D란? 도구 비교와 만드는 순서"),
+               ("ai-setup/", "🧩", "AI로 3D 작업 환경 만들기", "블렌더·언리얼 MCP·스킬·로컬 AI 3D 생성"),
                ("ai-setup/license/", "⚖️", "AI 3D 라이선스 한눈에", "상업 사용·한국 적용·필요한 VRAM 비교"),
                ("ai-setup/pipeline-map/", "🏭", "3D 자동화 공정 지도", "CAD·사진 → 최적화·UV·베이크 단계별 도구"),
                ("ai-made/", "🤖", "AI로 만든 3D 웹·툴", "AI와 혼자 만든 3D 웹·게임·애드온, 매일 업데이트"),
@@ -1211,6 +1212,7 @@ def write_llms_txt(learn_guides: list[dict]) -> None:
              "기본 기능을 영상과 따라 하기, 옵션 전체 표, Blender 값 비교 렌더로 설명하고, 같은 작업의 툴별 비교와 오류 메시지별 해결법을 "
              "정리합니다. 공식 문서를 근거로 쓰고, 틀린 내용은 페이지의 제보 버튼으로 고칩니다.", "",
              "## 직접 정리한 비교·모음 (매일 갱신)",
+             f"- [AI 3D란? 도구 비교와 시작하는 법]({BASE_URL}/ai-3d/): Meshy·Tripo·TRELLIS·Hunyuan3D 등 가격·상업 사용·필요 사양 비교, 만든 뒤 Blender·3ds Max에서 다듬는 순서",
              *[f"- [{t.split(' — ')[0]}]({BASE_URL}/ai-setup/{k}/): {dsc}" for k, _, t, dsc in AISETUP_PAGES],
              f"- [AI 3D 도구 라이선스 한눈에]({BASE_URL}/ai-setup/license/): TRELLIS·Hunyuan3D 등 상업 사용·한국 적용·VRAM 비교표",
              f"- [3D 자동화 공정 지도]({BASE_URL}/ai-setup/pipeline-map/): CAD·사진·스캔에서 게임용 3D까지 단계별 도구와 라이선스",
@@ -2693,6 +2695,123 @@ def build_pipeline_map() -> int:
                                for st in stages]})), encoding="utf-8")
     return sum(len(st["tools"]) for st in stages)
 
+LT_CSS = ('<style>.lt-wrap{overflow-x:auto}.lt{width:100%;border-collapse:collapse;font-size:.92rem}'
+          '.lt th,.lt td{padding:.6rem .5rem;border-bottom:1px solid var(--line,#e5e5e5);text-align:left;vertical-align:top}'
+          '.lt{min-width:760px}.lt thead th{white-space:nowrap}.lt th[scope=row]{min-width:9.5rem}'
+          '.lt th small{display:block;opacity:.65;font-weight:400}.lt th a+a{font-size:.8rem;font-weight:400}'
+          '.lc{display:inline-block;padding:.1rem .5rem;border-radius:99px;font-size:.82rem;white-space:nowrap}'
+          '.lc.ok{background:#dcfce7;color:#14532d}.lc.mid{background:#fef3c7;color:#713f12}.lc.no{background:#fee2e2;color:#7f1d1d}</style>')
+
+
+AI3D_LOCAL = ("TRELLIS.2", "TripoSG", "TripoSR", "Stable Fast 3D", "Hunyuan3D 2.1")  # 대표 페이지에 보일 무료 프로그램 (자료는 ai3d_licenses.json)
+
+
+def build_ai3d_hub() -> int:
+    """AI 3D 메뉴 첫 화면 (/ai-3d/) — 뜻·만드는 순서·도구 비교·다듬기 (12/23 사장님 결정: 'AI 3D' 검색과 AI 답변의 입구).
+    웹 서비스는 content/ai3d_services.json, 무료 프로그램은 content/ai3d_licenses.json 을 그대로 써서 두 페이지 숫자가 어긋나지 않게."""
+    data = core._load_json(core.ROOT / "content" / "ai3d_services.json", {})
+    lic = core._load_json(core.ROOT / "content" / "ai3d_licenses.json", {})
+    services = data.get("items") or []
+    if not services:
+        return 0
+    root, url = "../", f"{BASE_URL}/ai-3d/"
+    guides_ = {g["id"]: g for g in visible_guides()}
+    by_doc = {str(g.get("doc", "")).rstrip("/"): g for g in guides_.values() if g.get("tool") == "AI 3D" and g.get("doc")}
+    mark = {"yes": ("가능", "ok"), "limited": ("조건부", "mid"), "no": ("불가", "no"), "check": ("확인 필요", "mid")}
+
+    def ln(gid: str, text: str) -> str:  # 숨긴 가이드는 링크 없이 글자만
+        return f'<a href="{root}{learn_url(guides_[gid])}">{e(text)}</a>' if gid in guides_ else e(text)
+
+    def pill(v: str) -> str:
+        t, c = mark.get(v, mark["check"])
+        return f'<span class="lc {c}">{t}</span>'
+
+    web = "".join(
+        f'<tr><th scope="row"><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["name"])}</a>'
+        + (f' {ln(x["guide"], "가이드")}' if x.get("guide") in guides_ else "") + f'<small>{e(x["good"])}</small></th>'
+        f'<td>{e(x["free"])}</td><td>{e(x["price"])}</td><td>{pill(x["commercial"])}<small>{e(x["terms"])}</small></td><td>{e(x["formats"])}</td></tr>'
+        for x in services)
+    local = [x for n in AI3D_LOCAL for x in lic.get("items") or [] if x["name"] == n]
+    loc = ""
+    for x in local:
+        g = by_doc.get(x["url"].rstrip("/"))
+        kr = '<span class="lc no">적용 안 됨</span>' if x["korea"] == "no" else '<span class="lc ok">적용</span>' if x["korea"] == "yes" else pill("check")
+        loc += (f'<tr><th scope="row"><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["name"])}</a>'
+                + (f' <a href="{root}{learn_url(g)}">가이드</a>' if g else "") + f'</th><td>{e(x["vram"])}</td>'
+                f'<td>{pill(x["commercial"])}</td><td>{kr}</td><td>{e(x["license"])}<small>{e(x.get("note", ""))}</small></td></tr>')
+
+    def table(cap: str, heads: list[str], rows: str) -> str:
+        return (f'<div class="lt-wrap" tabindex="0" role="region" aria-label="{e(cap)}"><table class="lt"><caption class="k">{e(cap)}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{h}</th>' for h in heads) + f'</tr></thead><tbody>{rows}</tbody></table></div>')
+
+    flow = [("1", "넣기", "사진·글·여러 각도 사진"), ("2", "AI로 생성", "모양과 텍스처가 나와요"),
+            ("3", "다듬기", "폴리곤·UV·크기 정리"), ("4", "쓰기", "게임·영상·3D 프린팅")]
+    picks = [("🎮", "게임 소품", "FBX·GLB로 받아 폴리곤을 줄여서 써요. 웹 서비스로 시안을 만들고 주인공 모델은 직접 만드는 편이 나아요.", "Meshy · 3D AI Studio · Sloyd"),
+             ("🖨️", "3D 프린팅", "STL이나 3MF로 받는 도구를 고르고, 뽑기 전에 구멍과 얇은 곳을 확인해요.", "Meshy · 3D AI Studio(STL)"),
+             ("📷", "실제 장소·물건", "사진 여러 장이나 영상으로 공간을 담는 가우시안 스플래팅이 맞아요. 생성이 아니라 복원이에요.",
+              " · ".join([ln("ai-3d-photos-to-gaussian-splatting-78d0", "사진으로 만들기"), ln("ai-3d-supersplat-editor-0682", "SuperSplat 편집")])),
+             ("🔒", "밖으로 못 보내는 자료", "내 PC에 설치하는 무료 프로그램을 쓰면 사진을 외부 서비스에 올리지 않아도 돼요. NVIDIA 그래픽카드가 필요해요.",
+              " · ".join([ln("ai-3d-trellis-2-51da", "TRELLIS.2"), ln("ai-3d-triposg-a27d", "TripoSG")]))]
+    fixes = [("크기와 방향 맞추기", "AI 결과는 실제 크기와 다를 때가 많아요. 가져온 뒤 크기부터 맞춰요.", [("blender-import-gltf-glb-d638", "Blender GLB 가져오기")]),
+             ("폴리곤 줄이기", "촘촘하고 고르지 않은 삼각형을 정리해요.", [("blender-decimate-modifier-88bf", "Blender Decimate"), ("3ds-max-prooptimizer-f315", "3ds Max ProOptimizer")]),
+             ("면 다시 짜기", "움직이거나 부드럽게 휘어야 하면 면 흐름을 새로 만들어요.", [("blender-remesh-modifier-7ed3", "Blender Remesh"), ("3ds-max-retopology-modifier-fac3", "3ds Max Retopology")]),
+             ("UV 다시 펴기", "조각난 UV를 새로 펴면 텍스처를 고치기 쉬워요.", [("blender-smart-uv-project-d063", "Blender Smart UV")]),
+             ("내보내기", "게임 엔진에는 FBX나 GLB로 넘겨요.", [("blender-fbx-and-gltf-export-4b41", "Blender FBX·glTF"), ("3ds-max-fbx-export-settings-0d11", "3ds Max FBX")])]
+    faq = [("AI 3D를 무료로 쓸 수 있나요?", "네. Meshy는 매달 100크레딧을 무료로 주고, TRELLIS.2·TripoSG·TripoSR은 무료로 설치해 쓸 수 있어요. 설치형은 NVIDIA 그래픽카드가 필요해요."),
+           ("AI로 만든 3D 모델을 판매하거나 회사 일에 써도 되나요?", "도구마다 달라요. Meshy 무료 결과물은 출처를 적어야 하고, Sloyd 무료는 개인용이에요. MIT 라이선스인 TRELLIS.2·TripoSG·TripoSR은 상업 사용이 허용돼요. 넣은 사진의 권리도 따로 확인하세요."),
+           ("Hunyuan3D를 한국에서 써도 되나요?", "내려받아 쓰는 Hunyuan3D 2.1은 라이선스 원문에 한국에는 적용되지 않는다고 적혀 있어요. 한국에서는 사용 권리가 주어지지 않으니 MIT 라이선스 도구를 고르는 편이 안전해요."),
+           ("AI가 만든 모델을 게임에 바로 넣어도 되나요?", "멀리 보이는 소품은 가능할 때도 있지만, 보통은 폴리곤을 줄이고 UV를 정리한 뒤 넣어요."),
+           ("가우시안 스플래팅과 AI 3D 생성은 뭐가 다른가요?", "가우시안 스플래팅은 실제 사진 여러 장으로 그 장면을 복원해요. AI 3D 생성은 사진 한 장이나 글을 보고 안 보이는 면까지 새로 만들어요.")]
+    vids = [v for v in ((guides_.get(i, {}).get("videos") or [None])[0] for i in
+                        ("ai-3d-trellis-2-51da", "ai-3d-photos-to-gaussian-splatting-78d0", "blender-remesh-modifier-7ed3")) if v]
+    more = [(u, ic, t, d) for g, links in site_menu() if g == "AI 3D" for u, ic, t, d in links if u != "ai-3d/"] \
+        + [("learn/t/ai-3d/", "📚", "AI 3D 가이드", "TRELLIS·가우시안 스플래팅 사용법"), ("compare/ai-image-to-3d/", "🔍", "이미지→3D 더 자세히", "도구마다 방법·장점·한계")]
+    more = [m for m in more if (m[0] != "compare/ai-image-to-3d/" or any(x["id"] == "ai-image-to-3d" for x in visible_compares()))]
+    css = ('<style>.h3-flow{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}'
+           '.h3-flow li{position:relative;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}'
+           '.h3-flow i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--text);color:var(--surface);font-style:normal;font-weight:800;font-size:14px}'
+           '.h3-flow b{display:block;margin:10px 0 2px;font-size:18px}.h3-flow span,.h3-pick p{color:var(--muted);line-height:1.55}'
+           '.h3-flow li+li::before{content:"→";position:absolute;left:-13px;top:18px;color:var(--accent);font-weight:800;z-index:1}'
+           '.h3-pick{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}'
+           '.h3-pick li{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}.h3-pick h3{margin:0 0 6px;font-size:18px}.h3-pick p{margin:0 0 8px}'
+           '.h3-fix a,.h3-pick a,.lt th a,.as-page p.k a{text-decoration:underline;text-underline-offset:3px}.as-page .k{font-family:inherit}'
+           '.h3-fix li{margin:0 0 10px;line-height:1.6}.as-page h2{margin-top:38px}.lt td small{display:block;margin-top:3px;color:var(--muted);line-height:1.45}'
+           '@media(max-width:640px){.h3-flow{grid-template-columns:1fr 1fr}.h3-flow li::before{display:none}}</style>')
+    checked = data.get("checked", "")
+    body = ('<article class="as-page"><div class="as-hero"><p class="as-eyebrow">AI 3D 시작하기</p><h1>AI 3D란? 도구 비교와 시작하는 법</h1>'
+            '<p class="lead"><b>AI 3D는 글이나 사진을 넣으면 AI가 3D 모델과 텍스처를 만들어 주는 기술과 도구</b>를 말해요. 사진 여러 장으로 실제 공간을 복원하는 '
+            '가우시안 스플래팅도 함께 다뤄요. 결과는 몇 분이면 나오지만, 게임이나 실무에 쓰려면 Blender나 3ds Max에서 다듬는 과정이 필요해요.</p></div>'
+            + LT_CSS + css
+            + '<ol class="h3-flow" aria-label="AI로 3D 모델을 만드는 순서">' + "".join(f'<li><i aria-hidden="true">{n}</i><b>{t}</b><span>{d}</span></li>' for n, t, d in flow) + '</ol>'
+            '<h2>무엇을 만들 건가요?</h2><ul class="h3-pick">'
+            + "".join(f'<li><h3><span aria-hidden="true">{ic}</span> {t}</h3><p>{d}</p><b>{who}</b></li>' for ic, t, d, who in picks) + '</ul>'
+            '<h2>설치 없이 쓰는 웹 서비스 비교</h2>'
+            + table(f"{checked} 공식 요금 페이지 확인 · 할인 전 월 결제 가격", ["도구", "무료", "유료", "상업 사용", "내보내기 형식"], web)
+            + '<h2>내 PC에서 쓰는 무료 프로그램 비교</h2>'
+            + table(f'{lic.get("checked", "")} 라이선스 원문 확인 · NVIDIA 그래픽카드 메모리(VRAM) 기준', ["도구", "필요한 VRAM", "상업 사용", "한국", "라이선스"], loc)
+            + f'<p class="k">다른 도구까지 보려면 <a href="{root}ai-setup/license/">AI 3D 라이선스 한눈에</a>를 보세요. 가격과 조건은 바뀔 수 있으니 결제나 상업 사용 전에 공식 페이지를 확인하세요.</p>'
+            '<h2>만든 뒤 다듬는 순서</h2><p>AI가 만든 모델은 여기서부터 실무용이 돼요. 필요한 단계만 골라서 하세요.</p><ol class="h3-fix">'
+            + "".join(f'<li><b>{t}</b> — {d} ' + " · ".join(ln(i, n) for i, n in ls) + '</li>' for t, d, ls in fixes) + '</ol>'
+            + ('<h2>영상으로 먼저 보기</h2><div class="tvids">' + "".join(f"<div>{yt_facade(v)}</div>" for v in vids) + '</div>' if vids else "")
+            + '<h2>AI 3D 더 보기</h2><nav class="as-quick" aria-label="AI 3D 메뉴">'
+            + "".join(f'<a href="{root}{u}"><span aria-hidden="true">{ic}</span><b>{e(t)}</b><small>{e(d)}</small></a>' for u, ic, t, d in more) + '</nav>'
+            '<section class="as-faq"><h2>자주 묻는 질문</h2>' + "".join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in faq) + '</section>'
+            + '<p class="aiby">🤖 AI 가 공식 페이지를 읽고 정리 · ' + report_button("[3dflowhub] AI 3D 페이지 제보", "틀린 내용 제보") + '</p>'
+            + feedback_html() + '</article>')
+    ld = jsonld({"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": "AI 3D란? 도구 비교와 시작하는 법", "inLanguage": "ko-KR", "url": url, "dateModified": checked,
+         "author": {"@type": "Organization", "name": SITE_TITLE, "url": BASE_URL + "/"}},
+        {"@type": "ItemList", "name": "AI 3D 도구", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": x["name"], "url": x["url"]} for i, x in enumerate(services + local, 1)]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq]}]})
+    d = OUT / "ai-3d"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(page(
+        f"AI 3D란? 무료·유료 도구 비교와 시작하는 법 - {SITE_TITLE}", body, root, canonical=url, extra_head=ld,
+        desc="AI 3D 뜻과 도구 비교. Meshy·Tripo·Rodin·TRELLIS.2·Hunyuan3D의 가격, 무료 범위, 상업 사용, 필요한 그래픽카드와 Blender·3ds Max에서 다듬는 순서까지 정리했어요."), encoding="utf-8")
+    return len(services) + len(local)
+
+
 def build_ai3d_license() -> int:
     """AI 3D 도구 라이선스 한눈에 보기 — 상업 사용·한국 적용·VRAM (content/ai3d_licenses.json, 원문 확인한 것만)."""
     data = core._load_json(core.ROOT / "content" / "ai3d_licenses.json", {})
@@ -2717,12 +2836,7 @@ def build_ai3d_license() -> int:
                  f'<small>{e(x["kind"])}</small></th><td>{e(x["license"])}</td>'
                  f'<td><span class="lc {cc}">{c}</span></td><td><span class="lc {kc}">{k}</span></td>'
                  f'<td>{e(x["vram"])}</td><td>{e(x.get("note", ""))}</td></tr>')
-    css = ('<style>.lt-wrap{overflow-x:auto}.lt{width:100%;border-collapse:collapse;font-size:.92rem}'
-           '.lt th,.lt td{padding:.6rem .5rem;border-bottom:1px solid var(--line,#e5e5e5);text-align:left;vertical-align:top}'
-           '.lt{min-width:760px}.lt thead th{white-space:nowrap}.lt th[scope=row]{min-width:9.5rem}'
-           '.lt th small{display:block;opacity:.65;font-weight:400}.lt th a+a{font-size:.8rem;font-weight:400}'
-           '.lc{display:inline-block;padding:.1rem .5rem;border-radius:99px;font-size:.82rem;white-space:nowrap}'
-           '.lc.ok{background:#dcfce7;color:#14532d}.lc.mid{background:#fef3c7;color:#713f12}.lc.no{background:#fee2e2;color:#7f1d1d}</style>')
+
     faq = [("Hunyuan3D를 한국에서 써도 되나요?", "Tencent Hunyuan 3D 2.1 라이선스 원문에 'EU·영국·대한민국에는 적용되지 않는다'고 적혀 있어요. 이 라이선스로 받는 사용 권리가 한국에는 없다는 뜻이라, 쓰기 전에 원문을 확인하거나 MIT·Apache 도구를 고르는 게 안전해요."),
            ("회사 작업에 마음 편히 쓸 수 있는 건?", "MIT·Apache-2.0 표시(TRELLIS, TripoSR, TripoSG, gsplat, Brush, SuperSplat)는 상업 사용이 허용돼요. 단, 안에서 받는 모델 가중치에 별도 조건이 있는지 함께 보세요."),
            ("Stability AI 모델은 상업용으로 되나요?", "Stability AI Community License는 연 매출 100만 달러 미만인 개인·회사에 상업 사용을 무료로 허용해요. 그 이상이면 별도 계약이 필요해요.")]
@@ -2733,7 +2847,7 @@ def build_ai3d_license() -> int:
     body = (f'<article class="as-page"><nav class="crumb"><a href="{root}ai-setup/">AI로 3D 작업 환경 만들기</a> › 라이선스 한눈에 보기</nav>'
             f'<div class="as-hero"><p class="as-eyebrow">AI 3D</p><h1>AI 3D 도구 라이선스 한눈에 보기</h1>'
             '<p class="lead">이미지로 3D, 가우시안 스플래팅, ComfyUI 3D 도구를 <b>상업 사용</b>, <b>한국 적용</b>, <b>필요한 VRAM</b>으로 나란히 비교했어요.</p></div>'
-            + css + f'<div class="lt-wrap"><table class="lt"><caption class="k">{e(data.get("checked", ""))} 기준 · 각 저장소 LICENSE 원문 확인</caption>'
+            + LT_CSS + f'<div class="lt-wrap"><table class="lt"><caption class="k">{e(data.get("checked", ""))} 기준 · 각 저장소 LICENSE 원문 확인</caption>'
             '<thead><tr><th scope="col">도구</th><th scope="col">라이선스</th><th scope="col">상업 사용</th><th scope="col">한국</th>'
             f'<th scope="col">VRAM</th><th scope="col">메모</th></tr></thead><tbody>{rows}</tbody></table></div>'
             '<p class="k">법률 자문이 아니에요. 라이선스는 바뀔 수 있으니 쓰기 전에 각 저장소의 원문을 직접 확인하세요. 결과물 권리는 넣은 사진·이미지의 권리도 함께 따져야 해요.</p>'
@@ -2852,7 +2966,7 @@ def build_aisetup() -> int:
     body = ('<article class="as-page"><div class="as-hero"><p class="as-eyebrow">AI 3D</p><h1>AI로 3D 작업 환경 만들기</h1>'
             '<p class="lead">AI가 블렌더·언리얼을 직접 조작하게 하는 MCP부터 내 PC에서 이미지로 3D를 만드는 로컬 AI까지, 3D 작업에 쓰는 것만 골라 모았어요.</p>'
             f'<ul class="as-stats"><li><b>{len(items)}</b>개 자료</li><li><b>{nguide}</b>개 한국어 가이드</li><li>링크 <b>매일</b> 확인</li></ul></div>'
-            f'<nav class="as-quick" aria-label="직접 정리한 비교표"><a href="{root}ai-setup/license/"><span aria-hidden="true">⚖️</span><b>AI 3D 라이선스 한눈에</b><small>상업 사용·한국 적용·VRAM</small></a>'
+            f'<nav class="as-quick" aria-label="직접 정리한 비교표"><a href="{root}ai-3d/"><span aria-hidden="true">🧊</span><b>AI 3D 시작하기</b><small>뜻·도구 비교·만드는 순서</small></a><a href="{root}ai-setup/license/"><span aria-hidden="true">⚖️</span><b>AI 3D 라이선스 한눈에</b><small>상업 사용·한국 적용·VRAM</small></a>'
             f'<a href="{root}ai-setup/pipeline-map/"><span aria-hidden="true">🏭</span><b>3D 자동화 공정 지도</b><small>CAD·사진 → 최적화·UV·베이크</small></a></nav>'
             + chips(None, root) + start + tools + secs + faq_html + feedback_html() + '</article>' + js)
     (d / "index.html").write_text(page(
@@ -3275,6 +3389,7 @@ def build() -> dict:
         # 12/20 애드센스 재신청 전: 홈 첫 화면은 직접 정리한 비교·모음과 가이드 → 소식(요약, 검색 제외)은 그 아래
         + '<h2 class="sec">직접 정리한 비교·모음 <a href="{ROOT}ai-setup/">전체 보기 →</a></h2><div class="links">'
         + "".join(f'<a href="{{ROOT}}ai-setup/{k}/"><b>{e(t.split(" — ")[0])}</b><span>{e(dsc[:60])}</span></a>' for k, _, t, dsc in AISETUP_PAGES[:4])
+        + '<a href="{ROOT}ai-3d/"><b>AI 3D란? 도구 비교</b><span>웹 서비스·무료 프로그램 비교와 만드는 순서</span></a>'
         + '<a href="{ROOT}ai-setup/license/"><b>AI 3D 라이선스 한눈에</b><span>상업 사용·한국 적용·필요한 VRAM 비교표</span></a>'
         + '<a href="{ROOT}ai-setup/pipeline-map/"><b>3D 자동화 공정 지도</b><span>CAD·사진·스캔에서 게임용 3D까지 단계별 도구</span></a>'
         + ('<a href="{ROOT}compare/"><b>작업별 툴 비교</b><span>같은 작업을 툴마다 어디서·어떻게</span></a>' if visible_compares() else "")
@@ -3365,6 +3480,7 @@ def build() -> dict:
     build_projects()  # 따라 만들기
     build_roadmaps()  # 도구별 독학 로드맵
     build_aisetup()  # AI로 3D 작업 환경 만들기
+    build_ai3d_hub()  # AI 3D 대표 페이지
     build_ai3d_license()  # AI 3D 라이선스 한눈에 보기
     build_pipeline_map()  # 3D 자동화 공정 지도
     build_events()  # 공모전·게임 잼
