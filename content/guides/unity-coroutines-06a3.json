@@ -5,17 +5,18 @@
   "group": "스크립팅",
   "name": "Coroutines",
   "title": "Coroutines — 프레임 단위로 비동기 로직을 쉽게 구현할 수 있는 Unity 코루틴",
-  "summary": "com.unity.editorcoroutines Package의 Editor Coroutines는 Unity 에디터 확장 개발 중 임의의 객체로 모노비헤이비어 기반 코루틴과 유사한 비동기 작업을 시작할 때 사용합니다.",
+  "summary": "Unity의 Coroutines는 프레임 단위가 아닌 시간 흐름을 제어해 비동기 작업을 순차적으로 수행하도록 도와줍니다.",
   "when": [
-    "에디터 확장 Script에서 시간 간격을 두고 작업을 처리하고 싶을 때",
-    "에디터 환경에서 메인 스레드를 차단하지 않고 비동기 로직을 수행할 때",
-    "에디터 전용 객체에서 임의의 비동기 작업을 순차적으로 실행할 때"
+    "짧은 지연 후에 이벤트를 실행하고 싶을 때",
+    "반복적인 타이머나 페이드 효과처럼 일정 간격으로 로직을 실행할 때",
+    "씬 로드·오브젝트 생성 등 비동기 작업을 메인 스레드에서 차단 없이 진행할 때"
   ],
   "steps": [
-    "Package Manager 창을 연다",
-    "Packages 드롭다운에서 Core packages 항목을 선택한다",
-    "Editor Coroutines Package를 확인하고 프로젝트에 포함한다",
-    "에디터 Script에서 에디터 코루틴 기능을 호출해 비동기 작업을 구현한다"
+    "Assets → Create → C# Script 로 새 Script를 만든다",
+    "Script에 IEnumerator 반환 타입의 메서드를 정의하고 내부에 yield return 구문을 넣는다",
+    "예: IEnumerator Fade(){ yield return new WaitForSeconds(2f); /* 페이드 로직 */ }",
+    "필요한 위치에서 StartCoroutine(Fade()) 를 호출한다 (예: Start() 혹은 버튼 이벤트)",
+    "코루틴을 중단해야 하면 StopCoroutine(Fade()) 혹은 StopAllCoroutines() 로 종료한다"
   ],
   "params": [
     {
@@ -45,31 +46,25 @@
   ],
   "examples": [
     {
-      "title": "에디터 창에서의 지연 작업 처리",
+      "title": "지연된 Particle 재생",
       "steps": [
-        "EditorWindow Script를 작성한다",
-        "EditorCoroutines.StartCoroutine을 호출하여 일정 시간 대기 후 로직을 수행한다"
+        "Start() 안에서 StartCoroutine(PlayAfterDelay()) 호출",
+        "IEnumerator PlayAfterDelay(){ yield return new WaitForSeconds(1.5f); particleSystem.Play(); }"
       ]
     },
     {
-      "title": "에디터 유틸리티 비동기 대기",
+      "title": "반복적인 색상 깜빡임",
       "steps": [
-        "IEnumerator 반환 타입의 메서드를 정의한다",
-        "yield return new WaitForSeconds(1f) 등을 사용하여 에디터 내에서 대기한다"
-      ]
-    },
-    {
-      "title": "에디터 코루틴 중단",
-      "steps": [
-        "EditorCoroutines.StopCoroutine을 호출한다",
-        "실행 중인 에디터 코루틴을 안전하게 종료한다"
+        "Update() 대신 코루틴으로 깜빡임 로직 구현",
+        "IEnumerator Blink(){ while(true){ renderer.material.color = Color.red; yield return new WaitForSeconds(0.5f); renderer.material.color = Color.white; yield return new WaitForSeconds(0.5f); } }",
+        "Start() 에서 StartCoroutine(Blink()) 시작"
       ]
     }
   ],
   "mistakes": [
-    "에디터 전용 기능이 아닌 일반 코루틴을 에디터 Script에서 호출함 → Editor Coroutines Package의 API 사용",
-    "반환 타입 누락 → IEnumerator 타입을 지정",
-    "yield 구문 미작성 → yield return 구문 추가"
+    "IEnumerator 반환 타입을 놓침 → 코루틴이 실행되지 않음, 함수 선언을 IEnumerator 로 수정",
+    "yield 구문을 빼먹음 → 코루틴이 즉시 종료, 필요한 지연에 yield return null 혹은 WaitForSeconds 추가",
+    "매 프레임마다 StartCoroutine 호출 → 메모리와 CPU 과부하, 호출을 한 번만 하거나 조건부로 호출하고 필요 시 StopCoroutine 사용"
   ],
   "related": [
     "Async/Await",
@@ -89,7 +84,7 @@
       "author": "Game Dev Beginner"
     }
   ],
-  "doc": "https://docs.unity3d.com/Manual/com.unity.editorcoroutines.html",
+  "doc": "https://docs.unity3d.com/Manual/Coroutines.html",
   "grounded": false,
   "images": [],
   "menu_path": [
@@ -102,10 +97,5 @@
   ],
   "at": "2026-11-24T00:50:15.369174+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Coroutines",
-  "vid_ok": "2026-12-21T16:53:28+00:00",
-  "improved_at": "2026-12-22T14:57:07.019329+00:00",
-  "improve_note": "제공된 유니티 문서의 Editor Coroutines 내용에 맞춰 에디터 패키지 기준의 설명과 단계로 수정함",
-  "doc_verdict": "ok",
-  "checked_at": "2026-12-22T14:57:07.019329+00:00",
-  "checked_by": "ai-doc"
+  "vid_ok": "2026-12-21T16:53:28+00:00"
 }

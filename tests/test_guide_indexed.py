@@ -198,3 +198,19 @@ def test_content_json_all_parse():
         except Exception:
             bad.append(f)
     assert bad == []
+
+
+def test_unity_package_stub_not_evidence(monkeypatch):
+    import guides, docmap, json
+    stub = "https://docs.unity3d.com/Manual/com.unity.modules.cloth.html"
+    def no_net(*a, **k): raise AssertionError("소개 쪽을 읽음")
+    monkeypatch.setattr(guides.requests, "get", no_net)
+    assert guides._doc_text(stub) == ""
+    assert not guides.STUB_DOC.search("https://docs.unity3d.com/Packages/com.unity.timeline@6.7/manual/wf-create-instance.html")
+    monkeypatch.setattr(docmap, "_get", lambda u, **k: json.dumps({"children": [
+        {"title": "Cloth", "link": "com.unity.modules.cloth"}, {"title": "Cloth", "link": "class-Cloth"}]}))
+    docmap.unity.cache_clear()
+    try:
+        assert [u for _, u in docmap.unity()] == ["https://docs.unity3d.com/Manual/class-Cloth.html"]
+    finally:
+        docmap.unity.cache_clear()

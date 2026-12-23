@@ -47,7 +47,7 @@ def unity() -> list[tuple[str, str]]:
         for c in n.get("children") or []:
             walk(c)
     walk(json.loads(_get("https://docs.unity3d.com/Manual/docdata/toc.json")))
-    return out
+    return [x for x in out if not guides.STUB_DOC.search(x[1])]
 
 
 @lru_cache(maxsize=None)

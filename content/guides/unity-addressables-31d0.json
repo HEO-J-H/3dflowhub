@@ -5,19 +5,19 @@
   "group": "프로젝트 관리",
   "name": "Addressables",
   "title": "어드레서블 — 에셋을 효율적으로 로컬 및 원격으로 관리하고 로드하는 현대적인 Package 시스템",
-  "summary": "Unity Editor에서 Addressables Package를 활용해 에셋을 구성하고 고유 주소로 로드 및 해제하는 방법을 설명합니다. 대규모 프로젝트에서 에셋 관리를 최적화할 때 사용합니다.",
+  "summary": "Addressables은 Unity에서 에셋을 비동기 로드·언로드하고 빌드 시에 효율적으로 패키징하는 시스템입니다.",
   "when": [
     "대규모 프로젝트에서 에셋 로딩 최적화가 필요할 때",
     "플랫폼별 에셋 번들 관리가 필요할 때",
     "Runtime에 동적으로 에셋을 교체하거나 업데이트할 때"
   ],
   "steps": [
-    "Window 패널 → Package Manager에서 Addressables Package를 설치",
-    "Window 패널 → Asset Management → Addressables → Groups로 Addressable Settings 창을 연다",
-    "에셋을 선택하고 Inspector에서 Addressable을 체크한 뒤 주소를 입력",
-    "Addressables 메뉴에서 Build, New Build, Default Build Script를 차례로 선택해 그룹을 빌드",
-    "Script에서 Addressables.LoadAssetAsync 메서드를 호출해 에셋을 로드",
-    "로드된 핸들을 Addressables.Release 메서드로 해제"
+    "Window → Package Manager에서 \"Addressables\" Package를 Install",
+    "Window → Asset Management → Addressables → Groups 로 Addressable Settings 창을 연다",
+    "에셋을 선택 → Inspector에서 \"Addressable\" 체크 후 원하는 Address 입력",
+    "Addressables → Build → New Build → Default Build Script 로 그룹을 빌드",
+    "Script에서 Addressables.LoadAssetAsync<T>(\"Address\") 로 에셋 로드",
+    "로드된 핸들을 Addressables.Release(handle) 로 해제"
   ],
   "params": [
     {
@@ -49,32 +49,24 @@
     {
       "title": "플레이어 캐릭터 스킨 교체",
       "steps": [
-        "스킨 텍스처를 Addressable로 설정하고 주소를 입력",
-        "Script에서 Addressables.LoadAssetAsync 호출",
-        "로드된 텍스처를 머티리얼의 메인 텍스처에 적용"
+        "스킨 텍스처를 Addressable로 설정하고 Address 입력",
+        "Script에서 Addressables.LoadAssetAsync<Texture2D>(\"Skin_01\") 호출",
+        "로드된 텍스처를 머티리얼의 MainTex에 적용"
       ]
     },
     {
-      "title": "레벨 씬 비동기 로드",
+      "title": "레벨 씬을 비동기 로드",
       "steps": [
-        "씬 파일을 Addressable로 설정하고 주소를 입력",
-        "Addressables.LoadSceneAsync 메서드를 호출",
-        "필요할 때 Addressables.UnloadSceneAsync로 언로드"
-      ]
-    },
-    {
-      "title": "원격 서버에서 에셋 Download",
-      "steps": [
-        "Profiles 창에서 Remote Load Path에 서버 주소를 입력",
-        "Content Update 빌드를 실행해 원격 번들 생성",
-        "Runtime에 에셋을 요청해 원격에서 로드"
+        "씬 파일을 Addressable로 설정하고 Address 입력",
+        "Addressables.LoadSceneAsync(\"Level_02\",LoadSceneMode.Additive) 호출",
+        "필요 시 Addressables.UnloadSceneAsync 로 언로드"
       ]
     }
   ],
   "mistakes": [
-    "중복된 주소 설정 → 중복 로드 오류 발생, 각 에셋의 주소를 고유하게 수정",
-    "원격 로드 경로 미지정 → Runtime에 Download 실패, Profiles 창에 올바른 URL 입력",
-    "압축 방식 설정 오류 → 로드 지연 발생, 환경에 맞는 압축 옵션 선택"
+    "Address를 중복 설정 → 중복 로드 오류 발생, 각 에셋의 Address를 고유하게 수정",
+    "빌드 후 Remote Load Path를 지정하지 않음 → Runtime에 다운로드 실패, Player Settings 또는 Addressable Profiles에 올바른 URL 입력",
+    "Compression을 LZMA로 설정 → 로드 시 디코딩 지연, LZ4 압축으로 변경 권장"
   ],
   "related": [
     "AssetBundle",
@@ -94,7 +86,7 @@
       "author": "Nested Mango"
     }
   ],
-  "doc": "https://docs.unity3d.com/Manual/com.unity.addressables.html",
+  "doc": "https://docs.unity3d.com/Packages/com.unity.addressables@5.0/manual/groups-create.html",
   "grounded": false,
   "images": [],
   "menu_path": [
@@ -106,10 +98,5 @@
   ],
   "at": "2026-11-24T00:40:48.627949+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Addressables",
-  "vid_ok": "2026-12-21T15:21:59+00:00",
-  "improved_at": "2026-12-22T14:56:56.896813+00:00",
-  "improve_note": "문서에 명시된 Addressables 패키지 관리 및 에셋 로드 경로를 반영해 단계를 보완하고 자연스러운 한국어로 다듬음",
-  "doc_verdict": "ok",
-  "checked_at": "2026-12-22T14:56:56.896813+00:00",
-  "checked_by": "ai-doc"
+  "vid_ok": "2026-12-21T15:21:59+00:00"
 }

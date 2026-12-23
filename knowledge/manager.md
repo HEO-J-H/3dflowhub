@@ -105,3 +105,5 @@
 - (12/22) ZBrush(Maxon) 도움말은 화면이 스크립트지만 https://help.maxon.net/zbr/en-us/Sitemap.xml 의 각 쪽은 본문이 읽힘 → docmap.zbrush. 문자셋 안 밝힌 페이지는 utf-8 로 읽음. Maya 남은 검색 주소 56개는 이름이 복합어라 점수 0.6 미만 — 기준을 낮추면 오연결(Export weights 등)이라 그대로 둠.
 
 - (12/22 운영 방향: "적게, 확실하게, 한 분야 1등") 성적표 scorecard.outcome(공식 문서 확인 가이드 수·색인 가이드 수·검색 클릭/노출 28일)이 판단 기준이다. 만든 개수는 기준이 아니다. 얇은 목록(홈 2쪽 이후, 도구 분류별 목록)은 색인하지 않는다. 따라 만들기는 틈새 도구(AI 3D·Pixyz·가우시안 스플래팅·옴니버스·자동화 공정)부터.
+
+- (12/23) 문서가 '읽힌다'고 근거가 되는 건 아니다. Unity Manual/com.unity.* 쪽은 이름·버전뿐인 패키지 소개라 guides.STUB_DOC 로 제외(실제 사용법은 docs.unity3d.com/Packages/…/manual/). ok 비율이 갑자기 높으면 통과한 문서를 직접 열어 메뉴·단계가 있는지 표본 확인.

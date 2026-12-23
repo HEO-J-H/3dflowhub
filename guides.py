@@ -249,8 +249,12 @@ def find_videos(query: str, n: int = 2) -> list[dict]:
     return out
 
 
+# Unity 'com.unity.*' 쪽은 이름·버전뿐인 패키지 소개 — 근거로 쓰니 10개가 잘못 통과하고 코루틴 가이드가 딴 주제로 바뀜 (12/23)
+STUB_DOC = re.compile(r"docs\.unity3d\.com/.*Manual/com\.unity\.")
+
+
 def _doc_text(url: str | None) -> str:
-    if not url:
+    if not url or STUB_DOC.search(url):
         return ""
     try:
         from bs4 import BeautifulSoup
