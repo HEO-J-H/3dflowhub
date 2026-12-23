@@ -5,19 +5,17 @@
   "group": "애니메이션",
   "name": "Animation Rigging",
   "title": "애니메이션 리깅 — 2상자 구조나 역운동학(IK)을 활용해 Runtime에 본(Bone)을 동적으로 제어하는 Package",
-  "summary": "Unity Animation Rigging Package는 Runtime 중에 캐릭터 스켈레톤의 IK(Inverse Kinematics)와 절차적 애니메이션을 실시간으로 제어할 수 있게 해 주는 강력한 도구입니다.",
+  "summary": "Unity Animation Rigging Package의 Rig Builder와 Rig 컴포넌트를 활용해 커스텀 애니메이션 리그를 구성하고 제약 조건을 관리하는 방법을 설명합니다.",
   "when": [
-    "캐릭터의 발이 울퉁불퉁한 지형에 자연스럽게 밀착되도록 조정할 때",
-    "손이 특정 오브젝트나 무기를 정확하게 잡고 있도록 위치를 고정할 때",
-    "카메라를 바라보며 고개를 돌리는 등의 절차적 시선 처리가 필요할 때"
+    "캐릭터의 스켈레톤 포즈를 실시간으로 제어해야 할 때",
+    "애니메이션 재생 위에 추가적인 IK나 제약 조건을 얹을 때",
+    "여러 개의 리그 레이어를 계층적으로 관리할 때"
   ],
   "steps": [
-    "Package Manager에서 Animation Rigging Package를 설치합니다.",
-    "Hierarchy 창에서 캐릭터 아머리(Armature) 최상단 오브젝트에 Rig Builder 컴포넌트를 추가합니다.",
-    "캐릭터 아래에 빈 GameObject를 만들고 Rig 컴포넌트를 추가한 뒤, Rig Builder의 Rig Layers에 드래그하여 등록합니다.",
-    "Rig 오브젝트 하위에 Two Bone IK Constraint 등의 제약 조건(Constraint) 오브젝트를 생성합니다.",
-    "Constraint 컴포넌트의 Root, Mid, Tip Bone에 각각 해당하는 뼈를 연결하고, Target과 Hint 트랜스포프를 지정합니다.",
-    "Play 모드로 진입하여 Target을 이동시키며 IK가 정상적으로 동작하는지 확인합니다."
+    "Animator가 있는 최상단 GameObject에 Rig Builder 컴포넌트를 추가합니다.",
+    "루트 오브젝트 하위에 빈 GameObject를 만들고 Rig 컴포넌트를 추가합니다.",
+    "Rig Builder 컴포넌트의 Rig Layers에 Rig 컴포넌트가 부착된 GameObject를 할당합니다.",
+    "Rig GameObject 하위에 제약 조건 컴포넌트를 포함하는 리그 요소를 구성합니다."
   ],
   "params": [
     {
@@ -47,26 +45,33 @@
   ],
   "examples": [
     {
-      "title": "발 지형 맞춤 (Foot IK)",
+      "title": "리그 계층 구조 생성",
       "steps": [
-        "캐릭터 양쪽에 Two Bone IK Constraint를 각각 생성합니다.",
-        "레이캐스트(Raycast)를 이용해 발 밑 지형의 높이를 구합니다.",
-        "Target 오브젝트의 높이를 지형에 맞춰 실시간으로 이동시킵니다."
+        "Animator 루트 아래에 Rig Builder 컴포넌트가 있는지 확인합니다.",
+        "루트 하위에 새 GameObject를 만들고 Rig 컴포넌트를 추가합니다.",
+        "Rig 컴포넌트를 Rig Builder의 레이어 슬롯에 등록합니다."
       ]
     },
     {
-      "title": "무기 파지 (Weapon Grip)",
+      "title": "제약 조건 적용",
       "steps": [
-        "손목 뼈를 Tip Bone으로 설정하는 IK Constraint를 생성합니다.",
-        "무기 오브젝트에 부착된 특정 위치 트랜스포프를 Target으로 지정합니다.",
-        "애니메이션 재생 중에도 손이 무기 손잡이 위치를 정확히 유지하도록 합니다."
+        "Rig 컴포넌트 하위에 자식 GameObject를 생성합니다.",
+        "Two Bone IK Constraint 등의 제약 조건 컴포넌트를 자식에 추가합니다.",
+        "소스 오브젝트와 타겟 트랜스포프를 연결합니다."
+      ]
+    },
+    {
+      "title": "가중치 조절",
+      "steps": [
+        "Rig 컴포넌트나 제약 조건의 Weight 속성을 확인합니다.",
+        "스크립트나 애니메이션을 통해 Weight 값을 조절합니다."
       ]
     }
   ],
   "mistakes": [
-    "Rig Builder 컴포넌트를 추가하지 않음 → Rig Layers에 레이어를 등록하고 초기화해야 Runtime에 작동합니다.",
-    "Bone 할당 순서 오류 → Root, Mid, Tip 뼈를 잘못된 슬롯에 넣으면 관절이 엉뚱한 방향으로 꺾입니다.",
-    "스케일 불일치 → 캐릭터 루트의 Scale이 1이 아닐 경우 IK 계산이 틀어지므로 반드시 Scale을 1로 Apply(정리)해야 합니다."
+    "Rig Builder가 없음 → Animator가 있는 동일한 GameObject에 Rig Builder 컴포넌트를 추가합니다.",
+    "레이어 미등록 → Rig 컴포넌트를 Rig Builder의 Rig Layers에 할당해야 작동합니다.",
+    "계층 구조 오류 → 제약 조건 오브젝트를 Rig GameObject의 하위 계층에 배치해야 합니다."
   ],
   "related": [
     "Two Bone IK Constraint",
@@ -96,5 +101,10 @@
   "at": "2026-11-25T00:02:49.033530+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Animation%20Rigging",
   "vid_ok": "2026-12-21T15:22:03+00:00",
-  "vid_fit": true
+  "vid_fit": true,
+  "improved_at": "2026-12-23T12:41:19.603813+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Rig Builder와 Rig 컴포넌트 설정 절차를 구체적인 단계와 실수 사례로 수정했습니다.",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T12:41:19.603813+00:00",
+  "checked_by": "ai-doc"
 }

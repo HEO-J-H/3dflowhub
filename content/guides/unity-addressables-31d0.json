@@ -5,19 +5,18 @@
   "group": "프로젝트 관리",
   "name": "Addressables",
   "title": "어드레서블 — 에셋을 효율적으로 로컬 및 원격으로 관리하고 로드하는 현대적인 Package 시스템",
-  "summary": "Addressables은 Unity에서 에셋을 비동기 로드·언로드하고 빌드 시에 효율적으로 패키징하는 시스템입니다.",
+  "summary": "Unity Addressables Groups 창에서 그룹을 생성하고 에셋을 추가·관리하여 로컬 및 원격 에셋 배포를 처리할 때 사용합니다.",
   "when": [
-    "대규모 프로젝트에서 에셋 로딩 최적화가 필요할 때",
-    "플랫폼별 에셋 번들 관리가 필요할 때",
-    "Runtime에 동적으로 에셋을 교체하거나 업데이트할 때"
+    "Unity 프로젝트에서 에셋 그룹을 생성하고 관리할 때",
+    "로컬 및 원격 배포용 에셋을 그룹으로 묶을 때",
+    "에셋에 라벨을 지정하거나 그룹 설정을 변경할 때"
   ],
   "steps": [
-    "Window → Package Manager에서 \"Addressables\" Package를 Install",
-    "Window → Asset Management → Addressables → Groups 로 Addressable Settings 창을 연다",
-    "에셋을 선택 → Inspector에서 \"Addressable\" 체크 후 원하는 Address 입력",
-    "Addressables → Build → New Build → Default Build Script 로 그룹을 빌드",
-    "Script에서 Addressables.LoadAssetAsync<T>(\"Address\") 로 에셋 로드",
-    "로드된 핸들을 Addressables.Release(handle) 로 해제"
+    "Window → Asset Management → Addressables → Groups 경로로 Addressables Groups 창을 연다.",
+    "Groups 창에서 New를 누르고 Content Directory, Packed Asset, Blank, Custom template 중 원하는 그룹 유형을 선택한다.",
+    "Project 창의 에셋을 원하는 그룹으로 드래그하거나, 에셋의 Inspector에서 Addressables 옵션을 체크해 그룹에 추가한다.",
+    "Groups 창에서 에셋을 선택하고 우클릭 메뉴의 Remove Addressables 또는 Delete 키를 눌러 그룹에서 제거한다.",
+    "선택한 에셋의 라벨 필드를 누르거나 + 버튼을 눌러 라벨을 추가하고 관리한다."
   ],
   "params": [
     {
@@ -47,26 +46,34 @@
   ],
   "examples": [
     {
-      "title": "플레이어 캐릭터 스킨 교체",
+      "title": "로컬 배포용 콘텐츠 디렉터리 그룹 생성",
       "steps": [
-        "스킨 텍스처를 Addressable로 설정하고 Address 입력",
-        "Script에서 Addressables.LoadAssetAsync<Texture2D>(\"Skin_01\") 호출",
-        "로드된 텍스처를 머티리얼의 MainTex에 적용"
+        "Window → Asset Management → Addressables → Groups로 창을 연다.",
+        "New를 누르고 Content Directory를 선택해 새 그룹을 만든다.",
+        "그룹 이름을 변경하고 프로젝트 에셋을 드래그하여 추가한다."
       ]
     },
     {
-      "title": "레벨 씬을 비동기 로드",
+      "title": "원격 배포용 Packed Asset 그룹 설정",
       "steps": [
-        "씬 파일을 Addressable로 설정하고 Address 입력",
-        "Addressables.LoadSceneAsync(\"Level_02\",LoadSceneMode.Additive) 호출",
-        "필요 시 Addressables.UnloadSceneAsync 로 언로드"
+        "New를 눌러 Packed Asset 그룹을 생성한다.",
+        "그룹을 선택하고 Inspector에서 빌드 및 로드 경로를 원격 프로필 변수로 변경한다.",
+        "Addressable System Settings에서 Build Remote Catalog 옵션을 활성화한다."
+      ]
+    },
+    {
+      "title": "Resources 폴더 에셋을 Addressables로 전환",
+      "steps": [
+        "Resources 폴더에 있는 에셋을 Groups 창의 원하는 그룹으로 드래그한다.",
+        "Addressables 시스템이 에셋을 비-Resources 위치로 이동하는 것을 확인한다.",
+        "Inspector에서 Addressables 옵션과 그룹 설정을 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "Address를 중복 설정 → 중복 로드 오류 발생, 각 에셋의 Address를 고유하게 수정",
-    "빌드 후 Remote Load Path를 지정하지 않음 → Runtime에 다운로드 실패, Player Settings 또는 Addressable Profiles에 올바른 URL 입력",
-    "Compression을 LZMA로 설정 → 로드 시 디코딩 지연, LZ4 압축으로 변경 권장"
+    "Blank 그룹을 그대로 사용 → 기본 빌드 Script가 에셋을 처리하지 못하므로 스키마를 확인하거나 다른 Template 사용",
+    "원격 배포에 Content Directory 사용 → 원격 배포는 AssetBundle 시스템과 호환되므로 Packed Asset 그룹 유형 사용",
+    "Resources 폴더에 Addressable 에셋 유지 → 시스템이 자동으로 위치를 이동하므로 Resources 폴더 대신 다른 경로 사용"
   ],
   "related": [
     "AssetBundle",
@@ -99,5 +106,10 @@
   "at": "2026-11-24T00:40:48.627949+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Addressables",
   "vid_ok": "2026-12-21T15:21:59+00:00",
-  "vid_fit": true
+  "vid_fit": true,
+  "improved_at": "2026-12-23T12:41:08.260684+00:00",
+  "improve_note": "제공된 공식 문서(Addressables Groups)의 메뉴 경로(Window > Asset Management > Addressables > Groups)와 그룹 생성·에셋 추가·제거 및 라벨 관리 기능을 반영하여 단계를 수정함",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T12:41:08.260684+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,17 +5,17 @@
   "group": "물리 및 상호작용",
   "name": "Character Controller",
   "title": "캐릭터 Controller — 리지바디 없이 Script로 정교한 플레이어 이동과 충돌을 제어하는 컴포넌트",
-  "summary": "Character Controller는 Unity에서 물리 엔진을 사용하지 않고 캡슐 콜리전 기반의 간단한 이동·충돌을 구현하는 컴포넌트입니다.",
+  "summary": "Unity의 Character Controller 컴포넌트로 리지바디 물리 없이 1인칭 및 3인칭 플레이어의 이동과 충돌을 제어하는 기능입니다. 비현실적인 빠른 이동과 즉시 정지가 필요한 둠 스타일의 플레이어 조작을 구현할 때 사용합니다.",
   "when": [
-    "플레이어 캐릭터와 같이 직접 제어가 필요한 경우",
-    "간단한 NPC·Prototype 이동을 빠르게 구현하고 싶을 때",
-    "Rigidbody 없이 중력·점프만 필요한 1인칭/3인칭 게임에 적합할 때"
+    "리지바디 물리 연산을 쓰지 않는 1인칭 또는 3인칭 플레이어 조작을 구현할 때",
+    "Script로 이동 방향을 지시하고 벽을 따라 미끄러지게 처리하고 싶을 때",
+    "계단 오르기나 경사면 제한 같은 캐릭터 전용 이동 규칙을 설정할 때"
   ],
   "steps": [
-    "Hierarchy에서 캐릭터 모델(또는 Empty) 선택 → Inspector 상단의 Add Component 버튼 클릭 → Component → Physics → Character Controller 선택",
-    "Inspector에서 Height, Radius, Center 값을 캐릭터 크기에 맞게 조정 (예: Height = 2, Radius = 0.5)",
-    "필요 시 Slope Limit, Step Offset, Skin Width 를 환경에 맞게 설정",
-    "간단한 이동 Script를 작성하고 CharacterController.Move(…) 를 Update 에서 호출 (예: Ctrl+N 새 Script → 이름 지정 → 붙여넣기)"
+    "Inspector 패널에서 Add Component 버튼 클릭",
+    "검색창에 Character Controller 입력 후 선택하여 추가",
+    "Height와 Radius를 조절해 캡슐 형태의 콜리더 크기를 캐릭터에 맞추기",
+    "Slope Limit과 Step Offset 값을 조정해 경사면과 계단 이동 설정하기"
   ],
   "params": [
     {
@@ -45,28 +45,32 @@
   ],
   "examples": [
     {
-      "title": "1인칭 플레이어 이동",
+      "title": "1인칭 플레이어 이동 구현",
       "steps": [
-        "Character Controller를 플레이어 오브젝트에 추가",
-        "Height = 2, Radius = 0.5 로 설정",
-        "SimpleMove Script(예: CharacterController.SimpleMove) 를 붙이고 WASD 입력 연결",
-        "Play 모드에서 땅 위를 자유롭게 움직이는지 확인"
+        "플레이어 오브젝트에 Character Controller 컴포넌트 추가",
+        "캡슐 높이와 반지름을 캐릭터 메쉬에 맞게 설정",
+        "Script에서 Move 또는 SimpleMove 함수를 호출해 입력값에 따른 이동 처리"
       ]
     },
     {
-      "title": "간단한 NPC 왕복 patrol",
+      "title": "계단 및 경사면 이동 제한 설정",
       "steps": [
-        "NPC 오브젝트에 Character Controller 추가",
-        "Slope Limit = 45°, Step Offset = 0.3 설정",
-        "Script에서 Move( direction * speed * Time.deltaTime ) 로 앞뒤 이동 구현",
-        "경계에 도달하면 방향을 반전시켜 왕복 이동 확인"
+        "Step Offset 값을 캐릭터 높이보다 작게 설정하여 계단 오르기 허용",
+        "Slope Limit 값을 조절해 오를 수 있는 최대 경사 각도 제한"
+      ]
+    },
+    {
+      "title": "리지바디 오브젝트 밀어내기",
+      "steps": [
+        "Character Controller가 충돌할 때 발생하는 OnControllerColliderHit 함수 작성",
+        "충돌한 오브젝트의 Rigidbody 컴포넌트를 가져와 힘 전달하기"
       ]
     }
   ],
   "mistakes": [
-    "콜리전 높이가 모델보다 낮으면 발이 바닥에 끼어 움직이지 않는다 → Height 와 Center 를 모델에 맞게 늘린다",
-    "Slope Limit 을 0° 로 두면 경사면을 전혀 오를 수 없어 계단에 걸린다 → 적절한 각도(30~45°) 로 조정한다",
-    "Move 를 매 프레임 호출하지 않으면 캐릭터가 정지한다 → Update 혹은 FixedUpdate 에서 반드시 CharacterController.Move 를 호출한다"
+    "Step Offset 값이 캐릭터 높이보다 크면 에러가 발생한다 → Step Offset을 높이보다 작게 설정한다",
+    "Skin Width가 너무 작으면 캐릭터가 끼이는 현상이 생긴다 → 반지름의 10% 수준으로 설정한다",
+    "Controller가 힘에 스스로 반응하지 않는다 → Rigidbody를 밀어내려면 OnControllerColliderHit에서 직접 힘을 가한다"
   ],
   "related": [
     "Rigidbody",
@@ -100,7 +104,10 @@
   "at": "2026-11-24T00:21:29.688667+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Character%20Controller",
   "vid_ok": "2026-12-21T18:52:04+00:00",
-  "improved_at": "2026-12-22T14:56:43.158737+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-23T12:41:05.403063+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 파라미터 설정을 정확히 맞추고 불필요한 단축키 안내를 삭제함.",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T12:41:05.403063+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,18 +5,17 @@
   "group": "입력",
   "name": "Input System",
   "title": "Input System — 새로운 입력 매핑 프레임워크로 키보드·Mouse·게임패드·터치 입력을 관리",
-  "summary": "Unity Input System은 입력을 데이터 기반으로 관리해 키보드·Mouse·게임패드 등을 유연하게 매핑하고 컨텍스트별로 전환할 수 있게 합니다.",
+  "summary": "Unity Input System은 새로운 입력 매핑 Framework로 키보드, Mouse, 게임패드 입력을 유연하게 관리할 때 사용합니다.",
   "when": [
     "다양한 입력 장치를 동시에 사용하고 싶을 때",
-    "플레이어 행동을 UI와 게임플레이 등 컨텍스트별로 다르게 처리하고 싶을 때",
-    "Runtime에 입력 리바인딩을 제공하고 싶을 때"
+    "플레이어 행동을 컨텍스트별로 다르게 처리하고 싶을 때",
+    "입력 리바인딩 기능을 구현하고 싶을 때"
   ],
   "steps": [
     "Window → Package Manager 에서 Input System Package를 설치한다",
-    "Edit → Project Settings → Player → Active Input Handling 을 Input System Package (New) 로 설정하고 재시작한다",
-    "Assets 폴더 빈 공간 우클릭 → Create → Input Actions 로 Input Action Asset 을 만든다",
-    "Asset을 열고 Action Map 을 추가한 뒤 Action 을 생성하고 Action Type(Press, Value 등)과 Binding 을 지정한다",
-    "Script에서 using UnityEngine.InputSystem; 로 네임스페이스를 추가하고 InputAction 변수를 선언·Enable() 하여 사용한다"
+    "Assets 폴더 우클릭 → Create → Input Actions 를 선택해 에셋을 만든다",
+    "에셋을 열고 Action Map 과 Action 을 추가한 뒤 바인딩을 설정한다",
+    "Script에서 using UnityEngine.InputSystem; 네임스페이스를 선언하고 액션을 활성화해 사용한다"
   ],
   "params": [
     {
@@ -48,26 +47,32 @@
     {
       "title": "플레이어 이동",
       "steps": [
-        "Action Map \"Gameplay\" 에 \"Move\" Action 생성, Type을 Value 로 설정",
-        "Binding에 Composite → 2D Vector 선택 후 WASD 키 각각 위/아래/좌/우에 매핑",
-        "Script에서 InputAction move = asset.FindAction(\"Gameplay/Move\"); move.Enable();",
-        "Update()에서 Vector2 dir = move.ReadValue<Vector2>(); 캐릭터를 dir 로 이동"
+        "Input Actions 에셋에서 Move 액션을 추가하고 타입을 Value 로 설정한다",
+        "바인딩에 2D Vector 컴포지트를 추가해 WASD 키를 연결한다",
+        "Script에서 ReadValue<Vector2>() 메서드를 호출해 이동 값을 읽는다"
       ]
     },
     {
-      "title": "UI 버튼 클릭",
+      "title": "발사 액션",
       "steps": [
-        "Action Map \"UI\" 에 \"Click\" Action 생성, Type을 Button 으로 설정",
-        "Binding에 Mouse leftButton 과 Gamepad buttonSouth 를 추가",
-        "Script에서 InputAction click = asset.FindAction(\"UI/Click\"); click.performed += ctx => OnClick();",
-        "OnClick() 에 UI 버튼 클릭 로직 구현"
+        "Fire 액션을 추가하고 타입을 Button 으로 설정한다",
+        "Mouse 좌클릭과 게임패드 버튼을 바인딩에 추가한다",
+        "performed 이벤트에 발사 로직을 연결한다"
+      ]
+    },
+    {
+      "title": "UI 탐색",
+      "steps": [
+        "UI 액션 맵을 만들고 Navigate 액션을 추가한다",
+        "키보드 방향키와 게임패드 스틱을 바인딩한다",
+        "UI 시스템에 입력을 전달한다"
       ]
     }
   ],
   "mistakes": [
-    "Binding을 하나만 지정해 다른 Controller가 작동하지 않음 → 필요한 모든 디바이스에 대해 별도 Binding을 추가한다",
-    "Active Input Handling을 기존 Input Manager 로 두어 충돌 발생 → Project Settings에서 Input System Package (New) 로 변경하고 재시작한다",
-    "InputAction을 Enable 하지 않아 입력이 무시됨 → Script에서 action.Enable() 호출을 잊지 않는다"
+    "InputAction을 활성화하지 않아 입력이 무시됨 → Script에서 Enable()을 호출한다",
+    "입력 장치가 작동하지 않음 → 필요한 디바이스에 맞춰 바인딩을 추가한다",
+    "구형 입력 시스템과 충돌 발생 → Project Settings에서 설정을 확인한다"
   ],
   "related": [
     "Input Action Asset",
@@ -98,7 +103,10 @@
   "at": "2026-11-24T00:41:49.700840+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Input%20System",
   "vid_ok": "2026-12-21T17:52:07+00:00",
-  "improved_at": "2026-12-22T14:56:59.047982+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-23T12:41:13.253704+00:00",
+  "improve_note": "Unity 공식 문서 내용에 맞춰 메뉴 경로를 간소화하고 예시를 3가지로 정비함",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T12:41:13.253704+00:00",
+  "checked_by": "ai-doc"
 }

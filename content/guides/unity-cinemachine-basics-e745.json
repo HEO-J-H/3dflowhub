@@ -5,19 +5,17 @@
   "group": "카메라",
   "name": "Cinemachine basics",
   "title": "Cinemachine — 카메라 연출 기초",
-  "summary": "Unity Cinemachine은 게임 내 카메라 구도, 추적, 흔들림 등을 코드 없이 시각적으로 제어할 수 있는 강력한 Smart 카메라 시스템입니다.",
+  "summary": "Unity Cinemachine Camera 환경을 구축하고 Cinemachine Brain을 연동하는 방법을 설명합니다. 기본 카메라 렌즈 속성을 조절하거나 씬 구도를 잡을 때 사용합니다.",
   "when": [
-    "플레이어를 부드럽게 따라다니는 3인칭 카메라가 필요할 때",
-    "특정 오브젝트를 주시하거나 컷씬 연출용 카메라 전환이 필요할 때",
-    "화면 흔들림(Shake)이나 줌 인·아웃 같은 동적 연출을 구현할 때"
+    "Unity 프로젝트에서 Cinemachine 환경을 처음 구성할 때",
+    "Scene 뷰의 시점을 Cinemachine Camera로 빠르게 전환하고 싶을 때",
+    "Unity Camera와 Cinemachine Camera 간의 연동 상태를 점검할 때"
   ],
   "steps": [
-    "Unity 상단 메뉴에서 GameObject를 클릭하고 Cinemachine 서브메뉴로 이동합니다.",
-    "Virtual Camera를 선택하여 씬에 새로운 Cinemachine Virtual Camera(vcam)를 생성합니다.",
-    "Inspector 패널에서 Virtual Camera 컴포넌트의 Follow 필드에 추적할 플레이어 오브젝트를 드래그하여 지정합니다.",
-    "Look At 필드에 시선을 고정할 대상 오브젝트를 지정하여 카메라가 타겟을 바라보게 합니다.",
-    "Body, Aim, Noise 등 각 속성 그룹에서 프레임 위치, 추적 감도, 카메라 흔들림 값을 조절합니다.",
-    "Game 뷰에서 카메라가 타겟을 자연스럽게 추적하고 구도가 유지되는지 확인합니다."
+    "Scene 뷰에서 Cinemachine Camera로 잡고 싶은 구도로 이동합니다.",
+    "상단 메뉴에서 GameObject → Cinemachine → Cinemachine Camera를 선택합니다.",
+    "Hierarchy에서 Unity Camera를 선택하여 Inspector에서 Cinemachine Brain 컴포넌트가 있는지 확인합니다.",
+    "Game 뷰를 열고 새로 생성한 Cinemachine Camera의 Transform 위치와 렌즈 속성을 조절하여 프레임을 맞춥니다."
   ],
   "params": [
     {
@@ -47,26 +45,31 @@
   ],
   "examples": [
     {
-      "title": "3인칭 플레이어 추적 카메라",
+      "title": "기본 Cinemachine Camera 설치",
       "steps": [
-        "Hierarchy 패널에서 Cinemachine Virtual Camera를 생성합니다.",
-        "Body 설정을 Framing Transposer로 변경합니다.",
-        "Follow에 플레이어 캐릭터를 연결하고 Damping 값을 조절하여 부드러운 추적을 만듭니다."
+        "Scene 뷰에서 원하는 카메라 시점을 맞춥니다.",
+        "GameObject 메뉴에서 Cinemachine Camera를 생성합니다."
       ]
     },
     {
-      "title": "이벤트 구역 진입 시 카메라 전환",
+      "title": "Cinemachine Brain 확인",
       "steps": [
-        "두 번째 Virtual Camera를 생성하고 원하는 각도로 배치합니다.",
-        "Cinemachine Brain이 포함된 Main Camera에서 카메라 전환 블렌드 설정을 확인합니다.",
-        "우선순위(Priority) 값을 변경하여 활성화되는 카메라를 제어합니다."
+        "Hierarchy에서 Main Camera를 선택합니다.",
+        "Inspector 패널에서 Cinemachine Brain 컴포넌트가 추가되었는지 확인합니다."
+      ]
+    },
+    {
+      "title": "카메라 속성 조절",
+      "steps": [
+        "Hierarchy에서 Cinemachine Camera를 선택합니다.",
+        "Transform과 Lens 속성을 수정하여 Game 뷰의 화면을 조정합니다."
       ]
     }
   ],
   "mistakes": [
-    "Main Camera에 Cinemachine Brain 컴포넌트가 없음 → Main Camera에 Add Component를 눌러 Cinemachine Brain을 추가합니다.",
-    "Virtual Camera의 Priority가 같아 전환이 안 됨 → 활성화할 카메라의 Priority 값을 더 높게 설정합니다.",
-    "타겟을 놓치거나 카메라가 떨림 → Damping 값이 너무 낮거나 높을 수 있으므로 적절한 수치로 재조정합니다."
+    "Unity Camera가 두 개 이상 존재함 → 씬에 Camera 컴포넌트가 있는 Unity Camera는 하나만 유지한다.",
+    "Cinemachine Brain이 보이지 않음 → Main Camera에 Cinemachine Brain 컴포넌트가 있는지 Hierarchy에서 확인하고 수동으로 추가한다.",
+    "카메라 트랜스폼이 직접 수정되지 않음 → Unity Camera의 렌즈와 위치는 잠겨 있으므로 연결된 Cinemachine Camera의 속성을 수정한다."
   ],
   "related": [
     "Cinemachine Brain",
@@ -97,7 +100,10 @@
   "at": "2026-11-12T03:19:48.546718+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Cinemachine%20basics",
   "vid_ok": "2026-12-21T15:44:53+00:00",
-  "improved_at": "2026-12-22T11:37:51.523619+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-23T12:40:39.820822+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 메뉴 경로와 컴포넌트 확인 절차를 정확히 반영하여 수정함.",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T12:40:39.820822+00:00",
+  "checked_by": "ai-doc"
 }
