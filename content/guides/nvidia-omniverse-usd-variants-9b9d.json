@@ -5,18 +5,17 @@
   "group": "OpenUSD",
   "name": "USD variants",
   "title": "Variant — 한 자산에 여러 버전",
-  "summary": "NVIDIA Omniverse의 USD Variants는 하나의 USD 파일 안에 여러 버전의 형상과 재질을 저장하고 교체하는 기능이다. 하나의 에셋에 다양한 옵션을 적용하거나 모델을 전환할 때 쓴다.",
+  "summary": "NVIDIA Omniverse의 Variant Editor로 USD variants를 추가하고 수정하는 기능이다. 하나의 에셋에 다양한 옵션을 적용하거나 버전을 교체할 때 쓴다.",
   "when": [
     "하나의 에셋에 여러 가지 색상이나 머티리얼 옵션을 적용해야 할 때",
     "로우 폴리곤과 하이 폴리곤 모델을 가볍게 전환하며 작업할 때",
     "Client 미팅에서 가구의 디자인이나 마감재를 즉시 변경해 보여줄 때"
   ],
   "steps": [
-    "Stage 패널에서 Variant를 적용할 프림을 선택한다.",
-    "Property 패널에서 Variant Sets 항목을 연다.",
-    "Add Variant Set 버튼을 눌러 새로운 배리에이션 그룹을 만들고 이름을 입력한다.",
-    "옵션을 추가하고 각각의 씬 데이터를 연결한다.",
-    "Viewport 상단의 드롭다운 메뉴에서 배리에이션을 실시간으로 교체한다."
+    "Extension Manager에서 Variant Editor를 검색하여 설치하고 활성화한다.",
+    "Tools 패널의 Variants 메뉴에서 Variant Editor를 실행한다.",
+    "Variant Set Prim Location 필드에서 대상을 지정하고 Variant Set List에서 새로운 variant set을 추가한다.",
+    "Prim List에서 variant에 포함할 프림과 프로퍼티를 추가하고 수정한다."
   ],
   "params": [
     {
@@ -37,31 +36,31 @@
       "title": "의자 가죽 색상 변경",
       "steps": [
         "의자 에셋을 Stage에 불러온다.",
-        "Leather Color라는 Variant Set을 추가한다.",
-        "Brown과 Black 옵션을 만들고 각각 재질을 할당한다."
+        "Variant Editor를 열고 Leather Color라는 variant set을 추가한다.",
+        "Brown과 Black variant를 만들고 필요한 프로퍼티를 연결한다."
       ]
     },
     {
       "title": "디테일 레벨(LOD) 전환",
       "steps": [
-        "건축물 에셋을 선택한다.",
-        "LOD라는 Variant Set을 생성한다.",
-        "High와 Low 옵션에 각각 다른 폴리곤 밀도의 메쉬를 연결한다."
+        "건축물 에셋을 선택하고 Variant Editor를 실행한다.",
+        "LOD라는 variant set을 생성한다.",
+        "High와 Low variant를 추가하고 각각 다른 메쉬를 연결한다."
       ]
     },
     {
       "title": "제품 Package 디자인 교체",
       "steps": [
         "제품 박스 에셋을 Stage에 올린다.",
-        "Package Design이라는 Variant Set을 만든다.",
-        "Brand A와 Brand B 텍스처를 각각 연결한다."
+        "Package Design variant set을 만든다.",
+        "Brand A와 Brand B variant를 추가하여 텍스처를 각각 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "Variant 전환 시 메쉬가 깨진다 → 부모 프림 경로와 트랜스폼 값이 올바르게 지정되었는지 확인한다.",
-    "수정이 저장되지 않는다 → Edit as Prim 모드가 켜진 상태에서 편집했는지 확인한다.",
-    "드롭다운 메뉴가 활성화되지 않는다 → Stage 패널에서 올바른 프림을 선택했는지 확인한다."
+    "variant가 수정되지 않아요 → 현재 authoring layer에 있는 variant인지 확인한다.",
+    "참조된 파일의 variant가 안 바뀌어요 → 참조나 페이로드에 포함된 variant는 원본 파일에서 직접 편집해야 한다.",
+    "실행 취소가 안 돼요 → Variant Editor는 현재 Undo와 Redo 작업을 지원하지 않는다."
   ],
   "related": [
     "USD",
@@ -95,10 +94,13 @@
     ],
     "fix_hint": "USD Variant 설정 시 Stage 패널과 Property 패널의 구체적인 메뉴 진입 경로를 단계별로 명확하게 작성하세요."
   },
-  "improved_at": "2026-12-16T05:42:32.633658+00:00",
-  "improve_note": "Stage 및 Property 패널의 UI 경로를 다듬고, 불필요한 한자어와 번역 투 표현을 정돈했다.",
+  "improved_at": "2026-12-23T16:01:30.879763+00:00",
+  "improve_note": "공식 문서의 Variant Editor 활성화 방법과 메뉴 경로, Prim List 및 Variant Set 조작법에 맞춰 단계와 실수를 수정함",
   "vid_ok": "2026-12-21T16:53:27+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20USD%20variants"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20USD%20variants",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T16:01:30.879763+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,17 +5,17 @@
   "group": "입문",
   "name": "System requirements and RTX GPU",
   "title": "요구 사양과 RTX GPU",
-  "summary": "NVIDIA Omniverse 플랫폼에서 RTX GPU를 활용해 실시간 패스 Tracing과 고품질 3D 렌더링을 구현할 때 시스템 사양을 확인하는 방법입니다.",
+  "summary": "NVIDIA Omniverse에서 시스템 요구 사항과 RTX GPU 사양을 확인해 하드웨어를 준비하고 최적의 렌더링 환경을 구축할 때 사용합니다.",
   "when": [
-    "여러 3D DCC 툴 간의 실시간 USD 협업 작업을 시작할 때",
-    "RTX GPU를 활용해 물리적으로 정확한 실시간 패스 Tracing 렌더링을 확인하고 싶을 때",
-    "Omniverse USD Composer를 이용해 대규모 3D 씬을 시각화하고 검토할 때"
+    "Omniverse 플랫폼을 설치하기 전 PC의 시스템 하드웨어 요구 사항을 검토할 때",
+    "GPU Driver 버전과 RTX 렌더러 기능 지원 여부를 확인할 때",
+    "대규모 3D 씬 작업에 알맞은 권장 사양의 Workstation을 구성할 때"
   ],
   "steps": [
-    "NVIDIA 공식 Website에서 Omniverse Launcher를 내려받아 설치한다.",
-    "Launcher의 Library 탭에서 필수 서비스와 Nucleus 컴포넌트를 최신 버전으로 설치한다.",
-    "Exchange 탭에서 사용 중인 3ds Max, Blender, Maya 등 DCC 툴용 Connector 플러그인을 설치한다.",
-    "Launcher의 Applications 탭에서 Omniverse USD Composer를 실행하여 준비된 3D 씬을 연다."
+    "시스템 설정 정보에서 운영체제 버전과 프로세서 사양이 최소 및 권장 요건을 충족하는지 확인한다.",
+    "NVIDIA Download 사이트에서 사용 중인 GPU에 맞는 공식 Driver를 내려받아 설치한다.",
+    "Omniverse USD Composer 및 Kit Application의 하드웨어 및 운영체제 지원 가이드를 살펴본다.",
+    "지원 아키텍처 표를 참고해 DLSS와 패스 Tracing 등 필요한 렌더링 기능이 활성화되는지 점검한다."
   ],
   "params": [
     {
@@ -37,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "3ds Max와 실시간 Live 링크 구축",
+      "title": "공식 Driver 버전 확인 및 업데이트",
       "steps": [
-        "3ds Max를 실행하고 씬 내에 3D 모델을 배치한다.",
-        "상단 메뉴의 Omniverse 탭에서 Live Sync 기능을 활성화한다.",
-        "Omniverse USD Composer를 실행하여 동일한 씬을 열고 실시간 변경 사항을 확인한다."
+        "NVIDIA Driver Download 페이지에 접속한다.",
+        "사용 중인 GPU Product Line과 운영체제에 맞는 프로덕션 브랜치 Driver를 선택한다.",
+        "최신 Driver를 설치하여 Omniverse와의 안정성을 확보한다."
       ]
     },
     {
-      "title": "Blender에서 USD 포맷으로 에셋 Export",
+      "title": "GPU 아키텍처별 렌더러 기능 확인",
       "steps": [
-        "Blender에서 모델링 작업을 완료하고 Object Mode에서 Ctrl+A를 눌러 Transform 스케일 값을 적용한다.",
-        "File 메뉴의 Export에서 Universal Scene Description 형식을 선택한다.",
-        "로컬 디렉토리나 Omniverse Nucleus 서버에 파일을 저장하여 씬에 불러온다."
+        "현재 장착된 RTX GPU의 아키텍처를 확인한다.",
+        "Omniverse RTX 렌더러 지원 표에서 DLSS Ray Reconstruction 지원 여부를 대조한다.",
+        "킷 버전과 Driver 요구 사항이 일치하는지 검토한다."
       ]
     },
     {
-      "title": "Omniverse USD Composer에서 Viewport 렌더링 모드 설정",
+      "title": "클라우드 서비스 공급자 Driver 구성",
       "steps": [
-        "Omniverse USD Composer에서 프로젝트 씬 파일을 연다.",
-        "Viewport 상단의 렌더링 설정 메뉴에서 Real-Time 또는 Path Tracing 모드를 선택한다.",
-        "필요에 따라 DLSS 옵션을 켜고 프레임 성능을 최적화한다."
+        "가상 머신 등 CSP 환경에서 GPU 리소스를 배포한다.",
+        "해당 클라우드 제공사에서 직접 제공하는 검증된 Driver 링크에 접속한다.",
+        "배포된 서비스 환경에 맞추어 Driver를 설치한다."
       ]
     }
   ],
   "mistakes": [
-    "권장 사양 미달의 GPU 사용 → 하드웨어 가속 실패 및 Viewport 끊김 현상 발생. 공식 권장 RTX GPU 및 최신 NVIDIA Studio Driver로 업데이트한다.",
-    "USD Export 전 스케일 값 미적용 → 크기가 비정상적으로 표시됨. Object Mode에서 Ctrl+A를 눌러 Scale을 먼저 적용한다.",
-    "구버전 Application 명칭 혼동 → Omniverse Create는 최신 버전에서 USD Composer로 명칭이 변경되었으므로 최신 UI 기준인 USD Composer를 실행한다."
+    "구버전 GPU Driver 사용 → OpenGL interop 및 Pixar Hydra 엔진 충돌 발생. 최신 프로덕션 브랜치 Driver로 업데이트한다.",
+    "지원되지 않는 구형 아키텍처 사용 → RTX 렌더러 가동 불가. Ampere, Ada Lovelace, Blackwell 등 지원되는 RTX GPU를 사용한다.",
+    "Linux 환경에서 낮은 킷 버전 사용 → DLSS Ray Reconstruction 비활성화. Kit 106.5.3 이상으로 버전을 높인다."
   ],
   "related": [
     "USD",
@@ -89,11 +89,14 @@
   "images": [],
   "menu_path": [],
   "at": "2026-10-29T12:03:33.795759+00:00",
-  "improved_at": "2026-12-14T08:59:43.820077+00:00",
-  "improve_note": "연결어미와 불필요한 번역투 표현을 정비하고 steps 항목을 4단계로 맞춤",
+  "improved_at": "2026-12-23T16:01:17.501254+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 사양 가이드의 단계와 실수를 실제 텍스트에 맞게 수정함",
   "vid_ok": "2026-12-21T16:53:25+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20System%20requirements%20and%20RTX%20GPU",
-  "visuals_at": "2026-12-23T13:50:04+00:00"
+  "visuals_at": "2026-12-23T13:50:04+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T16:01:17.501254+00:00",
+  "checked_by": "ai-doc"
 }

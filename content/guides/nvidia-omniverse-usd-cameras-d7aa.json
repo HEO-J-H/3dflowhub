@@ -5,17 +5,17 @@
   "group": "OpenUSD",
   "name": "USD cameras",
   "title": "USD 카메라 설정",
-  "summary": "NVIDIA Omniverse에서 USD 표준을 기반으로 가상 카메라를 생성하고 전환하며 협업 환경에서 일관된 뷰를 유지하는 기능입니다. 다중 Viewport 관리와 Cinematic 샷 연출에 씁니다.",
+  "summary": "NVIDIA Omniverse에서 OpenUSD 표준 카메라를 생성하고 초점 거리, 노출, 렌즈 왜곡 스키마를 설정하는 기능입니다. 물리 기반 렌더링과 Cinematic 샷 연출에 씁니다.",
   "when": [
-    "여러 Designer와 실시간 협업하며 동일한 뷰를 공유할 때",
-    "다양한 화각과 구도로 씬을 연출하고 애니메이션을 제작할 때",
-    "USD 포맷을 활용해 다른 DCC 툴과 카메라 데이터를 연동할 때"
+    "실제 카메라의 물리적 노출과 초점 거리를 USD 씬에 정확히 반영할 때",
+    "OpenCV 핀홀이나 어안 렌즈 같은 왜곡 모델을 카메라에 적용할 때",
+    "다양한 화각과 심도 효과로 씬을 렌더링하고 애니메이션을 제작할 때"
   ],
   "steps": [
-    "Omniverse Viewport 상단의 카메라 메뉴를 엽니다.",
-    "Create 패널에서 Camera를 선택해 새로운 USD 카메라를 생성합니다.",
-    "Stage 패널에서 생성된 카메라를 선택하고 Details 패널에서 속성을 조절합니다.",
-    "Viewport 카메라 메뉴에서 생성한 카메라를 선택해 시점을 전환합니다."
+    "OpenUSD Python API나 스키마 위젯을 사용해 스테이지에 카메라 프림을 생성합니다.",
+    "Details 패널에서 Focal Length와 Focus Distance 값을 설정해 화각과 초점을 맞춥니다.",
+    "카메라 프림에 OmniRtxCameraExposureAPI_1 스키마를 적용해 노출 속성을 조절합니다.",
+    "필요에 따라 OmniLensDistortion 스키마를 적용해 렌즈 왜곡 모델을 구성합니다."
   ],
   "params": [
     {
@@ -41,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "Cinematic 샷 연출",
+      "title": "카메라 노출 속성 설정",
       "steps": [
-        "Create 메뉴를 통해 메인 샷용 카메라를 생성합니다.",
-        "Focal Length를 35mm로 설정하여 공간감 있는 구도를 잡습니다.",
-        "Focus Distance를 피사체에 맞추고 F-Stop을 낮추어 배경을 흐리게 만듭니다."
+        "Python API나 위젯으로 카메라 프림에 OmniRtxCameraExposureAPI_1 스키마를 적용합니다.",
+        "exposure 속성 값을 조절해 렌더링 이미지의 밝기를 보정합니다.",
+        "exposure:fStop과 exposure:iso 값을 입력해 물리 카메라의 노출을 맞춥니다."
       ]
     },
     {
-      "title": "다중 카메라 뷰 전환",
+      "title": "렌즈 왜곡 모델 적용",
       "steps": [
-        "서로 다른 앵글의 카메라 3개를 생성하고 각각 이름을 지정합니다.",
-        "Viewport 상단 메뉴에서 활성화할 카메라를 선택합니다.",
-        "실시간 협업 세션에서 팀원들과 동일한 뷰를 공유합니다."
+        "omni.usd.schema.omni_lens_distortion 확장을 활성화합니다.",
+        "카메라에 OmniLensDistortion 스키마를 적용합니다.",
+        "스키마 파라미터에서 fx, fy, cx, cy 값을 설정해 왜곡을 제어합니다."
       ]
     },
     {
-      "title": "심도 표현을 위한 초점 맞추기",
+      "title": "초점 거리와 심도 조절",
       "steps": [
-        "Details 패널에서 Depth of Field 옵션을 활성화합니다.",
-        "Focus Distance 값을 조절해 초점이 맺힐 피사체와의 거리를 맞춥니다.",
-        "F-Stop 값을 내려 아웃포커싱 효과를 강화합니다."
+        "Tenths 단위로 Focal Length 값을 입력해 원하는 화각을 얻습니다.",
+        "Focus Distance로 선명하게 맺힐 초점 거리를 지정합니다.",
+        "fStop 값을 조절해 배경 흐림 효과를 제어합니다."
       ]
     }
   ],
   "mistakes": [
-    "카메라가 보이지 않거나 뷰 전환이 안 됨 → Viewport 카메라 드롭다운에서 올바른 카메라가 선택되었는지 확인합니다.",
-    "물체가 잘려 보임 → Clipping Range의 Near 및 Far 값이 올바르게 설정되었는지 확인합니다.",
-    "배경이 흐려지지 않음 → Depth of Field 옵션이 켜져 있는지 확인합니다."
+    "화각이나 초점이 의도와 다르게 나옴 → OpenUSD 카메라 속성이 scene unit의 10분의 1 단위인 Tenths로 입력되었는지 확인한다.",
+    "노출 속성 조절이 안 됨 → OpenUSD 25.05 미만 버전에서는 OmniRtxCameraExposureAPI_1 스키마가 적용되었는지 확인한다.",
+    "왜곡 스키마 적용 시 focalLength가 무시됨 → OmniLensDistortion 스키마 적용 시 projection과 distortion은 스키마 자체 파라미터로 구동됨을 확인한다."
   ],
   "related": [
     "USD Stage",
@@ -100,11 +100,14 @@
     "defects": [],
     "fix_hint": "공식 UI 메뉴 경로와 파라미터 설정을 명확하게 유지하여 아티스트가 쉽게 따라 할 수 있도록 작성합니다."
   },
-  "improved_at": "2026-12-16T09:01:29.895752+00:00",
-  "improve_note": "메뉴 경로를 실제 옴니버스 UI 체계에 맞게 간소화하고, 단계를 표준 규격에 맞추어 정돈했습니다.",
+  "improved_at": "2026-12-23T16:01:48.561799+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 USD 카메라 생성, 노출 스키마, 렌즈 왜곡 및 단위(Tenths) 관련 내용을 수정함.",
   "vid_ok": "2026-12-21T17:22:29+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20USD%20cameras",
-  "visuals_at": "2026-12-23T14:00:00+00:00"
+  "visuals_at": "2026-12-23T14:00:00+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T16:01:48.561799+00:00",
+  "checked_by": "ai-doc"
 }

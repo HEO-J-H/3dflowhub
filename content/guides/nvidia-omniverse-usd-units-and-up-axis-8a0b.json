@@ -5,17 +5,18 @@
   "group": "OpenUSD",
   "name": "USD units and up axis",
   "title": "단위·위쪽 축 맞추기 (cm·m, Y·Z up)",
-  "summary": "NVIDIA Omniverse의 Stage 세팅에서 USD 파일의 단위와 상단 축을 설정하는 기능이다. 서로 다른 DCC 툴 에셋을 가져올 때 스케일 왜곡이나 방향 오류를 방지한다.",
+  "summary": "NVIDIA Omniverse에서 USD 파일의 미터 단위(MPU)와 상단 축 메타데이터를 확인하고 에셋 간 스케일 왜곡을 맞추는 기능이다. 서로 다른 DCC 툴 에셋을 하나의 스테이지로 조합할 때 쓴다.",
   "when": [
-    "Blender, 3ds Max, Maya 등 각기 다른 툴의 에셋을 Omniverse Scene에 모을 때",
-    "USD 파일이 잘못된 회전 방향이나 크기로 불러와질 때",
-    "다른 아티스트와 USD 파이프라인을 공유하기 전 표준 단위를 맞출 때"
+    "Blender나 Houdini 등 서로 다른 단위계로 제작된 3D 에셋을 하나의 USD 스테이지로 조합할 때",
+    "USD 파일을 불러왔을 때 6미터 크기의 나무 에셋이 6센티미터로 작게 표시되는 스케일 오류를 해결할 때",
+    "NVIDIA Omniverse 프로젝트에서 에셋 간의 단위와 스케일 기준을 표준화할 때"
   ],
   "steps": [
-    "NVIDIA Omniverse 앱에서 프로젝트를 연다.",
-    "Edit 메뉴에서 Preferences를 선택한다.",
-    "좌측 목록에서 Stage 항목을 클릭한다.",
-    "Stage 세팅 패널에서 Meters Per Unit과 Up Axis 값을 프로젝트 표준에 맞게 설정한다."
+    "NVIDIA Omniverse 앱에서 상단 메뉴의 Edit을 누르고 Preferences를 선택한다.",
+    "설정 창 좌측 목록에서 Stage 항목을 클릭한다.",
+    "Stage 세팅 패널에서 Meters Per Unit과 Up Axis 값을 프로젝트 표준에 맞게 설정한다.",
+    "작업 중인 USD 에셋의 MPU 값을 UsdView나 텍스트 편집기로 열어 확인한다.",
+    "Metrics Assembler 확장 기능을 실행하여 서로 다른 단위의 에셋 크기를 자동으로 맞춘다."
   ],
   "params": [
     {
@@ -29,31 +30,33 @@
   ],
   "examples": [
     {
-      "title": "Blender에서 만든 Z-up 에셋을 Y-up 기준 프로젝트로 가져오기",
+      "title": "미터 단위 씬에 센티미터 단위 에셋 배치하기",
       "steps": [
-        "Stage 세팅 패널에서 Up Axis를 Y로 지정한다.",
-        "임포트한 USD 에셋의 방향이 바르게 정렬되는지 확인한다."
+        "활성 USD stage의 MPU 값이 1.0(미터)으로 설정되어 있는지 확인한다.",
+        "인바운드 USD 파일의 MPU가 0.01(센티미터)일 때 발생하는 스케일 차이를 확인한다.",
+        "Metrics Assembler 확장 기능을 사용하여 에셋 크기를 올바르게 정렬한다."
       ]
     },
     {
-      "title": "센티미터 단위를 미터 단위 씬에 맞추기",
+      "title": "밀리미터 단위로 제작된 CAD 모델 불러오기",
       "steps": [
-        "Meters Per Unit 값을 0.01로 설정한다.",
-        "에셋 크기가 실제 물리적 크기와 일치하는지 확인한다."
+        "USD 파일 내 메타데이터에 metersPerUnit 값이 0.001로 인코딩되어 있는지 확인한다.",
+        "UsdView를 통해 에셋의 단위를 검사한다.",
+        "스테이지 표준에 맞게 스케일 보정값을 적용한다."
       ]
     },
     {
-      "title": "다양한 DCC 툴의 에셋 크기 통일하기",
+      "title": "KGPU 메타데이터로 밀도 설정하기",
       "steps": [
-        "프로젝트 전용 Stage 설정 화면을 연다.",
-        "Meters Per Unit 값을 팀 표준 단위로 맞춘다."
+        "UsdPhysics 스키마에 정의된 KGPU 값을 확인한다.",
+        "지오메트리 프림에 할당된 킬로그램 단위의 질량을 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "서로 다른 Up Axis 혼용으로 에셋이 옆으로 눕는 현상 → Stage Settings에서 Up Axis를 프로젝트 표준에 맞춘다.",
-    "단위 미설정으로 오브젝트가 거대해져 카메라에서 사라지는 현상 → 원본 툴과 Omniverse Stage 단위를 확인해 값을 통일한다.",
-    "Import 시 스케일 왜곡 발생 → Meters Per Unit 값을 소수점 단위까지 정확히 입력한다."
+    "단위가 다른 에셋을 불러와 크기가 100배로 커지거나 작아지는 현상 → USD Runtime은 기본적으로 MPU를 자동 변환하지 않으므로 Metrics Assembler를 사용하거나 수동으로 스케일 보정값을 적용한다.",
+    "MPU 메타데이터가 누락되어 에셋 크기가 비정상적으로 나오는 현상 → USD 파일에 MPU가 없을 때는 기본값인 0.01 센티미터로 폴백되므로 UsdView로 값을 확인하고 재설정한다.",
+    "서로 다른 DCC 툴의 에셋을 조합할 때 크기와 밀도가 엉키는 현상 → MPU와 KGPU 메타데이터는 별개로 관리되므로 각각의 값을 독립적으로 확인한다."
   ],
   "related": [
     "USD",
@@ -82,10 +85,13 @@
     "defects": [],
     "fix_hint": "오픈USD 파이프라인의 핵심 설정 경로와 축 변환 원리를 명확하게 유지하여 실무 가이드의 완성도를 높입니다."
   },
-  "improved_at": "2026-12-16T07:20:57.522650+00:00",
-  "improve_note": "단계를 간결하게 다듬고 불필요한 수식어를 정리함",
+  "improved_at": "2026-12-23T16:01:39.910576+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 MPU와 KGPU의 개념, USD 런타임의 동작 방식, 그리고 Metrics Assembler 확장 기능을 반영하여 단계를 보완함",
   "vid_ok": "2026-12-21T17:02:37+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20USD%20units%20and%20up%20axis"
+  "doc_old": "https://www.google.com/search?q=site%3Adocs.omniverse.nvidia.com+NVIDIA%20Omniverse%20USD%20units%20and%20up%20axis",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-23T16:01:39.910576+00:00",
+  "checked_by": "ai-doc"
 }
