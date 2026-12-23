@@ -2466,6 +2466,20 @@ def redirect_page(target: str, title: str) -> str:
             f'<body><p><a href="{e(target)}">{e(title)} 페이지로 이동</a></p></body></html>')
 
 
+def build_merged(visible: list[dict], all_guides: list[dict]) -> int:
+    """겹쳐서 합친 가이드(merged_into)의 옛 주소 → 남긴 가이드로 이동."""
+    shown = {g["id"]: g for g in visible}
+    n = 0
+    for g in all_guides:
+        to = shown.get(g.get("merged_into"))
+        if to and g["id"] not in shown:
+            for page in (OUT / "learn" / g["id"], OUT / "manual" / g["id"]):
+                page.mkdir(parents=True, exist_ok=True)
+                (page / "index.html").write_text(redirect_page(f"{BASE_URL}/learn/{to['id']}/", to["title"]), encoding="utf-8")
+            n += 1
+    return n
+
+
 def build_manual(guides_: list[dict]) -> int:
     """옛 /manual/ 주소 → 기초 가이드의 '더 깊이' 로 이동 (심화 매뉴얼은 가이드 페이지에 합쳐짐)."""
     import manual as _manual
@@ -3357,6 +3371,7 @@ def build() -> dict:
     build_radar()  # AI 3D 레이더
     write_llms_txt(learn_guides)  # AI 검색용 안내
     build_manual(learn_guides)  # 명령별 심화 매뉴얼
+    build_merged(learn_guides, _guides.load_all())
     n_assets = build_assets()  # 무료 텍스처·재질·HDRI 모음
     build_resources()
     build_showcase()

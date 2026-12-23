@@ -470,12 +470,27 @@ def extra_topics() -> list[tuple]:
             if isinstance(t, list) and len(t) == 5 and t[0] not in VAGUE_TOOLS]
 
 
+def topic_key(tool: str, name: str) -> tuple[str, str]:
+    """이름 표기만 다른 같은 기능인지 비교하는 열쇠 — 'V-Ray Light Mtl' = 'VRayLightMtl', 'ProOptimizer modifier' = 'ProOptimizer'.
+    map 은 남김(Noise modifier ≠ Noise map). 12/23: 표기만 바꾼 중복 가이드가 V-Ray 에만 20개 넘게 쌓였음."""
+    s = re.sub(r"(?i)v-?ray|" + re.escape(tool), " ", name)
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", s).lower()
+    alias = {"mtl": "material", "tex": "texture", "mod": ""}
+    ws = [alias.get(w, w) for w in re.findall(r"[a-z0-9.]+|[가-힣]+", s)]
+    ws = [w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in ws if w not in ("", "modifier", "basics", "the")]
+    return tool, "".join(ws) or name.lower()
+
+
 def pending() -> list[tuple]:
     have = {p.stem for p in GUIDE_DIR.glob("*.json")} if GUIDE_DIR.exists() else set()
-    have -= {g["id"] for g in load_all() if g.get("qa_redo")}  # QA 가 6점 미만 → 다시 만들기
+    made = load_all()
+    redo = {g["id"] for g in made if g.get("qa_redo") and not g.get("merged_into")}
+    have -= redo  # QA 가 6점 미만 → 다시 만들기
     failed = core.load_strategy().get("guide_failed") or {}
     # 두 번 만들어 봐도 품질 미달(근거 문서·영상 없음 등)인 주제는 빼기 — 큐 맨 앞에 남아 매 실행 AI 를 쓰고 가이드는 0개였음 (2026-11-24)
     todo = [t for t in CATALOG + extra_topics() if slug(t[0], t[2]) not in have and failed.get(slug(t[0], t[2]), 0) < 2]
+    keys = {topic_key(g.get("tool", ""), g.get("name", "")) for g in made if g.get("id") not in redo}
+    todo = [t for t in todo if topic_key(t[0], t[2]) not in keys]  # 표기만 다른 같은 기능은 새로 만들지 않음
     # 도구별로 번갈아 (한 도구만 몰아서 쓰지 않게) — 도구 안에서는 목록 순서 유지
     by_tool: dict[str, list] = {}
     for t in todo:
@@ -522,6 +537,7 @@ def refill_topics(min_left: int = 30, tools_n: int = 5, per_tool: int = 8) -> in
     # 목록(CATALOG)에 없지만 가이드가 1~2개뿐인 도구(V-Ray·Photoshop 등)도 포함 — 적은 도구부터
     cands = ({t[0] for t in CATALOG} | set(cnt)) - {"기타 DCC", None, ""}
     tools = sorted(cands, key=lambda t: cnt.get(t, 0))[:tools_n]
+    keys = {topic_key(t[0], t[2]) for t in CATALOG + extra_topics()} | {topic_key(g.get("tool", ""), g.get("name", "")) for g in made}
     known = {(t[0], t[2].lower()) for t in CATALOG + extra_topics()} | {(g.get("tool"), str(g.get("name", "")).lower()) for g in made}
     topics = strategy.setdefault("guide_topics", [])
     added = 0
@@ -545,8 +561,9 @@ def refill_topics(min_left: int = 30, tools_n: int = 5, per_tool: int = 8) -> in
             if not isinstance(x, dict):
                 continue
             g, n, t = (str(x.get(k, "")).strip()[:60] for k in ("group", "name", "title_ko"))
-            if not (g and n and t) or (tool, n.lower()) in known:
+            if not (g and n and t) or (tool, n.lower()) in known or topic_key(tool, n) in keys:
                 continue
+            keys.add(topic_key(tool, n))
             known.add((tool, n.lower()))
             topics.append([tool, g, n, t, None])
             added += 1

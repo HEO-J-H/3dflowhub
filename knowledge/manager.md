@@ -119,3 +119,5 @@
 - (12/23) 오류 문구의 출처는 '그 프로그램 이야기'여야 한다. 흔한 문구(Permission denied, open edges)가 남의 GitHub 저장소에 걸려 20개 중 4개가 틀렸음 → refs._about 가 GitHub·StackOverflow 글에 프로그램 이름이 있는지 확인.
 
 - (12/23) 공식 문서 사이트는 이사한다. V-Ray(docs.chaos.com → documentation.chaos.com)는 옛 주소가 오류 없이 첫 화면으로 넘어가 85개가 조용히 대조 불가였음. 한 툴의 가이드가 전부 no_doc 이면 문서 주소가 살아 있는지 직접 열어 본다. 새 Chaos 문서는 주소 끝에 .md 를 붙여 본문을 읽는다.
+
+- (12/23) 표기만 다른 같은 기능(V-Ray Light Mtl / VRayLightMtl)은 가이드 하나로. guides.topic_key 가 새로 만들기 전에 막는다. 합칠 때는 지우지 말고 숨김 + merged_into(남긴 가이드 id) → 옛 주소가 남긴 글로 넘어감. 문서가 같아도 배울 내용이 다르면(Remesh 모디파이어 / 조각용 Voxel Remesh) 합치지 않는다.
