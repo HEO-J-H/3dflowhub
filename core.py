@@ -878,6 +878,7 @@ def llm(prompt: str, system: str = "You are a concise assistant.", max_tokens: i
     for f in fallback_providers():
         try:
             _fallback_count(f["name"])
+            _record_purpose(llm_day())  # 예비 키 호출도 사용처에 — 12/23 하루 266회 중 108회가 안 보였음
             out = _llm_call(f["endpoint"], f["key"], f["model"], prompt, system, max_tokens, json_mode,
                             temperature=temperature)
             log.info("예비 공급자 %s 사용", f["name"])
