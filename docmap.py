@@ -187,6 +187,85 @@ def best(tool: str, name: str) -> tuple[float, str, str] | None:
     return top
 
 
+PICK = """Match Korean 3D-learning guides for {tool} to official documentation pages.
+For each guide pick the ONE candidate page that documents how to use the guide's named feature (for a name joining two features, the page
+of the first one or a page covering both). Answer -1 when no candidate is clearly about that feature: a page about another feature that
+shares a word, a release note / what's new page, an index of links, or a developer/API page for a non-scripting guide is NOT a match.
+Guides with numbered candidates: {items}
+Return JSON {{"r": {{"<guide key>": <candidate number or -1>}}}} with every key."""
+
+
+def candidates(tool: str, name: str, n: int = 20) -> list[tuple[str, str]]:
+    """이름과 단어가 하나라도 겹치는 문서 — 많이 겹치고 제목이 짧은 순. 끝의 s 는 떼고 비교 (Constraints ↔ Constraint)."""
+    stem = lambda ws: {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in ws}
+    low = (lambda t: t.lower()) if tool == "ZBrush" else (lambda t: t)
+    want = stem(_toks(low(re.sub(r"(?i)zbrush|v-?ray", "", name))))
+    scored = []
+    for title, url in INDEXES[tool]():
+        if any(w in url.lower() and w.strip("/") not in name.lower() for w in ("mobile", "/gtk/")):
+            continue  # Lumen → 모바일용 Lumen, VFX Graph → GraphView 개발 문서로 가던 것
+        have = stem(_toks(low(title)))
+        k = len(want & have)
+        if k:
+            scored.append((-k, len(have), title, url))
+    return [(t, u) for _, _, t, u in sorted(set(scored))[:n]]
+
+
+def pick(tool: str, names: list[str]) -> list[tuple[str, str] | None]:
+    """목차 후보에서 AI 가 고른 문서 (12/23: 'Extrude and Bevel' 같은 묶음 이름은 best() 의 단어 일치로 못 찾음). 없으면 None."""
+    cands = [candidates(tool, n) for n in names]
+    items = {str(i): {"guide": n, "candidates": {j: f"{t} ({u.rstrip('/').rsplit('/', 2)[-2]})" for j, (t, u) in enumerate(c)}}
+             for i, (n, c) in enumerate(zip(names, cands)) if c}
+    out: list[tuple[str, str] | None] = [None] * len(names)
+    if not items:
+        return out
+    r = core._parse_json(core.llm(PICK.format(tool=tool, items=json.dumps(items, ensure_ascii=False)),
+                                  max_tokens=100 + 20 * len(names), json_mode=True, temperature=0))
+    r = r.get("r") if isinstance(r, dict) else None
+    for i, j in (r.items() if isinstance(r, dict) else []):
+        if i in items and isinstance(j, int) and 0 <= j < len(cands[int(i)]):
+            out[int(i)] = cands[int(i)][j]
+    return out
+
+
+def pick_docs(max_calls: int = 5, size: int = 10, tools: tuple = (), apply: bool = True) -> dict:
+    """검색 주소로 남은 가이드에 AI 가 문서를 골라 연결. 본문이 실제로 읽히는 문서만. 가이드마다 60일에 한 번 (doc_pick_at)."""
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone.utc)
+    old = (now - timedelta(days=60)).isoformat()
+    hidden = core.curation_state()
+    todo: dict[str, list[dict]] = {}
+    for g in guides.load_all():
+        u = g.get("doc") or ""
+        if (g["tool"] in INDEXES and (not tools or g["tool"] in tools) and ("query=" in u or "/search" in u or "google.com" in u)
+                and hidden.get("learn:" + g["id"]) != "hide" and g.get("doc_pick_at", "") < old):
+            todo.setdefault(g["tool"], []).append(g)
+    changed, missed, calls = [], [], 0
+    for tool, gs in todo.items():
+        for k in range(0, len(gs), size):
+            if calls >= max_calls or not core.background_ok(2):
+                return {"changed": changed, "missed": missed}
+            part = gs[k:k + size]
+            calls += 1
+            try:
+                got = pick(tool, [g["name"] for g in part])
+            except (requests.RequestException, core.LLMBudgetExceeded, RuntimeError, ValueError) as e:
+                core.log.info("문서 고르기 실패 %s: %s", tool, e)
+                break
+            for g, m in zip(part, got):
+                new = {**g, "doc_pick_at": now.isoformat(timespec="seconds")}
+                if m and len(guides._doc_text(m[1]).strip()) >= 400:
+                    changed.append((tool, g["name"], m[0], m[1]))
+                    new.update(doc=m[1], doc_old=g.get("doc"))
+                    for f in ("doc_verdict", "checked_at", "checked_by", "check_flag"):
+                        new.pop(f, None)  # 새 문서로 다시 대조
+                else:
+                    missed.append((tool, g["name"]))
+                if apply:
+                    core._save_json(guides.GUIDE_DIR / f"{g['id']}.json", new)
+    return {"changed": changed, "missed": missed}
+
+
 def run(apply: bool = False) -> dict:
     changed, missed, failed = [], [], set()
     for g in guides.load_all():

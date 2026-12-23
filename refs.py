@@ -417,7 +417,7 @@ def _hits(phrase: str, tool: str) -> list[tuple[str, str]]:
             r = requests.get("https://api.stackexchange.com/2.3/search/excerpts", timeout=20,
                              params={"order": "desc", "sort": "relevance", "q": phrase, "site": site, "pagesize": 10})
             out += [(f"https://{site}.stackexchange.com/q/{x.get('question_id')}" if site != "stackoverflow"
-                     else f"https://stackoverflow.com/q/{x.get('question_id')}", f"{x.get('title', '')} {x.get('excerpt', '')}")
+                     else f"https://stackoverflow.com/q/{x.get('question_id')}", f"{x.get('title', '')} {x.get('excerpt', '')} {' '.join(x.get('tags') or [])}")
                     for x in r.json().get("items", [])] if r.ok else []
         except (requests.RequestException, ValueError):
             pass
@@ -438,6 +438,18 @@ def _hits(phrase: str, tool: str) -> list[tuple[str, str]]:
     return out
 
 
+TOOL_WORDS = {"3ds Max": r"3ds ?max|maxscript|autodesk", "Maya": r"\bmaya\b|pymel|\bmel\b", "Blender": r"blender|\bbpy\b|mathutils",
+              "Unreal Engine": r"unreal|\bue[45]\b", "Houdini": r"houdini|sidefx", "NVIDIA Omniverse": r"omniverse|isaac|\busd\b",
+              "ZBrush": r"zbrush|pixologic", "Substance 3D": r"substance", "Unity": r"unity"}
+
+
+def _about(tool: str, url: str, text: str) -> bool:
+    """그 프로그램 이야기인지 — GitHub·StackOverflow 는 아무 프로그램이나 섞여 있어 'Permission denied' 류가 남의 저장소에 걸렸음 (12/23: 20개 중 여러 개)."""
+    if "github.com" not in url and "//stackoverflow.com" not in url:
+        return True  # 그 프로그램 전용 포럼
+    return bool(re.search(TOOL_WORDS.get(tool, re.escape(tool)), f"{url} {text}", re.I))
+
+
 def error_seen(err: str, tool: str, hits=None) -> str:
     """오류 문구가 실제 글 본문에 있으면 그 주소, 없으면 ''. 핵심 문구가 4단어 미만(증상 설명 등)이면 판단 안 함('')."""
     phrase = error_phrase(err)
@@ -445,7 +457,7 @@ def error_seen(err: str, tool: str, hits=None) -> str:
         return ""
     want = _norm(phrase)
     for url, text in (hits if hits is not None else _hits(phrase, tool)):
-        if want in _norm(text):
+        if want in _norm(text) and _about(tool, url, text):
             return url
     return ""
 

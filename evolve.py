@@ -1046,10 +1046,11 @@ def evolve(stats: dict | None = None, force: bool = False) -> dict:
             log.warning("심화 매뉴얼 생성 실패: %s", e)
         strategy["manual_at"] = _now()
         core._save_json(core.STRATEGY_PATH, strategy)
-    if _due(strategy, "docmap_at", 7 * 86400):  # 검색 주소로 된 가이드 문서를 공식 목차에서 찾아 실제 문서로 (주 1회, AI 안 씀)
+    if _due(strategy, "docmap_at", 7 * 86400):  # 검색 주소로 된 가이드 문서를 공식 목차에서 찾아 실제 문서로 (주 1회, AI 최대 10회)
         try:
             import docmap
             r = docmap.run(apply=True)
+            log.info("AI 가 고른 공식 문서: %d개 연결", len(docmap.pick_docs(10)["changed"]))
             log.info("못 읽었던 문서 다시 읽힘: %d개", len(docmap.recheck_no_doc()))
             log.info("공식 문서 주소 찾기: %d개 바꿈, %d개 못 찾음", len(r["changed"]), len(r["missed"]))
         except Exception as e:

@@ -113,3 +113,7 @@
 - (12/23) 영상은 '같은 툴'이 아니라 '그 쪽 주제'를 가르쳐야 붙인다. RealityScan 명령줄 가이드에 수동 사용법 영상이 붙어 있었음(툴 이름 단어 2개만 맞으면 통과) → guides.videos_fit 가 AI로 판정, visuals.review_videos 가 기존 영상을 한 번씩 재확인. 맞는 영상이 없으면 비워 둔다. 틀린 영상보다 없는 게 낫다.
 
 - (12/23) 사이트 배포(3dflowhub pages) 실패는 alerts.collect 가 '사이트 배포 실패'로 알린다. 새 글이 저장됐다고 사이트에 올라간 게 아니다. 텔레그램 토큰·메일 비밀번호가 틀리면 알림 자체가 안 가므로 last_run 오류도 함께 본다.
+
+- (12/23) 이름이 묶음('Extrude and Bevel')이거나 흔한 가이드는 단어 일치로 공식 문서를 못 찾는다 → docmap.pick_docs 가 공식 목차 후보 20개 중 AI 로 고르고 본문이 읽히는 것만 연결(주 1회). 대조 결과가 not_found 면 연결을 되돌린다. 연결됐다고 확인된 게 아니라, 원문 대조(improve)를 통과해야 ok.
+
+- (12/23) 오류 문구의 출처는 '그 프로그램 이야기'여야 한다. 흔한 문구(Permission denied, open edges)가 남의 GitHub 저장소에 걸려 20개 중 4개가 틀렸음 → refs._about 가 GitHub·StackOverflow 글에 프로그램 이름이 있는지 확인.

@@ -268,3 +268,29 @@ def test_videos_fit_needs_two_rejections(monkeypatch):
     monkeypatch.setattr(core, "llm", lambda *a, **k: json.dumps({"r": next(ans)}))
     items = [{"key": k, "page": "p", "video": "v"} for k in "abcd"]
     assert guides.videos_fit(items) == {"a": True, "b": True, "c": False}  # d: 재심 답 없음 → 판정 없음
+
+
+def test_error_source_must_be_about_the_tool():
+    import refs
+    t = "Mesh has open edges in the panel"
+    assert refs.error_seen(t, "ZBrush", [("https://github.com/a/gnomeshell/pull/35", t)]) == ""
+    assert refs.error_seen(t, "ZBrush", [("https://github.com/a/b/issues/1", "ZBrush: " + t)])
+    assert refs.error_seen(t, "Blender", [("https://blender.stackexchange.com/q/1", t)])
+
+
+def test_pick_docs(monkeypatch, tmp_path):
+    import core, docmap, guides, json
+    gs = [{"id": i, "tool": "Maya", "name": n, "doc": "https://x/?query=a", "doc_verdict": "no_doc"}
+          for i, n in (("a", "Extrude and Bevel"), ("b", "Bridge"), ("c", "Zzz"))]
+    monkeypatch.setitem(docmap.INDEXES, "Maya", lambda: [("Bevel options", "https://d/x/bevel.htm"), ("Bridge edges", "https://d/x/bridge.htm")])
+    monkeypatch.setattr(guides, "GUIDE_DIR", tmp_path)
+    monkeypatch.setattr(guides, "load_all", lambda: gs)
+    monkeypatch.setattr(guides, "_doc_text", lambda u: "x" * 500)
+    monkeypatch.setattr(core, "curation_state", lambda: {})
+    monkeypatch.setattr(core, "background_ok", lambda n=1: True)
+    monkeypatch.setattr(core, "llm", lambda *a, **k: '{"r": {"0": 0, "1": -1, "2": 0}}')
+    r = docmap.pick_docs()
+    assert len(r["changed"]) == 1 and len(r["missed"]) == 2
+    a, b = (json.loads((tmp_path / f"{i}.json").read_text(encoding="utf-8")) for i in "ab")
+    assert a["doc"].endswith("bevel.htm") and "doc_verdict" not in a and a["doc_old"]
+    assert b["doc_verdict"] == "no_doc" and b["doc_pick_at"]

@@ -792,6 +792,8 @@ def improve(max_n: int = 4) -> list[str]:
             new.pop("check_flag", None)
         elif verdict == "not_found":  # 자동 숨김은 안 함(문서 한 쪽만 봄) — 사람·관리자가 볼 목록
             new["check_flag"] = "공식 문서에서 확인 안 됨"
+            if g.get("doc_pick_at") and g.get("doc_old"):  # AI 가 고른 문서가 틀렸던 것 — 엉뚱한 '공식 문서' 링크를 남기지 않음
+                new["doc"] = new.pop("doc_old")
         # 품질 기준(옵션 2개+·근거) 미달이던 옛 가이드도 보강은 저장 — 전에는 저장을 안 해서 같은 가이드가 매번 맨 앞에서
         # AI 만 쓰고 끝났음(2026-12-05). 단계가 4개 미만으로 망가진 결과만 버리되, 그때도 표시해서 다음엔 건너뜀
         if len(new.get("steps") or []) >= 4:

@@ -556,6 +556,7 @@ def git_sync(commit_paths: list[str] | None = None, message: str = "") -> str:
     for f in parked:
         (ROOT / f).unlink(missing_ok=True)
     r = git("pull", "--rebase", "--autostash", "-q", "origin", "main")
+    heal_json_conflicts(ROOT)
     heal_todo(ROOT / "TODO.md")  # --autostash 되돌리기가 충돌하면 표시가 파일에 남음
     err = ""
     if r.returncode != 0:
@@ -584,6 +585,32 @@ def git_sync(commit_paths: list[str] | None = None, message: str = "") -> str:
             err = "git push 실패: " + _hide_token(p.stderr or p.stdout)[:200]
     return _hide_token(err)
 
+
+
+def heal_json_conflicts(root: Path) -> list[str]:
+    """autostash 되돌리기가 content/*.json 에서 충돌하면 칸 단위로 합침 — 내가 바꾼 칸은 내 것, 나머지는 서버 것.
+    표시(<<<<<<<)가 남은 JSON 이 그대로 커밋돼 글이 깨지던 문제 (12/23 두 번째)."""
+    def out(*a: str) -> str:
+        return subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, encoding="utf-8").stdout or ""
+    healed = []
+    for f in out("diff", "--name-only", "--diff-filter=U", "--", "content").split():
+        try:
+            base, theirs, mine = (json.loads(out("show", f":{n}:{f}")) for n in (1, 2, 3))
+        except ValueError:  # 한쪽이 지워졌거나 JSON 이 아님 — 사람이 볼 것
+            continue
+        if not all(isinstance(x, dict) for x in (base, theirs, mine)):
+            continue
+        new = dict(theirs)
+        for k in set(base) | set(mine):
+            if mine.get(k) != base.get(k):
+                if k in mine:
+                    new[k] = mine[k]
+                else:
+                    new.pop(k, None)
+        _save_json(root / f, new)
+        out("reset", "-q", "--", f)
+        healed.append(f)
+    return healed
 
 
 CONFLICT_RE = re.compile(r"^(<<<<<<< .*|=======|>>>>>>> .*)$", re.M)
