@@ -1458,12 +1458,52 @@ def register_new_option(domain: str, category: str) -> str:
     return category
 
 
+def normalize_category(category: str, domain: str = "") -> str:
+    """카테고리명/도구명을 표준화하여 반환합니다. 
+    대소문자 정돈, 불필요한 공백 제거, 주요 DCC·엔진 명칭 통일 및 빈 값/유형 오입력 시 '기타' 반환."""
+    if not isinstance(category, str):
+        return "기타"
+    cleaned = category.strip()
+    if not cleaned or cleaned in TOPICS:
+        return "기타"
+    
+    # 대표적인 툴 명칭 표준화 매핑
+    mapping = {
+        "blender": "Blender",
+        "3ds max": "3ds Max",
+        "3dsmax": "3ds Max",
+        "maya": "Maya",
+        "houdini": "Houdini",
+        "zbrush": "ZBrush",
+        "cinema 4d": "Cinema 4D",
+        "c4d": "Cinema 4D",
+        "unreal engine": "Unreal Engine",
+        "unreal": "Unreal Engine",
+        "ue5": "Unreal Engine",
+        "ue4": "Unreal Engine",
+        "unity": "Unity",
+        "godot": "Godot",
+        "substance 3d": "Substance 3D",
+        "substance": "Substance 3D",
+        "nuke": "Nuke"
+    }
+    
+    lower_key = cleaned.lower()
+    if lower_key in mapping:
+        return mapping[lower_key]
+        
+    # 특수문자/슬래시 정돈
+    normalized = re.sub(r"[/|<>,]", "·", cleaned)[:24].strip()
+    return normalized if normalized else "기타"
+
+
 def register_category(domain: str, category: str) -> str:
     """세부 카테고리 확정. 새 이름이면 memory.json 에 추가 (도메인당 최대 개수 초과 시 첫 카테고리로 대체)."""
+    category = normalize_category(category, domain)
     category = clean_tool_name(domain, category)
     cats = load_categories()[domain]
     fallback = next((c for c in cats if c.startswith("기타")), cats[0] if cats else "기타")  # 미분류는 '기타 …'
-    if not category:
+    if not category or category == "기타":
         return fallback
     if category in cats:
         _count_category(domain, category)
