@@ -1,0 +1,120 @@
+{
+  "id": "blender-render-output-settings-95a3",
+  "guide_id": "blender-render-output-settings-95a3",
+  "tool": "Blender",
+  "name": "Render output settings",
+  "title": "렌더 출력 설정(Resolution·포맷)",
+  "overview": "Blender의 Render Output Settings는 3D 씬의 최종 렌더링 결과물을 이미지 파일이나 동영상 시퀀스로 저장하기 위한 핵심 설정 공간입니다. 렌더링 Resolution와 프레임 레이트뿐만 아니라 파일 포맷, 색상 채널, 압축 코덱까지 지정하여 파이프라인의 다음 단계로 원활하게 넘어가도록 돕습니다.",
+  "access": "Properties 패널(화면 우측 하단 기본 배치)에서 인쇄기 모양 아이콘인 Output Properties 탭을 클릭하여 접근합니다. Hotkey는 별도로 없으나 Properties 패널 자체는 Shift+F7로 공간 전환이 가능합니다.",
+  "options": [
+    {
+      "name": "Resolution X",
+      "value": "기본 1920",
+      "effect": "렌더링 결과물의 가로 픽셀 Resolution를 설정합니다.",
+      "tip": "비율을 고정하려면 아래 퍼센트(%) 슬라이더를 활용해 테스트 렌더링 시 Resolution를 일괄 낮춰 속도를 확보할 수 있습니다."
+    },
+    {
+      "name": "Resolution Y",
+      "value": "기본 1080",
+      "effect": "렌더링 결과물의 세로 픽셀 Resolution를 설정합니다.",
+      "tip": "1:1이나 9:16 세로형 영상 제작 시 이 값을 가로보다 높게 설정합니다."
+    },
+    {
+      "name": "Frame Rate",
+      "value": "기본 24 fps",
+      "effect": "초당 재생되는 프레임 수를 결정하며 애니메이션 출력 속도에 영향을 줍니다.",
+      "tip": "한국 방송 표준인 29.97 fps나 게임용 60 fps 등 작업 목적에 맞춰 변경해야 합니다."
+    },
+    {
+      "name": "File Format",
+      "value": "기본 PNG",
+      "effect": "출력물의 파일 형식을 이미지(PNG, JPEG 등) 또는 동영상(FFmpeg Video)으로 지정합니다.",
+      "tip": "애니메이션 작업 시 안정적인 복구를 위해 단일 영상 파일보다는 PNG 프레임 시퀀스 저장을 권장합니다."
+    },
+    {
+      "name": "Color",
+      "value": "B&W / RGB / RGBA",
+      "effect": "알파 채널(투명도) 포함 여부와 색상 모드를 결정합니다.",
+      "tip": "배경을 투명하게 합성하려면 반드시 RGBA를 선택하고 PNG나 EXR 포맷을 사용해야 합니다."
+    },
+    {
+      "name": "Encoding",
+      "value": "Container / Codec",
+      "effect": "FFmpeg Video 선택 시 컨테이너(MPEG-4 등)와 비디오 코덱(H.264 등)을 세부 설정합니다.",
+      "tip": "웹 업로드용 압축 파일이 필요할 때 주로 사용하며 고품질 마스터링에는 권장하지 않습니다."
+    },
+    {
+      "name": "Frame Range",
+      "value": "Start 1 / End 250",
+      "effect": "애니메이션 렌더링 시 시작 프레임과 끝 프레임 구간을 지정합니다.",
+      "tip": "Timeline의 재생 구간과 일치하는지 확인한 후 Render Animation을 실행합니다."
+    },
+    {
+      "name": "Stereoscopy",
+      "value": "체크박스 활성화",
+      "effect": "VR이나 3D 안경용 입체 렌더링(Stereoscopic 3D) 출력을 위한 좌우 눈 시점 뷰를 생성합니다.",
+      "tip": "일반적인 단일 카메라 렌더링 작업에서는 꺼두는 것이 기본입니다."
+    },
+    {
+      "name": "Metadata",
+      "value": "체크박스 활성화",
+      "effect": "렌더링된 이미지 파일에 날짜, 렌더 시간, 카메라 이름, 프레임 번호 등의 메타데이터를 텍스트로 합성합니다.",
+      "tip": "디버깅이나 뷰 검토용으로 렌더 팜에 보낼 때 유용합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Frame Sequence Workflow",
+      "desc": "애니메이션을 단일 동영상이 아닌 PNG나 EXR 형식의 연속된 이미지 파일들로 뽑아내는 방식입니다. 중간에 렌더링이 멈춰도 이어서 작업할 수 있어 실무에서 가장 선호합니다."
+    },
+    {
+      "name": "Video File Workflow",
+      "desc": "FFmpeg를 활용해 곧바로 MP4 등의 동영상 파일 하나로 묶어 출력하는 방식입니다. 빠른 시사회나 가편집용 영상을 뽑을 때 적합합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "투명 배경(알파 채널)을 가진 캐릭터 스티커 이미지 출력하기",
+      "steps": [
+        "Properties 패널에서 Output Properties 탭을 엽니다.",
+        "File Format을 PNG로 설정합니다.",
+        "Color 옵션을 RGB에서 RGBA로 변경합니다.",
+        "Render 메뉴에서 Render Image (F12)를 실행합니다.",
+        "Image 메뉴에서 Save As를 눌러 투명도가 보존된 PNG 파일로 저장합니다."
+      ]
+    },
+    {
+      "title": "유튜브 업로드용 고화질 1080p 애니메이션 영상 뽑기",
+      "steps": [
+        "Output Properties 탭에서 Resolution X에 1920, Y에 1080을 입력합니다.",
+        "Frame Rate를 30 또는 60 fps로 맞춥니다.",
+        "File Format을 FFmpeg Video로 변경합니다.",
+        "Encoding 드롭다운을 열어 Container를 MPEG-4로, Video Codec을 H.264로 설정합니다.",
+        "Output 폴더 아이콘을 눌러 저장 경로를 지정한 뒤 Render Animation (Ctrl+F12)을 실행합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "동영상 포맷(FFmpeg)으로 바로 렌더링하면 인코딩 부하가 걸려 속도가 느려질 수 있으므로, 대형 프로젝트는 이미지 시퀀스로 출력 후 후반 툴에서 합치는 것이 안전합니다.",
+    "Resolution 퍼센트(Resolution Percentage)를 낮춰 테스트 렌더링을 먼저 진행하면 시간을 크게 아낄 수 있습니다.",
+    "EXR 멀티레이어 포맷은 정보량이 많아 파일 용량이 급격히 커지므로 디스크 여유 공간을 미리 확인해야 합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "렌더링된 이미지의 배경이 투명하지 않고 검은색으로 나옵니다.",
+      "fix": "Color 옵션이 RGB로 되어 있는지 확인하고 RGBA로 바꾼 뒤 PNG나 EXR 포맷으로 다시 저장합니다. Film 항목에서 Transparent가 켜져 있는지도 함께 확인합니다."
+    },
+    {
+      "symptom": "애니메이션 렌더링을 했는데 첫 프레임만 계속 덮어쓰여 저장됩니다.",
+      "fix": "File Format이 동영상이 아닌 단일 이미지 포맷(PNG 등)으로 지정되어 있는지 확인하고, 파일 이름 뒤에 프레임 번호(#)가 붙는 시퀀스 방식으로 경로를 설정해야 합니다."
+    },
+    {
+      "symptom": "Render Animation을 눌렀는데 영상 파일이 생성되지 않거나 에러가 납니다.",
+      "fix": "Encoding 설정의 Container가 시스템 권한이 있는 폴더 경로로 올바르게 지정되었는지 확인하고, 코덱을 H.264 / MPEG-4 조합으로 재설정합니다."
+    }
+  ],
+  "versions": "Blender 4.x 대 기준으로 FFmpeg 인코딩 세부 Preset 인터페이스와 명칭이 일부 직관적으로 정돈되었으나 기본적인 Output Properties 구조는 동일합니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/render/output/index.html",
+  "grounded": true,
+  "at": "2026-12-24T10:14:59+00:00"
+}
