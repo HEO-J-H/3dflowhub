@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "Mesh Display normals",
   "title": "노멀 표시·뒤집기",
-  "summary": "Maya의 Mesh Display Normals 기능으로 Viewport에서 정점과 면의 노멀 방향을 시각화해 뒤집힌 면이나 비정상적인 쉐이딩을 빠르게 확인할 때 씁니다.",
+  "summary": "Maya의 Mesh Display Normals 기능으로 Viewport에서 폴리곤 면과 정점의 노멀 길이를 조절해 면 방향을 명확하게 확인할 때 씁니다.",
   "when": [
-    "외부에서 임포트한 모델의 면이 검게 깨지거나 렌더링이 어색할 때",
-    "스컬핑이나 폴리곤 편집 작업 전 면과 정점의 방향이 올바른지 점검할 때",
-    "하드 서페이스 모델에서 스무스 쉐이딩과 노멀 흐름을 정밀하게 맞출 때"
+    "임포트한 모델의 폴리곤 면 방향을 시각적으로 확인할 때",
+    "노멀 화살표 크기가 너무 작거나 커서 가시성을 조정해야 할 때",
+    "여러 오브젝트의 노멀 표시 크기를 일괄적으로 맞출 때"
   ],
   "steps": [
     "오브젝트를 선택합니다.",
-    "상단 메뉴 세트를 Modeling으로 바꿉니다.",
-    "Mesh Display → Normals → Toggle Normal Display를 실행합니다.",
-    "Attribute Editor에서 Normal Size를 조절해 화살표 길이를 맞춥니다."
+    "Attribute Editor에서 shape 노드 탭을 엽니다.",
+    "Mesh Component Display 항목에서 Display Normal을 체크합니다.",
+    "Normal Size 값을 조절해 노멀 화살표 크기를 맞춥니다."
   ],
   "params": [
     {
@@ -45,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "임포트한 모델의 검은 면 수정",
+      "title": "노멀 화살표 크기 조절",
       "steps": [
-        "오브젝트를 선택하고 Toggle Normal Display를 켭니다.",
-        "화살표가 안쪽을 향하는 면을 찾습니다.",
-        "Mesh Display → Reverse를 실행해 노멀 방향을 바깥쪽으로 뒤집습니다."
+        "오브젝트를 선택하고 Attribute Editor를 엽니다.",
+        "Mesh Component Display에서 Display Normal을 켭니다.",
+        "Normal Size 값을 키워 화살표를 더 선명하게 표시합니다."
       ]
     },
     {
-      "title": "하드 서페이스 노멀 점검",
+      "title": "Normals Size 에디터 사용",
       "steps": [
-        "오브젝트를 선택한 상태로 Display Normals를 실행합니다.",
-        "Attribute Editor에서 Normal Type을 Vertex로 설정합니다.",
-        "정점 노멀의 흐름을 확인하고 필요 시 Unlock Normals를 적용합니다."
+        "Display Normal을 활성화합니다.",
+        "Display → Polygons → Normal Size를 실행합니다.",
+        "열린 에디터의 슬라이더로 크기를 조절합니다."
       ]
     },
     {
-      "title": "렌더링 전 면 방향 최종 검토",
+      "title": "여러 오브젝트 크기 맞추기",
       "steps": [
-        "씬 전체 오브젝트를 선택합니다.",
-        "Toggle Normal Display를 켜서 뒤집힌 면이 있는지 확인합니다.",
-        "문제가 있는 면은 Reverse로 정리하고 표시를 끕니다."
+        "여러 오브젝트를 다중 선택합니다.",
+        "Display → Polygons → Normal Size를 실행합니다.",
+        "마지막으로 선택한 오브젝트 기준으로 크기를 맞춥니다."
       ]
     }
   ],
   "mistakes": [
-    "노멀 화살표가 안 보여요 → Normal Size 값이 너무 작기 때문이므로 Attribute Editor에서 크기를 키운다.",
-    "면을 뒤집었는데 쉐이딩이 이상해요 → Mesh Display → Unlock Normals를 실행해 노멀 잠금을 해제한다.",
-    "메뉴 경로를 찾기 어려워요 → Modeling 메뉴 세트에서 Mesh Display 노멀 메뉴를 확인한다."
+    "노멀 화살표가 안 보여요 → Attribute Editor의 Mesh Component Display에서 Display Normal이 꺼져 있는지 확인하고 켠다.",
+    "화살표가 너무 크거나 작아요 → Normal Size 슬라이더를 조절하거나 0.02에서 10000 사이의 값을 직접 입력한다.",
+    "에디터 값이 달력과 달라요 → Display → Polygons → Normal Size를 실행할 때 마지막으로 선택한 오브젝트의 값이 반영되므로 선택 순서를 확인한다."
   ],
   "related": [
     "Reverse Normals",
@@ -97,10 +97,13 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-09T01:25:30.404614+00:00",
-  "improved_at": "2026-12-21T23:53:39.713196+00:00",
-  "improve_note": "메뉴 경로 표기를 실제 Maya 인터페이스 기준에 맞게 정돈하고 각 단계와 실수를 자연스러운 문장으로 다듬었습니다.",
+  "improved_at": "2026-12-24T23:05:49.513442+00:00",
+  "improve_note": "제공된 공식 문서 내용을 반영하여 Attribute Editor와 Display 메뉴 경로를 정확하게 수정함",
   "vid_ok": "2026-12-21T18:02:03+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Mesh%20Display%20normals"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Mesh%20Display%20normals",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T23:05:49.513442+00:00",
+  "checked_by": "ai-doc"
 }

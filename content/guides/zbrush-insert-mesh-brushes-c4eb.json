@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Insert Mesh brushes",
   "title": "Insert Mesh",
-  "summary": "ZBrush의 Insert Mesh 브러시는 오브젝트 표면에 단일 메쉬를 드래그하여 즉시 삽입하는 스컬프팅 도구다. 갑옷의 리벳이나 생물의 뿔 같은 디테일을 효율적으로 모델링할 때 쓴다.",
+  "summary": "ZBrush의 Insert Mesh 브러시로 메쉬 표면에 다른 오브젝트를 드래그하여 삽입하고 배치하는 방법을 안내합니다. 반복적인 파츠를 효율적으로 모델링할 때 씁니다.",
   "when": [
-    "캐릭터 갑옷이나 의상에 리벳, 단추, 벨트 버클 같은 반복적인 디테일을 추가할 때",
-    "메카닉 모델링에 볼트, 너트, 패널 라인 등의 HardSurface 요소를 빠르게 심을 때",
-    "유기체 모델링에 뿔, 이빨, 비늘 등의 파츠를 표면 위에 직관적으로 배치할 때"
+    "캐릭터 갑옷이나 의상에 리벳, 단추, 벨트 버클 같은 반복적인 파츠를 추가할 때",
+    "메카닉 모델링에 볼트, 너트 등의 HardSurface 요소를 표면 위에 배치할 때",
+    "유기체 모델링에 뿔, 이빨, 비늘 등의 디테일을 직관적으로 심을 때"
   ],
   "steps": [
-    "상단 Brush 팔레트나 캔버스 우측의 Brush 메뉴를 엽니다.",
-    "Hotkey B, I를 순서대로 누른 뒤 원하는 Insert Mesh 브러시를 선택합니다.",
+    "상단 Brush Palette에서 Insert Mesh 브러시를 선택합니다.",
     "대상 SubTool 메쉬 표면에 커서를 대고 드래그하여 오브젝트를 삽입합니다.",
-    "삽입 직후 활성화된 Gizmo 3D로 크기와 위치를 정돈합니다.",
-    "Ctrl 키를 누른 채 캔버스 빈 곳을 드래그하여 Mask를 해제하고 배치를 확정합니다."
+    "삽입 과정에서 Alt 키를 누르면 모델이 수직으로 늘어나며, Ctrl 키를 누르면 원래 비율(1:1)을 유지합니다.",
+    "Shift 키를 누른 채 드래그하여 시점 기준 가장 가까운 월드 축 평면에 방향을 고정합니다.",
+    "Brush >> Modifiers 하위 Palette의 Projection Strength 슬라이더를 조절해 삽입된 메쉬가 표면에 밀착되도록 맞춥니다."
   ],
   "params": [
     {
@@ -40,32 +40,29 @@
     {
       "title": "갑옷 표면에 리벳 디테일 추가",
       "steps": [
-        "Insert Mesh 브러시를 선택하고 갑옷 메쉬 표면에 드래그해 리벳을 배치합니다.",
-        "Gizmo 3D를 사용해 리벳의 위치와 크기를 세밀하게 정돈합니다.",
-        "SubTool Palette의 Split Unmasked를 실행해 리벳을 독립된 파츠로 분리합니다."
+        "Insert Mesh 브러시를 고르고 갑옷 메쉬 표면에 드래그해 리벳을 배치합니다.",
+        "Alt 키를 활용해 리벳의 높낮이와 돌출 정도를 조절합니다."
       ]
     },
     {
       "title": "캐릭터 두개골에 뿔 파츠 심기",
       "steps": [
-        "Insert Single Mesh 브러시를 선택한 뒤 머리 표면에 드래그하여 뿔을 삽입합니다.",
-        "Draw Size를 조절해 뿔의 기본 크기를 맞춘 뒤 Gizmo 3D로 각도를 수정합니다.",
-        "Move 브러시로 뿔의 뿌리 부분을 다듬어 두개골 표면과 자연스럽게 연결합니다."
+        "Insert Mesh 브러시를 선택한 뒤 머리 표면에 드래그하여 뿔을 삽입합니다.",
+        "Shift 키를 눌러 뿔의 방향을 월드 축에 맞추고 Z Intensity로 높이를 조절합니다."
       ]
     },
     {
-      "title": "메카닉 모델에 볼트와 패널 라인 심기",
+      "title": "메카닉 모델에 볼트 심기",
       "steps": [
         "하드서페이스용 Insert Mesh 브러시를 골라 기체 표면에 드래그합니다.",
-        "Auto Groups 옵션이 켜진 상태에서 삽입해 각 볼트에 고유 Polygroup을 지정합니다.",
-        "MaskPen으로 필요한 파츠만 골라 세부 형태를 수정합니다."
+        "Projection Strength 값을 높여 볼트가 하부 표면 곡선에 자연스럽게 밀착되도록 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "드래그 직후 크기나 위치를 조절하지 않고 다른 곳을 클릭함 → 펜을 떼기 전이나 Mask를 풀기 전에 Gizmo 3D로 크기와 위치를 즉시 정돈하세요.",
-    "삽입된 파츠가 메쉬 안쪽에 파묻힘 → Draw Size를 키우거나 표면 노멀 방향을 확인한 뒤 다시 드래그하세요.",
-    "원하는 위치에 정확히 배치되지 않음 → Symmetry 기능을 끄거나 표면의 평평한 구간에서 시도하세요."
+    "삽입된 메쉬가 예상과 다른 모양으로 찌그러짐 → Projection Strength 슬라이더 값을 조정해 표면 밀착 정도를 확인하세요.",
+    "스페이스바 활용을 놓침 → 삽입하는 도중에 스페이스바를 누르면 표면을 따라 위치를 이동해 정교하게 다듬을 수 있습니다.",
+    "폴리페인트와 재질이 사라짐 → Tool > Polypaint Palette에서 Colorize를 켜고 Draw Palette의 Rgb, M, Mrgb 스위치를 끄세요."
   ],
   "related": [
     "IMM brushes",
@@ -94,10 +91,13 @@
     "Insert Mesh"
   ],
   "at": "2026-11-09T09:46:49.670490+00:00",
-  "improved_at": "2026-12-22T01:35:10.690100+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-24T23:06:32.906680+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 Projection Strength, Alt/Ctrl/Shift 키 조합, 폴리페인트 보존 조건 등 실제 파라미터와 단계로 내용을 수정함.",
   "vid_ok": "2026-12-21T18:32:09+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Insert%20Mesh%20brushes"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Insert%20Mesh%20brushes",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T23:06:32.906680+00:00",
+  "checked_by": "ai-doc"
 }

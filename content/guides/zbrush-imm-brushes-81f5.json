@@ -5,19 +5,17 @@
   "group": "모델링",
   "name": "IMM brushes",
   "title": "IMM — 부품 넣기",
-  "summary": "ZBrush의 IMM(Insert Multi Mesh) 브러시는 하나의 브러시 안에 여러 파츠를 담고, 표면 위에 드래그 한 번으로 새로운 메쉬를 즉시 삽입하는 스컬프팅 도구다. 갑옷에 리벳을 넣거나 기계 부품을 연속으로 배치할 때 쓴다.",
+  "summary": "ZBrush IMM(InsertMultiMesh) 브러시 생성 기능으로, 활성 툴과 서브툴을 조합해 표면에 삽입할 커스텀 메쉬 파츠를 만들 때 쓴다.",
   "when": [
-    "캐릭터의 갑옷이나 의상에 리벳, 지퍼, 단추 등의 반복적인 디테일을 빠르게 추가할 때",
-    "기계 부품, 볼트, 너트 같은 HardSurface 소품을 모델 표면에 연속으로 배치할 때",
-    "다양한 형태의 오브젝트들을 하나의 브러시로 관리하며 효율적으로 조립할 때"
+    "캐릭터 갑옷이나 기계 표면에 리벳, 볼트 같은 HardSurface 요소를 반복 배치할 때",
+    "여러 개의 파츠를 하나의 브러시에 담아 드래그 한 번으로 꺼내 쓰고 싶을 때",
+    "만든 오브젝트를 다른 메쉬 위에 빠르게 삽입하고 표면과 자연스럽게 결합할 때"
   ],
   "steps": [
-    "Brush 팔레트나 화면 우측의 Brush 메뉴를 엽니다.",
-    "Hotkey B, I, M을 차례대로 눌러 IMM 관련 브러시를 고릅니다.",
-    "B 키를 누른 상태에서 나타나는 목록 중 원하는 IMM 메쉬 세트를 선택합니다.",
-    "Brush 패널의 Stroke 메뉴에서 메쉬 배치 방식을 지정합니다.",
-    "모델 표면에서 펜을 드래그해 원하는 크기와 방향으로 메쉬를 삽입합니다.",
-    "SubTool Palette의 Split Hidden 기능을 사용해 삽입된 메쉬를 개별 SubTool로 분리합니다."
+    "Tool Palette에서 모델을 불러온 뒤 화면에 배치할 방향을 확인합니다.",
+    "Tool Palette의 Deformation 메뉴에서 Unify를 눌러 모델 크기를 맞춥니다.",
+    "Brush Palette에서 Create InsertMesh 또는 Create InsertMultiMesh를 클릭해 새 브러시를 만듭니다.",
+    "Brush 메뉴의 Save As를 눌러 생성한 IMM 브러시를 파일로 저장합니다."
   ],
   "params": [
     {
@@ -39,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "갑옷에 리벳 배치하기",
+      "title": "단일 메쉬로 InsertMesh 브러시 만들기",
       "steps": [
-        "IMM Primitives 브러시를 선택한다.",
-        "Stroke를 Dot으로 설정한다.",
-        "갑옷 표면 위를 클릭해 리벳 메쉬를 반복해서 찍어낸다."
+        "원하는 오브젝트를 ZBrush에 불러온 뒤 캔버스 화면 방향에 맞춰 정렬한다.",
+        "Tool 메뉴에서 Deformation -> Unify를 실행해 크기를 표준화한다.",
+        "Brush 메뉴에서 Create InsertMesh를 클릭해 브러시 Palette에 등록한다."
       ]
     },
     {
-      "title": "곡선을 따라 체인 연결하기",
+      "title": "여러 서브툴로 InsertMultiMesh 브러시 만들기",
       "steps": [
-        "체인 형태의 IMM 브러시를 선택한다.",
-        "Stroke를 Curve로 변경한다.",
-        "캐릭터 주변을 드래그해 체인을 두른다."
+        "여러 SubTool로 구성된 모델을 불러온다.",
+        "서브툴 이름이 올바르게 지정되었는지 확인한다.",
+        "Brush 메뉴에서 Create InsertMultiMesh를 클릭해 다중 파츠 브러시를 생성한다."
       ]
     },
     {
-      "title": "HardSurface 디테일 추가",
+      "title": "폴리곤 숨기기로 일부만 브러시에 담기",
       "steps": [
-        "볼트나 너트가 포함된 IMM 브러시를 선택한다.",
-        "DragRect 스트로크로 크기를 조절하며 배치한다.",
-        "모델 표면에 메쉬를 하나씩 삽입한다."
+        "모델에서 브러시로 만들지 않을 폴리곤을 숨긴다.",
+        "보이는 폴리곤 상태에서 Brush 메뉴의 Create InsertMesh를 누른다.",
+        "화면에 표시된 영역만 변환된 새 IMM 브러시를 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "메쉬가 표면 안쪽에 묻힘 → Depth 값을 조절하거나 ZIntensity를 낮추어 다시 드래그한다.",
-    "삽입된 메쉬가 별도의 SubTool이 아님 → Split Hidden 기능을 사용해 개별 파츠로 분리한다.",
-    "원하는 방향으로 메쉬가 꽂히지 않음 → 표면의 법선 방향을 확인하고 브러시 회전축을 조정한다."
+    "생성한 브러시가 다음 세션에 사라짐 → Brush Palette의 Save As를 사용해 별도 파일로 저장한다.",
+    "서브툴 이름이 섞여서 구분이 안 됨 → 브러시를 만들기 전에 SubTool 이름을 미리 정리한다.",
+    "메쉬 크기가 비정상적으로 큼 → Brush 메뉴로 넘어가기 전 Deformation의 Unify를 실행한다."
   ],
   "related": [
     "SubTool",
@@ -91,10 +89,13 @@
     "IMM"
   ],
   "at": "2026-11-09T09:37:10.360580+00:00",
-  "improved_at": "2026-12-22T01:35:05.032163+00:00",
-  "improve_note": "SubTool 분리 단계의 메뉴 경로를 보완하고 한국어 문체를 자연스럽게 정돈함.",
+  "improved_at": "2026-12-24T23:06:26.928111+00:00",
+  "improve_note": "ZBrush 공식 문서에 기반하여 메쉬 정렬, Unify 크기 조정, Create InsertMesh/InsertMultiMesh 생성 및 Save As 저장 경로로 단계를 수정함",
   "vid_ok": "2026-12-21T18:21:54+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20IMM%20brushes"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20IMM%20brushes",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T23:06:26.928111+00:00",
+  "checked_by": "ai-doc"
 }

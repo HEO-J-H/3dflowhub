@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "Remesh All",
   "title": "Remesh All",
-  "summary": "ZBrush의 Remesh All은 모델의 Topology를 균일한 사각형 중심의 폴리곤 구조로 재구성해 스컬프팅 효율을 높이는 기능입니다. 복잡한 형태나 찌그러진 와이어프레임을 정리할 때 씁니다.",
+  "summary": "ZBrush의 Remesh All은 여러 SubTool을 조합해 새로운 Base 메쉬를 생성하는 기능이다. 다수의 서브툴을 합치거나 빼고 교차 연산할 때 쓴다.",
   "when": [
-    "균일한 Topology가 필요할 때",
-    "불린 연산 후 폴리곤 구조를 정돈할 때",
-    "무거운 면 구조를 가볍게 만들 때"
+    "여러 서브툴을 하나로 결합할 때",
+    "불린 연산으로 Base 메쉬를 만들 때",
+    "서브툴의 교차나 차집합 연산이 필요할 때"
   ],
   "steps": [
-    "Tool Palette → Geometry",
-    "Remesh 서브 탭",
-    "Resolution 슬라이더 조절",
-    "Remesh All 클릭"
+    "Tool Palette에서 SubTool 메뉴를 연다",
+    "리메시 작업에 포함할 서브툴을 모두 켜서 눈 아이콘이 보이게 만든다",
+    "Remesh All 항목에서 필요한 옵션을 조정한다",
+    "Remesh All 버튼을 눌러 새로운 서브툴을 생성한다"
   ],
   "params": [
     {
@@ -33,34 +33,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 스컬프팅 Base 제작",
+      "title": "여러 서브툴 합치기",
       "steps": [
-        "구체를 꺼내 인체 실루엣을 빚는다",
-        "Resolution 값을 맞춘다",
-        "Remesh All을 실행해 사각형 메쉬로 바꾼다"
+        "SubTool 메뉴에서 결합할 모델들을 모두 표시 상태로 둔다",
+        "서브툴 선택기의 연산 아이콘을 Add로 설정한다",
+        "Remesh All을 실행해 새 메쉬를 만든다"
       ]
     },
     {
-      "title": "불린 합치기 후 정리",
+      "title": "서브툴 빼기 연산",
       "steps": [
-        "Live Boolean으로 서브툴을 결합한다",
-        "Make Boolean Mesh로 새 메쉬를 만든다",
-        "Remesh All을 적용해 교차 부위의 면을 정리한다"
+        "SubTool 메뉴에서 뺄 모델을 아래에 배치한다",
+        "해당 서브툴의 연산 아이콘을 Subtract로 바꾼다",
+        "Remesh All을 눌러 구멍이 뚫린 새 메쉬를 생성한다"
       ]
     },
     {
-      "title": "스캔 데이터 면 구조 정리",
+      "title": "교차 영역 연산",
       "steps": [
-        "고해상도 스캔 메쉬를 불러온다",
-        "적절한 Resolution을 입력한다",
-        "Remesh All로 폴리곤 구조를 정돈한다"
+        "겹치는 두 서브툴을 준비하고 모두 표시한다",
+        "연산 아이콘을 Intersection으로 변경한다",
+        "Remesh All을 실행해 겹친 부분만 남긴 메쉬를 얻는다"
       ]
     }
   ],
   "mistakes": [
-    "Resolution 값이 너무 낮을 때 → 모델 실루엣이 뭉개진다. 값을 높여 다시 실행한다",
-    "Resolution 값이 너무 높을 때 → 폴리곤 면 수가 늘어나 작업이 느려진다. 값을 낮춘다",
-    "디테일이 뭉개질 때 → Project 값을 조절하거나 Resolution을 올려 형태를 보존한다"
+    "숨겨진 서브툴이 결과물에 반영되지 않아요 → SubTool 메뉴에서 해당 서브툴의 눈 아이콘을 켜서 보이게 만든다",
+    "새로운 메쉬가 어디 있는지 모르겠어요 → Remesh All 실행 후 기존 모델 하단에 새로 추가된 서브툴을 확인한다",
+    "원하는 연산 결과가 안 나와요 → SubTool 메뉴에서 각 서브툴의 순서와 Add, Subtract, Intersection 설정 상태를 확인한다"
   ],
   "related": [
     "ZRemesher",
@@ -84,10 +84,13 @@
     "Remesh"
   ],
   "at": "2026-11-09T10:17:27.619185+00:00",
-  "improved_at": "2026-12-22T03:14:22.358401+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-24T23:06:35.389446+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 메뉴 경로와 서브툴 연산(Add, Subtract, Intersection) 및 생성 방식을 정확히 반영하여 수정함.",
   "vid_ok": "2026-12-21T15:44:54+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Remesh%20All"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Remesh%20All",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T23:06:35.389446+00:00",
+  "checked_by": "ai-doc"
 }

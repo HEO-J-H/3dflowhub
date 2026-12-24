@@ -5,19 +5,17 @@
   "group": "재질",
   "name": "Ramp texture",
   "title": "Ramp — 그라데이션",
-  "summary": "Maya의 Ramp 텍스처로 0에서 1 사이의 입력값에 따라 색상이나 값의 그라데이션을 만드는 절차적 텍스처 기능이다. 머티리얼의 색상 변화나 투명도 Mask를 만들 때 쓴다.",
+  "summary": "Maya의 Ramp 텍스처로 색상이나 흑백 농도의 그라데이션을 만드는 기능이다. 줄무늬 패턴, 하늘 배경, 나뭇결 등의 텍스처 소스를 만들 때 쓴다.",
   "when": [
-    "오브젝트 표면에 자연스러운 색상 그라데이션을 줄 때",
-    "흑백 램프를 이용해 범프나 Display이스먼트 맵의 세부 요소를 제어할 때",
-    "투명도나 Mask 채널을 활용해 부드러운 페이드 아웃 효과를 만들 때"
+    "오브젝트 표면에 줄무늬나 기하학적 무늬를 넣을 때",
+    "환경 스피어 텍스처의 소스로 활용해 하늘과 지평선을 표현할 때",
+    "투명도나 범프 맵의 소스로 사용하여 거친 표면이나 Mask를 만들 때"
   ],
   "steps": [
     "Windows 메뉴 → Rendering Editors → Hypershade를 클릭해 창을 연다.",
-    "Hypershade 창의 Create 탭에서 2D Textures 목록 아래 Ramp 노드를 누른다.",
-    "Ramp 노드의 출력을 머티리얼의 Color나 Bump Map 슬롯에 연결한다.",
-    "Attribute Editor에서 램프 슬라이더의 색상 스톱을 누르고 원하는 색상을 지정한다.",
-    "Interpolation 방식을 바꿔 색상 사이의 전환 부드러움을 조절한다.",
-    "Viewport에서 머티리얼이 적용된 오브젝트를 확인한다."
+    "Hypershade 창의 Create 탭에서 2D Textures 아래 Ramp를 누른다.",
+    "Attribute Editor에서 Type과 Ramp 색상 스톱을 조절한다.",
+    "Ramp 노드의 출력을 머티리얼의 Color 슬롯에 연결한다."
   ],
   "params": [
     {
@@ -47,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "지형 고도별 컬러 맵핑",
+      "title": "환경 스피어용 하늘과 지평선 만들기",
       "steps": [
-        "지형 오브젝트에 램프 텍스처를 Color에 연결한다.",
-        "Type을 V Linear로 설정한다.",
-        "아래쪽은 어두운 갈색, 위쪽은 흰색 스톱을 배치하여 높이별 표현을 만든다."
+        "Ramp 노드의 Type을 V Ramp로 설정한다.",
+        "위쪽 스톱은 파란색, 아래쪽 스톱은 밝은 색상으로 배치한다.",
+        "환경 스피어 텍스처의 소스로 연결한다."
       ]
     },
     {
-      "title": "부드러운 투명도 페이드 Mask",
+      "title": "웨이브 패턴으로 줄무늬 효과 주기",
       "steps": [
-        "Ramp 노드의 출력을 머티리얼의 Transparency에 연결한다.",
-        "흑백 그라데이션으로 설정해 한쪽은 투명, 반대쪽은 불투명하게 만든다.",
-        "Interpolation을 Linear로 설정해 부드러운 경계를 만든다."
+        "Ramp 노드를 생성하고 색상 스톱을 교차 배치한다.",
+        "U Wave와 V Wave 값을 높여 패턴에 굴곡을 준다.",
+        "머티리얼의 Color에 연결해 표면 무늬를 확인한다."
       ]
     },
     {
-      "title": "카툰 Shading 램프 조절",
+      "title": "노이즈를 이용한 불규칙한 표면 만들기",
       "steps": [
-        "램프의 Interpolation을 None으로 설정한다.",
-        "색상 스톱 간격을 조절해 경계선이 선명한 단색 영역을 만든다.",
-        "서피스 Shader의 입사각 슬롯에 연결해 만화풍의 음영을 표현한다."
+        "Ramp 노드의 Noise 값을 0보다 크게 올린다.",
+        "Noise Freq를 조절해 노이즈의 세밀함을 바꾼다.",
+        "범프 맵이나 컬러 슬롯에 연결해 거친 질감을 표현한다."
       ]
     }
   ],
   "mistakes": [
-    "색상 스톱이 겹쳐서 색이 급격하게 변하는 현상 → Position 값을 확인하고 스톱 간의 간격을 넓힌다.",
-    "텍스처가 오브젝트에 깨져 보이는 현상 → UV 좌표계가 올바르지 않거나 Projection 노드가 누락되었는지 확인한다.",
-    "Ramp 노드 결과가 Viewport에 반영되지 않는 현상 → 텍스처 출력 슬롯이 머티리얼의 입력 속성에 올바르게 연결되었는지 확인한다."
+    "복잡한 램프 애니메이션에서 깨지는 현상 → 램프 텍스처를 이미지 파일로 변환한다",
+    "노이즈가 반복되어 보이는 현상 → Repeat UV 값을 조절하여 고유한 패턴으로 만든다",
+    "속성 변경이 Viewport에 바로 보이지 않는 현상 → Hypershade 스와치와 속성 탭 설정을 확인한다"
   ],
   "related": [
     "Hypershade",
@@ -115,10 +113,13 @@
     ],
     "fix_hint": "Maya 공식 UI 영문 명칭과 메뉴 경로를 정확히 대문자와 띄어쓰기에 맞춰 기재하고, 시각적 이해를 돕기 위한 뷰포트/Hypershade 캡처 이미지를 본문 내에 배치하세요."
   },
-  "improved_at": "2026-12-22T01:35:07.798438+00:00",
-  "improve_note": "문서 미제공으로 일반 지식을 바탕으로 자연스럽고 명확한 표현으로 다듬음",
+  "improved_at": "2026-12-24T23:06:29.877019+00:00",
+  "improve_note": "공식 문서 내용을 기반으로 Maya 2D Textures 탭 경로 및 파라미터 설정을 바로잡음",
   "vid_ok": "2026-12-21T18:21:50+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Ramp%20texture"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Ramp%20texture",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T23:06:29.877019+00:00",
+  "checked_by": "ai-doc"
 }

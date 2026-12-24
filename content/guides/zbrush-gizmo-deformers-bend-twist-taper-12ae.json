@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Gizmo deformers (Bend, Twist, Taper)",
   "title": "Gizmo 디포머",
-  "summary": "ZBrush의 Gizmo 3D Deformers(Bend, Twist, Taper)는 메쉬를 망가뜨리지 않고 형태를 휘거나 비틀고 두께를 조절하는 도구로, 캐릭터 포즈 수정이나 형태 가공에 쓴다.",
+  "summary": "ZBrush의 Gizmo 3D Deformers(Bend, Twist, Taper)는 서브디비전 레벨이 없는 SubTool의 형태를 휘거나 비틀고 조절할 때 쓰는 기능이다.",
   "when": [
-    "캐릭터의 포즈를 바꾸거나 팔다리를 부드럽게 휠 때",
-    "기둥이나 뿔 오브젝트를 비틀어 역동적인 형태를 만들 때",
-    "오브젝트의 끝부분을 좁히거나 넓혀 테이퍼 효과를 줄 때"
+    "서브디비전 레벨이 없는 현재 SubTool을 Mask 여부에 따라 전역 또는 국소적으로 변형할 때",
+    "Gizmo 3D의 Deformers 기능을 이용해 모델을 시각적으로 굽히거나 비틀고 두께를 바꿀 때",
+    "디포머 작업이 끝난 뒤 Draw 모드로 전환하거나 Accept를 눌러 확정할 때"
   ],
   "steps": [
-    "변형할 오브젝트를 선택하고 T 키를 눌러 Edit 모드를 활성화한다.",
-    "상단 툴바에서 Gizmo 3D를 켠 뒤 중앙의 톱니바퀴 아이콘을 누른다.",
-    "메뉴에서 Bend, Twist, Taper 중 원하는 디포머를 선택한다.",
-    "Viewport에 나타난 주황색 가이드 라인과 조절점을 드래그해 형태를 바꾼다.",
-    "변형이 끝나면 다른 도구를 선택해 확정한다."
+    "Tool >> Geometry sub-palette에서 Delete Higher/Lower를 실행해 서브디비전 레벨을 제거한다.",
+    "Gizmo 3D로 전환한 뒤 상단의 작은 톱니바퀴 Customize 아이콘을 누른다.",
+    "팝업 메뉴 하단에서 Bend, Twist, Taper 중 원하는 디포머를 선택한다.",
+    "화면에 나타난 원뿔 모양의 조절점을 드래그하여 모델을 변형한다.",
+    "변형이 끝나면 Draw 모드로 전환하거나 Customize 메뉴에서 Accept를 클릭한다."
   ],
   "params": [
     {
@@ -42,31 +42,31 @@
   ],
   "examples": [
     {
-      "title": "막대기 휘기 (Bend)",
+      "title": "Bend 디포머로 막대 휘기",
       "steps": [
-        "막대기 오브젝트를 선택하고 Gizmo 3D 톱니바퀴 메뉴에서 Bend를 고른다.",
-        "화면에 나타난 주황색 조절점을 드래그해 원하는 각도만큼 부드럽게 휍니다."
+        "서브디비전 레벨이 없는 모델을 선택하고 Gizmo 3D Customize 메뉴에서 Bend를 고른다.",
+        "바운딩 박스와 함께 나타난 원뿔 조절점의 원 부분을 클릭하고 드래그해 모델을 휍니다."
       ]
     },
     {
-      "title": "뿔 모양 만들기 (Taper)",
+      "title": "Taper 디포머로 끝부분 좁히기",
       "steps": [
-        "실린더 오브젝트를 불러온 뒤 Gizmo 3D 메뉴에서 Taper를 선택한다.",
-        "끝부분의 조절점을 안쪽으로 밀어 넣어 뾰족한 뿔 형태로 다듬는다."
+        "기둥 형태의 오브젝트를 준비하고 Gizmo 3D Customize 메뉴에서 Taper를 선택한다.",
+        "조절점을 드래그하여 오브젝트의 한쪽 끝을 가늘게 스케일 조절한다."
       ]
     },
     {
-      "title": "나선형 꼬기 (Twist)",
+      "title": "Twist 디포머로 기둥 비틀기",
       "steps": [
-        "기둥 형태의 오브젝트를 준비하고 Gizmo 3D 메뉴에서 Twist를 실행한다.",
-        "회전 축을 조절해 오브젝트를 나선형으로 비튼다."
+        "서브디비전 레벨이 없는 오브젝트를 선택한 상태에서 Gizmo 3D Customize 메뉴에서 Twist를 실행한다.",
+        "원뿔 조절점을 이용해 오브젝트를 나선형으로 비튼다."
       ]
     }
   ],
   "mistakes": [
-    "세그먼트가 부족해 변형 부위가 각지게 꺾이는 현상 → Divide를 실행해 폴리곤을 늘린 뒤 디포머를 적용한다.",
-    "Gizmo의 피벗 위치가 잘못되어 엉뚱한 방향으로 휘어지는 현상 → Alt 키를 누르고 Gizmo를 클릭해 피벗을 재배치한다.",
-    "디포머 조절점이 보이지 않거나 작동하지 않는 현상 → 메쉬가 Mask 상태인지 확인하고 Clear Mask를 실행한다."
+    "다중 서브디비전 레벨이 남아 있어 디포머가 작동하지 않는 현상 → Tool >> Geometry에서 Delete Higher/Lower를 실행해 레벨을 삭제한다.",
+    "Mask가 적용되어 있어 디포머 범위가 제한되는 현상 → Mask를 해제한 뒤 다시 디포머를 적용한다.",
+    "변형을 완료하거나 되돌리고 싶은 현상 → Customize 메뉴에서 Accept를 누르거나 Gizmo 3D를 다시 선택한다."
   ],
   "related": [
     "Gizmo 3D",
@@ -96,10 +96,13 @@
     "Hotkey W"
   ],
   "at": "2026-11-09T08:56:29.136131+00:00",
-  "improved_at": "2026-12-22T01:34:48.426019+00:00",
-  "improve_note": "ZBrush Gizmo 3D 디포머 사용 단계를 다듬고 문체와 맞춤법을 정돈함.",
+  "improved_at": "2026-12-24T23:06:11.785235+00:00",
+  "improve_note": "공식 문서의 내용을 바탕으로 서브디비전 레벨 삭제 조건, Customize 메뉴 경로, Accept 및 Draw 모드를 통한 확정 절차를 바로잡았습니다.",
   "vid_ok": "2026-12-21T15:44:54+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Gizmo%20deformers%20%28Bend%2C%20Twist%2C%20Taper%29"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Gizmo%20deformers%20%28Bend%2C%20Twist%2C%20Taper%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T23:06:11.785235+00:00",
+  "checked_by": "ai-doc"
 }

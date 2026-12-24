@@ -5,17 +5,18 @@
   "group": "모델링",
   "name": "Soften/Harden Edge",
   "title": "Soften·Harden Edge",
-  "summary": "Maya의 Soften/Harden Edge 도구는 선택한 에지의 법선을 제어해 표면을 부드럽게 만들거나 날카롭게 다듬습니다. 저폴리곤 곡면을 매끄럽게 정리하거나 기계 부품의 모서리 경계를 살릴 때 씁니다.",
+  "summary": "Maya의 Soften/Harden Edge 기능은 Vertex 법선을 조절해 폴리곤 표면의 쉐이딩을 부드럽게 만들거나 날카롭게 다듬습니다. 저폴리곤 모델의 곡면을 정리하거나 기계 모서리를 표현할 때 씁니다.",
   "when": [
-    "저폴리곤 모델에 부드러운 곡면을 만들고 싶을 때",
-    "기계 부품처럼 날카로운 경계선이 필요할 때",
-    "법선 각도를 조절해 전체적인 표면 쉐이딩을 다듬을 때"
+    "저폴리곤 모델의 각진 표면을 매끄러운 곡면으로 만들고 싶을 때",
+    "기계 부품의 경계선을 날카롭게 다듬고 싶을 때",
+    "법선 각도를 조절해 전체적인 표면 쉐이딩을 정리할 때"
   ],
   "steps": [
-    "오브젝트를 선택한 뒤 Mouse 우클릭으로 Edge 모드에 진입한다.",
-    "부드럽게 또는 날카롭게 처리할 에지를 더블클릭이나 드래그로 선택한다.",
+    "오브젝트를 선택하고 Mouse 우클릭으로 Edge 컴포넌트 모드로 전환한다.",
+    "부드럽게 또는 날카롭게 처리할 에지를 선택한다.",
     "상단 메뉴에서 Mesh Display → Soften Edge 또는 Harden Edge를 클릭한다.",
-    "필요에 따라 옵션 창에서 Angle 값을 조정해 적용한다."
+    "전체 에지를 각도 기준으로 일괄 처리하려면 Mesh Display → Soften/Harden Edges 옵션을 연다.",
+    "Angle 값을 입력한 뒤 Apply를 눌러 쉐이딩을 적용한다."
   ],
   "params": [
     {
@@ -33,34 +34,32 @@
   ],
   "examples": [
     {
-      "title": "저폴리곤 구의 부드러운 표면 만들기",
+      "title": "저폴리곤 구의 표면 부드럽게 만들기",
       "steps": [
-        "구 오브젝트를 선택하고 Edge 모드에서 모든 에지를 선택한다.",
-        "Mesh Display → Soften Edge를 실행한다.",
-        "Angle 값을 30도로 설정해 전체 표면을 부드럽게 만든다."
+        "구 메쉬를 선택하고 Edge 모드에서 모든 에지를 선택한다.",
+        "Mesh Display → Soften Edge를 실행해 표면을 매끄럽게 만든다."
       ]
     },
     {
-      "title": "기계 부품의 날카로운 모서리 강조하기",
+      "title": "기계 부품 모서리 날카롭게 살리기",
       "steps": [
-        "기계 파이프 메쉬를 선택하고 Edge 모드로 전환한다.",
-        "날카롭게 표현할 모서리 에지 루프를 선택한다.",
-        "Mesh Display → Harden Edge를 실행해 경계를 살린다."
+        "기계 모델을 선택하고 Edge 모드로 전환한다.",
+        "날카롭게 표현할 모서리 에지를 선택한다.",
+        "Mesh Display → Harden Edge를 실행해 경계를 뚜렷하게 만든다."
       ]
     },
     {
-      "title": "각도 임계값으로 곡면 제어하기",
+      "title": "각도 임계값으로 쉐이딩 한 번에 정리하기",
       "steps": [
-        "부드러운 면과 날카로운 면이 섞인 모델의 에지를 전체 선택한다.",
-        "Mesh Display → Soften/Harden Edge 옵션 박스를 연다.",
-        "Angle에 기준 각도를 입력해 지정된 각도 기준으로 쉐이딩을 나눈다."
+        "모델을 선택하고 Mesh Display → Soften/Harden Edges 옵션을 연다.",
+        "Angle에 기준 각도를 입력한 뒤 적용해 쉐이딩을 나눈다."
       ]
     }
   ],
   "mistakes": [
     "에지를 선택하지 않고 실행함 → 전체 메쉬의 쉐이딩이 바뀜 → 에지를 다시 선택하고 적용",
     "Angle 값을 지나치게 높게 설정함 → 원치 않는 면까지 부드러워짐 → Angle 값을 낮춘 뒤 재적용",
-    "스무딩이 꼬여 표면이 깨져 보임 → Normals → Unlock Normals로 노멀을 초기화한 후 다시 작업"
+    "쉐이딩이 꼬여 표면이 깨져 보임 → 히스토리를 삭제하거나 노멀을 초기화한 후 다시 작업"
   ],
   "related": [
     "Insert Edge Loop",
@@ -85,10 +84,13 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-09T02:05:40.739578+00:00",
-  "improved_at": "2026-12-21T23:55:34.659304+00:00",
-  "improve_note": "문서가 제공되지 않아 일반적인 Maya 메뉴 경로와 기능을 기준으로 자연스러운 한국어로 다듬었습니다.",
+  "improved_at": "2026-12-24T23:05:55.210168+00:00",
+  "improve_note": "공식 문서 내용을 반영해 Soften Edge와 Harden Edge의 메뉴 경로 및 각도 조절 방법을 정확하게 수정함",
   "vid_ok": "2026-12-21T18:51:58+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Soften/Harden%20Edge"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Soften/Harden%20Edge",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T23:05:55.210168+00:00",
+  "checked_by": "ai-doc"
 }

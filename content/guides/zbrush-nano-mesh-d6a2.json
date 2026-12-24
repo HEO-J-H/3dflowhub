@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Nano Mesh",
   "title": "Nano Mesh — 면마다 배치",
-  "summary": "ZBrush의 NanoMesh 기능으로 폴리곤 면마다 소형 3D 오브젝트를 대량 배치하고 실시간 관리합니다. 사슬 갑옷이나 가시 돌기 같은 반복적인 패턴을 채울 때 씁니다.",
+  "summary": "ZBrush의 NanoMesh와 Array Mesh 기능을 연동하고 변환하여 반복 패턴을 배치하는 방법을 다룹니다. Instance 지오메트리를 교체하거나 무작위성을 부여할 때 씁니다.",
   "when": [
-    "캐릭터의 갑옷이나 체인 메일처럼 반복되는 작은 패턴을 만들 때",
-    "크리처의 피부 표면이나 등껍질에 무수히 많은 가시, 돌기를 균일하게 심을 때",
-    "건축물 외벽의 디테일 장식이나 기계적인 파츠를 대량으로 배치할 때"
+    "Array Mesh로 만든 반복적인 형태에 자연스러운 무작위 변형을 줄 때",
+    "NanoMesh Instance를 변환 없이 곧바로 Array Mesh의 소스 오브젝트로 쓸 때",
+    "배치 폴리곤에 연결된 NanoMesh 모델을 다른 3D 모델로 교체할 때"
   ],
   "steps": [
-    "ZBrush에서 메쉬 오브젝트를 불러온 뒤 ZModeler 브러시를 선택한다.",
-    "적용할 폴리곤 면 위에 커서를 올리고 스페이스바를 눌러 ZModeler 팝업 메뉴를 연다.",
-    "Target을 Polygon(또는 Polygroup)으로, Action을 NanoMesh로 설정하고 원하는 면을 클릭한다.",
-    "Tool Palette 하단의 SubTool 메뉴에서 NanoMesh 서브메뉴를 확장한다.",
-    "Edit NanoMesh 버튼을 켜고 배치된 오브젝트의 크기, 회전, 오프셋 파라미터를 조정한다."
+    "Array Mesh와 NanoMesh를 조합하거나 Array Mesh를 NanoMesh로 변환할 메쉬를 준비한다.",
+    "Array Mesh가 있다면 Tool 메뉴에서 변환 기능을 사용해 NanoMesh로 전환한다.",
+    "Insert 브러시나 IMM 브러시를 선택한 뒤 M 키를 눌러 원하는 3D 모델을 고른다.",
+    "Tool >> NanoMesh >> Inventory >> Replace NanoMesh from Brush를 클릭해 배치된 폴리곤 모델을 교체한다.",
+    "NanoMesh 세부 설정을 조정해 크기나 회전 등 결과물을 다듬는다."
   ],
   "params": [
     {
@@ -46,34 +46,34 @@
   ],
   "examples": [
     {
-      "title": "사슬 갑옷 제작",
+      "title": "Array Mesh를 NanoMesh로 변환",
       "steps": [
-        "갑옷 형태의 Base 메쉬를 준비하고 Polygroup으로 영역을 나눈다.",
-        "ZModeler 브러시로 해당 폴리그룹 면에 NanoMesh를 적용하여 고리 모양 오브젝트를 할당한다.",
-        "NanoMesh 옵션에서 크기와 간격을 조절하여 촘촘히 엮인 사슬 형태를 만든다."
+        "Array Mesh로 생성된 반복형 오브젝트를 준비한다.",
+        "각 복사본을 NanoMesh로 변환해 단일 배치 폴리곤에 적용한다.",
+        "NanoMesh의 무작위성 파라미터를 조절해 균일한 형태를 깨뜨린다."
       ]
     },
     {
-      "title": "외계 생명체 등껍질 스파이크 배치",
+      "title": "NanoMesh를 Array Mesh의 소스로 활용",
       "steps": [
-        "스컬프팅된 크리처 모델의 등 영역에 Mask 브러시로 스파이크가 밀집할 부위를 칠한다.",
-        "Tool Palette의 Mask 메뉴에서 Mask를 Polygroup으로 변환한다.",
-        "NanoMesh를 이용해 해당 폴리그룹 면에 뿔 모양 메쉬를 배치하고 크기 편차를 준다."
+        "지오메트리로 인식되는 NanoMesh 오브젝트를 배치한다.",
+        "NanoMesh Instance를 먼저 지오메트리로 변환하지 않고 Array Mesh의 소스로 지정한다.",
+        "Array Mesh를 통해 NanoMesh 결과를 전체 배열로 복사한다."
       ]
     },
     {
-      "title": "건축물 외벽 리벳 장식",
+      "title": "브러시로 NanoMesh 교체",
       "steps": [
-        "건물 외벽 패널 메쉬의 모서리나 접합부 면을 Polygroup으로 지정한다.",
-        "ZModeler를 사용해 해당 면에 원형 볼트 모양의 NanoMesh를 심는다.",
-        "Offset과 Scale 값을 조절해 패널에 박힌 듯한 볼트 디테일을 완성한다."
+        "IMM 브러시나 NanoMesh 브러시를 선택한다.",
+        "M 키를 눌러 교체할 3D 모델을 선택한다.",
+        "Tool >> NanoMesh >> Inventory 경로에서 Replace NanoMesh from Brush를 실행한다."
       ]
     }
   ],
   "mistakes": [
-    "메쉬가 너무 작거나 보이지 않음 → Fit Size 옵션을 켜거나 Scale 값을 높여 크기를 확인한다.",
-    "모든 면에 불필요하게 배치됨 → ZModeler의 Target을 Polygroup으로 설정하거나 미리 Mask를 지정해 원하는 면에만 적용한다.",
-    "폴리곤 수가 너무 많아 Viewport가 느려짐 → Instance 렌더링 상태를 확인하고 필요시 폴리곤 밀도를 조절한다."
+    "변환 후 Instance 개수가 안 바뀜 → Array Mesh를 NanoMesh로 변환한 이후에는 Instance 수나 배열 수정자를 변경할 수 없다.",
+    "브러시 모델이 교체되지 않음 → Tool >> NanoMesh >> Inventory 메뉴에서 올바른 브러시 교체 옵션을 골랐는지 확인한다.",
+    "지오메트리 인식이 안 됨 → NanoMesh가 ZBrush에서 실제 지오메트리로 취급되는지 확인하고 Array Mesh 소스로 지정한다."
   ],
   "related": [
     "ZModeler",
@@ -111,10 +111,13 @@
     "defects": [],
     "fix_hint": "공식 UI 명칭과 ZModeler 조작 단계를 명확하게 유지하며 현재와 같은 실무 중심의 가이드를 계속 작성합니다."
   },
-  "improved_at": "2026-12-22T01:34:56.986928+00:00",
-  "improve_note": "ZBrush NanoMesh 가이드의 단계를 한글 문법에 맞춰 자연스럽게 다듬고 오탈자를 점검함",
+  "improved_at": "2026-12-24T23:06:16.831828+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 Array Mesh와 NanoMesh의 상호 작용 및 Inventory 메뉴의 Replace NanoMesh from Brush 경로에 맞게 단계를 수정했습니다.",
   "vid_ok": "2026-12-21T19:12:26+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Nano%20Mesh"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Nano%20Mesh",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T23:06:16.831828+00:00",
+  "checked_by": "ai-doc"
 }
