@@ -1,0 +1,74 @@
+{
+  "title_ko": "WorldVerse: 다양한 시점과 궤적을 통합하는 생성형 3D 월드 모델",
+  "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+  "url": "https://arxiv.org/abs/2612.39578v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "World Model",
+    "3D Gaussian Splatting",
+    "Novel View Synthesis",
+    "Video Diffusion",
+    "RankRoPE"
+  ],
+  "summary": "WorldVerse는 정밀한 카메라 제어, 유연한 시점 구성, 일관된 교차 시점 합성을 단일 패스로 통합한 비디오 확산 기반 월드 모델입니다.",
+  "insight": "이 모델이 실무에 도입된다면 단일 이미지나 sparse한 뷰 입력만으로도 연속적이고 일관된 카메라 탐색 경로를 훨씬 빠르게 생성할 수 있을 것으로 보입니다(가능성). 특히 3DGS와 포인트 클라우드 프레임을 동시에 지원하므로 향후 게임 배경 제작이나 대규모 3D 공간 시각화 Pipeline 수동 작업량을 크게 줄여줄 잠재력이 있습니다(가능성).",
+  "try_it": [],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "기존 생성형 월드 모델은 개별 시점 기반 모델과 연속 궤적 기반 모델로 나뉘어 있어, 임의의 시점 구성과 정교한 3D 일관성을 동시에 만족하지 못했습니다. 시점 기반 모델은 연속적인 궤적의 부드러움을 보장하지 못하며, 궤적 기반 모델은 불필요한 전환 프레임 연산을 낭비하고 경로 간 일관성이 떨어지는 한계가 있습니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "WorldVerse는 세 가지 핵심 설계인 프레임별 VAE 잠재 공간(Latents)과 양방향 결합 어텐션, RankRoPE(Rank-Based Rotary Positional Encoding), 그리고 통합 3D 렌더링 가이던스를 통해 임의의 뷰 레이아웃과 3D 일관성을 동시에 달성합니다."
+    },
+    {
+      "heading": "방법 (단계)",
+      "body": "첫째, 비디오 VAE의 시간적 압축을 제거하여 각 시점이 독립적인 프레임별 잠재 표현을 형성하도록 합니다. 둘째, 3D 카메라 포즈 순위 기반의 RankRoPE를 도입하여 순서 불변성을 유지하면서도 궤적의 부드러움과 공간 기억을 보존합니다. 셋째, 포인트 클라우드나 3D Gaussian Splatting(3DGS) 사전 정보를 통합 3DGS 렌더링 인터페이스로 모아 제어 브랜치를 통해 주입하며, Plücker 레이(Ray) 조건화와 카메라 전용 학습을 병행합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "논문에서는 단일 이미지 탐색, 희소 시점 신규 뷰 합성(NVS), 3DGS 고도화, 그리고 4단계 자가회귀 변종(WorldVerse-AR)을 통한 장기 탐색 등에서 뛰어난 성능을 보인다고 보고합니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "희소 시점 재구성 시 불가피하게 발생하는 큰 구멍(Holes)이나 Artifact는 카메라 전용 학습과 Plücker 레이 조건화로 보완하지만, 완전한 3D 정보가 부재한 영역에서는 여전히 모델의 생성적 사전 학습에 의존해야 하는 한계가 존재합니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "프로젝트 페이지(https://world-verse.github.io)가 제공되며, 논문 본문 및 메타데이터에 arXiv:2612.39578v1으로 등록되어 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "WorldVerse가 기존 궤적 기반 비디오 모델과 다른 점은 무엇인가요?",
+      "a": "프레임별 VAE 잠재 공간을 사용해 개별 뷰를 순차 클립에서 분리하고, 3D RoPE의 프레임 인덱스 대신 카메라 포즈 순위(RankRoPE)를 사용하여 불필요한 전환 프레임 연산을 없애면서도 궤적의 부드러움을 유지합니다."
+    },
+    {
+      "q": "3D 렌더링 가이던스는 어떤 방식으로 작동하나요?",
+      "a": "포인트 클라우드나 3D Gaussian Splatting(3DGS)로부터 얻은 RGB, 깊이, 불투명도 렌더링 결과물을 통합된 3DGS 인터페이스와 경량 제어 브랜치를 통해 타겟 뷰에 주입하여 관측된 기하학적 구조를 맞춥니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.39578v1/teaser.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-24T16:54:26.298888+00:00",
+  "notion_id": "",
+  "id": "2026-12-24-5281fd49d3c18e22",
+  "img_tried": true,
+  "enriched": "2026-12-24",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-24T16:54:43+00:00"
+}
