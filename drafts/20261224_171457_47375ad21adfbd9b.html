@@ -1,0 +1,18 @@
+<!-- TITLE: Gaussian Splatting 3DGS 오류 볼륨 기반 밀집화 EViL | TAGS: 3DGS,Gaussian Splatting,Tomography,Lagrangian-CT,AI 3D,연구·논문 | CATEGORY: AI 3D/가우시안 스플래팅 | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — EViL은 3D Gaussian Splatting(3DGS)의 Primitive 배치 한계를 극복하기 위해 단층촬영(CT) 기반 3D 오류 볼륨을 학습 루프에 통합한 새로운 밀집화 기법입니다.</p>
+<p style="color:#888;">분류: AI 3D › 가우시안 스플래팅 › 연구·논문</p>
+<h2>3DGS 밀집화의 한계와 단층촬영 오류 볼륨</h2>
+<p>기존의 3D Gaussian Splatting(3DGS)은 Primitive 배치를 기존 Primitive에 대한 휴리스틱에 의존합니다. 오류 맵은 재건이 잘못된 위치를 보여주지만 픽셀 레이를 따라 어느 깊이인지는 알 수 없습니다. 연구팀은 전산화 단층촬영(CT)이 다수 시점에서 볼륨을 재건해 이 모호성을 해결하는 점에 착안했습니다.</p>
+<h2>EViL 알고리즘과 Lagrangian-CT Framework</h2>
+<p>EViL은 단층촬영으로 재건된 3D 오류 볼륨을 훈련 루프에 유지하는 밀집화 방법입니다. 오류 볼륨은 모든 반복의 픽셀 단위 훈련 손실에 맞춰지며, 볼륨이 투영하는 오류와 위치 그래디언트에 따라 Gaussian이 밀집화됩니다. 이를 뒷받침하는 Lagrangian-CT는 타원체 Primitive의 정확한 레이 적분과 정렬 없는 타일 기반 미분 가능 렌더러를 포함합니다.</p>
+<h2>실제 스캔 및 벤치마크 성능</h2>
+<p>Lagrangian-CT는 볼륨당 약 2분 만에 합성 스파스 뷰 스캔에서 기존 최고 수준의 성능을 개선합니다. 실제 스캔에서는 NeAT를 제한된 각도에서 매치하면서도 훈련 시간은 4분의 1 수준으로 단축하고 1 dB 이상 뛰어넘는 성능을 기록합니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">기존 3DGS는 기존 Primitive의 힙리스틱에 의존했으나, EViL은 각 반복의 픽셀 단위 훈련 손실을 3D 오류 볼륨으로 피팅하여 정확한 깊이와 위치 그래디언트에 기반한 Primitive 배치를 수행합니다. 동일한 Primitive 예산에서 3DGS-MCMC 및 per-pixel error-aware 방식보다 향상된 결과를 보여줍니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. EViL은 3DGS의 어떤 문제를 해결하나요?</b><br/>A. 기존 3DGS가 픽셀 레이 상의 깊이 모호성을 무시하고 기존 Primitive 휴리스틱에 의존해 Primitive를 배치하던 문제를 해결합니다. 단층촬영 기반 3D 오류 볼륨을 훈련 루프에 넣어 정확한 깊이와 위치 그래디언트 기반 밀집화를 수행합니다.</p>
+<p><b>Q. Lagrangian-CT의 핵심 특징은 무엇인가요?</b><br/>A. 타원체 Primitive에 대한 정확한 레이 적분, 정렬이 필요 없는 타일 기반 미분 가능 렌더러, 실제 스캐너를 위한 물리적으로 타당한 검출기 모델을 결합한 새로운 콘빔 CT 프레임워크입니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-24-5281fd49d3c18e22.html">WorldVerse: 다양한 시점과 궤적을 통합하는 생성형 3D 월드 모델</a></li><li><a href="https://3dflowhub.kr/p/2026-12-23-f03cc7e0ea5e984a.html">OneField: NeRF와 3DGS를 하나의 공통 임베딩 공간으로 통합</a></li><li><a href="https://3dflowhub.kr/p/2026-12-23-34e6e6a84895e249.html">Gaussian Splatting 최적화 기술 SplatAdam 논문 발표</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2612.39566v1" target="_blank" rel="noopener nofollow">EViL: Tomographic Error-Volume-in-the-Loop Densification for 3DGS</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>
