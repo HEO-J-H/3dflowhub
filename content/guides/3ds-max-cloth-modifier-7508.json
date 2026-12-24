@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Cloth modifier",
   "title": "Cloth — 천 시뮬레이션",
-  "summary": "Cloth modifier는 3차원 오브젝트에 물리적인 성질을 부여해 옷감이나 깃발의 주름을 시뮬레이션하는 기능입니다. 의상 제작이나 자연스러운 드레이프 표현이 필요할 때 씁니다.",
+  "summary": "Cloth modifier는 3ds Max에서 천과 충돌 오브젝트의 물리 시뮬레이션을 실행하는 핵심 기능입니다. 캐릭터 의상이나 바람에 날리는 커튼을 만들 때 씁니다.",
   "when": [
-    "캐릭터의 의상, 망토, 드레스 같은 부드러운 천 재질을 표현할 때",
-    "바람에 휘날리는 깃발이나 커튼의 애니메이션을 제작할 때",
-    "쿠션이나 소파 등 푹신한 표면에 천이 덮이는 형태를 만들 때"
+    "캐릭터의 옷이나 망토처럼 부드러운 천 재질의 움직임을 표현할 때",
+    "바람에 휘날리는 커튼이나 깃발 애니메이션을 제작할 때",
+    "천이 물체 위에 자연스럽게 덮이거나 충돌하는 형태를 만들 때"
   ],
   "steps": [
-    "옷감으로 사용할 오브젝트를 선택하고 세그먼트를 높여 촘촘하게 만든다.",
-    "Modify 패널의 Modifier List에서 Cloth를 적용한다.",
-    "Object Properties 창을 열어 오브젝트를 천으로 지정하고 Preset을 고른다.",
-    "충돌체로 쓸 오브젝트를 Add Object로 추가해 충돌 속성을 부여한다.",
-    "Simulate Local 버튼을 눌러 중력에 반응하는 천의 모습을 확인한다."
+    "장면에서 시뮬레이션에 포함할 오브젝트를 선택한다.",
+    "Modify 패널의 Modifier List에서 Object-Space Modifiers 하위의 Cloth를 선택해 적용한다.",
+    "Modifier의 Object rollout에서 Object Properties를 클릭해 오브젝트를 천이나 충돌체로 지정한다.",
+    "그룹 서브오브젝트 레벨에서 Vertex를 선택해 핀이나 제약 조건을 설정한다.",
+    "시뮬레이션을 실행하여 천의 움직임과 충돌 결과를 확인한다."
   ],
   "params": [
     {
@@ -42,27 +42,27 @@
   ],
   "examples": [
     {
-      "title": "식탁보 덮이기",
+      "title": "Keep Shape 옵션으로 튜블러 형태 유지하기",
       "steps": [
-        "테이블 위에 평평한 천 오브젝트를 배치한다.",
-        "Cloth Modifier를 적용하고 Object Properties에서 테이블을 충돌체로 추가한다.",
-        "Simulate Local을 실행해 천이 테이블 위로 흘러내리게 한다."
+        "평면 오브젝트에 Bend Modifier를 적용해 둥근 튜브 형태를 만든다.",
+        "오브젝트에 Cloth Modifier를 적용한다.",
+        "Object Properties에서 Cloth를 지정하고 U Bend와 V Bend 값을 높여 형태를 유지한다."
       ]
     },
     {
-      "title": "바람에 날리는 깃발",
+      "title": "서브오브젝트 그룹으로 고정점 만들기",
       "steps": [
-        "직사각형 평면에 세그먼트를 넉넉히 준다.",
-        "Cloth Modifier를 적용하고 그룹 기능으로 깃대에 닿는 Vertex를 고정한다.",
-        "Forces 메뉴에서 바람을 추가해 깃발과 연결한다."
+        "Cloth Modifier의 Group 서브오브젝트 레벨로 진입한다.",
+        "고정할 Vertex를 선택한 뒤 그룹을 생성한다.",
+        "해당 그룹을 다른 오브젝트나 표면에 연결하여 제약 조건을 부여한다."
       ]
     },
     {
-      "title": "풍선 구현",
+      "title": "시뮬레이션 중 천 찢기 설정하기",
       "steps": [
-        "밀도가 높은 입체 오브젝트를 준비하고 Cloth Modifier를 적용한다.",
-        "Object Properties에서 내부 공기 압력과 벤딩 저항 값을 조정한다.",
-        "Simulate Local을 실행하여 팽창하는 주름을 만든다."
+        "Cloth Modifier의 Group 서브오브젝트 레벨에서 찢어질 Vertex를 선택한다.",
+        "Make Tear를 클릭해 찢어질 부위를 정의한다.",
+        "Strength 또는 Tear Threshold 값을 조절해 찢어지는 강도를 설정하고 시뮬레이션을 실행한다."
       ]
     }
   ],
@@ -139,10 +139,13 @@
       ]
     }
   ],
-  "improved_at": "2026-12-16T10:42:15.668193+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-24T09:46:24.266609+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Cloth 모디파이어의 적용 경로와 그룹, 찢기, Keep Shape 절차를 수정함",
   "vid_ok": "2026-12-21T16:33:24+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Cloth%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Cloth%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:46:24.266609+00:00",
+  "checked_by": "ai-doc"
 }

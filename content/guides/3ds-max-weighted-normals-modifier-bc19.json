@@ -5,17 +5,18 @@
   "group": "모디파이어",
   "name": "Weighted Normals modifier",
   "title": "Weighted Normals — 하드서피스 노멀 정리",
-  "summary": "Weighted Normals modifier는 3ds Max에서 로우폴리곤 모델의 노멀 왜곡을 줄여주는 기능이다. 하드서피스 모델링에서 하드 테두리 주위의 빛 번짐이나 Baking 오류를 고칠 때 쓴다.",
+  "summary": "Weighted Normals Modifier는 3ds Max에서 정점 노멀을 큰 평면에 수직으로 정렬해 모델의 음영을 개선하는 기능이다. 하드서피스 에셋에서 빛 번짐이나 왜곡을 잡을 때 쓴다.",
   "when": [
-    "하드서피스 모델링에서 하드 테두리 주위의 빛 번짐이나 어두운 이음새를 고칠 때",
-    "게임 엔진용 에셋에서 노멀 맵 Baking 후 생기는 음영 오류를 보정할 때",
-    "실린더나 박스 형태의 모서리를 부드럽게 보이도록 노멀을 다듬고 싶을 때"
+    "하드서피스 모델링에서 큰 평면과 모서리 사이의 빛 번짐이나 음영 오류를 고칠 때",
+    "챔퍼 Modifier와 함께 써서 모서리의 음영을 부드럽게 블렌딩할 때",
+    "스무딩 그룹이나 UV 시밍을 바탕으로 노멀을 깔끔하게 재계산하고 싶을 때"
   ],
   "steps": [
-    "Viewport에서 노멀을 보정할 3D 모델을 선택한다.",
+    "노멀을 보정할 3D 모델을 선택한다.",
     "Command Panel의 Modify 패널로 이동한다.",
     "Modifier List에서 Weighted Normals를 선택해 적용한다.",
-    "Weighting 옵션을 조절해 노멀 방향을 다듬고 Threshold와 Keep Sharp Edges로 경계를 설정한다."
+    "Weighting 그룹에서 Area와 Angle을 조절해 가중치를 설정한다.",
+    "Hard Edge Detection 옵션을 켜서 스무딩 그룹이나 UV 시밍을 반영한다."
   ],
   "params": [
     {
@@ -37,34 +38,34 @@
   ],
   "examples": [
     {
-      "title": "게임용 총기류 및 하드서브젝트 에셋 정리",
+      "title": "넓은 평면과 모서리가 있는 하드서피스 모델 정돈",
       "steps": [
-        "복잡한 파츠가 결합된 총기 모델을 선택한다.",
-        "Modifier List에서 Weighted Normals를 추가한다.",
-        "Weighting을 Area 기준으로 설정하여 넓은 평면이 어둡게 찌그러지는 현상을 방지한다."
+        "각진 모서리가 포함된 3D 모델을 선택한다.",
+        "Modify 패널의 Modifier List에서 Weighted Normals를 적용한다.",
+        "Area 버튼을 켜서 넓은 평면 기준으로 노멀을 반듯하게 정렬한다."
       ]
     },
     {
-      "title": "기계 부품의 원형 실린더 모서리 보정",
+      "title": "챔퍼가 적용된 모델의 음영 부드럽게 만들기",
       "steps": [
-        "실린더 형태의 기계 부품 모델을 선택한다.",
-        "Modifier List에서 Weighted Normals를 적용한다.",
-        "Threshold 값을 조절해 실린더의 세로 이음새 그림자 오류를 제거한다."
+        "세그먼트가 없는 챔퍼가 들어간 모델을 선택한다.",
+        "Weighted Normals Modifier를 추가한다.",
+        "Blending 값을 조절해 챔퍼 면 전체로 음영이 부드럽게 이어지도록 만든다."
       ]
     },
     {
-      "title": "하드서피스 건축물 패널 및 프레임 노멀 최적화",
+      "title": "UV 심과 스무딩 그룹을 활용한 하드 에지 감지",
       "steps": [
-        "각진 모서리와 평면이 혼재된 건축 패널 모델을 선택한다.",
-        "Weighted Normals를 적용하여 각진 모서리의 빛 왜곡을 줄인다.",
-        "Keep Sharp Edges 옵션을 활성화하여 의도된 하드 에지의 각도를 유지한다."
+        "복잡한 면 분할이 있는 에셋을 선택한다.",
+        "Modify 패널에서 Weighted Normals를 적용한다.",
+        "Use Smoothing Groups 또는 Use UV Map을 켜서 기존 데이터 기반으로 노멀을 계산한다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 스케일이 균등하지 않음 → Utilities 패널에서 Reset XForm을 먼저 수행한 후 Modifier를 적용한다.",
-    "노멀이 뒤집힌 상태에서 Modifier 적용 → Normal Modifier로 법선 방향을 먼저 올바르게 뒤집은 뒤 적용한다.",
-    "Edit Poly 상위 레벨에서 수정 후 스택 붕괴 누락 → Modifier 적용 전 모델링 히스토리를 정리한다."
+    "노멀이 제대로 안 뉘어짐 → Weighting에서 Area나 Angle 버튼이 꺼져 있는지 확인한다.",
+    "하드 에지 부근이 어색하게 뭉개짐 → Hard Edge Detection 그룹의 옵션을 켜서 기존 경계를 유지한다.",
+    "스무딩이 너무 거칠거나 느림 → Smoothing 값을 조절하거나 Iterations 횟수를 확인한다."
   ],
   "related": [
     "Edit Poly",
@@ -94,10 +95,13 @@
     "Weighted Normals"
   ],
   "at": "2026-10-28T00:16:31.282523+00:00",
-  "improved_at": "2026-12-15T23:01:18.801995+00:00",
-  "improve_note": "summary 글자 수와 문체를 다듬고, steps의 메뉴 경로를 실제 3ds Max UI 기준으로 간결하게 맞춤",
+  "improved_at": "2026-12-24T09:43:15.511567+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 잘못된 파라미터(Threshold 등)를 실제 문서에 있는 Weighting, Hard Edge Detection, Blending 항목으로 수정함.",
   "vid_ok": "2026-12-21T19:32:24+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Weighted%20Normals%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Weighted%20Normals%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:43:15.511567+00:00",
+  "checked_by": "ai-doc"
 }

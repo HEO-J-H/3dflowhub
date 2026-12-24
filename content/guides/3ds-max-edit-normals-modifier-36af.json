@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Edit Normals modifier",
   "title": "Edit Normals — 노멀 직접 다듬기",
-  "summary": "Edit Normals Modifier는 오브젝트의 Vertex 노멀 방향을 수동으로 편집하여 빛의 반사나 음영을 제어하는 기능입니다. 하드 표면 모델링에서 특정 면의 음영을 매끄럽게 만들거나 각지게 표현할 때 씁니다.",
+  "summary": "Edit Normals Modifier는 3ds Max에서 각 vertex normal의 방향을 수동으로 제어하여 빛 반사와 음영을 정밀하게 맞출 때 쓰는 기능입니다.",
   "when": [
-    "임포트한 CAD 데이터나 외부 에셋의 노멀이 깨져서 어색한 음영이 생길 때",
-    "하드 표면 모델의 특정 모서리나 면의 Shading을 수동으로 고정하고 싶을 때",
-    "낮은 폴리곤 모델의 Vertex 노멀을 조작해 부드러운 곡선 느낌을 연출할 때"
+    "게임 엔진 등 3D 렌더링 엔진으로 내보낼 메시 오브젝트의 vertex normal을 수동으로 제어할 때",
+    "전투 흔적이나 찌그러진 표현처럼 빛 반사 각도를 의도적으로 바꿀 때",
+    "쪼개진 오브젝트의 이음새를 맞추기 위해 노멀 방향을 통일하거나 분리할 때"
   ],
   "steps": [
-    "Viewport에서 Vertex 노멀 방향을 수정할 3D 오브젝트를 선택합니다.",
+    "Viewport에서 vertex normal을 직접 제어할 3D 오브젝트를 선택합니다.",
     "Modify 패널로 이동합니다.",
     "Modifier List에서 Edit Normals를 찾아 적용합니다.",
-    "Modifier 스택에서 Edit Normals 항목을 펼친 뒤 Sub-Object 레벨에서 Vertex를 선택합니다.",
-    "Viewport에 나타난 노멀 라인을 고른 뒤 Rotate나 Move 도구로 방향을 바꿉니다."
+    "Sub-Object 레벨로 진입해 vertex normal 선을 선택합니다.",
+    "Rotate나 Move 도구로 노멀 방향을 조작해 빛 반사를 바꿉니다."
   ],
   "params": [
     {
@@ -46,34 +46,33 @@
   ],
   "examples": [
     {
-      "title": "기계 부품의 날카로운 모서리 Shading 수정",
+      "title": "크롬 방패의 전투 흔적 표현",
       "steps": [
-        "부품 오브젝트에 Edit Normals Modifier를 적용합니다.",
-        "Vertex 서브오브젝트 모드에서 음영이 깨진 부근의 Vertex를 선택합니다.",
-        "노멀 선의 방향을 인접한 면과 맞추거나 회전하여 음영을 정돈합니다."
+        "방패 오브젝트에 Edit Normals Modifier를 적용합니다.",
+        "Viewport에서 노멀 방향을 약간씩 틀어 반사되는 빛을 일그러뜨립니다.",
+        "맞춤형 Export 도구로 노멀 데이터를 게임 엔진에 전달합니다."
       ]
     },
     {
-      "title": "실린더 이음새의 빛 반사 부드럽게 만들기",
+      "title": "폭발 오브젝트 파편의 이음새 정리",
       "steps": [
-        "실린더 모델에 Edit Normals를 추가합니다.",
-        "이음새 부분의 Vertex 노멀을 선택합니다.",
-        "Unify 기능을 실행해 노멀 방향을 하나로 맞추고 어색한 빛 꺾임을 없앱니다."
+        "조각난 파편 오브젝트를 모두 선택하고 Edit Normals를 적용합니다.",
+        "이음새에 걸쳐 있는 노멀들을 선택합니다.",
+        "Unify를 실행해 노멀 방향을 하나로 통일합니다."
       ]
     },
     {
-      "title": "하드 표면 모델의 특정 면 각지게 강조하기",
+      "title": "게임 엔진용 모델 노멀 고정",
       "steps": [
-        "하드 표면 모델에서 각을 살릴 면의 Vertex를 선택합니다.",
-        "Break 기능을 사용하여 공유된 노멀을 분리합니다.",
-        "각 노멀의 방향을 해당 면의 수직 방향으로 정렬하여 날카로운 경계를 만듭니다."
+        "메시 오브젝트에 Edit Normals를 적용하여 지정된 노멀 방향을 명시적으로 제어합니다.",
+        "필요에 따라 노멀을 결합하거나 분리하여 렌더링 결과물을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "노멀 수정 후 상단에 Edit Poly 등을 추가해 Topology를 변경함 → 노멀 데이터가 틀어지므로 모델링 수정이 완전히 끝난 뒤에 Edit Normals를 적용한다.",
-    "서브오브젝트 모드가 켜진 상태로 다른 Modifier를 만짐 → 서브오브젝트 레벨을 끈 후 스택 조작을 진행한다.",
-    "Unify 적용 시 전체 Vertex가 하나로 묶임 → 의도치 않은 면까지 노멀이 통일될 수 있으므로 필요한 Vertex만 선택해서 적용한다."
+    "Topology를 바꾸는 MeshSmooth나 Slice 등을 상단에 추가함 → Edit Normals의 수정 내용이 사라지므로 위상 변경 작업은 Edit Normals 적용 전에 마친다.",
+    "노멀 맵 투사(Normal Bump Projection)를 위한 저해상도 오브젝트에 Edit Normals를 적용함 → 결과가 예측 불가능해지므로 저해상도 메시에는 적용하지 않는다.",
+    "Push나 Relax 같은 지오메트리 Modifier를 위에 쌓음 → 명시적 노멀의 변형이 올바르게 처리되지 않으므로 순서를 확인한다."
   ],
   "related": [
     "Edit Poly",
@@ -99,10 +98,13 @@
     "Edit Normals"
   ],
   "at": "2026-10-28T00:06:37.497553+00:00",
-  "improved_at": "2026-12-15T22:59:40.554769+00:00",
-  "improve_note": "summary 길이 및 자연스러운 한국어 문체 교정, steps와 mistakes 가이드라인 준수",
+  "improved_at": "2026-12-24T09:43:12.430262+00:00",
+  "improve_note": "공식 문서의 게임 엔진 활용 사례와 스택 상속 규칙을 반영하여 단계를 정비하고 오류 항목을 보완함",
   "vid_ok": "2026-12-21T17:52:06+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Edit%20Normals%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Edit%20Normals%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:43:12.430262+00:00",
+  "checked_by": "ai-doc"
 }

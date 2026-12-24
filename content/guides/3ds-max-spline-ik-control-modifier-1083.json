@@ -5,18 +5,17 @@
   "group": "모디파이어",
   "name": "Spline IK Control modifier",
   "title": "Spline IK Control — 스플라인 정점에 헬퍼 달기",
-  "summary": "Spline IK Control Modifier는 스플라인 커브의 형태를 따라 뼈대 체인을 부드럽게 제어할 때 쓴다. 척추나 전선처럼 곡선 운동을 하는 오브젝트를 리깅할 때 유용하다.",
+  "summary": "Spline IK Control Modifier는 스플라인이나 NURBS 커브의 정점에 헬퍼를 배치해 서브 오브젝트 모드 없이 형태를 제어할 때 쓴다.",
   "when": [
-    "척추나 꼬리처럼 부드럽게 휘어지는 캐릭터 부위를 리깅할 때",
-    "전선, 호스, 밧줄 등 구불구불한 오브젝트를 애니메이션할 때",
-    "기계 장치의 유연한 케이블이나 피스톤 연결부를 만들 때"
+    "Vertex 서브 오브젝트 레벨에 직접 접근하지 않고 스플라인 정점을 손쉽게 제어할 때",
+    "스플라인이나 NURBS 커브를 Spline IK Solver와 연동하기 위해 준비할 때",
+    "스플라인 정점 위치에 헬퍼를 배치하고 계층 구조로 연결해 애니메이션할 때"
   ],
   "steps": [
-    "Create 패널 → Shapes → Line을 선택해 뼈대가 따라갈 기준 스플라인을 Viewport에 생성한다.",
-    "Systems 패널 → Bones를 선택해 구부러질 위치에 뼈대 체인을 생성한다.",
-    "애니메이션 대상 뼈대를 선택하고 Modifier List에서 Spline IK Control Modifier를 적용한다.",
-    "Modifier 패널에서 'Create Helpers' 버튼을 눌러 스플라인 정점을 제어할 헬퍼 오브젝트를 생성한다.",
-    "생성된 헬퍼를 이동하거나 스플라인 Vertex를 수정해 뼈대 곡선을 조절한다."
+    "스플라인 또는 NURBS 커브를 선택한다.",
+    "Modify 패널 → Modifier List에서 Spline IK Control Modifier를 적용한다.",
+    "Modifier 패널의 Control Objects 영역에서 Create Helpers를 클릭해 정점 위치에 헬퍼를 생성한다.",
+    "생성된 헬퍼를 선택하고 이동하여 스플라인의 형태를 조절한다."
   ],
   "params": [
     {
@@ -42,34 +41,32 @@
   ],
   "examples": [
     {
-      "title": "구부러지는 전선 애니메이션",
+      "title": "헬퍼를 이용한 스플라인 형태 제어",
       "steps": [
-        "S자 형태의 Line을 그리고 그 위에 Bone 체인을 생성한다.",
-        "Spline IK Control Modifier를 적용하고 헬퍼를 생성한다.",
-        "헬퍼를 움직여 전선의 형태를 바꾼다."
+        "Line 커브를 그리고 Spline IK Control Modifier를 적용한다.",
+        "Create Helpers를 눌러 각 정점에 헬퍼를 생성한다.",
+        "포인트 헬퍼를 이동해 서브 오브젝트 레벨로 진입하지 않고 정점을 제어한다."
       ]
     },
     {
-      "title": "캐릭터의 꼬리 리깅",
+      "title": "계층 구조로 헬퍼 연결하기",
       "steps": [
-        "캐릭터 꼬리 부위에 맞추어 Bone 체인을 배치한다.",
-        "스플라인 IK 컨트롤을 적용하여 뼈대를 제어할 준비를 한다.",
-        "생성된 헬퍼 오브젝트를 이용해 꼬리를 자연스럽게 흔드는 애니메이션을 만든다."
+        "Link Types 그룹에서 Link All in Hierarchy 옵션을 선택한다.",
+        "Create Helpers를 클릭해 헬퍼들이 서로 연결된 계층 구조를 만든다."
       ]
     },
     {
-      "title": "유연한 유압 호스 연결",
+      "title": "Viewport에서 헬퍼 가시성 높이기",
       "steps": [
-        "기계 장치 사이에 연결될 호스 형태의 Line과 Bone을 준비한다.",
-        "Control Modifier를 적용하여 뼈대를 제어한다.",
-        "장치가 움직일 때 호스가 자연스럽게 늘어나도록 헬퍼를 연동한다."
+        "Helper Display 그룹에서 Box 또는 Axis Tripod 등 원하는 헬퍼 모양을 선택한다.",
+        "Draw On Top 옵션을 켜서 복잡한 장면에서도 헬퍼가 가려지지 않게 한다."
       ]
     }
   ],
   "mistakes": [
-    "뼈대와 스플라인의 축 방향이 일치하지 않아 꺾이는 현상 → Bone 생성 시 올바른 Axis Alignment 설정 확인",
-    "스플라인 세그먼트가 너무 적어 뼈대가 부드럽게 휘지 않음 → Line의 Interpolation에서 Steps 값을 높임",
-    "헬퍼가 스플라인 정점에 생성되지 않음 → Modifier 패널에서 노드 연결 상태 확인"
+    "정점에서 헬퍼가 생성되지 않음 → Modifier 패널에서 Create Helpers 버튼을 다시 클릭한다",
+    "복잡한 장면에서 헬퍼가 다른 오브젝트에 가려짐 → Helper Display 그룹에서 Draw On Top 옵션을 켠다",
+    "헬퍼 크기가 Viewport 확대 축소에 따라 변함 → Constant Screen Size 옵션을 켜서 크기를 고정한다"
   ],
   "related": [
     "Path Deform",
@@ -101,10 +98,13 @@
     "Bone Chain"
   ],
   "at": "2026-10-28T00:36:37.179185+00:00",
-  "improved_at": "2026-12-16T00:42:05.150472+00:00",
-  "improve_note": "절차 중 메뉴 경로와 모디파이어 적용 순서를 매뉴얼 표준에 맞게 다듬었다.",
+  "improved_at": "2026-12-24T09:43:25.642048+00:00",
+  "improve_note": "문서 내용을 바탕으로 잘못된 메뉴 경로와 존재하지 않는 파라미터를 실제 3ds Max 기능에 맞게 바로잡았다.",
   "vid_ok": "2026-12-21T18:32:06+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Spline%20IK%20Control%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Spline%20IK%20Control%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:43:25.642048+00:00",
+  "checked_by": "ai-doc"
 }

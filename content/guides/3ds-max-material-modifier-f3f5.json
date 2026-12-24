@@ -5,18 +5,17 @@
   "group": "모디파이어",
   "name": "Material modifier",
   "title": "Material — 재질 ID 지정",
-  "summary": "3ds Max의 Material Modifier 기능으로 오브젝트 지오메트리를 변경하지 않고 Material ID를 부여하거나 채널을 제어할 때 쓴다. 면마다 다른 재질을 나누어 적용하고 싶을 때 유용하다.",
+  "summary": "3ds Max의 Material modifier 기능으로 오브젝트의 Material ID를 부여하고 애니메이션할 때 쓴다. 면 단위로 다른 재질을 빠르게 나누어 지정하고 싶을 때 유용하다.",
   "when": [
-    "하나의 오브젝트 내에서 면마다 다른 Material ID를 나누어 적용하고 싶을 때",
-    "기존 UV 맵핑을 유지한 채 특정 채널만 별도로 제어하고 싶을 때",
-    "복잡한 서브오브젝트 선택 없이 Modifier 스택 구조 내에서 재질 속성을 관리하고 싶을 때"
+    "지오메트리를 변경하지 않고 하나의 오브젝트에 여러 Material ID를 부여하고 싶을 때",
+    "애니메이션 프레임에 따라 오브젝트의 재질 ID를 급격하게 전환하고 싶을 때",
+    "Multi/Sub-Object 재질과 연동하여 특정 면의 재질을 빠르게 교체하고 싶을 때"
   ],
   "steps": [
-    "Command Panel에서 Material Modifier를 적용할 오브젝트를 선택한다.",
-    "Modify 패널 → Modifier List → Material 순서로 이동하여 수정자를 추가한다.",
-    "Modifier Stack에서 Material 하위의 Face 또는 Polygon 레벨로 진입한다.",
-    "Viewport에서 재질을 다르게 지정할 면들을 선택한다.",
-    "Parameters 롤아웃에서 Set ID 숫자를 입력하고 Set 버튼을 눌러 Material ID를 부여한다."
+    "Modify 패널에서 Material modifier를 적용할 오브젝트를 선택한다.",
+    "Modifier List에서 Material을 선택해 수정자를 추가한다.",
+    "Face, Polygon, 또는 Element 서브오브젝트 레벨로 진입해 적용할 면을 선택한다.",
+    "Parameters 롤아웃에서 Material ID 숫자를 입력하여 지정한다."
   ],
   "params": [
     {
@@ -38,33 +37,34 @@
   ],
   "examples": [
     {
-      "title": "건물 외벽과 창문 재질 분리",
+      "title": "모니터 하우징과 화면 영역 나누기",
       "steps": [
-        "건물 모델링 오브젝트를 선택하고 Material Modifier를 적용한다.",
-        "Sub-object Polygon 모드에서 창문 영역의 폴리곤들을 선택한다.",
-        "Set ID를 2로 설정한 뒤 Multi/Sub-Object 재질을 연결한다."
+        "모니터 모델링 오브젝트를 선택한다.",
+        "Modify 패널에서 Material modifier를 추가한다.",
+        "Polygon 서브오브젝트 레벨에서 화면 영역을 선택하고 Material ID를 2로 설정한다."
       ]
     },
     {
-      "title": "스마트폰 액자와 몸체 영역 나누기",
+      "title": "애니메이션 프레임에 따른 재질 ID 변경",
       "steps": [
-        "스마트폰 섀시 모델링을 선택한 후 Material Modifier를 추가한다.",
-        "화면 액정 부분의 면들을 선택한다.",
-        "Set ID를 3으로 지정하여 기존 바디 재질 ID와 분리한다."
+        "타임슬라이더를 특정 프레임으로 이동한다.",
+        "Material modifier의 Material ID 파라미터에 애니메이션 키를 활성화한다.",
+        "프레임별로 ID 값을 다르게 입력하여 재질 전환을 확인한다."
       ]
     },
     {
-      "title": "가구의 나무 프레임과 금속 손잡이 영역 지정",
+      "title": "서브오브젝트 단위로 재질 ID 지정하기",
       "steps": [
-        "가구 모델링을 선택하고 Material Modifier를 적용한다.",
-        "손잡이 면들을 선택하고 Set ID를 2로 입력한다."
+        "구 오브젝트를 생성하고 Multi/Sub-Object 재질을 적용한다.",
+        "스택에서 Mesh Select 또는 Polygon 레벨을 켠다.",
+        "하단 폴리곤을 선택한 뒤 Material modifier를 추가하고 Material ID를 입력한다."
       ]
     }
   ],
   "mistakes": [
-    "Sub-object 레벨로 진입하지 않고 ID를 바꿈 → Material Modifier 하위의 Polygon 또는 Face 레벨을 먼저 활성화한다.",
-    "Multi/Sub-Object 재질을 사용하지 않음 → Material ID를 지정했더라도 Viewport에 재질이 다르게 보이지 않는다면 슬롯에 Multi/Sub-Object 타입 재질이 할당되었는지 확인한다.",
-    "Edit Poly 단계의 기존 ID와 충돌 → Edit Poly 내에서 이미 지정된 ID와 Material Modifier 설정이 겹치지 않도록 스택 순서를 확인한다."
+    "Material ID가 Viewport에서 바뀌지 않아요 → Multi/Sub-Object 재질이 오브젝트에 올바르게 할당되었는지 확인한다.",
+    "전체 오브젝트 색상이 한 번에 변해요 → Face나 Polygon 레벨이 아닌 오브젝트 전체 선택 상태인지 확인한다.",
+    "재질 변화가 애니메이션되지 않아요 → 타임슬라이더 이동 후 Material ID 파라미터가 Keyframe과 연동되었는지 확인한다."
   ],
   "related": [
     "Multi/Sub-Object",
@@ -87,11 +87,14 @@
     "Material Modifier"
   ],
   "at": "2026-10-29T14:06:08.426650+00:00",
-  "improved_at": "2026-12-16T05:44:09.891020+00:00",
-  "improve_note": "한국어 자연스러움 개선 및 Playbook 지침에 맞추어 문장 정돈",
+  "improved_at": "2026-12-24T09:45:02.771693+00:00",
+  "improve_note": "문서에 명시된 공식 메뉴 경로와 Material ID 파라미터 동작 방식을 기준으로 단계와 실수를 수정함.",
   "vid_ok": "2026-12-21T17:32:01+00:00",
   "vid_fit": true,
   "visuals_at": "2026-12-23T12:29:52+00:00",
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Material%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Material%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:45:02.771693+00:00",
+  "checked_by": "ai-doc"
 }

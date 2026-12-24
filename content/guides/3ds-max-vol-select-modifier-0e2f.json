@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Vol. Select modifier",
   "title": "Vol. Select — 영역으로 부분 선택",
-  "summary": "Vol. Select Modifier는 3차원 공간의 볼륨 영역을 이용해 오브젝트의 버텍스나 페이스를 선택하는 기능입니다. 복잡한 모델링의 특정 부위에 변형을 줄 때 씁니다.",
+  "summary": "Vol. Select Modifier는 3차원 공간의 볼륨 영역을 이용해 오브젝트의 버텍스나 페이스를 서브오브젝트로 선택하는 기능입니다. 특정 부위에만 Modifier를 적용할 때 씁니다.",
   "when": [
-    "캐릭터나 복잡한 오브젝트의 특정 부위에 부드럽게 변형을 주고 싶을 때",
-    "특정 효과가 적용될 영역을 볼륨 형태로 제한하고 싶을 때",
-    "웨이트 페인팅 작업을 하기 전 영향력 범위를 빠르게 지정하고 싶을 때"
+    "오브젝트의 특정 부위에만 Modifier 효과를 제한하고 싶을 때",
+    "볼륨 형태의 영역을 활용해 버텍스나 페이스를 빠르게 선택할 때",
+    "선택 영역의 위치를 애니메이션으로 움직여 변형을 제어할 때"
   ],
   "steps": [
     "오브젝트를 선택한 상태에서 Modify 패널의 Modifier List에서 Vol. Select를 적용한다.",
-    "Parameters 패널의 Select By에서 Vertex 또는 Face 중 선택 단위를 고른다.",
-    "Volume 옵션에서 Box, Sphere, Cylinder 중 원하는 형태를 지정한다.",
-    "Gizmo 서브오브젝트를 활성화하고 이동, 회전, 크기 조절 도구로 영역을 맞춘다."
+    "Parameters 롤아웃의 Stack Selection Level에서 Vertex 또는 Face를 골라 선택 단위를 지정한다.",
+    "Select By 그룹에서 Box, Sphere, Cylinder 중 원하는 볼륨 형태를 선택한다.",
+    "Modifier 스택에서 Gizmo 서브오브젝트를 활성화하고 Viewport에서 이동, 회전, 크기 조절로 영역을 맞춘다."
   ],
   "params": [
     {
@@ -45,37 +45,34 @@
   ],
   "examples": [
     {
-      "title": "파이프 중간 부위 부풀리기",
+      "title": "파이프 중간 부위 변형하기",
       "steps": [
-        "세그먼트가 충분한 실린더를 생성한다.",
-        "Vol. Select를 적용하고 Volume을 Cylinder로 설정한다.",
-        "Gizmo를 이동해 파이프 중간 부위에 영역을 맞춘다.",
-        "Soft Selection을 켠 뒤 Bend Modifier를 추가한다."
+        "세그먼트가 충분한 실린더를 생성하고 Vol. Select를 적용한다.",
+        "Select By에서 Cylinder를 선택하고 Gizmo를 파이프 중간에 맞춘다.",
+        "스택 위에 Bend 같은 기하학적 Modifier를 추가해 변형을 준다."
       ]
     },
     {
-      "title": "지형의 특정 구역 높이기",
+      "title": "지형 일부 높낮이 조절하기",
       "steps": [
-        "세그먼트가 촘촘한 플레인을 생성한다.",
-        "Vol. Select를 Vertex 모드로 적용하고 Sphere 볼륨을 선택한다.",
-        "Gizmo를 이동해 지형 일부에 영역을 둔다.",
-        "Displace Modifier를 연계해 해당 부위만 올린다."
+        "촘촘한 세그먼트의 플레인을 만들고 Vol. Select를 Vertex 모드로 적용한다.",
+        "Sphere 볼륨을 선택하고 Gizmo를 지형 특정 구역에 배치한다.",
+        "그 위에 Displace 같은 Modifier를 쌓아 해당 부위만 높인다."
       ]
     },
     {
-      "title": "캐릭터 어깨 부위 웨이트 잡기",
+      "title": "애니메이션되는 볼륨 영역 만들기",
       "steps": [
-        "캐릭터 메시를 선택하고 Vol. Select를 적용한다.",
-        "Volume을 Sphere로 설정하고 어깨 위치에 놓는다.",
-        "Soft Selection을 활성화해 감쇄 값을 조절한다.",
-        "Skin Modifier와 연계해 웨이트 흐름을 잡는다."
+        "오브젝트에 Vol. Select를 적용하고 Face나 Vertex 단위로 선택을 지정한다.",
+        "타임슬라이드를 이동한 뒤 Gizmo 서브오브젝트를 선택해 다른 위치로 옮긴다.",
+        "재생을 통해 볼륨 영역이 이동하며 선택이 바뀌는 것을 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트의 세그먼트가 부족한 경우 → 선택 영역이 각지게 잡히므로 세그먼트를 늘린 뒤 적용한다.",
-    "Vol. Select 뒤에 Modifier를 쌓았는데 효과가 없는 경우 → Select By 설정과 스택 순서를 확인한다.",
-    "Gizmo가 보이지 않거나 조작되지 않는 경우 → 서브오브젝트 레벨에서 Gizmo가 활성화되었는지 확인한다."
+    "볼륨 영역은 보이지만 선택이 안 되는 경우 → Stack Selection Level이 Object로 되어 있는지 확인하고 Vertex나 Face로 변경한다.",
+    "선택 영역이 너무 각지게 잡히는 경우 → 오브젝트의 폴리곤 세그먼트가 부족하므로 기본 지오메트리의 세그먼트를 늘린다.",
+    "Gizmo가 움직이지 않는 경우 → Modifier 스택에서 Gizmo 서브오브젝트 레벨이 활성화되었는지 확인한다."
   ],
   "related": [
     "Soft Selection",
@@ -106,10 +103,13 @@
     "Select"
   ],
   "at": "2026-10-30T00:15:06.940981+00:00",
-  "improved_at": "2026-12-16T09:01:15.157947+00:00",
-  "improve_note": "실무 작업 단계와 파라미터 설명을 자연스러운 한국어 문체로 다듬고 메뉴 경로를 명확히 정리함",
+  "improved_at": "2026-12-24T09:45:15.680038+00:00",
+  "improve_note": "Parameters 롤아웃 경로와 Stack Selection Level, Select By 항목의 공식 명칭을 반영하고 단계와 실수를 수정함",
   "vid_ok": "2026-12-21T19:42:22+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Vol.%20Select%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Vol.%20Select%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:45:15.680038+00:00",
+  "checked_by": "ai-doc"
 }

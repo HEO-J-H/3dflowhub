@@ -5,18 +5,17 @@
   "group": "모디파이어",
   "name": "Melt modifier",
   "title": "Melt — 녹아내리는 효과",
-  "summary": "Melt Modifier로 오브젝트가 녹아내리는 유기적인 변형을 만드는 기능입니다. 아이스크림, 촛농, 녹은 금속 등을 표현할 때 씁니다.",
+  "summary": "3ds Max의 Melt Modifier로 오브젝트가 아래로 녹아내리는 자연스러운 변형을 만드는 기능입니다. 아이스크림, 젤리, 촛농 같은 유기적인 형태를 표현할 때 씁니다.",
   "when": [
-    "뜨거운 열에 녹아내리는 금속이나 아이스크림을 표현할 때",
+    "뜨거운 열에 아이스크림이나 젤리 형태가 부드럽게 무너지는 모양을 잡을 때",
     "촛농이 아래로 흘러내리는 디테일을 만들 때",
-    "버터처럼 부드럽게 형태가 무너지는 모양을 잡을 때"
+    "유리나 플라스틱 재질의 고유한 단단함에 따라 다르게 녹아내리는 형태를 표현할 때"
   ],
   "steps": [
-    "Viewport에서 변형할 대상 오브젝트를 선택합니다.",
-    "Command Panel의 Modify 패널로 이동합니다.",
-    "Modifier List를 열고 Melt를 선택해 적용합니다.",
-    "Parameters 롤아웃에서 Melt Amount 값을 높여 녹아내리는 정도를 조절합니다.",
-    "Axis 설정을 통해 녹아내리는 기준 축을 지정합니다."
+    "Top Viewport에서 Sphere Primitive를 생성합니다.",
+    "Modify 패널 → Modifier List → Melt를 선택해 적용합니다.",
+    "Parameters 롤아웃의 Melt 그룹에서 Amount 값을 높여 녹아내리는 정도를 조절합니다.",
+    "Solidity 그룹에서 Jelly나 Plastic 등 재질의 단단함 Preset을 선택합니다."
   ],
   "params": [
     {
@@ -42,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "촛농 표현하기",
+      "title": "젤리 구체 애니메이션 만들기",
       "steps": [
-        "Cylinder 오브젝트를 만들고 높이 방향 세그먼트를 늘립니다.",
-        "Modify 패널에서 Melt Modifier를 적용합니다.",
-        "Axis를 Z축으로 맞추고 Melt Amount 값을 높여 흘러내리게 만듭니다."
+        "Sphere Primitive를 생성하고 Melt Modifier를 적용합니다.",
+        "오토 키를 켜고 프레임을 100으로 이동합니다.",
+        "Amount 값을 70으로 설정하고 Solidity를 Jelly로 바꿉니다."
       ]
     },
     {
-      "title": "녹은 금속 덩어리 만들기",
+      "title": "단단한 유리 재질 표현하기",
       "steps": [
-        "Sphere 오브젝트를 생성하고 세그먼트를 충분히 확보합니다.",
-        "Melt Modifier를 적용하고 Solidity 값을 낮춰 부드럽게 무너지게 만듭니다.",
-        "Spread 값을 조절해 바닥에 퍼지는 면적을 넓힙니다."
+        "오브젝트에 Melt Modifier를 적용합니다.",
+        "Solidity 그룹에서 Glass를 선택해 높은 단단함 값을 적용합니다.",
+        "Amount 값을 조절해 미세한 변형만 주어 단단한 질감을 나타냅니다."
       ]
     },
     {
-      "title": "흘러내리는 아이스크림 연출",
+      "title": "녹는 방향 반대로 뒤집기",
       "steps": [
-        "아이스크림 부위에 해당하는 메쉬를 선택합니다.",
-        "Melt Modifier를 적용합니다.",
-        "Melt Amount와 Melt Table 값을 조절해 자연스럽게 흘러내리는 모양을 만듭니다."
+        "Melt Modifier가 적용된 오브젝트를 선택합니다.",
+        "Parameters 롤아웃에서 Flip Axis를 켭니다.",
+        "지정한 축의 반대 방향으로 녹아내리는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "세그먼트 부족으로 오브젝트가 각지게 꺾인다 → 오브젝트의 Height 및 Cap Segments를 늘려 부드럽게 만든다.",
-    "녹는 방향이 엉뚱하다 → Axis 설정이 올바른 축으로 지정되어 있는지 확인한다.",
-    "변형이 너무 딱딱하다 → Solidity 값을 낮추어 재질이 유연하게 녹아내리도록 수정한다."
+    "오브젝트가 각지게 꺾인다 → 세그먼트 수가 부족해서 발생하는 현상이므로 지오메트리의 세그먼트를 늘린다.",
+    "녹는 방향이 원하지 않는 축으로 향한다 → Axis 설정이 올바른 로컬 축으로 지정되어 있는지 확인한다.",
+    "변형이 너무 딱딱하다 → Solidity 값을 Jelly 등 낮은 단단함 Preset으로 변경한다."
   ],
   "related": [
     "Bend",
@@ -100,10 +99,13 @@
     "Melt"
   ],
   "at": "2026-10-29T00:20:49.421126+00:00",
-  "improved_at": "2026-12-14T07:21:42.774259+00:00",
-  "improve_note": "메뉴 경로를 Modify 패널로 바로잡고 문체를 자연스럽게 다듬음",
+  "improved_at": "2026-12-24T09:44:12.518627+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 파라미터 이름을 수정하고, 실제 예제 절차를 문서와 일치시켰습니다.",
   "vid_ok": "2026-12-21T15:04:25+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Melt%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Melt%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:44:12.518627+00:00",
+  "checked_by": "ai-doc"
 }

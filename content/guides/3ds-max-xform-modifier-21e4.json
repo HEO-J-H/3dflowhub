@@ -5,18 +5,17 @@
   "group": "모디파이어",
   "name": "XForm modifier",
   "title": "XForm — 스택 안에서 변형 기록",
-  "summary": "3ds Max의 XForm Modifier로 오브젝트의 크기와 회전 값을 초기화하는 방법입니다. 비균등 크기 조절이나 피벗 문제로 Modifier 편집이 어긋날 때 씁니다.",
+  "summary": "3ds Max의 XForm Modifier로 피벗을 유지한 채 오브젝트의 이동, 회전, 크기 변형을 적용하는 방법입니다. 스케일 값이 꼬였을 때 씁니다.",
   "when": [
-    "오브젝트를 Non-uniform Scale한 후 서브오브젝트 편집이 이상하게 작동할 때",
-    "회전값이 꼬여서 Symmetry 복사가 제대로 안 될 때",
-    "다른 오브젝트와 크기 기준을 통일하거나 기초 데이터를 정리하고 싶을 때"
+    "오브젝트의 스케일이나 회전 값이 꼬여서 Modifier 편집이 왜곡될 때",
+    "원본 피벗을 유지한 상태로 메시 데이터만 변형하고 싶을 때",
+    "SVG 파일을 불러와 압출(Extrude) 전에 크기 단위를 맞추려 할 때"
   ],
   "steps": [
-    "오브젝트를 선택합니다.",
+    "편집할 오브젝트를 선택합니다.",
     "Modify 패널에서 Modifier List를 엽니다.",
-    "목록에서 XForm을 선택해 적용합니다.",
-    "Gizmo 서브오브젝트 레벨로 진입해 형태를 정돈합니다.",
-    "Modify 패널에서 우클릭 후 Collapse To를 실행해 스택을 정리합니다."
+    "Object-Space Modifiers 항목에서 XForm Modifier를 선택해 적용합니다.",
+    "스택에서 XForm을 확장하고 Gizmo나 Center를 선택해 필요한 이동, 회전, 크기 조절을 수행합니다."
   ],
   "params": [
     {
@@ -30,34 +29,35 @@
   ],
   "examples": [
     {
-      "title": "비균등 크기 조절로 왜곡된 상자 정렬",
+      "title": "SVG 파일 크기 조정 후 압출하기",
       "steps": [
-        "오브젝트를 비균등하게 늘려 크기 값을 흐트러뜨립니다.",
-        "Modify 패널에서 XForm Modifier를 추가합니다.",
-        "Gizmo를 선택하고 비율을 수치에 맞춰 정돈합니다."
+        "씬에 SVG 파일을 불러와 선택합니다.",
+        "Modify 패널의 Modifier List에서 XForm Modifier를 적용합니다.",
+        "좌표계를 World 모드로 설정하고 스케일 값을 키웁니다.",
+        "스택에서 XForm Modifier를 Extrude 아래로 이동시켜 압출 결과물을 정돈합니다."
       ]
     },
     {
-      "title": "대칭 복사 오류 해결",
+      "title": "피벗을 유지하며 메시 형태 수정하기",
       "steps": [
-        "회전값이 틀어진 모델을 선택합니다.",
-        "XForm을 적용해 변환 데이터를 바로잡습니다.",
-        "Symmetry Modifier를 추가해 대칭 복사가 바르게 작동하는지 확인합니다."
+        "회전된 오브젝트를 선택하고 XForm Modifier를 추가합니다.",
+        "Local 모드를 선택해 오브젝트의 로컬 축을 기준으로 크기를 조절합니다.",
+        "오브젝트의 원래 피벗 데이터는 보존하면서 메시만 변형된 것을 확인합니다."
       ]
     },
     {
-      "title": "하위 모델 크기 기준 통일",
+      "title": "애니메이션 대상 오브젝트 일치시키기",
       "steps": [
-        "크기 기준이 다른 여러 오브젝트를 준비합니다.",
-        "각각 XForm을 적용해 내부 스케일 값을 정리합니다.",
-        "Reset XForm 유틸리티로 변환값을 초기화합니다."
+        "기준으로 삼을 타겟 오브젝트가 있는 씬을 준비합니다.",
+        "XForm Modifier의 Reference Object 모드를 켜고 다른 오브젝트를 선택합니다.",
+        "참조 오브젝트의 위치와 기준점을 따라가도록 메시 애니메이션을 조정합니다."
       ]
     }
   ],
   "mistakes": [
-    "스케일 값이 틀어진 채로 Edit Poly 적용 → XForm을 먼저 적용한 뒤 Modifier를 쌓는다.",
-    "Gizmo 조절 후 Collapse 생략 → 최종 Export 시 데이터가 꼬이므로 상위 스택에서 정돈한다.",
-    "유틸리티 패널의 Reset XForm과 Modifier를 혼동함 → 축 방향만 바꿀 때는 XForm Modifier를 쓴다."
+    "스케일이 찌그러진 채로 Modifier 쌓기 → XForm Modifier를 먼저 적용해 크기 데이터를 정리한다.",
+    "Gizmo 모드와 Center 모드 혼동하기 → Center 레벨에서는 이동만 가능하므로 회전과 크기는 Gizmo 레벨에서 조절한다.",
+    "월드 좌표 기준 조절이 안 됨 → World 모드에서 Use Pivot As Center 옵션을 켜서 원점 기준으로 회전과 크기를 맞춘다."
   ],
   "related": [
     "Reset XForm",
@@ -87,10 +87,13 @@
     "XForm"
   ],
   "at": "2026-10-29T13:55:24.984414+00:00",
-  "improved_at": "2026-12-16T05:43:58.949248+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-24T09:44:53.029334+00:00",
+  "improve_note": "공식 문서의 XForm 모디파이어 메뉴 경로 및 Gizmo, Local, World, Reference Object 모드와 SVG 예제 워크플로우를 반영해 단계를 바로잡았습니다.",
   "vid_ok": "2026-12-21T17:52:01+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20XForm%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20XForm%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:44:53.029334+00:00",
+  "checked_by": "ai-doc"
 }

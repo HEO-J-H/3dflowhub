@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Poly Select modifier",
   "title": "Poly Select — 선택만 스택에 남기기",
-  "summary": "Poly Select 수정자는 3ds Max에서 오브젝트 전체를 변형하지 않고 특정 폴리곤 선택 영역만 따로 지정하거나 애니메이션할 때 사용하는 스택 기반 도구입니다.",
+  "summary": "Poly Select 수정자는 3ds Max에서 서브오브젝트 선택 영역을 스택 상위로 전달해 후속 수정자에 적용할 때 쓰는 도구로, 특정 면이나 엣지만 골라 변형할 때 사용합니다.",
   "when": [
-    "전체 오브젝트 중 특정 면 그룹에만 터보스무스나 벤드 같은 수정자를 적용할 때",
-    "에디트 폴리로 합치기 전에 서브오브젝트 선택 상태를 안전하게 보존할 때",
-    "모디파이 스택 상에서 선택 영역에 애니메이션 Mask를 걸 때"
+    "전체 오브젝트가 아니라 특정 폴리곤 영역에만 수정자를 적용할 때",
+    "에디트 폴리로 변환하기 전에 서브오브젝트 선택 상태를 스택에 보존할 때",
+    "선택 영역을 상위로 전달해 개별적으로 제어할 때"
   ],
   "steps": [
     "Modify 패널에서 대상 오브젝트를 선택한다.",
     "Modifier List에서 Poly Select를 적용한다.",
-    "모디파이 스택에서 Poly Select 항목을 펼쳐 Vertex나 Edge, Polygon 레벨을 활성화한다.",
-    "Viewport에서 수정자를 적용할 영역을 선택한다."
+    "서브오브젝트 레벨(Vertex, Edge, Polygon 등)을 활성화한다.",
+    "Viewport에서 수정자를 적용할 영역을 직접 선택한다."
   ],
   "params": [
     {
@@ -45,36 +45,34 @@
   ],
   "examples": [
     {
-      "title": "특정 영역만 Bend 수정자 적용하기",
+      "title": "특정 폴리곤 영역에만 선택 영역 지정하기",
       "steps": [
-        "긴 실린더 오브젝트에 Poly Select를 적용한다.",
-        "중간 부분의 폴리곤 면들을 선택한다.",
-        "Modifier List에서 Bend 수정자를 그 위에 추가한다.",
-        "Bend의 Angle 값을 조절해 선택된 중간 부분만 휘어지게 만든다."
+        "오브젝트에 Poly Select 수정자를 적용한다.",
+        "Polygon 레벨로 진입해 원하는 면들을 클릭하여 선택한다.",
+        "상위에 다른 수정자를 추가해 선택된 영역에만 효과를 준다."
       ]
     },
     {
-      "title": "Soft Selection을 활용한 자연스러운 형태 변형",
+      "title": "Grow와 Shrink로 선택 영역 조절하기",
       "steps": [
-        "평평한 Plane 오브젝트에 Poly Select를 적용한다.",
-        "중앙의 Vertex 하나를 선택한다.",
-        "Soft Selection을 켜고 Falloff 값을 높인다.",
-        "상단에 Edit Poly 수정자를 추가해 위로 끌어올린다."
+        "Poly Select의 Edge 레벨에서 엣지 하나를 선택한다.",
+        "Grow 버튼을 눌러 선택 영역을 바깥으로 넓힌다.",
+        "필요한 경우 Shrink 버튼을 눌러 범위를 다시 좁힌다."
       ]
     },
     {
-      "title": "선택 영역 애니메이션 Mask 활용",
+      "title": "Ring과 Loop로 엣지 흐름 선택하기",
       "steps": [
-        "오브젝트에 Poly Select를 적용하고 특정 면을 지정한다.",
-        "그 위에 Noise 같은 변형 수정자를 올린다.",
-        "스택에서 Poly Select 영역을 애니메이션하여 효과 범위를 바꾼다."
+        "Poly Select의 Edge 레벨에서 세로 방향 엣지를 선택한다.",
+        "Ring을 눌러 평행한 엣지들을 한 번에 선택한다.",
+        "Loop를 눌러 링 방향을 따라 전체 흐름을 연결해 선택한다."
       ]
     }
   ],
   "mistakes": [
-    "Poly Select에서 면을 선택했는데 수정자가 전체에 적용됨 → 수정자 스택 순서를 확인하거나 상위 수정자에서 선택 영역 사용 옵션을 켠다.",
-    "서브오브젝트가 선택되지 않음 → Modifier List 바로 아래가 아니라 스택 계층을 열어 서브오브젝트 레벨을 활성화한다.",
-    "상위 수정자에서 선택이 풀림 → 스택 구조상 하위의 Poly Select가 올바른 레벨에서 선택을 유지하고 있는지 점검한다."
+    "서브오브젝트 레벨이 활성화되지 않음 → Modifier List 바로 아래의 스택 계층을 열어 Vertex나 Polygon 레벨을 직접 클릭해 활성화한다.",
+    "뒷면까지 함께 선택됨 → Optional Culling에서 Backface를 켜서 카메라에 보이는 면만 선택되도록 바꾼다.",
+    "선택 영역 애니메이션이 안 됨 → XForm 또는 Linked XForm 수정자를 추가해 애니메이션 Controller를 연결한다."
   ],
   "related": [
     "Edit Poly",
@@ -100,10 +98,13 @@
     "Poly Select"
   ],
   "at": "2026-10-30T00:27:21.168472+00:00",
-  "improved_at": "2026-12-16T09:01:25.595665+00:00",
-  "improve_note": "문장 윤문 및 자연스러운 한국어 표현 적용",
+  "improved_at": "2026-12-24T09:46:00.334978+00:00",
+  "improve_note": "문서에 기반하여 메뉴 경로와 파라미터 설명을 실제 기능에 맞게 수정함",
   "vid_ok": "2026-12-21T19:42:22+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Poly%20Select%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Poly%20Select%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:46:00.334978+00:00",
+  "checked_by": "ai-doc"
 }

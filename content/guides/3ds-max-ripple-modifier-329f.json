@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Ripple modifier",
   "title": "Ripple — 동심원 물결",
-  "summary": "Ripple Modifier는 오브젝트 표면에 동심원 물결 파동을 만드는 도구입니다. 물가에 떨어진 물방울이나 충격파 애니메이션을 표현할 때 사용합니다.",
+  "summary": "Ripple Modifier는 오브젝트 표면의 지오메트리에 동심원 형태의 파동 효과를 만드는 도구입니다. 물가에 떨어진 물방울이나 충격파 애니메이션을 표현할 때 사용합니다.",
   "when": [
     "잔잔하거나 출렁이는 물결 표면을 표현할 때",
-    "깃발이나 천이 바람에 흔들리는 효과를 낼 때",
-    "지면이 갈라지거나 충격파가 퍼지는 효과를 만들 때"
+    "오브젝트 표면에 충격파가 퍼지는 효과를 만들 때",
+    "파동의 위상과 감쇠를 조절해 물결 애니메이션을 만들 때"
   ],
   "steps": [
-    "Modify 패널에서 변형할 오브젝트를 선택합니다.",
-    "Modifier List를 열고 Ripple을 선택해 적용합니다.",
-    "Parameters 롤아웃에서 Amplitude 1과 Amplitude 2 값을 조절해 파동 높낮이를 설정합니다.",
-    "Wave Length 및 Phase 값을 조절해 파동 간격과 애니메이션을 설정합니다."
+    "장면에 Plane 오브젝트를 만들고 Length와 Width를 100.0으로, Length Segs와 Width Segs를 30으로 설정합니다.",
+    "Modify 패널에서 Modifier List를 열고 Object-Space Modifiers 아래의 Ripple을 선택합니다.",
+    "Parameters 롤아웃에서 Amplitude 1 값을 10.0으로 설정해 파동을 만듭니다.",
+    "Wave Length 값을 20.0으로 조정해 파동의 크기를 줄이고, Phase와 Decay 값을 조절해 물결 애니메이션과 감쇠 효과를 설정합니다."
   ],
   "params": [
     {
@@ -47,33 +47,32 @@
     {
       "title": "물가에 떨어진 물방울 파동",
       "steps": [
-        "Plane 오브젝트를 만들고 세그먼트를 촘촘하게 설정합니다.",
-        "Ripple Modifier를 적용하고 Amplitude 1과 2를 적당히 높여줍니다.",
-        "Wave Length를 좁게 설정해 잔잔한 원형 파동을 만듭니다.",
-        "Phase 값을 조절해 파동이 퍼져나가는 애니메이션을 설정합니다."
-      ]
-    },
-    {
-      "title": "울렁이는 깃발 효과",
-      "steps": [
-        "세그먼트가 충분한 Plane 오브젝트를 세워 깃발 형태로 만듭니다.",
-        "Ripple Modifier를 적용하고 Amplitude 1 값만 높여 한쪽 방향으로 흔들리게 합니다.",
-        "Wave Length와 Phase 값을 조절해 바람에 날리는 듯한 주름을 만듭니다."
+        "세그먼트가 충분히 높은 Plane 오브젝트를 생성합니다.",
+        "Ripple Modifier를 적용하고 Amplitude 1과 Amplitude 2 값을 조절해 교차하는 파동을 만듭니다.",
+        "Phase 값을 변경하며 Keyframe을 설정해 파동이 퍼져나가는 애니메이션을 만듭니다."
       ]
     },
     {
       "title": "충격파가 퍼지는 지면",
       "steps": [
-        "지면 역할을 할 세그먼트가 높은 Plane 오브젝트를 생성합니다.",
-        "Ripple Modifier를 적용한 뒤 Decay 값을 주어 중심부에서만 강하게 변형되도록 합니다.",
-        "Radius 값을 조절해 파동의 영향 범위를 제한합니다."
+        "세그먼트가 높은 Plane 오브젝트에 Ripple Modifier를 적용합니다.",
+        "Decay 값을 높여 중심부에서 멀어질수록 파동 크기가 줄어들도록 설정합니다.",
+        "Phase 스피너를 조절해 충격파가 퍼지는 효과를 확인합니다."
+      ]
+    },
+    {
+      "title": "간섭 효과가 있는 물결",
+      "steps": [
+        "Plane 오브젝트에 Ripple Modifier를 적용하고 Amplitude 1 값을 입력합니다.",
+        "Amplitude 2에 음수 값을 입력해 두 파동 사이에 간섭 효과를 만듭니다.",
+        "Wave Length를 조절해 파동의 세밀함을 바꿉니다."
       ]
     }
   ],
   "mistakes": [
-    "세그먼트 부족으로 파동이 꺾이거나 깨짐 → Length Segments와 Width Segments 값을 높여줍니다.",
-    "효과가 너무 미미함 → Amplitude 1 또는 Amplitude 2 값을 더 크게 조절합니다.",
-    "파동이 오브젝트 전체에 너무 강하게 적용됨 → Decay 또는 Radius 값을 조절하여 영향 범위를 제한합니다."
+    "세그먼트가 부족해 파동이 꺾임 → Modifier 스택에서 Plane을 선택하고 Length Segs와 Width Segs를 높여줍니다.",
+    "파동 효과가 너무 미미함 → Parameters 롤아웃에서 Amplitude 1 또는 Amplitude 2 값을 더 크게 조절합니다.",
+    "파동이 끝없이 퍼짐 → Decay 값을 높여 중심에서 멀어질수록 파동 크기가 줄어들게 만듭니다."
   ],
   "related": [
     "Wave",
@@ -100,10 +99,13 @@
     "Width Segments"
   ],
   "at": "2026-10-29T00:11:09.970871+00:00",
-  "improved_at": "2026-12-16T02:20:25.965925+00:00",
-  "improve_note": "Create 탭 오브젝트 생성 단계를 Modify 패널 중심으로 정돈하고 메뉴 경로를 수정함",
+  "improved_at": "2026-12-24T09:43:49.830830+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 잘못된 Radius 파라미터를 제거하고 Decay와 Amplitude 설정 과정을 정확하게 수정했습니다.",
   "vid_ok": "2026-12-21T18:13:55+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Ripple%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Ripple%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T09:43:49.830830+00:00",
+  "checked_by": "ai-doc"
 }
