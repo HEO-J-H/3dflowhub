@@ -5,17 +5,17 @@
   "group": "UV",
   "name": "UV packing",
   "title": "Pack UVs — UV 배치",
-  "summary": "3ds Max의 Unwrap UVW에서 Pack Islands 기능을 사용하여 UV 아일랜드를 겹치지 않게 정렬하고 빈 공간을 최소화하여 텍스처 Resolution를 효율적으로 활용할 때 사용합니다.",
+  "summary": "3ds Max의 Unwrap UVW에서 Pack UVs 기능을 사용하여 UV 아일랜드를 자동으로 배치하고 여백과 크기를 정렬할 때 사용합니다.",
   "when": [
-    "캐릭터나 배경 모델링 언랩 작업 후 UV 아일랜드들을 한 텍스처 공간 안에 정리할 때",
-    "여러 개의 분리된 오브젝트 UV를 하나의 UV 맵으로 모을 때",
-    "텍스처 맵의 픽셀 밀도를 균일하게 맞추어 텍스처 깨짐을 방지할 때"
+    "언랩 작업이 끝난 UV 아일랜드들을 겹치지 않게 자동 정렬할 때",
+    "텍스처 맵의 빈 공간을 줄여 공간 활용도를 높일 때",
+    "여러 아일랜드의 크기를 표준 텍스처 좌표 공간에 맞게 조절할 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Modifier List에서 Unwrap UVW Modifier를 적용합니다.",
-    "Open UV Editor 버튼을 눌러 UV 편집기 창을 엽니다.",
-    "Ctrl + A Hotkey로 모든 UV 아일랜드를 선택합니다.",
-    "UV 편집기 메뉴에서 Tools → Pack Islands를 클릭합니다."
+    "Modify 패널 → Modifier List → Unwrap UVW를 적용합니다.",
+    "Open UV Editor 버튼을 눌러 UV 편집기를 엽니다.",
+    "Edit UVWs dialog → Tools 메뉴 → Pack UVs를 클릭합니다.",
+    "Pack Dialog에서 Interface와 Padding 값을 설정하고 OK를 누릅니다."
   ],
   "params": [
     {
@@ -39,32 +39,30 @@
     {
       "title": "단일 프롭 소품 UV 정리",
       "steps": [
-        "Unwrap UVW Modifier를 열고 모든 UV를 선택합니다.",
-        "Tools → Pack Islands를 실행합니다.",
-        "Spacing 값을 약간 높여 텍스처 겹침을 방지합니다."
+        "Unwrap UVW 팝업에서 Open UV Editor를 엽니다.",
+        "Tools → Pack UVs를 실행합니다.",
+        "Interface를 기본값인 Unfold3D로 두고 OK를 누릅니다."
       ]
     },
     {
-      "title": "다중 파츠 오브젝트 팩킹",
+      "title": "선택한 아일랜드만 부분 팩킹",
       "steps": [
-        "각 파츠별로 분리된 UV 아일랜드들을 대략적인 위치로 정렬합니다.",
-        "Pack 설정에서 간격과 회전 옵션을 목적에 맞게 조정합니다.",
-        "실행 후 빈 공간이 고르게 채워졌는지 확인합니다."
+        "UV 편집기에서 정리가 필요한 특정 아일랜드만 선택합니다.",
+        "Tools → Pack UVs를 실행하여 선택 영역만 정렬합니다."
       ]
     },
     {
-      "title": "텍셀 밀도 균일화",
+      "title": "텍스처 공간에 맞추어 스케일 조절",
       "steps": [
-        "오브젝트에 Reset XForm을 적용해 스케일을 초기화합니다.",
-        "Unwrap UVW를 다시 적용하고 팩킹을 진행합니다.",
-        "파츠 간 텍스처 Resolution가 고르게 유지되는지 확인합니다."
+        "Pack Dialog에서 Normalize Clusters를 켭니다.",
+        "OK를 눌러 0.0에서 1.0 UV 공간에 맞게 최종 레이아웃 크기를 맞춥니다."
       ]
     }
   ],
   "mistakes": [
-    "Spacing 값을 너무 작게 줌 → 밉맵 단계에서 텍스처가 서로 겹쳐 번져 보임 → Spacing 값을 늘려 해결",
-    "오브젝트 스케일이 1.0이 아님 → UV 팩킹 시 텍셀 밀도가 제각각이 됨 → Reset XForm을 적용한 후 다시 Unwrap 진행",
-    "일부 아일랜드가 선택되지 않음 → 전체 UV 중 일부만 팩킹되어 빈 공간이 남음 → Ctrl + A로 전체 선택 후 팩킹 재실행"
+    "Padding 값이 너무 작음 → 아일랜드 간격이 좁아 텍스처가 겹쳐 보임 → Padding 값을 늘려 해결",
+    "Normalize Clusters가 꺼져 있음 → 아일랜드 크기가 오브젝트 스페이스 기준으로 커짐 → Normalize Clusters를 켜서 0.0~1.0 공간에 맞춤",
+    "Rotate Clusters가 꺼져 있음 → 회전 없이 배치되어 빈 공간이 많이 남음 → Rotate Clusters를 켜서 최적의 배치 찾기"
   ],
   "related": [
     "Flatten Mapping",
@@ -92,11 +90,14 @@
     "Unwrap UVW"
   ],
   "at": "2026-11-01T01:04:09.395331+00:00",
-  "improved_at": "2026-12-17T07:46:42.263863+00:00",
-  "improve_note": "영어 UI 이름을 유지하고, 번역투 문장을 자연스러운 한국어 표현으로 수정함",
+  "improved_at": "2026-12-24T11:25:40.595799+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로를 수정하고 실제 UI 옵션인 Padding과 Normalize Clusters 반영",
   "vid_ok": "2026-12-21T18:42:09+00:00",
   "vid_fit": true,
   "visuals_at": "2026-12-23T12:29:58+00:00",
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20UV%20packing"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20UV%20packing",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T11:25:40.595799+00:00",
+  "checked_by": "ai-doc"
 }

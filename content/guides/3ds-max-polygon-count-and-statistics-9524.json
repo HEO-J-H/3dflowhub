@@ -5,18 +5,17 @@
   "group": "모델링",
   "name": "Polygon count and Statistics",
   "title": "폴리곤 수 보기(Statistics)",
-  "summary": "3ds Max의 Statistics 기능으로 씬 내 폴리곤 수와 프레임 레이트를 실시간 확인합니다. 게임 엔진이나 렌더링 전 성능을 최적화할 때 사용합니다.",
+  "summary": "3ds Max의 Polygon Counter 유틸리티로 씬과 선택 오브젝트의 폴리곤 면 수를 확인합니다. 게임 에셋 제작 시 폴리곤 예산을 관리할 때 사용합니다.",
   "when": [
-    "게임 엔진이나 웹용으로 에셋을 Export 전 폴리곤 예산을 확인할 때",
-    "복잡한 씬에서 Viewport가 느려질 때 원인이 되는 고폴리곤 오브젝트를 찾을 때",
-    "요구하는 폴리곤 한도를 준수하고 있는지 검증할 때"
+    "씬이나 선택 오브젝트의 폴리곤 면 수가 예산 내에 있는지 확인할 때",
+    "제한된 폴리곤 수로 모델링을 유지해야 할 때",
+    "선택한 오브젝트와 전체 씬의 면 개수를 실시간으로 비교할 때"
   ],
   "steps": [
-    "3ds Max Viewport 좌측 상단의 Viewport 라벨을 클릭한다.",
-    "열린 메뉴에서 Configure Viewports를 선택해 설정 창을 연다.",
-    "Configure Viewports 창에서 Statistics 탭으로 이동한다.",
-    "Show Statistics에 체크하고 Total 또는 Selected 옵션을 활성화한다.",
-    "Viewport가 활성화된 상태에서 7번 Hotkey를 눌러 통계를 켜고 끈다."
+    "Utilities 패널에서 Utilities 폴로우아웃을 연다.",
+    "More 버튼을 클릭해 Utilities 다이얼로그를 띄운다.",
+    "목록에서 Polygon Counter를 선택해 실행한다.",
+    "All Objects와 Selected Objects 항목에서 폴리곤 예산과 현재 면 수를 확인한다."
   ],
   "params": [
     {
@@ -42,34 +41,33 @@
   ],
   "examples": [
     {
-      "title": "게임 캐릭터 에셋 폴리곤 검수",
+      "title": "폴리곤 예산 설정하기",
       "steps": [
-        "캐릭터 모델링을 전체 선택한다.",
-        "7번 Hotkey를 눌러 Viewport 통계를 켠다.",
-        "Selected 항목의 삼각형 개수가 엔진 제한 수치 내에 있는지 확인한다."
+        "Utilities 다이얼로그에서 Polygon Counter를 실행한다.",
+        "All Objects 스피너에 전체 씬의 허용 폴리곤 예산을 입력한다.",
+        "Graph 색상 변화를 보며 예산 초과 여부를 파악한다."
       ]
     },
     {
-      "title": "무거운 씬에서 고폴리곤 오브젝트 식별",
+      "title": "개별 오브젝트 면 수 확인",
       "steps": [
-        "7번 Hotkey를 켜서 전체 씬의 폴리곤 수를 확인한다.",
-        "의심되는 오브젝트들을 하나씩 선택 해제한다.",
-        "Selected 통계를 보며 폴리곤을 과도하게 차지하는 오브젝트를 찾는다."
+        "씬에서 특정 오브젝트를 선택한다.",
+        "Polygon Counter 패널의 Selected Objects 그룹을 확인한다.",
+        "현재 오브젝트가 차지하는 면 개수를 파악한다."
       ]
     },
     {
-      "title": "Viewport 성능 모니터링",
+      "title": "삼각형과 폴리곤 개수 비교",
       "steps": [
-        "Configure Viewports의 Statistics 탭에서 Framerate 옵션을 활성화한다.",
-        "7번 Hotkey를 눌러 Viewport 상단에 프레임 레이트를 표시한다.",
-        "오브젝트를 조작하며 성능 저하 여부를 체크한다."
+        "Count Triangles 또는 Count Polygons 옵션을 전환한다.",
+        "오브젝트의 삼각형 면 수와 폴리곤 면 수의 차이를 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "서브오브젝트 모드에서 수치가 안 맞음 → Total과 Selected 설정 상태를 확인한다.",
-    "Modifier 적용 전후 수치 혼동 → Viewport와 렌더링 설정 값이 다르게 적용되었는지 확인한다.",
-    "Hotkey가 작동하지 않음 → 기본 Hotkey 설정이 변경되었거나 Viewport가 활성화 상태인지 확인한다."
+    "예산을 초과했는데 Graph가 녹색으로 나옴 → 예산 수치와 Current 값을 다시 확인한다.",
+    "스플라인 형태가 면 수에 포함되지 않음 → 닫힌 스플라인 형태만 카운트되므로 열린 형태인지 확인한다.",
+    "메뉴에서 기능을 찾지 못함 → Utilities 패널의 More 버튼을 눌러 유틸리티 목록을 연다."
   ],
   "related": [
     "Polygon Counter",
@@ -98,10 +96,13 @@
     ],
     "fix_hint": "단축키와 뷰포트 메뉴 경로 등 기초적인 3ds Max 기능 설명 시, 초보자도 메뉴 위치를 쉽게 찾을 수 있도록 단계를 명확히 구분해 주세요."
   },
-  "improved_at": "2026-12-14T17:11:44.756571+00:00",
-  "improve_note": "단계 문장을 명사형 종결에서 간결한 평서문으로 수정하고 한국어 표현을 다듬음",
+  "improved_at": "2026-12-24T11:25:21.115715+00:00",
+  "improve_note": "제공된 공식 문서(Polygon Counter Utility) 내용에 맞추어 유틸리티 실행 경로와 기능 설명을 수정함",
   "vid_ok": "2026-12-21T18:52:03+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Polygon%20count%20and%20Statistics"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Polygon%20count%20and%20Statistics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T11:25:21.115715+00:00",
+  "checked_by": "ai-doc"
 }

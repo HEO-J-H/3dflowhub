@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "ShapeMerge",
   "title": "ShapeMerge — 표면에 스플라인 새기기",
-  "summary": "ShapeMerge는 3ds Max에서 2D 셰이프 형태를 3D 메시 표면 위에 투영하여 자르거나 구멍을 뚫는 합성 오브젝트 기능입니다. 곡면이나 실린더 표면에 글자와 로고를 새길 때 씁니다.",
+  "summary": "ShapeMerge는 3ds Max에서 2D 셰이프를 3D 메시 표면에 투영하여 면을 나누거나 잘라내는 합성 오브젝트 기능입니다. 타이어 표면에 문자나 로고를 새길 때 씁니다.",
   "when": [
-    "평면이 아닌 곡면이나 둥근 실린더 표면 위에 글자나 로고를 새겨 넣을 때",
-    "기계 부착물이나 패널 라인처럼 3D 오브젝트 위에 복잡한 2D 컷아웃 라인을 생성할 때",
-    "입체 오브젝트 표면에 울퉁불퉁하지 않고 깔끔하게 떨어진 면 경계를 만들 때"
+    "3ds Max에서 메시 오브젝트 표면 위에 2D 셰이프를 투영하여 엣지와 면 패턴을 변경할 때",
+    "타이어 표면에 글자나 로고 같은 텍스트 셰이프를 새겨 넣을 때",
+    "Cookie Cutter나 Merge 연산을 사용해 표면을 자르거나 병합할 때"
   ],
   "steps": [
-    "Create 패널 → Geometry → Compound Objects를 선택한다.",
-    "대상 3D 오브젝트를 선택한 상태에서 ShapeMerge 버튼을 클릭한다.",
-    "Pick Operand 버튼을 누르고 Viewport에서 투영할 2D 셰이프를 클릭한다.",
-    "Parameters 롤아웃에서 Mesh 또는 Cookie Cutter 방식을 지정한다."
+    "메시 오브젝트와 하나 이상의 2D 셰이프를 만든다.",
+    "셰이프를 Viewport에서 메시 오브젝트의 표면을 향해 투영할 위치에 정렬한다.",
+    "메시 오브젝트를 선택하고 Create 패널에서 Geometry → Compound Objects → ShapeMerge를 클릭한다.",
+    "Pick Shape 버튼을 누르고 Viewport에서 투영할 셰이프를 클릭한다."
   ],
   "params": [
     {
@@ -41,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "헬멧 표면에 로고 각인하기",
+      "title": "타이어 모델에 문자 새기기",
       "steps": [
-        "헬멧 3D 모델과 로고 2D 셰이프를 배치한다.",
-        "헬멧을 선택하고 Compound Objects의 ShapeMerge를 실행한다.",
-        "Pick Operand로 로고 셰이프를 지정한 뒤 Mesh 모드로 설정한다."
+        "타이어 모양의 메시 오브젝트와 글자 텍스트 셰이프를 준비한다.",
+        "텍스트 셰이프를 타이어 표면 근처에 배치한 뒤 ShapeMerge를 실행한다.",
+        "Pick Shape로 텍스트를 지정하여 메시 표면에 패턴을 삽입한다."
       ]
     },
     {
-      "title": "금속 판재에 원형 구멍 뚫기",
+      "title": "쿠키 커터로 구멍 뚫기",
       "steps": [
-        "박스 오브젝트와 Circle 셰이프를 준비한다.",
-        "박스를 선택하고 ShapeMerge를 실행한 뒤 Circle 셰이프를 선택한다.",
-        "Parameters에서 Cookie Cutter를 골라 원형 구멍을 뚫는다."
+        "박스 오브젝트와 원형 셰이프를 겹쳐서 배치한다.",
+        "박스를 선택하고 ShapeMerge를 실행한 뒤 원형 셰이프를 피킹한다.",
+        "Parameters 롤아웃의 Operation에서 Cookie Cutter를 선택해 구멍을 낸다."
       ]
     },
     {
-      "title": "패널 라인 홈 새기기",
+      "title": "메시 분할 후 돌출하기",
       "steps": [
-        "패널 오브젝트 위에 사각형 셰이프를 겹쳐 놓는다.",
-        "ShapeMerge로 셰이프를 투영하여 면을 나눈다.",
-        "분할된 폴리곤 면을 선택해 안쪽으로 살짝 밀어 넣는다."
+        "오브젝트 표면에 셰이프를 ShapeMerge로 병합한다.",
+        "Output Sub-Mesh Selection에서 Face를 선택하여 병합된 영역의 면을 유지한다.",
+        "Face Extrude 등의 수정자를 적용하여 해당 영역을 입체적으로 밀어낸다."
       ]
     }
   ],
   "mistakes": [
-    "셰이프가 3D 오브젝트와 너무 멀리 떨어져 있음 → 셰이프를 대상 오브젝트의 표면 가까이 이동한 후 다시 시도한다.",
-    "투영 결과가 찌그러지거나 다른 방향으로 감 → Parameters에서 투영 축이 올바른 방향으로 설정되었는지 확인한다.",
-    "메시가 울퉁불퉁하고 엣지가 깨짐 → 대상 3D 오브젝트의 세그먼트가 부족하므로 세그먼트를 늘린다."
+    "셰이프가 엉뚱한 방향으로 투영됨 → 셰이프의 로컬 마이너스 Z축 방향으로 투영되므로 Viewport 위치와 방향을 확인한다.",
+    "애니메이션된 셰이프의 선택 영역이 프레임 0에만 고정됨 → Output Sub-Mesh Selection 옵션에서 올바른 서브 메시 단계를 지정하여 스택 상단으로 전달한다.",
+    "Cookie Cutter 모드에서 구멍이 반대로 뚫림 → Parameters 롤아웃의 Invert 옵션을 켜거나 꺼서 결과를 반전시킨다."
   ],
   "related": [
     "ProBoolean",
@@ -100,10 +100,13 @@
     "Compound Objects"
   ],
   "at": "2026-10-31T01:39:31.582077+00:00",
-  "improved_at": "2026-12-16T23:54:04.082079+00:00",
-  "improve_note": "단계 목록을 간결하게 다듬고 메뉴 경로를 표준 형식으로 수정함",
+  "improved_at": "2026-12-24T11:24:51.173499+00:00",
+  "improve_note": "문서 내 Create 패널 경로(Create 패널 → Geometry → Compound Objects → Object Type rollout → ShapeMerge) 및 Pick Shape, Cookie Cutter, Merge, Output Sub-Mesh Selection 용어와 작동 방식을 문서 내용에 맞게 수정함.",
   "vid_ok": "2026-12-21T16:03:18+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20ShapeMerge"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20ShapeMerge",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T11:24:51.173499+00:00",
+  "checked_by": "ai-doc"
 }

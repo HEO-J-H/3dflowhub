@@ -5,18 +5,17 @@
   "group": "모델링",
   "name": "Editable Poly sub-object levels",
   "title": "Editable Poly — 점·선·면 편집 단계",
-  "summary": "Editable Poly에서 Vertex, Edge, Polygon 등의 서브오브젝트 레벨로 전환해 3ds Max 메쉬를 편집하는 기능이다. 기본 도형을 원하는 형태의 사물로 바꿀 때 쓴다.",
+  "summary": "3ds Max의 Editable Poly와 Modifier에서 Vertex, Edge, Face 같은 서브오브젝트 레벨로 전환해 메쉬 지오메트리를 직접 편집하는 기능이다. 기본 도형을 정교한 형태로 변형할 때 쓴다.",
   "when": [
-    "원시적인 기본 도형을 원하는 형태의 캐릭터나 사물로 변형할 때",
-    "HardSurface 모델링에서 문틈과 패널 라인 등의 디테일을 추가할 때",
-    "캐릭터 리깅을 위해 관절 부위의 Topology를 정리하고 면의 흐름을 다듬을 때"
+    "기본 도형의 정점과 면을 직접 변형하여 세부적인 모델링을 할 때",
+    "Modifier 스택에서 서브오브젝트 요소를 선택하고 변형을 적용할 때",
+    "선택한 메쉬 파트를 별도의 오브젝트나 엘리먼트로 복제할 때"
   ],
   "steps": [
-    "원하는 기본 오브젝트를 생성한 뒤 Mouse 우클릭한다.",
-    "Convert to → Convert to Editable Poly를 선택해 메쉬로 바꾼다.",
-    "Modify 패널에서 Editable Poly 항목의 화살표 아이콘을 눌러 서브오브젝트 메뉴를 연다.",
-    "키보드 숫자 1부터 5를 눌러 Vertex, Edge, Border, Polygon, Element 레벨로 바꾼다.",
-    "Move(W), Rotate(E), Scale(R) 도구를 사용하여 선택한 요소를 편집한다."
+    "오브젝트를 생성한 뒤 우클릭하여 Editable Poly로 변환한다.",
+    "Modify 패널에서 Editable Poly 항목 왼쪽의 더하기 기호 아이콘을 눌러 계층 구조를 연다.",
+    "목록에서 Vertex, Edge, Polygon 등의 서브오브젝트 레벨을 선택한다.",
+    "Move, Rotate, Scale 도구를 사용하여 선택한 서브오브젝트를 직접 변형한다."
   ],
   "params": [
     {
@@ -46,36 +45,34 @@
   ],
   "examples": [
     {
-      "title": "로우폴리곤 기둥에 홈 파기",
+      "title": "서브오브젝트 선택과 변형",
       "steps": [
-        "Cylinder를 생성하고 Height Segments를 높인다.",
-        "Editable Poly로 변환 후 Edge 레벨(2)에서 홈을 넣을 위치를 고른다.",
-        "Connect를 실행하여 새로운 엣지 루프를 추가한다.",
-        "Polygon 레벨(4)에서 필요한 면을 선택하고 Extrude로 안쪽으로 밀어 넣는다."
+        "Editable Poly 오브젝트의 Modify 패널에서 서브오브젝트 레벨을 연다.",
+        "Viewport에서 Vertex나 Face를 클릭하여 원하는 지오메트리를 선택한다.",
+        "표준 변형 도구를 사용하여 선택 영역을 이동하거나 크기를 조절한다."
       ]
     },
     {
-      "title": "상자 모서리 부드럽게 만들기",
+      "title": "Select Modifier와 XForm 활용",
       "steps": [
-        "Box 오브젝트를 Editable Poly로 변환한다.",
-        "Edge 레벨(2)에서 모서리 엣지를 하나 선택한 뒤 Loop를 눌러 전체 모서리를 고른다.",
-        "Chamfer 설정에서 값을 조절하여 모서리에 면을 나눈다.",
-        "TurboSmooth Modifier를 적용해 형태를 확인한다."
+        "Mesh Select Modifier를 적용하여 특정 서브오브젝트를 선택한다.",
+        "스택에 XForm Modifier를 추가한다.",
+        "XForm gizmo를 조작하여 선택 영역에 변형을 적용한다."
       ]
     },
     {
-      "title": "실린더 상단 구멍 메우기",
+      "title": "Shift 키로 메시 복제하기",
       "steps": [
-        "Cylinder의 상단 Polygon 면을 선택하고 Delete 키를 눌러 지운다.",
-        "Border 레벨(3)로 전환한 뒤 뚫린 테두리를 클릭하여 선택한다.",
-        "Cap 버튼을 눌러 열린 구멍에 면을 채운다."
+        "서브오브젝트 레벨에서 Vertex나 Face를 선택한다.",
+        "Shift 키를 누른 채 변형 도구를 드래그한다.",
+        "Clone Part Of Mesh 대화상자에서 별도 오브젝트나 엘리먼트로 복제할지 선택한다."
       ]
     }
   ],
   "mistakes": [
-    "서브오브젝트 레벨이 켜진 상태에서 다른 오브젝트가 안 잡혀요 → 해당 숫자 키(1~5)를 다시 누르거나 아이콘을 클릭해 레벨을 끈다.",
-    "면을 지웠는데 속이 텅 비어 보여요 → Border 레벨(3)에서 구멍 테두리를 잡고 Cap 버튼을 눌러 메운다.",
-    "대칭 작업 중 중앙 점들이 벌어져 있어요 → Vertex 레벨에서 중앙 점들을 모두 선택한 뒤 Weld 임계값을 높여 합친다."
+    "서브오브젝트 선택이 안 되고 전체 오브젝트가 움직여요 → Modifier Stack에서 해당 서브오브젝트 레벨이 올바르게 선택되었는지 확인한다.",
+    "Select Modifier에서 변형이 적용되지 않아요 → XForm Modifier를 추가한 뒤 gizmo를 조작하여 변형한다.",
+    "선택 영역을 유지하고 싶어요 → 작업 중 Spacebar를 눌러 선택을 고정한다."
   ],
   "related": [
     "TurboSmooth",
@@ -104,10 +101,13 @@
     "Editable Poly"
   ],
   "at": "2026-10-30T02:05:25.248744+00:00",
-  "improved_at": "2026-12-16T15:41:27.615917+00:00",
-  "improve_note": "summary 문장을 90~150자 분량으로 다듬고, 단계 문장 수와 형태를 가이드라인에 맞추어 정돈함",
+  "improved_at": "2026-12-24T11:24:02.793920+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 단계와 설명을 보완하고 불필요한 사설을 정리함",
   "vid_ok": "2026-12-21T16:33:25+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Editable%20Poly%20sub-object%20levels"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Editable%20Poly%20sub-object%20levels",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T11:24:02.793920+00:00",
+  "checked_by": "ai-doc"
 }

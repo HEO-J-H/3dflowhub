@@ -5,18 +5,19 @@
   "group": "UV",
   "name": "UV seams and Pelt",
   "title": "Seam — UV 자를 곳 정하기",
-  "summary": "3ds Max Unwrap UVW의 UV Seam(심)과 Pelt Mapping 기능으로 복잡한 3D 모델 표면을 왜곡 없이 평면으로 펼치는 방법을 설명합니다.",
+  "summary": "3ds Max Unwrap UVW의 Pelt Map 기능으로 캐릭터와 크리처 등 복잡한 유기적 모델의 UV 심을 설정하고 평면으로 펼치는 방법을 설명합니다.",
   "when": [
-    "캐릭터나 유기적 형태의 모델에 텍스처를 왜곡 없이 입히고 싶을 때",
-    "박스나 실린더 투영만으로 펼치기 어려운 복잡한 형태를 작업할 때",
-    "Substance 3D Painter로 넘기기 전 깔끔한 UV Seam을 정리해야 할 때"
+    "캐릭터나 크리처 같은 유기적 형태의 3D 모델을 평면으로 펼칠 때",
+    "기본 투영 방식으로는 왜곡이 생기는 복잡한 표면을 텍스처링할 때",
+    "Unwrap UVW의 Pelt 맵과 스트레처 시뮬레이션으로 자연스러운 UV를 만들 때"
   ],
   "steps": [
-    "메시 오브젝트를 선택하고 Modifier List에서 Unwrap UVW Modifier를 적용한다.",
-    "Open UV Editor를 열고 Edge 서브오브젝트 모드에서 UV를 잘라낼 경계선을 선택한다.",
-    "Pelt Mapping 파트롤로 이동해 Pick Pelt Seam을 누르고 3D 뷰포트나 에디터에서 절단선으로 쓸 엣지를 지정한다.",
-    "Expand Pelt 버튼을 눌러 UV를 사방으로 부드럽게 펼쳐낸다.",
-    "Relax 패널에서 옵션을 조정하고 Apply를 눌러 UV의 잔여 왜곡을 정리한다."
+    "오브젝트에 Unwrap UVW Modifier를 적용한다.",
+    "Edge 서브오브젝트 레벨에서 절개선으로 사용할 엣지를 선택한다.",
+    "Peel rollout에서 Convert Edge Selection To Seams 버튼을 눌러 파란색 Pelt Seam을 생성한다.",
+    "Face 서브오브젝트 레벨에서 매핑할 영역 내의 면을 클릭하고 Expand Face Selection to Seams로 영역을 확장한다.",
+    "Peel rollout에서 Pelt를 눌러 Pelt Map 대화상자와 Edit UVWs 창을 연다.",
+    "Pelt Map 대화상자에서 Start Pelt를 눌러 시뮬레이션을 실행하고 펄트 심을 바깥쪽으로 펼친다."
   ],
   "params": [
     {
@@ -48,32 +49,29 @@
     {
       "title": "캐릭터 의상 제작",
       "steps": [
-        "옆구리와 어깨선 등 실제 의복의 절개선을 따라 Edge를 선택한다.",
-        "Pick Pelt Seam으로 심을 등록한다.",
-        "Expand Pelt로 원단을 펼치듯 평면으로 전개한다."
+        "실제 의복의 절개선을 따라 엣지를 선택한 뒤 Seam으로 변환한다.",
+        "Pelt 대화상자를 열고 Start Pelt를 실행해 옷감 형태를 평면으로 펼친다."
       ]
     },
     {
-      "title": "크리처 및 동물 모델링",
+      "title": "크리처 유기체 모델링",
       "steps": [
-        "등뼈와 사지 안쪽을 따라 엣지를 연결하여 Seam을 만든다.",
-        "Pelt Mapping으로 전신 표면을 평면에 펼친다.",
-        "Relax를 반복 적용하여 늘어난 폴리곤 간격을 맞춘다."
+        "등과 사지 안쪽 라인을 따라 엣지를 지정하여 자연스러운 Seam을 만든다.",
+        "시뮬레이션을 실행하여 복잡한 유기체 표면을 왜곡 없이 펼친다."
       ]
     },
     {
-      "title": "HardSurface 소품 전개",
+      "title": "유기적 형태의 소품 전개",
       "steps": [
-        "기계 부품의 보이지 않는 안쪽 면을 중심으로 Seam을 배치한다.",
-        "Edit Seams로 절개선을 연결하고 불필요한 겹침을 방지한다.",
-        "Pack UVs 기능을 이용해 아일랜드를 정돈한다."
+        "비대칭 구조의 오브젝트에서 핵심 절개선을 엣지 선택으로 지정한다.",
+        "스프링 시뮬레이션을 통해 UV 좌표를 균일하게 펴낸다."
       ]
     }
   ],
   "mistakes": [
-    "Seam 연결이 끊어져 있음 → 닫힌 루프 형태나 의도한 시작과 끝이 완전히 이어져 있는지 Edge 선택을 다시 확인한다.",
-    "스케일 값이 틀어짐 → Unwrap Modifier를 적용하기 전 Reset XForm을 실행해 스케일을 맞춘다.",
-    "Pelt가 너무 꼬임 → Expand Pelt를 실행하기 전 Pelt Frame 형태를 원형으로 보기 좋게 정렬한다."
+    "Pelt 시뮬레이션이 꼬임 → Edit UVWs 창에서 스트레처 포인트의 형태를 대칭으로 정렬한 뒤 다시 실행한다.",
+    "Seam 범위가 잘못 지정됨 → Face 서브오브젝트에서 영역 내 면을 다시 누르고 Expand Face Selection to Seams를 실행한다.",
+    "시뮬레이션이 멈추지 않음 → Stop Pelt 버튼을 직접 눌러 시뮬레이션을 종료한다."
   ],
   "related": [
     "Unwrap UVW",
@@ -101,10 +99,13 @@
     "Unwrap UVW"
   ],
   "at": "2026-11-01T00:53:55.849293+00:00",
-  "improved_at": "2026-12-17T06:15:23.922311+00:00",
-  "improve_note": "Edit UVWs 명칭을 최신 버전 기준에 맞춰 Open UV Editor로 다듬고, 단계별 문장 어미를 평서문으로 통일했습니다.",
+  "improved_at": "2026-12-24T11:25:32.509346+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 펄트 맵 시뮬레이션 실행 단계를 정확하게 수정함",
   "vid_ok": "2026-12-21T17:12:14+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20UV%20seams%20and%20Pelt"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20UV%20seams%20and%20Pelt",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T11:25:32.509346+00:00",
+  "checked_by": "ai-doc"
 }

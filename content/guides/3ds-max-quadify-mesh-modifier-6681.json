@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Quadify Mesh modifier",
   "title": "Quadify Mesh — 사각면으로 정리",
-  "summary": "Quadify Mesh Modifier는 삼각형 폴리곤 구조를 사각형 중심의 Topology로 빠르게 변환하는 기능이다. 스캔 데이터 정리나 터보스무스 적용 전 메시를 정돈할 때 쓴다.",
+  "summary": "3ds Max의 Quadify Mesh Modifier는 오브젝트 구조를 사각형 폴리곤으로 변환하는 기능이다. 메시스무스와 결합해 부드러운 모서리를 만들 때 쓴다.",
   "when": [
-    "CAD 데이터나 스캔 데이터의 삼각형 메시를 사각형 기반으로 정리할 때",
-    "TurboSmooth 적용 전에 깨끗한 흐름의 Topology가 필요할 때",
-    "복잡한 불린 연산 후 와이어프레임을 사각형으로 변환해야 할 때"
+    "오브젝트 구조를 사각형 폴리곤으로 변환할 때",
+    "메시스무스와 결합해 부드러운 모서리를 만들 때",
+    "상대적인 폴리곤 크기를 지정해 사각형 크기를 맞출 때"
   ],
   "steps": [
-    "Viewport에서 삼각형 메시 오브젝트를 선택한다.",
-    "Command Panel의 Modify 탭으로 이동한다.",
-    "Modifier List를 열어 Quadify Mesh를 고른다.",
-    "Modify 패널에서 Quad Size와 Edge Tension 값을 조절한다."
+    "Viewport에서 변환할 오브젝트를 선택한다.",
+    "Modify 패널로 이동한다.",
+    "Modifier List를 연다.",
+    "Object-Space Modifiers 목록에서 Quadify Mesh를 선택한다."
   ],
   "params": [
     {
@@ -37,34 +37,33 @@
   ],
   "examples": [
     {
-      "title": "3D 스캔 데이터 Topology 간이 정리",
+      "title": "사각 폴리곤 변환",
       "steps": [
-        "스캔 데이터 오브젝트를 선택한다.",
+        "오브젝트를 선택한다.",
         "Quadify Mesh Modifier를 적용한다.",
-        "Quad Size 값을 키워 폴리곤 개수를 줄인다."
+        "Quad Size % 값을 조절해 사각형 크기를 바꾼다."
       ]
     },
     {
-      "title": "불린 연산 결과물 서브디비전 준비",
+      "title": "메시스무스와 결합",
       "steps": [
-        "ProBoolean 연산이 끝난 메시에 Quadify Mesh를 추가한다.",
-        "Edge Tension 값을 조절해 찌그러진 면을 정돈한다.",
-        "TurboSmooth Modifier를 얹어 곡면을 부드럽게 만든다."
+        "Quadify Mesh를 적용한 오브젝트를 준비한다.",
+        "MeshSmooth Modifier를 추가한다.",
+        "모서리가 부드럽게 변하는지 확인한다."
       ]
     },
     {
-      "title": "CAD 데이터 면 정리",
+      "title": "폴리곤 크기 조절",
       "steps": [
-        "삼각형으로 이루어진 CAD Import 오브젝트를 선택한다.",
-        "Quadify Mesh를 적용해 사각형 구조로 변환한다.",
-        "Relax 값을 조절해 와이어 흐름을 고르게 만든다."
+        "Quad Size % 값을 낮춰 사각형 개수를 늘린다.",
+        "와이어프레임의 상대적 크기 변화를 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "삼각형 밀도가 너무 높은 상태에서 적용 → Quad Size 값을 키우거나 사전에 폴리곤을 줄인 뒤 적용하세요.",
-    "스케일이 왜곡된 상태에서 사각형이 찌그러짐 → 유틸리티 패널에서 Reset XForm을 수행한 뒤 적용하세요.",
-    "경계선 형태가 무너짐 → Keep Constrained 옵션을 켜서 바운더리 라인을 유지하세요."
+    "사각면 크기가 너무 촘촘함 → Quad Size % 값을 높여 사각형 크기를 키운다.",
+    "원하는 모서리 형태가 안 나옴 → MeshSmooth Modifier를 함께 적용했는지 확인한다.",
+    "메시 구조가 삼각형으로 유지됨 → 오브젝트에 Quadify Mesh Modifier가 올바르게 적용되었는지 확인한다."
   ],
   "related": [
     "TurboSmooth",
@@ -94,10 +93,13 @@
     "Quadify Mesh"
   ],
   "at": "2026-10-30T01:25:41.772272+00:00",
-  "improved_at": "2026-12-16T12:21:37.914340+00:00",
-  "improve_note": "문서 내 메뉴 경로와 단계를 자연스러운 단정문으로 다듬고 중복 표현을 정리함",
+  "improved_at": "2026-12-24T11:23:50.546867+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 파라미터 설명을 정확하게 수정함",
   "vid_ok": "2026-12-21T19:32:23+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Quadify%20Mesh%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Quadify%20Mesh%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T11:23:50.546867+00:00",
+  "checked_by": "ai-doc"
 }

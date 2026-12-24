@@ -5,18 +5,17 @@
   "group": "모디파이어",
   "name": "Retopology modifier",
   "title": "Retopology — 자동 리토폴로지",
-  "summary": "Retopology 수정자로 불규칙한 고해상도 폴리곤 메쉬를 사각형 중심 구조로 자동 재정렬하는 기능이다. 스캔 데이터나 스컬프팅 결과물을 애니메이션과 리깅이 가능한 상태로 정리할 때 쓴다.",
+  "summary": "Retopology Tools for 3ds Max로 고해상도 모델의 폴리곤 구조를 사각형 중심 메쉬로 자동 최적화하는 기능이다. 스컬프팅이나 스캔 데이터의 메쉬 오류를 제거하고 애니메이션과 리깅을 준비할 때 쓴다.",
   "when": [
-    "ZBrush나 Mudbox에서 스컬프팅한 캐릭터 모델을 정리할 때",
-    "3D 스캔 데이터로 얻은 무거운 메쉬를 최적화할 때",
-    "수동 Retopology 작업을 하기 전 기본 Topology가 필요할 때"
+    "고해상도 스컬프팅 모델을 애니메이션용 사각형 메쉬로 바꿀 때",
+    "3D 스캔 데이터의 불규칙한 폴리곤과 노이즈를 정리할 때",
+    "리깅과 텍스처 적용 전 Topology 흐름을 최적화할 때"
   ],
   "steps": [
-    "작업할 3D 오브젝트를 선택합니다.",
-    "Modify 패널에서 Modifier List를 엽니다.",
-    "Retopology를 선택하여 수정자를 적용합니다.",
-    "Parameters 롤아웃에서 Target Face Count를 설정합니다.",
-    "Compute 버튼을 눌러 연산을 실행합니다."
+    "작업할 고해상도 3D 오브젝트를 선택한다.",
+    "Modifier List에서 Retopology를 선택하여 수정자를 적용한다.",
+    "필요에 따라 Preprocess Mesh나 사전 최적화 수정자를 설정한다.",
+    "Parameters 롤아웃에서 연산을 실행해 사각형 메쉬 결과물을 확인한다."
   ],
   "params": [
     {
@@ -46,34 +45,31 @@
   ],
   "examples": [
     {
-      "title": "스컬프팅된 캐릭터 헤드 정리",
+      "title": "고해상도 모델 사각형 메쉬 변환",
       "steps": [
-        "하이 폴리곤 두상 모델을 선택한다.",
-        "Modifier List에서 Retopology 수정자를 적용한다.",
-        "Target Face Count를 지정하고 Compute를 누른다."
+        "정리할 고해상도 모델을 선택한다.",
+        "Modifier List에서 Retopology 수정자를 적용한다."
       ]
     },
     {
-      "title": "부분 영역 마스킹을 통한 선택적 Retopology",
+      "title": "Slice 수정자를 활용한 대칭 오브젝트 최적화",
       "steps": [
-        "Retopology 수정자의 Sub-object Face 레벨로 진입한다.",
-        "디테일이 필요한 영역만 폴리곤을 선택한다.",
-        "Compute를 실행해 특정 부위의 Topology를 다시 계산한다."
+        "대칭 오브젝트에 Slice 수정자를 적용해 절반을 자른다.",
+        "Retopology 수정자를 적용해 연산 시간을 줄인다."
       ]
     },
     {
-      "title": "스캔 데이터 최적화",
+      "title": "Relax 수정자로 노이즈 줄이기",
       "steps": [
-        "3D 스캔으로 얻은 무거운 메쉬를 선택한다.",
-        "Retopology 수정자를 적용해 사각형 구조로 변환한다.",
-        "Regularity와 Pre-pass 값을 조절해 흐름을 다듬는다."
+        "노이즈가 많은 모델에 Relax 수정자를 적용한다.",
+        "Volume preservation을 켠 채로 반복 값을 주어 표면 노이즈를 줄인다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트에 스케일 값이 남아 결과물이 일그러진다 → Utilities 패널에서 Reset XForm을 실행한 후 Collapse한다",
-    "메쉬에 깨진 면이나 열린 모서리가 있어 연산이 실패한다 → Edit Poly 수정자로 오류를 수정한다",
-    "과도하게 높은 Target Face Count를 설정해 연산이 멈춘 것처럼 보인다 → 수치를 낮춘 뒤 Compute를 다시 누른다"
+    "폴리곤 개수가 20만 개를 넘어 연산 시간이 오래 걸린다 → ProOptimize 수정자로 폴리곤을 먼저 줄인다",
+    "메쉬에 깨진 데이터나 오류가 있어 Retopology가 실패한다 → Mesh Cleaner로 오류를 확인하고 수정한다",
+    "길고 얇은 삼각형 면 때문에 결과가 매끄럽지 않다 → Subdivide 수정자로 균일한 삼각형을 만든다"
   ],
   "related": [
     "Edit Poly",
@@ -103,10 +99,13 @@
     "Retopology"
   ],
   "at": "2026-10-30T01:15:15.017773+00:00",
-  "improved_at": "2026-12-16T12:21:27.953231+00:00",
-  "improve_note": "메뉴 경로와 단계를 3ds Max 실제 UI 흐름에 맞게 다듬고, 불필요한 번역투 표현과 이중 피동을 정돈함.",
+  "improved_at": "2026-12-24T11:23:45.265005+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 사전 최적화 수정자 활용 방법과 불필요한 파라미터 내용을 수정함",
   "vid_ok": "2026-12-21T19:02:12+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Retopology%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Retopology%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T11:23:45.265005+00:00",
+  "checked_by": "ai-doc"
 }

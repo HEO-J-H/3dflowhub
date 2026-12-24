@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Hair and Fur modifier",
   "title": "Hair and Fur — 털·잔디",
-  "summary": "3ds Max의 Hair and Fur 기능으로 캐릭터 머리카락, 동물 털, 카펫 같은 섬세한 가닥 형태를 생성하고 스타일링할 때 사용한다.",
+  "summary": "3ds Max의 Hair and Fur (WSM) Modifier로 메쉬나 스플라인 오브젝트에 머리카락, 털, 잔디 같은 섬유 요소를 생성하고 렌더링할 때 사용한다.",
   "when": [
-    "동물의 사실적인 털이나 갈기를 표현할 때",
-    "사람이나 크리처의 머리카락, 수염을 제작할 때",
-    "러그나 잔디 같은 섬유 소재 디테일을 더할 때"
+    "메쉬 표면에 동물의 털이나 사람의 머리카락을 생성할 때",
+    "스플라인 경로를 따라 털이나 잔디를 배치할 때",
+    "퍼 렌더 효과를 활용해 섬유 소재를 렌더링할 때"
   ],
   "steps": [
-    "메쉬 오브젝트를 선택하고 Modify 패널로 이동한다.",
-    "Modifier List에서 Hair and Fur를 선택한다.",
-    "Styling 탭에서 Style Hair 버튼을 눌러 브러시 툴로 털 형태를 빗는다.",
-    "Material Parameters에서 털의 색상과 두께를 설정한다."
+    "털을 생성할 메쉬 또는 스플라인 오브젝트를 선택한다.",
+    "Modify 패널 → Modifier List → World-Space Modifiers → Hair and Fur (WSM)를 적용한다.",
+    "Viewport에서 생성된 가이드 하우징과 미리보기 털을 확인한다.",
+    "Guides 서브 오브젝트 레벨로 진입하거나 스타일링 도구로 가이드를 조작한다."
   ],
   "params": [
     {
@@ -45,34 +45,31 @@
   ],
   "examples": [
     {
-      "title": "동물 짧은 털 표현",
+      "title": "메쉬 표면 털 생성",
       "steps": [
-        "캐릭터 메쉬에 Hair and Fur를 적용한다.",
-        "Scale 값을 낮추고 Hairs 수를 높여 촘촘하게 만든다.",
-        "Frizz와 Kink를 조절해 자연스러운 질감을 낸다."
+        "지오메트리 메쉬 오브젝트를 선택한다.",
+        "Modify 패널에서 Hair and Fur (WSM)를 적용해 표면 전체에 털을 생성한다."
       ]
     },
     {
-      "title": "카펫 제작",
+      "title": "스플라인 기반 털 생성",
       "steps": [
-        "Plane 오브젝트를 만들고 Modifier를 적용한다.",
-        "Scale을 짧게 맞추고 Root Thick과 Tip Thick을 조절한다.",
-        "재질을 지정하고 렌더링한다."
+        "여러 개의 스플라인을 그린 뒤 단일 오브젝트로 결합한다.",
+        "오브젝트에 Hair and Fur (WSM)를 적용해 스플라인 사이의 털을 보간한다."
       ]
     },
     {
-      "title": "잔디 필드 표현",
+      "title": "가이드 스타일링",
       "steps": [
-        "지형 메쉬의 특정 영역에 폴리곤을 선택한다.",
-        "Hair and Fur를 적용하고 Scale과 Frizz를 높인다.",
-        "색상 변주를 주어 풀밭 질감을 살린다."
+        "Modifier 스택에서 Guides 서브 오브젝트 레벨로 이동한다.",
+        "스타일링 툴을 사용해 가이드 하우징 형태를 빗고 다듬는다."
       ]
     }
   ],
   "mistakes": [
-    "Viewport가 느려짐 → Display 퍼센트를 낮추거나 가이드만 표시하도록 설정한다.",
-    "털이 메쉬 내부로 파고듦 → 메쉬의 Normal 방향을 확인하고 Reset XForm을 적용한다.",
-    "렌더링 시 털이 보이지 않음 → 렌더러 설정에서 털 관련 옵션이 활성화되었는지 확인한다."
+    "오르토그래픽 뷰에서 렌더링됨 → 퍼는 Perspective 또는 Camera 뷰에서만 렌더링되므로 뷰를 전환한다.",
+    "스플라인 보간이 꼬임 → 스플라인의 번호 순서나 첫 번째 정점 위치를 확인하고 재배치한다.",
+    "지원하지 않는 Light 사용 → 버퍼 렌더링 방식에서는 스카이라이트나 일부 mr Light가 지원되지 않으므로 렌더러 설정을 확인한다."
   ],
   "related": [
     "Cloth",
@@ -99,10 +96,13 @@
     "WSM"
   ],
   "at": "2026-10-30T01:06:15.994731+00:00",
-  "improved_at": "2026-12-16T10:43:57.059899+00:00",
-  "improve_note": "문맥에 맞게 메뉴 경로와 자연스러운 한국어 표현을 다듬음",
+  "improved_at": "2026-12-24T11:23:36.721658+00:00",
+  "improve_note": "제공된 문서(Hair And Fur Modifier WSM)의 경로와 렌더링 제약 사항을 반영하여 단계를 수정함",
   "vid_ok": "2026-12-21T17:22:33+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Hair%20and%20Fur%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Hair%20and%20Fur%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T11:23:36.721658+00:00",
+  "checked_by": "ai-doc"
 }
