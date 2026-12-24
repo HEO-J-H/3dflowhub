@@ -5,18 +5,18 @@
   "group": "에디터",
   "name": "Content Browser",
   "title": "Content Browser — 자산 관리",
-  "summary": "Unreal Engine의 Content Browser로 3D 에셋과 머티리얼을 관리하고 Viewport에 배치합니다. 외부 소스 파일을 임포트하거나 프로젝트 폴더 구조를 정리할 때 씁니다.",
+  "summary": "Unreal Engine의 Content Browser로 3D 에셋과 소스 파일을 관리하고 레벨에 배치합니다. 외부 파일을 임포트하거나 프로젝트 폴더 구조를 정리할 때 씁니다.",
   "when": [
-    "새로운 3D 모델이나 머티리얼을 레벨에 배치할 때",
-    "프로젝트 폴더 구조를 정리하고 에셋을 이동할 때",
-    "외부에서 가져온 FBX, PNG, USD 등의 소스 파일을 임포트할 때"
+    "외부 3D 모델이나 텍스처 등의 소스 파일을 프로젝트로 임포트할 때",
+    "프로젝트 폴더 구조를 정리하고 에셋을 이동하거나 관리할 때",
+    "에셋을 찾아 Viewport로 드래그 앤 드롭해 레벨에 배치할 때"
   ],
   "steps": [
-    "Unreal Engine 에디터 하단의 Content Browser 패널을 엽니다 (Hotkey Ctrl + Space).",
-    "Sources 패널에서 폴더를 선택하거나 우클릭해 새 폴더를 만듭니다.",
-    "상단의 Import 버튼을 누르거나 탐색기의 파일을 Content Browser로 드래그 앤 드롭합니다.",
-    "원하는 에셋을 Viewport 영역으로 드래그 앤 드롭해 레벨에 배치합니다.",
-    "에셋을 더블 클릭해 전용 편집 창을 엽니다."
+    "키보드 Hotkey Ctrl + Space를 눌러 Unreal Engine 에디터 하단의 Content Browser를 엽니다.",
+    "Sources 패널의 Windows 탐색기 형태 폴더 트리에서 원하는 폴더를 선택하거나 우클릭해 새 폴더를 만듭니다.",
+    "상단의 Import 버튼을 클릭하거나 외부 파일 탐색기의 파일을 Asset View 영역으로 드래그 앤 드롭해 에셋을 추가합니다.",
+    "Asset View에서 배치할 에셋을 선택한 뒤 Viewport로 직접 드래그 앤 드롭해 레벨에 배치합니다.",
+    "상단의 Save All 버튼을 눌러 프로젝트 내 변경 사항과 새로 추가된 에셋을 저장합니다."
   ],
   "params": [
     {
@@ -42,34 +42,32 @@
   ],
   "examples": [
     {
-      "title": "외부 3D 모델(FBX) 임포트하기",
+      "title": "외부 소스 파일 임포트하기",
       "steps": [
-        "Content Browser에서 모델을 넣을 폴더를 선택한다.",
-        "상단의 Import 버튼을 누르고 준비된 FBX 파일을 선택한다.",
-        "팝업 창에서 옵션을 확인한 후 Import를 누른다."
+        "Content Browser의 Sources 패널에서 에셋을 넣을 폴더를 선택한다.",
+        "상단의 Import 버튼을 클릭하고 탐색기에서 3D 파일이나 텍스처를 선택한다.",
+        "팝업 창에서 옵션을 확인한 뒤 Import를 눌러 프로젝트에 추가한다."
       ]
     },
     {
-      "title": "머티리얼 빠르게 적용하기",
+      "title": "검색 바로 에셋 찾기",
       "steps": [
-        "Content Browser에서 적용할 머티리얼을 찾는다.",
-        "머티리얼을 Viewport의 오브젝트 위에 드래그 앤 드롭한다.",
-        "오브젝트의 표면 재질이 바뀌는지 확인한다."
+        "Content Browser 상단의 Search Bar에 찾으려는 에셋의 이름을 입력한다.",
+        "Asset View가 실시간으로 필터링되어 일치하는 에셋만 표시되는지 확인한다."
       ]
     },
     {
-      "title": "에셋 폴더 구조 정리하기",
+      "title": "에셋 폴더 구조 관리하기",
       "steps": [
-        "Sources 패널에서 폴더 구조를 확인한다.",
-        "이동할 에셋을 원하는 폴더로 드래그한다.",
-        "팝업 메뉴에서 Move Here를 선택해 경로를 변경한다."
+        "Sources 패널의 Asset Tree에서 폴더 이름 옆의 화살표를 눌러 하위 폴더를 펼치거나 접는다.",
+        "이동할 에셋을 드래그해 다른 폴더로 옮긴 뒤 팝업 메뉴에서 Move Here를 선택한다."
       ]
     }
   ],
   "mistakes": [
-    "Windows 탐색기에서 파일을 직접 이동함 → 에셋 레퍼런스가 깨질 수 있으므로 반드시 Content Browser 내부에서 Move Here로 이동한다.",
-    "Import 후 저장을 누르지 않음 → 에디터가 종료되면 변경 사항이 유실되므로 작업 후 Save All을 실행한다.",
-    "검색 필터를 설정하지 않음 → 파일이 많아 찾기 어려울 때는 Filters나 Search 창을 활용한다."
+    "Windows 탐색기에서 에셋 파일을 직접 이동함 → 에셋 레퍼런스가 깨질 수 있으므로 Content Browser 내부에서 드래그하여 Move Here로 이동한다.",
+    "Import 후 에셋을 저장하지 않음 → 에디터를 닫기 전에 Save All 버튼을 눌러 변경 사항을 저장한다.",
+    "검색창에 마이너스 기호 없이 검색함 → 에셋 트리에서 특정 폴더를 제외하려면 검색어 앞에 하이픈(-)을 붙여 입력한다."
   ],
   "related": [
     "Outliner",
@@ -98,10 +96,13 @@
     "Hotkey"
   ],
   "at": "2026-11-05T09:34:10.721517+00:00",
-  "improved_at": "2026-12-19T14:14:15.373859+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-24T14:47:46.953792+00:00",
+  "improve_note": "Sources 패널, Import, Save All, Search Bar, Asset View 등 공식 문서의 인터페이스 구조와 기능을 바탕으로 단계와 실수를 수정함.",
   "vid_ok": "2026-12-21T18:32:11+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Content%20Browser"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Content%20Browser",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T14:47:46.953792+00:00",
+  "checked_by": "ai-doc"
 }

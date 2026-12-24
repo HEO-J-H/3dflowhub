@@ -5,18 +5,18 @@
   "group": "에디터",
   "name": "Static Mesh Editor",
   "title": "Static Mesh 에디터",
-  "summary": "Unreal Engine의 Static Mesh Editor로 3D 모델의 머티리얼, 콜리전, 소켓을 편집하는 기능이다. 임포트한 에셋의 최적화와 충돌 설정을 수정할 때 쓴다.",
+  "summary": "Unreal Engine의 Static Mesh Editor UI로 3D 모델의 Viewport, 콜리전, 레이아웃을 관리하는 기능이다. 에셋 검토와 충돌 설정을 변경할 때 쓴다.",
   "when": [
-    "임포트한 3D 모델의 기본 머티리얼과 UV, 노멀을 확인하고 수정할 때",
-    "캐릭터나 무기가 장착될 위치에 소켓을 추가하고 정렬할 때",
-    "게임 최적화를 위해 심플한 콜리전 메쉬를 생성·조정할 때"
+    "임포트한 3D 모델의 외형, 충돌, UV 상태를 미리 확인할 때",
+    "Collision 메뉴를 통해 게임 내 충돌 판정용 메쉬를 생성·관리할 때",
+    "Window 메뉴에서 Socket Manager나 Preview Scene Settings 패널을 열어 세부 설정을 바꿀 때"
   ],
   "steps": [
     "Content Browser에서 편집할 Static Mesh 에셋을 더블 클릭해 Static Mesh Editor 창을 연다.",
-    "Viewport 패널에서 3D 모델의 외형과 표면 노멀, 와이어프레임 상태를 확인한다.",
-    "Details 패널에서 LOD Settings나 Nanite Settings 등 필요한 최적화 옵션을 설정한다.",
-    "상단 메뉴 바에서 Collision을 클릭해 필요한 충돌 형상을 추가한다.",
-    "Toolbar의 Save 버튼을 눌러 변경 사항을 에셋에 저장한다."
+    "Viewport 패널에서 3D 모델의 외형과 머티리얼, 충돌 판정을 확인한다.",
+    "상단 메뉴 바에서 Collision을 클릭하여 Sphere, Box, Auto Convex Collision 등 필요한 충돌 형상을 추가한다.",
+    "Window 메뉴에서 Socket Manager나 Preview Scene Settings를 선택해 추가 패널을 띄운다.",
+    "상단 메뉴 바의 File에서 Save를 클릭하거나 Toolbar의 Save를 눌러 변경 사항을 저장한다."
   ],
   "params": [
     {
@@ -42,34 +42,32 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 손에 무기 장착용 소켓 만들기",
-      "steps": [
-        "Static Mesh Editor 하단의 Sockets 패널을 연다.",
-        "Add Socket 버튼을 클릭하고 이름을 지정한다.",
-        "Viewport에서 기즈모를 움직여 소켓 위치를 맞춘다."
-      ]
-    },
-    {
       "title": "벽 모델에 맞춘 심플 콜리전 생성하기",
       "steps": [
         "상단 메뉴 바에서 Collision을 클릭한다.",
-        "Auto Convex Collision을 선택하고 팝업창에서 슬라이더를 조절한다.",
-        "Apply 버튼을 눌러 충돌 메쉬를 생성한다."
+        "Auto Convex Collision을 선택한다.",
+        "설정 패널에서 파라미터를 조절한 뒤 충돌 메쉬를 생성한다."
       ]
     },
     {
-      "title": "머티리얼 슬롯 교체하기",
+      "title": "에셋 소스 경로 찾기",
       "steps": [
-        "Details 패널의 Material Slots 항목으로 이동한다.",
-        "변경할 슬롯의 드롭다운 메뉴를 연다.",
-        "원하는 새 머티리얼 에셋을 선택한다."
+        "상단 메뉴 바에서 File을 클릭한다.",
+        "Find Source를 선택해 탐색기에서 원본 에셋 위치를 연다."
+      ]
+    },
+    {
+      "title": "에디터 레이아웃 불러오기",
+      "steps": [
+        "상단 메뉴 바에서 Window 또는 Layout 관련 메뉴를 연다.",
+        "Load Layout에서 기본 에디터 레이아웃이나 사용자 지정 레이아웃을 선택한다."
       ]
     }
   ],
   "mistakes": [
-    "에디터에서 수정 후 저장을 안 함 → Content Browser에서 Save 버튼을 눌러야 적용된다.",
-    "콜리전을 너무 복잡하게 만듦 → 복잡한 Convex 콜리전은 성능을 떨어뜨리므로 단순한 형태를 조합한다.",
-    "LOD 거리 설정을 잘못함 → 폴리곤 전환 시점이 어색하면 Screen Size 값을 조정한다."
+    "수정 후 에셋 저장을 누락함 → File 메뉴나 Toolbar에서 Save를 눌러 프로젝트에 반영한다.",
+    "복잡한 콜리전을 과도하게 생성함 → 성능 저하를 방지하기 위해 10DOP나 단순화된 형태를 사용한다.",
+    "필요한 패널이 보이지 않음 → Window 메뉴에서 Viewport, Details, Socket Manager 등을 켜서 표시한다."
   ],
   "related": [
     "Nanite",
@@ -98,10 +96,13 @@
     "Static Mesh Editor"
   ],
   "at": "2026-11-05T10:25:09.429668+00:00",
-  "improved_at": "2026-12-19T15:54:38.695743+00:00",
-  "improve_note": "단계와 설명을 자연스러운 평서문으로 다듬고 한국어 어색함을 수정함",
+  "improved_at": "2026-12-24T14:48:20.418320+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 메뉴 바와 콜리전, 창 관리 경로를 정확하게 일치시켰다.",
   "vid_ok": "2026-12-21T18:32:13+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Static%20Mesh%20Editor"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Static%20Mesh%20Editor",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T14:48:20.418320+00:00",
+  "checked_by": "ai-doc"
 }

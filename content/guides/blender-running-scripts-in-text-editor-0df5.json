@@ -5,17 +5,17 @@
   "group": "스크립트",
   "name": "Running scripts in Text Editor",
   "title": "텍스트 에디터에서 Script 실행",
-  "summary": "Blender Text Editor에서 Python Script를 작성하고 실행해 반복 작업을 자동화하는 기능이다. 대량의 오브젝트를 생성하거나 이름을 일괄 변경할 때 쓴다.",
+  "summary": "Blender Text Editor에서 Python Script를 작성하고 Alt + P로 실행해 반복 작업을 자동화하는 기능이다. 코드로 오브젝트를 대량으로 생성하거나 이름을 바꿀 때 쓴다.",
   "when": [
     "동일한 설정의 오브젝트를 대량으로 생성하거나 배치할 때",
-    "수백 개의 오브젝트 이름을 일괄 변경하거나 재질을 한 번에 할당할 때",
+    "수백 개의 오브젝트 이름을 일괄 변경하거나 속성을 수정할 때",
     "반복적인 3D 파이프라인 작업을 코드로 자동화하고 싶을 때"
   ],
   "steps": [
-    "Blender 상단 에디터 타입 변경 메뉴를 열어 Text Editor를 선택합니다.",
-    "Text Editor 창 상단의 New 버튼을 클릭해 새로운 텍스트 파일을 만듭니다.",
-    "텍스트 영역에 실행할 Python 코드를 작성하거나 붙여넣습니다.",
-    "Text 메뉴에서 Run Script를 클릭하거나 Hotkey Alt + P를 눌러 코드를 실행합니다."
+    "상단 Scripting 워크스페이스 탭을 클릭하거나 Shift + F11을 눌러 Text Editor를 엽니다.",
+    "Text 에디터 헤더의 New 버튼을 클릭해 새로운 텍스트 데이터를 생성합니다.",
+    "텍스트 에디터 영역에 실행할 Python 코드를 작성합니다.",
+    "Text 메뉴의 Run Script를 클릭하거나 Alt + P를 눌러 코드를 실행합니다."
   ],
   "params": [
     {
@@ -37,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "선택한 오브젝트 위치에 큐브 대량 생성하기",
+      "title": "큐브 대량 생성하기",
       "steps": [
-        "Text Editor에서 New를 클릭합니다.",
-        "반복문을 이용해 큐브를 생성하는 bpy.ops.mesh.primitive_cube_add 코드를 작성합니다.",
+        "Text Editor에서 New를 클릭해 빈 파일을 만듭니다.",
+        "반복문을 활용해 큐브를 생성하는 bpy.ops.mesh.primitive_cube_add 코드를 입력합니다.",
         "Alt + P를 눌러 Script를 실행하고 3D Viewport에서 결과를 확인합니다."
       ]
     },
     {
-      "title": "모든 오브젝트 이름 일괄 변경하기",
+      "title": "오브젝트 이름 일괄 변경하기",
       "steps": [
-        "Text Editor를 엽니다.",
-        "for obj in bpy.data.objects 구문을 사용하여 이름을 바꾸는 코드를 작성합니다.",
-        "Run Script를 실행하여 Outliner에서 이름이 변경된 것을 확인합니다."
+        "Text Editor를 열고 새 파일을 생성합니다.",
+        "for obj in bpy.data.objects 구문을 사용해 이름을 바꾸는 코드를 작성합니다.",
+        "Run Script를 실행하여 Outliner에서 변경된 이름을 확인합니다."
       ]
     },
     {
       "title": "선택한 오브젝트 삭제하기",
       "steps": [
-        "Text Editor를 엽니다.",
+        "Text Editor에서 새 텍스트 파일을 엽니다.",
         "bpy.ops.object.delete() 코드를 입력합니다.",
         "Alt + P를 눌러 선택된 오브젝트를 삭제합니다."
       ]
     }
   ],
   "mistakes": [
-    "들여쓰기 오류 (IndentationError) → 탭과 스페이스바 혼용을 피하고 일관되게 들여쓰기를 맞춘다.",
-    "모듈 누락 오류 (ModuleNotFoundError) → Blender 내장 Python 환경에 없는 외부 라이브러리 대신 기본 bpy 모듈을 사용한다.",
-    "이름 오타 (NameError) → API 함수나 변수명의 대소문자와 철자가 정확한지 확인한다."
+    "IndentationError (들여쓰기 오류) → 탭과 스페이스바 혼용을 피하고 일관되게 들여쓰기를 맞춘다.",
+    "NameError (이름 오타) → API 함수나 변수명의 대소문자와 철자가 정확한지 확인한다.",
+    "ModuleNotFoundError (모듈 누락) → 외부 라이브러리 대신 Blender 내장 bpy 모듈을 사용한다."
   ],
   "related": [
     "Blender Scripting",
@@ -98,10 +98,13 @@
     ],
     "fix_hint": "코드 예시는 코드 블록 형태로 보기 쉽게 정리하고, UI 메뉴 경로와 단축키(Alt + P)를 명확히 구분하여 작성하세요."
   },
-  "improved_at": "2026-12-19T12:34:02.905035+00:00",
-  "improve_note": "문단 호흡과 어색한 표현을 다듬고 플레이북 지침에 맞게 정리함",
+  "improved_at": "2026-12-24T14:46:23.005242+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Text Editor 열기 단축키(Shift + F11), 스크립트 실행 단축키(Alt + P), 그리고 메뉴 경로를 확인하여 수정함.",
   "vid_ok": "2026-12-21T15:12:15+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Running%20scripts%20in%20Text%20Editor"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Running%20scripts%20in%20Text%20Editor",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T14:46:23.005242+00:00",
+  "checked_by": "ai-doc"
 }

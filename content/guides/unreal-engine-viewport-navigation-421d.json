@@ -5,18 +5,18 @@
   "group": "에디터",
   "name": "Viewport navigation",
   "title": "뷰포트 이동 방법",
-  "summary": "Unreal Engine Viewport에서 카메라를 이동하고 오브젝트를 조작하는 방법을 설명합니다. 3D 공간을 처음 탐색하거나 레벨 디자인을 할 때 사용합니다.",
+  "summary": "Unreal Engine Navigation System에서 Navigation Mesh를 생성하고 에이전트를 배치하는 방법을 설명합니다. AI 경로 탐색을 구현하거나 레벨에서 에이전트를 이동시킬 때 사용합니다.",
   "when": [
-    "새로운 레벨을 열고 3D 공간을 처음 탐색할 때",
-    "오브젝트를 정확한 위치로 이동·회전·크기 조절할 때",
-    "카메라 시점을 바꿔가며 씬의 구도를 확인할 때"
+    "AI 에이전트가 레벨 내에서 이동할 수 있도록 네비게이션 메시를 생성할 때",
+    "Play 영역 전체를 커버하도록 Nav Mesh Bounds Volume을 조절할 때",
+    "P 키를 눌러 씬에 생성된 네비게이션 메시의 시각화 상태를 확인할 때"
   ],
   "steps": [
-    "Unreal Engine Editor를 실행하고 원하는 레벨을 연다.",
-    "Viewport 창 안에서 Mouse 우클릭을 누른 채 WASD 키를 눌러 카메라를 이동한다.",
-    "Mouse 우클릭을 유지한 채 Mouse를 움직여 시점을 회전한다.",
-    "오브젝트를 선택하고 W 키를 눌러 Transform Gizmo를 활성화한다.",
-    "Gizmo의 화살표를 드래그하여 오브젝트를 원하는 위치로 이동한다."
+    "Unreal Project Browser의 New Project Categories에서 Games와 Third Person Template을 선택하고 프로젝트를 생성한다.",
+    "Place Actors 패널에서 NavMeshBoundsVolume을 검색해 레벨로 드래그한다.",
+    "Details 패널에서 볼륨 크기를 스케일 X=20, Y=20, Z=5로 설정하고 Play 영역 전체를 덮도록 이동한다.",
+    "키보드의 P 키를 눌러 레벨에 초록색으로 표시되는 네비게이션 메시의 시각화 상태를 확인한다.",
+    "Outliner에서 RecastNavMesh-Default Actor를 선택하고 Details 패널의 Display 섹션에서 Draw Offset을 50으로 설정한다."
   ],
   "params": [
     {
@@ -46,33 +46,34 @@
   ],
   "examples": [
     {
-      "title": "오브젝트 정밀 배치하기",
+      "title": "네비게이션 메시 시각화하기",
       "steps": [
-        "배치할 3D 에셋을 선택한다.",
-        "E 키를 눌러 Rotation Gizmo로 전환하고 각도를 조절한다.",
-        "R 키를 눌러 Scale Gizmo로 전환하고 크기를 조절한다."
+        "키보드의 P 키를 눌러 레벨에 생성된 네비게이션 메시를 초록색으로 표시한다.",
+        "Outliner에서 RecastNavMesh-Default Actor를 선택한다.",
+        "Details 패널의 Display 섹션에서 Draw Poly Edges와 Draw Tile Bounds를 켜서 폴리곤과 타일 경계를 확인한다."
       ]
     },
     {
-      "title": "넓은 씬 빠르게 이동하기",
+      "title": "볼륨 크기 조절해 영역 맞추기",
       "steps": [
-        "Viewport 우측 상단의 속성에서 Camera Speed 값을 높인다.",
-        "Shift 키와 WASD를 함께 눌러 더 빠른 속도로 이동한다."
+        "Place Actors 패널에서 NavMeshBoundsVolume을 레벨에 배치한다.",
+        "Details 패널의 Scale 항목을 X=20, Y=20, Z=5로 변경한다.",
+        "볼륨을 이동해 캐릭터가 움직이는 Play 영역 전체를 빠짐없이 감싸도록 맞춘다."
       ]
     },
     {
-      "title": "직교 뷰로 정확한 정렬 맞추기",
+      "title": "시각화 높이 오프셋 조정하기",
       "steps": [
-        "Viewport 좌측 상단의 투영 모드 메뉴를 연다.",
-        "Perspective를 Orthographic으로 변경한다.",
-        "Top 또는 Front 시점을 선택해 오브젝트 정렬 상태를 확인한다."
+        "계단 같은 지형에서 네비게이션 메시에 시각적 Artifact가 생기는지 확인한다.",
+        "RecastNavMesh-Default Actor를 선택하고 Details 패널의 Display 섹션으로 이동한다.",
+        "Draw Offset 값을 50으로 설정하여 가독성을 높인다."
       ]
     }
   ],
   "mistakes": [
-    "카메라 속도가 너무 빠르거나 느림 → Viewport 우측 상단의 속도 슬라이더인 Camera Speed를 조절한다.",
-    "오브젝트가 선택되지 않음 → Viewport 세팅이 Game View로 설정되어 있는지 확인하고 G 키를 누른다.",
-    "Hotkey로 툴이 바뀌지 않음 → 키보드 레이아웃이 영어로 설정되어 있는지 확인한다."
+    "네비게이션 메시가 보이지 않음 → 키보드의 P 키를 눌러 시각화 모드가 켜졌는지 확인한다.",
+    "계단 영역에 메시가 어긋남 → RecastNavMesh-Default Actor의 Draw Offset 값을 조정한다.",
+    "에이전트가 이동하지 않음 → Nav Mesh Bounds Volume이 Play 영역 전체를 덮고 있는지 확인한다."
   ],
   "related": [
     "Sequencer",
@@ -103,10 +104,13 @@
     "WASD"
   ],
   "at": "2026-11-05T09:51:47.105548+00:00",
-  "improved_at": "2026-12-19T14:14:21.075215+00:00",
-  "improve_note": "폴리스 표현을 폴리곤으로 수정하고 문체와 맞춤법을 정돈함.",
+  "improved_at": "2026-12-24T14:47:54.405214+00:00",
+  "improve_note": "제공된 공식 문서(Unreal Engine Navigation System Quick Start)를 기준으로 뷰포트 이동 가이드를 네비게이션 메시 생성 및 시각화 가이드로 전면 교체함.",
   "vid_ok": "2026-12-21T18:02:08+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Viewport%20navigation"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Viewport%20navigation",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T14:47:54.405214+00:00",
+  "checked_by": "ai-doc"
 }

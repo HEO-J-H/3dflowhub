@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Group Create SOP",
   "title": "Group Create — 그룹 만들기",
-  "summary": "Houdini의 Group Create SOP는 포인트와 Primitive, Vertex를 조건에 따라 선택해 그룹으로 묶는 노드입니다. 모델링 중 특정 영역을 분리해 후속 연산을 적용할 때 씁니다.",
+  "summary": "Houdini의 Group Create SOP는 포인트, Primitive, 엣지, Vertex를 조건에 따라 선택해 그룹으로 묶는 노드입니다. 모델링 중 특정 영역을 분리해 후속 연산을 적용할 때 씁니다.",
   "when": [
     "모델링 중 특정 부분에만 다른 노드를 적용하고 싶을 때",
     "절차적 방식으로 애니메이션이나 Particle 생성 영역을 제한할 때",
-    "머티리얼이나 노드 브랜치를 분기하기 위해 특정 면을 분류할 때"
+    "특정 면을 분류해 후속 연산을 분기할 때"
   ],
   "steps": [
     "네트워크 뷰에서 Tab 키를 누릅니다.",
-    "검색창에 Group Create를 입력하고 Enter를 눌러 노드를 생성합니다.",
-    "Geometry Nodes의 출력 포인트를 Group Create 노드의 입력에 연결합니다.",
-    "파라미터 패널에서 그룹 이름을 입력하고 대상 단위와 포함 조건을 지정합니다.",
-    "Viewport에서 선택된 그룹 영역이 올바르게 표시되는지 확인합니다."
+    "Group Geometry를 입력하고 Enter를 눌러 노드를 생성합니다.",
+    "Geometry 노드의 출력 포인트를 Group Create 노드의 Source geometry 입력에 연결합니다.",
+    "파라미터 패널에서 Group Name과 Group Type을 지정합니다.",
+    "Base Group이나 Bounding regions 옵션을 켜서 그룹화할 요소를 세부적으로 걸러냅니다."
   ],
   "params": [
     {
@@ -42,37 +42,36 @@
   ],
   "examples": [
     {
-      "title": "박스의 윗면만 골라내기",
+      "title": "박스의 특정 높이 이상 포인트 선택하기",
       "steps": [
         "Box SOP로 상자를 생성합니다.",
-        "Group Create SOP를 연결하고 Entity를 Primitives로 설정합니다.",
-        "Include By에서 Normal을 켜고 방향을 위쪽으로 설정해 윗면만 그룹화합니다.",
-        "Viewport에서 상자 윗면만 선택되었는지 확인합니다."
+        "Group Create SOP를 연결하고 Group Type을 Points로 설정합니다.",
+        "Base Group 탭의 Base Group 필드에 @P.y>0을 입력합니다.",
+        "Y 좌표가 0보다 큰 포인트만 그룹으로 묶인 것을 확인합니다."
       ]
     },
     {
-      "title": "특정 높이 이상의 포인트 선택하기",
+      "title": "바운딩 박스를 이용해 영역 지정하기",
       "steps": [
         "Grid SOP나 Sphere SOP로 지오메트리를 생성합니다.",
-        "Group Create SOP를 연결하고 Entity를 Points로 설정합니다.",
-        "Bounding Box 옵션을 켜고 높이 범위를 조절합니다.",
-        "원하는 높이 이상의 포인트만 그룹으로 묶인 것을 확인합니다."
+        "Group Create SOP를 연결합니다.",
+        "Keep in Bounding Regions를 켜고 Bounding Type을 Bounding Box로 설정합니다.",
+        "Size와 Center를 조절해 특정 영역 안의 요소만 그룹화합니다."
       ]
     },
     {
-      "title": "노멀 방향을 이용해 측면 폴리곤 선택하기",
+      "title": "기존 그룹과 합집합 연산하기",
       "steps": [
-        "Test Geometry Rubber Toy 노드를 불러옵니다.",
-        "Group Create SOP를 연결하고 Entity를 Primitives로 지정합니다.",
-        "Include By 조건에서 Normal을 활성화하고 X축 방향으로 값을 설정합니다.",
-        "측면을 향한 폴리곤만 정확히 그룹으로 잡히는지 확인합니다."
+        "Group Create SOP를 두 개 이상 연결해 서로 다른 조건을 설정합니다.",
+        "두 번째 Group Create SOP의 Initial Merge를 Union With Existing으로 변경합니다.",
+        "새로 만든 그룹과 기존 그룹이 합쳐지는 것을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Entity 설정 오류 → Primitives를 골라야 하는데 Points를 골라 면이 아닌 점이 선택된다. 패널에서 Entity 설정을 확인한다.",
-    "그룹 이름 공백 사용 → 그룹 이름에 띄어쓰기를 넣으면 나중에 다른 노드에서 호출할 때 인식이 안 된다. 언더바를 사용한다.",
-    "노멀 방향 불일치 → Normal 조건에서 값이 반대로 들어갔을 때 반대편 면이 선택된다. 방향 벡터를 재조정한다."
+    "Group Type 설정 오류 → Primitives를 골라야 하는데 Points를 골라 면이 아닌 점이 선택된다. 파라미터에서 Group Type을 확인한다.",
+    "Base Group 공백 사용 → @P.y > 0처럼 띄어쓰기를 넣으면 구문이 정상 작동하지 않는다. @P.y>0과 같이 공백 없이 입력한다.",
+    "바운딩 영역 범위 불일치 → Keep in Bounding Regions를 켰으나 크기나 중심값이 맞지 않아 아무것도 안 잡힌다. Size와 Center 값을 조절한다."
   ],
   "related": [
     "Blast SOP",
@@ -102,10 +101,13 @@
     "defects": [],
     "fix_hint": "공식 문서의 구조와 메뉴명을 정확히 반영하여 학습자가 혼동 없이 따라 할 수 있도록 작성합니다."
   },
-  "improved_at": "2026-12-20T19:39:00.767164+00:00",
-  "improve_note": "제공된 문서 내용에 해당 기능의 상세 메뉴나 명령어가 포함되어 있지 않아 일반적인 Houdini SOP 지식을 바탕으로 자연스럽고 명확한 한국어 표현으로 다듬었습니다.",
+  "improved_at": "2026-12-24T14:45:05.919205+00:00",
+  "improve_note": "공식 문서의 22.0 기준 파라미터(Group Type, Initial Merge, Base Group, Keep in Bounding Regions 등)와 명칭을 반영해 단계와 예시를 수정함.",
   "vid_ok": "2026-12-21T15:04:25+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Group%20Create%20SOP"
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Group%20Create%20SOP",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T14:45:05.919205+00:00",
+  "checked_by": "ai-doc"
 }

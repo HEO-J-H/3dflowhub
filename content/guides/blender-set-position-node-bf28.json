@@ -12,11 +12,11 @@
     "조건에 따라 점들의 위치를 실시간으로 밀어내거나 모을 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Modifier Properties 패널에서 Geometry Nodes Modifier를 추가합니다.",
-    "Geometry Nodes 에디터 창을 열고 New 버튼을 눌러 새 노드 네트워크를 만듭니다.",
+    "Modifiers 패널에서 Add Modifier를 누르고 Geometry Nodes를 선택합니다.",
+    "Geometry Nodes 에디터에서 New를 눌러 새 노드 네트워크를 만듭니다.",
     "Shift+A를 누르고 검색창에서 Set Position을 입력해 노드를 생성합니다.",
-    "Group Input과 Group Output 노드 사이의 연결선에 Set Position 노드를 연결합니다.",
-    "Offset이나 Position 값을 조절해 오브젝트의 형태가 변하는 것을 확인합니다."
+    "Group Input과 Group Output 노드 사이의 링크에 Set Position 노드를 배치합니다.",
+    "Offset이나 Position 값을 조절해 오브젝트의 위치 변화를 확인합니다."
   ],
   "params": [
     {
@@ -36,15 +36,15 @@
     {
       "title": "노이즈 텍스처로 표면 울렁이기",
       "steps": [
-        "Grid나 Plane 오브젝트에 Geometry Nodes를 적용합니다.",
+        "Grid 오브젝트에 Geometry Nodes Modifier를 추가합니다.",
         "Tex Noise 노드를 생성해 Set Position 노드의 Offset 입력에 연결합니다.",
-        "노이즈의 Scale과 Detail을 조절해 표면 왜곡을 만듭니다."
+        "Scale과 Detail 값을 조절해 표면의 왜곡 정도를 맞춥니다."
       ]
     },
     {
       "title": "특정 영역만 위로 밀어내기",
       "steps": [
-        "Position 노드나 Gradient 데이터를 Set Position의 Selection에 연결합니다.",
+        "Selection 입력에 Mask 데이터를 연결해 특정 영역을 지정합니다.",
         "Offset 입력에 Z축 방향 벡터 값을 더해줍니다.",
         "선택된 영역의 정점만 위로 솟아오르는 형태를 완성합니다."
       ]
@@ -52,16 +52,16 @@
     {
       "title": "Instance 위치 무작위로 흩뿌리기",
       "steps": [
-        "Distribute Points on Faces로 생성한 Instance에 Set Position 노드를 연결합니다.",
+        "Instance가 포함된 지오메트리 흐름에 Set Position 노드를 연결합니다.",
         "Random Value 노드를 만들어 Set Position의 Offset에 연결합니다.",
-        "Vector Min과 Max를 조절해 Instance가 무작위 위치에 퍼지도록 만듭니다."
+        "Min과 Max 값을 조절해 Instance가 무작위 위치에 퍼지도록 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트가 부드럽게 변형되지 않아요 → Mesh에 Subdivision Surface 노드를 추가해 면을 더 쪼갭니다.",
-    "오브젝트가 엉뚱한 위치로 사라져요 → Offset 대신 절대 좌표를 입력하는 Position에 값을 넣었는지 확인합니다.",
-    "노이즈를 연결했는데 표면이 꿈틀거리지 않아요 → Tex Noise 노드의 Vector 입력을 Position과 연결했는지 확인합니다."
+    "노이즈를 연결했는데 표면이 꿈틀거리지 않아요 → Tex Noise 노드의 Vector 입력에 Position 노드를 연결합니다.",
+    "오브젝트가 엉뚱한 위치로 사라져요 → Offset 대신 절대 좌표를 받는 Position에 잘못 값을 넣었는지 확인합니다.",
+    "오브젝트가 부드럽게 변형되지 않아요 → Mesh에 Subdivision Surface 노드를 추가해 면을 더 쪼갭니다."
   ],
   "related": [
     "Geometry Nodes",
@@ -93,10 +93,13 @@
     "Search"
   ],
   "at": "2026-11-04T14:59:18.842832+00:00",
-  "improved_at": "2026-12-19T05:53:30.558331+00:00",
-  "improve_note": "한국어 표현을 다듬고 불필요한 반복 수식을 정리함",
+  "improved_at": "2026-12-24T14:45:25.370114+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 단계를 다듬고 불필요한 표현을 정제함",
   "vid_ok": "2026-12-21T17:42:13+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Set%20Position%20node"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Set%20Position%20node",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T14:45:25.370114+00:00",
+  "checked_by": "ai-doc"
 }

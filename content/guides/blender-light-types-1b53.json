@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Light types",
   "title": "조명 종류(Point·Sun·Spot·Area)",
-  "summary": "Blender의 Light Types는 씬의 분위기와 그림자를 연출하는 4가지 조명(Point, Sun, Spot, Area) 기능으로, 실내외 3D 환경에서 광원을 배치할 때 쓴다.",
+  "summary": "Blender의 Light Types 기능은 씬의 조명과 그림자를 연출하는 Point, Area, Sun 등의 광원 종류를 설정할 때 쓰며, 실내외 3D 환경을 구축할 때 활용한다.",
   "when": [
-    "어두운 실내 장면에 방 안을 밝히는 전구 표현이 필요할 때",
-    "야외 풍경에 태양광과 자연스러운 그림자를 만들고 싶을 때",
-    "특정 오브젝트나 무대 위를 집중적으로 비추는 연출이 필요할 때"
+    "실내 전구나 스탠드 같은 단일 광원을 배치하고 싶을 때",
+    "창문이나 형광등 같은 면 광원을 표현하고 싶을 때",
+    "야외 풍경에 일정한 방향의 태양광을 비추고 싶을 때"
   ],
   "steps": [
-    "Viewport에서 Shift + A 키를 누른다.",
-    "Light 메뉴에서 Point, Sun, Spot, Area 중 원하는 조명을 선택한다.",
-    "G와 R 키를 눌러 조명의 위치와 각도를 맞춘다.",
-    "Properties 패널에서 Object Data Properties 탭을 연다.",
-    "Power와 Color 값을 조절해 광원의 밝기와 색상을 맞춘다."
+    "Shift + A 키를 누른다.",
+    "Light 메뉴에서 원하는 조명 종류를 선택한다.",
+    "Properties 패널의 Object Data Properties 탭을 연다.",
+    "Power 값을 조절해 광원의 밝기를 맞춘다.",
+    "Color 또는 Temperature 값을 조절해 빛의 색상을 바꾼다."
   ],
   "params": [
     {
@@ -46,34 +46,31 @@
   ],
   "examples": [
     {
-      "title": "실내 스탠드 조명 연출",
+      "title": "실내 스탠드 전구 배치",
       "steps": [
-        "Shift + A로 Point Light를 추가하고 스탠드 위치로 옮긴다.",
-        "Object Data Properties에서 Power 값을 높여 밝기를 올린다.",
-        "Radius 값을 키워 그림자의 경계를 부드럽게 만든다."
+        "Shift + A 키를 눌러 Point Light를 생성한다.",
+        "Object Data Properties 탭에서 Power 값을 높여 밝기를 조절한다."
+      ]
+    },
+    {
+      "title": "창문 자연광 연출",
+      "steps": [
+        "Shift + A 키를 눌러 Area Light를 생성한다.",
+        "Shape을 Rectangle로 지정하고 크기를 창문 크기에 맞춘다."
       ]
     },
     {
       "title": "야외 태양광 세팅",
       "steps": [
-        "Shift + A로 Sun Light를 추가한다.",
-        "R 키를 이용해 태양의 각도와 그림자 방향을 회전한다.",
-        "Power 값을 환경에 맞게 조절한다."
-      ]
-    },
-    {
-      "title": "무대 스포트라이트 연출",
-      "steps": [
-        "Shift + A로 Spot Light를 추가하고 인물 위쪽에 배치한다.",
-        "R 키로 조명 방향을 인물 쪽으로 맞춘다.",
-        "Beam Angle 값을 조절해 빛의 폭을 좁힌다."
+        "Shift + A 키를 눌러 Sun Light를 생성한다.",
+        "R 키를 눌러 태양의 각도와 그림자 방향을 회전한다."
       ]
     }
   ],
   "mistakes": [
     "조명이 너무 어두워요 → Power 값이 너무 낮기 때문이며 값을 높인다.",
-    "그림자가 너무 딱딱해요 → Radius 값이 0일 때 발생하므로 값을 키운다.",
-    "원하지 않는 오브젝트까지 비쳐요 → Light Linking 기능으로 특정 오브젝트만 지정한다."
+    "그림자 경계가 너무 딱딱해요 → Area Light의 크기를 키우거나 샘플링 범위를 넓힌다.",
+    "태양광 위치를 옮겼는데 결과가 같아요 → Sun Light는 위치가 렌더링에 영향을 주지 않으므로 회전값만 조절한다."
   ],
   "related": [
     "World Lighting",
@@ -93,10 +90,13 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-04T08:08:59.843770+00:00",
-  "improved_at": "2026-12-18T16:35:55.435737+00:00",
-  "improve_note": "한국어 윤문 및 검색 최적화 가이드 준수",
+  "improved_at": "2026-12-24T14:44:40.615963+00:00",
+  "improve_note": "문서에 기반하여 Light Types의 주요 파라미터와 Point, Area, Sun 조명의 특징을 반영하고 불필요한 추측 표현을 다듬음",
   "vid_ok": "2026-12-21T18:21:52+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Light%20types"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Light%20types",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T14:44:40.615963+00:00",
+  "checked_by": "ai-doc"
 }

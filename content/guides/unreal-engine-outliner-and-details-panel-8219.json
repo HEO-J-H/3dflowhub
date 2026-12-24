@@ -5,17 +5,17 @@
   "group": "에디터",
   "name": "Outliner and Details panel",
   "title": "Outliner·Details 패널",
-  "summary": "Unreal Engine의 Outliner와 Details 패널은 씬 내 액터의 계층 구조를 관리하고 선택한 오브젝트의 속성을 수정하는 UI다. 레벨 디자인과 오브젝트 배치 작업을 할 때 쓴다.",
+  "summary": "Unreal Engine의 Details 패널과 World Outliner에서 액터의 속성을 수정하고 계층 구조를 관리하는 기능이다. 레벨 디자인과 오브젝트 배치 작업을 할 때 쓴다.",
   "when": [
     "씬에 배치된 수많은 액터의 계층 구조를 정리하고 그룹화할 때",
     "선택한 오브젝트의 위치, 회전, 스케일 값을 정확하게 수정할 때",
-    "오브젝트별 상세 컴포넌트와 설정을 변경할 때"
+    "Details 패널에서 액터의 속성과 머티리얼을 확인하고 변경할 때"
   ],
   "steps": [
-    "Unreal Engine 에디터 화면에서 Outliner 패널과 Details 패널의 기본 배치 위치를 확인한다.",
-    "Outliner 패널에서 검색창을 쓰거나 액터를 클릭해 편집할 오브젝트를 선택한다.",
-    "Viewport나 Outliner에서 액터를 골라 Details 패널에 해당 오브젝트의 속성을 띄운다.",
-    "Details 패널 상단의 Transform 항목에서 위치, 회전, 스케일 값을 입력해 정밀하게 배치한다."
+    "Unreal Engine 에디터 화면에서 Viewport나 World Outliner 패널에서 편집할 액터를 선택한다.",
+    "Details 패널 상단의 텍스트 상자에 액터 이름을 직접 입력하여 변경한다.",
+    "Details 패널의 Transform 항목에서 위치, 회전, 스케일 값을 입력해 오브젝트를 정밀하게 배치한다.",
+    "Details 패널의 Search Details 검색창에 파라미터 이름을 입력해 원하는 속성을 빠르게 필터링한다."
   ],
   "params": [
     {
@@ -45,33 +45,34 @@
   ],
   "examples": [
     {
-      "title": "여러 오브젝트를 폴더로 묶어 관리하기",
+      "title": "Details 패널에서 액터 이름 변경하기",
       "steps": [
-        "Outliner 패널에서 Ctrl 키를 누르고 정리할 액터들을 다중 선택한다.",
-        "우클릭하여 Create Folder를 누르고 폴더 이름을 입력한다.",
-        "선택한 액터들을 새로 만든 폴더로 드래그해 계층 구조를 정리한다."
+        "World Outliner나 Viewport에서 이름을 바꿀 액터를 클릭한다.",
+        "Details 패널 상단의 텍스트 상자에 새로운 이름을 입력한다.",
+        "World Outliner 패널의 검색 기능을 통해 변경된 이름으로 액터가 잘 검색되는지 확인한다."
       ]
     },
     {
-      "title": "Details 패널에서 액터 위치 초기화하기",
+      "title": "속성 검색창으로 원하는 파라미터 찾기",
       "steps": [
-        "위치를 변경할 액터를 Outliner나 Viewport에서 선택한다.",
-        "Details 패널의 Transform 항목 우측에 있는 Reset to Default 아이콘을 누른다.",
-        "Location 값이 (0, 0, 0)으로 초기화되었는지 확인한다."
+        "Details 패널 상단의 Search Details 검색창에 찾으려는 속성 이름을 입력한다.",
+        "실시간으로 필터링된 목록에서 원하는 세부 파라미터 값을 수정한다.",
+        "검색을 마친 뒤 검색창 우측의 버튼을 눌러 필터를 지운다."
       ]
     },
     {
-      "title": "검색창으로 원하는 속성 빠르게 찾기",
+      "title": "변경한 속성값을 기본값으로 초기화하기",
       "steps": [
-        "Details 패널 상단의 검색창에 찾으려는 파라미터 이름을 입력한다.",
-        "필터링된 목록에서 원하는 세부 속성 값을 바로 수정한다."
+        "기본값과 달라진 속성 옆에 표시되는 초기화 아이콘을 누른다.",
+        "메뉴에서 속성값 초기화 옵션을 선택한다.",
+        "속성이 원래의 기본값으로 돌아가고 초기화 아이콘이 사라졌는지 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "원하는 오브젝트가 선택되지 않아 엉뚱한 액터의 값이 수정됨 → Outliner 패널에서 올바른 액터 이름이 선택되었는지 먼저 확인한다.",
-    "Details 패널 검색창에 오타가 있어 파라미터가 안 나옴 → 검색창 필터를 지우고 상위 카테고리를 직접 펼쳐서 찾는다.",
-    "Outliner에서 계층 구조가 꼬여 자식 오브젝트가 이상하게 움직임 → 드래그 앤 드롭으로 부모-자식 관계를 재설정한다."
+    "속성이 보이지 않음 → Details 패널 검색창에 필터 텍스트가 남아 있는지 확인하고 지운다.",
+    "수정이 불가능한 속성임 → EditConst로 선언된 속성인지 확인한다.",
+    "조건부 속성이 활성화되지 않음 → 편집 조건(Edit Condition)에 연결된 다른 변수의 값이 올바른지 확인한다."
   ],
   "related": [
     "Content Browser",
@@ -100,10 +101,13 @@
     "Details"
   ],
   "at": "2026-11-05T10:01:29.400314+00:00",
-  "improved_at": "2026-12-19T14:14:26.450090+00:00",
-  "improve_note": "문서 내 UI 이름과 단계 흐름을 유지하며 한국어 자연스러움을 보완함",
+  "improved_at": "2026-12-24T14:47:58.110281+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Details 패널의 이름 변경, 검색 필터, 기본값 초기화, 편집 조건 및 EditConst 속성 설명으로 단계를 수정함",
   "vid_ok": "2026-12-21T17:12:14+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Outliner%20and%20Details%20panel"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Outliner%20and%20Details%20panel",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T14:47:58.110281+00:00",
+  "checked_by": "ai-doc"
 }

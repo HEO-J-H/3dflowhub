@@ -5,17 +5,17 @@
   "group": "에디터",
   "name": "Static Mesh import (FBX)",
   "title": "Static Mesh 가져오기(FBX)",
-  "summary": "FBX 포맷의 3D 모델을 Unreal Engine 콘텐츠 브라우저로 가져와 실시간 렌더링에 쓸 수 있는 Static Mesh로 변환합니다. 외부 디지털 콘텐츠 제작(DCC) 툴에서 만든 에셋의 좌표계와 충돌 설정을 정리할 때 씁니다.",
+  "summary": "FBX 콘텐츠 파이프라인을 사용해 3D Application의 Static Mesh를 Unreal Engine으로 가져옵니다. 외부 3D 모델을 게임 씬에 배치할 에셋으로 전환할 때 씁니다.",
   "when": [
-    "외부 3D DCC에서 만든 배경이나 프랍 에셋을 Unreal Engine으로 가져올 때",
-    "Import 과정에서 미터법 단위나 회전 축을 올바르게 맞추고 싶을 때",
-    "모델의 표면 법선이나 라이트맵 자외선(UV)을 검증하고 생성해야 할 때"
+    "외부 3D DCC에서 제작한 Static Mesh를 Unreal Engine으로 처음 가져올 때",
+    "여러 개의 개별 메쉬를 하나의 에셋으로 결합하거나 각각 분리해서 가져올 때",
+    "메쉬와 함께 저장된 머티리얼과 텍스처를 에디터로 불러와 연결할 때"
   ],
   "steps": [
-    "콘텐츠 브라우저에서 에셋을 저장할 폴더를 열고 상단의 Import 버튼을 누르거나 FBX 파일을 Mouse로 끌어다 놓습니다.",
-    "파일 탐색기 창이 열리면 대상 FBX 파일을 선택해 FBX Import 옵션 창을 띄웁니다.",
-    "Mesh 섹션에서 Static Mesh 설정을 확인하고 Transform 항목에서 스케일과 회전 값을 조정합니다.",
-    "Normals & Tangents 설정에서 법선 계산 방식을 지정한 뒤 하단의 Import를 누릅니다."
+    "콘텐츠 브라우저에서 에셋을 저장할 대상 폴더로 이동합니다.",
+    "콘텐츠 브라우저의 Add/Import 버튼을 누르고 Import를 선택하거나, Windows 탐색기에서 FBX 파일을 드래그하여 콘텐츠 브라우저에 놓습니다.",
+    "열린 파일 브라우저 창에서 가져올 FBX 파일을 선택합니다.",
+    "FBX Import Dialog 창에서 필요한 옵션을 확인하고 Import 버튼을 누릅니다."
   ],
   "params": [
     {
@@ -45,35 +45,34 @@
   ],
   "examples": [
     {
-      "title": "건축물 외부 벤치 소품 Import",
+      "title": "단일 Static Mesh 파일 가져오기",
       "steps": [
-        "Blender에서 제작한 벤치 모델을 FBX 파일로 내보냅니다.",
-        "콘텐츠 브라우저로 파일을 드래그하여 Import 창을 엽니다.",
-        "Combine Meshes를 켜서 하나의 메쉬로 합치고 Auto Generate Collision을 체크합니다.",
-        "Import를 눌러 씬에 배치할 프랍을 완성합니다."
+        "콘텐츠 브라우저의 Add/Import 버튼을 클릭하고 Import를 선택합니다.",
+        "파일 탐색기에서 가져올 FBX 파일을 찾아 선택합니다.",
+        "기본 설정 값을 유지한 채 Import 버튼을 눌러 에셋을 생성합니다."
       ]
     },
     {
-      "title": "정밀한 충돌 판정이 필요한 문 오브젝트",
+      "title": "여러 메쉬를 하나로 합쳐서 가져오기",
       "steps": [
-        "문 모델을 FBX로 가져올 때 Auto Generate Collision을 끕니다.",
-        "정교한 충돌 처리를 위해 3D DCC에서 별도의 충돌용 메쉬를 함께 제작합니다.",
-        "Materials 옵션에서 원본 재질 설정을 유지한 채 에셋을 불러옵니다."
+        "여러 개의 분리된 메쉬가 포함된 FBX 파일을 선택해 Import 창을 엽니다.",
+        "Import 옵션에서 Combine Meshes 설정 항목을 활성화합니다.",
+        "Import를 눌러 여러 메쉬가 결합된 하나의 Static Mesh로 가져옵니다."
       ]
     },
     {
-      "title": "반복 배치되는 모듈형 벽체 에셋",
+      "title": "외부 파일 드래그 앤 드롭으로 가져오기",
       "steps": [
-        "벽체 FBX 파일을 선택해 Import 창을 엽니다.",
-        "피벗 위치와 스케일을 확인하고 Transform 값을 조정합니다.",
-        "Generate Lightmap UVs 옵션을 켜서 라이트맵 오류를 방지합니다."
+        "Windows 탐색기에서 가져올 FBX 파일을 Mouse로 클릭해 유지합니다.",
+        "Unreal Engine의 콘텐츠 브라우저 창으로 파일을 끌어다 놓습니다.",
+        "자동으로 나타나는 Import Dialog에서 설정을 확인하고 가져옵니다."
       ]
     }
   ],
   "mistakes": [
-    "크기가 너무 작거나 크게 나옴 → Import Uniform Scale 값을 변경하여 다시 임포트한다.",
-    "모델이 누워 있거나 방향이 잘못됨 → DCC Export 시 Z축이 위를 향하는 설정(Z-up)을 확인한다.",
-    "표면이 검게 깨지거나 빛이 이상하게 맺힘 → Normals Import Method를 수정하거나 DCC에서 노멀을 재계산한다."
+    "FBX 버전 불일치로 인한 오류 → Unreal Engine FBX 파이프라인이 지원하는 FBX 2020.2 버전으로 Export를 다시 진행한다.",
+    "다중 메쉬 충돌 누락 → 하나의 파일에 여러 메쉬와 커스텀 충돌이 있을 때는 첫 번째 메쉬의 충돌만 가져와지므로 별도 파일로 분리한다.",
+    "텍스처 미연결 → 머티리얼과 텍스처는 함께 가져와지지만 Color와 Normal 외의 맵은 수동으로 머티리얼 에디터에서 연결한다."
   ],
   "related": [
     "Static Mesh Editor",
@@ -100,10 +99,13 @@
     "Static Mesh"
   ],
   "at": "2026-11-05T10:15:05.599191+00:00",
-  "improved_at": "2026-12-19T15:54:32.101065+00:00",
-  "improve_note": "단계(steps) 구체화 및 어색한 번역투 표현을 자연스러운 한국어 UI 조작 문구로 다듬음",
+  "improved_at": "2026-12-24T14:48:01.141245+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 일반 지식 기반 단계를 수정하고, 버전 및 충돌 제한 사항을 반영함",
   "vid_ok": "2026-12-21T18:32:14+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Static%20Mesh%20import%20%28FBX%29"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Static%20Mesh%20import%20%28FBX%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T14:48:01.141245+00:00",
+  "checked_by": "ai-doc"
 }
