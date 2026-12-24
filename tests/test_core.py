@@ -396,6 +396,17 @@ def test_offtopic_article_is_skipped(monkeypatch):
                         '"sections": [{"heading": "h", "body": "b"}]}')
     assert core.summarize({"title": "Weather", "url": "https://ex.com/w", "hint_domain": "VFX", "rss_summary": ""}) is None
 
+def test_filter_off_topic():
+    # 3D 무관한 개발자 피드, 로보틱스/자율주행, 비-3D 인프라 뉴스는 철저히 필터링되는지 검증
+    assert core.filter_off_topic("Nvidia Autonomous Vehicle Robotics Platform Update") is True
+    assert core.filter_off_topic("Data center cloud computing infrastructure expansion") is True
+    assert core.filter_off_topic("Latest smartphone hardware review and specs") is True
+    
+    # 실무 3D, Blender, Maya, 3ds Max 등 핵심 3D 콘텐츠는 필터링되지 않아야 함 (False 반환)
+    assert core.filter_off_topic("Blender 5.0 Geometry Nodes and Python Scripting Tutorial") is False
+    assert core.filter_off_topic("Autodesk Maya character rigging and V-Ray rendering workflow") is False
+
+
 def test_filter_offtopic_news():
     cands = [
         {"title": "Blender 5.0 Release Notes", "rss_summary": "New features", "url": "https://example.com/1"},
