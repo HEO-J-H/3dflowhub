@@ -5,18 +5,17 @@
   "group": "시뮬레이션",
   "name": "FLIP fluids basics",
   "title": "FLIP — 액체 기초",
-  "summary": "Houdini FLIP fluids 시스템으로 물, 폭포, 점성 유체의 물리적 거동을 시뮬레이션하고 표면 메시로 변환합니다. 액체와 충돌체 상호작용을 제작할 때 사용합니다.",
+  "summary": "Houdini FLIP Fluid Object Dynamics 노드로 입자 기반 유체의 Resolution와 초기 속도, 충돌 물리 속성을 설정하는 방법을 다룬다. 시뮬레이션의 디테일과 성능을 조절할 때 사용한다.",
   "when": [
-    "파도, 물줄기, 폭포 등 사실적인 액체 움직임을 만들 때",
-    "그릇에 물이 담기거나 물체와 상호작용하는 유체 효과를 제작할 때",
-    "꿀, 진흙 등 점도가 높은 액체의 끈적한 물리 반응을 시뮬레이션할 때"
+    "입자 간격을 조절해 유체 시뮬레이션의 Resolution와 속도를 최적화할 때",
+    "초기 속도나 점성 및 충돌 영역 속성을 설정할 때",
+    "기존 시뮬레이션을 다시 시작하거나 여러 유체 객체를 결합할 때"
   ],
   "steps": [
-    "Geometry 노드를 만들고 안으로 들어간다.",
-    "Tab 키를 누르고 FLIP Tank 노드를 생성해 액체 영역과 소스를 잡는다.",
-    "flipsolver 노드에서 Particle Separation 값과 중력을 조절해 디테일을 맞춘다.",
-    "File Cache 노드를 연결해 시뮬레이션 결과를 디스크에 저장한다.",
-    "Particle Fluid Surface 노드를 연결해 입자를 폴리곤 메시로 바꾼다."
+    "DOP 네트워크 안에서 Tab 키를 누르고 Particle Fluid Object 노드를 생성한다.",
+    "Properties 탭의 Particle Separation 값을 조절해 입자 간격과 Resolution를 설정한다.",
+    "Physical 탭에서 Density와 Viscosity 값을 입력해 유체의 밀도와 점성을 정의한다.",
+    "Collisions 탭의 Volume Offset을 조절해 충돌체와의 간격을 맞춘다."
   ],
   "params": [
     {
@@ -42,34 +41,31 @@
   ],
   "examples": [
     {
-      "title": "컵에 물이 채워지는 시뮬레이션",
+      "title": "입자 간격 조절로 시뮬레이션 속도 최적화하기",
       "steps": [
-        "FLIP Tank로 기본 물 영역을 설정한다.",
-        "컵 모델을 충돌 객체로 가져와 FLIP 네트워크에 연결한다.",
-        "File Cache 노드로 시뮬레이션을 베이크한다."
+        "Particle Fluid Object 노드의 Particle Separation 값을 높인다.",
+        "입자 수가 줄어들어 시뮬레이션 연산 속도가 빨라지는 것을 확인한다."
       ]
     },
     {
-      "title": "장애물에 부딪히는 파도",
+      "title": "점성 속성 추가하기",
       "steps": [
-        "FLIP Tank 소스를 조절해 물줄기를 발사한다.",
-        "바위 형태의 정적 객체를 경로에 배치한다.",
-        "Particle Fluid Surface로 물 표면을 생성한다."
+        "Add Viscosity Attribute 옵션을 켜서 점성 속성을 활성화한다.",
+        "기본값 1을 유지해 전역 점성 설정이 입자에 반영되도록 한다."
       ]
     },
     {
-      "title": "점성이 높은 꿀 흐르기",
+      "title": "기존 시뮬레이션에 유체 결합하기",
       "steps": [
-        "FLIP Source 노드를 이용해 유체를 생성한다.",
-        "DOP 네트워크의 flipsolver에서 Viscosity 값을 높인다.",
-        "캐시를 저장한 뒤 메시를 부드럽게 다듬는다."
+        "기존 입자 지오메트리를 불러와 Particle Fluid Object 노드에 연결한다.",
+        "Initialize Velocity와 관련 초기화 옵션을 조절해 기존 데이터를 유지한다."
       ]
     }
   ],
   "mistakes": [
-    "Particle Separation 값을 너무 낮게 설정함 → 시뮬레이션 속도가 지나치게 느려지므로 초기 작업은 큰 값으로 테스트하세요.",
-    "캐시를 저장하지 않고 Viewport를 재생함 → 프레임이 건너뛰어 정확한 결과를 볼 수 없으므로 File Cache를 사용하세요.",
-    "충돌체의 법선이 뒤집혀 있음 → 물이 객체 내부로 새어나가므로 Mesh의 Normal을 확인하고 바깥쪽으로 정렬하세요."
+    "Particle Separation 값을 너무 낮게 설정함 → 입자 수가 지나치게 늘어나 시뮬레이션 속도가 느려지므로 적당한 값으로 조절한다.",
+    "기존 유체 시뮬레이션을 불러오는데 초기화 옵션이 켜져 있음 → 기존 속성과 속성값이 덮어씌워지므로 시뮬레이션을 재시작할 때는 해당 옵션을 끈다.",
+    "Viscosity 값을 바꿨는데도 점성이 반영되지 않음 → FLIP Solver의 Viscosity 탭에서도 Enable Viscosity 옵션을 켜야 한다."
   ],
   "related": [
     "FLIP Tank",
@@ -98,10 +94,13 @@
     "FLIP Tank"
   ],
   "at": "2026-11-07T00:47:35.075480+00:00",
-  "improved_at": "2026-12-21T02:19:40.199678+00:00",
-  "improve_note": "제공된 문서 텍스트에 FLIP fluids 관련 기능 및 메뉴명이 없어 검증할 수 없으므로 no_doc으로 판정합니다.",
+  "improved_at": "2026-12-24T18:15:29.767237+00:00",
+  "improve_note": "공식 문서의 Particle Fluid Object 덤프 내용을 바탕으로 Particle Separation, Viscosity, Collisions 등 실제 파라미터 설명과 일치하도록 단계와 실수를 수정함.",
   "vid_ok": "2026-12-21T15:22:04+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20FLIP%20fluids%20basics"
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20FLIP%20fluids%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:15:29.767237+00:00",
+  "checked_by": "ai-doc"
 }

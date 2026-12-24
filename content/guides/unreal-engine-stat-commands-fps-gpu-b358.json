@@ -12,11 +12,11 @@
     "GPU와 CPU 중 어느 쪽이 부하의 원인인지 확인할 때"
   ],
   "steps": [
-    "Unreal Engine 에디터에서 Play 버튼을 눌러 게임을 실행합니다.",
-    "키보드의 물결(`~`) 키를 눌러 하단에 콘솔 창을 엽니다.",
-    "콘솔 창에 `stat fps`를 입력하고 Enter 키를 눌러 프레임 레이트를 띄웁니다.",
-    "상세한 지표를 보려면 `stat unit` 또는 `stat gpu`를 입력합니다.",
-    "Viewport 좌측 상단에 표시되는 성능 수치를 확인합니다."
+    "Unreal Engine 에디터에서 Viewport Setting 버튼 옆의 드롭다운 화살표를 누릅니다.",
+    "메뉴에서 Stat 항목을 선택해 원하는 통계 Command를 찾습니다.",
+    "Play In Editor 모드로 게임을 실행하고 물결(`~`) 키를 눌러 콘솔 창을 엽니다.",
+    "콘솔 창에 `stat unit` 또는 `stat fps`를 입력하고 Enter 키를 눌러 성능 수치를 띄웁니다.",
+    "확인이 끝나면 `stat none`을 입력해 통계 화면을 끕니다."
   ],
   "params": [
     {
@@ -50,23 +50,24 @@
       ]
     },
     {
-      "title": "렌더링 패스별 GPU 부하 측정하기",
+      "title": "레벨 스트리밍 상태 확인하기",
       "steps": [
-        "콘솔 창에 `stat gpu`를 입력합니다.",
-        "화면에 나타나는 세부 항목의 밀리초 단위를 확인합니다.",
-        "수치가 가장 높은 항목을 파악하여 최적화 대상을 정합니다."
+        "콘솔 창에 `stat levels`를 입력합니다.",
+        "화면에 표시되는 레벨 목록과 색상 코드를 확인합니다.",
+        "녹색과 빨간색으로 로딩 및 언로드 상태를 구분합니다."
       ]
     },
     {
-      "title": "성능 통계 화면 끄기",
+      "title": "통계 데이터 파일로 기록하기",
       "steps": [
-        "콘솔 창을 엽니다.",
-        "`stat none`을 입력하여 모든 stat 표시를 해제합니다."
+        "콘솔 창에 `stat startfile`을 입력합니다.",
+        "프로파일링이 진행되는 동안 게임을 플레이합니다.",
+        "콘솔 창에 `stat stopfile`을 입력해 캡처를 종료합니다."
       ]
     }
   ],
   "mistakes": [
-    "에디터 Viewport가 아닌 메인 에디터 창에서 명령어를 입력함 → 플레이 상태로 전환 후 `~` 키를 눌러 콘솔 창을 엽니다.",
+    "에디터 Viewport가 아닌 메인 에디터 창에서 Command를 입력함 → Play 상태로 전환 후 `~` 키를 눌러 콘솔 창을 엽니다.",
     "에디터 환경에서의 수치만 신뢰함 → 에디터 오버헤드를 고려해 정확한 측정은 독립 실행형 빌드에서 진행합니다.",
     "통계 창을 끄지 않고 작업함 → `stat none`을 입력해 화면 가림 현상을 해제합니다."
   ],
@@ -102,10 +103,13 @@
       "skipped": true
     }
   ],
-  "improved_at": "2026-12-21T00:39:28.870030+00:00",
-  "improve_note": "단계와 실수 안내 문구를 간결하게 다듬고 한국어 표현을 정돈함.",
+  "improved_at": "2026-12-24T18:14:57.530437+00:00",
+  "improve_note": "문서에 언급된 에디터 Stat 메뉴 경로와 PIE 콘솔 명령어 실행 방식을 steps에 반영함.",
   "vid_ok": "2026-12-21T17:12:10+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Stat%20commands%20%28FPS%2C%20GPU%29"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Stat%20commands%20%28FPS%2C%20GPU%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:14:57.530437+00:00",
+  "checked_by": "ai-doc"
 }

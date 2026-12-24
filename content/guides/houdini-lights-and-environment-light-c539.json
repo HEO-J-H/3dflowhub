@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Lights and environment light",
   "title": "조명·환경광",
-  "summary": "Houdini의 Lights와 Environment Light로 씬에 광원을 배치하고 HDRI를 적용해 빛과 그림자, 반사를 만드는 기능이다. 물리적 렌더링 셋업을 구성할 때 쓴다.",
+  "summary": "Houdini의 Light Object와 환경 조명 기능으로 씬에 광원을 배치하고 빛과 그림자, 렌더 품질을 설정한다. 물리적 라이팅 셋업을 구성할 때 쓴다.",
   "when": [
-    "시뮬레이션 씬에서 3D 캐릭터나 오브젝트를 렌더링할 때",
-    "HDRI 맵을 활용해 주변 환경의 반사와 간접광을 표현할 때",
-    "Karma 렌더러로 물리 기반 라이팅을 구성할 때"
+    "씬에 광원을 배치하고 오브젝트에 빛과 그림자를 드리울 때",
+    "Point, Distant, Spot 등 다양한 형태의 Light 특성을 바꿀 때",
+    "Intensity와 Exposure로 광원의 밝기와 노출을 조절할 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Solaris 스테이지 레벨(/stage)로 진입한다.",
-    "Tab 키를 누르고 Light 또는 Dome Light를 검색해 노드를 만든다.",
-    "파라미터 패널에서 Intensity와 Exposure 값을 조절해 광원 밝기를 맞춘다.",
-    "Dome Light의 Texture 파라미터에서 HDRI 환경 맵 파일을 불러온다.",
-    "Karma 렌더 뷰를 열어 씬의 빛과 그림자 결과를 확인한다."
+    "Scene View나 네트워크 뷰에서 조명을 생성할 위치로 이동한다.",
+    "탭 메뉴를 열고 Light 2.0 노드를 검색해 생성한다.",
+    "파라미터 패널의 Type 메뉴에서 Point, Distant, Spot, Area 등 원하는 광원 형태를 고른다.",
+    "Intensity와 Exposure 값을 입력해 광원의 밝기와 노출을 맞춘다.",
+    "Viewport나 렌더 뷰를 통해 빛의 방향과 그림자 결과를 확인한다."
   ],
   "params": [
     {
@@ -46,34 +46,34 @@
   ],
   "examples": [
     {
-      "title": "HDRI 환경 조명 셋업",
+      "title": "다양한 Light 타입 선택",
       "steps": [
-        "Stage 레벨에서 Tab 키를 눌러 Dome Light 노드를 만든다.",
-        "파라미터 창의 Texture 항목에서 야외 HDRI 이미지 파일을 선택한다.",
-        "Rotate 파라미터를 조절해 배경의 빛 방향과 그림자 위치를 맞춘다."
+        "Light 2.0 노드의 파라미터 패널을 연다.",
+        "Type 메뉴에서 Point 또는 Distant를 골라 광원 형태를 바꾼다.",
+        "Transform 파라미터로 위치와 회전 값을 조절한다."
       ]
     },
     {
-      "title": "포인트 Light로 특정 오브젝트 강조",
+      "title": "노출 값으로 밝기 조절",
       "steps": [
-        "Network View에서 Point Light 노드를 만들고 씬 중앙에 놓는다.",
-        "Intensity를 높여 메인 피사체에 국부적인 하이라이트를 만든다.",
-        "Render View를 켜고 Falloff 설정을 확인하며 빛의 감쇠 범위를 조절한다."
+        "Light 2.0 노드를 선택하고 Exposure 파라미터로 이동한다.",
+        "값을 1씩 높여 광원의 에너지를 두 배씩 확장한다.",
+        "Intensity와 함께 조절해 적절한 밝기를 맞춘다."
       ]
     },
     {
-      "title": "키 Light와 필 Light 조합",
+      "title": "Viewport Light 표시 설정",
       "steps": [
-        "두 개의 Light 노드를 생성해 각각 주광원과 보조광으로 지정한다.",
-        "키 Light의 Intensity를 높여 주된 그림자를 만든다.",
-        "필 Light의 밝기를 낮추고 어두운 암부 디테일을 보완한다."
+        "Light 2.0 파라미터에서 Enable In Viewport 옵션을 확인한다.",
+        "체크를 해제해 Viewport 계산에서 Light를 제외한다.",
+        "렌더 시에만 광원이 반영되도록 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "빛이 너무 어둡거나 보이지 않음 → Intensity나 Exposure 값이 너무 낮게 설정되었는지 확인하고 값을 올린다.",
-    "HDRI 배경이 깨지거나 검게 나옴 → Texture 파일 경로가 올바른지 확인한다.",
-    "그림자가 지나치게 진함 → Shadow Color나 Light의 섀도 샘플 설정을 조절한다."
+    "빛이 전혀 보이지 않음 → Intensity나 Exposure 값이 0으로 설정되었는지 확인하고 값을 올린다.",
+    "Viewport에서 Light가 거슬림 → Enable In Viewport 옵션을 꺼서 Viewport 연산에서 제외한다.",
+    "그림자가 너무 날카로움 → Area Light의 Sampling Quality나 샘플 설정을 조절한다."
   ],
   "related": [
     "Karma",
@@ -104,10 +104,13 @@
     "defects": [],
     "fix_hint": "공식 문서의 노드 경로와 파라미터 이름을 정확히 반영하고 실무적인 단계별 가이드를 유지하세요."
   },
-  "improved_at": "2026-12-21T04:01:06.763230+00:00",
-  "improve_note": "제공된 문서 텍스트에 제품명 및 일반 메뉴 관련 용어는 포함되어 있으나 Light 노드 상세 생성 경로가 직접 기재되어 있지 않아 일반적인 SideFX Houdini 표준 워크플로를 적용하여 검증함",
+  "improved_at": "2026-12-24T18:15:45.749585+00:00",
+  "improve_note": "제공된 Houdini Light 2.0 공식 문서 내용을 바탕으로 파라미터와 라이트 타입 설명을 보완함.",
   "vid_ok": "2026-12-21T18:02:08+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Lights%20and%20environment%20light"
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Lights%20and%20environment%20light",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:15:45.749585+00:00",
+  "checked_by": "ai-doc"
 }

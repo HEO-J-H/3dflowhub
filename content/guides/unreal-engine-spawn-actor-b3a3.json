@@ -5,17 +5,17 @@
   "group": "블루프린트",
   "name": "Spawn Actor",
   "title": "Spawn Actor — 실행 중 생성",
-  "summary": "Unreal Engine의 SpawnActor 기능으로 게임 플레이 중 3D 오브젝트나 캐릭터를 동적으로 생성한다. 총알 발사체나 적 캐릭터를 필드에 스폰할 때 쓴다.",
+  "summary": "Unreal Engine의 UWorld::SpawnActor 함수로 게임 Play 중 액터 클래스의 새 Instance를 동적으로 생성한다. 총알 발사체나 적 캐릭터를 스폰할 때 쓴다.",
   "when": [
-    "플레이어가 무기를 발사할 때 총알이나 발사체를 동적으로 생성할 때",
-    "적 캐릭터나 아이템이 필드 위에 리스폰되거나 스폰될 때",
-    "트랩이나 Particle 효과 같은 이벤트 발생 시 오브젝트를 즉시 불러와야 할 때"
+    "플레이어가 무기를 발사할 때 총알 발사체를 생성할 때",
+    "적 캐릭터나 아이템을 게임 월드에 동적으로 스폰할 때",
+    "이벤트 발생 시 새로운 액터 Instance를 생성해야 할 때"
   ],
   "steps": [
-    "Content Browser에서 우클릭하고 Blueprint Class를 선택한 뒤 Actor를 부모 클래스로 지정한다.",
-    "생성된 Actor Blueprint를 열고 Components 패널에서 Add를 눌러 메쉬 컴포넌트를 추가한다.",
-    "Blueprint Graph 창에서 우클릭하고 SpawnActor From Class 노드를 검색해 배치한다.",
-    "SpawnActor 노드의 Class 핀에서 생성할 Blueprint를 지정하고 Transform 핀에 위치 값을 연결한다."
+    "C++ 코드나 Blueprint에서 UWorld::SpawnActor 함수 또는 SpawnActor 노드를 호출한다.",
+    "SpawnActor의 Class 파라미터에 생성할 액터의 클래스나 UClass를 지정한다.",
+    "초기 Location과 Rotation을 설정하여 액터가 배치될 공간을 지정한다.",
+    "함수 반환값으로 생성된 액터의 포인터를 받아 필요한 타입으로 캐스팅한다."
   ],
   "params": [
     {
@@ -41,34 +41,32 @@
   ],
   "examples": [
     {
-      "title": "플레이어 Mouse 클릭 위치에 폭탄 생성하기",
+      "title": "C++ 코드로 발사체 생성하기",
       "steps": [
-        "Mouse 좌클릭 이벤트 노드를 Graph에 배치한다.",
-        "Get Hit Result Under Cursor by Channel 노드로 화면의 3D 공간 좌표를 구한다.",
-        "SpawnActor From Class 노드에 폭탄 Blueprint를 지정하고 Hit Location을 Transform에 연결한다."
+        "GetWorld()->SpawnActor 함수를 호출한다.",
+        "AKAsset::StaticClass()를 전달해 생성할 클래스를 지정한다.",
+        "위치 값과 이름 파라미터를 함께 전달하여 Instance를 얻는다."
       ]
     },
     {
-      "title": "적 캐릭터 웨이브 스폰하기",
+      "title": "Template 액터를 활용한 스폰",
       "steps": [
-        "스폰 지점을 표시할 Target Point 액터를 레벨에 배치한다.",
-        "Blueprint에서 타겟 포인트의 Transform 위치 값을 가져온다.",
-        "SpawnActor From Class 노드를 사용해 적 Blueprint를 주기적으로 생성한다."
+        "기존 액터 Instance를 Template 파라미터에 지정한다.",
+        "지정된 Template의 프로퍼티 값으로 새로 생성되는 액터를 초기화한다."
       ]
     },
     {
-      "title": "총기 발사 시 탄피 생성하기",
+      "title": "함수 Template으로 HUD Instance 생성하기",
       "steps": [
-        "무기 메쉬에 탄피 배출구 위치를 나타내는 소켓을 추가한다.",
-        "발사 입력 이벤트가 발생할 때 소켓의 월드 Transform을 구한다.",
-        "SpawnActor From Class 노드로 탄피 Blueprint를 배출구 위치에 생성한다."
+        "SpawnActor<AHUD> 형태의 함수 Template을 호출한다.",
+        "Owner와 Instigator 파라미터를 전달해 간편하게 반환받는다."
       ]
     }
   ],
   "mistakes": [
-    "Class 핀이 비어 있는 경우 → SpawnActor 노드에서 생성할 Blueprint 클래스를 선택해 오류를 방지한다.",
-    "스폰 위치가 지형에 파묻히는 경우 → Spawn Transform 위치의 Z축 값을 메쉬 높이만큼 올린다.",
-    "무한 루프로 에디터가 멈추는 경우 → Tick 이벤트 안에서 조건 없이 SpawnActor를 호출하지 않는다."
+    "Class 핀이 비어 있는 경우 → SpawnActor 함수에 유효한 UClass나 Blueprint 클래스를 지정한다.",
+    "스폰 위치에 충돌이 발생하는 경우 → bNoCollisionFail 파라미터를 true로 설정하거나 충돌 처리를 조정한다.",
+    "반환된 포인터 타입이 일치하지 않는 경우 → 리턴된 AActor 포인터를 파생 클래스 타입으로 캐스팅한다."
   ],
   "related": [
     "Blueprint Actor",
@@ -100,10 +98,13 @@
     "D Mesh"
   ],
   "at": "2026-11-07T01:27:34.965891+00:00",
-  "improved_at": "2026-12-21T04:00:45.922875+00:00",
-  "improve_note": "플레이북 지침에 따라 요약 글자 수를 맞추고 한국어 표현을 자연스럽게 다듬음",
+  "improved_at": "2026-12-24T18:15:36.528573+00:00",
+  "improve_note": "제공된 공식 문서(UWorld::SpawnActor 및 관련 파라미터, 템플릿 함수)에 맞춰 C++ 코드와 매개변수 설명을 정확하게 반영함.",
   "vid_ok": "2026-12-21T16:41:58+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Spawn%20Actor"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Spawn%20Actor",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:15:36.528573+00:00",
+  "checked_by": "ai-doc"
 }

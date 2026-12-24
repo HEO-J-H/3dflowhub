@@ -5,17 +5,17 @@
   "group": "블루프린트",
   "name": "Trigger Box overlap events",
   "title": "Trigger — 들어가면 동작",
-  "summary": "Unreal Engine의 Trigger Box로 플레이어가 특정 영역에 진입하거나 나갈 때 이벤트를 발생시키는 방법입니다. 문 열기나 사운드 재생 같은 게임 내 상호작용을 구현할 때 씁니다.",
+  "summary": "Unreal Engine의 Trigger Volume으로 플레이어가 특정 영역에 진입하거나 겹칠 때 이벤트를 발생시키는 방법입니다. 문 열기나 사운드 재생 같은 게임 내 상호작용을 구현할 때 씁니다.",
   "when": [
-    "플레이어가 방에 진입할 때 문이 자동으로 열리도록 만들 때",
+    "플레이어가 특정 방이나 구역에 진입할 때 문이 자동으로 열리도록 만들 때",
     "특정 구역에 들어갔을 때 배경 음악이나 효과음을 재생할 때",
-    "플레이어가 위험 지역에 닿았을 때 대사 출력이나 데미지를 줄 때"
+    "플레이어가 위험 지역에 닿았을 때 대사 출력이나 이벤트를 발생시킬 때"
   ],
   "steps": [
-    "Content Browser 빈 공간 우클릭 → Volumes → Trigger Box를 선택해 레벨 Viewport로 드래그 앤 드롭한다.",
-    "Transform 툴로 Trigger Box의 위치와 크기를 조절해 감지 영역을 맞춘다.",
-    "Details 패널 하단의 Events 섹션에서 OnActorBeginOverlap 항목의 초록색 + 버튼을 눌러 Blueprint 노드를 생성한다.",
-    "생성된 이벤트 노드에 원하는 기능을 연결하고 플레이어 캐릭터가 닿을 때 작동하는지 확인한다."
+    "Place Actors 패널의 Basic 탭이나 Volumes에서 Trigger Volume을 레벨 Viewport로 드래그 앤 드롭하여 배치한다.",
+    "Viewport에서 Trigger를 선택한 상태로 Level Blueprint Event Graph를 우클릭한다.",
+    "Add Event for [Trigger Actor Name] 메뉴에서 원하는 이벤트 항목을 선택하여 Event 노드를 추가한다.",
+    "추가된 Event 노드의 exec 핀에 원하는 기능을 연결하여 플레이어와 상호작용할 때 작동하도록 설정한다."
   ],
   "params": [
     {
@@ -41,28 +41,27 @@
   ],
   "examples": [
     {
-      "title": "자동 문 열기 시스템",
+      "title": "플레이어 진입 시 이벤트 발생",
       "steps": [
-        "레벨에 문 액터를 배치하고 열리는 애니메이션을 준비한다.",
-        "문 앞에 Trigger Box를 배치하여 감지 영역을 만든다.",
-        "Trigger Box의 OnActorBeginOverlap 이벤트를 문 Blueprint의 Timeline 노드와 연결한다.",
-        "플레이어가 박스에 닿으면 문이 열리는지 테스트한다."
+        "레벨에 Trigger Volume을 배치하고 크기를 조절한다.",
+        "Level Blueprint에서 해당 Trigger의 Overlap 이벤트를 추가한다.",
+        "Event 노드에 기능을 연결하고 플레이어가 영역에 닿는지 테스트한다."
       ]
     },
     {
-      "title": "구역 진입 시 배경음악 전환",
+      "title": "구역 통과 시 사운드 재생",
       "steps": [
-        "전환하고 싶은 공간에 Trigger Box를 넓게 배치한다.",
-        "OnActorBeginOverlap 이벤트에서 Play Sound 2D 노드를 연결한다.",
-        "플레이어가 해당 구역에 걸어 들어갈 때 새로운 음악이 재생되는지 확인한다."
+        "특정 공간에 Trigger Volume을 넓게 배치한다.",
+        "Blueprint에서 OnActorBeginOverlap 이벤트 노드를 생성한다.",
+        "사운드 재생 노드를 연결하여 진입 시 소리가 나오는지 확인한다."
       ]
     },
     {
-      "title": "위험 지역 데미지 부여",
+      "title": "위험 지역 상호작용",
       "steps": [
-        "함정이나 용암 구역에 Trigger Box를 맞추어 배치한다.",
-        "OnActorBeginOverlap 이벤트에서 Apply Damage 노드를 연결한다.",
-        "캐릭터가 영역에 들어갈 때 체력이 깎이는지 확인한다."
+        "함정 위치에 Trigger Volume을 맞추어 배치한다.",
+        "Level Blueprint를 열어 트리거 이벤트 노드를 배치한다.",
+        "캐릭터가 닿을 때 데미지 등의 로직이 실행되도록 연결한다."
       ]
     }
   ],
@@ -99,10 +98,13 @@
     "Trigger Box"
   ],
   "at": "2026-11-07T00:37:46.997256+00:00",
-  "improved_at": "2026-12-21T02:19:37.351458+00:00",
-  "improve_note": "문서가 제공되지 않아 기본 사실을 바탕으로 자연스럽고 명확한 한국어 표현으로 다듬었습니다.",
+  "improved_at": "2026-12-24T18:15:21.048549+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 Place Actors 패널에서 드래그하여 배치하고 Level Blueprint Event Graph에서 우클릭하여 이벤트를 추가하는 올바른 메뉴 경로로 수정함.",
   "vid_ok": "2026-12-21T17:42:12+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Trigger%20Box%20overlap%20events"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Trigger%20Box%20overlap%20events",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:15:21.048549+00:00",
+  "checked_by": "ai-doc"
 }

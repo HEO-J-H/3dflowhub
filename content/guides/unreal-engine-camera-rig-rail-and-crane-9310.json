@@ -5,17 +5,18 @@
   "group": "시퀀서",
   "name": "Camera Rig Rail and Crane",
   "title": "Camera Rail·Crane",
-  "summary": "Unreal Engine의 Camera Rig Rail과 Camera Rig Crane으로 가상 공간에서 영화 촬영 장비를 시뮬레이션해 부드러운 카메라 무빙을 만듭니다. 복잡한 곡선 경로를 이동하거나 지브 크레인 샷을 연출할 때 씁니다.",
+  "summary": "Unreal Engine에서 Cine Camera Actor를 배치하고 조작하는 방법을 익힙니다. Viewport에서 카메라를 파일럿 모드로 제어하거나 피처를 설정할 때 씁니다.",
   "when": [
-    "복잡하고 일정한 곡선 경로를 따라 카메라가 부드럽게 이동해야 할 때",
-    "영화 같은 지브 크레인 샷처럼 상하 붐업·다운 및 회전 무빙이 필요할 때",
-    "Cinematic 컷씬이나 가상 카메라 연출에서 안정적인 카메라 패스를 구성할 때"
+    "Viewport에서 Cine Camera Actor의 시야와 움직임을 직접 조종하며 확인할 때",
+    "선택한 카메라의 화면을 Picture-in-Picture 미리보기 창으로 실시간 확인할 때",
+    "Look at Tracking 기능을 켜서 카메라가 특정 피사체를 자동으로 추적하게 만들 때"
   ],
   "steps": [
-    "Place Actors 패널에서 Camera Rig Rail을 찾아 Viewport에 배치한다.",
-    "Details 패널의 Spline 컴포넌트에서 포인트를 이동하여 경로를 만든다.",
-    "Place Actors 패널에서 Camera Rig Crane을 배치하고 레일 하위에 연결한다.",
-    "Cine Camera Actor를 크레인 하위에 배치한 뒤 세부 매개변수를 조정한다."
+    "메인 메뉴의 Window에서 Place Actors 패널을 연다.",
+    "Cinematic 섹션에서 Cine Camera Actor를 드래그하여 레벨에 배치한다.",
+    "Viewport의 카메라를 우클릭하고 Pilot CineCameraActor를 선택해 파일럿 모드에 진입한다.",
+    "Details 패널의 Current Camera Settings에서 Look at Tracking Settings를 찾아 활성화한다.",
+    "Actor to Track 속성에 추적할 대상 액터를 지정한다."
   ],
   "params": [
     {
@@ -41,27 +42,27 @@
   ],
   "examples": [
     {
-      "title": "공중 회전 패닝 샷",
+      "title": "파일럿 모드로 시점 조종하기",
       "steps": [
-        "Camera Rig Rail을 원형 경로로 배치한다.",
-        "Camera Rig Crane의 Arm Length를 늘려 회전 반경을 넓힌다.",
-        "Rail Position 값을 조절해 원형 경로를 따라 카메라를 회전시킨다."
+        "Viewport에서 배치한 Cine Camera Actor를 우클릭한다.",
+        "Pilot CineCameraActor를 선택하여 카메라 시점으로 전환한다.",
+        "화면 상단의 정지 아이콘을 눌러 파일럿 모드를 해제한다."
       ]
     },
     {
-      "title": "레일 기반 추적 샷",
+      "title": "Picture-in-Picture 미리보기 확인",
       "steps": [
-        "이동하는 피사체 동선을 따라 선형 Camera Rig Rail을 설치한다.",
-        "Cine Camera Actor를 크레인에 부착하고 피사체를 향하게 맞춘다.",
-        "Sequencer에서 Rail Position을 애니메이팅해 피사체를 추적한다."
+        "레벨에서 Cine Camera Actor를 선택한다.",
+        "Viewport 우측 하단에 나타나는 PIP 미리보기 창을 확인한다.",
+        "좌측 하단의 핀 버튼을 눌러 선택 해제 시에도 창이 유지되도록 고정한다."
       ]
     },
     {
-      "title": "상하 붐업 컷씬",
+      "title": "Look at Tracking 설정하기",
       "steps": [
-        "직선 레일 위에 크레인과 카메라를 연결한다.",
-        "카메라가 정지한 상태에서 Crane Pitch 값을 변경한다.",
-        "시작점과 끝점에 Keyframe을 추가해 수직 상승 샷을 만든다."
+        "선택한 카메라의 Details 패널을 연다.",
+        "Current Camera Settings 아래의 Look at Tracking Settings를 찾는다.",
+        "Enable Look at Tracking을 켜고 Actor to Track에 목표 액터를 입력한다."
       ]
     }
   ],
@@ -102,10 +103,13 @@
     "defects": [],
     "fix_hint": "공식 영문 UI 이름과 단계별 조작법이 정확하게 서술되어 있어 현재 상태로도 훌륭한 가이드입니다."
   },
-  "improved_at": "2026-12-21T07:20:48.451295+00:00",
-  "improve_note": "한국어 자연스러움을 높이고 단정적 표현을 정리함",
+  "improved_at": "2026-12-24T18:16:07.895536+00:00",
+  "improve_note": "제공된 공식 문서(Cine Camera Actor)의 내용에 맞춰 단계와 예시를 실제 문서의 기능(파일럿, PIP, Look at Tracking)으로 바로잡음",
   "vid_ok": "2026-12-21T17:42:15+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Camera%20Rig%20Rail%20and%20Crane"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Camera%20Rig%20Rail%20and%20Crane",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:16:07.895536+00:00",
+  "checked_by": "ai-doc"
 }

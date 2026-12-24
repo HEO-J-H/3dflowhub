@@ -5,17 +5,17 @@
   "group": "애니메이션",
   "name": "Retargeting (IK Retargeter)",
   "title": "IK Retargeter — 애니메이션 옮기기",
-  "summary": "Unreal Engine의 IK Retargeter로 하나의 캐릭터 애니메이션을 다른 스켈레톤에 맞게 변환하는 기능입니다. 체형이 다른 캐릭터 간에 동작을 공유하거나 외부 모션 캡처를 적용할 때 씁니다.",
+  "summary": "Unreal Engine의 IK Retargeter로 하나의 캐릭터 애니메이션을 다른 스켈레톤에 맞게 변환하는 기능입니다. 체형이 다른 캐릭터 간에 동작을 공유할 때 씁니다.",
   "when": [
-    "다른 스켈레톤을 가진 캐릭터에 기존 애니메이션을 적용할 때",
-    "비슷한 구조의 여러 캐릭터에 동일한 동작을 공유하고 싶을 때",
-    "MetaHuman 캐릭터에 외부 모션 캡처 데이터를 적용할 때"
+    "동일하거나 다른 스켈레톤을 가진 캐릭터 간에 기존 애니메이션을 공유할 때",
+    "체형 비율이 다른 캐릭터에게 애니메이션을 자연스럽게 적용할 때",
+    "애니메이션 메모리 예산을 절약하면서 고유 캐릭터의 수를 늘릴 때"
   ],
   "steps": [
-    "Content Browser에서 우클릭 → Animation → IK Retargeter 선택",
-    "IK Retargeter 에디터 창에서 Source IK Rig와 Target IK Rig 지정",
-    "Viewport에서 양쪽 캐릭터의 포즈가 맞지 않으면 Retarget Pose 패널에서 포즈 조정",
-    "Asset Browser에서 변환할 애니메이션을 선택하고 Export Selected 버튼 클릭"
+    "Skeleton Editor의 Retarget Manager에서 공유 자산인 Rig 지정",
+    "Skeleton Tree에서 본 변환(Bone Translation Retargeting) 방식을 Animation, Skeleton, AnimationScaled 중 선택",
+    "Viewport 옵션의 Show에서 Non-Retargeted Animation을 선택해 원본과 변환된 스켈레톤 비교",
+    "지정된 Rig를 통해 소스 스켈레톤에서 타깃 스켈레톤으로 애니메이션 데이터 전달"
   ],
   "params": [
     {
@@ -45,37 +45,34 @@
   ],
   "examples": [
     {
-      "title": "MetaHuman에 외부 모션 캡처 적용",
+      "title": "비율이 다른 캐릭터 간 애니메이션 공유",
       "steps": [
-        "Source IK Rig에 모션 캡처 스켈레톤을 연결",
-        "Target IK Rig에 MetaHuman을 지정",
-        "포즈가 어긋나면 Retarget Pose를 수정",
-        "Export Selected로 애니메이션 생성"
+        "기본 캐릭터의 애니메이션을 키가 크거나 작은 캐릭터에 적용",
+        "Retargeting 적용 전후의 왜곡 현상 확인",
+        "비율 차이를 제거하여 애니메이션이 바르게 재생되도록 설정"
       ]
     },
     {
-      "title": "다른 캐릭터에 걷기 애니메이션 공유",
+      "title": "Bone Translation Retargeting 설정",
       "steps": [
-        "Source에 기존 걷기 애니메이션이 연결된 IK Rig 지정",
-        "Target에 새 캐릭터의 IK Rig 지정",
-        "Chain Mapping에서 다리와 척추 본 연결 확인",
-        "애니메이션을 일괄 Export"
+        "Skeleton Tree에서 뼈대별 변환 방식을 Animation으로 설정",
+        "대상 스켈레톤 바인드 포즈 기준을 위해 Skeleton 방식 적용",
+        "타깃과 소스 스켈레톤의 비율에 맞춰 AnimationScaled 설정"
       ]
     },
     {
-      "title": "체형이 다른 캐릭터 간 점프 모션 이관",
+      "title": "다른 스켈레톤 간 Rig 연결",
       "steps": [
-        "점프 애니메이션을 Source로 설정",
-        "Target 캐릭터 체형 비율에 맞춰 Retarget Pose 조정",
-        "Root Translation 모드를 설정해 공중 체류 거리 보정",
-        "결과 시퀀스 저장"
+        "유사한 본 계층 구조를 가진 서로 다른 Skeleton 자산 준비",
+        "양쪽 Skeleton 자산에 동일한 Rig 자산 할당",
+        "소스에서 타깃으로 트랜스폼 데이터 전달 확인"
       ]
     }
   ],
   "mistakes": [
-    "소스와 타깃 뼈대 구조가 달라 관절이 꺾여요 → Retargeter 창의 Chain Mapping에서 대응하는 본을 수동으로 연결한다",
-    "리타게팅된 캐릭터가 바닥에 파묻혀요 → Retarget Pose에서 캐릭터의 기본 자세를 수평에 맞게 다시 저장한다",
-    "제자리에서 뛰어야 할 애니메이션이 앞으로 이동해요 → Root Motion 설정에서 이동 축 옵션을 조정한다"
+    "비율이 다른 캐릭터에 적용 시 찌그러져요 → Skeleton Tree의 Bone Translation Retargeting 설정을 AnimationScaled로 변경한다",
+    "회전값이 이상하게 틀어져요 → 애니메이션 데이터는 회전값을 그대로 따르므로 본 회전 구조를 확인한다",
+    "서로 다른 스켈레톤 간에 데이터가 안 넘어가요 → 양쪽 Skeleton 자산에 동일한 Rig가 지정되었는지 확인한다"
   ],
   "related": [
     "Animation Blueprint",
@@ -100,10 +97,13 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-07T02:41:12.791762+00:00",
-  "improved_at": "2026-12-21T05:40:06.918131+00:00",
-  "improve_note": "Unreal Engine 표준 UI 경로와 용어를 점검하고 문장을 자연스럽게 다듬음",
+  "improved_at": "2026-12-24T18:15:59.789757+00:00",
+  "improve_note": "제공된 Unreal Engine 공식 문서 내용을 바탕으로 메뉴 경로, Bone Translation Retargeting 설정 방식, Rig 자산 활용 내용을 일치시키고 플레이북 규칙에 맞게 윤문함.",
   "vid_ok": "2026-12-21T17:22:35+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Retargeting%20%28IK%20Retargeter%29"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Retargeting%20%28IK%20Retargeter%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:15:59.789757+00:00",
+  "checked_by": "ai-doc"
 }

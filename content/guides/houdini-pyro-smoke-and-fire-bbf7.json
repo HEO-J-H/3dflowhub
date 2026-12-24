@@ -5,17 +5,17 @@
   "group": "시뮬레이션",
   "name": "Pyro smoke and fire",
   "title": "Pyro — 연기·불",
-  "summary": "Houdini의 Pyro로 연기와 불꽃의 물리적 움직임을 시뮬레이션하는 방법이다. 폭발이나 화재 장면, 자연스럽게 피어오르는 유체 효과를 낼 때 쓴다.",
+  "summary": "Houdini의 Pyro Solver 노드로 연기와 불꽃의 유체 시뮬레이션을 실행하는 방법이다. 폭발이나 화재 장면, 자연스럽게 피어오르는 연기 효과를 만들 때 쓴다.",
   "when": [
     "폭발이나 화재 장면에서 사실적인 불꽃과 연기를 만들 때",
     "굴뚝이나 담배 연기처럼 자연스럽게 피어오르는 유체 효과를 낼 때",
-    "마찰이나 바람에 반응하는 역동적인 볼륨 시뮬레이션이 필요할 때"
+    "바람과 마찰에 반응하는 역동적인 볼륨 시뮬레이션이 필요할 때"
   ],
   "steps": [
-    "오브젝트 레벨 네트워크 뷰에서 Tab 키를 누른 뒤 Pyro Source 노드를 생성하고 연기를 발생시킬 메쉬 오브젝트를 연결한다.",
-    "Tab 키를 눌러 Volume Rasterize Smoke 노드나 Pyro Solver 노드를 생성해 소스 데이터를 볼륨으로 변환한다.",
-    "파라미터 패널에서 Source Type과 Fuel, Smoke 속성을 설정한다.",
-    "Timeline의 재생 버튼을 눌러 Viewport에서 볼륨 시뮬레이션 결과를 확인한다."
+    "오브젝트 레벨 네트워크 뷰에서 Tab 키를 누르고 Pyro Solver 노드를 생성한다.",
+    "첫 번째 입력에 소스 볼륨을 연결하고, 두 번째 입력에 충돌용 SDF VDB를 연결한다.",
+    "파라미터 패널에서 Smoke 및 Fire 옵션을 켜고 세부 속성을 설정한다.",
+    "Timeline의 재생 버튼을 눌러 Viewport에서 시뮬레이션 결과를 확인한다."
   ],
   "params": [
     {
@@ -43,32 +43,32 @@
     {
       "title": "건물 화재 연기",
       "steps": [
-        "건물 메쉬를 Pyro Source에 연결해 표면에서 연기가 뿜어져 나오게 설정한다.",
-        "Buoyancy 값을 높여 연기가 위로 빠르게 솟구치도록 만든다.",
-        "Dissipation 값을 낮추어 연기가 오래 유지되게 조절한다."
+        "Pyro Source SOP로 건물 표면에서 연기가 발생하도록 소스 볼륨을 만든다.",
+        "Pyro Solver의 Smoke 탭에서 Density Scale을 조절해 연기의 두께를 맞춘다.",
+        "Timeline을 재생해 연기가 피어오르는 모습을 확인한다."
       ]
     },
     {
-      "title": "작은 폭발 효과",
+      "title": "불꽃 시뮬레이션",
       "steps": [
-        "구체 메쉬를 소스로 사용하여 짧고 강한 Fuel을 주입한다.",
-        "Flame Height를 높여 초기 폭발의 팽창감을 키운다.",
-        "Turbulence를 추가해 불꽃의 거친 느낌을 살린다."
+        "필요한 소스 볼륨을 Pyro Solver의 첫 번째 입력에 연결한다.",
+        "Fire 탭에서 Enable Emission을 켜서 불꽃 요소를 활성화한다.",
+        "Intensity Scale을 높여 불빛의 밝기를 조절한다."
       ]
     },
     {
-      "title": "담배 연기",
+      "title": "그림자 및 렌더링 설정",
       "steps": [
-        "작은 커브나 포인트를 소스로 지정해 가늘게 연기가 피어오르게 만든다.",
-        "Turbulence를 낮추고 Swirl을 조절해 부드러운 곡선 흐름을 만든다.",
-        "Dissipation을 높여 연기가 서서히 흩어지게 설정한다."
+        "Pyro Solver의 Smoke 탭에서 Shadow Color와 Shadow Density를 조정한다.",
+        "Ambient Shadow Scale 값을 조절해 자체 그림자 강도를 맞춘다.",
+        "Viewport에서 조명에 따른 연기의 명암 변화를 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "Divisions 값을 처음부터 너무 높게 설정해 시뮬레이션이 느려진다 → 낮은 Resolution으로 먼저 테스트한 뒤 캐시 단계에서 값을 올린다.",
-    "Fuel이나 Temperature 값이 부족해 불이 붙지 않는다 → Source 노드의 Emission 속성에서 Fuel 채널이 제대로 들어오는지 확인한다.",
-    "시뮬레이션 외곽이 딱 잘린 것처럼 네모지게 나온다 → Pyro Solver의 Boundary 패널에서 경계 조건을 확장한다."
+    "시뮬레이션 캐시가 남아 이전 결과가 그대로 나온다 → Reset Simulation 버튼을 눌러 시뮬레이션 캐시를 지운다.",
+    "불이 붙지 않는다 → Fire 탭의 Enable Emission이 켜져 있는지 확인한다.",
+    "Viewport에서 연기가 무겁게 느껴진다 → Start Frame 설정을 확인해 올바른 프레임부터 시뮬레이션이 시작되도록 맞춘다."
   ],
   "related": [
     "Pyro Source",
@@ -102,10 +102,13 @@
     "defects": [],
     "fix_hint": "공식 문서의 노드와 파라미터 이름을 정확히 유지하고 실무적인 팁을 포함하여 작성합니다."
   },
-  "improved_at": "2026-12-21T02:19:33.169092+00:00",
-  "improve_note": "제공된 문서 내용에 Pyro 관련 상세 메뉴 경로가 없어 일반 지식을 바탕으로 단계를 보완하고 한국어 문체를 다듬음",
+  "improved_at": "2026-12-24T18:15:07.577487+00:00",
+  "improve_note": "문서에 기반하여 Pyro Solver 노드의 입력 단자와 파라미터 구조를 일치시켰고, 뷰포트 시뮬레이션 확인 단계를 명확히 수정함.",
   "vid_ok": "2026-12-21T15:04:24+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Pyro%20smoke%20and%20fire"
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Pyro%20smoke%20and%20fire",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:15:07.577487+00:00",
+  "checked_by": "ai-doc"
 }

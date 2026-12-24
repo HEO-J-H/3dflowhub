@@ -5,17 +5,17 @@
   "group": "시퀀서",
   "name": "Movie Render Graph",
   "title": "Movie Render Graph — 렌더 설정 그래프",
-  "summary": "Unreal Engine Movie Render Graph는 노드 기반 워크플로우로 렌더링 패스와 설정을 시각화하고 제어하여 고품질 결과물을 출력하는 기능입니다. 여러 렌더 패스를 분리하거나 대량 렌더링을 수행할 때 씁니다.",
+  "summary": "Unreal Engine Movie Render Graph는 노드 기반으로 고품질 렌더링 출력과 설정을 제어하는 기능입니다. 렌더 레이어별로 파일을 분리하거나 렌더링 파이프라인을 유연하게 구성할 때 씁니다.",
   "when": [
-    "여러 개의 렌더 패스를 동시에 분리하여 출력하고 싶을 때",
-    "동일한 숏을 서로 다른 해상도나 포맷으로 한 번에 대량 렌더링해야 할 때",
-    "복잡한 후처리 효과나 커스텀 렌더 로직을 렌더링 파이프라인에 직접 연결하고 싶을 때"
+    "고품질 렌더링 출력 설정을 노드 기반으로 유연하게 관리하고 싶을 때",
+    "렌더 레이어별로 파일 이름 포맷이나 안티에일리어싱 옵션을 다르게 지정해야 할 때",
+    "패스 트레이서와 디퍼드 렌더링 경로를 렌더 체인에서 직접 전환하고 싶을 때"
   ],
   "steps": [
-    "Content Browser에서 우클릭 후 Rendering → Movie Render Graph를 선택해 Graph 에셋을 만든다.",
+    "Content Browser에서 우클릭하고 Rendering → Movie Render Graph를 선택해 Graph 에셋을 만든다.",
     "Unreal Engine 에디터 상단 Window → Cinematics → Movie Render Queue를 연다.",
     "Movie Render Queue 창에서 + Render 버튼을 누르고 생성한 Movie Render Graph 세팅을 연결한다.",
-    "Graph 에디터를 더블 클릭해 열고, Tab 키를 눌러 필요한 커스텀 노드를 추가한 뒤 출력 포트와 입력 포트를 연결한다.",
+    "Graph 에디터를 열고 필요한 노드를 추가한 뒤 출력 포트와 입력 포트를 연결한다.",
     "Movie Render Queue에서 Render (Local)을 실행한다."
   ],
   "params": [
@@ -46,34 +46,31 @@
   ],
   "examples": [
     {
-      "title": "다중 패스 EXR 컴포지팅용 출력 구성",
+      "title": "렌더 레이어별 파일 이름 분리",
       "steps": [
-        "Movie Render Graph 에디터를 열고 Output 노드의 파일 형식을 EXR로 설정한다.",
-        "Render Passes 노드를 추가하고 Beauty, Depth, Normal 체크박스를 활성화한다.",
-        "각 패스가 개별 레이어로 저장되도록 파일 이름을 세팅하고 렌더링을 실행한다."
+        "Movie Render Graph 에디터를 연다.",
+        "File Type Output 노드에서 File Name Format 설정을 변경하여 레이어별로 파일 이름을 제어한다."
       ]
     },
     {
-      "title": "렌더링 시 타임코드 및 프레임 번호 오버레이 추가",
+      "title": "글로벌 및 레이어별 안티에일리어싱 설정 분리",
       "steps": [
-        "Graph 에디터에서 Tab 키를 눌러 Burn In 노드를 검색하고 추가한다.",
-        "Burn In 노드를 Output 노드 앞단에 연결한다.",
-        "세부 설정에서 시퀀스 이름과 타임코드를 활성화하고 Viewport 오버레이를 확인한다."
+        "Sampling Method 노드에서 Temporal Samples를 글로벌 수준으로 설정한다.",
+        "Renderer 노드에서 Spatial Samples와 안티에일리어싱 방식을 레이어별로 설정한다."
       ]
     },
     {
-      "title": "패스 트레이서 기반 극사실적 렌더링 설정",
+      "title": "패스 트레이서와 디퍼드 렌더링 경로 전환",
       "steps": [
-        "Graph 에디터에서 Path Tracer 노드를 생성한다.",
-        "기본 Deferred Renderer 노드 대신 Path Tracer 노드를 파이프라인에 연결한다.",
-        "샘플 수와 바운스 횟수를 조정하고 Movie Render Queue에서 렌더링을 시작한다."
+        "Path Tracer 또는 Deferred 렌더링 노드를 준비한다.",
+        "렌더 체인에 해당 노드를 연결하여 렌더 패스를 구성한다."
       ]
     }
   ],
   "mistakes": [
-    "노드 연결 누락 → Output 노드에 렌더 패스 노드가 올바르게 연결되지 않아 빈 화면이 출력되는 경우, 포트 연결 상태를 다시 확인한다.",
-    "메모리 부족 → 고해상도 EXR 다중 패스 출력 시 텍스처 풀 크기를 초과하므로, Console Variables 노드에서 r.TextureStreaming 0 명령어를 추가한다.",
-    "Resolution 설정 오류 → 숏마다 다른 Resolution을 적용하려면 Configuration에서 각 숏의 Override Settings를 켜고 설정한다."
+    "Game Overrides 노드가 삭제되거나 연결이 끊김 → 렌더링을 제어하지 못하므로 노드를 기본 상태로 연결한다.",
+    "Temporal Samples와 Spatial Samples 혼동 → Temporal Samples는 Sampling Method 노드에서, Spatial Samples는 Renderer 노드에서 각각 설정한다.",
+    "지원하지 않는 기능을 사용함 → nDisplay나 High Resolution 렌더링은 현재 Movie Render Graph에서 지원하지 않으므로 Movie Render Queue를 사용한다."
   ],
   "related": [
     "Movie Render Queue",
@@ -102,8 +99,8 @@
     "Movie Render Graph"
   ],
   "at": "2026-11-07T08:48:40.606640+00:00",
-  "improved_at": "2026-12-21T07:20:50.828396+00:00",
-  "improve_note": "문장 종결 어미를 간결한 평서문으로 통일하고, 자연스러운 한국어 표현으로 다듬음.",
+  "improved_at": "2026-12-24T18:16:10.933732+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 메뉴 경로와 노드 설정을 일치시키고, 지원하지 않는 기능과 설정 분리 사항을 수정함",
   "qa_at": "2026-12-12T17:03:07+00:00",
   "qa": {
     "score": 10,
@@ -113,5 +110,8 @@
   "vid_ok": "2026-12-21T16:42:04+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Movie%20Render%20Graph"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Movie%20Render%20Graph",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:16:10.933732+00:00",
+  "checked_by": "ai-doc"
 }

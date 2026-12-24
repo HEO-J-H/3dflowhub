@@ -5,18 +5,18 @@
   "group": "블루프린트",
   "name": "Timeline node",
   "title": "Timeline — 시간에 따른 값",
-  "summary": "Unreal Engine의 Timeline 노드는 Blueprint에서 시간에 따른 값의 보간과 애니메이션을 제어할 때 사용한다. 코드 없이 커브 편집으로 문을 열거나 조명을 켜는 동적 이벤트를 구현할 때 쓴다.",
+  "summary": "Unreal Engine의 Timeline 노드는 Blueprint에서 시간 흐름에 따른 값의 보간과 애니메이션을 제어할 때 쓴다. 문이 열리거나 조명이 켜지는 동적 이벤트를 구현할 때 사용한다.",
   "when": [
     "플레이어가 다가갈 때 문이 서서히 열리는 애니메이션을 만들 때",
-    "스위치를 켤 때 조명 밝기나 색상이 부드럽게 변하도록 만들 때",
-    "특정 위치로 오브젝트가 자연스럽게 이동하거나 회전하는 연출을 할 때"
+    "스위치를 켤 때 조명 밝기가 부드럽게 변하도록 만들 때",
+    "특정 위치로 오브젝트가 자연스럽게 이동하도록 연출할 때"
   ],
   "steps": [
-    "Content Browser에서 우클릭하고 Blueprint Class를 선택해 Actor Blueprint를 생성한다.",
-    "Blueprint 에디터를 열고 Components 패널에서 3D 메쉬를 추가한다.",
-    "Event Graph에서 빈 곳을 우클릭하고 Add Timeline을 검색해 노드를 생성한다.",
-    "Timeline 노드를 더블 클릭해 에디터 창을 열고 + Track 버튼을 눌러 Float Track을 추가한다.",
-    "Shift 키를 누른 채 클릭해 키를 만들고 커브를 편집한 뒤, Event Graph로 돌아와 Update 핀을 처리 노드에 연결한다."
+    "콘텐츠 브라우저에서 우클릭하고 Blueprint 클래스를 선택해 액터 Blueprint를 생성한다.",
+    "Blueprint 에디터를 열고 컴포넌트 패널에서 메쉬를 추가한다.",
+    "이벤트 Graph에서 우클릭하고 Timeline 추가를 검색해 노드를 생성한다.",
+    "Timeline 노드를 더블 클릭해 에디터 창을 열고 트랙 추가 버튼을 눌러 플로트 트랙을 만든다.",
+    "Timeline 에디터에서 키를 만들고 커브를 편집한 뒤, 이벤트 Graph로 돌아와 업데이트 핀을 처리 노드에 연결한다."
   ],
   "params": [
     {
@@ -40,30 +40,30 @@
     {
       "title": "자동문 열기",
       "steps": [
-        "Box Collision으로 영역을 지정하고 OnComponentBeginOverlap 이벤트에 Timeline의 Play 핀을 연결한다.",
-        "Timeline의 Float Track으로 0초부터 1초 동안 0에서 90까지의 값을 출력한다.",
-        "Update 핀을 Set Relative Location 노드에 연결해 문이 부드럽게 열리도록 만든다."
+        "오버랩 이벤트에 Timeline의 Play 핀을 연결한다.",
+        "플로트 트랙으로 0초부터 1초 동안 0에서 90까지의 값을 출력한다.",
+        "업데이트 핀을 상대 위치 설정 노드에 연결해 문이 열리도록 만든다."
       ]
     },
     {
       "title": "조명 밝기 조절",
       "steps": [
-        "Light 컴포넌트를 추가하고 Timeline 노드의 Update 핀을 Set Intensity 노드에 연결한다.",
-        "Float Track을 활용해 시간이 흐름에 따라 조명 강도가 높아지도록 커브를 설정한다."
+        "Light 컴포넌트를 추가하고 Timeline 노드의 업데이트 핀을 강도 설정 노드에 연결한다.",
+        "플로트 트랙을 활용해 시간에 따라 조명 강도가 높아지도록 커브를 설정한다."
       ]
     },
     {
       "title": "오브젝트 승강기 이동",
       "steps": [
-        "스위치 입력 이벤트에 Timeline의 PlayFromStart 핀을 연결한다.",
-        "Z축 위치를 제어하는 Float Track을 구성해 플랫폼이 위아래로 움직이게 만든다."
+        "스위치 입력 이벤트에 Timeline의 처음부터 재생 핀을 연결한다.",
+        "위치를 제어하는 플로트 트랙을 구성해 플랫폼이 움직이게 만든다."
       ]
     }
   ],
   "mistakes": [
-    "Timeline이 한 번 재생된 후 멈춰요 → Timeline 에디터 하단의 Loop 아이콘을 활성화한다.",
-    "애니메이션 변화가 너무 빨리 끝나요 → Timeline 에디터 상단의 Length 값을 필요한 초 단위로 늘린다.",
-    "커브가 직선으로만 움직여요 → 키를 우클릭해 Auto나 User 방식을 선택해 부드러운 곡선으로 바꾼다."
+    "Timeline이 한 번 재생된 후 멈춰요 → Timeline 에디터 하단의 루프 아이콘을 활성화한다.",
+    "애니메이션 변화가 너무 빨리 끝나요 → Timeline 에디터 상단의 길이 값을 필요한 초 단위로 늘린다.",
+    "커브가 직선으로만 움직여요 → 키를 우클릭해 방식을 선택해 부드러운 곡선으로 바꾼다."
   ],
   "related": [
     "Blueprint",
@@ -101,10 +101,13 @@
     "defects": [],
     "fix_hint": "블루프린트 가이드는 핵심 노드 경로와 파라미터 이름을 정확히 유지하여 작성합니다."
   },
-  "improved_at": "2026-12-21T02:19:28.273200+00:00",
-  "improve_note": "summary 글자 수를 90~150자 범위로 맞추고 전반적인 한국어 표현을 매끄럽게 다듬음",
+  "improved_at": "2026-12-24T18:15:00.746852+00:00",
+  "improve_note": "문서에 언급된 타임라인 제어 함수 및 속성 내용을 바탕으로 단계와 실수를 매끄러운 한국어로 다듬고 검색 요약을 보완함.",
   "vid_ok": "2026-12-21T17:42:15+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Timeline%20node"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Timeline%20node",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T18:15:00.746852+00:00",
+  "checked_by": "ai-doc"
 }
