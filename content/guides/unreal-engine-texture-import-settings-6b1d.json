@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "Texture import settings",
   "title": "텍스처 가져오기 설정(sRGB·압축)",
-  "summary": "Unreal Engine에서 텍스처 Resolution와 LOD 그룹 설정을 관리하고 메모리를 최적화하는 기능이다. 프로젝트의 텍스처 메모리 요구량을 줄일 때 쓴다.",
+  "summary": "Unreal Engine에서 프로젝트 메모리 절약을 위해 텍스처 Resolution와 LOD 설정 등을 관리하는 기능이다. 대규모 텍스처 메모리 사용량을 비파괴적으로 줄이고 최적화할 때 쓴다.",
   "when": [
-    "프로젝트 전체의 텍스처 메모리 사용량을 줄여야 할 때",
-    "BaseDeviceProfiles.ini 파일에서 TextureGroup 속성을 수정할 때",
-    "게임 플랫폼별 텍스처 LOD와 필터링 방식을 일괄 조절할 때"
+    "프로젝트의 텍스처 메모리 사용량을 줄이고 최적화 방안을 검토할 때",
+    "BaseDeviceProfiles.ini 파일에서 TextureGroup 프로퍼티를 수정할 때",
+    "게임 내 플랫폼별 텍스처 LOD 그룹과 최소·최대 Resolution를 조절할 때"
   ],
   "steps": [
-    "메모장이나 텍스트 편집기에서 [your_game]\\Config\\DefaultDeviceProfiles.ini 파일을 연다.",
-    "파일 내 [/Script/Engine.TextureLODSettings] 섹션을 찾는다.",
-    "TextureLODGroups 항목에서 TEXTUREGROUP_World 등의 최소 및 최대 LOD 크기를 설정한다.",
-    "MinMagFilter와 MipFilter, MipGenSettings 속성을 수정해 필터링과 밉맵 생성 방식을 지정한다.",
-    "파일을 저장하고 Unreal Engine을 재시작하여 변경된 텍스처 설정을 적용한다."
+    "Unreal Engine 설치 폴더나 프로젝트 폴더의 Config 디렉터리로 이동한다.",
+    "DefaultDeviceProfiles.ini 파일을 텍스트 편집기로 연다.",
+    "[/Script/Engine.TextureLODSettings] 섹션을 찾아 원하는 TextureGroup 설정을 확인한다.",
+    "Group, MinLODSize, MaxLODSize, LODBias 값을 프로젝트 요구에 맞게 수정한다.",
+    "파일을 저장하고 엔진을 재시작해 변경된 텍스처 설정을 적용한다."
   ],
   "params": [
     {
@@ -42,32 +42,32 @@
   ],
   "examples": [
     {
-      "title": "월드 지형 텍스처 LOD 설정 변경",
+      "title": "월드 지형 텍스처 그룹 설정",
       "steps": [
         "DefaultDeviceProfiles.ini 파일을 연다.",
-        "TextureLODGroups=(Group=TEXTUREGROUP_World, MinLODSize=1, MaxLODSize=4096) 행을 찾는다.",
-        "MaxLODSize 값을 원하는 크기로 수정한다."
+        "TEXTUREGROUP_World 항목의 MaxLODSize와 MipGenSettings를 확인한다.",
+        "필요에 따라 설정 값을 변경하고 파일을 저장한다."
       ]
     },
     {
-      "title": "노멀 맵 밉맵 생성 설정 지정",
+      "title": "캐릭터 노멀 맵 설정 확인",
       "steps": [
-        "DefaultDeviceProfiles.ini 파일에서 TEXTUREGROUP_WorldNormalMap 항목으로 이동한다.",
-        "MipGenSettings 속성을 TMGS_SimpleAverage 등으로 지정한다."
+        "DefaultDeviceProfiles.ini에서 TEXTUREGROUP_CharacterNormalMap 섹션을 찾는다.",
+        "LODBias 및 필터링 속성을 프로젝트 사양에 맞게 조정한다."
       ]
     },
     {
-      "title": "에디터 전용 텍스처 설정 분리",
+      "title": "무기 텍스처 LOD 범위 수정",
       "steps": [
-        "config 파일 내 [SystemSettingsEditor] 섹션을 확인한다.",
-        "에디터 환경에서만 적용할 텍스처 그룹 속성을 입력한다."
+        "TEXTUREGROUP_Weapon 항목의 MinLODSize와 MaxLODSize 범위를 확인한다.",
+        "플랫폼 메모리 예산에 맞춰 값을 수정한다."
       ]
     }
   ],
   "mistakes": [
-    "BaseDeviceProfiles.ini 대신 BaseEngine.ini를 직접 수정함 → 엔진 업데이트 시 설정이 덮어씌워진다. [your_game]\\Config\\DefaultDeviceProfiles.ini 파일을 수정한다.",
-    "Editor와 In-game 설정을 혼동함 → 에디터와 게임 내 텍스처 품질이 의도와 다르게 작동한다. [SystemSettingsEditor]와 [SystemSettings] 섹션을 구분해서 작성한다.",
-    "지원하지 않는 MipFilter 값을 입력함 → 설정이 적용되지 않고 기본값으로 대체된다. point나 linear 등 엔진이 지원하는 필터 이름을 사용한다."
+    "BaseDeviceProfiles.ini를 직접 수정함 → 엔진 업데이트 시 설정이 덮어씌워진다. 프로젝트 폴더의 DefaultDeviceProfiles.ini를 수정한다.",
+    "에디터와 인게임 설정을 혼동함 → [SystemSettingsEditor]와 [SystemSettings] 섹션이 각각 다르므로 목적에 맞는 곳을 수정한다.",
+    "지원하지 않는 Resolution 값을 입력함 → 엔진 설정 범위를 벗어나 오류가 발생한다. 1x1부터 8192x8192 사이의 올바른 크기를 지정한다."
   ],
   "related": [
     "Material Editor",
@@ -100,13 +100,13 @@
     "defects": [],
     "fix_hint": ""
   },
-  "improved_at": "2026-12-24T16:26:47.988767+00:00",
-  "improve_note": "문서에 언급된 DefaultDeviceProfiles.ini 파일 경로와 TextureLODSettings 설정 방식을 반영해 단계를 수정함",
+  "improved_at": "2026-12-24T16:35:49.350559+00:00",
+  "improve_note": "제공된 공식 문서(DefaultDeviceProfiles.ini, TextureLODSettings, TextureGroup) 내용을 바탕으로 설정 파일 경로와 프로퍼티 항목을 정확하게 수정함",
   "vid_ok": "2026-12-21T16:33:19+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Texture%20import%20settings",
   "doc_verdict": "ok",
-  "checked_at": "2026-12-24T16:26:47.988767+00:00",
+  "checked_at": "2026-12-24T16:35:49.350559+00:00",
   "checked_by": "ai-doc"
 }

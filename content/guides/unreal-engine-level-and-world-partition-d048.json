@@ -5,17 +5,17 @@
   "group": "에디터",
   "name": "Level and World Partition",
   "title": "World Partition — 큰 맵 나누기",
-  "summary": "Unreal Engine의 World Partition은 거대한 오픈 월드 지형을 격자 셀 단위로 자동 관리하고 거리 기반 레벨 스트리밍을 제공하는 시스템이다. 광활한 맵을 제작하거나 메모리를 최적화할 때 쓴다.",
+  "summary": "Unreal Engine의 World Partition은 거대한 오픈 월드 맵을 자동으로 관리하고 거리 기반 레벨 스트리밍을 수행하는 기능이다. 수 킬로미터 규모의 맵을 서브레벨로 수동 분할하지 않고 하나의 퍼시스턴트 레벨에서 효율적으로 다룰 때 쓴다.",
   "when": [
     "수 킬로미터 이상의 방대한 오픈 월드 지형을 제작할 때",
-    "하나의 거대한 레벨을 영구적인 단일 파일로 관리하며 팀원과 협업할 때",
-    "플레이어 위치에 따라 필요한 구역만 자동으로 로드하고 언로드할 때"
+    "팀원들과 협업하기 위해 단일 레벨에서 Grid 셀 단위로 데이터를 관리할 때",
+    "플레이어 위치에 따라 Viewport와 메모리 부하를 줄이고 싶을 때"
   ],
   "steps": [
     "File 메뉴 → New Level을 선택한다.",
-    "Open World 맵 타입을 선택하고 Create 버튼을 클릭한다.",
-    "Tools → Convert Level을 통해 기존 레벨을 월드 파티션으로 변환하거나 프로젝트 세팅에서 기본값을 설정한다.",
-    "Edit → Project Settings → Engine → World Partition에서 옵션을 구성한다."
+    "Open World map 타입을 선택하고 Create 버튼을 눌러 새 맵을 만든다.",
+    "Edit 프로젝트 세팅에서 Engine → World Partition 항목의 기본값을 확인한다.",
+    "Tools → Convert Level...을 이용해 기존 레벨을 월드 파티션으로 변환하거나 새 맵에 액터를 배치한다."
   ],
   "params": [
     {
@@ -41,34 +41,31 @@
   ],
   "examples": [
     {
-      "title": "오픈 월드 기본 맵 생성하기",
+      "title": "오픈 월드 맵 생성하기",
       "steps": [
-        "File 메뉴에서 New Level을 선택한다.",
-        "Open World 맵 타입을 지정하고 생성한다.",
-        "스카이 아스피어 및 라이팅이 포함된 2km x 2km 지형을 확인한다."
+        "File 메뉴에서 New Level을 연다.",
+        "Open World 맵 타입을 선택해 기본 지형과 조명이 포함된 맵을 생성한다."
       ]
     },
     {
-      "title": "기존 레벨을 월드 파티션으로 변환하기",
+      "title": "기존 레벨 변환하기",
       "steps": [
-        "Tools 메뉴에서 Convert Level을 선택한다.",
-        "필요한 변환 인자를 설정하고 변환을 실행한다.",
-        "_WP 접미사가 붙은 새로운 맵 결과를 확인한다."
+        "Tools 메뉴에서 Convert Level...을 선택한다.",
+        "옵션 창에서 인플레이스 변환 또는 새로운 맵 접미사 설정을 지정하여 변환을 수행한다."
       ]
     },
     {
-      "title": "프로젝트 설정에서 월드 파티션 기본값 변경하기",
+      "title": "프로젝트 설정 변경하기",
       "steps": [
         "Edit 메뉴에서 Project Settings를 연다.",
-        "Engine의 World Partition 항목으로 이동한다.",
-        "새로운 맵의 스트리밍 및 Runtime 해시 설정을 조정한다."
+        "Engine → World Partition 항목에서 신규 맵 생성 시 월드 파티션 및 스트리밍 활성화 여부를 조정한다."
       ]
     }
   ],
   "mistakes": [
-    "소규모 레벨에 월드 파티션을 적용해 성능 비용이 증가함 → 스트리밍이 필요 없는 작은 맵에는 월드 파티션을 제외하고 제작",
-    "컨트롤러나 렌더링 옵션 없이 커맨드릿을 실행해 오류 발생 → -AllowCommandletRendering 인자를 함께 입력",
-    "변환 시 기존 소스 레벨이 남아 용량이 중복됨 → -DeleteSourceLevels 인자나 변환 옵션을 사용해 정리"
+    "소형 레벨에 월드 파티션을 적용해 불필요한 성능 비용 발생 → 레벨 스트리밍이 필요 없는 소형 맵에는 월드 파티션을 비활성화 상태로 유지",
+    "기존 레벨을 변환할 때 원본 파일이 덮어씌워짐 → Convert Level... 옵션에서 ConversionSuffix를 사용하거나 백업 후 변환 진행",
+    "커맨드라인에서 변환할 때 렌더링 서브시스템이 초기화되지 않음 → WorldPartitionConvertCommandlet 실행 시 -AllowCommandletRendering 인자를 함께 입력"
   ],
   "related": [
     "Landscape",
@@ -97,13 +94,13 @@
     "New Level"
   ],
   "at": "2026-11-05T11:53:42.545552+00:00",
-  "improved_at": "2026-12-24T16:25:47.478648+00:00",
-  "improve_note": "문서에 언급된 Open World 맵 생성 경로와 Tools 메뉴의 Convert Level 경로, 프로젝트 설정 경로를 공식 문서 기준으로 정확하게 일치시켰습니다.",
+  "improved_at": "2026-12-24T16:34:02.290528+00:00",
+  "improve_note": "문서에 언급된 Open World 맵 생성 경로와 Convert Level 도구 경로, 커맨드라인 인자 및 프로젝트 세팅 경로를 실제 내용에 맞게 수정함.",
   "vid_ok": "2026-12-21T15:44:53+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Level%20and%20World%20Partition",
   "doc_verdict": "ok",
-  "checked_at": "2026-12-24T16:25:47.478648+00:00",
+  "checked_at": "2026-12-24T16:34:02.290528+00:00",
   "checked_by": "ai-doc"
 }

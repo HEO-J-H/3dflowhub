@@ -5,17 +5,18 @@
   "group": "노드",
   "name": "Heightfield Scatter",
   "title": "Heightfield Scatter — 지형에 뿌리기",
-  "summary": "Houdini HeightField Scatter 2.0 노드는 지형 표면에 마스크나 밀도 값을 기준으로 포인트를 무작위로 생성하는 기능이다. 산악 지형에 나무나 바위를 배치할 때 쓴다.",
+  "summary": "HeightField Scatter 노드는 Houdini 지형 위에 마스크나 밀도를 기준으로 포인트를 무작위로 뿌려주는 기능이다. 광활한 숲이나 바위 지형을 만들 때 쓴다.",
   "when": [
-    "광활한 지형 위에 나무나 바위 같은 오브젝트를 자연스럽게 분산시킬 때",
-    "Mask 레이어를 활용해 특정 구역에만 밀도 높게 포인트를 생성할 때",
-    "특정 소스 포인트 주변으로 추가 포인트를 규칙적이거나 무작위로 퍼뜨릴 때"
+    "Houdini 지형 표면에 나무, 바위 같은 요소를 무작위로 뿌릴 때",
+    "Mask 레이어를 활용해 특정 구역에만 포인트를 생성할 때",
+    "포인트 간격을 조절하여 겹침 없이 자연스러운 분포를 만들 때"
   ],
   "steps": [
     "네트워크 뷰에서 Tab 키를 누른다.",
-    "HeightField Scatter를 입력해 HeightField Scatter 노드를 생성한다.",
+    "heightfield scatter를 입력해 HeightField Scatter 노드를 생성한다.",
     "첫 번째 입력단자에 HeightField 노드를 연결한다.",
-    "파라미터 창에서 Scatter Method와 Mask Layer를 설정한다."
+    "파라미터 창에서 Scatter Method를 고르고 Density나 Total Point Count 값을 조절한다.",
+    "Viewport에서 지형 위에 포인트가 고르게 생성되는지 확인한다."
   ],
   "params": [
     {
@@ -45,33 +46,34 @@
   ],
   "examples": [
     {
-      "title": "Mask 레이어로 나무 숲 배치하기",
+      "title": "산악 지형에 나무 배치하기",
       "steps": [
-        "HeightField Paint 노드로 지형에 Mask를 칠한다.",
-        "HeightField Scatter 노드의 Mask Layer에 해당 레이어 이름을 입력한다.",
-        "Coverage나 Density 값을 조절해 포인트 분포를 맞춘다."
+        "HeightField 노드로 산 지형을 만든다.",
+        "HeightField Scatter 노드를 지형 뒤에 연결한다.",
+        "Scatter Method를 By Density로 설정해 밀도를 맞춘다."
       ]
     },
     {
-      "title": "소스 포인트를 기준으로 주변에 점 생성하기",
+      "title": "Mask 영역에만 바위 생성하기",
       "steps": [
-        "Scatter Method를 Per Point Count using Source Points로 변경한다.",
-        "두 번째 입력단자에 기준이 될 소스 포인트를 연결한다.",
-        "Source Point Tag와 Poisson Distribution 파라미터를 조절한다."
+        "HeightField Mask by Feature 노드로 가파른 구간의 Mask를 만든다.",
+        "HeightField Scatter 노드의 Mask Layer에 해당 Mask 이름을 적는다.",
+        "Mask Cut Off 값을 조절해 바위가 생성될 범위를 잡는다."
       ]
     },
     {
-      "title": "Relax Points로 포인트 뭉침 방지하기",
+      "title": "포인트 겹침 방지하기",
       "steps": [
-        "Relaxation 섹션에서 Relax Points 옵션을 켠다.",
-        "Iterations 값을 높여 포인트가 균등하게 퍼지도록 만든다."
+        "HeightField Scatter 노드의 Relaxation 섹션을 연다.",
+        "Relax Points 옵션을 켠다.",
+        "Iterations 값을 높여 포인트가 서로 밀려나며 고르게 퍼지게 한다."
       ]
     }
   ],
   "mistakes": [
-    "포인트가 생성되지 않음 → Mask Layer에 입력한 레이어 이름이 실제 HeightField 레이어 이름과 일치하는지 확인한다.",
-    "포인트가 한곳에 뭉침 → Relaxation 섹션의 Relax Points를 켜고 Iterations 값을 늘린다.",
-    "지형 바깥 영역에도 포인트가 생김 → Mask Cut Off 값을 높여 칠해진 영역만 남긴다."
+    "포인트가 생성되지 않음 → Mask Layer에 적힌 이름이 HeightField의 Mask 레이어 이름과 일치하는지 확인한다.",
+    "포인트가 너무 빽빽하게 뭉침 → Relax Points를 켜고 Iterations를 늘린다.",
+    "지형 바깥까지 포인트가 나옴 → Mask Cut Off 값을 올려 Mask 경계 밖의 포인트를 제거한다."
   ],
   "related": [
     "HeightField",
@@ -99,13 +101,13 @@
     "HeightField Scatter"
   ],
   "at": "2026-11-06T11:45:20.669002+00:00",
-  "improved_at": "2026-12-24T16:29:29.766447+00:00",
-  "improve_note": "실제 공식 문서의 Scatter Method, Mask Layer, Relax Points 파라미터 기준으로 단계를 수정함",
+  "improved_at": "2026-12-24T16:36:50.228552+00:00",
+  "improve_note": "문서에 없는 잘못된 메뉴 경로와 부정확한 파라미터 이름을 공식 문서 기준으로 수정함.",
   "vid_ok": "2026-12-21T18:32:12+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Heightfield%20Scatter",
   "doc_verdict": "ok",
-  "checked_at": "2026-12-24T16:29:29.766447+00:00",
+  "checked_at": "2026-12-24T16:36:50.228552+00:00",
   "checked_by": "ai-doc"
 }

@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "For-Each Loop",
   "title": "For-Each — 조각마다 반복",
-  "summary": "Houdini For-Each Loop 기능으로 지오메트리 조각이나 반복 단위를 순회하며 처리합니다. 복잡한 절차적 구조를 만들거나 파편마다 개별 변형을 줄 때 씁니다.",
+  "summary": "Houdini에서 For-Each Loop SOP 기능으로 지오메트리 조각이나 포인트를 순회하며 반복 처리합니다. 피편별로 동일한 연산을 일괄 적용하거나 누적 가공할 때 씁니다.",
   "when": [
-    "동일한 노드 체인을 여러 번 반복하여 지오메트리를 누적하고 싶을 때",
-    "입력 지오메트리의 각 조각이나 포인트를 개별적으로 처리하고 싶을 때",
-    "두 개 이상의 지오메트리를 조합해 각 조각 단위로 연산하고 싶을 때"
+    "부서진 파편마다 각각 다른 무작위 변형을 주고 싶을 때",
+    "여러 개의 독립된 오브젝트를 순서대로 병합하거나 처리할 때",
+    "프리미티브나 포인트를 개별적으로 제어하고 싶을 때"
   ],
   "steps": [
     "네트워크 에디터에서 Tab 키를 누릅니다.",
-    "For-Loop with Feedback 또는 For-Each Primitive 항목을 선택하여 배치합니다.",
-    "처리할 지오메트리를 Block Begin SOP 노드의 입력에 연결합니다.",
-    "Block Begin과 Block End 노드 사이에 반복 적용할 노드를 연결합니다.",
-    "Block End SOP 노드에서 Max Iterations 또는 Piece Elements 파라미터를 설정합니다."
+    "For-Each Primitive나 For-Loop with Feedback을 검색해 선택하고 클릭합니다.",
+    "반복 처리할 지오메트리를 Block Begin SOP 노드의 입력에 연결합니다.",
+    "Block Begin과 Block End 노드 사이에 조작할 노드를 배치합니다.",
+    "Block End SOP 노드에서 반복 횟수나 파편 단위를 설정합니다."
   ],
   "params": [
     {
@@ -38,34 +38,34 @@
   ],
   "examples": [
     {
-      "title": "피스 단위로 Mountain SOP 적용하기",
+      "title": "파편 오브젝트마다 랜덤 회전 주기",
       "steps": [
-        "파편화된 지오메트리를 준비합니다.",
-        "Tab 메뉴에서 For-Each Primitive를 선택해 블록 노드를 생성합니다.",
-        "Block Begin과 Block End 사이에 Mountain 노드를 연결합니다."
+        "Voronoi Fracture로 조각난 지오메트리를 준비합니다.",
+        "For-Each Primitive 루프 노드를 배치하고 사이에 Transform 노드를 넣습니다.",
+        "Transform 노드에서 회전 값에 rand($IT)를 입력해 조각마다 다른 각도를 줍니다."
       ]
     },
     {
-      "title": "피드백 루프로 면 압출 반복하기",
+      "title": "순차적 애니메이션 지오메트리 생성",
       "steps": [
-        "Box 지오메트리를 준비합니다.",
-        "Tab 메뉴에서 For-Loop with Feedback을 선택해 블록 노드를 생성합니다.",
-        "Block End SOP의 Max Iterations를 2로 설정해 연산을 반복합니다."
+        "For-Loop with Feedback 루프를 사용해 반복 횟수를 지정합니다.",
+        "내부에 Extrude 노드를 배치합니다.",
+        "반복 횟수 변수를 활용해 높이가 점점 높아지는 구조를 만듭니다."
       ]
     },
     {
-      "title": "스위스 치즈 예제처럼 구체로 구멍 뚫기",
+      "title": "개별 Primitive 컬러 무작위 부여",
       "steps": [
-        "두 번째 입력 지오메트리로 기포 구체들을 준비합니다.",
-        "Block Begin 노드를 추가해 다중 입력을 구성합니다.",
-        "루프 내부에서 첫 번째 지오메트리에서 각 기포 조각을 빼내는 연산을 수행합니다."
+        "For-Each Primitive 루프 노드를 생성합니다.",
+        "Block Begin과 Block End 노드 사이에 Color 노드를 배치합니다.",
+        "Color 노드에서 무작위 색상을 지정해 프리미티브별로 다른 색이 들어가게 합니다."
       ]
     }
   ],
   "mistakes": [
-    "루프 안에서 지오메트리가 기하급수적으로 늘어날 때 → 1~2회 반복으로 먼저 테스트해 연산 부하를 확인한다.",
-    "루프 도중 멈출 때 → Esc 키를 눌러 쿡을 취소한다.",
-    "피스 애트리뷰트가 없을 때 → piece 또는 name 애트리뷰트를 미리 생성하거나 End 노드의 Piece Attribute를 설정한다."
+    "입력 지오메트리에 피스 정보가 없을 때 → Piece Attribute 파라미터나 Name 속성을 지정해 조각을 구분한다.",
+    "루프 안에서 무한 연산이 발생해 툴이 멈출 때 → Esc 키를 눌러 쿡을 취소하고 Max Iterations 설정을 확인한다.",
+    "지오메트리 크기가 급격히 늘어날 때 → 반복 횟수를 1~2회로 낮추어 먼저 확인한다."
   ],
   "related": [
     "Copy and Transform",
@@ -101,13 +101,13 @@
     "defects": [],
     "fix_hint": "공식 문서의 노드 구조와 메뉴명을 정확히 반영하고, 실무 예제를 명확하게 유지합니다."
   },
-  "improved_at": "2026-12-24T16:25:35.963883+00:00",
-  "improve_note": "공식 문서 내용을 반영하여 메뉴 경로와 반복 설정 방식을 수정했습니다.",
+  "improved_at": "2026-12-24T16:33:56.061819+00:00",
+  "improve_note": "Houdini 22.0 공식 문서를 바탕으로 Tab 메뉴 검색어와 Block Begin/Block End 구조에 맞게 단계를 수정함",
   "vid_ok": "2026-12-21T15:12:10+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.sidefx.com/search/?q=Houdini%20For-Each%20Loop",
   "doc_verdict": "ok",
-  "checked_at": "2026-12-24T16:25:35.963883+00:00",
+  "checked_at": "2026-12-24T16:33:56.061819+00:00",
   "checked_by": "ai-doc"
 }

@@ -5,16 +5,17 @@
   "group": "렌더링",
   "name": "Post Process Volume",
   "title": "Post Process Volume — 화면 효과",
-  "summary": "Unreal Engine Post Process Volume은 씬 전체나 특정 구역에 색감, 톤매핑, 조명 등의 후가공 효과를 적용하는 기능입니다. 영화 같은 톤앤매너를 만들거나 카메라 렌즈 효과를 제어할 때 쓴다.",
+  "summary": "Unreal Engine Post Process Volume은 씬 전체나 특정 구역에 색감, 노출, 블룸 등의 시각적 후가공 효과를 적용하는 기능입니다. 영화 같은 분위기나 카메라 렌즈 효과를 제어할 때 쓴다.",
   "when": [
-    "영화 같은 색감과 콘트라스트를 레벨에 적용할 때",
+    "영화 같은 색감과 콘트라스트를 적용할 때",
     "빛 번짐이나 카메라 렌즈의 피사계 심도를 조절할 때",
-    "레벨 내 특정 구역에 진입할 때 분위기를 다르게 연출하고 싶을 때"
+    "특정 구역에 진입할 때 시각적 분위기를 바꾸고 싶을 때"
   ],
   "steps": [
     "Place Actors 패널에서 Post Process Volume을 검색한다.",
-    "Post Process Volume을 드래그하여 Level에 배치한다.",
-    "Details 패널에서 Infinite Extent (Unbound)를 체크하여 씬 전체에 효과가 적용되도록 한다.",
+    "Post Process Volume을 드래그하여 레벨 Viewport에 배치한다.",
+    "Details 패널에서 Post Process Volume Settings 항목을 연다.",
+    "Infinite Extent (Unbound)를 체크하여 씬 전체에 효과가 적용되도록 한다.",
     "Lens 또는 Film 카테고리에서 원하는 파라미터 값을 조정한다."
   ],
   "params": [
@@ -45,34 +46,34 @@
   ],
   "examples": [
     {
-      "title": "씬 전체에 Cinematic 톤앤매너 적용하기",
+      "title": "영화 같은 Cinematic 톤앤매너 적용하기",
       "steps": [
-        "Post Process Volume을 생성하고 배치한다.",
-        "Details 패널에서 Infinite Extent (Unbound)를 체크한다.",
-        "Color Grading 항목에서 채도와 톤을 조절한다."
+        "Post Process Volume을 생성하고 Infinite Extent (Unbound)를 체크한다.",
+        "Color Grading 탭에서 Saturation을 낮춰 채도를 조절한다.",
+        "Lift, Gamma, Gain을 조정하여 어두운 곳과 밝은 곳의 톤을 맞춘다."
       ]
     },
     {
-      "title": "오버랩되는 볼륨의 우선순위 설정하기",
+      "title": "실내 진입 시 밝기 급변 방지하기",
       "steps": [
-        "두 개 이상의 Post Process Volume을 서로 겹치게 배치한다.",
-        "우선 적용할 볼륨을 선택한다.",
-        "Priority 값을 높여 다른 볼륨보다 우선순위를 높인다."
+        "Post Process Volume을 실내 공간에 배치한다.",
+        "Lens 탭의 Exposure 항목을 연다.",
+        "Auto Exposure의 최소 및 최대 밝기 값을 동일하게 설정한다."
       ]
     },
     {
-      "title": "특정 구역에만 볼륨 효과 적용하기",
+      "title": "특정 구역에만 다른 분위기 주기",
       "steps": [
-        "Post Process Volume을 배치하고 Infinite Extent (Unbound)를 끈다.",
-        "볼륨의 크기와 형태를 조절하여 특정 구역을 감싸도록 만든다.",
-        "Blend Radius 값을 설정하여 경계 지역에서 자연스럽게 섞이도록 한다."
+        "Post Process Volume의 Infinite Extent (Unbound)를 끈다.",
+        "레벨의 특정 구역 내부에 볼륨이 오도록 크기를 조절한다.",
+        "Blend Radius를 설정하여 구역 경계에서 부드럽게 섞이도록 한다."
       ]
     }
   ],
   "mistakes": [
-    "Unbound를 켜지 않아 볼륨 박스 바깥으로 나가면 효과가 사라진다 → Details 패널에서 Infinite Extent를 체크한다.",
-    "여러 볼륨이 겹쳤을 때 원하는 효과가 나오지 않는다 → Priority 값을 높여 충돌을 해결한다.",
-    "볼륨 경계에서 효과가 급격하게 바뀐다 → Blend Radius 값을 조절하여 부드러운 전환 구역을 만든다."
+    "Unbound를 켜지 않아 볼륨 박스 바깥으로 나가면 효과가 사라진다 → Details 패널에서 Infinite Extent (Unbound)를 체크한다.",
+    "효과가 적용되지 않는다 → Priority 값을 높여 다른 볼륨과의 충돌을 해결한다.",
+    "실내에서 카메라 밝기가 갑자기 변한다 → Exposure 설정에서 밝기 범위를 동일하게 맞춘다."
   ],
   "related": [
     "Lumen",
@@ -102,13 +103,13 @@
     "Post Process Volume"
   ],
   "at": "2026-11-06T12:11:09.914670+00:00",
-  "improved_at": "2026-12-24T16:29:35.808062+00:00",
-  "improve_note": "문서에 맞춰 메뉴 경로와 용어를 공식 명칭(Infinite Extent 등)으로 수정함.",
+  "improved_at": "2026-12-24T16:36:56.169832+00:00",
+  "improve_note": "Unreal Engine 공식 문서의 Post Process Volume 배치 및 설정 경로(Place Actors 패널, Infinite Extent 속성)에 맞게 단계와 용어를 수정함",
   "vid_ok": "2026-12-21T16:53:27+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Post%20Process%20Volume",
   "doc_verdict": "ok",
-  "checked_at": "2026-12-24T16:29:35.808062+00:00",
+  "checked_at": "2026-12-24T16:36:56.169832+00:00",
   "checked_by": "ai-doc"
 }

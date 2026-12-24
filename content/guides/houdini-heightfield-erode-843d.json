@@ -5,18 +5,18 @@
   "group": "노드",
   "name": "Heightfield Erode",
   "title": "Heightfield Erode — 침식",
-  "summary": "Houdini의 HeightField Erode 노드로 강우와 풍화 작용을 시뮬레이션해 사실적인 지형 침식과 퇴적 결과물을 만드는 방법을 안내합니다.",
+  "summary": "Houdini의 HeightField Erode 노드로 강수와 풍화 작용을 시뮬레이션해 사실적인 지형과 협곡을 만들 때 사용합니다. 다중 스케일 침식을 연쇄로 적용하거나 프레임을 고정할 때 유용합니다.",
   "when": [
-    "지형에 비와 중력을 이용한 수성 및 열풍화 침식을 시뮬레이션하고 싶을 때",
-    "서로 다른 스케일의 HeightField Erode 노드를 연결해 넓은 산맥부터 미세한 계곡 디테일까지 표현할 때",
-    "시뮬레이션 결과를 특정 프레임에 고정하여 안정적인 지형 레이어를 확보하고 싶을 때"
+    "비와 열풍화 물리 현상을 시뮬레이션해 사실적인 지형을 만들고 싶을 때",
+    "여러 스케일의 침식 노드를 연쇄로 연결해 세밀한 계곡과 능선을 표현할 때",
+    "특정 프레임에서 시뮬레이션 결과를 고정하고 추가 디테일을 다듬고 싶을 때"
   ],
   "steps": [
-    "Terrain FX 셸프 탭으로 이동한다.",
-    "Terrain: Mountain 또는 Terrain: Canyon Preset을 생성한다.",
-    "시작 프레임(Start Frame)으로 이동한 뒤 Timeline을 재생하여 시뮬레이션을 시작한다.",
-    "원하는 침식 단계가 되었을 때 Freeze at Frame 값을 설정해 출력을 고정한다.",
-    "HeightField Erode 노드를 추가로 연결하고 Erosion Feature Size를 더 세밀한 값으로 바꾼다."
+    "Terrain FX 셰프 탭으로 이동한다.",
+    "Terrain: Mountain Preset을 생성한다.",
+    "Start Frame으로 이동한 뒤 Timeline을 재생하여 시뮬레이션을 확인한다.",
+    "Freeze at Frame 값을 원하는 프레임으로 설정해 결과를 고정한다.",
+    "HeightField Erode 노드를 추가로 연결하고 Erosion Feature Size를 더 세밀하게 조절한다."
   ],
   "params": [
     {
@@ -46,34 +46,32 @@
   ],
   "examples": [
     {
-      "title": "다중 스케일 침식으로 세밀한 지형 만들기",
+      "title": "협곡 및 물길 생성",
       "steps": [
-        "첫 번째 HeightField Erode 노드로 큰 규모의 산맥과 계곡 형태를 잡는다.",
-        "그 아래에 HeightField Erode 노드를 추가로 연결한다.",
-        "두 번째 노드의 Erosion Feature Size를 낮게 설정해 미세한 표면 디테일을 깎아낸다."
+        "Terrain: Canyon Preset을 생성한다.",
+        "HeightField Erode 노드의 Hydro Flow Force 값을 조절해 물길을 만든다.",
+        "Rainfall Coverage를 높여 침식 강도를 키운다."
       ]
     },
     {
-      "title": "Mask를 활용한 특정 구역 침식 제한",
+      "title": "세부 디테일 침식 추가",
       "steps": [
-        "침식을 제한할 영역을 Mask 레이어로 준비한다.",
-        "HeightField Erode 노드의 두 번째 포트에 Mask를 입력한다.",
-        "파라미터에서 해당 Mask 설정과 Erodability Mask를 켠다."
+        "첫 번째 HeightField Erode 노드 뒤에 노드를 하나 더 연결한다.",
+        "Erosion Feature Size 값을 낮게 설정해 미세한 골짜기를 깎아낸다."
       ]
     },
     {
-      "title": "시뮬레이션 캐시 고정하기",
+      "title": "Mask를 활용한 부분 침식",
       "steps": [
-        "Terrain FX Preset으로 침식 시뮬레이션을 재생한다.",
-        "원하는 형태가 나타나는 프레임을 확인한다.",
-        "Freeze 파라미터를 켜고 Freeze at Frame에 해당 프레임 번호를 입력하여 결과를 고정한다."
+        "두 번째 입력 포트에 Mask 레이어를 연결한다.",
+        "관련 파라미터의 Mask 설정을 Mask On으로 바꾼다."
       ]
     }
   ],
   "mistakes": [
-    "프레임별로 시뮬레이션 결과가 튀거나 엉뚱한 결과가 나온다 → 여러 개의 비활성(unfrozen) HeightField Erode 노드를 연속으로 연결하면 순서대로 조리되지 않을 수 있으므로 원하는 지점에서 Freeze를 켠다.",
-    "침식 효과가 나타나지 않는다 → Start Frame에서 Timeline을 재생하여 시뮬레이션을 실행했는지 확인한다.",
-    "특정 영역에만 침식을 적용하고 싶다 → Mask 레이어를 두 번째 입력 포트에 연결하고 파라미터에서 Mask 설정을 활성화한다."
+    "시뮬레이션이 순서대로 쿡 되지 않고 예상치 못한 결과가 나온다 → 여러 개의 HeightField Erode 노드를 쓸 때는 Freeze 기능을 켜서 결과를 고정한다.",
+    "침식 기능 크기가 너무 크거나 작다 → Erosion Feature Size 값을 미터 단위로 조절한다.",
+    "시뮬레이션 캐시를 처음부터 다시 비우고 싶다 → Reset Simulation 버튼을 Ctrl 키와 함께 클릭해 시작 프레임으로 돌린다."
   ],
   "related": [
     "HeightField",
@@ -96,13 +94,13 @@
     "HeightField Erode"
   ],
   "at": "2026-11-06T11:35:04.535049+00:00",
-  "improved_at": "2026-12-24T16:29:26.915657+00:00",
-  "improve_note": "공식 문서 내용을 바탕으로 Terrain FX 셸프 생성, 프레임 고정(Freeze), 다중 노드 체이닝, 마스크 입력 경로 등 실제 가이드 절차와 파라미터 이름을 일치시켰습니다.",
+  "improved_at": "2026-12-24T16:36:47.396574+00:00",
+  "improve_note": "문서의 실제 기능과 셰프 탭 경로, Terrain 프리셋 생성 과정 및 Freeze 설정을 반영해 단계와 파라미터 설명을 현행화했습니다.",
   "vid_ok": "2026-12-21T17:42:11+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Heightfield%20Erode",
   "doc_verdict": "ok",
-  "checked_at": "2026-12-24T16:29:26.915657+00:00",
+  "checked_at": "2026-12-24T16:36:47.396574+00:00",
   "checked_by": "ai-doc"
 }

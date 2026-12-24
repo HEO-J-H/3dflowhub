@@ -4,98 +4,91 @@
   "tool": "Blender",
   "name": "Rip vertices (V)",
   "title": "Rip — 점 찢기",
-  "overview": "Blender의 Rip Vertices 기능은 Edit Mode에서 선택한 버텍스나 에지를 따라 메쉬를 잘라내어 구멍이나 새로운 경계를 만듭니다. 단일 Vertex를 선택한 경우 Mouse 커서 위치에 따라 절단 방향이 결정되며, 에지를 선택한 경우 선택된 에지의 방향을 따릅니다.",
-  "access": "메뉴: Vertex → Rip Vertices, Hotkey: V, 검색: F 키를 누르고 'Rip Vertices' 입력",
+  "overview": "Blender의 Rip Vertices 기능은 Edit Mode에서 선택한 버텍스나 에지를 따라 메쉬를 잘라내어 새로운 경계와 구멍을 만드는 도구입니다. 단일 버텍스일 때는 Mouse 커서 방향으로 절단 방향이 결정되며, 에지일 때는 선택된 에지의 방향을 따릅니다.",
+  "access": "Vertex 패널 → Rip Vertices, 또는 Viewport에서 Hotkey V",
   "options": [
     {
-      "name": "Mouse Cursor",
-      "value": "",
-      "effect": "단일 Vertex를 찢을 때 Mouse 커서의 위치로 절단 방향을 결정합니다.",
-      "tip": "Vertex 기준으로 Mouse를 놓는 방향에 따라 찢어지는 축이 달라집니다."
+      "name": "Mouse Cursor Direction",
+      "value": "마우스 위치",
+      "effect": "단일 Vertex를 선택했을 때 찢어지는 방향을 Mouse 커서의 위치에 따라 결정합니다.",
+      "tip": "Vertex의 오른쪽이나 아래쪽에 커서를 두어 원하는 방향으로 절단선을 유도합니다."
     },
     {
       "name": "Edge Orientation",
-      "value": "",
-      "effect": "에지를 선택하고 찢을 때 해당 에지의 방향에 따라 절단선을 형성합니다.",
-      "tip": "Mouse 위치와 관계없이 선택한 에지 방향을 기준으로 찢어집니다."
+      "value": "선택된 에지",
+      "effect": "여러 버텍스나 에지가 선택되었을 때, 해당 에지의 방향에 맞춰 메쉬를 찢습니다.",
+      "tip": "에지를 선택하고 V를 누르면 Mouse 위치와 상관없이 에지 방향으로 깔끔하게 잘립니다."
     },
     {
-      "name": "LMB / Return",
-      "value": "",
-      "effect": "찢어진 Vertex를 Mouse로 이동시킨 후 위치를 확정합니다.",
-      "tip": "원하는 간격만큼 벌린 뒤 Mouse 왼쪽 클릭이나 Enter 키를 누릅니다."
+      "name": "Confirm (LMB / Return)",
+      "value": "클릭 또는 Enter",
+      "effect": "찢어진 Vertex를 Mouse로 이동시킨 후 그 위치에 확정합니다.",
+      "tip": "정확한 위치에 고정하려면 Mouse 왼쪽 클릭이나 Enter 키를 누릅니다."
     },
     {
-      "name": "RMB / Esc",
-      "value": "",
-      "effect": "찢기 동작을 취소하거나 원래 위치(연결이 끊어진 상태)에 고정합니다.",
-      "tip": "Vertex는 찢어져 독립되지만 이동 거리는 0으로 유지됩니다."
-    },
-    {
-      "name": "Axis Constraint",
-      "value": "X, Y, Z",
-      "effect": "V 키를 누른 후 X, Y, Z 키를 눌러 특정 축 방향으로만 찢어지게 제한합니다.",
-      "tip": "직선 방향으로 정확히 벌리고 싶을 때 유용합니다."
+      "name": "Cancel (RMB / Esc)",
+      "value": "우클릭 또는 Esc",
+      "effect": "Vertex의 위치를 원래 자리에 둔 채 연결만 끊어냅니다.",
+      "tip": "메쉬를 찢어서 분리만 하고 이동시키고 싶지 않을 때 사용합니다."
     }
   ],
   "modes": [
     {
       "name": "Single Vertex Mode",
-      "desc": "하나의 Vertex를 선택한 상태에서 V를 누르면 Mouse 커서가 있는 방향으로 메쉬가 찢어집니다."
+      "desc": "하나의 Vertex만 선택된 상태로, Mouse 커서의 방향에 따라 절단 방향이 결정됩니다."
     },
     {
       "name": "Edge Selection Mode",
-      "desc": "에지를 선택한 상태에서 V를 누르면 선택된 에지를 따라 메쉬가 두 조각으로 갈라집니다."
+      "desc": "에지나 여러 Vertex가 선택된 상태로, 선택된 에지의 방향에 따라 절단이 이루어집니다."
     }
   ],
   "recipes": [
     {
-      "title": "의류 메쉬에 절개선(구멍) 만들기",
+      "title": "옷감이나 천의 찢어진 자국 만들기",
       "steps": [
         "Tab 키를 눌러 Edit Mode로 진입합니다.",
-        "Edge Select 모드에서 옷감의 절개선을 만들 에지들을 선택합니다.",
-        "V 키를 눌러 에지를 따라 메쉬를 찢습니다.",
-        "Mouse를 움직여 틈새를 벌린 뒤 왼쪽 클릭으로 확정합니다."
+        "Edge Select 모드에서 천 중앙의 에지 라인을 선택합니다.",
+        "V 키를 눌러 메쉬를 찢어냅니다.",
+        "Mouse를 움직여 틈을 벌린 뒤 왼쪽 클릭으로 확정합니다."
       ]
     },
     {
-      "title": "단일 Vertex 주변으로 구멍 뚫기",
+      "title": "단일 Vertex 주변에 구멍 열기",
       "steps": [
         "Tab 키를 눌러 Edit Mode로 진입합니다.",
-        "Vertex Select 모드에서 중앙의 Vertex 하나를 선택합니다.",
-        "V 키를 누르고 Mouse를 바깥쪽으로 이동합니다.",
-        "X, Y, Z 키를 눌러 원하는 축으로 이동을 제한한 뒤 Enter 키를 누릅니다."
+        "Vertex Select 모드에서 구멍을 낼 중앙의 Vertex 하나를 선택합니다.",
+        "V 키를 누릅니다.",
+        "Mouse 커서를 원하는 방향으로 밀어내어 새로운 경계를 만듭니다."
       ]
     },
     {
-      "title": "끊어진 경계에 새 페이스 구성하기",
+      "title": "메쉬 분리 후 경계선 정리하기",
       "steps": [
-        "Rip Vertices(V) 기능으로 메쉬 일부를 찢어 새로운 경계선을 만듭니다.",
-        "Alt + 클릭으로 새로 생긴 경계선(Edge Loop)을 선택합니다.",
-        "F 키를 눌러 찢어진 틈새를 채우거나 Face를 생성합니다."
+        "Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "V 키로 원하는 영역을 찢어 경계를 만듭니다.",
+        "RMB나 Esc를 눌러 제자리에 둔 뒤, 새로 생긴 버텍스들을 이동시킵니다."
       ]
     }
   ],
   "performance": [
-    "밀도가 매우 높은 고도화된 메쉬에서 다수의 Vertex를 한 번에 찢을 경우 연산 지연이 발생할 수 있습니다.",
-    "복잡한 서브디비전이나 Modifier가 적용된 상태에서는 Viewport 속도가 떨어질 수 있으므로 Modifier 스택을 잠시 끄고 작업하는 것이 좋습니다."
+    "{'symptom': '고밀도 메쉬에서 V 키 응답 지연', 'fix': '폴리곤 수가 너무 많은 오브젝트는 Edit Mode에서 연산이 느려질 수 있으므로 필요한 부분만 남기고 숨기거나(H 키) 데시메이트를 고려합니다.'}"
   ],
   "troubleshoot": [
     {
-      "symptom": "V 키를 눌렀는데 메쉬가 찢어지지 않고 통째로 이동합니다.",
-      "fix": "하나의 버텍스나 에지가 아니라 면 전체가 선택되었거나 연결된 다른 구조가 얽혀 있는지 확인하세요. 전체 면을 떼어내려면 Split Selection을 사용해야 합니다."
+      "symptom": "전체 페이스가 통째로 떨어져 나옵니다.",
+      "fix": "Rip Vertices는 페이스 단위의 찢기를 지원하지 않습니다. 대신 Split Selection을 사용하세요."
     },
     {
-      "symptom": "여러 개의 떨어진 섬(Disjoint Islands)을 한 번에 찢으려고 하니 에러가 납니다.",
-      "fix": "Rip Vertices는 여러 개의 분리된 영역을 동시에 지원하지 않습니다. 구역별로 나누어 각각 실행해야 합니다."
+      "symptom": "서로 떨어진 여러 개의 섬(Island)을 한 번에 찢으려고 할 때 에러가 납니다.",
+      "fix": "여러 개의 고립된 Vertex 그룹은 동시 절단이 지원되지 않으므로 각각 따로 찢어냅니다."
     },
     {
-      "symptom": "찢어진 Vertex가 엉뚱한 방향으로 움직입니다.",
-      "fix": "V 키를 누른 직후 X, Y, Z 키를 입력하여 특정 축 방향으로 이동을 제한하세요."
+      "symptom": "원하는 방향이 아닌 다른 쪽으로 찢어집니다.",
+      "fix": "단일 버텍스일 때는 Mouse 커서의 위치에 따라 방향이 바뀌므로 커서를 원하는 방향으로 더 멀리 이동시킵니다."
     }
   ],
   "versions": "",
   "doc": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/vertex/rip_vertices.html",
   "grounded": true,
-  "at": "2026-12-24T16:25:20+00:00"
+  "at": "2026-12-24T16:33:28+00:00"
 }
