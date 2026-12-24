@@ -5,19 +5,18 @@
   "group": "애니메이션",
   "name": "Motion paths (Trajectories)",
   "title": "궤적 보기(Trajectories)",
-  "summary": "3ds Max Trajectories와 Path Constraint 기능으로 객체가 스플라인 경로를 따라 움직이게 만드는 방법을 설명한다. 카메라 이동이나 차량 주행 애니메이션을 제작할 때 쓴다.",
+  "summary": "3ds Max Trajectories 기능으로 애니메이션된 객체의 3차원 이동 경로를 Viewport에서 직접 확인하고 수정할 때 쓴다. 키 추가 및 탄젠트 조절 방법을 다룬다.",
   "when": [
-    "카메라를 복잡한 트랙을 따라 이동시켜야 할 때",
-    "차량이나 캐릭터가 도로 리그를 따라 자연스럽게 움직이게 할 때",
-    "경로를 따라 물체의 이동 궤적을 확인하고 애니메이션을 설정할 때"
+    "Viewport에서 애니메이션 객체의 3차원 이동 경로를 직접 시각화하고 수정할 때",
+    "트랙 뷰를 열지 않고 Viewport에서 직접 키를 추가하거나 삭제할 때",
+    "탄젠트 핸들을 조절해 경로의 곡선 형태와 움직임 속도를 바꿀 때"
   ],
   "steps": [
-    "Create 패널 → Shapes → Line으로 이동 경로가 될 스플라인을 만든다.",
-    "경로를 따라 움직일 객체를 선택한다.",
-    "Animation 메뉴 → Constraints → Path Constraint를 선택한다.",
-    "Mouse 커서가 바뀐 상태에서 Viewport의 스플라인을 클릭해 연결한다.",
-    "Motion 패널 → Path Parameters에서 Percent 값을 조절해 객체를 이동시킨다.",
-    "Follow 옵션을 켜서 객체가 경로의 접선 방향을 바라보게 정렬한다."
+    "애니메이션된 객체를 Viewport에서 선택한다.",
+    "Motion 패널 → Trajectories 버튼을 클릭해 모션 경로 모드를 활성화한다.",
+    "Sub-Object 모드를 켜서 Viewport의 키를 이동·회전·스케일하여 경로 형태를 수정한다.",
+    "Key Controls에서 Add Key 버튼을 누르거나 키보드 K를 눌러 특정 프레임에 키를 추가한다.",
+    "탄젠트 핸들을 조절해 곡선의 형태와 보간을 바꾼다."
   ],
   "params": [
     {
@@ -47,34 +46,31 @@
   ],
   "examples": [
     {
-      "title": "카메라가 복도 전체를 스캔",
+      "title": "오브젝트 이동 경로 미세 조정",
       "steps": [
-        "스플라인을 복도 중앙에 그린다.",
-        "Camera 객체를 선택하고 Path Constraint를 할당한다.",
-        "Percent에 Keyframe을 넣어 카메라가 전체 복도를 이동하도록 한다."
+        "애니메이션이 적용된 객체를 선택하고 Motion 패널의 Trajectories를 켠다.",
+        "Sub-Object 모드에서 특정 프레임의 키를 선택해 위치를 바꾼다.",
+        "탄젠트 핸들을 드래그해 곡선의 곡률을 자연스럽게 다듬는다."
       ]
     },
     {
-      "title": "자동차가 도로를 따라 주행",
+      "title": "모션 경로에 키 추가하기",
       "steps": [
-        "도로 형태의 스플라인을 만든다.",
-        "자동차 모델에 Path Constraint를 적용하고 Follow를 켠다.",
-        "Percent에 Keyframe을 넣어 속도 변화를 조절한다."
+        "Trajectories 모드에서 Add Key 버튼을 클릭한다.",
+        "Viewport의 모션 경로 선 위를 클릭해 원하는 위치에 새 키를 삽입한다."
       ]
     },
     {
-      "title": "오브젝트가 곡선을 따라 이동",
+      "title": "탄젠트 핸들 속성 변경",
       "steps": [
-        "스플라인을 원하는 궤적으로 만든다.",
-        "오브젝트를 선택한 뒤 Path Constraint로 연결한다.",
-        "Follow를 켜고 Percent를 애니메이션한다."
+        "모션 경로의 키를 선택하고 Break Tangents를 눌러 핸들이 독립적으로 움직이게 한다."
       ]
     }
   ],
   "mistakes": [
-    "Follow를 켜지 않음 → 객체가 경로를 따라 움직이지만 방향이 고정돼 어색해진다 → Follow 옵션을 활성화한다.",
-    "스플라인 방향이 반대 → 객체가 역방향으로 이동한다 → 스플라인을 선택하고 Reverse 버튼을 눌러 방향을 바꾼다.",
-    "객체 변형이 이상함 → 경로를 따라 이동할 때 비율이 왜곡된다 → 객체에 Reset XForm을 적용한다."
+    "다른 객체를 클릭하여 Sub-Object 모드가 풀려버림 → 작업 중 배경 객체에 Freeze Selection을 적용해 선택을 방지한다.",
+    "탄젠트 핸들이 같이 움직여 비대칭 조절이 안 됨 → Break Tangents를 눌러 핸들을 분리한다.",
+    "애니메이션 레이어와 CAT에서 탄젠트 제어가 안 됨 → 모션 경로는 현재 애니메이션 레이어와 CAT의 탄젠트 제어를 지원하지 않으므로 주의한다."
   ],
   "related": [
     "Path Constraint",
@@ -94,10 +90,13 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-02T02:58:57.379091+00:00",
-  "improved_at": "2026-12-18T01:48:39.874388+00:00",
-  "improve_note": "문서 내 단계와 파라미터 설명을 자연스러운 한국어 문체로 다듬고 중복 표현을 정리함.",
+  "improved_at": "2026-12-24T13:06:22.561179+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 3ds Max Trajectories(모션 경로)의 실제 UI 조작 과정, Sub-Object 모드, 탄젠트 및 키 제어 방식을 정확하게 반영하도록 단계와 실수를 수정함.",
   "vid_ok": "2026-12-21T17:42:13+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Motion%20paths%20%28Trajectories%29"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Motion%20paths%20%28Trajectories%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T13:06:22.561179+00:00",
+  "checked_by": "ai-doc"
 }

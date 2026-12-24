@@ -5,17 +5,18 @@
   "group": "애니메이션",
   "name": "Bones and IK solvers",
   "title": "Bone·IK — 기본 리깅",
-  "summary": "3ds Max의 Bones와 IK Solver로 계층형 관절 구조를 만들고 역운동학으로 자연스러운 움직임을 제어하는 기능을 다룬다. 복잡한 관절 체인을 빠르게 움직이거나 끝점 위치를 목표에 맞출 때 쓴다.",
+  "summary": "3ds Max의 Bones 시스템과 IK Solver로 뼈대 체인을 만들고 역운동학을 자동 할당하는 기능이다. 복잡한 캐릭터 관절을 빠르게 생성할 때 쓴다.",
   "when": [
-    "복잡한 관절 체인을 빠르게 움직여야 할 때",
-    "발이나 손 같은 끝점 위치를 목표에 맞추어 자동으로 배치하고 싶을 때",
-    "Script 없이 간단하게 리깅을 구현하고 싶을 때"
+    "3ds Max에서 뼈대 계층 구조를 빠르게 만들고 싶을 때",
+    "본 생성 시점에 IK 솔버를 자동으로 함께 할당하고 싶을 때",
+    "본의 크기나 매핑 좌표를 일괄적으로 설정하고 싶을 때"
   ],
   "steps": [
-    "Create 패널 → Systems → Bones를 선택하고 Viewport에서 클릭하여 뼈대 체인을 생성한다",
-    "계층 구조를 확인한 뒤 Animation 메뉴 → IK Solvers로 이동한다",
-    "원하는 IK Solver 방식을 고른다",
-    "시작 뼈에서 끝 뼈까지 드래그하여 역운동학 구조를 완성한다"
+    "Create 패널 → Systems → Standard → Bones를 선택한다.",
+    "Viewport에서 클릭하여 뼈대 체인을 생성한다.",
+    "Object Type 롤아웃에서 IK Solver 드롭다운 리스트를 선택한다.",
+    "Assign To Children을 켜서 자식 뼈에 IK 솔버를 자동으로 할당한다.",
+    "Bone Parameters 롤아웃에서 Width와 Height 값을 조정한다."
   ],
   "params": [
     {
@@ -41,34 +42,31 @@
   ],
   "examples": [
     {
-      "title": "팔 올리기",
+      "title": "기본 본 체인 생성",
       "steps": [
-        "Shoulder Bone에서 Wrist Bone까지 뼈대를 만든다",
-        "손목 위치에 목표 오브젝트를 배치한다",
-        "IK Solver를 적용하고 체인 길이를 맞춘다"
+        "Create 패널의 Systems에서 Bones를 선택한다.",
+        "Viewport에서 연속으로 클릭해 뼈대 구조를 만든다."
       ]
     },
     {
-      "title": "다리 착지",
+      "title": "IK 솔버 자동 할당",
       "steps": [
-        "Hip Bone에서 Ankle Bone까지 뼈대를 만든다",
-        "발목 위치에 발 타겟 오브젝트를 놓는다",
-        "IK Solver로 타겟을 연결해 지면을 제어한다"
+        "Object Type 롤아웃의 IK Solver에서 원하는 솔버를 고른다.",
+        "Assign To Children 옵션을 켜서 첫 뼈를 제외한 나머지 뼈에 솔버를 지정한다."
       ]
     },
     {
-      "title": "꼬리 흔들기",
+      "title": "본 두께 및 핀 설정",
       "steps": [
-        "여러 뼈로 이어지는 꼬리 체인을 만든다",
-        "끝점에 IK Solver를 적용하고 타겟을 연결한다",
-        "타겟 오브젝트를 움직여 유기적인 움직임을 만든다"
+        "Bone Parameters 롤아웃에서 Width와 Height를 조절해 뼈 크기를 바꾼다.",
+        "Bone Fins를 켜서 뼈의 외형을 보기 쉽게 다듬는다."
       ]
     }
   ],
   "mistakes": [
-    "Chain Length를 너무 짧게 설정함 → 뼈가 목표를 따라가지 않음 → 올바른 뼈 개수만큼 다시 설정",
-    "목표 오브젝트가 지정되지 않음 → IK가 작동하지 않음 → 타겟 오브젝트를 올바르게 지정",
-    "뼈 스케일이 왜곡됨 → 변형 시 모델이 깨짐 → 스케일을 초기화한 뒤 리깅 시작"
+    "Assign To Children이 꺼져 있어 IK 솔버가 할당되지 않음 → Assign To Children을 켬",
+    "Spline IK Solver를 설정했으나 대화상자가 뜨지 않음 → Assign To Children이 켜져 있는지 확인",
+    "Taper 설정이 잘못되어 뼈 모양이 비정상적으로 보임 → Taper 값을 조절해 원래 형태로 복원"
   ],
   "related": [
     "Skin",
@@ -100,10 +98,13 @@
     "Convert"
   ],
   "at": "2026-11-02T02:28:06.666257+00:00",
-  "improved_at": "2026-12-18T00:08:49.111229+00:00",
-  "improve_note": "한국어 윤문 규칙을 적용하고 문장 호흡을 다듬음",
+  "improved_at": "2026-12-24T13:05:38.757113+00:00",
+  "improve_note": "제공된 공식 문서(Bones System Reference) 내용을 바탕으로 잘못된 메뉴 경로와 파라미터 설정을 수정함.",
   "vid_ok": "2026-12-21T15:04:23+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Bones%20and%20IK%20solvers"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Bones%20and%20IK%20solvers",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T13:05:38.757113+00:00",
+  "checked_by": "ai-doc"
 }

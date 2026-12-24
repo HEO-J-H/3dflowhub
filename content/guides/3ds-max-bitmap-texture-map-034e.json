@@ -5,18 +5,17 @@
   "group": "재질",
   "name": "Bitmap texture map",
   "title": "Bitmap — 이미지 텍스처 넣기",
-  "summary": "Bitmap 텍스처 맵은 이미지 파일을 3ds Max 재질에 불러와 오브젝트 표면에 색상과 질감을 입히는 기능입니다. 나무나 벽돌 같은 실제 재질을 3D 모델에 표현할 때 씁니다.",
+  "summary": "Bitmap 텍스처 맵 기능은 이미지 파일을 불러와 3ds Max 재질에 입히는 기능입니다. 목재나 벽돌 같은 실제 재질을 3D 모델 표면에 표현할 때 씁니다.",
   "when": [
-    "오브젝트 표면에 나무나 콘크리트 같은 구체적인 질감을 넣고 싶을 때",
-    "컬러 외에 울퉁불퉁한 요철이나 광택을 표현할 이미지를 적용할 때",
-    "UV 좌표를 가진 모델에 로고나 간판 이미지를 정확히 매핑할 때"
+    "오브젝트 표면에 목재나 벽돌 같은 구체적인 질감을 넣고 싶을 때",
+    "재질의 투명도나 알파 채널을 조절하여 세밀한 표현을 하고 싶을 때",
+    "비디오나 이미지 시퀀스를 활용해 애니메이션 재질을 만들고 싶을 때"
   ],
   "steps": [
-    "Material Editor를 엽니다.",
-    "Material/Map Browser에서 General 카테고리의 Bitmap을 작업 영역으로 가져옵니다.",
-    "사용할 이미지 파일을 선택하고 엽니다.",
-    "Bitmap 노드의 출력 포트를 재질의 Base Color Map 슬롯에 연결합니다.",
-    "재질을 오브젝트에 지정하고 Viewport에서 텍스처 표시 옵션을 켭니다."
+    "Material Editor를 연다.",
+    "Material/Map Browser에서 Maps → General → Bitmap을 선택한다.",
+    "Select Bitmap Image File 다이얼로그에서 사용할 이미지 파일을 지정한다.",
+    "Slate Material Editor 작업 영역에 생성된 Bitmap 노드를 재질 컴포넌트에 연결한다."
   ],
   "params": [
     {
@@ -46,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "벽돌 벽 재질 만들기",
+      "title": "알파 채널로 투명도 적용하기",
       "steps": [
-        "Diffuse 컬러 슬롯에 벽돌 Bitmap 맵을 연결합니다.",
-        "동일한 이미지를 복사해 Bump 맵 슬롯에 연결하고 입체감을 줍니다.",
-        "Coordinates 탭에서 Tiling 수치를 높여 벽돌 패턴을 촘촘하게 만듭니다."
+        "Bitmap 맵을 재질의 Opacity 컴포넌트에 연결한다.",
+        "Bitmap Parameters 롤아웃의 Alpha Source 그룹에서 Image Alpha를 선택한다.",
+        "Mono Channel Output 그룹에서 Alpha를 선택해 렌더링에 투명도를 반영한다."
       ]
     },
     {
-      "title": "간판에 로고 이미지 입히기",
+      "title": "이미지 자르기 및 배치 변경하기",
       "steps": [
-        "로고가 있는 PNG 이미지를 Bitmap으로 불러와 Base Color에 연결합니다.",
-        "오브젝트에 UVW Map Modifier를 적용해 투영 방식을 정돈합니다.",
-        "로고가 잘리지 않도록 Gizmo를 조절합니다."
+        "Bitmap Parameters 롤아웃의 Cropping/Placement 그룹에서 Apply를 켠다.",
+        "View Image를 눌러 영역 핸들로 크기와 위치를 조절한다.",
+        "필요에 따라 타일 내에서 스케일과 위치를 바꾼다."
       ]
     },
     {
-      "title": "바닥 타일 반사 표현하기",
+      "title": "픽셀 안티앨리어싱 필터 변경하기",
       "steps": [
-        "타일 무늬 이미지를 Bitmap으로 불러와 Base Color에 연결합니다.",
-        "Roughness나 Glossiness 슬롯에 흑백 맵을 연결해 반사 거칠기를 조절합니다.",
-        "타일 간격에 맞춰 Tiling 값을 조절합니다."
+        "Bitmap Parameters 롤아웃의 Filtering 그룹을 확인한다.",
+        "기본값인 Pyramidal 대신 메모리가 더 드나 결과가 우수한 Summed Area를 선택한다.",
+        "필요에 따라 앤티앨리어싱을 끄려면 None을 선택한다."
       ]
     }
   ],
   "mistakes": [
-    "이미지가 안 보임 → Viewport에서 Show Shaded Material in Viewport를 켜지 않았기 때문이며, 머티리얼 에디터에서 해당 버튼을 누른다.",
-    "텍스처가 찌그러짐 → 오브젝트에 UVW Map Modifier가 없어서 발생하며, UVW Map을 추가한다.",
-    "경로 유실로 텍스처가 검게 나옴 → 이미지 파일이 이동되거나 삭제된 경우이며, Asset Tracking System(Shift+T)에서 경로를 다시 지정한다."
+    "알파 채널이 비활성화됨 → 비트맵에 알파 채널이 포함되지 않은 경우이며, 알파가 있는 이미지 형식을 사용한다.",
+    "텍스처 경로가 꼬임 → 동일한 이름의 맵이 다른 경로에 있어 중복 로드된 경우이며, 파일 위치를 단일 경로로 정리한다.",
+    "리로드 후에도 변경 사항이 안 보임 → 밖에서 수정한 뒤 파일 브라우저를 다시 연 경우이며, Bitmap 파라미터의 Reload 버튼을 누른다."
   ],
   "related": [
     "UVW Map",
@@ -105,11 +104,13 @@
     "General"
   ],
   "at": "2026-11-01T01:33:32.954663+00:00",
-  "improved_at": "2026-12-17T09:25:12.894998+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-24T13:05:01.224002+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Slate Material Editor에서의 노드 연결 경로와 Bitmap Parameters의 세부 옵션(Alpha Source, Filtering, Cropping)을 정확하게 반영하여 단계를 수정함",
   "vid_ok": "2026-12-21T19:02:12+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Bitmap%20texture%20map",
-  "improve_miss": true
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T13:05:01.224002+00:00",
+  "checked_by": "ai-doc"
 }

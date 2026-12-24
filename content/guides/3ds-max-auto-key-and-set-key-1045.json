@@ -5,17 +5,17 @@
   "group": "애니메이션",
   "name": "Auto Key and Set Key",
   "title": "Auto Key·Set Key — 키 만들기",
-  "summary": "3ds Max의 Auto Key와 Set Key로 오브젝트 움직임과 포즈를 Timeline에 기록합니다. 애니메이션 작업을 시작할 때 활용합니다.",
+  "summary": "3ds Max의 Auto Key 기능으로 오브젝트의 이동과 변형을 Timeline에 자동으로 기록합니다. 실시간 애니메이션 모션을 빠르고 직관적으로 만들 때 사용합니다.",
   "when": [
-    "오브젝트를 이동·회전·스케일하여 간단한 모션을 만들 때",
-    "캐릭터나 기계 장치의 특정 포즈를 정확하게 저장하고 싶을 때",
-    "실시간 재생 중에 직관적으로 애니메이션을 녹화하고 싶을 때"
+    "오브젝트의 위치와 회전, 스케일 변화를 수동으로 조작하며 실시간으로 기록할 때",
+    "세 점 이상을 지나는 경로처럼 단계별 Keyframe 모션을 연결할 때",
+    "링크된 계층 구조에서 Inverse Kinematics를 활용해 뼈대 구조를 조작할 때"
   ],
   "steps": [
-    "Timeline 슬라이더를 원하는 프레임으로 이동합니다.",
-    "화면 하단의 Auto Key 버튼을 클릭하거나 Hotkey N을 눌러 활성화합니다.",
-    "Viewport에서 오브젝트를 이동, 회전, 스케일 조작합니다.",
-    "Timeline에 생성된 Keyframe 바를 확인하고 Auto Key를 끕니다."
+    "Status bar의 Time controls 영역에서 Toggle Auto Key Mode 버튼을 클릭하거나 Hotkey N을 눌러 Auto Key 모드를 켭니다.",
+    "Time slider를 프레임 0이 아닌 다른 위치로 이동합니다.",
+    "Viewport에서 오브젝트를 이동·회전·스케일하거나 파라미터를 변경합니다.",
+    "원하는 애니메이션 설정이 끝나면 Auto Key 버튼을 다시 눌러 모드를 끕니다."
   ],
   "params": [
     {
@@ -37,33 +37,34 @@
   ],
   "examples": [
     {
-      "title": "단순 이동 애니메이션",
+      "title": "실린더 회전 애니메이션 만들기",
       "steps": [
-        "Frame 0에서 Auto Key를 켭니다.",
-        "오브젝트를 시작 위치에 둡니다.",
-        "Frame 30으로 이동한 뒤 오브젝트를 목표 위치로 옮깁니다."
+        "Auto Key를 켜고 Time slider를 프레임 20으로 이동합니다.",
+        "실린더를 Y축 기준으로 90도 회전시킵니다.",
+        "프레임 0과 20에 자동으로 생성된 회전 키를 확인하고 Auto Key를 끕니다."
       ]
     },
     {
-      "title": "Set Key로 특정 포즈 저장",
+      "title": "세 점을 지나는 오브젝트 이동 애니메이션",
       "steps": [
-        "Set Key 모드를 활성화합니다.",
-        "원하는 프레임에서 회전 값을 변경합니다.",
-        "Set Keys 버튼이나 Hotkey S를 눌러 키를 확정합니다."
+        "Auto Key를 켜고 Time slider를 프레임 25로 이동한 뒤 오브젝트를 포인트 B로 이동합니다.",
+        "다시 Time slider를 프레임 50으로 이동하고 오브젝트를 포인트 C로 이동합니다.",
+        "Play Animation을 눌러 오프젝트가 포인트 A에서 B를 거쳐 C로 움직이는 것을 확인합니다."
       ]
     },
     {
-      "title": "Keyframe 삭제 및 수정",
+      "title": "Interactive IK로 계층 구조 애니메이션하기",
       "steps": [
-        "Timeline에서 잘못 생성된 Keyframe 바를 선택합니다.",
-        "Delete 키를 눌러 불필요한 키를 제거합니다."
+        "Hierarchy 패널에서 IK를 선택하고 Auto Key를 켭니다.",
+        "Inverse Kinematics rollout에서 Interactive IK를 켭니다.",
+        "다른 프레임에서 IK 구조의 오브젝트를 선택하고 이동합니다."
       ]
     }
   ],
   "mistakes": [
-    "Auto Key를 켠 채로 Timeline을 이동해 의도치 않은 키가 생성됨 → 불필요한 Keyframe을 선택해 Delete 키로 삭제합니다.",
-    "프레임을 0으로 되돌리지 않고 작업해 시작 모션이 틀어짐 → Timeline 0 프레임의 초기 위치를 다시 설정합니다.",
-    "Set Key 모드에서 키를 확정하지 않고 프레임을 이동함 → 변경 후 반드시 Hotkey S를 눌러 키를 저장합니다."
+    "작업이 끝났는데도 Auto Key가 켜져 있어 의도치 않은 키가 생성됨 → Undo를 사용해 잘못 생성된 애니메이션을 제거하고 Auto Key를 끈다.",
+    "움직이지 않고 가만히 있는 구간을 만들려는데 키가 꼬임 → Linear 또는 Step interpolation을 사용하여 오브젝트가 멈춰 있도록 설정한다.",
+    "특정 오브젝트의 애니메이션만 지우고 싶 전체가 삭제됨 → Track View에서 해당 오브젝트의 키만 선택하여 삭제한다."
   ],
   "related": [
     "Curve Editor",
@@ -93,10 +94,13 @@
     "Hotkey N"
   ],
   "at": "2026-11-02T01:07:56.993616+00:00",
-  "improved_at": "2026-12-17T20:47:52.716695+00:00",
-  "improve_note": "문서 내 단계와 오탈자를 자연스럽게 다듬고 한국어 AI 표현을 정리함",
+  "improved_at": "2026-12-24T13:05:17.303143+00:00",
+  "improve_note": "문서의 실제 경로와 단축키(Status bar > Time controls, 단축키 N)를 반영하고, 세 점 이동과 IK 애니메이션 예시를 문서 내용에 맞게 수정함",
   "vid_ok": "2026-12-21T17:52:05+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Auto%20Key%20and%20Set%20Key"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Auto%20Key%20and%20Set%20Key",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T13:05:17.303143+00:00",
+  "checked_by": "ai-doc"
 }

@@ -7,15 +7,15 @@
   "title": "Emission — 빛나는 재질",
   "summary": "Blender의 Emission 쉐이더로 재질이 자체적으로 빛을 방출하는 설정을 해보세요. 네온 사인이나 스크린처럼 광원 없이 밝게 빛나는 오브젝트를 만들 때 사용합니다.",
   "when": [
-    "자체 발광 효과가 필요할 때",
-    "간접 조명 없이 빛을 내는 오브젝트를 만들 때",
-    "네온 사인이나 스크린 재질을 만들 때"
+    "자체 발광하는 재질을 만들 때",
+    "네온 사인이나 스크린 화면을 표현할 때",
+    "간접 조명 없이 빛을 내는 오브젝트를 설정할 때"
   ],
   "steps": [
-    "오브젝트를 선택한 뒤 Shader Editor를 연다.",
+    "Material Output 노드가 있는 상태에서 Shader Editor를 연다.",
     "Shift+A를 누르고 Shader 메뉴에서 Emission 노드를 추가한다.",
-    "Emission 노드의 Color와 Strength를 설정한다.",
-    "Emission 노드를 Material Output 노드의 Surface 입력에 연결한다."
+    "Emission 노드의 Color와 Strength 값을 설정한다.",
+    "Emission 노드의 출력을 Material Output 노드의 Surface 입력에 연결한다."
   ],
   "params": [
     {
@@ -31,35 +31,32 @@
     {
       "title": "네온 사인 만들기",
       "steps": [
-        "Plane을 생성하고 선택한다.",
-        "Emission 쉐이더를 적용한다.",
-        "Color를 핑크색으로 설정한다.",
+        "Plane을 생성하고 쉐이더를 적용한다.",
+        "Emission 노드의 Color를 핑크색으로 설정한다.",
         "Strength 값을 5로 지정한다."
       ]
     },
     {
-      "title": "우주 배경 별빛 표현",
+      "title": "모니터 화면 표현",
       "steps": [
-        "작은 Sphere를 생성하고 선택한다.",
-        "Emission 쉐이더를 적용한다.",
-        "Color를 흰색으로 설정한다.",
-        "Strength 값을 10으로 지정한다."
+        "모니터 면을 선택하고 Emission 노드를 추가한다.",
+        "Image Texture 노드를 생성해 Color에 연결한다.",
+        "Strength 값을 조절해 화면 밝기를 맞춘다."
       ]
     },
     {
-      "title": "Computer 모니터 화면 만들기",
+      "title": "발광 오브젝트 만들기",
       "steps": [
-        "모니터 화면 면을 선택한다.",
-        "Emission 쉐이더를 적용한다.",
-        "Color에 화면 이미지 텍스처를 연결한다.",
-        "Strength 값을 조절해 화면 밝기를 맞춘다."
+        "오브젝트를 선택하고 Emission 노드를 연결한다.",
+        "Color에서 원하는 방출 색상을 고른다.",
+        "Strength 값을 높여 빛의 세기를 키운다."
       ]
     }
   ],
   "mistakes": [
-    "Strength 값을 0으로 두면 빛이 보이지 않는다 → 적절한 값인 5에서 10 사이로 설정한다",
-    "Emission 노드를 Material Output의 Surface에 연결하지 않음 → 노드의 출력을 Surface 입력에 연결한다",
-    "텍스처 없이 Color만 설정하면 색이 균일해 보인다 → Image Texture 노드의 Color를 Emission의 Color에 연결한다"
+    "Strength 값이 0으로 설정되어 빛이 보이지 않는다 → Strength 값을 1 이상으로 올린다",
+    "Emission 노드가 연결되지 않았다 → 노드의 출력을 Material Output 노드의 Surface에 연결한다",
+    "단색으로만 보인다 → Image Texture 노드의 색상 출력을 Emission 노드의 Color에 연결한다"
   ],
   "related": [
     "Principled BSDF",
@@ -99,10 +96,13 @@
     ],
     "fix_hint": "Blender UI 조작 과정은 상위 탭과 패널 이름을 빠짐없이 적어 초보자가 따라 하기 쉽게 작성하세요."
   },
-  "improved_at": "2026-12-18T01:48:42.697448+00:00",
-  "improve_note": "불필요한 Principled BSDF 삭제 단계를 생략하고, 4단계의 표준적인 노드 연결 절차로 간결하게 다듬음.",
+  "improved_at": "2026-12-24T13:06:42.999263+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 Emission 노드의 연결 방식과 입력 항목을 명확하게 수정함",
   "vid_ok": "2026-12-21T19:42:22+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Emission%20shader"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Emission%20shader",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T13:06:42.999263+00:00",
+  "checked_by": "ai-doc"
 }
