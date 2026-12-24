@@ -1,5 +1,5 @@
 {
-  "title_ko": "Gaussian Splatting 3DGS 오류 볼륨 기반 밀집화 EViL",
+  "title_ko": "EViL: 3D Gaussian Splatting을 위한 Tomographic Error-Volume 기반 ",
   "title": "EViL: Tomographic Error-Volume-in-the-Loop Densification for 3DGS",
   "url": "https://arxiv.org/abs/2612.39566v1",
   "domain": "AI 3D",
@@ -9,34 +9,48 @@
     "3DGS",
     "Gaussian Splatting",
     "Tomography",
-    "Lagrangian-CT",
-    "AI 3D"
+    "Densification",
+    "Lagrangian-CT"
   ],
-  "summary": "EViL은 3D Gaussian Splatting(3DGS)의 Primitive 배치 한계를 극복하기 위해 단층촬영(CT) 기반 3D 오류 볼륨을 학습 루프에 통합한 새로운 밀집화 기법입니다.",
-  "insight": "기존 3DGS는 기존 Primitive의 힙리스틱에 의존했으나, EViL은 각 반복의 픽셀 단위 훈련 손실을 3D 오류 볼륨으로 피팅하여 정확한 깊이와 위치 그래디언트에 기반한 Primitive 배치를 수행합니다. 동일한 Primitive 예산에서 3DGS-MCMC 및 per-pixel error-aware 방식보다 향상된 결과를 보여줍니다.",
-  "try_it": [],
+  "summary": "EViL은 훈련 손실을 3D 오차 볼륨으로 토모그래피 재구성하여 3DGS(3D Gaussian Splatting)의 Primitive 배치를 최적화하는 새로운 밀집화 방법입니다.",
+  "insight": "이 연구의 토모그래피 기반 오차 재구성 기술은 향후 실시간 렌더링 아키텍처에서 수동 수정 없이도 오류가 집중된 영역을 자동으로 찾아내어 리소스를 배분하는 자동 최적화 파이프라인의 기초가 될 수 있습니다. (가능성)",
+  "try_it": [
+    "프로젝트 페이지(https://fhahlbohm.github.io/evil)에 접속하여 EViL 및 Lagrangian-CT의 소스 코드와 구현 예제를 확인합니다."
+  ],
   "sections": [
     {
-      "heading": "3DGS 밀집화의 한계와 단층촬영 오류 볼륨",
-      "body": "기존의 3D Gaussian Splatting(3DGS)은 Primitive 배치를 기존 Primitive에 대한 휴리스틱에 의존합니다. 오류 맵은 재건이 잘못된 위치를 보여주지만 픽셀 레이를 따라 어느 깊이인지는 알 수 없습니다. 연구팀은 전산화 단층촬영(CT)이 다수 시점에서 볼륨을 재건해 이 모호성을 해결하는 점에 착안했습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "3D Gaussian Splatting(3DGS)의 적응형 밀도 제어와 MCMC 기반 밀집화는 기존 Primitive에 대한 휴리스틱에 의존하며, 재구성 오차가 실제로 픽셀 광선 상의 어느 깊이에 존재하는지 정확히 알지 못합니다. 이 연구는 이미지 오차를 3D 볼륨으로 직접 재구성하여 Primitive가 필요한 위치를 결정하고자 합니다."
     },
     {
-      "heading": "EViL 알고리즘과 Lagrangian-CT Framework",
-      "body": "EViL은 단층촬영으로 재건된 3D 오류 볼륨을 훈련 루프에 유지하는 밀집화 방법입니다. 오류 볼륨은 모든 반복의 픽셀 단위 훈련 손실에 맞춰지며, 볼륨이 투영하는 오류와 위치 그래디언트에 따라 Gaussian이 밀집화됩니다. 이를 뒷받침하는 Lagrangian-CT는 타원체 Primitive의 정확한 레이 적분과 정렬 없는 타일 기반 미분 가능 렌더러를 포함합니다."
+      "heading": "핵심 아이디어",
+      "body": "연구진은 3DGS의 매 반복마다 발생하는 픽셀별 훈련 손실을 투영으로 취급하여 3D 오차 볼륨을 온라인으로 재구성하는 EViL을 도입했습니다. 또한, 렌더링된 표면 주위로 오차를 집중시키는 표면 가중치(surface weighting)를 적용하여 불투명한 장면에 적합하도록 만들었습니다."
     },
     {
-      "heading": "실제 스캔 및 벤치마크 성능",
-      "body": "Lagrangian-CT는 볼륨당 약 2분 만에 합성 스파스 뷰 스캔에서 기존 최고 수준의 성능을 개선합니다. 실제 스캔에서는 NeAT를 제한된 각도에서 매치하면서도 훈련 시간은 4분의 1 수준으로 단축하고 1 dB 이상 뛰어넘는 성능을 기록합니다."
+      "heading": "방법",
+      "body": "Lagrangian-CT라는 새로운 콘빔(cone-beam) CT Framework를 개발하여 타일 기반 미분 가능 렌더러에서 타원체 Primitive를 광선을 따라 정확하게 적분합니다. 이를 통해 추가적인 렌더링 및 역방향 패스 비용만으로 오차 볼륨을 3DGS 최적화 루프 내에서 실시간으로 피팅합니다."
+    },
+    {
+      "heading": "결과",
+      "body": "Mip-NeRF 360 및 Zip-NeRF 벤치마크에서 동일한 Primitive 예산 조건으로 3DGS-MCMC보다 명확한 성능 향상을 보였으며, 동시 연구인 Hofer 등의 방법보다 앞서거나 동등한 성능을 기록했습니다. 실제 스캔 데이터에서는 sparse view 환경에서 NeAT보다 1 dB 이상 뛰어난 성능을 보였습니다."
+    },
+    {
+      "heading": "아직 못 하는 것 및 한계",
+      "body": "오차 맵이 진정한 투영이 아니기 때문에 불투명한 장면에 맞추기 위해 표면 가중치 같은 별도의 근사 요소가 필요하며, 3DGS 최적화 루프 내에 CT 재구성을 통합하기 위한 추가적인 렌더링 및 역방향 패스 연산 비용이 수반됩니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개",
+      "body": "EViL과 Lagrangian-CT의 코드는 프로젝트 페이지 및 GitHub(https://fhahlbohm.github.io/evil)를 통해 공개되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "EViL은 3DGS의 어떤 문제를 해결하나요?",
-      "a": "기존 3DGS가 픽셀 레이 상의 깊이 모호성을 무시하고 기존 Primitive 휴리스틱에 의존해 Primitive를 배치하던 문제를 해결합니다. 단층촬영 기반 3D 오류 볼륨을 훈련 루프에 넣어 정확한 깊이와 위치 그래디언트 기반 밀집화를 수행합니다."
+      "q": "EViL은 오차 볼륨을 어떻게 계산하나요?",
+      "a": "매 반복마다 발생하는 픽셀별 훈련 손실을 투영으로 취급하여 3D 오차 볼륨을 피팅하고, 표면 가중치를 적용해 렌더링된 표면 주위로 오차를 집중시킵니다."
     },
     {
-      "q": "Lagrangian-CT의 핵심 특징은 무엇인가요?",
-      "a": "타원체 Primitive에 대한 정확한 레이 적분, 정렬이 필요 없는 타일 기반 미분 가능 렌더러, 실제 스캐너를 위한 물리적으로 타당한 검출기 모델을 결합한 새로운 콘빔 CT 프레임워크입니다."
+      "q": "Lagrangian-CT는 어떤 역할을 하나요?",
+      "a": "타일 기반 미분 가능 렌더러에서 타원체 Primitive를 광선을 따라 정확하게 적분하여 빠르고 정확한 콘빔 CT 재구성을 수행합니다."
     }
   ],
   "media": {
@@ -47,5 +61,16 @@
   "notion_id": "",
   "id": "2026-12-24-47375ad21adfbd9b",
   "img_tried": true,
-  "img_ok": "2026-12-24T17:24:56+00:00"
+  "img_ok": "2026-12-24T17:24:56+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-24T18:05:00+00:00"
 }
