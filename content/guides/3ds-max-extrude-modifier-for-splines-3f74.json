@@ -7,15 +7,18 @@
   "title": "Extrude — 스플라인을 입체로",
   "summary": "3ds Max에서 Extrude Modifier를 사용해 2D 스플라인 모양에 두께와 깊이를 주어 3D 입체 모델로 변환하는 방법을 다룹니다. 평면 선을 볼륨감 있는 오브젝트로 바꿀 때 씁니다.",
   "when": [
-    "2D 도면을 바탕으로 건물 벽체나 기둥을 세울 때",
-    "입체적인 로고나 타이포그래피 모델링을 만들 때",
-    "창틀이나 몰딩 같은 구조물을 만들 때"
+    "2D 스플라인을 3D 형태로 바꿔야 할 때",
+    "건축 모델링에서 벽·기둥 등 단순 입체를 만들 때",
+    "로고·타이포그래피 등 평면 디자인을 입체화할 때"
   ],
   "steps": [
-    "Shape 패널에서 Line 또는 Text 같은 2D 스플라인을 그립니다.",
-    "Modify 패널 → Modifier List에서 Extrude를 선택합니다.",
-    "Parameters 롤아웃의 Amount 값을 올려 입체적인 두께를 부여합니다.",
-    "Segments 값을 조절하여 높이 방향의 면 분할을 추가합니다."
+    "Shape 패널에서 Line, Arc 또는 Text 도구로 2D 스플라인을 만든다(닫힌 형태 확인).",
+    "Modify 패널에서 객체를 선택하고 Modifier List → Object-Space Modifiers → Extrude 를 선택한다.",
+    "Parameters 롤아웃에서 Amount 값을 원하는 두께만큼 올린다.",
+    "Segments 값을 조정해 높이 방향 면 분할 수를 지정한다.",
+    "Cap Start와 Cap End 체크박스로 시작·끝 뚜껑을 켜거나 끈다.",
+    "필요에 따라 Generate Mapping Coordinates, Generate Material IDs 등 추가 옵션을 설정한다.",
+    "Viewport에서 결과를 확인하고, 필요하면 Collapse To → Mesh 로 변환한다."
   ],
   "params": [
     {
@@ -41,31 +44,38 @@
   ],
   "examples": [
     {
-      "title": "3D 타이포그래피 로고 제작",
+      "title": "3D 로고 제작",
       "steps": [
-        "Text 도구로 2D 글씨 스플라인을 만듭니다.",
-        "Extrude를 적용하고 Amount 값을 올려 입체적인 글자를 완성합니다."
+        "Text 도구로 글자 스플라인을 만든다.",
+        "Extrude를 적용하고 Amount 값을 올려 입체 글자를 만든다.",
+        "Cap End를 켜고 Capping 방식을 Grid 로 선택한다.",
+        "Collapse To → Mesh 로 변환해 최종 모델을 완성한다."
       ]
     },
     {
-      "title": "건축 도면 벽체 세우기",
+      "title": "건축 벽체 만들기",
       "steps": [
-        "Line 도구로 방의 외곽선을 닫힌 형태로 그립니다.",
-        "Extrude를 적용한 뒤 Amount에 천장 높이 값을 입력해 벽체를 올립니다."
+        "Line 도구로 방 외곽선을 닫힌 스플라인으로 그린다.",
+        "Extrude를 적용한 뒤 Amount에 벽 높이를 입력한다.",
+        "Segments를 1로 유지하고 Cap End를 켜서 상단 면을 만든다.",
+        "필요하면 Generate Material IDs 를 켜서 재질 구분을 지정한다."
       ]
     },
     {
-      "title": "단면이 일정한 몰딩 구조물 제작",
+      "title": "몰딩 프로파일 제작",
       "steps": [
-        "Shape에서 단면 선을 그립니다.",
-        "Extrude를 적용하여 길쭉한 형태의 몰딩 오브젝트로 바꿉니다."
+        "Shape 패널에서 단면 프로파일을 그린다.",
+        "Extrude를 적용하고 Amount에 길이를 입력한다.",
+        "Capping 방식을 Grid 로 선택해 균일한 면을 만든다.",
+        "Generate Mapping Coordinates 를 켜서 텍스처 UV를 자동 생성한다."
       ]
     }
   ],
   "mistakes": [
-    "스플라인이 닫혀있지 않아 내부 면이 뚫려 보이는 경우 → Edit Spline의 Vertex 레벨에서 Weld를 실행해 닫힌 스플라인으로 바꾼다.",
-    "Extrude 결과물이 까맣게 뒤집혀 보이는 경우 → Normal Modifier를 추가하거나 법선 방향을 바로잡는다.",
-    "Amount 값을 올렸음에도 면이 생성되지 않는 경우 → 스플라인이 겹쳐 있는지 확인하고 Vertex를 정리한다."
+    "스플라인이 닫혀 있지 않아 내부가 비어 보임 → Edit Spline → Close 또는 Vertex 레벨에서 Weld 로 닫힌 스플라인으로 만든다.",
+    "Cap End가 보이지 않음 → Cap End 체크박스가 꺼져 있으니 켜고, Capping 방식을 확인한다.",
+    "Extrude 후 텍스처가 뒤집혀 보임 → Generate Mapping Coordinates 를 켜고, 필요하면 Normal Modifier 로 법선을 재정렬한다.",
+    "Amount 값을 올려도 변형되지 않음 → Shape 객체가 선택되지 않았을 수 있으니, 다시 Shape를 선택하고 Extrude를 적용한다."
   ],
   "related": [
     "Bevel",
@@ -97,11 +107,14 @@
     "Move",
     "Command Panel"
   ],
-  "improved_at": "2026-12-15T01:13:15.119957+00:00",
-  "improve_note": "메뉴 경로를 정확한 형식으로 다듬고 한국어 표현을 자연스럽게 수정함",
+  "improved_at": "2026-12-24T03:35:58.048627+00:00",
+  "improve_note": "확인함 — 메뉴 경로와 파라미터 설명을 공식 문서에 맞게 수정함",
   "vid_ok": "2026-12-21T16:14:27+00:00",
   "vid_fit": true,
   "visuals_at": "2026-12-23T12:29:47+00:00",
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Extrude%20modifier%20for%20splines"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Extrude%20modifier%20for%20splines",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T03:35:58.048627+00:00",
+  "checked_by": "ai-doc"
 }

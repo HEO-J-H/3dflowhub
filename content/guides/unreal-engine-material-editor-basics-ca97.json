@@ -7,16 +7,18 @@
   "title": "머티리얼 에디터 기본",
   "summary": "Unreal Engine의 Material Editor는 노드 기반으로 표면의 색상과 질감을 시각적으로 연결하여 3D 모델의 재질을 만드는 기능입니다. 3D 모델에 고유의 질감을 입히고 싶을 때 씁니다.",
   "when": [
-    "3D 모델에 나무, 금속, 유리 같은 고유의 질감과 색상을 입히고 싶을 때",
-    "표면이 빛에 반사되는 정도나 요철을 실시간으로 조절하고 싶을 때",
-    "움직이는 텍스처나 투명한 물결 같은 특수 효과를 구현하고 싶을 때"
+    "모델에 고유 색상·텍스처를 입히고 싶을 때",
+    "표면의 반사·거칠기 등 물리적 특성을 조정하고 싶을 때",
+    "실시간 움직이는 효과·투명 효과를 구현하고 싶을 때"
   ],
   "steps": [
-    "Content Browser 빈 공간에서 우클릭 후 Material을 선택하여 새 머티리얼을 생성합니다.",
-    "생성된 머티리얼 에셋을 더블클릭하여 Material Graph 창을 엽니다.",
-    "Graph 창에서 우클릭 후 필요한 노드를 검색하여 추가합니다.",
-    "노드의 출력 핀을 드래그하여 주 머티리얼 노드의 입력 핀에 연결합니다.",
-    "상단 툴바의 Apply 버튼을 눌러 변경 사항을 컴파일하고 저장합니다."
+    "Content Browser에서 빈 공간 우클릭 → Material 선택 → 새 머티리얼 생성",
+    "생성된 머티리얼을 더블클릭하여 Material Editor 열기",
+    "Graph 창에서 우클릭 → 노드 검색 후 원하는 Material Expression 추가",
+    "노드 출력 핀을 Main Material Node(주 머티리얼 노드)의 해당 입력 핀에 연결",
+    "상단 툴바의 Apply 버튼(또는 Ctrl+Enter) 클릭해 Compile",
+    "레벨 Viewport에서 오브젝트에 머티리얼을 드래그하거나 Details 패널의 Materials 섹션에서 할당",
+    "머티리얼 Preview 창에서 결과를 확인"
   ],
   "params": [
     {
@@ -46,34 +48,37 @@
   ],
   "examples": [
     {
-      "title": "기본 금속 재질 표현하기",
+      "title": "기본 금속 재질 만들기",
       "steps": [
-        "Material Editor를 열고 Constant3Vector 노드를 생성해 어두운 회색을 설정하고 Base Color에 연결합니다.",
-        "Constant 노드를 추가하고 값을 1.0으로 설정한 뒤 Metallic에 연결합니다.",
-        "다른 Constant 노드 값을 0.2로 설정해 Roughness에 연결하여 매끄러운 광택을 만듭니다."
+        "Constant3Vector 노드 생성 후 어두운 회색 설정 → Base Color에 연결",
+        "Constant 노드 값을 1.0으로 설정 → Metallic에 연결",
+        "Constant 노드 값을 0.1로 설정 → Roughness에 연결",
+        "Apply 클릭 후 메시에 적용해 확인"
       ]
     },
     {
-      "title": "텍스처 이미지 입히기",
+      "title": "텍스처 이미지 적용",
       "steps": [
-        "텍스처 이미지 파일을 Content Browser에서 Material Graph 창으로 드래그 앤 드롭합니다.",
-        "Texture Sample 노드의 RGB 출력 핀을 주 머티리얼 노드의 Base Color에 연결합니다.",
-        "상단의 Apply를 눌러 Viewport의 메시에 텍스처가 반영되었는지 확인합니다."
+        "텍스처 파일을 Content Browser에서 Graph 창으로 드래그 → Texture Sample 노드 자동 생성",
+        "Texture Sample의 RGB 출력 핀을 Base Color에 연결",
+        "Apply 클릭 후 메시에 텍스처가 반영됐는지 확인"
       ]
     },
     {
-      "title": "거칠기 맵 적용하기",
+      "title": "투명 유리 재질 구현",
       "steps": [
-        "거칠기용 흑백 텍스처를 Graph 창으로 드래그하여 Texture Sample 노드를 생성합니다.",
-        "Texture Sample의 빨간색 출력 핀을 주 머티리얼 노드의 Roughness 입력 핀에 연결합니다.",
-        "표면의 부위별 반사 차이가 실시간으로 적용되는지 확인합니다."
+        "Details 패널에서 Blend Mode를 Translucent로 변경",
+        "Constant3Vector 노드로 색상 설정 → Base Color에 연결",
+        "Constant 노드 값을 0.2로 설정 → Opacity에 연결",
+        "Apply 후 투명 효과를 확인"
       ]
     }
   ],
   "mistakes": [
-    "노드 연결 후 결과가 반영되지 않음 → 상단 툴바의 Apply 버튼을 눌러 저장 및 컴파일하지 않아서 발생합니다.",
-    "반투명 머티리얼 뒤가 깨져 보임 → Details 패널의 Blend Mode가 Opaque로 설정되어 있어서 발생하므로 Translucent로 변경합니다.",
-    "스태틱 메시의 텍스처가 늘어나 보임 → UV 언랩핑이 잘못되었거나 Texture Coordinate 노드의 Tiling 값이 너무 작아서 발생합니다."
+    "노드 연결 후 Apply 버튼을 누르지 않아 결과가 반영되지 않음 → Apply(또는 Ctrl+Enter)로 Compile",
+    "Blend Mode가 Opaque라 투명 효과가 보이지 않음 → Blend Mode를 Translucent 또는 Masked로 변경",
+    "UV가 깨져 텍스처가 늘어나 보임 → Texture Coordinate 노드의 UV Scale 조정 또는 모델 UV 확인",
+    "노드 연결 오류(빨간 경고 아이콘) → 입력 타입이 맞는 노드로 교체"
   ],
   "related": [
     "Texture Sample",
@@ -101,10 +106,13 @@
     "Content Browser",
     "Material"
   ],
-  "improved_at": "2026-12-14T23:42:37.902181+00:00",
-  "improve_note": "문서 내 영어 UI 명칭과 단계별 흐름을 자연스러운 한국어로 다듬고 불필요한 반복 표현을 정돈함.",
+  "improved_at": "2026-12-24T03:33:31.071553+00:00",
+  "improve_note": "확인함 — 단계 경로 및 단축키 수정",
   "vid_ok": "2026-12-21T15:31:45+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20Editor%20basics"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20Editor%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T03:33:31.071553+00:00",
+  "checked_by": "ai-doc"
 }

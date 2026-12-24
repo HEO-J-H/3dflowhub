@@ -5,18 +5,20 @@
   "group": "에디터",
   "name": "Sequencer cinematic",
   "title": "시퀀서 — 시네마틱 만들기",
-  "summary": "Unreal Engine의 Sequencer로 카메라 컷과 애니메이션, 사운드를 Timeline에서 편집해 Cinematic 영상을 만드는 기능입니다. 인게임 컷신이나 홍보 영상을 제작할 때 씁니다.",
+  "summary": "Unreal Engine Sequencer는 Level Sequence와 멀티트랙 편집기로 인게임 Cinematic을 제작하는 도구이며, 카메라·오브젝트·Audio Keyframe을 지정해 컷신·트레일러를 만들 때 사용합니다.",
   "when": [
-    "게임 내 실시간 인게임 컷신이나 트레일러 영상을 제작할 때",
+    "게임 내 실시간 컷신이나 트레일러 영상을 제작할 때",
     "건축 시각화 프로젝트에서 카메라 무빙이 포함된 홍보 영상을 만들 때",
-    "가상 프로덕션 환경에서 카메라와 Light를 제어할 때"
+    "가상 프로덕션 환경에서 카메라·Light를 제어하며 Cinematic을 구성할 때"
   ],
   "steps": [
-    "Content Browser에서 우클릭 후 Cinematics → Level Sequence를 선택해 시퀀스 에셋을 생성한다.",
-    "생성한 Level Sequence를 더블클릭하여 Sequencer 패널을 연다.",
-    "Sequencer 패널의 [+ Track] 버튼을 눌러 Cine Camera Actor를 추가한다.",
-    "Timeline 스러버를 원하는 프레임으로 이동하고, 속성 옆의 [+] 아이콘을 눌러 Keyframe을 생성한다.",
-    "Camera Cut Track에 촬영에 사용할 카메라를 지정하고 타이밍을 편집한다."
+    "Content Browser에서 우클릭 → Cinematics > Level Sequence 선택 → 시퀀스 에셋 생성",
+    "레벨에 Level Sequence Actor를 배치하고 Details 패널에서 방금 만든 Level Sequence 에셋을 할당",
+    "Details 패널의 Open Level Sequence 버튼을 클릭하거나 에셋을 더블클릭해 Sequencer 에디터 열기",
+    "Sequencer 패널의 [+ Track] → Cine Camera Actor 선택 → 카메라 트랙 추가",
+    "Timeline을 원하는 프레임으로 이동하고 카메라 트랙의 Transform 옆 [+] 아이콘을 눌러 Keyframe 생성",
+    "Camera Cut Track에 해당 Cine Camera Actor를 할당하고 섹션 길이를 조정",
+    "Sequencer 툴바의 Play 버튼을 눌러 재생, Cinematic 결과 확인"
   ],
   "params": [
     {
@@ -48,32 +50,33 @@
     {
       "title": "드라마틱한 카메라 무빙과 아웃포커싱 연출",
       "steps": [
-        "Cine Camera Actor를 레벨에 배치하고 Sequencer에 트랙으로 추가한다.",
-        "시작 지점에 카메라의 Transform과 Focal Length Keyframe을 추가한다.",
-        "Timeline을 이동하여 카메라를 전진시키고 Current Aperture 값을 낮춘다."
+        "Cine Camera Actor를 레벨에 배치하고 Sequencer에 트랙으로 추가",
+        "시작 프레임에 Transform과 Focal Length Keyframe을 삽입",
+        "Timeline을 이동해 카메라를 전진시키고 Current Aperture 값을 낮춰 아웃포커싱 적용"
       ]
     },
     {
       "title": "여러 카메라 컷을 활용한 인물 대화 씬 편집",
       "steps": [
-        "두 대의 Cine Camera Actor를 설치하고 시퀀서에 추가한다.",
-        "Camera Cut Track에 두 카메라 섹션을 번갈아 배치한다.",
-        "Timeline에서 각 카메라 컷 섹션의 길이를 조절한다."
+        "두 대의 Cine Camera Actor를 레벨에 배치하고 Sequencer에 각각 트랙 추가",
+        "Camera Cut Track에 두 카메라 섹션을 번갈아 배치",
+        "각 섹션 길이를 조정해 대화 흐름에 맞는 컷 전환 설정"
       ]
     },
     {
       "title": "Audio 트랙을 활용한 배경음악 싱크 맞추기",
       "steps": [
-        "Master Audio Track의 [+] 버튼을 눌러 Audio 에셋을 불러온다.",
-        "Audio 클립의 시작점과 끝점을 드래그하여 Timeline에 맞게 배치한다.",
-        "플레이백을 재생하며 영상의 액션과 Audio 싱크를 확인한다."
+        "Master Audio Track의 [+] 버튼을 눌러 배경음악 에셋을 불러오기",
+        "Audio 클립의 시작·끝점을 드래그해 Timeline에 맞게 배치",
+        "Play 버튼으로 재생해 영상 액션과 Audio 싱크를 확인"
       ]
     }
   ],
   "mistakes": [
-    "카메라 컷이 전환되지 않음 → Camera Cut Track에 올바른 Cine Camera Actor가 할당되어 있는지 확인한다.",
-    "애니메이션 Keyframe이 저장되지 않음 → 속성 옆의 [+] 버튼을 직접 눌러 키를 추가한다.",
-    "카메라가 보이지 않음 → Camera Cut Track이 올바르게 평가되고 있는지 점검한다."
+    "Camera Cut이 전환되지 않음 → Camera Cut Track에 올바른 Cine Camera Actor가 할당됐는지 확인",
+    "Keyframe이 저장되지 않음 → 속성 옆 [+] 버튼을 직접 눌러 키를 추가하고 Keyframe이 파란색으로 표시되는지 확인",
+    "카메라가 보이지 않음 → Camera Cut Track가 현재 프레임에서 활성화돼 있는지, 그리고 해당 카메라가 레벨에 존재하는지 점검",
+    "시퀀스가 레벨에 바인딩되지 않음 → Level Sequence Actor의 Details 패널에서 올바른 Level Sequence Asset을 지정했는지 확인"
   ],
   "related": [
     "Cine Camera Actor",
@@ -102,10 +105,13 @@
     "Cinematics",
     "Sequencer"
   ],
-  "improved_at": "2026-12-14T23:42:46.031160+00:00",
-  "improve_note": "문서 내 단계 간소화 및 한국어 자연스러움 개선",
+  "improved_at": "2026-12-24T03:34:27.264860+00:00",
+  "improve_note": "잘못된 메뉴 경로와 중복 열기 방식을 수정하고 단계 수를 7개로 정리함",
   "vid_ok": "2026-12-21T17:02:43+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Sequencer%20cinematic"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Sequencer%20cinematic",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T03:34:27.264860+00:00",
+  "checked_by": "ai-doc"
 }
