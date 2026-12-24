@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Optimize modifier",
   "title": "Optimize — 평면 부분 폴리곤 줄이기",
-  "summary": "Optimize modifier는 3D 모델의 외형을 유지하면서 폴리곤 개수를 줄여주는 3ds Max 기능입니다. 고해상도 모델 용량을 낮추거나 Viewport 성능을 최적화할 때 사용합니다.",
+  "summary": "Optimize Modifier는 3ds Max에서 오브젝트의 면과 정점 개수를 줄여 지오메트리를 단순화하고 렌더링 속도를 높일 때 사용합니다.",
   "when": [
-    "스캔 데이터나 고폴리곤 소스를 게임 엔진으로 Export 전 폴리곤 수를 줄여야 할 때",
-    "원거리 배경용 오브젝트의 디테일과 용량을 낮춰야 할 때",
-    "불필요하게 면이 촘촘한 CAD 데이터를 가볍게 정리해야 할 때"
+    "고해상도 스캔 모델의 폴리곤 수를 줄여야 할 때",
+    "Viewport 작업 속도를 높이기 위해 디테일 레벨을 낮출 때",
+    "렌더링 출력을 위해 불필요하게 촘촘한 면을 정리할 때"
   ],
   "steps": [
-    "폴리곤 개수를 줄일 대상 3D 오브젝트를 선택한다.",
-    "Modify 패널로 이동한다.",
-    "Modifier List에서 Optimize를 선택해 적용한다.",
-    "Parameters 롤아웃에서 Face Thresh 및 Edge Thresh 값을 조절해 실루엣을 유지하며 폴리곤을 줄인다."
+    "폴리곤 수를 줄일 오브젝트를 선택한다.",
+    "Modify 패널 → Modifier List에서 Optimize를 선택한다.",
+    "Parameters 롤아웃의 Last Optimize Status에서 현재 면과 정점 개수 변화를 확인한다.",
+    "Face Thresh와 Edge Thresh 값을 조절해 실루엣을 유지하며 폴리곤을 줄인다."
   ],
   "params": [
     {
@@ -45,34 +45,31 @@
   ],
   "examples": [
     {
-      "title": "하이폴리곤 스캔 오브젝트 경량화",
+      "title": "고폴리곤 모델 경량화",
       "steps": [
-        "고해상도 스캔 모델을 선택한다.",
-        "Modifier List에서 Optimize를 적용한다.",
-        "Face Thresh 값을 높여가며 실루엣이 유지되는 선에서 폴리곤 수를 대폭 낮춘다."
+        "오브젝트를 선택하고 Optimize를 적용한다.",
+        "Manual Update를 끄거나 켠 뒤 Face Thresh 값을 높여 폴리곤 수를 줄인다."
       ]
     },
     {
-      "title": "배경용 프랍 최적화",
+      "title": "레벨 오브젝트 설정",
       "steps": [
-        "원거리 배치용 오브젝트를 선택한다.",
-        "Optimize를 적용한 뒤 Auto Edge를 켜서 외곽선 각도가 깨지지 않도록 보호한다.",
-        "Viewport에서 폴리곤 수가 줄어든 상태를 확인한다."
+        "Level of Detail 그룹에서 Viewports L1을 선택한다.",
+        "Optimize 및 Preserve 그룹의 파라미터를 조절해 Viewport와 렌더러 수준을 맞춘다."
       ]
     },
     {
-      "title": "CAD 데이터 가져오기 후 면 정리",
+      "title": "오픈 엣지 경계 유지",
       "steps": [
-        "정밀한 기계 부품 등 불필요하게 면이 쪼개진 CAD 모델을 선택한다.",
-        "Optimize Modifier를 추가한다.",
-        "Edge Thresh와 Face Thresh를 적절히 조절하여 평면 위주의 폴리곤을 효율적으로 통합한다."
+        "열린 엣지가 있는 오브젝트에 Optimize를 적용한다.",
+        "Edge Thresh 값을 낮추어 오픈 엣지 부근의 디테일을 보존한다."
       ]
     }
   ],
   "mistakes": [
-    "폴리곤이 과도하게 줄어들어 실루엣이 찌그러짐 → Face Thresh 값을 낮추고 Edge Thresh를 조절하여 외곽선 디테일을 복원한다.",
-    "적용 후 렌더링 시 면이 깨져 보임 → 스무스 그룹 옵션이나 Auto Edge 설정을 재조정한다.",
-    "Modifier 적용 후 세부 수정이 불가능함 → 에디트 가능 상태를 유지하려면 Editable Poly로 변환하기 전 스택을 확인한다."
+    "적용 직후 Viewport에서 변화가 보이지 않음 → Face Thresh 값을 조절해 최적화 정도를 변경한다.",
+    "렌더링 시 면이 깨지거나 찌그러짐 → Bias 값을 높여 찌그러진 삼각형 생성을 방지한다.",
+    "재질 경계면이 무너짐 → Preserve 그룹의 Material Boundaries를 켠다."
   ],
   "related": [
     "ProOptimizer",
@@ -102,8 +99,8 @@
     "Optimize"
   ],
   "at": "2026-10-27T00:05:17.100663+00:00",
-  "improved_at": "2026-12-15T19:39:25.842832+00:00",
-  "improve_note": "문단 연결어와 불필요한 외래어 표기를 다듬고 단정적 종결어미를 정돈함",
+  "improved_at": "2026-12-24T08:06:20.607765+00:00",
+  "improve_note": "문서에 명시된 메뉴 경로와 파라미터 기준으로 단계와 실수 해결법을 수정함",
   "qa_at": "2026-12-07T16:24:39+00:00",
   "qa": {
     "score": 10,
@@ -113,5 +110,8 @@
   "vid_ok": "2026-12-21T16:22:02+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Optimize%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Optimize%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:06:20.607765+00:00",
+  "checked_by": "ai-doc"
 }

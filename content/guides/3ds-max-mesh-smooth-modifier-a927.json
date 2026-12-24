@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Mesh Smooth modifier",
   "title": "MeshSmooth — 부드럽게 만들기(구버전 방식)",
-  "summary": "MeshSmooth Modifier는 폴리곤 오브젝트의 면을 부드럽게 세분화하여 매끄러운 곡선과 유기적인 형태를 만든다. 하드 표면 모델링의 모서리를 둥글게 처리할 때 쓴다.",
+  "summary": "MeshSmooth Modifier는 3ds Max에서 오브젝트의 모서리와 면을 여러 방식으로 부드럽게 세분화할 때 쓰는 기능이다. 각진 하드 표면 모델의 날카로운 각을 둥글게 다듬거나 NURMS 오브젝트를 만들 때 쓴다.",
   "when": [
-    "하드 표면 모델링의 모서리를 자연스럽게 둥글게 처리할 때",
-    "캐릭터나 유기적 형태의 폴리곤 면을 세분화하여 부드럽게 만들 때",
-    "로우 폴리곤 모델의 디테일을 높여 렌더링 품질을 개선할 때"
+    "박스나 기계 부품 같은 각진 모서리를 매끄럽고 둥글게 다듬을 때",
+    "NURMS 방식을 써서 제어 정점과 모서리에 가중치를 주어 형태를 제어할 때",
+    "서브 오브젝트 선택 영역만 골라 국소적으로 메쉬를 세분화할 때"
   ],
   "steps": [
-    "Viewport에서 부드럽게 만들 메쉬 오브젝트를 선택한다.",
-    "Modify 패널로 이동한다.",
-    "Modifier List를 열고 MeshSmooth를 선택한다.",
-    "Parameters 롤아웃에서 Iterations 값을 조절해 세분화 단계를 설정한다."
+    "Modify 패널에서 대상 오브젝트를 선택한다.",
+    "Modifier List를 열고 Object-Space Modifiers 항목에서 MeshSmooth를 선택한다.",
+    "Subdivision Method 롤아웃에서 NURMS, Classic, Quad 중 원하는 세분화 방식을 고른다.",
+    "Subdivision Amount 롤아웃의 Iterations 값을 높여 메쉬를 세분화한다."
   ],
   "params": [
     {
@@ -41,34 +41,33 @@
   ],
   "examples": [
     {
-      "title": "기계 부품 모서리 둥글게 만들기",
+      "title": "각진 박스 모서리 부드럽게 만들기",
       "steps": [
-        "각진 박스 오브젝트를 생성한다.",
-        "MeshSmooth Modifier를 적용한다.",
-        "Iterations 값을 2로 설정해 날카로운 모서리를 다듬는다."
+        "각진 각이 살아있는 박스 오브젝트를 Viewport에서 선택한다.",
+        "Modify 패널에서 Modifier List를 열고 MeshSmooth를 적용한다.",
+        "Iterations 값을 2로 설정해 날카로운 모서리를 둥글게 다듬는다."
       ]
     },
     {
-      "title": "로우 폴리곤 구체 매끄럽게 만들기",
+      "title": "서브 오브젝트 영역만 선택해 부드럽게 만들기",
       "steps": [
-        "면이 적은 로우 폴리곤 구체 오브젝트를 생성한다.",
-        "MeshSmooth Modifier를 추가한다.",
-        "Iterations 값을 높여 울퉁불퉁한 면을 원형으로 만든다."
+        "오브젝트에 Mesh Select modifier를 적용해 특정 정점이나 면 그룹을 선택한다.",
+        "그 위에 MeshSmooth modifier를 추가한다.",
+        "Subdivision Method 롤아웃에서 Apply To Whole Mesh를 끄고 선택된 영역만 세분화한다."
       ]
     },
     {
-      "title": "실시간 작업 속도 최적화하기",
+      "title": "애니메이션 오브젝트 형태 유지하기",
       "steps": [
-        "고밀도 메쉬에 MeshSmooth를 적용한다.",
-        "Use Render Iterations를 켠다.",
-        "Viewport Iterations는 낮추고 Render Iterations를 높여 속도를 유지한다."
+        "애니메이션이 적용된 메쉬 오브젝트에 변형 Modifier를 추가한다.",
+        "형태가 일그러지는 현상을 막기 위해 변형 Modifier를 MeshSmooth 모디파이어보다 스택 아래에 둔다."
       ]
     }
   ],
   "mistakes": [
-    "Iterations 값을 너무 높여 폴리곤 수가 급증한다 → Iterations 값을 2에서 3 이하로 낮추고 Render Iterations를 활용한다.",
-    "스택 순서 오류로 형태가 무너진다 → Editable Poly 상위에 MeshSmooth가 위치하는지 확인한다.",
-    "과도한 세분화로 Viewport가 멈춘다 → ESC 키로 연산을 중단하고 값을 낮춘다."
+    "Iterations 값을 무리하게 높여 폴리곤 수가 급증한다 → Iterations 값은 0에서 10 사이로 조절하며, 1회당 정점과 면이 최대 네 배까지 늘어날 수 있음을 유의한다.",
+    "애니메이션 디포머가 메쉬스무스보다 앞에 놓여 형태가 일그러진다 → 변형 Modifier를 MeshSmooth 모디파이어보다 스택 상단에 배치한다.",
+    "구체나 둥근 표면에 불필요하게 적용해 면만 복잡해진다 → 날카로운 각이 있는 상자나 하드 표면 위주로 적용한다."
   ],
   "related": [
     "TurboSmooth",
@@ -98,10 +97,13 @@
     "Mesh Smooth"
   ],
   "at": "2026-10-26T13:53:46.296594+00:00",
-  "improved_at": "2026-12-15T17:59:11.628833+00:00",
-  "improve_note": "메뉴 경로를 Modify 패널로 바로잡고, 문체를 단정형 한국어로 다듬었다.",
+  "improved_at": "2026-12-24T08:05:56.118095+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 서브 오브젝트 적용 방법, 스택 순서 주의사항을 수정함",
   "vid_ok": "2026-12-21T18:32:13+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Mesh%20Smooth%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Mesh%20Smooth%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:05:56.118095+00:00",
+  "checked_by": "ai-doc"
 }

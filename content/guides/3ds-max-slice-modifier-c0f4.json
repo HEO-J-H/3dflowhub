@@ -5,17 +5,18 @@
   "group": "모디파이어",
   "name": "Slice modifier",
   "title": "Slice — 평면으로 자르기",
-  "summary": "Slice modifier는 3ds Max에서 오브젝트를 평면 기준으로 잘라내거나 단면에 새로운 면을 생성하는 기능입니다. 복잡한 모델링을 직선으로 분할하거나 내부 구조를 표현할 때 사용합니다.",
+  "summary": "Slice modifier는 3ds Max에서 절단면을 이용해 메시를 자르고 새로운 정점과 면을 만드는 기능입니다. 모델링을 분할하거나 단면을 표현할 때 사용합니다.",
   "when": [
-    "복잡한 모델링의 특정 부분을 직선으로 잘라내야 할 때",
-    "오브젝트의 내부 구조를 보여주는 단면 뷰를 만들 때",
-    "하나의 오브젝트를 두 개 이상의 파트로 분리할 때"
+    "오브젝트를 평면 기준으로 깔끔하게 잘라내야 할 때",
+    "절단면을 움직여 오브젝트를 서서히 나타나게 애니메이션할 때",
+    "하나의 오브젝트를 두 개로 쪼개어 각각 수정할 때"
   ],
   "steps": [
     "Viewport에서 대상 오브젝트를 선택합니다.",
-    "Modify 패널에서 Modifier List를 열고 Slice를 선택합니다.",
-    "Slice Plane 서브오브젝트를 켠 다음 Move와 Rotate 도구로 절단면 위치를 맞춥니다.",
-    "Split이나 Cap Cross Section 옵션을 켜서 단면을 정리합니다."
+    "Modify 패널에서 Modifier List를 열고 Slice를 적용합니다.",
+    "Modifier stack에서 Slice 선택 하위 항목인 Slice Plane을 활성화합니다.",
+    "Move와 Rotate 도구로 절단면 기즈모의 위치와 각도를 조절합니다.",
+    "Slice Type에서 Planar나 Radial을 고르고 Refine Mesh나 Split Mesh를 설정합니다."
   ],
   "params": [
     {
@@ -41,34 +42,34 @@
   ],
   "examples": [
     {
-      "title": "건축 단면 모형 제작",
+      "title": "주전자 절단하기",
       "steps": [
-        "건물 모델링에 Slice modifier를 적용합니다.",
-        "Gizmo를 이동해 단면 위치를 맞춥니다.",
-        "Remove Top을 켜서 상단을 제거합니다."
+        "주전자 프레미티브를 생성합니다.",
+        "Slice modifier를 적용하고 Slice Plane 기즈모를 활성화합니다.",
+        "기즈모를 이동해 주전자 중간을 자르고 Remove Top을 켭니다."
       ]
     },
     {
-      "title": "대칭 작업을 위한 반쪽 자르기",
+      "title": "애니메이션으로 나타내기",
       "steps": [
-        "중앙에 Slice Plane 위치를 맞춥니다.",
-        "Split 옵션을 켜서 오브젝트를 분할합니다.",
-        "Edit Poly를 추가해 반대쪽 면을 삭제합니다."
+        "오브젝트에 Slice modifier를 적용하고 Slice Plane 기즈모를 선택합니다.",
+        "Auto Key를 켜고 타임 슬라이더를 100프레임으로 이동합니다.",
+        "기즈모를 오브젝트 위로 이동해 서서히 나타나는 애니메이션을 만듭니다."
       ]
     },
     {
-      "title": "단면이 막힌 절단면 생성",
+      "title": "메시 분할하기",
       "steps": [
-        "Slice modifier를 적용하고 절단면 위치를 잡습니다.",
-        "Split과 Cap Cross Section 옵션을 체크합니다.",
-        "단면이 폴리곤 면으로 채워지는지 확인합니다."
+        "오브젝트에 Slice modifier를 적용합니다.",
+        "Slice Type에서 Planar를 고르고 Split Mesh를 켭니다.",
+        "절단면을 기준으로 메시가 두 개의 독립된 파트로 나뉘는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "잘린 면이 뚫려 보임 → Cap Cross Section 옵션을 체크하거나 Edit Poly에서 홀을 메웁니다.",
-    "오브젝트가 잘리지 않음 → Gizmo가 오브젝트 범위 내에 있는지 확인합니다.",
-    "원하지 않는 파트가 사라짐 → Remove Top 또는 Remove Bottom 체크를 해제합니다."
+    "잘린 단면이 비어 보임 → Cap 옵션을 켜거나 모서리를 채운다",
+    "기즈모가 움직이지 않음 → Modifier Stack에서 Slice Plane 하위 레벨이 선택되었는지 확인한다",
+    "오브젝트가 통째로 사라짐 → Remove Positive나 Remove Negative 체크를 해제한다"
   ],
   "related": [
     "Symmetry",
@@ -99,8 +100,8 @@
     "Slice"
   ],
   "at": "2026-10-26T15:07:57.252135+00:00",
-  "improved_at": "2026-12-15T19:39:11.981148+00:00",
-  "improve_note": "summary 글자 수를 90~150자로 조정하고 플레이북의 문체 규칙을 적용하여 한국어 표현을 다듬음",
+  "improved_at": "2026-12-24T08:06:15.234614+00:00",
+  "improve_note": "공식 문서의 Slice Modifier 항목을 참고하여 메뉴 경로와 단계별 조작 방식을 바로잡았습니다.",
   "qa_at": "2026-12-08T10:33:45+00:00",
   "qa": {
     "score": 8,
@@ -113,5 +114,8 @@
   "vid_ok": "2026-12-21T15:31:49+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Slice%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Slice%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:06:15.234614+00:00",
+  "checked_by": "ai-doc"
 }

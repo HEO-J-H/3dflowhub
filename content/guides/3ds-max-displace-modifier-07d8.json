@@ -5,17 +5,18 @@
   "group": "모디파이어",
   "name": "Displace modifier",
   "title": "Displace — 이미지로 표면 높낮이",
-  "summary": "3ds Max의 Displace Modifier로 흑백 이미지 명암을 높낮이 데이터로 변환하여 메쉬 표면에 요철과 입체감을 만드는 방법을 안내합니다.",
+  "summary": "3ds Max의 Displace Modifier로 기즈모 힘이나 흑백 이미지 명암을 활용해 메쉬 지오메트리를 입체적으로 변형하고 모델링하는 방법을 안내합니다.",
   "when": [
-    "평평한 폴리곤 메쉬에 울퉁불퉁한 산악 지형이나 돌출된 타일 바닥을 만들 때",
-    "벽돌이나 나무껍질 같은 거친 표면의 세밀한 질감을 입체적으로 표현할 때",
-    "흑백 로고나 패턴 모양대로 메쉬를 튀어나오게 가공할 때"
+    "3ds Max에서 Displace Modifier로 오브젝트 표면을 밀어내거나 변형할 때",
+    "비트맵 이미지의 명암을 이용해 메쉬 지오메트리를 입체적으로 가공할 때",
+    "Planar, Cylindrical, Spherical 기즈모로 다양한 변위 효과를 줄 때"
   ],
   "steps": [
-    "대상 메쉬 오브젝트를 선택하고 Segment 값을 높여 폴리곤을 촘촘하게 만든다.",
+    "대상 오브젝트를 선택한다.",
     "Modify 패널의 Modifier List에서 Displace를 선택한다.",
-    "Parameters 롤아웃의 Image 항목에서 Bitmap 버튼을 눌러 흑백 이미지를 불러온다.",
-    "Strength 값을 조절하여 돌출되는 높이를 설정한다."
+    "Parameters 롤아웃의 Map 항목에서 4가지 gizmo 유형 중 하나를 선택한다.",
+    "Displacement 그룹의 Strength와 Decay 값을 조절하여 변위 효과를 준다.",
+    "Image 그룹의 Bitmap 버튼을 눌러 흑백 이미지를 불러오고 메쉬를 변형한다."
   ],
   "params": [
     {
@@ -45,34 +46,34 @@
   ],
   "examples": [
     {
-      "title": "울퉁불퉁한 산악 지형 제작",
+      "title": "기즈모를 이용한 오브젝트 변형",
       "steps": [
-        "Plane 오브젝트를 생성하고 세그먼트를 100 이상으로 촘촘하게 설정한다.",
-        "Displace Modifier를 적용한 뒤 맵에 흑백 노이즈 이미지를 불러온다.",
-        "Strength 값을 높여 산봉우리 높낮이를 만든다."
+        "오브젝트에 Displace Modifier를 적용한다.",
+        "Map 그룹에서 원하는 gizmo 유형을 선택한다.",
+        "Strength 값을 높여 오브젝트 형태를 바꾼다."
       ]
     },
     {
-      "title": "입체적인 벽돌 외벽 표현",
+      "title": "비트맵 이미지로 입체감 생성",
       "steps": [
-        "Plane 오브젝트에 충분한 세그먼트를 부여한다.",
-        "Displace Modifier를 적용하고 벽돌 패턴 맵을 연결한다.",
-        "Strength를 낮게 주고 타일 반복 횟수를 조절한다."
+        "Displace Modifier가 적용된 상태에서 Image 그룹의 Bitmap 버튼을 누른다.",
+        "파일 대화상자에서 흑백 이미지를 선택한다.",
+        "Strength 값을 조절해 이미지 밝기에 따른 변위 강도를 맞춘다."
       ]
     },
     {
-      "title": "입체 로고 및 패널 패턴 제작",
+      "title": "내부에서 밀어내는 모델링 효과",
       "steps": [
-        "Plane 오브젝트에 세그먼트를 충분히 올린다.",
-        "Displace Modifier를 적용하고 로고 이미지를 지정한다.",
-        "Strength 값을 조절해 로고 모양을 튀어나오게 만든다."
+        "기즈모 크기를 줄이고 오브젝트 내부로 이동시킨다.",
+        "바깥쪽을 향하는 힘으로 내부 모델링 효과를 만든다.",
+        "필요한 경우 Strength와 Decay 값을 미세 조정한다."
       ]
     }
   ],
   "mistakes": [
-    "세그먼트 부족으로 이미지가 깨지거나 각져 보이는 현상 → Plane이나 Box의 Segments 값을 높여 폴리곤을 촘촘하게 만든다.",
-    "이미지가 적용되지 않고 메쉬가 엉뚱하게 변형되는 현상 → Mapping 투영 방식이 올바르게 지정되었는지 확인한다.",
-    "지나치게 날카롭게 튀어나오는 현상 → Strength 값을 낮추거나 Smooth Modifier를 추가해 부드럽게 다듬는다."
+    "효과가 선명하게 보이지 않는 현상 → 메쉬의 지오메트리를 촘촘하게 나누거나 세그먼트를 추가한다.",
+    "이미지 변형이 어색한 현상 → Image 그룹의 Bitmap 버튼을 눌러 올바른 흑백 이미지를 다시 지정한다.",
+    "지오메트리가 너무 복잡한 현상 → Optimize Modifier를 적용하여 세부 디테일을 유지하면서 복잡도를 줄인다."
   ],
   "related": [
     "TurboSmooth",
@@ -103,10 +104,13 @@
     "Displace"
   ],
   "at": "2026-10-26T14:48:13.946255+00:00",
-  "improved_at": "2026-12-15T19:39:08.724488+00:00",
-  "improve_note": "제공된 가이드의 사실관계를 유지하면서 문장을 자연스럽고 명확하게 다듬음",
+  "improved_at": "2026-12-24T08:06:05.953183+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 단계를 수정하고, 실제 사용법과 일치하도록 다듬음.",
   "vid_ok": "2026-12-21T19:02:05+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Displace%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Displace%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:06:05.953183+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,18 +5,18 @@
   "group": "모델링",
   "name": "Lattice modifier",
   "title": "Lattice — 철골·와이어 구조 만들기",
-  "summary": "Lattice Modifier는 오브젝트의 세그먼트와 Vertex를 철골 구조나 와이어프레임 뼈대로 변환합니다. 건축 외골격이나 기계 프레임을 만들 때 사용합니다.",
+  "summary": "3ds Max의 Lattice Modifier는 오브젝트의 세그먼트와 에지를 원통형 기둥과 결합점 다면체로 변환하여 철골 구조나 와이어프레임 효과를 만들 때 사용합니다.",
   "when": [
-    "건축 외골격이나 철제 트러스 구조물을 만들 때",
-    "SF 영화 속 홀로그램이나 기계 프레임을 표현할 때",
-    "로우폴리곤 스타일에 입체적 패턴을 부여할 때"
+    "건물의 철제 트러스 구조나 외골격을 만들 때",
+    "메시의 폴리곤 Topology를 기반으로 렌더링 가능한 와이어프레임 효과를 낼 때",
+    "Vertex 위치에 결합점 형태를 배치해 입체적인 프레임을 구성할 때"
   ],
   "steps": [
-    "화면에 기본 도형 오브젝트를 생성합니다.",
+    "장면에서 오브젝트나 셰이프를 선택합니다.",
     "Modify 패널에서 Modifier List를 엽니다.",
-    "목록에서 Lattice를 선택해 적용합니다.",
-    "Parameters에서 Struts와 Joints의 활성화 여부를 설정합니다.",
-    "Radius와 Segments 값을 조절해 두께와 디테일을 다듬습니다."
+    "Modifier List에서 Lattice Modifier를 선택해 적용합니다.",
+    "Geometry 그룹에서 Joints Only, Struts Only, 또는 Both 중 표시할 구성 요소를 선택합니다.",
+    "Struts와 Joints 그룹에서 Radius, Segments 등의 수치를 조절하여 형태를 다듬습니다."
   ],
   "params": [
     {
@@ -46,34 +46,35 @@
   ],
   "examples": [
     {
-      "title": "홀로그램 돔 구조물",
+      "title": "건축용 철골 트러스 구조물 만들기",
       "steps": [
-        "GeoSphere를 생성하고 세그먼트를 낮게 설정합니다.",
-        "Lattice를 적용하고 Struts만 활성화합니다.",
-        "Radius를 얇게 조절하고 발광 재질을 입힙니다."
+        "기본 도형 오브젝트를 생성하고 형태를 잡습니다.",
+        "Modify 패널에서 Lattice Modifier를 적용합니다.",
+        "Geometry 옵션을 Both로 설정하여 기둥과 결합점을 모두 표시합니다.",
+        "Radius 값을 조절해 철골의 두께를 맞춥니다."
       ]
     },
     {
-      "title": "건축 외골격 타워",
+      "title": "와이어프레임 렌더링 효과 내기",
       "steps": [
-        "Cylinder를 생성하고 높이와 세그먼트를 조절합니다.",
-        "Lattice를 적용해 Struts와 Joints를 모두 켭니다.",
-        "Joints 형태를 Icosahedron으로 설정합니다."
+        "와이어프레임으로 표현할 대상 오브젝트를 선택합니다.",
+        "Lattice Modifier를 적용한 뒤 Geometry 옵션을 Struts Only로 설정합니다.",
+        "Struts의 Radius 값을 가늘게 줄여 선 형태만 남깁니다."
       ]
     },
     {
-      "title": "와이어프레임 로우폴리곤 오브젝트",
+      "title": "Vertex에만 결합점 배치하기",
       "steps": [
-        "복잡한 형태의 기본 오브젝트를 생성합니다.",
-        "Lattice를 적용하고 Struts 두께를 가늘게 맞춥니다.",
-        "Joints를 끄거나 크기를 줄여 골격만 남깁니다."
+        "오브젝트에 Lattice Modifier를 추가합니다.",
+        "Geometry 옵션을 Joints Only로 변경합니다.",
+        "Joints 그룹에서 Geodesic Base Type을 Tetra, Octa, Icosa 중 선택합니다."
       ]
     }
   ],
   "mistakes": [
-    "구조물이 빽빽하게 깨져 보임 → 원본 오브젝트의 세그먼트가 너무 많아서 발생합니다. 세그먼트를 낮추거나 에지를 줄이세요.",
-    "두께가 서로 겹침 → Radius 값이 원본 크기에 비해 큽니다. Radius 값을 낮추어 조절하세요.",
-    "모서리가 각져 보임 → Segments 값이 부족해서 발생합니다. Segments 값을 높여 부드럽게 만드세요."
+    "구조물이 너무 빽빽하게 겹쳐 보임 → 원본 오브젝트의 세그먼트가 너무 많아서 발생합니다. 세그먼트를 줄이거나 에지를 정리하세요.",
+    "기둥 두께가 지나치게 두꺼움 → Radius 값이 원본 크기에 비해 큽니다. Struts 및 Joints의 Radius 값을 낮추세요.",
+    "모서리가 각져서 부드럽지 않음 → Segments 값이 부족합니다. Segments 값을 높여 단면을 매끄럽게 만드세요."
   ],
   "related": [
     "Editable Poly",
@@ -114,10 +115,13 @@
     ],
     "fix_hint": "모디파이어 적용 전에는 기본 도형의 세그먼트 조절이나 Editable Poly 전환 과정을 명확히 안내하고 UI 명칭을 통일하세요."
   },
-  "improved_at": "2026-12-14T05:48:59.936426+00:00",
-  "improve_note": "오타 및 어색한 번역 수정, 메뉴 경로 정비",
+  "improved_at": "2026-12-24T08:05:25.662041+00:00",
+  "improve_note": "공식 문서의 Geometry 그룹 옵션과 파라미터 구조에 맞춰 단계를 수정하고, 한국어 가이드의 불필요한 표현을 다듬었습니다.",
   "vid_ok": "2026-12-21T18:13:54+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Lattice%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Lattice%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:05:25.662041+00:00",
+  "checked_by": "ai-doc"
 }

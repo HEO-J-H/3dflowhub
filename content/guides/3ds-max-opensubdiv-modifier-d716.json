@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "OpenSubdiv modifier",
   "title": "OpenSubdiv — 크리스 지원 서브디비전",
-  "summary": "OpenSubdiv Modifier는 폴리곤 모델의 면을 세분화하여 매끄러운 곡면을 만드는 알고리즘이다. 캐릭터나 기계 부품 모델링을 부드럽게 다듬을 때 쓴다.",
+  "summary": "3ds Max의 OpenSubdiv Modifier는 폴리곤 메쉬를 세분화하고 부드러운 곡면을 생성하는 도구이다. 캐릭터 모델링이나 기계 부품의 곡선을 다듬고 모서리 크리스를 제어할 때 사용한다.",
   "when": [
-    "캐릭터나 유기적 형태를 부드럽게 다듬을 때",
-    "로우 폴리곤 메쉬를 유지하며 곡면을 얻고 싶을 때",
-    "기계 부품의 곡선을 매끄럽게 표현할 때"
+    "로우 폴리곤 메쉬를 세분화하여 매끄러운 곡면을 얻고 싶을 때",
+    "크리스 값을 활용해 하드서피스 모델의 모서리를 단단하게 유지할 때",
+    "Viewport 작업 속도를 유지하면서 렌더링 시에만 세밀한 곡면을 표현할 때"
   ],
   "steps": [
-    "Viewport에서 대상 3D 오브젝트를 선택한다.",
-    "Modify 패널로 이동한다.",
-    "Modifier List에서 OpenSubdiv를 선택한다.",
-    "Subdivision Iterations 값을 조절해 세분화 단계를 높인다."
+    "Viewport에서 대상 메쉬 오브젝트를 선택한다.",
+    "Modify 패널 → Modifier List → OpenSubdiv 경로로 Modifier를 적용한다.",
+    "General Controls 롤아웃에서 Iterations 값을 조절해 메쉬를 세분화한다.",
+    "Crease Controls에서 크리스 값을 조정해 모서리의 날카로움을 제어한다."
   ],
   "params": [
     {
@@ -37,34 +37,34 @@
   ],
   "examples": [
     {
-      "title": "로봇 장갑 HardSurface 제작",
+      "title": "기계 부품 하드서피스 모델링",
       "steps": [
-        "Box 오브젝트를 생성하고 Edit Poly Modifier를 적용한다.",
-        "모서리 주변에 지지 엣지를 추가한다.",
-        "OpenSubdiv를 적용하고 Iterations를 조절한다."
+        "박스 오브젝트를 생성하고 편집 모드로 진입한다.",
+        "모서리 부근에 엣지를 추가해 지지 라인을 만든다.",
+        "OpenSubdiv Modifier를 추가하고 Iterations를 높인다."
       ]
     },
     {
-      "title": "기계 부품 파이프 연결부",
+      "title": "유기적 캐릭터 Base 메쉬 곡면 부드럽게 다듬기",
       "steps": [
-        "Cylinder 오브젝트를 만들고 세그먼트를 설정한다.",
-        "OpenSubdiv를 추가해 곡면을 부드럽게 만든다.",
-        "절단면 주변에 엣지를 추가한다."
-      ]
-    },
-    {
-      "title": "유기적 캐릭터 헤드 Base 메쉬",
-      "steps": [
-        "로우 폴리곤 얼굴 메쉬를 선택한다.",
+        "로우 폴리곤 헤드 메쉬를 선택한다.",
         "OpenSubdiv를 적용해 곡면 상태를 확인한다.",
-        "Isoline Display를 켜서 디테일을 수정한다."
+        "Isoline Display를 켜서 원본 메쉬 와이어프레임을 보며 편집한다."
+      ]
+    },
+    {
+      "title": "렌더링 시 세분화 수준 최적화하기",
+      "steps": [
+        "메쉬에 OpenSubdiv를 적용한 상태를 유지한다.",
+        "Render Iterations 체크박스를 켜고 뷰포트보다 높은 단계를 입력한다.",
+        "Viewport 속도를 유지하면서 렌더링 결과물의 부드러움을 높인다."
       ]
     }
   ],
   "mistakes": [
-    "세그먼트가 너무 적어 형태가 무너짐 → 모서리 주변에 엣지 추가",
-    "오브젝트 스케일이 틀어져 면이 울퉁불퉁해짐 → Reset XForm 실행",
-    "Iterations를 너무 높게 설정해 멈춤 → Subdivision Iterations 낮게 유지"
+    "Iterations 값을 너무 높여 Viewport가 멈춤 → Viewport Iterations는 낮게 유지하고 Render Iterations를 활용한다",
+    "오브젝트 모서리가 의도치 않게 둥글게 뭉개짐 → Crease Controls나 지지 엣지를 추가해 날카로움을 살린다",
+    "와이어프레임이 지나치게 조밀해 형태를 보기 어려움 → Isoline Display를 켜서 원본 에지 위주로 표시한다"
   ],
   "related": [
     "Turbosmooth",
@@ -95,10 +95,13 @@
     "OpenSubdiv"
   ],
   "at": "2026-10-26T14:02:14.050211+00:00",
-  "improved_at": "2026-12-15T17:59:15.587437+00:00",
-  "improve_note": "한국어 AI 말투 정비 및 문장 간소화",
+  "improved_at": "2026-12-24T08:05:58.437510+00:00",
+  "improve_note": "3ds Max 2025 문서 기준으로 3.6.0 버전 변경 사항(General Controls 롤아웃과 Iterations 설정 등)을 반영하여 메뉴 경로와 파라미터 설명을 수정함.",
   "vid_ok": "2026-12-21T18:52:06+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20OpenSubdiv%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20OpenSubdiv%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:05:58.437510+00:00",
+  "checked_by": "ai-doc"
 }

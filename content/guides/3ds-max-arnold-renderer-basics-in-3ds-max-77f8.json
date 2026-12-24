@@ -5,19 +5,18 @@
   "group": "렌더링",
   "name": "Arnold renderer basics in 3ds Max",
   "title": "Arnold 렌더 기초 설정",
-  "summary": "3ds Max의 Arnold(Arnold Renderer) 기초 설정 방법과 노이즈 조절, PBR 재질 적용 과정을 안내합니다. 사실적인 물리 기반 렌더링을 수행할 때 유용합니다.",
+  "summary": "3ds Max의 Arnold 렌더러 기초 설정 방법과 standard_surface 재질 적용, 조명 노출 조절 과정을 안내합니다. 사실적인 물리 기반 렌더링을 처음 시작할 때 유용합니다.",
   "when": [
-    "영화나 광고 수준의 고품질 사실적 렌더링이 필요할 때",
-    "물리적으로 정확한 표준 표면(Standard Surface) 재질과 복잡한 라이팅을 구현할 때",
-    "CPU와 GPU를 모두 활용하여 효율적으로 렌더링 작업을 수행할 때"
+    "3ds Max에서 Arnold 렌더러를 사용하여 첫 씬을 렌더링할 때",
+    "standard_surface 재질을 생성하고 오브젝트에 색상을 지정할 때",
+    "quad_light와 exposure를 조절해 실시간으로 라이팅을 테스트할 때"
   ],
   "steps": [
-    "렌더 설정 Hotkey(F10)를 눌러 Render Setup 창을 엽니다.",
-    "Common 패널 → Assign Renderer → Production에서 Arnold를 선택합니다.",
-    "Arnold Renderer 탭에서 Sampling 및 Ray Depth 값을 작업 환경에 맞게 조절합니다.",
-    "Material Editor에서 표준 재질 대신 Arnold의 Standard Surface 재질을 적용합니다.",
-    "Create 패널 → Lights → Arnold에서 Physical Light 등을 배치합니다.",
-    "Render Setup 창에서 Render Production 버튼(F9)을 눌러 최종 이미지를 확인합니다."
+    "Rendering → Render Setup... 메뉴를 열고 Renderer 항목을 Arnold로 지정합니다.",
+    "Create → Standard Primitives → Plane 메뉴로 바닥 평면을 만들고 Sphere와 Cylinder를 배치합니다.",
+    "Slate Material Editor 창을 열고 Arnold 카테고리의 standard_surface 재질을 생성한 뒤 각각의 오브젝트에 드래그하여 적용합니다.",
+    "Create 패널의 Lights 탭에서 quad_light를 생성하고 Modify 패널에서 exposure 값을 조절합니다.",
+    "ActiveShade 아이콘을 클릭하여 렌더링 결과를 실시간으로 확인합니다."
   ],
   "params": [
     {
@@ -43,34 +42,34 @@
   ],
   "examples": [
     {
-      "title": "실내 자연광(Daylight) 렌더링",
+      "title": "바닥과 오브젝트에 표준 재질 적용하기",
       "steps": [
-        "Create 패널의 Lights에서 Arnold → Physical Sky를 Viewport에 생성합니다.",
-        "Render Setup의 Arnold Renderer 탭에서 GI Diffuse Depth 값을 2 이상으로 올립니다.",
-        "Camera (AA) 샘플링을 높여 그림자 영역의 노이즈를 정리합니다."
+        "Slate Material Editor를 열고 Arnold 카테고리에서 standard_surface 재질을 만듭니다.",
+        "재질의 base_color를 각각 파란색, 초록색, 빨간색으로 변경합니다.",
+        "각 재질을 평면, 구, 실린더 오브젝트에 할당합니다."
       ]
     },
     {
-      "title": "투명한 유리 컵 재질 설정",
+      "title": "Arnold 조명 노출 및 그림자 조절",
       "steps": [
-        "Slate Material Editor를 열고 Standard Surface 재질을 추가하여 오브젝트에 적용합니다.",
-        "Transmission Weight 값을 1.0으로 설정하여 투명 상태를 만듭니다.",
-        "IOR 굴절률 값을 유리 표준 수치인 1.5로 입력합니다."
+        "Create 패널의 Lights 탭에서 quad_light를 생성하고 장면 앞에 배치합니다.",
+        "Modify 패널에서 exposure 값을 높여 장면의 밝기를 조절합니다.",
+        "point_light의 Radius 값을 키워 부드러운 그림자를 만들고 샘플 수를 늘려 노이즈를 줄입니다."
       ]
     },
     {
-      "title": "GPU 렌더링 활성화",
+      "title": "ActiveShade로 실시간 렌더링 확인",
       "steps": [
-        "Render Setup(F10)의 Arnold Renderer 탭을 엽니다.",
-        "System 카테고리 또는 Render Device 옵션에서 CPU를 GPU로 변경합니다.",
-        "호환되는 그래픽카드를 활용하여 렌더링 속도 단축 효과를 확인합니다."
+        "툴바에서 ActiveShade 렌더링 아이콘을 클릭합니다.",
+        "재질의 specular_roughness 값을 높여 반사 효과를 실시간으로 확인합니다.",
+        "파라미터 변경 사항이 렌더 뷰에 즉시 반영되는지 관찰합니다."
       ]
     }
   ],
   "mistakes": [
-    "노이즈가 심함 → Camera (AA) 샘플링 값만 무조건 올리기보다 Light 샘플 및 각 재질의 디퓨즈 샘플을 확인하여 개별 조절합니다.",
-    "렌더링 속도가 너무 느림 → 불필요하게 높은 Ray Depth 값을 낮추고 GPU 렌더링 활성화를 검토합니다.",
-    "투명한 물체가 검게 나옴 → Transmission Depth나 Ray Depth의 투과 횟수 제한 값이 너무 낮게 설정되어 있는지 확인하고 값을 높여줍니다."
+    "렌더링 화면이 너무 어두워요 → 조명의 quadratic decay 특성을 이해하고 Modify 패널에서 exposure 값을 높여 밝기를 조절합니다.",
+    "그림자에 노이즈가 발생해요 → point_light의 light samples 값을 1에서 3 이상으로 늘려줍니다.",
+    "그림자가 너무 날카로워요 → point_light의 Radius 값을 키워 부드러운 그림자를 유도합니다."
   ],
   "related": [
     "Standard Surface",
@@ -102,10 +101,13 @@
     "Production",
     "Arnold"
   ],
-  "improved_at": "2026-12-14T05:49:02.441713+00:00",
-  "improve_note": "메뉴 경로와 단축키 표현을 표준 형식으로 다듬고, 한국어 AI 말투 요소를 정돈했습니다.",
+  "improved_at": "2026-12-24T08:05:31.095852+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 렌더러 설정, 오브젝트 생성, standard_surface 재질 적용, Arnold 조명 배치 및 ActiveShade 렌더링 단계로 수정함",
   "vid_ok": "2026-12-21T15:44:55+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Arnold%20renderer%20basics%20in%203ds%20Max"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Arnold%20renderer%20basics%20in%203ds%20Max",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:05:31.095852+00:00",
+  "checked_by": "ai-doc"
 }

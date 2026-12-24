@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "MultiRes modifier",
   "title": "MultiRes — 단계별 폴리곤 감소",
-  "summary": "MultiRes Modifier는 3ds Max에서 오브젝트 폴리곤 개수를 줄여 데이터 용량을 최적화하는 도구이다. 하이폴리곤 스캔 데이터를 가벼운 미디엄 폴리곤으로 바꿀 때 쓴다.",
+  "summary": "MultiRes Modifier는 3ds Max에서 정점과 폴리곤 수를 줄여 렌더링 메모리 부하를 낮추는 기능이다. 외부 내보내기나 웹 3D용 모델을 최적화할 때 쓴다.",
   "when": [
-    "하이폴리곤 스캔 데이터를 게임 엔진이나 실시간 뷰포트용으로 최적화할 때",
-    "클로즈업되지 않는 배경 오브젝트의 폴리곤 밀도를 낮춰 씬을 가볍게 만들 때",
-    "복잡한 오브젝트를 임시로 로우폴리곤 버전으로 변환하여 작업 속도를 높일 때"
+    "웹 기반 3D Application이나 외부로 Export 위해 모델 용량을 최적화할 때",
+    "Optimize 모디파이어보다 빠르게 정점과 폴리곤 개수를 줄여야 할 때",
+    "정확한 퍼센트나 Vertex 개수를 지정해 폴리곤 구조를 단순화할 때"
   ],
   "steps": [
-    "최적화할 오브젝트를 선택하고 Modify 패널로 이동한다.",
-    "Modifier List에서 MultiRes를 선택해 적용한다.",
-    "Parameters 롤아웃의 Generate를 눌러 메시 데이터를 분석한다.",
-    "Vertex Percent나 Vertex Count 값을 조절해 목표 폴리곤 수로 줄인다."
+    "최적화할 오브젝트를 선택한다.",
+    "Modify 패널 → Modifier List → Object Space Modifiers → MultiRes로 이동해 Modifier를 적용한다.",
+    "Vertex Percent나 Vertex Count 값을 조절해 폴리곤 감소 비율을 설정한다.",
+    "Maintain Base Vertices나 Vertex Merging 등의 옵션으로 디테일을 보정한다."
   ],
   "params": [
     {
@@ -41,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "고밀도 스캔 데이터 최적화",
+      "title": "웹용 3D 모델 용량 최적화",
       "steps": [
-        "하이폴리곤 스캔 모델을 불러온다.",
-        "MultiRes Modifier를 적용하고 Generate를 클릭한다.",
-        "Vertex Percent를 낮추어 실루엣을 유지하며 용량을 줄인다."
+        "외부로 내보낼 하이폴리곤 오브젝트를 선택한다.",
+        "MultiRes Modifier를 적용한다.",
+        "Vertex Percent 값을 내려 실루엣을 유지하며 폴리곤 수를 줄인다."
       ]
     },
     {
-      "title": "배경 오브젝트 경량화",
+      "title": "주요 부위 형태 보존",
       "steps": [
-        "멀리 떨어진 배경 오브젝트를 선택한다.",
-        "MultiRes를 적용한 뒤 Generate를 실행한다.",
-        "Vertex Count를 낮추어 씬 폴리곤 부하를 줄인다."
+        "Modifier 스택에서 MultiRes의 Vertex 서브 오브젝트 레벨로 진입한다.",
+        "유지할 Vertex를 선택한 뒤 Maintain Base Vertices를 켠다.",
+        "메시를 다시 생성하고 폴리곤을 줄여 핵심 형태를 보호한다."
       ]
     },
     {
-      "title": "인접 Vertex 정리",
+      "title": "떨어진 요소 병합",
       "steps": [
-        "메시 구조를 단순화할 오브젝트에 MultiRes를 적용한다.",
-        "Generate를 눌러 데이터를 분석한다.",
-        "Merge Vertices 옵션을 켜서 인접한 Vertex를 병합한다."
+        "여러 요소로 이루어진 오브젝트에 MultiRes를 적용한다.",
+        "Vertex Merging 옵션을 켜서 분리된 컴포넌트를 하나로 융합한다.",
+        "Threshold 값을 조절해 병합되는 거리를 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "Generate 버튼을 누르지 않고 수치를 조절해 변화가 없음 → 먼저 Generate 버튼을 클릭해 메시 데이터를 생성한다.",
-    "과도하게 폴리곤을 줄여 실루엣이 깨짐 → Vertex Percent 값을 높이거나 Maintain Base Vertex를 켠다.",
-    "서브 오브젝트 레벨에서 Modifier를 적용함 → 오브젝트 전체를 선택한 상태에서 적용한다."
+    "서브 오브젝트 정점 선택 후 결과가 반영되지 않음 → Maintain Base Vertices를 켠 상태에서 Vertex를 선택한 뒤 메시를 다시 생성한다.",
+    "Threshold 값을 올렸으나 정점이 병합되지 않음 → Vertex Merging 옵션이 켜져 있는지 확인한다.",
+    "불필요한 Vertex가 삭제되지 않음 → Max Vertex와 Face Count 수치를 확인하며 Vertex 및 퍼센트 값을 조절한다."
   ],
   "related": [
     "ProOptimizer",
@@ -104,10 +104,13 @@
     "defects": [],
     "fix_hint": "공식 메뉴 경로와 파라미터 기능 설명이 정확하며, 실무 활용 예시와 트러블슈팅이 잘 포함되어 있습니다."
   },
-  "improved_at": "2026-12-15T21:19:08.073318+00:00",
-  "improve_note": "한국어 AI 말투를 정돈하고 문장 구조를 자연스럽게 다듬었다.",
+  "improved_at": "2026-12-24T08:06:23.073240+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 파라미터 설명을 바로잡고, 모디파이어 적용부터 서브 오브젝트 활용까지의 단계를 구체적으로 다듬음.",
   "vid_ok": "2026-12-21T18:02:07+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20MultiRes%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20MultiRes%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:06:23.073240+00:00",
+  "checked_by": "ai-doc"
 }

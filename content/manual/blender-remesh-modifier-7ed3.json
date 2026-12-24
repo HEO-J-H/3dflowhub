@@ -1,0 +1,129 @@
+{
+  "id": "blender-remesh-modifier-7ed3",
+  "guide_id": "blender-remesh-modifier-7ed3",
+  "tool": "Blender",
+  "name": "Remesh modifier",
+  "title": "Remesh — 고른 면으로 재구성",
+  "overview": "Blender의 Remesh modifier는 입력 오브젝트의 표면 곡률을 분석해 새로운 메쉬 Topology를 생성하는 기능이다. 내부에 OpenVDB 기술을 활용해 볼륨을 유지하며 사각형 위주의 균일한 구조로 재구성한다.",
+  "access": "Properties 패널에서 파란색 렌치 모양의 Modifier 속성 탭을 클릭한 뒤, Add Modifier 메뉴의 Generate 카테고리에서 Remesh를 선택합니다.",
+  "options": [
+    {
+      "name": "Mode",
+      "value": "Blocks / Smooth / Sharp / Voxel",
+      "effect": "재구성 알고리즘 방식을 결정하여 표면의 부드러움과 모서리 보존 정도를 바꿉니다.",
+      "tip": "스컬프팅 결과물은 Sharp나 Voxel 모드가 유리합니다."
+    },
+    {
+      "name": "Octree Depth",
+      "value": "1 ~ 12 (기본값 4)",
+      "effect": "Blocks, Smooth, Sharp 모드에서 메쉬 분할의 세밀한 단계를 설정합니다.",
+      "tip": "값을 1 올릴 때마다 폴리곤 수가 급증하므로 6 이상으로 올릴 때 주의합니다."
+    },
+    {
+      "name": "Scale",
+      "value": "0.0 ~ 0.99 (기본값 0.9)",
+      "effect": "리메시 계산 시 적용되는 전반적인 출력 크기를 조절하여 Resolution를 미세 조정합니다.",
+      "tip": "결과물 크기가 입력 오브젝트와 미세하게 달라질 때 조절합니다."
+    },
+    {
+      "name": "Sharpness",
+      "value": "0.0 ~ 7.0",
+      "effect": "Sharp 모드에서 원본의 날카로운 모서리와 코너를 보존하는 강도를 정합니다.",
+      "tip": "값이 높을수록 원본의 각진 형태를 가깝게 유지합니다."
+    },
+    {
+      "name": "Adaptivity",
+      "value": "0.0 이상",
+      "effect": "디테일이 필요 없는 평면 영역의 폴리곤 개수를 줄여 불필요한 면을 최적화합니다.",
+      "tip": "삼각형이 일부 섞이므로 후속 스컬프팅보다 게임 엔진 Export 전에 유용합니다."
+    },
+    {
+      "name": "Remove Disconnected",
+      "value": "체크박스 (기본값 켜짐)",
+      "effect": "본체에서 떨어져 나온 작은 고립 조각이나 먼지 같은 메쉬 조각을 필터링해 제거합니다.",
+      "tip": "두께가 얇은 부위가 부서져 생기는 잔여물을 지울 때 켭니다."
+    },
+    {
+      "name": "Threshold",
+      "value": "0.0 이상",
+      "effect": "Remove Disconnected 작동 시 제거할 고립 조각의 크기 기준을 설정합니다.",
+      "tip": "기준값을 높이면 조금 더 큰 떨어진 조각까지 함께 제거됩니다."
+    },
+    {
+      "name": "Smooth Shading",
+      "value": "체크박스",
+      "effect": "출력되는 면에 부드러운 스무딩을 적용하여 플랫 Shading 대신 매끄럽게 보이게 합니다.",
+      "tip": "켜두면 곡면이 자연스럽게 보이지만 날카로운 경계도 부드러워질 수 있습니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Blocks",
+      "desc": "표면 스무딩을 전혀 적용하지 않고 계단식 복셀 형태 그대로 사각형 메쉬를 생성합니다."
+    },
+    {
+      "name": "Smooth",
+      "desc": "표면을 부드럽게 스무딩 처리하며 사각형 위주의 균일한 메쉬를 출력합니다."
+    },
+    {
+      "name": "Sharp",
+      "desc": "Smooth와 유사하지만 모델의 날카로운 모서리와 코너를 보존하면서 재구성합니다."
+    },
+    {
+      "name": "Voxel",
+      "desc": "OpenVDB 라이브러리를 사용해 현재 지오메트리의 볼륨을 유지하며 새로운 매니폴드 메쉬를 만듭니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "텍스트 오브젝트 입체 Topology 정리",
+      "steps": [
+        "텍스트 오브젝트를 생성하고 Alt+C를 눌러 Mesh로 변환합니다.",
+        "Modifier 패널에서 Remesh Modifier를 추가합니다.",
+        "Mode를 Sharp로 설정하고 Octree Depth를 4~5로 조절합니다.",
+        "Viewport에서 면이 고르게 사각형으로 나뉘는지 확인하고 Apply를 누릅니다."
+      ]
+    },
+    {
+      "title": "얇은 평면에 Modifier 적용하기",
+      "steps": [
+        "두께가 없는 평면 오브젝트를 준비합니다.",
+        "Solidify Modifier를 Remesh 모디파이어보다 위에 배치해 두께를 만듭니다.",
+        "Remesh Modifier를 추가하고 Voxel 또는 Smooth 모드를 고릅니다.",
+        "결과물이 깨지지 않는지 확인하고 두 Modifier를 순서대로 적용합니다."
+      ]
+    },
+    {
+      "title": "스컬프팅 후 고립 조각 청소하기",
+      "steps": [
+        "스컬프팅 작업 중 부스러진 파편이 생긴 메쉬를 선택합니다.",
+        "Remesh Modifier를 추가하고 Remove Disconnected 옵션을 켭니다.",
+        "Threshold 값을 조절해 미세한 고립 조각들을 지웁니다.",
+        "Resolution를 맞춘 뒤 Apply를 눌러 메쉬를 정리합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "Octree Depth 값을 높이면 계산량이 기하급수적으로 늘어나 Blender가 멈출 수 있으니 5 이하에서 먼저 테스트합니다.",
+    "오브젝트에 적용된 Scale 값이 1이 아닐 경우 비정상적인 결과나 과도한 연산이 발생하므로 Ctrl+A → Apply Scale을 먼저 실행합니다.",
+    "고밀도 메쉬에 Modifier를 실시간으로 켜두면 Viewport가 느려지므로 작업 시 비표시하거나 적용 후 작업합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Remesh를 적용했는데 오브젝트가 완전히 사라지거나 면이 깨집니다.",
+      "fix": "입력 메쉬에 두께가 전혀 없거나 스케일이 틀어져 발생합니다. Solidify Modifier를 위에 추가하거나 Ctrl+A로 Scale을 적용합니다."
+    },
+    {
+      "symptom": "원하지 않는 작은 조각들이 공중에 떠 있습니다.",
+      "fix": "Remove Disconnected 옵션을 켜고 Threshold 값을 조정해 고립된 메쉬 파편을 걸러냅니다."
+    },
+    {
+      "symptom": "모서리와 각진 부분이 둥글게 뭉개집니다.",
+      "fix": "Mode를 Smooth 대신 Sharp로 바꾸고 Sharpness 값을 높여 모서리 보존력을 키웁니다."
+    }
+  ],
+  "versions": "Blender 3.x 및 4.x 버전에 걸쳐 OpenVDB 기반 Voxel 및 Remesh 연산 안정성이 지속적으로 개선되었습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/remesh.html",
+  "grounded": true,
+  "at": "2026-12-24T08:05:03+00:00"
+}

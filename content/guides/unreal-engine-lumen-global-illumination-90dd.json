@@ -9,13 +9,14 @@
   "when": [
     "라이트맵 Bake 시간을 줄이고 실시간으로 빛의 변화를 확인하고 싶을 때",
     "실내와 실외를 오가는 오픈월드나 건축 시각화 작업을 할 때",
+    "메탈릭 표면이나 유리 등에 사실적인 실시간 반사를 표현하고 싶을 때",
     "메탈릭 표면이나 유리 등에 사실적인 실시간 반사를 표현하고 싶을 때"
   ],
   "steps": [
-    "Unreal Engine 프로젝트를 열고 Viewport에 Directional Light와 Sky Light를 배치한다.",
-    "Post Process Volume을 레벨에 배치하고 Details 패널에서 Infinite Extent (Unbound)를 체크한다.",
-    "Post Process Volume의 Details 패널에서 Global Illumination 항목을 찾고 방식을 Lumen으로 설정한다.",
-    "동일하게 Post Process Volume의 Reflections 항목에서 방식을 Lumen으로 변경하여 실시간 반사를 활성화한다."
+    "Unreal Engine 프로젝트를 열고 Edit 패널 → Project Settings를 연다.",
+    "Project Settings 창에서 Engine → Rendering 카테고리로 이동한다.",
+    "Global Illumination and Reflections 항목에서 Dynamic Global Illumination Method를 Lumen으로 설정한다.",
+    "Reflection Method를 Lumen으로 설정하여 실시간 반사를 활성화하고 엔진을 재시작한다."
   ],
   "params": [
     {
@@ -66,9 +67,9 @@
     }
   ],
   "mistakes": [
-    "Lumen이 켜져 있는데 실내가 너무 어둡거나 검게 나옴 → Post Process Volume이 없거나 Infinite Extent (Unbound)가 꺼져 있는지 확인한다.",
-    "카메라가 빠르게 움직일 때 화면 잔상이나 빛의 지연이 발생함 → Project Settings에서 Lumen GI의 Temporal Accumulation 설정이나 Hardware Ray Tracing 활성화 여부를 점검한다.",
-    "성능이 급격히 떨어짐 → 하드웨어 레이 Tracing 대신 Software 레이 Tracing으로 변경하거나 Final Gather Quality를 낮춘다."
+    "Lumen이 켜져 있는데 실내가 너무 어둡거나 검게 나옴 → Project Settings에서 Lumen이 정상적으로 활성화되었는지 확인하고 엔진을 재시작한다.",
+    "카메라가 빠르게 움직일 때 화면 잔상이나 빛의 지연이 발생함 → Project Settings에서 Hardware Ray Tracing 활성화 여부를 점검한다.",
+    "성능이 급격히 떨어짐 → 하드웨어 레이 Tracing 대신 Software 레이 Tracing으로 변경한다."
   ],
   "related": [
     "Nanite",
@@ -121,10 +122,13 @@
     "defects": [],
     "fix_hint": "공식 UI 명칭과 단계별 설정 경로를 정확하게 유지하고, 실무 예시와 트러블슈팅을 명확하게 서술합니다."
   },
-  "improved_at": "2026-12-14T23:42:43.242130+00:00",
-  "improve_note": "문장 종결어미를 자연스러운 평서체로 통일하고 한국어 AI 말투 패턴을 정돈함.",
+  "improved_at": "2026-12-24T08:05:11.314363+00:00",
+  "improve_note": "Project Settings 경로와 Lumen 활성화 방법을 공식 문서 기준으로 수정함.",
   "vid_ok": "2026-12-21T19:32:26+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:35:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Lumen%20global%20illumination"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Lumen%20global%20illumination",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:05:11.314363+00:00",
+  "checked_by": "ai-doc"
 }

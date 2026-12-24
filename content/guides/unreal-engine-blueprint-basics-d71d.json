@@ -5,18 +5,18 @@
   "group": "에디터",
   "name": "Blueprint basics",
   "title": "블루프린트 입문",
-  "summary": "Unreal Engine의 Blueprint로 게임 로직과 인터랙션을 시각적으로 제작하는 비주얼 Script 시스템입니다. Programming 코드 작성 없이 노드를 연결해 캐릭터 이동이나 레벨 기믹을 구현할 때 씁니다.",
+  "summary": "Unreal Engine의 Blueprint로 게임 로직과 인터랙션을 시각적으로 제작하는 비주얼 Script 시스템입니다. 코드 작성 없이 노드를 연결해 캐릭터 동작이나 레벨 기믹을 구현할 때 씁니다.",
   "when": [
-    "플레이어가 버튼을 누르면 문이 열리거나 불이 켜지는 등의 상호작용을 구현할 때",
-    "플레이어 캐릭터의 이동, 체력, 아이템 획득 같은 핵심 게임플레이 규칙을 정할 때",
+    "플레이어가 트리거 영역에 진입하거나 버튼을 누르는 상호작용을 구현할 때",
+    "플레이어 캐릭터의 이동 규칙이나 체력 같은 핵심 게임플레이 로직을 정할 때",
     "트랩이 작동하거나 시간에 따라 오브젝트가 움직이는 레벨 기믹을 제작할 때"
   ],
   "steps": [
-    "Content Browser 빈 공간에서 우클릭한 뒤 Blueprint Class를 선택합니다.",
+    "Content Browser 빈 공간을 우클릭하고 Blueprint Class를 선택합니다.",
     "부모 클래스로 Actor를 선택하여 새로운 에셋을 만들고 더블 클릭하여 엽니다.",
     "Components 패널에서 Add 버튼을 눌러 필요한 컴포넌트를 추가합니다.",
-    "Event Graph 탭으로 이동해 작업 영역을 우클릭하고 Event BeginPlay 등의 노드를 검색합니다.",
-    "노드의 실행 핀을 드래그해 Print String 등의 기능 노드와 연결합니다.",
+    "EventGraph 탭으로 이동해 작업 영역을 우클릭하고 Event BeginPlay 등의 노드를 검색합니다.",
+    "노드의 실행 핀을 드래그해 기능 노드와 연결합니다.",
     "Compile 버튼을 눌러 컴파일하고 Save한 뒤 레벨 Viewport에 배치합니다."
   ],
   "params": [
@@ -50,7 +50,7 @@
       "title": "트리거 박스를 지나면 불이 켜지는 상호작용",
       "steps": [
         "Actor Blueprint를 만들고 Box Collision과 Point Light 컴포넌트를 추가합니다.",
-        "Event Graph에서 Box Collision을 우클릭하고 Add On Component Begin Overlap 노드를 추가합니다.",
+        "EventGraph에서 Box Collision을 우클릭하고 Add On Component Begin Overlap 노드를 추가합니다.",
         "Begin Overlap의 Other Actor 핀을 Cast To Character 노드와 연결합니다.",
         "Cast 성공 핀에서 Point Light 컴포넌트를 끌어와 Set Visibility 노드와 연결합니다."
       ]
@@ -59,7 +59,7 @@
       "title": "매 프레임 오브젝트를 제자리에서 회전시키기",
       "steps": [
         "새로운 Actor Blueprint를 열고 루트에 Static Mesh 컴포넌트를 배치합니다.",
-        "Event Graph에서 Event Tick 노드를 생성합니다.",
+        "EventGraph에서 Event Tick 노드를 생성합니다.",
         "Event Tick의 실행 핀을 Add Actor World Rotation 노드와 연결합니다.",
         "Rotation 입력 핀을 우클릭하고 Make Rotator를 선택해 Z축 회전 값을 입력합니다."
       ]
@@ -68,7 +68,7 @@
       "title": "키 입력으로 화면에 텍스트 출력하기",
       "steps": [
         "캐릭터 블루프린트나 레벨 Blueprint를 엽니다.",
-        "Graph 빈 곳에서 우클릭하고 F Key 등의 키 이벤트 노드를 검색해 추가합니다.",
+        "Graph 빈 곳에서 우클릭하고 키 이벤트 노드를 검색해 추가합니다.",
         "Pressed 실행 핀을 Print String 노드와 연결합니다.",
         "In String 입력란에 출력할 메시지를 적고 플레이하여 테스트합니다."
       ]
@@ -105,10 +105,13 @@
     "Content Browser",
     "Blueprint Class"
   ],
-  "improved_at": "2026-12-14T00:58:23.516547+00:00",
-  "improve_note": "한국어 표현을 매끄럽게 다듬고 오탈자와 중복 수식을 정리함",
+  "improved_at": "2026-12-24T08:05:08.249385+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 블루프린트 클래스, 컴포넌트, 그래프 구조에 맞춰 단계를 정돈하고 한국어 표현을 자연스럽게 다듬었습니다.",
   "vid_ok": "2026-12-21T16:53:24+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Blueprint%20basics"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Blueprint%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:05:08.249385+00:00",
+  "checked_by": "ai-doc"
 }

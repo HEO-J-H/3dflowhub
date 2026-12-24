@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Push modifier",
   "title": "Push — 표면을 노멀 방향으로 부풀리기",
-  "summary": "3ds Max Push Modifier로 메쉬의 법선 방향을 따라 전체 면을 균일하게 부풀리거나 수축시키는 기능을 다룬다. 캐릭터나 소품에 풍선 같은 볼륨감을 줄 때 쓴다.",
+  "summary": "3ds Max Push Modifier로 오브젝트 Vertex를 평균 노멀 방향을 따라 균일하게 부풀리거나 수축시키는 기능을 다룬다. 메쉬에 볼륨감을 줄 때 쓴다.",
   "when": [
-    "캐릭터나 소품에 둥글고 귀여운 볼륨감을 줄 때",
-    "의상이나 갑옷의 두께감을 표현할 때",
-    "단순한 지오메트리를 자연스럽게 부풀릴 때"
+    "캐릭터나 소품에 둥근 볼륨감을 줄 때",
+    "복잡한 형태를 유지하며 메쉬를 부풀릴 때",
+    "특정 오브젝트 경계 안쪽으로 형태를 제한할 때"
   ],
   "steps": [
-    "Viewport에서 볼륨을 조절할 3D 오브젝트를 선택합니다.",
+    "Viewport에서 오브젝트를 선택합니다.",
     "Modify 패널로 이동합니다.",
     "Modifier List를 열고 Push를 선택합니다.",
-    "Parameters 롤아웃에서 Push Value 값을 입력해 메쉬를 부풀리거나 수축시킵니다."
+    "Push Amount 값을 입력해 Vertex를 노멀 방향으로 이동합니다."
   ],
   "params": [
     {
@@ -25,34 +25,31 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 메쉬 볼륨감 더하기",
+      "title": "오브젝트 전체 부풀리기",
       "steps": [
-        "캐릭터 모델을 선택합니다.",
-        "Modifier List에서 Push를 적용합니다.",
-        "Push Value 값을 높여 전신을 둥글게 만듭니다."
+        "오브젝트를 선택하고 Push를 적용합니다.",
+        "Push Amount에 양수 값을 입력해 메쉬를 바깥으로 확장합니다."
       ]
     },
     {
-      "title": "쿠션 모델링 제작",
+      "title": "충돌 오브젝트로 형태 제한하기",
       "steps": [
-        "Plane 오브젝트를 생성하고 세그먼트를 나눕니다.",
-        "Push Modifier를 추가합니다.",
-        "Push Value 값을 조절해 쿠션의 볼륨을 살립니다."
+        "Collision Objects 항목에서 Pick Object를 클릭합니다.",
+        "씬에서 충돌용 오브젝트를 선택해 메쉬의 팽창을 멈춥니다."
       ]
     },
     {
-      "title": "의상 두께감 표현",
+      "title": "릴랙스 이터레이션으로 표면 정돈하기",
       "steps": [
-        "캐릭터 의상 오브젝트를 선택합니다.",
-        "Push Modifier를 적용합니다.",
-        "음수 값을 입력해 옷감의 밀착감을 조절합니다."
+        "Push가 적용된 메쉬에서 자기 교차나 찌그러짐을 확인합니다.",
+        "Relax Iterations Normal 값을 조절해 표면을 매끄럽게 정리합니다."
       ]
     }
   ],
   "mistakes": [
-    "세그먼트가 부족해 각이 져 보일 때 → TurboSmooth나 Tessellate로 면을 나눈 뒤 적용합니다.",
-    "스케일이 왜곡되어 한쪽으로 쏠릴 때 → Utilities 탭에서 Reset XForm을 먼저 실행합니다.",
-    "노멀 방향이 뒤집혀 안쪽으로 찌그러질 때 → Normal Modifier를 먼저 추가해 방향을 바로잡습니다."
+    "메쉬가 서로 겹치거나 찌그러져요 → Relax Iterations Normal 값을 높여 표면을 정리합니다.",
+    "특정 오브젝트와 닿았을 때 멈추지 않아요 → Collision Objects에서 Pick Object로 해당 오브젝트를 지정합니다.",
+    "축별로 다르게 크기가 조절돼요 → Axis Multiplier의 X, Y, Z 값을 수정합니다."
   ],
   "related": [
     "Spherify",
@@ -83,8 +80,8 @@
     "Push"
   ],
   "at": "2026-10-26T14:24:24.542541+00:00",
-  "improved_at": "2026-12-15T17:59:27.291110+00:00",
-  "improve_note": "메뉴 경로를 3ds Max 표준에 맞게 다듬고, 자주 하는 실수를 3가지로 보완함",
+  "improved_at": "2026-12-24T08:06:03.137029+00:00",
+  "improve_note": "메뉴 경로와 파라미터 이름을 공식 문서 기준으로 바로잡고, 불필요한 추측성 내용을 제거했습니다.",
   "qa_at": "2026-12-16T01:00:48+00:00",
   "qa": {
     "score": 9,
@@ -94,5 +91,8 @@
   "vid_ok": "2026-12-21T19:12:32+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Push%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Push%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:06:03.137029+00:00",
+  "checked_by": "ai-doc"
 }

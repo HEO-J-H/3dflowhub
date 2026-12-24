@@ -5,19 +5,18 @@
   "group": "렌더링",
   "name": "Movie Render Queue",
   "title": "Movie Render Queue — 고품질 영상 출력",
-  "summary": "Movie Render Queue는 Unreal Engine에서 Cinematic 컷씬을 고품질 이미지 시퀀스로 렌더링하는 기능입니다. 포트폴리오용 고해상도 영상을 출력할 때 씁니다.",
+  "summary": "Movie Render Queue는 Unreal Engine에서 레벨 시퀀스를 고품질 이미지 시퀀스로 렌더링하는 기능입니다. 포트폴리오용 고해상도 Cinematic 영상을 출력할 때 씁니다.",
   "when": [
     "포트폴리오용 고해상도 Cinematic 영상을 최종 출력할 때",
-    "정교한 모션 블러와 안티에일리어싱이 필요할 때",
-    "EXR 레이어 분리 및 Audio를 포함한 고품질 렌더링을 할 때"
+    "정교한 모션 블러와 안티에일리어싱을 적용할 때",
+    "Offline 렌더링 환경에서 레이 Tracing 품질을 높일 때"
   ],
   "steps": [
-    "Window 메뉴에서 Cinematics 하위의 Movie Render Queue를 선택해 렌더 큐 창을 연다.",
-    "Render 버튼을 누르고 렌더링할 레벨 시퀀스 에셋을 지정한다.",
-    "Settings 열의 [Unsaved Config]를 눌러 렌더링 Resolution와 파일 포맷을 구성한다.",
-    "Settings 버튼을 눌러 Anti-aliasing과 Deferred Rendering Pass를 추가한다.",
-    "Spatial Sample과 Temporal Sample 값을 조절하여 안티에일리어싱 품질을 높인다.",
-    "설정을 마친 후 Accept를 누르고, Render (Local)을 클릭하여 렌더링을 시작한다."
+    "Edit 패널 → Plugins 메뉴로 이동해 Movie Render Pipeline 플러그인을 검색하여 활성화한다.",
+    "Content Browser에서 렌더링할 레벨 시퀀스 에셋을 더블 클릭해 Sequencer Editor를 연다.",
+    "Window 패널 → Cinematics → Movie Render Queue를 선택해 렌더 큐 창을 연다.",
+    "+ Render 버튼을 누르고 레벨 시퀀스 파일을 추가한다.",
+    "설정 항목을 지정한 뒤 렌더링을 실행한다."
   ],
   "params": [
     {
@@ -47,27 +46,24 @@
   ],
   "examples": [
     {
-      "title": "4K 고품질 Cinematic 영상 출력",
+      "title": "레벨 시퀀스 추가 및 렌더 큐 설정",
       "steps": [
-        "Movie Render Queue 설정 창에서 Output 항목을 눌러 Resolution를 3840x2160으로 지정한다.",
-        "Settings 창에서 Anti-aliasing을 추가한다.",
-        "Spatial Sample을 8, Temporal Sample을 4로 설정한다."
+        "Content Browser의 Cinematic 폴더에서 마스터 시퀀스를 확인한다.",
+        "Movie Render Queue 창에서 + Render 버튼을 눌러 해당 시퀀스를 추가한다."
       ]
     },
     {
-      "title": "EXR 멀티패스 레이어 분리 합성용 출력",
+      "title": "시퀀스 삭제 및 다중 선택",
       "steps": [
-        "Settings 창에서 Deferred Rendering Pass를 추가한다.",
-        "Output Format을 EXR Sequence로 설정한다.",
-        "Multi-layer EXR 옵션을 활성화하여 출력한다."
+        "렌더 큐에 잘못 추가된 시퀀스를 선택한다.",
+        "Del 키를 누르거나 삭제 버튼을 클릭해 목록에서 제거한다."
       ]
     },
     {
-      "title": "GPU 메모리 한계를 극복하는 8K 초고해상도 렌더링",
+      "title": "Cinematic Viewport 활용",
       "steps": [
-        "Output 설정에서 Resolution를 7680x4320으로 설정한다.",
-        "Settings 창에서 Tile Count 또는 Overlapped Resolution 옵션을 추가한다.",
-        "타일 분할 렌더링 설정을 활성화하여 시퀀스를 출력한다."
+        "Level Editor에서 Perspective를 Cinematic Viewport로 변경한다.",
+        "Viewport 패널에서 카메라 시점과 프레임 범위를 확인한다."
       ]
     }
   ],
@@ -107,10 +103,13 @@
     "defects": [],
     "fix_hint": "공식 UI 경로와 주요 파라미터 값이 정확하게 서술되어 있으며 실무 활용에 적합합니다."
   },
-  "improved_at": "2026-12-15T04:34:26.363021+00:00",
-  "improve_note": "과도한 중복 표현을 다듬고 한국어 어색함을 수정함",
+  "improved_at": "2026-12-24T08:05:39.379769+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 플러그인 활성화부터 시퀀스 추가 및 뷰포트 확인까지의 단계를 보완하고 자연스러운 한국어로 다듬음",
   "vid_ok": "2026-12-21T18:21:55+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Movie%20Render%20Queue"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Movie%20Render%20Queue",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:05:39.379769+00:00",
+  "checked_by": "ai-doc"
 }

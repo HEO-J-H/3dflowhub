@@ -5,16 +5,16 @@
   "group": "모디파이어",
   "name": "Smooth modifier",
   "title": "Smooth — 스무딩 그룹 자동 지정",
-  "summary": "Smooth Modifier는 폴리곤 면들의 노멀을 재계산해 부드럽게 보이도록 만드는 기능입니다. 하드 표면 모델링에서 각진 모서리를 매끄럽게 처리할 때 씁니다.",
+  "summary": "3ds Max Smooth Modifier로 폴리곤 면들의 스무딩 그룹을 관리하고 렌더링 시 매끄러운 표면을 만드는 기능입니다. 하드 표면 모델링에서 각진 모서리를 자연스럽게 처리할 때 씁니다.",
   "when": [
-    "하드 표면 모델링에서 각진 모서리를 시각적으로 부드럽게 처리하고 싶을 때",
-    "CAD나 외부에서 임포트한 데이터의 깨진 노멀과 면 정렬을 빠르게 정리할 때",
-    "TurboSmooth나 MeshSmooth를 적용하기 전 단계에서 면 흐름을 제어하고 싶을 때"
+    "하드 표면 모델링에서 각진 모서리를 부드럽게 처리하고 싶을 때",
+    "임포트한 오브젝트의 깨진 면과 노멀 데이터를 정리할 때",
+    "Auto Smooth와 Threshold 각도로 스무딩 그룹을 자동으로 지정할 때"
   ],
   "steps": [
-    "부드럽게 표현할 3D 오브젝트를 Viewport에서 선택합니다.",
-    "Modify 패널로 이동합니다.",
-    "Modifier List를 열고 Smooth를 선택합니다.",
+    "부드럽게 표현할 3D 오브젝트를 선택합니다.",
+    "Modify 패널에서 Modifier List를 엽니다.",
+    "Object-Space Modifiers 목록에서 Smooth를 선택합니다.",
     "Parameters 롤아웃에서 Auto Smooth를 켭니다.",
     "Threshold 값을 조절해 부드럽게 처리할 각도를 맞춥니다."
   ],
@@ -36,32 +36,32 @@
     {
       "title": "로우폴리곤 기계 부품 부드럽게 처리하기",
       "steps": [
-        "기계 부품 모델을 선택합니다.",
-        "Smooth Modifier를 적용합니다.",
-        "Auto Smooth를 켜고 Threshold 값을 높여가며 모서리 각도를 조절합니다."
+        "기계 부품 모델을 선택하고 Smooth Modifier를 적용합니다.",
+        "Auto Smooth를 켭니다.",
+        "Threshold 값을 높여가며 모서리 각도를 조절합니다."
       ]
     },
     {
-      "title": "임포트한 CAD 데이터의 깨진 면 정돈하기",
+      "title": "외부에서 불러온 데이터의 깨진 면 정돈하기",
       "steps": [
-        "외부에서 불러온 CAD 모델을 선택합니다.",
-        "Smooth Modifier를 추가합니다.",
-        "Threshold를 낮게 설정해 날카로운 엣지는 유지하고 평면만 부드럽게 만듭니다."
+        "대상 오브젝트를 선택한 뒤 Smooth Modifier를 추가합니다.",
+        "Threshold 값을 낮게 설정합니다.",
+        "날카로운 엣지는 유지하고 평면만 부드럽게 만듭니다."
       ]
     },
     {
-      "title": "HardSurface의 날카로운 엣지 유지하기",
+      "title": "하드 서페이스의 날카로운 엣지 유지하기",
       "steps": [
-        "각이 살아있어야 하는 HardSurface 모델을 선택합니다.",
+        "각이 살아있어야 하는 하드 서페이스 모델을 선택합니다.",
         "Smooth Modifier를 적용하고 Auto Smooth를 켭니다.",
-        "Threshold 값을 낮게 설정해 면이 뭉개지지 않고 경계가 유지되도록 조정합니다."
+        "Threshold 값을 낮게 설정해 면이 뭉개지지 않도록 조정합니다."
       ]
     }
   ],
   "mistakes": [
     "Threshold 값이 너무 높음 → 평평해야 할 모서리까지 뭉개져 보인다. Threshold 각도를 낮춘다.",
-    "스무딩 그룹 충돌 → 이미 스무딩 그룹이 설정된 상태에서 Smooth를 중복 적용하면 예상치 못한 결과가 나온다. Editable Poly 레벨에서 먼저 Clear All을 실행한다.",
-    "Modifier 중복 사용 → Edit Poly 내에서 스무딩 그룹이 이미 정리된 오브젝트에 Smooth를 또 적용하면 관리가 복잡해진다."
+    "스무딩 그룹 충돌 → 이미 스무딩 그룹이 지정된 상태에서 Modifier를 중복 적용하면 결과가 달라진다. 필요시 설정을 확인한다.",
+    "의도치 않은 스무딩 → 인접 면까지 부드러워진다. Prevent Indirect Smoothing 옵션을 켠다."
   ],
   "related": [
     "TurboSmooth",
@@ -93,10 +93,13 @@
     "defects": [],
     "fix_hint": ""
   },
-  "improved_at": "2026-12-15T21:19:24.388813+00:00",
-  "improve_note": "메뉴 경로를 Modify 패널과 Modifier List 조합으로 정돈하고 한국어 AI 말투를 다듬음.",
+  "improved_at": "2026-12-24T08:06:25.292718+00:00",
+  "improve_note": "문서에 명시된 Modify 패널 경로와 Auto Smooth, Threshold 매개변수 내용을 반영해 단계를 정리했습니다.",
   "vid_ok": "2026-12-21T16:42:06+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Smooth%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Smooth%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:06:25.292718+00:00",
+  "checked_by": "ai-doc"
 }

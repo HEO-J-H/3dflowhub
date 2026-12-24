@@ -5,18 +5,17 @@
   "group": "에디터",
   "name": "Hypershade material editor",
   "title": "Hypershade — 재질 만들기",
-  "summary": "Hypershade는 Maya의 노드 기반 머티리얼 에디터로, 텍스처와 Shader를 연결하여 복잡한 재질을 시각적으로 구성할 때 사용합니다.",
+  "summary": "Maya의 Hypershade로 머티리얼을 만들고 편집하는 방법을 안내합니다. 텍스처와 Shader를 연결해 룩이디벨롭먼트를 진행할 때 사용합니다.",
   "when": [
-    "유리나 금속 같은 정교한 PBR Shader를 직접 제작하고 연결할 때",
-    "여러 오브젝트에 동일한 머티리얼을 한꺼번에 할당하거나 관리할 때",
-    "텍스처 노드와 유틸리티 노드를 조합해 독특한 효과를 만들 때"
+    "여러 텍스처와 노드를 조합하여 복잡한 머티리얼 네트워크를 구성할 때",
+    "Material Viewer를 통해 렌더링 결과를 실시간으로 확인하며 룩이디벨롭먼트를 진행할 때",
+    "씬 내부의 방대한 머티리얼과 텍스처를 탭과  bins를 통해 체계적으로 정리할 때"
   ],
   "steps": [
-    "상단 메뉴바에서 Windows → Rendering Editors → Hypershade를 실행합니다.",
-    "Hypershade 창 좌측의 Create 탭에서 사용할 Shader를 클릭해 생성합니다.",
-    "작업 영역에서 Tab 키를 누르고 노드 이름을 검색해 추가합니다.",
-    "출력 포트와 입력 포트를 드래그해 노드를 서로 연결합니다.",
-    "Viewport에서 오브젝트를 우클릭하고 Assign Material to Selection을 골라 재질을 적용합니다."
+    "Status line에서 Windows → Rendering Editors → Hypershade를 클릭해 실행합니다.",
+    "Create 탭에서 필요한 노드를 클릭하거나 작업 영역으로 드래그해 Shading 네트워크를 만듭니다.",
+    "작업 영역에서 노드를 연결하고 Property Editor에서 속성을 조절합니다.",
+    "Material Viewer에서 실시간으로 렌더링 결과를 확인합니다."
   ],
   "params": [
     {
@@ -46,34 +45,31 @@
   ],
   "examples": [
     {
-      "title": "금속 재질 만들기",
+      "title": "탭 생성하여 작업 영역 나누기",
       "steps": [
-        "Hypershade에서 Ai Standard Surface Shader를 만듭니다.",
-        "Property Editor에서 Metalness를 1.0으로 올립니다.",
-        "Base Color를 원하는 색상으로 맞춥니다."
+        "Hypershade 작업 영역 상단의 우측 탭 옆 '+' 기호를 클릭합니다.",
+        "새 탭을 만들고 노드를 배치하여 여러 Shader Graph를 동시에 편집합니다."
       ]
     },
     {
-      "title": "투명 유리 컵 제작",
+      "title": "Material Viewer에서 환경 Preset 적용",
       "steps": [
-        "Ai Standard Surface Shader를 생성하고 오브젝트에 적용합니다.",
-        "Transmission Weight를 1.0으로 설정해 투명하게 만듭니다.",
-        "IOR 값을 유리 표준인 1.5로 입력합니다."
+        "Material Viewer 패널을 엽니다.",
+        "Arnold for Maya 렌더러를 선택하고 Preset 환경이나 사용자 환경을 추가해 이미지 기반 조명을 적용합니다."
       ]
     },
     {
-      "title": "텍스처 입힌 나무 재질 만들기",
+      "title": "Sorting Bins로 노드 정리",
       "steps": [
-        "Ai Standard Surface Shader를 생성합니다.",
-        "File 노드를 추가해 나무 텍스처 이미지를 불러옵니다.",
-        "File 노드의 Out Color를 Shader의 Base Color에 연결합니다."
+        "Bins 패널에서 새로운 분류용 빈을 생성합니다.",
+        "씬 내의 머티리얼과 텍스처 노드를 드래그하여 빈에 담고 체계적으로 관리합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처가 Viewport에 보이지 않음 → Viewport 상단 메뉴에서 텍스처 표시 옵션이 켜져 있는지 확인합니다.",
-    "렌더링할 때 머티리얼이 검게 나옴 → 사용하는 렌더러에 호환되는 전용 Shader를 사용 중인지 확인합니다.",
-    "텍스처 반복이 되지 않음 → Place2dTexture 노드의 Repeat UV 수치를 조절합니다."
+    "탭을 닫았을 때 노드가 사라짐 → Hypershade 창을 닫아도 탭과 노드는 파일 저장 시 유지됩니다.",
+    "작업 영역에 원하는 노드가 표시되지 않음 → Show → Objects 메뉴에서 표시할 필터 옵션을 확인합니다.",
+    "속성 편집이 번거로움 → Property Editor를 Lookdev Template 뷰로 전환하여 자주 쓰는 속성만 확인합니다."
   ],
   "related": [
     "Node Editor",
@@ -102,10 +98,13 @@
     "Hypershade"
   ],
   "at": "2026-10-19T11:31:09.892033+00:00",
-  "improved_at": "2026-12-15T04:34:28.697615+00:00",
-  "improve_note": "문단 형식을 다듬고 한국어 표현을 자연스럽게 수정함",
+  "improved_at": "2026-12-24T08:05:44.442086+00:00",
+  "improve_note": "문서에 맞지 않는 외부 렌더러 기반의 스텝과 파라미터를 공식 문서 내용인 Hypershade 패널 구성 및 워크플로로 수정함",
   "vid_ok": "2026-12-21T18:13:49+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Hypershade%20material%20editor"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Hypershade%20material%20editor",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:05:44.442086+00:00",
+  "checked_by": "ai-doc"
 }

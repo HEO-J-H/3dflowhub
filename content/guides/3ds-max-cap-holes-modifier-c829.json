@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "Cap Holes modifier",
   "title": "Cap Holes — 구멍 막기",
-  "summary": "Cap Holes Modifier는 3ds Max에서 열려 있는 폴리곤 메시의 구멍을 자동으로 막아 면을 생성한다. 실린더나 튜브의 열린 경계선을 메울 때 쓴다.",
+  "summary": "3ds Max의 Cap Holes Modifier로 메시 오브젝트의 열린 구멍을 막아 면을 생성하는 방법. 누락된 폴리곤이나 구멍 난 메식을 메울 때 쓴다.",
   "when": [
-    "열린 경계선이 있는 실린더나 튜브 형태의 끝부분을 막을 때",
-    "외부에서 가져온 모델링 데이터의 빈 구멍을 빠르게 메울 때",
-    "오픈된 단면을 채워 솔리드 형태의 기하체로 바꿀 때"
+    "구멍이 뚫린 메시 오브젝트의 빈 곳을 메울 때",
+    "삭제된 폴리곤 면을 다시 채워 넣을 때",
+    "서브오브젝트 선택 영역 주변의 구멍을 막을 때"
   ],
   "steps": [
-    "구멍이 뚫려 있는 오브젝트를 Viewport에서 선택한다.",
-    "Command Panel에서 Modify 패널로 이동한다.",
-    "Modifier List를 열고 Cap Holes Modifier를 적용한다.",
-    "파라미터 옵션을 조절하여 생성되는 면의 형태를 다듬는다."
+    "구멍이 뚫려 있는 오브젝트를 선택한다.",
+    "Modify 패널로 이동한다.",
+    "Modifier List에서 Cap Holes를 선택하여 적용한다.",
+    "필요시 Mesh Select Modifier로 서브오브젝트를 먼저 선택한 뒤 Cap Holes를 적용해 구멍을 막는다."
   ],
   "params": [
     {
@@ -37,34 +37,33 @@
   ],
   "examples": [
     {
-      "title": "파이프 끝단 캡 생성",
+      "title": "스피어 구멍 막기",
       "steps": [
-        "Cylinder 오브젝트를 만들고 Editable Poly로 바꾼다.",
-        "한쪽 끝의 폴리곤 면들을 지워 구멍을 만든다.",
-        "Cap Holes Modifier를 적용해 구멍을 막는다."
+        "구(Sphere) 오브젝트를 만든다.",
+        "Edit Mesh Modifier를 적용하고 Face 서브오브젝트 레벨에서 여러 면을 지워 구멍을 만든다.",
+        "오브젝트 레벨로 돌아가 Cap Holes Modifier를 적용해 구멍을 채운다."
       ]
     },
     {
-      "title": "외부 수입 모델링 구멍 메우기",
+      "title": "서브오브젝트 선택으로 구멍 메우기",
       "steps": [
-        "다른 프로그램에서 가져온 메시 모델에서 누락된 면을 찾는다.",
-        "해당 오브젝트에 Cap Holes Modifier를 적용한다.",
-        "Select New Faces를 켜서 메워진 영역을 확인한다."
+        "Modifier가 작동하지 않으면 Modifier를 제거한다.",
+        "Mesh Select Modifier를 추가해 구멍 주변의 면을 선택한다.",
+        "그 위에 Cap Holes Modifier를 적용하여 선택 영역만 구멍을 막는다."
       ]
     },
     {
-      "title": "실린더 절단면 솔리드화",
+      "title": "생성된 면의 시각적 정돈",
       "steps": [
-        "Tube 오브젝트를 만들고 일부 면을 지워 단면을 노출한다.",
-        "Cap Holes를 적용해 열린 엣지 영역을 평면으로 메운다.",
-        "Smooth New Faces 설정을 조정해 외형을 정돈한다."
+        "Cap Holes Modifier 적용 전 All New Edges Visible 옵션을 켜서 보이지 않는 엣지를 표시한다.",
+        "Smooth With Old Faces 옵션을 켜서 새로 만든 캡을 주변 면과 자연스럽게 연결한다."
       ]
     }
   ],
   "mistakes": [
-    "구멍이 정상적으로 막히지 않음 → 열린 엣지가 넌매니폴드 구조이거나 복잡하게 얽혀 있는지 확인 후 수정",
-    "면이 꼬이거나 깨짐 → 경계선 근처에 겹쳐 있는 Vertex가 있는지 확인하고 Weld 실행",
-    "Modifier가 작동하지 않음 → 선택한 오브젝트가 Editable Poly 또는 Editable Mesh 상태인지 확인"
+    "Cap Holes가 작동하지 않음 → Mesh Select Modifier로 주변 면을 먼저 선택한 뒤 다시 적용한다",
+    "새로 생긴 면의 엣지가 보이지 않음 → All New Edges Visible 옵션을 켠다",
+    "캡이 주변 면과 부자연스러움 → Smooth With Old Faces 옵션을 켠다"
   ],
   "related": [
     "Edit Poly",
@@ -94,10 +93,13 @@
     "Cap Holes"
   ],
   "at": "2026-10-26T15:34:26.930111+00:00",
-  "improved_at": "2026-12-15T19:39:20.379492+00:00",
-  "improve_note": "문서 내 UI 경로와 자연스러운 한국어 표현을 다듬고 불필요한 수식어를 정리함",
+  "improved_at": "2026-12-24T08:06:18.270566+00:00",
+  "improve_note": "공식 문서의 구체적인 작동 방식과 서브오브젝트 선택 팁을 반영하여 단계와 실수를 수정함",
   "vid_ok": "2026-12-21T19:32:25+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Cap%20Holes%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Cap%20Holes%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T08:06:18.270566+00:00",
+  "checked_by": "ai-doc"
 }
