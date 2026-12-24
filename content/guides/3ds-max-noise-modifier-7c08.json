@@ -5,18 +5,19 @@
   "group": "모디파이어",
   "name": "Noise modifier",
   "title": "Noise — 표면에 불규칙한 굴곡",
-  "summary": "3ds Max Noise Modifier로 절차적 무작위 변위를 적용해 표면에 거친 디테일을 추가하는 방법을 다룹니다. 지형, 바위, 천 같은 불규칙한 표면을 만들 때 유용합니다.",
+  "summary": "Noise Modifier는 객체의 정점 위치를 X·Y·Z 축으로 무작위 변위시켜 표면에 거친 디테일을 추가하는 변형 도구이며, 지형·바위·천 등 자연스러운 거친 표면을 만들 때 사용합니다.",
   "when": [
-    "지형, 바위 등 자연스러운 거친 표면을 만들 때",
-    "여러 오브젝트에 미세한 무작위 변형을 주고 싶을 때",
-    "다른 변형 Modifier와 조합해 기본 디테일을 추가할 때"
+    "지형이나 바위 같은 거친 자연 표면을 만들 때",
+    "천이나 옷감처럼 미세한 주름을 표현하고 싶을 때",
+    "다른 변형 Modifier와 조합해 기본 디테일을 추가하고 싶을 때"
   ],
   "steps": [
-    "불규칙한 변형을 적용할 대상 메쉬를 선택합니다.",
-    "Modify 패널로 이동합니다.",
-    "Modifier List에서 Noise를 선택하여 적용합니다.",
-    "Parameters rollout에서 Strength와 Scale을 조절해 형태를 잡습니다.",
-    "Fractal 옵션을 켜고 Turbulence와 Octaves를 높여 세밀한 디테일을 더합니다."
+    "Plane 등 메쉬 오브젝트를 만든 뒤 선택합니다.",
+    "Modify 패널 → Modifier List → Object-Space Modifiers → Noise 를 선택해 적용합니다.",
+    "Parameters 롤아웃에서 Strength 축을 선택하고 원하는 값으로 증가시켜 변형을 확인합니다.",
+    "Scale 값을 조정해 노이즈 패턴의 크기를 설정합니다.",
+    "Fractal 옵션을 켜고 Roughness·Iterations 를 조절해 지형·파도 등 복잡한 형태를 만듭니다.",
+    "Auto Key를 켜고 프레임을 이동해 Strength·Scale·Fractal 파라미터에 키를 넣어 애니메이션을 제작합니다."
   ],
   "params": [
     {
@@ -46,27 +47,27 @@
   ],
   "examples": [
     {
-      "title": "바위와 지형 표면 제작",
+      "title": "산악 지형 만들기",
       "steps": [
-        "Plane 오브젝트를 만들고 세그먼트를 높여 면을 나눕니다.",
-        "Noise Modifier를 적용하고 Scale을 조절합니다.",
-        "Strength 값을 높여 표면이 울퉁불퉁하게 솟아오르게 만듭니다."
+        "다각형 Plane을 만들고 세그먼트를 늘려 면을 세분화합니다.",
+        "Noise Modifier를 적용하고 Fractal을 켜서 Roughness와 Iterations 를 조정합니다.",
+        "Scale을 낮게, Strength Z축을 높게 설정해 울퉁불퉁한 산을 형성합니다."
       ]
     },
     {
-      "title": "천의 구겨진 질감 표현",
+      "title": "천의 구겨진 질감",
       "steps": [
-        "Plane 오브젝트를 생성하고 세그먼트를 잘게 쪼갭니다.",
-        "Noise Modifier를 적용하고 Scale을 작게 설정합니다.",
-        "Strength를 낮게 설정하여 미세한 주름을 표현합니다."
+        "세밀한 세그먼트를 가진 Plane을 생성합니다.",
+        "Noise Modifier를 적용하고 Scale을 작게, Strength X·Y 축을 약하게 설정합니다.",
+        "Fractal을 끈 상태에서 작은 Strength 로 미세한 주름을 표현합니다."
       ]
     },
     {
-      "title": "거친 바다 수면 표현",
+      "title": "거친 바다 수면",
       "steps": [
-        "고밀도 Plane 오브젝트를 생성합니다.",
-        "Noise를 적용한 뒤 Fractal 옵션을 켜고 Turbulence를 활성화합니다.",
-        "Scale과 Strength를 조절해 불규칙한 파도 굴곡을 만듭니다."
+        "고밀도 Plane을 만들고 Noise Modifier를 적용합니다.",
+        "Fractal을 켜고 Turbulence(Animate Noise)와 높은 Frequency 로 파도 움직임을 설정합니다.",
+        "Scale을 중간, Strength Z축을 적당히 높여 파도 높낮이를 조절합니다."
       ]
     }
   ],
@@ -105,10 +106,13 @@
     "Select",
     "Modifier List"
   ],
-  "improved_at": "2026-12-14T20:24:39.914446+00:00",
-  "improve_note": "메뉴 경로를 최신 UI 표준인 Modify 패널로 고치고, 검색용 요약문을 분량에 맞춰 정돈했습니다.",
+  "improved_at": "2026-12-24T01:48:13.510279+00:00",
+  "improve_note": "메뉴 경로와 파라미터명을 공식 문서와 일치하도록 수정함",
   "vid_ok": "2026-12-21T18:51:59+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Noise%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Noise%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T01:48:13.510279+00:00",
+  "checked_by": "ai-doc"
 }

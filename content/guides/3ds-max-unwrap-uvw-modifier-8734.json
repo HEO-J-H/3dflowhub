@@ -5,18 +5,19 @@
   "group": "모디파이어",
   "name": "Unwrap UVW modifier",
   "title": "Unwrap UVW — UV 펼치기",
-  "summary": "Unwrap UVW modifier는 3D 모델의 표면을 평면 2D 공간으로 펼쳐 텍스처 매핑을 준비할 때 사용하는 필수 도구입니다. 복잡한 메쉬의 UV 맵을 새로 제작하거나 왜곡을 수정할 때 씁니다.",
+  "summary": "Unwrap UVW modifier는 3ds Max에서 객체의 텍스처 좌표를 직접 편집하거나 자동으로 펼쳐 UV 맵을 만들 때 사용하는 도구이며, 복잡한 메쉬의 UV를 새로 만들거나 왜곡을 교정할 때 활용합니다.",
   "when": [
-    "복잡한 3D 모델의 UV 맵을 새로 제작할 때",
-    "텍스처 맵핑을 위한 2D 공간을 최적화할 때",
-    "기존 UV의 왜곡을 수정하고 재배치할 때"
+    "복잡한 모델의 UV를 처음 만들 때",
+    "기존 UV의 왜곡을 보정하고 재배치할 때",
+    "텍스처 매핑을 위한 UV 공간을 최적화하고 싶을 때"
   ],
   "steps": [
-    "편집할 3D 객체 선택 후 Modifier List에서 Unwrap UVW 적용",
-    "Modifier Stack에서 Unwrap UVW 하위의 Open UV Editor 실행",
-    "UV Editor 창에서 면 또는 심 모드로 UV 영역 지정",
-    "Flatten Mapping, Peel, Relax 도구를 사용하여 UV 펼치기",
-    "Pack UVs 기능을 이용해 UV 아일랜드들을 0-1 공간 내에 정렬"
+    "객체 선택 → Modify 패널 → Modifier List → Object-Space Modifiers → Unwrap UVW 적용",
+    "Modifier Stack에서 Unwrap UVW 아래의 Open UV Editor 버튼 클릭",
+    "UV Editor에서 Polygon 서브오브젝트 레벨로 전환하고 Display Quick Planar Map을 켜기",
+    "매핑할 폴리곤을 선택 → Quick Planar Map gizmo(노란 사각형)로 평면 매핑 적용",
+    "Relax 또는 Peel 도구로 왜곡을 줄이고, Pack UVs로 섬을 0‑1 영역에 정렬",
+    "UV Editor를 닫고 Viewport에서 텍스처가 올바르게 배치됐는지 확인"
   ],
   "params": [
     {
@@ -46,37 +47,29 @@
   ],
   "examples": [
     {
-      "title": "HardSurface 모델 UV 작업",
+      "title": "기계 부품 HardSurface 모델 UV 작업",
       "steps": [
-        "기계 부품 메쉬 선택 후 Unwrap UVW 적용",
-        "각 면의 경계에 심을 생성",
-        "Flatten Mapping을 실행하여 각 부품별 UV 전개",
-        "Pack 기능을 사용하여 UV 아일랜드 정리"
+        "Unwrap UVW 적용 → Quick Planar Map으로 각 부품 면을 평면 매핑 → Pack UVs로 섬 정렬"
       ]
     },
     {
-      "title": "유기적 캐릭터 모델 UV 전개",
+      "title": "유기 캐릭터 얼굴 UV 전개",
       "steps": [
-        "캐릭터 메쉬에 Unwrap UVW 적용 후 Open UV Editor 실행",
-        "숨겨진 부위에 심을 넣고 Quick Peel 실행",
-        "Relax 툴을 적용하여 텍스처 왜곡 완화",
-        "픽셀 밀도가 균일하도록 UV 크기 조정"
+        "Unwrap UVW 적용 → 얼굴 앞면·측면을 Polygon 서브오브젝트로 선택 → Quick Peel 실행 → Relax로 왜곡 감소 → Pack UVs로 최종 배치"
       ]
     },
     {
-      "title": "프랍 에셋 텍스처 준비",
+      "title": "소품 프랍 텍스처 준비",
       "steps": [
-        "단순한 가구 또는 소품 메쉬 선택",
-        "Flatten Mapping을 이용해 주요 면들을 빠르게 분할",
-        "필요한 부분은 수동으로 Stitch하여 연결",
-        "Pack UV로 최종 배치 마무리"
+        "Unwrap UVW 적용 → Flatten Mapping으로 주요 면을 빠르게 전개 → 필요 부분을 Stitch로 연결 → Pack UVs로 최종 정리"
       ]
     }
   ],
   "mistakes": [
-    "UV가 서로 겹친 상태로 텍스처 작업 진행 → Pack 기능 또는 수동 이동으로 겹침 해제",
-    "자동 펼치기 후 심한 왜곡 방치 → Relax 기능을 반복 적용하여 왜곡 보정",
-    "UV 아일랜드 간격이 너무 좁아 텍스처가 번짐 → Pack 설정에서 Padding 값을 주어 여백 확보"
+    "UV가 겹쳐 텍스처가 뒤섞인다 → Pack UVs를 사용하거나 수동으로 섬을 이동해 겹침 해제",
+    "Quick Planar Map 적용 후 왜곡이 크게 남는다 → Relax 도구를 여러 번 적용해 왜곡을 완화",
+    "섬 간 간격이 좁아 텍스처가 번진다 → Pack 설정에서 Padding 값을 늘려 여백 확보",
+    "선택한 폴리곤만 매핑했는데 나머지 UV가 사라진다 → Unwrap UVW 적용 전 객체에 기존 UV가 없으면 자동으로 평면 매핑이 생성됨을 확인"
   ],
   "related": [
     "UVW Mapping",
@@ -123,10 +116,13 @@
     ],
     "fix_hint": "소프트웨어의 기본 단축키와 공식 UI 메뉴 경로는 정확하게 검증된 사실만 기재해야 합니다."
   },
-  "improved_at": "2026-12-13T21:48:01.106888+00:00",
-  "improve_note": "summary 글자 수를 검색 최적화 기준에 맞추고 불필요한 따옴표와 어색한 한글 표현을 다듬음",
+  "improved_at": "2026-12-24T01:46:31.099549+00:00",
+  "improve_note": "확인함 — 메뉴 경로와 단계 순서를 공식 문서에 맞게 수정",
   "vid_ok": "2026-12-21T17:42:15+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Unwrap%20UVW%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Unwrap%20UVW%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T01:46:31.099549+00:00",
+  "checked_by": "ai-doc"
 }

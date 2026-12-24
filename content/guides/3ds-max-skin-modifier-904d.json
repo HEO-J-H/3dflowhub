@@ -5,18 +5,18 @@
   "group": "모디파이어",
   "name": "Skin modifier",
   "title": "Skin — 본에 메시 연결(스키닝)",
-  "summary": "Skin Modifier는 3ds Max에서 캐릭터 메쉬와 뼈대를 연결해 골격 움직임에 따라 형태가 변형되도록 리깅할 때 사용하는 핵심 기능이다.",
+  "summary": "Skin Modifier는 3ds Max에서 메쉬와 뼈대를 연결해 골격 움직임에 따라 형태를 변형시키는 리깅 도구이며, 캐릭터나 의복 등 관절 가중치를 정밀하게 조정하고 싶을 때 사용합니다.",
   "when": [
-    "캐릭터 메쉬를 골격(Biped 또는 Bone) 움직임에 맞춰 변형시키고 싶을 때",
-    "관절 부위의 자연스러운 구부러짐을 위해 정점 가중치를 정밀하게 제어해야 할 때",
-    "여러 개의 뼈대가 하나의 메쉬 영역에 복합적으로 영향을 미치도록 설정할 때"
+    "캐릭터 메쉬를 골격 움직임에 따라 변형시키고 싶을 때",
+    "관절 부위의 정밀한 가중치 조정이 필요할 때",
+    "여러 뼈가 하나의 메쉬 영역에 동시에 영향을 주어야 할 때"
   ],
   "steps": [
-    "캐릭터 메쉬와 뼈대를 장면에 배치한다.",
-    "메쉬를 선택한 상태에서 Modify 패널의 Modifier List에서 Skin Modifier를 적용한다.",
-    "Skin 파라미터 롤아웃의 Add 버튼을 클릭해 연결할 뼈대들을 모두 선택하고 추가한다.",
-    "Envelope 모드를 활성화해 뼈대의 영향 범위를 메쉬 크기에 맞게 조절한다.",
-    "Weight Table 또는 Paint Weights 도구를 사용해 관절 부위의 정점 가중치를 수정한다."
+    "메쉬(또는 패치, NURBS)를 선택한다.",
+    "Modify 패널 → Modifier List → Object‑Space Modifiers → Skin 을 선택해 적용한다.",
+    "Skin 파라미터 롤아웃에서 Add 버튼을 눌러 리깅할 뼈들을 선택하고 추가한다.",
+    "Quad 메뉴(오른쪽 클릭) → Stack Envelope 로 전환해 각 뼈의 Envelope 반경과 Falloff 를 메쉬 크기에 맞게 조절한다.",
+    "Paint Weights 도구를 선택하고 B 키로 현재 뼈를 전환하며 관절 부위의 정점 가중치를 페인팅해 결과를 확인한다."
   ],
   "params": [
     {
@@ -46,34 +46,34 @@
   ],
   "examples": [
     {
-      "title": "인간 캐릭터 팔 리깅",
+      "title": "인간 팔 리깅",
       "steps": [
-        "상완과 하완 뼈를 Add 기능으로 Skin에 추가한다.",
-        "Envelope 반경을 조절해 팔꿈치 주변의 영향 범위를 설정한다.",
-        "Paint Weights를 이용해 팔꿈치가 꺾일 때 메쉬가 찌그러지지 않도록 가중치를 칠한다."
+        "상완과 하완 뼈를 Add 로 연결한다.",
+        "Envelope 반경을 조절해 팔꿈치 주변 영향 범위를 설정한다.",
+        "Paint Weights 로 팔꿈치 정점 가중치를 페인팅한다."
       ]
     },
     {
       "title": "동물 꼬리 움직임",
       "steps": [
-        "연속된 꼬리 뼈 체인을 선택해 Add로 추가한다.",
-        "각 뼈의 Envelope 크기를 꼬리 두께에 맞춰 조절한다.",
-        "끝부분으로 갈수록 가중치가 이어지도록 Weight Table에서 수치를 확인한다."
+        "꼬리 뼈 체인을 Add 로 연결한다.",
+        "각 뼈 Envelope 크기를 꼬리 두께에 맞게 조절한다.",
+        "Weight Table 로 끝부분 가중치를 확인하고 미세 조정한다."
       ]
     },
     {
-      "title": "의복 및 망토 자연스러운 변형",
+      "title": "망토 자연스러운 변형",
       "steps": [
-        "망토 메쉬를 등 부위의 뼈대들에 Skin Modifier로 연결한다.",
-        "어깨와 등 상단 뼈의 Envelope를 넓혀 망토가 상체 움직임을 따라가게 한다.",
-        "하단 자락은 Paint Weights를 활용해 주변 뼈들의 영향력을 분배한다."
+        "등 뼈에 망토 메쉬를 Add 한다.",
+        "어깨와 등 뼈 Envelope 를 넓혀 망토가 상체 움직임을 따라가게 한다.",
+        "Paint Weights 로 하단 자락 가중치를 주변 뼈에 분배한다."
       ]
     }
   ],
   "mistakes": [
-    "Envelope 범위가 너무 작아 메쉬가 본을 따라가지 않음 → Radius 및 Falloff 값을 키워서 영향 범위를 넓힌다.",
-    "특정 정점에 가중치가 부여되지 않아 움직이지 않음 → Weight Table을 열어 해당 정점의 가중치 합을 확인하고 Normalize를 점검한다.",
-    "메쉬 형태를 수정한 뒤 스킨이 틀어짐 → Modifier 스택 순서를 확인하고 Skin Modifier 하위의 Edit Envelopes 상태에서 정점 위치를 재조정한다."
+    "Envelope 반경이 너무 작아 메쉬가 움직이지 않음 → Radius와 Falloff 값을 증가시켜 영향 범위를 넓힌다.",
+    "정점에 가중치가 할당되지 않아 변형이 안 됨 → Weight Table에서 해당 정점 가중치를 확인하고 Normalize 옵션을 켜서 합을 1로 맞춘다.",
+    "메쉬를 수정한 뒤 스킨이 뒤틀림 → Modifier 스택 순서를 확인하고 Edit Envelopes 상태에서 정점을 재배치한다."
   ],
   "related": [
     "Physique",
@@ -99,10 +99,13 @@
     "Add Modifier",
     "Skin"
   ],
-  "improved_at": "2026-12-13T23:27:52.245686+00:00",
-  "improve_note": "summary 글자 수를 90~150자 범위로 맞추고 UI 명칭과 단계별 표현을 정돈함.",
+  "improved_at": "2026-12-24T01:49:05.326859+00:00",
+  "improve_note": "확인함 — 메뉴 경로와 서브오브젝트 명칭 수정",
   "vid_ok": "2026-12-21T18:21:49+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Skin%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Skin%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T01:49:05.326859+00:00",
+  "checked_by": "ai-doc"
 }

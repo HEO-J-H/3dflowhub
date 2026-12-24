@@ -5,17 +5,18 @@
   "group": "스크립트",
   "name": "MAXScript Listener basics",
   "title": "MAXScript 리스너 — 첫 Script 실행",
-  "summary": "MAXScript Listener는 3ds Max의 내장 Script 콘솔로, 작업 기록을 확인하고 간단한 명령어와 자동화 코드를 즉시 실행할 때 사용한다.",
+  "summary": "MAXScript Listener는 3ds Max 내에서 MAXScript 명령을 실시간으로 입력·실행하고 결과를 바로 확인할 수 있는 콘솔 창으로, 간단한 Script 테스트나 작업 기록 확인 시 사용합니다.",
   "when": [
-    "반복적인 씬 작업을 자동화하고 싶을 때",
-    "UI에서 수행한 작업의 내부 MAXScript 명령어를 확인할 때",
-    "선택한 오브젝트 정보나 에러 로그를 점검할 때"
+    "간단한 테스트 Script를 즉시 실행하고 싶을 때",
+    "Viewport에서 수행한 작업의 MAXScript 코드를 확인하고 싶을 때",
+    "작은 코드 조각을 디버깅하거나 결과를 빠르게 확인하고 싶을 때"
   ],
   "steps": [
-    "상단 메뉴바에서 Scripting → MAXScript Listener를 선택하거나 F11 키를 누른다.",
-    "상단 Macro Recorder 영역에서 Viewport 조작이 코드로 기록되는지 확인한다.",
-    "하단 Interactive Window 입력 커서 위치에 MAXScript 명령어를 직접 입력한다.",
-    "Enter 키를 눌러 명령어를 실행하고 결과를 확인한다."
+    "Scripting 메뉴 → Scripting Listener 선택하거나 F11 키를 누른다.",
+    "Listener 창이 열리면 하단 흰색 입력창에 실행할 MAXScript 명령을 입력한다.",
+    "Enter 키를 눌러 명령을 실행한다.",
+    "하단 출력창에 실행 결과가 표시된다.",
+    "필요하면 상단 분홍색 Macro Recorder 창을 확인하거나 창 크기를 조절한다."
   ],
   "params": [
     {
@@ -37,34 +38,34 @@
   ],
   "examples": [
     {
-      "title": "선택한 모든 오브젝트의 이름을 콘솔에 출력하기",
+      "title": "선택한 오브젝트 이름 출력",
       "steps": [
-        "F11을 눌러 MAXScript Listener를 연다.",
-        "하단 Interactive Window에 'for o in selection do print o.name'을 입력한다.",
-        "Enter 키를 눌러 실행하고 하단에 출력되는 이름을 확인한다."
+        "F11로 Listener를 연다.",
+        "하단에 for o in selection do print o.name 입력한다.",
+        "Enter 키를 눌러 실행하면 이름이 출력된다."
       ]
     },
     {
-      "title": "지정한 개수만큼 박스 오브젝트 일괄 생성하기",
+      "title": "여러 박스 오브젝트 일괄 생성",
       "steps": [
-        "MAXScript Listener를 실행한다.",
-        "하단 입력창에 'for i in 1 to 5 do box pos:[i*30, 0, 0]'을 입력한다.",
-        "Enter 키를 눌러 X축 방향으로 30 간격의 박스 5개를 생성한다."
+        "F11로 Listener를 연다.",
+        "하단에 for i = 1 to 5 do box pos:[i*30,0,0] 입력한다.",
+        "Enter 키를 눌러 실행하면 X축 30 간격으로 박스 5개가 생성된다."
       ]
     },
     {
-      "title": "선택한 오브젝트들의 위치를 원점으로 초기화하기",
+      "title": "선택 오브젝트 위치를 원점으로 초기화",
       "steps": [
-        "이동시킬 오브젝트들을 Viewport에서 선택한다.",
-        "MAXScript Listener 창을 연다.",
-        "하단 입력창에 'for o in selection do o.pos = [0,0,0]'을 입력하고 실행한다."
+        "오브젝트를 선택하고 F11로 Listener를 연다.",
+        "하단에 for o in selection do o.pos = [0,0,0] 입력한다.",
+        "Enter 키를 눌러 실행하면 선택 오브젝트가 원점으로 이동한다."
       ]
     }
   ],
   "mistakes": [
-    "대소문자 및 구문 오류 → 변수와 명령어의 구문을 엄격히 확인하므로 스펠링과 문법을 다시 점검한다.",
-    "Macro Recorder 코드를 무조건 복사하여 사용할 때의 오류 → UI 중심의 기록 코드는 불필요한 컨텍스트가 포함될 수 있으므로 일반화된 문법으로 수정한다.",
-    "Hotkey 오인으로 인한 창 닫힘 오류 → 리스너 창 내부가 아닌 메인 Viewport 상태에서 Hotkey를 혼동하지 않도록 주의한다."
+    "대소문자·구문 오류 → 정확히 표기하고 오류 메시지를 확인해 수정한다.",
+    "Macro Recorder가 기록한 코드를 그대로 복사해 사용 → 불필요한 UI 명령이 포함될 수 있어 필요한 부분만 추출한다.",
+    "F11을 누를 때 3ds Max 창에 포커스가 없으면 Listener가 열리지 않음 → 먼저 메인 창에 포커스를 맞춘다."
   ],
   "related": [
     "MAXScript",
@@ -94,10 +95,13 @@
     "MAXScript",
     "MAXScript Listener"
   ],
-  "improved_at": "2026-12-14T20:25:34.570586+00:00",
-  "improve_note": "메뉴 경로를 'Scripting → MAXScript Listener'로 간소화하고 단계와 문체를 한국어 AI 지침에 맞춰 수정함.",
+  "improved_at": "2026-12-24T01:50:28.855219+00:00",
+  "improve_note": "확인함 — 메뉴 경로와 단축키 수정",
   "vid_ok": "2026-12-21T18:32:09+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20MAXScript%20Listener%20basics"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20MAXScript%20Listener%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T01:50:28.855219+00:00",
+  "checked_by": "ai-doc"
 }

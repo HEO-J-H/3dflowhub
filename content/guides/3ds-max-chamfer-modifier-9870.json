@@ -5,17 +5,18 @@
   "group": "모디파이어",
   "name": "Chamfer modifier",
   "title": "Chamfer — 모서리 깎기",
-  "summary": "3ds Max의 Chamfer modifier는 엣지와 폴리곤의 모서리를 둥글게 깎아 부드러운 형태를 만들 때 사용하는 기능이다. 날카로운 모서리를 정리할 때 쓴다.",
+  "summary": "Chamfer modifier는 엣지와 폴리곤 모서리를 절차적으로 베벨링해 사각형 폴리곤을 생성하는 도구이며, 날카로운 모서리 라운딩, 디테일 추가, 메쉬 Resolution 향상이 필요할 때 사용합니다.",
   "when": [
     "날카로운 모서리를 부드럽게 만들 때",
-    "기계 부품의 베벨을 표현할 때",
-    "모델에 작은 디테일을 추가하고 싶을 때"
+    "베벨링으로 작은 디테일을 추가하고 싶을 때",
+    "추가 메쉬 Resolution가 필요할 때"
   ],
   "steps": [
-    "모서리를 깎을 3D 객체를 Viewport에서 선택한다.",
-    "Modify 패널에서 Modifier List를 열고 Chamfer를 고른다.",
-    "Amount와 Segments 값을 조절해 모서리의 크기와 부드러움을 설정한다.",
-    "Edge Type과 Vertex Welding 옵션을 필요에 맞게 조정한다."
+    "Viewport에서 Box 객체를 만든 뒤 Modify 패널에서 Editable Poly로 전환하고 Edge 서브오브젝트 레벨을 활성화한다.",
+    "선택하고자 하는 엣지를 클릭해 선택한다 (예: 상단 내부 4개 엣지).",
+    "Modify 패널 → Modifier List → Object‑Space Modifiers → Chamfer 를 선택한다.",
+    "Chamfer 롤아웃에서 Amount와 Segments 값을 조정하고 Corner Options → Mitering을 Quad 로 설정한다.",
+    "Depth 스핀너를 0.0~1.0 사이로 조정해 라운드 정도를 확인한다."
   ],
   "params": [
     {
@@ -41,34 +42,37 @@
   ],
   "examples": [
     {
-      "title": "박스 모서리 부드럽게 만들기",
+      "title": "박스 모서리 라운딩",
       "steps": [
-        "Box 객체를 생성하고 Modify 패널로 이동한다.",
-        "Modifier List에서 Chamfer Modifier를 적용한다.",
-        "Amount 값을 높여 모서리가 둥글게 깎이는 것을 확인한다."
+        "Box 객체를 생성한다.",
+        "Edge 서브오브젝트 레벨에서 네 모서리 엣지를 선택한다.",
+        "Chamfer modifier를 적용한다.",
+        "Amount 2.0, Segments 2, Mitering을 Quad 로 설정한다."
       ]
     },
     {
       "title": "실린더 끝단 베벨링",
       "steps": [
-        "Cylinder 객체를 생성하고 Modify 패널을 연다.",
-        "Modifier List에서 Chamfer를 추가한다.",
-        "Segments 값을 2 이상으로 주어 부드러운 곡선을 만든다."
+        "Cylinder 객체를 만든다.",
+        "Edge 레벨에서 상단 엣지 루프를 선택한다.",
+        "Chamfer modifier를 추가한다.",
+        "Amount 1.0, Segments 3, Mitering을 Uniform 로 설정한다."
       ]
     },
     {
       "title": "기계 부품 디테일 추가",
       "steps": [
-        "각진 형태의 모델을 준비하고 Chamfer Modifier를 적용한다.",
-        "Edge Type을 Quad Chamfer 또는 Fillet으로 변경한다.",
-        "Amount와 Segments를 조절해 정교한 베벨을 완성한다."
+        "Sharp edge가 있는 부품 모델을 연다.",
+        "Edge 레벨에서 대상 엣지를 선택한다.",
+        "Chamfer modifier를 적용한다.",
+        "Edge Type을 Quad Chamfer 로 바꾸고 Depth 0.5, Segments 4 로 조정한다."
       ]
     }
   ],
   "mistakes": [
-    "Amount를 너무 크게 설정해 모서리 변형이 과다해짐 → Amount 값을 낮추거나 적절한 단위를 설정한다.",
-    "Segments를 0으로 설정해 베벨 효과가 보이지 않음 → Segments를 최소 1 이상으로 설정한다.",
-    "Vertex Welding 옵션을 켜지 않아 정점이 겹침 → Vertex Welding을 활성화해 메쉬 오류를 방지한다."
+    "Mitering을 Tri 로 두면 삼각형 폴리곤이 생성돼 모델링에 불안정 → Mitering을 Quad 또는 Uniform 로 바꾼다.",
+    "Segments 값을 0으로 설정하면 베벨 효과가 보이지 않는다 → 최소 1 이상으로 설정한다.",
+    "Depth 값을 1.0 초과로 지정하면 모서리가 급격히 튀어나와 형태가 깨진다 → 0.0~1.0 사이로 조정한다."
   ],
   "related": [
     "Bevel modifier",
@@ -96,10 +100,13 @@
     "Modifier List",
     "Chamfer"
   ],
-  "improved_at": "2026-12-13T21:47:58.866828+00:00",
-  "improve_note": "summary 글자 수를 90~150자로 맞추고 한국어 표현을 자연스럽게 다듬었음",
+  "improved_at": "2026-12-24T01:44:37.153436+00:00",
+  "improve_note": "확인함 — 메뉴 경로와 옵션 명칭을 공식 문서에 맞게 수정함",
   "vid_ok": "2026-12-21T18:42:06+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Chamfer%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Chamfer%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T01:44:37.153436+00:00",
+  "checked_by": "ai-doc"
 }
