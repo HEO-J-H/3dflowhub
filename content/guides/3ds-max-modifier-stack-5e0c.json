@@ -5,18 +5,18 @@
   "group": "메뉴·패널",
   "name": "Modifier Stack",
   "title": "모디파이어 스택 — 순서·끄기·합치기",
-  "summary": "3ds Max의 Modifier Stack에서 비파괴 방식으로 오브젝트 형태를 수정하고 순서를 관리하는 방법을 설명합니다. 원본 지오메트리를 보존하며 수정 단계를 되돌릴 때 씁니다.",
+  "summary": "3ds Max의 Modifier Stack에서 오브젝트 생성 기록과 Modifier 적용 순서를 관리하는 방법을 설명합니다. 원본 지오메트리를 보존하며 수정 단계를 되돌릴 때 씁니다.",
   "when": [
-    "원본 지오메트리를 유지한 채 형태를 변형하고 싶을 때",
-    "여러 개의 수정 효과를 순서대로 쌓아서 적용하고 싶을 때",
-    "작업 중 언제든 이전 단계로 돌아가 수치나 옵션을 수정하고 싶을 때"
+    "오브젝트에 적용된 Modifier 순서를 바꾸거나 수정하고 싶을 때",
+    "특정 Modifier의 효과를 뷰포트나 렌더링에서 잠시 끄고 싶을 때",
+    "스택에 쌓인 모든 수정 단계를 하나의 편집 가능한 오브젝트로 합치고 싶을 때"
   ],
   "steps": [
-    "Viewport에서 수정할 오브젝트를 선택합니다.",
-    "Command Panel → Modify 패널로 이동합니다.",
-    "Modifier List를 열어 원하는 Modifier를 선택합니다.",
-    "Parameters 롤아웃에서 수치를 조절하여 형태를 변경합니다.",
-    "스택 창에서 Modifier를 위아래로 드래그하여 적용 순서를 바꿉니다."
+    "Modify 패널 상단의 Modifier 스택에서 오브젝트의 이름을 클릭하여 생성 파라미터를 조절합니다.",
+    "스택 아래의 버튼 영역에서 (Configure Modifier Sets)를 클릭하고 Show Buttons를 선택하여 버튼 세트를 표시합니다.",
+    "Modifier 이름 왼쪽에 있는 전구 아이콘을 클릭하여 뷰포트나 렌더링에서 효과를 켜거나 끕니다.",
+    "스택의 Modifier를 우클릭하고 Delete를 선택하거나 (Remove Modifier From The Stack) 버튼을 눌러 Modifier를 제거합니다.",
+    "Modifier 스택을 우클릭하고 Collapse All을 선택하여 수정된 오브젝트를 편집 가능한 상태로 변환합니다."
   ],
   "params": [
     {
@@ -38,33 +38,31 @@
   ],
   "examples": [
     {
-      "title": "파이프 휘기",
+      "title": "Modifier 효과 끄기",
       "steps": [
-        "Cylinder 오브젝트를 만들고 Height Segments를 충분히 늘립니다.",
-        "Modifier List에서 Bend Modifier를 적용합니다.",
-        "Angle과 Direction 값을 조절하여 파이프를 휘게 만듭니다."
+        "Modifier 스택에서 대상 Modifier를 선택합니다.",
+        "이름 왼쪽에 있는 전구 아이콘을 클릭하여 효과를 끕니다."
       ]
     },
     {
-      "title": "로고 입체감 주기",
+      "title": "Modifier 삭제하기",
       "steps": [
-        "2D Shape으로 로고 라인을 그립니다.",
-        "Modifier List에서 Extrude Modifier를 적용합니다.",
-        "Amount 값을 조절하여 두께를 부여합니다."
+        "Modifier 스택에서 삭제할 Modifier를 클릭합니다.",
+        "스택 아래의 (Remove Modifier From The Stack) 버튼을 클릭합니다."
       ]
     },
     {
-      "title": "텍스처 좌표 부여하기",
+      "title": "오브젝트로 병합하기",
       "steps": [
-        "오브젝트를 선택하고 Modifier List에서 UVW Map을 적용합니다.",
-        "매핑 타입을 선택하여 텍스처 좌표를 정렬합니다."
+        "Modifier 스택 영역을 우클릭합니다.",
+        "Collapse All을 선택하여 스택을 정리합니다."
       ]
     }
   ],
   "mistakes": [
-    "Modifier 적용 후 세그먼트 부족으로 형태가 꺾임 → Create 패널로 돌아가 Segments를 늘린다.",
-    "원하지 않는 순서로 Modifier가 적용됨 → 스택 창에서 해당 Modifier를 드래그하여 순서를 바꾼다.",
-    "인스턴스된 Modifier를 수정하여 다른 오브젝트까지 함께 변경됨 → 독립적으로 수정하려면 Make Unique를 클릭한다."
+    "Modifier 효과가 적용되지 않음 → 스택에서 전구 아이콘이 꺼져 있는지 확인하고 클릭해 켠다.",
+    "Modifier를 삭제하고 싶음 → 스택에서 이름을 우클릭하고 Delete를 선택하거나 제거 버튼을 누른다.",
+    "스택 영역이 너무 좁음 → 스택 목록 아래의 회색 바를 위아래로 드래그하여 크기를 조절한다."
   ],
   "related": [
     "Editable Poly",
@@ -100,10 +98,13 @@
     "defects": [],
     "fix_hint": "모디파이어 스택의 기본 개념과 주요 버튼(Show End Result, Make Unique, Collapse 등)의 역할이 명확하게 잘 정리되어 있습니다."
   },
-  "improved_at": "2026-12-14T20:24:30.700630+00:00",
-  "improve_note": "메뉴 경로를 'Command Panel → Modify 패널'로 정돈하고, 실수 항목을 '문제 → 해결' 형태로 다듬었습니다.",
+  "improved_at": "2026-12-24T00:02:31.004449+00:00",
+  "improve_note": "제공된 공식 문서를 바탕으로 모디파이어 스택 조작 및 끄기, 삭제, Collapse All 경로를 수정함",
   "vid_ok": "2026-12-21T19:23:01+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Modifier%20Stack"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Modifier%20Stack",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T00:02:31.004449+00:00",
+  "checked_by": "ai-doc"
 }

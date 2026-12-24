@@ -5,17 +5,17 @@
   "group": "모디파이어",
   "name": "FFD modifier",
   "title": "FFD — 격자로 자유 변형",
-  "summary": "3ds Max FFD Modifier는 객체를 격자 형태의 제어점으로 나누어 자유롭게 변형하는 기능이다. 복잡한 곡선을 자연스럽게 만들거나 유기적인 형태를 수정할 때 쓴다.",
+  "summary": "3ds Max FFD Modifier는 객체를 격자 형태의 제어점으로 감싸 유기적으로 변형하는 기능이다. 곡선 형태를 수정하거나 애니메이션을 만들 때 쓴다.",
   "when": [
-    "복잡한 곡선 형태를 자연스럽게 만들 때",
-    "기존 모델에 부드러운 유기적 변형을 추가할 때",
-    "애니메이션이나 리깅 전 단계에서 임시 형태를 수정할 때"
+    "복잡한 곡선 형태를 부드럽게 빚어낼 때",
+    "의자나 조각상 같은 둥근 모델을 수정할 때",
+    "댄싱 카나 가스 탱크 같은 애니메이션 변형을 줄 때"
   ],
   "steps": [
     "변형할 객체를 선택합니다.",
-    "Modify 패널 → Modifier List에서 FFD (Box) 또는 FFD (Cyl)를 적용합니다.",
+    "Modify 패널 → Modifier List → Object-Space Modifiers → FFD 2x2x2, FFD 3x3x3, 또는 FFD 4x4x4를 선택합니다.",
     "Modifier Stack에서 FFD 항목을 확장한 뒤 Control Points 하위 레벨로 진입합니다.",
-    "Viewport에서 이동 툴을 이용해 제어점을 조작하여 형태를 바꿉니다."
+    "Viewport에서 제어점을 선택하고 이동 툴로 조작하여 형태를 바꿉니다."
   ],
   "params": [
     {
@@ -47,16 +47,16 @@
     {
       "title": "직선 파이프 부드럽게 휘기",
       "steps": [
-        "파이프 모델에 FFD (Box) Modifier를 적용합니다.",
-        "Parameters 롤아웃에서 세분화 값을 높여 제어점을 늘립니다.",
+        "파이프 모델에 FFD 3x3x3 Modifier를 적용합니다.",
+        "Modifier Stack에서 Control Points 하위 레벨로 진입합니다.",
         "중간 제어점을 선택하고 이동 툴로 밀어 형태를 굽힙니다."
       ]
     },
     {
       "title": "쿠션 중앙 누르기",
       "steps": [
-        "상자 모델에 FFD (Box)를 적용하고 제어점 개수를 설정합니다.",
-        "상단 중앙 제어점을 선택합니다.",
+        "상자 모델에 FFD 4x4x4를 적용하고 Control Points 레벨을 켭니다.",
+        "상단 중앙 제어점들을 선택합니다.",
         "아래로 당겨 쿠션이 눌린 모양을 만듭니다."
       ]
     },
@@ -71,8 +71,8 @@
   ],
   "mistakes": [
     "제어점 하위 레벨에 진입하지 않음 → 전체 객체만 이동함, Modifier Stack에서 Control Points를 클릭해 하위 모드로 전환",
-    "Segments가 너무 부족함 → 변형이 꺾이거나 부자연스러움, Parameters에서 세분화 값을 올려 제어점 수 늘리기",
-    "격자가 모델보다 너무 작음 → 일부 영역이 변형에서 제외됨, 격자가 객체를 완전히 포함하도록 크기 조절"
+    "격자가 모델보다 너무 작음 → 일부 영역이 변형에서 제외됨, Lattice 하위 레벨에서 격자 크기 조절",
+    "제어점이 Track View에 보이지 않음 → 애니메이션 키를 넣지 않았기 때문, Animate All을 눌러 제어점 활성화"
   ],
   "related": [
     "Bend",
@@ -102,8 +102,8 @@
     "FFD",
     "Box"
   ],
-  "improved_at": "2026-12-13T21:47:56.743105+00:00",
-  "improve_note": "단계 경로를 표준 UI 표기법으로 수정하고, 중복되는 매개변수 설명을 정리함",
+  "improved_at": "2026-12-24T00:02:33.507760+00:00",
+  "improve_note": "문서 내용을 바탕으로 Modifier List 경로 및 FFD 종류를 정확히 반영하고, 존재하지 않는 매개변수 설명을 정리함",
   "qa_at": "2026-12-12T23:03:58+00:00",
   "qa": {
     "score": 9,
@@ -113,5 +113,8 @@
   "vid_ok": "2026-12-21T19:12:31+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20FFD%20modifier"
+  "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20FFD%20modifier",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T00:02:33.507760+00:00",
+  "checked_by": "ai-doc"
 }

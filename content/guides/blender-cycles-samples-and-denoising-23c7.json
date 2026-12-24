@@ -12,11 +12,10 @@
     "Viewport 실시간 렌더링에서 빠르게 결과물을 확인하고 싶을 때"
   ],
   "steps": [
-    "Properties 패널 → Render Properties → Sampling 패널에서 Render Samples 값을 지정한다",
-    "Sampling 패널에서 Viewport Samples 값을 지정해 실시간 Viewport 노이즈를 제어한다",
-    "Render Properties → Denoising 항목을 켠 뒤 Render와 Viewport에서 각각 디노이저를 선택한다",
-    "Denoising Device에서 OptiX 또는 OpenImageDenoise를 지정한다",
-    "Viewport 상단 Shading 메뉴에서 Denoising 옵션을 켠다"
+    "Properties 패널 → Render ‣ Sampling 항목을 연다",
+    "Render (Max) Samples와 Viewport (Max) Samples 값을 지정해 픽셀당 추적할 경로 수를 설정한다",
+    "Adaptive Sampling과 Noise Threshold를 켜서 노이즈가 적은 영역의 샘플링을 생략한다",
+    "Denoising 항목을 활성화하고 Denoiser 알고리즘을 선택한다"
   ],
   "params": [
     {
@@ -48,7 +47,7 @@
     {
       "title": "빠른 조명 테스트 렌더링",
       "steps": [
-        "Render Samples 값을 낮게 설정한다",
+        "Render (Max) Samples 값을 낮게 설정한다",
         "OptiX 디노이저를 켠다",
         "렌더 시간을 줄이면서 거친 노이즈를 제거한다"
       ]
@@ -56,22 +55,22 @@
     {
       "title": "Viewport 실시간 작업",
       "steps": [
-        "Viewport Samples 값을 지정한다",
+        "Viewport (Max) Samples 값을 지정한다",
         "OpenImageDenoise를 활성화해 즉각적인 피드백을 얻는다"
       ]
     },
     {
       "title": "최종 고품질 출력",
       "steps": [
-        "Render Samples 값을 높여 세부 디테일을 확보한다",
+        "Render (Max) Samples 값을 높여 세부 디테일을 확보한다",
         "디노이저를 활성화해 미세한 잡음을 정리한다"
       ]
     }
   ],
   "mistakes": [
-    "샘플 수가 너무 낮음 → 노이즈가 사라지지 않음 → Render Samples 값을 올린다",
-    "디노이즈 장치가 CPU로 고정됨 → 처리 속도 저하 → Denoising Device를 지원되는 GPU 기반 OptiX로 변경한다",
-    "Clamp 값을 과도하게 낮춤 → 디테일과 하이라이트 손실 → 기본값을 유지하거나 필요한 경우에만 조절한다"
+    "샘플 수가 너무 낮음 → 노이즈가 사라지지 않음 → Render (Max) Samples 값을 올린다",
+    "디노이즈 장치가 작동하지 않음 → 처리 속도 저하 → 지원되는 GPU 환경에서 OptiX 또는 OpenImageDenoise 설정을 확인한다",
+    "노이즈 임계값이 너무 높음 → 디테일 손실 → Noise Threshold 값을 조절한다"
   ],
   "related": [
     "Light Paths",
@@ -102,10 +101,13 @@
     "defects": [],
     "fix_hint": "공식 문서의 UI 경로와 설정 값을 정확하게 반영하여 실무자가 바로 따라 할 수 있도록 작성합니다."
   },
-  "improved_at": "2026-12-18T03:30:38.844448+00:00",
-  "improve_note": "한국어 AI 말투 규칙을 적용하여 자연스럽게 다듬고 오탈자와 중복 표현을 정비함",
+  "improved_at": "2026-12-24T00:02:16.245343+00:00",
+  "improve_note": "실제 공식 문서 내용에 맞추어 메뉴 경로와 파라미터 이름을 수정하고, 존재하지 않는 Clamp 파라미터를 제거함",
   "vid_ok": "2026-12-21T16:33:20+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Cycles%20samples%20and%20denoising"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Cycles%20samples%20and%20denoising",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T00:02:16.245343+00:00",
+  "checked_by": "ai-doc"
 }

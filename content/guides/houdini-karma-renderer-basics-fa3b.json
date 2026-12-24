@@ -5,17 +5,17 @@
   "group": "렌더링",
   "name": "Karma renderer basics",
   "title": "Karma — 렌더 기초",
-  "summary": "Houdini Karma 렌더러로 Solaris 환경에서 USD 기반 씬을 렌더링하고 재질을 설정하는 방법을 알아본다. Solaris에서 물리 기반 렌더링을 수행할 때 사용한다.",
+  "summary": "Houdini Karma render node로 비-USD 씬을 렌더링하고 MPlay나 플로팅 Karma 뷰어로 IPR을 수행할 때 사용한다.",
   "when": [
-    "Solaris 환경에서 USD 기반 복잡한 씬을 렌더링할 때",
-    "MaterialX Shader로 물리적으로 정확한 재질을 표현할 때",
-    "CPU와 Karma XPU를 활용해 고화질 이미지를 렌더링할 때"
+    "비-USD 씬에서 Houdini Karma 렌더러를 사용할 때",
+    "Mantra나 다른 타사 렌더러에서 Karma 워크플로로 전환할 때",
+    "MPlay나 플로팅 Karma 뷰어로 실시간 IPR을 확인하고자 할 때"
   ],
   "steps": [
-    "상단 Desktop 메뉴에서 Solaris 레이아웃으로 전환한다.",
     "네트워크 뷰에서 Tab 키를 누르고 Karma 렌더 노드를 생성한다.",
-    "Scene Graph Tree 패널에서 카메라와 Light가 포함되어 있는지 확인한다.",
-    "Render Gallery 또는 Viewport에서 Karma 렌더러를 활성화해 결과를 확인한다."
+    "Karma ROP 파라미터에서 렌더 대상과 옵션을 설정한다.",
+    "MPlay로 렌더링하거나 플로팅 Karma 뷰어를 생성해 IPR 방식을 실행한다.",
+    "Viewport에서 렌더 결과를 확인한다."
   ],
   "params": [
     {
@@ -41,31 +41,31 @@
   ],
   "examples": [
     {
-      "title": "Karma XPU로 빠른 Viewport 렌더링",
+      "title": "Karma 뷰어로 실시간 확인하기",
       "steps": [
-        "Karma 렌더 노드의 파라미터에서 Renderer를 Karma XPU로 변경한다.",
-        "Viewport Display이를 Karma로 설정해 실시간 렌더링을 확인한다."
+        "Karma 렌더 노드를 선택한다.",
+        "파라미터 패널에서 뷰어 생성 옵션을 실행한다."
       ]
     },
     {
-      "title": "MaterialX Shader 적용하기",
+      "title": "MPlay로 결과 출력하기",
       "steps": [
-        "Material Library 노드를 생성하고 내부에서 Shader 네트워크를 구성한다.",
-        "Assign Material 노드를 통해 USD 지오메트리에 재질을 할당한다."
+        "Karma ROP 노드에서 Render to MPlay 버튼을 누른다.",
+        "MPlay 창에서 렌더링 진행 상황을 확인한다."
       ]
     },
     {
-      "title": "렌더 갤러리 활용하기",
+      "title": "비-USD 씬에서 Karma 활용하기",
       "steps": [
-        "Render Gallery 패널을 연다.",
-        "현재 Viewport의 렌더 결과를 스냅샷으로 저장해 비교한다."
+        "기존 Mantra 워크플로가 포함된 씬을 연다.",
+        "Karma 렌더 노드를 연결해 결과를 출력한다."
       ]
     }
   ],
   "mistakes": [
-    "카메라나 Light가 USD 스테이지에 누락됨 → Scene Graph Tree에서 대상 노드 연결을 확인한다",
-    "GPU 메모리 초과로 렌더가 실패함 → Karma XPU 대신 Karma CPU로 변경하거나 텍스처 Resolution를 낮춘다",
-    "재질이 검게 나옴 → MaterialX Shader의 표면 출력 노드가 올바르게 연결되었는지 확인한다"
+    "카메라나 Light 설정이 누락됨 → 씬 내부에 필수 요소가 포함되었는지 확인한다",
+    "렌더 창이 나타나지 않음 → MPlay 실행 상태와 노드 연결을 점검한다",
+    "비-USD 씬에서 결과가 비어 있음 → Scene Import 설정과 노드 경로를 확인한다"
   ],
   "related": [
     "Solaris",
@@ -118,10 +118,13 @@
       "skipped": true
     }
   ],
-  "improved_at": "2026-12-19T19:04:53.341892+00:00",
-  "improve_note": "제공된 문서 텍스트에 Karma Renderer 항목이 포함되어 있어 정상 확인됨",
+  "improved_at": "2026-12-24T00:02:23.795107+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 비-USD 씬 렌더링 및 Karma 뷰어 워크플로에 맞게 스텝과 요약을 수정함.",
   "vid_ok": "2026-12-21T16:42:02+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Karma%20renderer%20basics"
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Karma%20renderer%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T00:02:23.795107+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,18 +5,18 @@
   "group": "재질",
   "name": "Mix Shader and Mix Color",
   "title": "Mix — 재질·색 섞기",
-  "summary": "Blender의 Mix Shader와 Mix Color 노드로 두 셰이더나 색상을 블렌드하여 복합 재질과 텍스처를 만드는 방법을 다룹니다. 두 재질을 전환하거나 팩터로 영역을 조절할 때 씁니다.",
+  "summary": "Blender의 Mix Shader와 Mix 노드로 두 셰이더나 색상을 섞어 복합 재질을 만드는 방법을 다룹니다. 두 재질을 전환하거나 팩터로 영역을 조절할 때 씁니다.",
   "when": [
-    "두 가지 이상의 Shader를 부드럽게 섞어 복합 재질을 만들 때",
-    "흑백 텍스처 Mask로 특정 위치에만 다른 색상이나 텍스처를 입힐 때",
-    "오브젝트 표면의 거칠기나 반사율을 구역별로 다르게 제어할 때"
+    "두 가지 이상의 Shader를 섞어 복합 재질을 만들 때",
+    "텍스처나 Mask로 특정 위치에 다른 재질을 적용할 때",
+    "색상 블렌드로 효율적인 머티리얼을 구성할 때"
   ],
   "steps": [
-    "Shader Editor 열기: 에디터 타입 메뉴에서 Shader Editor 선택",
-    "Shift+A 키를 눌러 검색 창 열기",
-    "Mix Shader 또는 Mix 노드를 검색해 추가",
-    "첫 번째 입력 소스와 두 번째 입력 소스를 각각의 소켓에 연결",
-    "Fac 슬롯에 Mask 텍스처나 수치 값을 연결해 블렌드 영역 조절"
+    "Shader Editor 열기",
+    "Shift+A 키를 눌러 Add 메뉴 열기",
+    "Mix Shader 노드를 검색해 추가",
+    "첫 번째와 두 번째 Shader를 각각의 입력 소켓에 연결",
+    "Fac 슬롯에 Fresnel이나 텍스처를 연결해 블렌드 영역 조절"
   ],
   "params": [
     {
@@ -42,34 +42,31 @@
   ],
   "examples": [
     {
-      "title": "금속과 플라스틱 재질 섞기",
+      "title": "광택과 확산 Shader로 세라믹 만들기",
       "steps": [
-        "Principled BSDF 노드 두 개를 각각 준비",
-        "Mix Shader 노드에 두 Shader를 나란히 연결",
-        "Fac 슬롯에 Noise Texture를 연결해 두 재질의 경계를 나눔"
+        "Principled BSDF와 Glossy BSDF 노드 준비",
+        "Mix Shader 노드에 두 Shader 연결"
       ]
     },
     {
-      "title": "텍스처 색상 블렌드하기",
+      "title": "Noise Texture로 프로시절 Mask 만들기",
       "steps": [
-        "Mix 노드를 Base Color 경로에 배치",
-        "첫 번째 입력에 기본 이미지를, 두 번째 입력에 단색이나 패턴을 연결",
-        "블렌드 모드를 Multiply나 Mix로 설정해 색감을 조정"
+        "Noise Texture 노드를 생성",
+        "Mix Shader의 Fac 슬롯에 연결"
       ]
     },
     {
-      "title": "Mask로 특정 영역만 다른 재질 적용하기",
+      "title": "Layer Weight로 각도별 재질 나누기",
       "steps": [
-        "Image Texture 노드로 흑백 Mask 준비",
-        "Mix Shader 노드의 Fac 슬롯에 Mask의 Color 출력 연결",
-        "Mask 영역에 따라 두 재질이 나뉘어 렌더링되는지 확인"
+        "Layer Weight 노드 생성",
+        "Fresnel 출력을 Mix Shader의 Fac에 연결"
       ]
     }
   ],
   "mistakes": [
-    "Fac 값이 의도와 반대로 적용됨 → Factor 입력에 연결한 텍스처나 노드를 반전하거나 ColorRamp 노드로 값 조절",
-    "텍스처 좌표가 어긋나 Mask가 늘어남 → Texture Coordinate 노드의 UV 출력을 텍스처 벡터에 연결",
-    "색상 블렌드가 칙칙하게 렌더링됨 → Mix 노드의 블렌드 모드를 검토하고 필요시 Clamp 활성화"
+    "Fac 값이 반대로 적용됨 → Factor에 연결한 노드를 확인하거나 ColorRamp로 값 조절",
+    "렌더 노이즈가 심해짐 → Cycles 렌더러 특성을 확인하고 단일 Shader 조합 검토",
+    "색상과 Shader를 잘못 연결함 → 색상 블렌드에는 Mix 노드를 사용"
   ],
   "related": [
     "Shader Mix",
@@ -109,10 +106,13 @@
     ],
     "fix_hint": "최신 블렌더 버전에 맞춘 정확한 노드 명칭(Mix 노드 등)을 사용하고, 단계별 가이드를 더 명확히 작성하세요."
   },
-  "improved_at": "2026-12-18T01:48:37.499603+00:00",
-  "improve_note": "에디터 열기 경로와 단축키 표기를 정돈하고, 자연스러운 한국어 문체로 다듬었습니다.",
+  "improved_at": "2026-12-24T00:02:13.500196+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 단계와 실수를 수정함",
   "vid_ok": "2026-12-21T17:32:01+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Mix%20Shader%20and%20Mix%20Color"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Mix%20Shader%20and%20Mix%20Color",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T00:02:13.500196+00:00",
+  "checked_by": "ai-doc"
 }
