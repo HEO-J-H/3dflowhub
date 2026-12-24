@@ -5,18 +5,17 @@
   "group": "모델링",
   "name": "Poke Face and Wedge",
   "title": "Poke·Wedge",
-  "summary": "Maya의 Poke Face는 선택한 면의 중심에 정점을 생성해 삼각형으로 쪼개고, Wedge는 지정된 각도와 축을 기준으로 면을 부채꼴 모양으로 회전하며 연장할 때 씁니다.",
+  "summary": "Maya의 Poke 기능으로 선택한 면 중심에 정점을 생성해 분할하고 옵션을 설정할 때 씁니다. Edit Mesh 메뉴와 옵션 창 활용법을 다룹니다.",
   "when": [
-    "로우폴리곤 스타일의 입체적인 돌출 효과를 만들 때",
-    "곡면을 따라 오브젝트를 부채꼴 형태로 확장할 때",
-    "기존 메쉬에 특정 각도의 회전 구조를 추가할 때"
+    "면의 중심에 새로운 정점을 추가해 삼각형 구조로 쪼갤 때",
+    "새로 생성될 정점의 오프셋 거리와 방향을 지정할 때",
+    "월드 또는 로컬 좌표계를 기준으로 오프셋 공간을 설정할 때"
   ],
   "steps": [
-    "오브젝트를 선택하고 Mouse 우클릭 메뉴에서 Face 모드로 진입합니다.",
-    "Poke Face는 쪼갤 면을 선택한 후 Mesh 패널에서 Poke를 실행합니다.",
-    "Wedge는 회전의 기준이 될 에지를 선택한 후 Mesh 패널에서 Wedge 옵션 박스를 엽니다.",
-    "Wedge 옵션 창에서 Angle과 Division 값을 입력하고 Apply를 누릅니다.",
-    "Viewport에서 생성된 피라미드 형태나 부채꼴 구조가 올바르게 적용되었는지 확인합니다."
+    "폴리곤 오브젝트를 선택하고 Mouse 우클릭 메뉴에서 Face 모드로 진입한다.",
+    "중심에 정점을 추가할 면을 선택한다.",
+    "상단 메뉴에서 Edit Mesh → Poke를 실행한다.",
+    "Poke Options에서 Vertex offset과 Offset space 값을 조절해 정점의 위치를 맞춘다."
   ],
   "params": [
     {
@@ -42,34 +41,31 @@
   ],
   "examples": [
     {
-      "title": "로우폴리곤 지형 만들기 (Poke)",
+      "title": "면 중심 정점 추가하기",
       "steps": [
-        "Plane 오브젝트의 Subdivisions를 높여 세분화합니다.",
-        "Face 모드에서 무작위 면들을 다중 선택합니다.",
-        "Mesh → Poke를 실행해 중앙 Vertex를 돌출시킵니다."
+        "큐브나 플레인 오브젝트의 면을 하나 이상 선택한다.",
+        "Edit Mesh 메뉴에서 Poke를 실행해 중심 정점을 생성한다."
       ]
     },
     {
-      "title": "계단식 곡선 구조물 만들기 (Wedge)",
+      "title": "월드 좌표계 오프셋 적용",
       "steps": [
-        "판 형태의 오브젝트에서 회전 중심이 될 끝단 에지를 선택합니다.",
-        "Mesh → Wedge를 실행하고 Angle을 90도로 설정합니다.",
-        "Division 값을 조절해 곡선 분할을 만듭니다."
+        "Poke Options를 열어 Offset space를 World로 설정한다.",
+        "X, Y, Z 수치를 입력해 절대 좌표 기준으로 정점을 이동한다."
       ]
     },
     {
-      "title": "원형 손잡이 구조 제작 (Wedge)",
+      "title": "로컬 좌표계 오프셋 적용",
       "steps": [
-        "실린더나 박스 메쉬에서 확장할 면의 에지를 선택합니다.",
-        "Wedge 옵션 창에서 Axis와 Angle을 조절합니다.",
-        "Division을 높여 둥근 형태의 돌출부를 완성합니다."
+        "Poke Options를 열어 Offset space를 Local로 설정한다.",
+        "오브젝트 단위를 기준으로 정점 오프셋 방향과 거리를 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "Wedge 사용 시 회전 축이 잘못 지정됨 → Axis 설정을 올바른 축으로 변경한다.",
-    "Poke 적용 후 면이 겹쳐 보임 → 노멀 방향을 확인하고 필요시 Normal을 재설정한다.",
-    "Wedge 실행 시 면이 이상하게 꼬임 → 기준이 되는 에지 선택을 확인하고 다시 실행한다."
+    "Poke 실행 후 정점이 이동하지 않음 → Vertex offset 수치를 다시 확인한다.",
+    "오프셋 방향이 의도와 다름 → Offset space를 World와 Local 사이에서 변경한다.",
+    "면이 선택되지 않음 → Face 모드가 활성화되었는지 확인하고 면을 다시 지정한다."
   ],
   "related": [
     "Bridge",
@@ -100,10 +96,13 @@
     "Poke"
   ],
   "at": "2026-11-08T10:02:34.390465+00:00",
-  "improved_at": "2026-12-21T22:16:50.997924+00:00",
-  "improve_note": "제공된 가이드의 마야 메뉴 경로와 파라미터 설명을 점검하고 자연스러운 한국어로 다듬었습니다.",
+  "improved_at": "2026-12-24T21:29:28.651563+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 Edit Mesh 메뉴 경로와 Poke Options 항목을 수정하고 Wedge 관련 내용을 문서 범위에 맞게 정리함.",
   "vid_ok": "2026-12-21T16:22:05+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Poke%20Face%20and%20Wedge"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Poke%20Face%20and%20Wedge",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:29:28.651563+00:00",
+  "checked_by": "ai-doc"
 }

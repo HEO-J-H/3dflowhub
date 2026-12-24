@@ -5,19 +5,17 @@
   "group": "모델링",
   "name": "Extrude along curve",
   "title": "커브 따라 Extrude",
-  "summary": "Maya의 Extrude 기능으로 폴리곤 면을 커브 경로를 따라 늘려 입체적인 형태로 확장합니다. 파이프나 전선처럼 구부러진 긴 구조물을 만들 때 씁니다.",
+  "summary": "Maya의 Extrude 기능으로 엣지나 면을 커브 경로를 따라 늘려 입체적인 형태로 확장합니다. 파이프나 케이블처럼 구부러진 구조물을 만들 때 씁니다.",
   "when": [
-    "구불구불한 파이프나 호스를 정교하게 모델링할 때",
-    "도로나 케이블 등의 선형 구조물을 배치할 때",
-    "곡선을 따라 일정한 단면을 가진 장식용 몰딩을 제작할 때"
+    "폴리곤 면이나 엣지를 지정한 커브 경로를 따라 길게 늘려 입체 구조를 만들 때",
+    "파이프나 케이블처럼 구부러진 선형 오브젝트의 두께와 형태를 정교하게 잡을 때",
+    "돌출 과정에서 단면의 분할 수나 회전, 크기 비율을 세밀하게 조절해야 할 때"
   ],
   "steps": [
-    "Top 또는 Perspective Viewport에서 CV Curve Tool로 경로 커브를 그린다.",
-    "돌출시킬 단면 폴리곤 오브젝트를 생성한다.",
-    "단면 메시와 경로 커브를 차례대로 선택한다.",
-    "Modeling 메뉴 세트에서 Surfaces → Extrude 옵션 상자를 연다.",
-    "Use Selected Path를 켜고 Extrude를 실행한다.",
-    "Channel Box에서 Divisions와 Taper 값을 조절해 형태를 완성한다."
+    "출돌시킬 폴리곤 면이나 엣지, 그리고 경로 커브를 차례대로 선택한다.",
+    "Edit Mesh 메뉴 세트로 전환한 뒤 Edit Mesh → Extrude 옵션 상자를 연다.",
+    "Selected 또는 Generated 옵션을 켠 상태로 Extrude를 실행한다.",
+    "Attribute Editor나 Channel Box에서 Divisions, Taper, Twist 값을 조절해 형태를 다듬는다."
   ],
   "params": [
     {
@@ -39,34 +37,32 @@
   ],
   "examples": [
     {
-      "title": "구부러진 수도관 제작",
+      "title": "구부러진 파이프 모델링",
       "steps": [
-        "원형 단면 메시와 경로가 될 커브를 준비한다.",
-        "두 오브젝트를 선택하고 Extrude를 실행한다.",
-        "Divisions 값을 높여 파이프 꺾임 부위를 부드럽게 만든다."
+        "파이프 단면이 될 폴리곤 엣지와 경로 커브를 함께 선택한다.",
+        "Edit Mesh → Extrude를 실행한 뒤 Selected 옵션을 켜서 돌출시킨다.",
+        "Channel Box에서 Divisions 값을 높여 꺾인 면을 부드럽게 만든다."
       ]
     },
     {
-      "title": "전선 가닥 표현",
+      "title": "끝이 가늘어지는 형태 만들기",
       "steps": [
-        "자유로운 형태의 전선 경로 커브를 그린다.",
-        "작은 원형 메쉬를 단면으로 두고 Extrude를 적용한다.",
-        "Taper 값을 주어 자연스러운 전선 뭉치를 만든다."
+        "기본 단면과 경로 커브를 선택하고 Extrude를 실행한다.",
+        "Channel Box의 Taper 값을 줄여 경로를 따라 단면이 좁아지도록 만든다."
       ]
     },
     {
-      "title": "건축 몰딩 제작",
+      "title": "비틀린 구조물 표현",
       "steps": [
-        "벽면을 따라 이어지는 가이드 커브를 배치한다.",
-        "단면 프로파일 메쉬를 커브의 시작점에 맞춘다.",
-        "Extrude를 실행하고 길이에 맞게 세그먼트를 분할한다."
+        "대상 폴리곤 요소와 커브를 선택하고 돌출 옵션을 연다.",
+        "Extrude를 적용한 후 Twist 값을 조절해 경로를 따라 회전 효과를 준다."
       ]
     }
   ],
   "mistakes": [
-    "커브와 메쉬 선택 순서 오류 → 단면 메쉬를 먼저 선택한 뒤 경로 커브를 선택한다.",
-    "Divisions 부족으로 인한 꺾임 현상 → Channel Box의 Extrude 노드에서 Divisions 값을 높인다.",
-    "초기 위치 어긋남 → 단면 메쉬의 중심점이 커브의 시작점에 위치해 있는지 확인한다."
+    "Extrude가 적용되지 않아요 → 폴리곤 요소와 커브를 올바른 순서로 모두 선택했는지 확인한다.",
+    "커브 모양대로 면이 부드럽게 안 꺾여요 → Channel Box의 Extrude 노드에서 Divisions 값을 늘린다.",
+    "단면 크기가 일정하게 줄어들지 않아요 → Taper 속성을 조절하거나 Taper Curve 옵션을 점검한다."
   ],
   "related": [
     "Curve Warp",
@@ -98,10 +94,13 @@
     "Polygon Mesh"
   ],
   "at": "2026-11-08T10:12:56.024816+00:00",
-  "improved_at": "2026-12-21T22:16:58.480109+00:00",
-  "improve_note": "한국어 문체를 자연스럽게 다듬고 오탈자를 수정함.",
+  "improved_at": "2026-12-24T21:29:31.149154+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 잘못된 메뉴 경로(Surfaces → Extrude)를 Edit Mesh → Extrude로 바로잡고, Selected 또는 Generated 옵션 사용 단계와 Divisions, Taper, Twist 조절 과정을 맞춤.",
   "vid_ok": "2026-12-21T16:03:13+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Extrude%20along%20curve"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Extrude%20along%20curve",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:29:31.149154+00:00",
+  "checked_by": "ai-doc"
 }

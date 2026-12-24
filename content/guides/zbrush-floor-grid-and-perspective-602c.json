@@ -5,17 +5,17 @@
   "group": "기본 조작",
   "name": "Floor grid and Perspective",
   "title": "바닥 Grid·원근",
-  "summary": "ZBrush에서 Floor Grid와 Perspective를 켜고 설정하여 공간감을 파악하고 정확한 비율로 모델링을 진행하는 방법입니다.",
+  "summary": "ZBrush에서 Draw 메뉴의 Floor Grid와 LightBox를 활용해 기준 격자를 켜고 레퍼런스 이미지를 정렬하여 정확한 비율로 모델링을 진행하는 방법입니다.",
   "when": [
-    "인체나 사물의 전체적인 비례와 밸런스를 확인할 때",
-    "바닥면을 기준으로 오브젝트의 위치와 방향을 정렬할 때",
-    "카메라 렌즈 왜곡을 고려한 사실적인 뷰를 만들 때"
+    "참조 이미지를 배경에 띄우고 그에 맞춰 스컬프팅을 진행할 때",
+    "바닥면과 축을 기준으로 오브젝트의 위치를 정확하게 맞출 때",
+    "저장한 Grid Preset을 LightBox를 통해 불러와 작업 환경을 구성할 때"
   ],
   "steps": [
-    "Transform 메뉴에서 Perspective를 켜거나 Hotkey P를 누른다.",
-    "Draw 메뉴에서 Floor를 켜거나 Hotkey Shift+P를 누른다.",
-    "Draw 메뉴에서 Focal Length와 Grid Size 값을 조절하여 화각과 격자 간격을 맞춘다.",
-    "Viewport 우측의 네비게이션 바에서 축 방향 격자 버튼을 클릭해 표시 방향을 바꾼다."
+    "Draw 패널에서 Floor를 클릭해 바닥 격자를 활성화한다.",
+    "Draw 메뉴의 Floor Grid 항목에서 축 버튼을 클릭해 원하는 방향의 격자를 켠다.",
+    "Elevation 슬라이더를 조절하여 모델과 격자의 상대적인 높이를 맞춘다.",
+    "LightBox를 열어 저장해 둔 Grid Preset을 불러오거나 Open and Save 버튼으로 설정을 관리한다."
   ],
   "params": [
     {
@@ -41,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "인체 모델링 비율 맞추기",
+      "title": "레퍼런스 이미지 배치 및 정렬",
       "steps": [
-        "Perspective를 켜서 실제 사람을 보듯 원근감을 부여한다.",
-        "Floor Grid를 켜고 발이 닿는 바닥면의 기준선을 확인한다.",
-        "Focal Length 값을 조절해 인체의 왜곡을 자연스럽게 맞춘다."
+        "Draw 패널의 Floor Grid 설정을 열고 이미지를 로드한다.",
+        "Scale과 Offset 슬라이더를 조절해 이미지의 크기와 위치를 맞춘다.",
+        "Adjust 창을 열어 이미지의 자르기나 대비를 보정한다."
       ]
     },
     {
-      "title": "바닥에 안착하는 하드서브젝트 배치",
+      "title": "격자 높이 및 스냅 설정",
       "steps": [
-        "Draw 메뉴의 Floor 설정에서 Z축 방향 격자를 활성화한다.",
-        "오브젝트의 피벗이 바닥면에 오도록 위치를 정렬한다.",
-        "정면과 측면 뷰로 전환하여 격자와 정렬 상태를 검수한다."
+        "Elevation 값을 조절하여 격자가 모델의 중심을 지나거나 바닥에 오도록 설정한다.",
+        "Snap 기능을 켜서 격자를 오브젝트 바운딩 박스 뒤쪽으로 이동시킨다.",
+        "배경 이미지 지원용으로 격자의 위치를 고정한다."
       ]
     },
     {
-      "title": "투시 왜곡 제어하며 세부 스컬프팅하기",
+      "title": "투사 선과 투명도 조절",
       "steps": [
-        "얼굴 등 정밀한 형태를 잡을 때는 Perspective를 끈다.",
-        "오소그래픽 뷰로 전환하여 비례의 왜곡을 방지한다.",
-        "전체적인 실루엣 검증 단계에서 다시 Perspective를 켠다."
+        "PLine 옵션을 켜서 커서에서 작업 평면으로 향하는 투사 선을 표시한다.",
+        "Frame Opacity 슬라이더로 모든 격자의 전체 투명도를 조절한다.",
+        "PLine Opacity를 조정해 축 선의 선명도를 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "원근감을 끈 채로 인체 스컬프팅 진행 → 얼굴이나 상체가 지나치게 커지는 왜곡이 발생하므로 작업 중 수시로 Perspective를 켜서 확인한다.",
-    "바닥 격자 기준선과 모델의 피벗이 어긋남 → 오브젝트가 공중에 떠 있거나 바닥을 파고들므로 Gizmo 3D를 이용해 모델을 바닥면으로 정렬한다.",
-    "Focal Length를 지나치게 낮게 설정 → 극단적인 왜곡이 생겨 비례 파악이 어려워지므로 기본값 부근에서 조절한다."
+    "이미지가 Grid 영역을 벗어남 → 직접 100% 이상으로 키울 수 없으므로 Grid Size 값을 먼저 늘린 뒤 Scale을 조절한다.",
+    "격자가 모델을 가리거나 시야를 방해함 → Elevation 슬라이더 값을 -1이나 0으로 바꿔 위치를 재조정한다.",
+    "LightBox에서 Grid가 보이지 않음 → 레퍼런스 Preset을 ZBrush 4R5/ZGrids 폴더에 저장했는지 확인한다."
   ],
   "related": [
     "Gizmo 3D",
@@ -105,10 +105,13 @@
     "defects": [],
     "fix_hint": "공식 메뉴 경로와 단축키(Shift+P, P)가 정확하며 실무에서 바로 적용할 수 있도록 잘 작성되었습니다."
   },
-  "improved_at": "2026-12-21T20:36:29.571151+00:00",
-  "improve_note": "단계 순서를 정돈하고 UI 경로와 단축키를 명확히 다듬었음",
+  "improved_at": "2026-12-24T21:29:10.791668+00:00",
+  "improve_note": "문서의 실제 UI 경로와 슬라이더 기능(Draw>Floor Grid, Elevation, Snap, PLine, Frame Opacity 등)을 반영하여 단계와 실수를 수정함.",
   "vid_ok": "2026-12-21T18:02:09+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Floor%20grid%20and%20Perspective"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Floor%20grid%20and%20Perspective",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:29:10.791668+00:00",
+  "checked_by": "ai-doc"
 }

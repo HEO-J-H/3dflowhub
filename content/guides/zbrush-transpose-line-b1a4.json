@@ -5,18 +5,17 @@
   "group": "기본 조작",
   "name": "Transpose line",
   "title": "Transpose — 이동·회전·크기",
-  "summary": "ZBrush Transpose line은 Mask와 조합하여 모델을 이동, 회전, 스케일 조절하거나 비틀 수 있는 비선형 편집 도구입니다. 스컬프팅 중 포즈를 바꾸거나 비율을 수정할 때 사용합니다.",
+  "summary": "ZBrush Transpose Preferences 설정과 Transpose line을 활용해 모델 변형을 제어하는 기능입니다. 스컬프팅 과정에서 포즈를 수정하거나 인터페이스를 조절할 때 사용합니다.",
   "when": [
-    "스컬프팅 중 특정 부위의 각도나 포즈를 바꿀 때",
-    "모델의 전체적인 비율과 길이를 늘리고 줄일 때",
-    "특정 축을 기준으로 정확하게 회전시킬 때"
+    "스컬프팅 중인 모델의 특정 부위 포즈나 각도를 바꿀 때",
+    "Transpose line의 크기나 축 길이를 환경에 맞춰 조정할 때",
+    "Mask 영역의 경계 흐림이나 날카로움을 조절할 때"
   ],
   "steps": [
-    "Hotkey W, E, R을 눌러 Move, Scale, Rotate 중 원하는 변형 모드를 선택한다.",
-    "모델 표면 위를 드래그하여 Transpose line을 생성한다.",
-    "Transpose line의 끝점을 드래그하여 이동, 회전, 스케일을 적용한다.",
-    "중간 원을 드래그하여 축의 피벗 위치를 관절 부위로 이동한다.",
-    "Ctrl 키를 누른 채 드래그하여 Mask를 칠한 뒤 Transpose line을 사용해 선택 부위만 변형한다."
+    "Hotkey W, E, R 키를 눌러 Transpose 기능을 활성화한다.",
+    "모델 표면에서 드래그해 Transpose line을 생성한다.",
+    "라인의 끝점이나 중간 원을 드래그해 모델을 이동, 회전, 스케일 조절한다.",
+    "Transpose Preferences의 Circles Radius나 Axis Length로 라인의 표시 방식을 조절한다."
   ],
   "params": [
     {
@@ -42,34 +41,32 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 팔 포즈 수정하기",
+      "title": "캐릭터 팔 각도 수정하기",
       "steps": [
-        "Ctrl 키를 눌러 팔을 제외한 몸통 부위에 Mask를 칠한다.",
-        "Rotate 모드를 선택하고 어깨 부위에 Transpose line을 드래그하여 배치한다.",
-        "끝점을 드래그하여 팔의 각도를 회전시킨다."
+        "Ctrl 키를 눌러 팔을 제외한 부위에 Mask를 칠한다.",
+        "어깨 부위에 Transpose line을 드래그하여 배치한다.",
+        "라인을 드래그하여 팔의 회전 각도를 바꾼다."
       ]
     },
     {
-      "title": "뿔이나 꼬리 길이 늘리기",
+      "title": "Transpose line 크기 조절하기",
       "steps": [
-        "Move 모드를 선택한다.",
-        "뿔의 끝에서 시작점까지 Transpose line을 길게 그린다.",
-        "끝점을 드래그하여 뿔의 길이를 늘린다."
+        "Preferences 메뉴의 Transpose로 이동한다.",
+        "Circles Radius 슬라이더를 조절하여 라인 끝 원의 크기를 바꾼다."
       ]
     },
     {
-      "title": "캐릭터 전체 키 조절하기",
+      "title": "축 방향 고정하기",
       "steps": [
-        "Mask가 없는 상태에서 Scale 모드를 선택한다.",
-        "발끝부터 정수리까지 수직으로 Transpose line을 그린다.",
-        "상단 끝점을 드래그하여 전체 비율을 조절한다."
+        "Align ActionLine To Axis 옵션을 켠다.",
+        "Transpose line이 그려진 점과 동일한 축을 유지하도록 설정한다."
       ]
     }
   ],
   "mistakes": [
-    "Mask가 없는 상태에서 전체 모델이 변형됨 → Ctrl 키로 변형할 부위 외의 영역을 먼저 마스킹한다.",
-    "Transpose line의 피벗 위치가 잘못 지정됨 → 중간 원을 정확한 관절 위치로 이동시킨 뒤 회전한다.",
-    "라인이 엉뚱한 방향으로 생성됨 → 드래그 시 카메라 시점을 정면이나 측면으로 맞춘 후 다시 그린다."
+    "Transpose line의 끝점이 모델 표면에 붙지 않음 → Snap Max distance 값을 조절하여 커서와 모델 간의 스냅 거리를 맞춘다.",
+    "회전 시 원하는 각도로 딱 맞춰지지 않음 → Shift 키를 누른 채 회전하여 Rotation Steps 설정에 따라 스냅되도록 한다.",
+    "Mask 가장자리가 너무 날카로움 → Ctrl+클릭으로 Mask를 칠한 뒤 Mask Blur Strength 값을 높여 부드럽게 만든다."
   ],
   "related": [
     "Masking",
@@ -108,10 +105,13 @@
     ],
     "fix_hint": "ZBrush 툴 조작 가이드 작성 시 단축키와 메뉴명을 명확히 하고, 시각 자료 배치 위치를 함께 안내하세요."
   },
-  "improved_at": "2026-12-21T20:36:59.707039+00:00",
-  "improve_note": "ZBrush Transpose line의 단계와 실수를 자연스러운 한국어로 다듬고 맞춤법과 표현을 정돈함.",
+  "improved_at": "2026-12-24T21:29:15.981191+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 Transpose Preferences 세부 설정과 옵션 동작 방식을 반영해 단계를 정비하고 오류를 수정함",
   "vid_ok": "2026-12-21T17:02:37+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Transpose%20line"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Transpose%20line",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:29:15.981191+00:00",
+  "checked_by": "ai-doc"
 }

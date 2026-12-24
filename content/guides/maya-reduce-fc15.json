@@ -5,17 +5,18 @@
   "group": "모델링",
   "name": "Reduce",
   "title": "Reduce — 폴리곤 줄이기",
-  "summary": "Maya의 Reduce 기능은 모델의 외형 실루엣을 유지하며 폴리곤 개수를 줄여주는 최적화 도구입니다. 하이폴리곤 스캔 데이터나 복잡한 지오메트리의 용량을 줄여 작업 속도를 높일 때 사용합니다.",
+  "summary": "Maya의 Reduce 기능은 비율, 정점, 삼각형 개수를 기준으로 메시의 폴리곤을 자동으로 줄여주는 최적화 도구입니다. 게임 엔진용 LOD 모델 제작이나 3D 스캔 데이터 정리에 사용합니다.",
   "when": [
-    "스캔 데이터나 고밀도 스컬프팅 모델의 폴리곤 수를 줄여 Viewport 성능을 확보할 때",
-    "게임 엔진이나 실시간 렌더러에 올리기 위해 가벼운 모델이 필요할 때",
-    "불필요하게 촘촘한 평면 및 완만한 곡면 영역의 면을 정리할 때"
+    "3D 레이저 스캔으로 얻은 고밀도 모델의 폴리곤 데이터 세트를 간소화할 때",
+    "상호작용 비디오 게임에서 LOD 표시에 쓰일 저해상도 복사본을 만들 때",
+    "폴리곤 메시 전체나 특정 영역의 전체 폴리곤 개수를 줄여 Viewport 성능을 높일 때"
   ],
   "steps": [
-    "폴리곤을 줄일 오브젝트를 선택한다.",
-    "Modeling 메뉴 세트에서 Mesh → Reduce를 클릭한다.",
-    "채널박스나 속성 편집기에서 polyReduce 노드의 Reduction Percentage 값을 조절한다.",
-    "Viewport에서 실루엣이 유지되는지 확인하고 수치를 확정한다."
+    "줄이고자 하는 메시의 면을 선택하거나 전체 오브젝트를 선택한다.",
+    "Modeling 메뉴 세트에서 Mesh → Reduce 옵션 상자를 클릭한다.",
+    "Reduction Percentage, 목표 정점 수, 또는 목표 삼각형 수 중 원하는 줄이기 방식을 설정한다.",
+    "원본과 비교를 위해 Keep Original 옵션을 켠 뒤 Reduce 버튼을 클릭한다.",
+    "Viewport에 생성된 polyReduce 노드의 속성을 조절해 결과물을 확인한다."
   ],
   "params": [
     {
@@ -41,33 +42,33 @@
   ],
   "examples": [
     {
-      "title": "고밀도 스캔 모델 용량 줄이기",
+      "title": "3D 스캔 데이터 단순화",
       "steps": [
-        "스캔 데이터 오브젝트를 선택한다.",
-        "Mesh → Reduce를 실행한다.",
-        "Reduction Percentage를 높여 폴리곤을 줄인다."
+        "스캔한 고밀도 폴리곤 모델을 선택한다.",
+        "Mesh → Reduce 옵션에서 Keep Original을 켜고 Reduce를 실행한다.",
+        "polyReduce 노드 속성에서 줄이기 비율을 조절한다."
       ]
     },
     {
-      "title": "배경 소품 LOD 제작",
+      "title": "LOD 모델 제작",
       "steps": [
-        "원본 배경 오브젝트를 복제한다.",
-        "Mesh → Reduce를 실행해 최적화 버전을 만든다.",
-        "Keep Border 옵션을 켜서 이음새 변형을 막는다."
+        "원본 메시를 선택하고 Mesh → Reduce를 실행한다.",
+        "목표 삼각형 개수나 비율을 지정해 저해상도 복사본을 만든다.",
+        "원본 옆에 생성된 결과물을 확인한다."
       ]
     },
     {
-      "title": "게임 엔진용 최적화",
+      "title": "부분 폴리곤 줄이기",
       "steps": [
-        "캐릭터나 소품 오브젝트를 선택한다.",
-        "Triangle Limit 옵션을 켜서 목표 삼각형 개수를 직접 지정한다."
+        "메시에서 줄이고 싶은 특정 면들을 선택한다.",
+        "Mesh → Reduce를 실행해 선택된 영역 위주로 폴리곤을 줄인다."
       ]
     }
   ],
   "mistakes": [
-    "폴리곤을 과도하게 줄여 실루엣이 깨진다 → Reduction Percentage 값을 낮추거나 Keep Border 옵션을 켠다.",
-    "작업 후 UV 매핑이 일그러진다 → Preserve UVs 옵션을 켜서 UV 왜곡을 방지한다.",
-    "히스토리가 남아 파일 용량이 무겁다 → Edit → Delete by Type → History를 실행해 노드를 정리한다."
+    "줄인 버전에서 페인트 가중치를 칠하려고 한다 → 원본 오브젝트를 선택하고 Keep Original 옵션이 켜진 상태에서 칠해야 한다.",
+    "경계면이나 이음새가 변형된다 → Feature Preservation 섹션의 옵션을 1.0으로 설정하거나 Keep Original 및 관련 옵션을 조정한다.",
+    "비평면 폴리곤이 왜곡된다 → 비평면 폴리곤을 미리 정리하거나 Preserve quads 슬라이드 값을 낮춘다."
   ],
   "related": [
     "Decimate",
@@ -95,10 +96,13 @@
     "Reduce"
   ],
   "at": "2026-11-08T08:52:53.038082+00:00",
-  "improved_at": "2026-12-21T20:37:02.565095+00:00",
-  "improve_note": "메뉴 경로를 표준 화살표 표기로 다듬고, 불필요한 수식어를 줄여 문장을 간결하게 정리함",
+  "improved_at": "2026-12-24T21:29:18.967433+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 메뉴 경로와 polyReduce 노드 관련 설명, 원본 유지 및 페인트 가중치 주의 사항을 일치시키도록 단계를 수정함.",
   "vid_ok": "2026-12-21T16:22:02+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Reduce"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Reduce",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:29:18.967433+00:00",
+  "checked_by": "ai-doc"
 }

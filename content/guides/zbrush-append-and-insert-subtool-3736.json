@@ -5,18 +5,17 @@
   "group": "SubTool",
   "name": "Append and Insert SubTool",
   "title": "Append·Insert",
-  "summary": "ZBrush의 Append와 Insert SubTool 기능으로 현재 선택된 모델에 새로운 3D 오브젝트를 추가하는 방법을 다룬다. 캐릭터에 소품을 따로 붙이거나 복잡한 파츠를 독립된 레이어로 관리할 때 쓴다.",
+  "summary": "ZBrush의 Append와 Insert SubTool 기능으로 새로운 3D 오브젝트를 서브툴 목록에 추가하는 방법을 다룬다. 캐릭터 모델에 모자나 무기 같은 소품을 독립된 파츠로 붙여서 관리할 때 쓴다.",
   "when": [
-    "캐릭터에 안경이나 모자 같은 소품을 독립된 레이어로 추가할 때",
-    "갑옷이나 의상의 각 파츠를 따로 관리하며 세부 디테일을 조각할 때",
-    "기본 도형을 불러와 새로운 몬스터의 뿔이나 날개 구조를 붙일 때"
+    "캐릭터에 안경이나 투구 같은 소품을 독립된 레이어로 추가할 때",
+    "복잡한 의상 파츠를 별도의 서브툴로 분리해 세부 조각을 진행할 때",
+    "기본 도형을 불러와 몬스터의 뿔이나 날개 구조를 붙일 때"
   ],
   "steps": [
-    "Tool 팔레트나 우측 Tray에서 SubTool 패널을 연다.",
-    "SubTool 패널 하단의 Append 버튼을 누른다.",
-    "목록에서 추가할 3D 오브젝트나 기본 도형을 선택한다.",
-    "SubTool 목록에서 새로 추가된 서브툴을 선택한다.",
-    "Gizmo 3D를 켜서 오브젝트의 위치와 크기를 조절한다."
+    "Tool Palette에서 SubTool sub-palette를 연다.",
+    "목록 아래의 Append 또는 Insert 버튼을 누른다.",
+    "팝업 창에서 추가할 모델을 선택한다.",
+    "SubTool 목록 끝이나 선택한 서브툴 바로 아래에 추가된 새 오브젝트를 확인한다."
   ],
   "params": [
     {
@@ -45,29 +44,30 @@
       "title": "캐릭터 머리에 뿔 장식 추가하기",
       "steps": [
         "SubTool 패널에서 바디 메쉬를 선택한다.",
-        "Append 버튼을 누르고 Cylinder 3D를 불러온다.",
-        "Gizmo 3D로 실린더를 머리 부근으로 옮긴다."
+        "Append 버튼을 누르고 팝업에서 모델을 고른다.",
+        "목록의 마지막에 추가된 새 서브툴을 확인한다."
       ]
     },
     {
-      "title": "로봇 모델에 볼트 소품 배치하기",
+      "title": "선택한 파츠 바로 아래에 소품 삽입하기",
       "steps": [
-        "Append 버튼을 눌러 작은 Sphere 3D를 추가한다.",
-        "배치할 위치로 이동시킨 뒤 Duplicate 버튼으로 개체를 복제한다."
+        "기준이 될 서브툴을 목록에서 선택한다.",
+        "Insert 버튼을 누르고 팝업에서 추가할 모델을 고른다.",
+        "선택한 서브툴 바로 아래에 새 오브젝트가 들어간 것을 확인한다."
       ]
     },
     {
-      "title": "의상 파츠 분리 후 편집하기",
+      "title": "ZBrush 기본 도형을 폴리메쉬로 변환하기",
       "steps": [
-        "전체 툴에서 의상 파츠를 Insert 기능으로 끼워 넣는다.",
-        "SubTool 목록에서 해당 파츠만 활성화해 개별 조각한다."
+        "Append나 Insert 버튼으로 팝업에서 ZBrush Primitives를 고른다.",
+        "선택한 기본 도형이 자동으로 폴리메쉬로 변환되는 것을 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "추가한 오브젝트가 안 보임 → Append 직후 화면 밖에 위치한 상태이므로 F 키를 눌러 Viewport 중앙에 맞춘다.",
-    "조각이 엉뚱한 곳에 됨 → SubTool 패널에서 편집할 대상이 파란색으로 선택되었는지 확인한다.",
-    "대칭 작업이 틀어짐 → 새로 불러온 기본 도형의 중심축이 어긋난 상태이므로 Geometry 패널에서 축을 정돈한다."
+    "추가한 오브젝트가 안 보임 → SubTool 목록에 새 오브젝트가 제대로 추가되었는지 눈 아이콘과 목록을 확인한다.",
+    "서브툴 순서가 뒤섞임 → AutoReorder 기능을 쓰거나 화살표 아이콘으로 위치를 조정한다.",
+    "기본 도형이 조각되지 않음 → Primitives가 폴리메쉬로 변환되었는지 Tool 상태를 확인한다."
   ],
   "related": [
     "SubTool",
@@ -97,10 +97,13 @@
     "defects": [],
     "fix_hint": "공식 UI 명칭과 핵심 단축키를 정확히 유지하면서 실무 예시와 트러블슈팅을 직관적으로 구성합니다."
   },
-  "improved_at": "2026-12-21T20:37:29.229125+00:00",
-  "improve_note": "SubTool 패널 열기 단계의 표현을 정돈하고 UI 흐름을 자연스럽게 다듬음",
+  "improved_at": "2026-12-24T21:29:23.617425+00:00",
+  "improve_note": "공식 문서의 SubTool, Append, Insert, ZBrush Primitives 자동 변환 내용을 반영해 단계를 정돈함.",
   "vid_ok": "2026-12-21T19:42:19+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Append%20and%20Insert%20SubTool"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Append%20and%20Insert%20SubTool",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:29:23.617425+00:00",
+  "checked_by": "ai-doc"
 }

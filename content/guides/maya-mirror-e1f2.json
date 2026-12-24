@@ -5,17 +5,18 @@
   "group": "모델링",
   "name": "Mirror",
   "title": "Mirror — 대칭",
-  "summary": "Mirror는 선택한 폴리곤 오브젝트를 지정 축을 기준으로 대칭 복제해 좌우 대칭 모델을 만들 때 사용하는 기능입니다.",
+  "summary": "Maya의 Mirror 기능을 이용해 선택한 폴리곤 오브젝트를 특정 축 기준으로 대칭 복제하고 정점을 병합하는 방법입니다. 반쪽 모델링으로 대칭 형태를 빠르게 완성하거나 Instance 복제를 할 때 사용합니다.",
   "when": [
     "반쪽만 모델링하고 전체 형태를 빠르게 완성하고 싶을 때",
     "대칭 구조가 필요한 캐릭터나 기계 부품을 만들 때",
-    "이미 만든 메시에 반대쪽을 추가로 만들고 싶을 때"
+    "이미 만든 메시에 반대쪽 대칭 요소를 추가로 만들고 싶을 때"
   ],
   "steps": [
     "대칭 복제할 폴리곤 오브젝트를 선택한다.",
-    "Modeling 메뉴 세트에서 Mesh → Mirror 를 연다.",
-    "옵션 창에서 Axis와 Merge 설정을 지정한다.",
-    "Apply 버튼을 눌러 대칭 복제를 실행한다."
+    "상단 메뉴 세트를 Modeling으로 변경한다.",
+    "Mesh → Mirror 항목의 옵션 상자(□)를 연다.",
+    "Mirror Axis와 Merge Settings 등 필요한 옵션을 설정한다.",
+    "Mirror 버튼을 눌러 대칭 복제를 실행한다."
   ],
   "params": [
     {
@@ -48,31 +49,31 @@
       "title": "반쪽 캐릭터 모델링",
       "steps": [
         "반쪽 몸통을 모델링한 뒤 선택한다.",
-        "Mesh → Mirror 메뉴에서 Axis를 X로 설정한다.",
-        "Merge를 켜고 Threshold를 지정해 실행한다."
+        "Mesh → Mirror 옵션 창을 연다.",
+        "Mirror Axis를 X로 설정하고 Combine with Original을 켠다."
       ]
     },
     {
-      "title": "대칭 파이프 만들기",
+      "title": "독립된 오브젝트 대칭 복제",
       "steps": [
-        "한쪽 파이프를 모델링한 뒤 선택한다.",
-        "Mesh → Mirror 메뉴에서 Axis를 Y로 선택한다.",
-        "Merge를 끄고 Apply를 눌러 반대쪽 파이프를 만든다."
+        "대칭 복제할 오브젝트를 선택한다.",
+        "Mesh → Mirror 옵션에서 Geometry Type을 Copy로 설정한다.",
+        "Combine with Original을 끄고 Mirror를 실행한다."
       ]
     },
     {
-      "title": "자동차 문 대칭 복제",
+      "title": "Instance 대칭 배치",
       "steps": [
-        "자동차 측면 메시를 선택한다.",
-        "Mesh → Mirror 옵션에서 올바른 축을 지정한다.",
-        "Apply를 눌러 반대편 문을 생성한다."
+        "복제할 오브젝트를 선택한다.",
+        "Mesh → Mirror 옵션에서 Geometry Type을 Instance로 지정한다.",
+        "Mirror 축과 방향을 설정한 뒤 실행한다."
       ]
     }
   ],
   "mistakes": [
-    "피벗 위치가 원점에 있지 않음 → 대칭 결과가 어긋난다. 피벗을 오브젝트의 대칭 기준점으로 이동한다.",
-    "Merge 옵션을 켜지 않음 → 복제된 정점이 겹친다. Merge를 활성화하고 Threshold를 조정한다.",
-    "법선이 뒤집힘 → 면이 검게 보인다. 옵션에서 Flip Normals를 켠다."
+    "대칭 축이 어긋남 → Mirror Axis Position 설정을 World 또는 Object로 변경해 기준 위치를 맞춘다.",
+    "중앙 정점이 합쳐지지 않음 → Border를 Merge border vertices로 설정하고 Merge Threshold 값을 조절한다.",
+    "절단면의 면이 사라짐 → Cut Geometry 옵션을 확인해 잘려나가는 면이 있는지 파악한다."
   ],
   "related": [
     "Duplicate Special",
@@ -95,10 +96,13 @@
     "Mirror"
   ],
   "at": "2026-11-08T02:52:32.645401+00:00",
-  "improved_at": "2026-12-21T20:35:20.759031+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-24T21:28:56.881278+00:00",
+  "improve_note": "공식 문서의 Geometry Type, Mirror Axis Position, Merge Settings 옵션 구조를 반영해 잘못된 파라미터 이름을 수정하고 메뉴 경로와 단계를 보완함",
   "vid_ok": "2026-12-21T19:22:56+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Mirror"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Mirror",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:28:56.881278+00:00",
+  "checked_by": "ai-doc"
 }

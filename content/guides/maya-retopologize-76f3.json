@@ -5,18 +5,19 @@
   "group": "모델링",
   "name": "Retopologize",
   "title": "Retopologize — 자동 리토폴로지",
-  "summary": "Maya의 Retopologize 기능으로 고해상도 스캔 데이터나 스컬프팅 메쉬를 애니메이션에 적합한 사각형 Topology로 재배치합니다. 스컬프팅 모델을 정리하거나 Base Topology를 자동 생성할 때 씁니다.",
+  "summary": "Maya의 Retopologize 기능으로 불규칙한 메쉬의 Topology를 사각형 구조로 자동 재배치합니다. 수동 모델링 작업을 줄이고 정돈된 Topology가 필요할 때 씁니다.",
   "when": [
-    "ZBrush나 Mudbox에서 스컬프팅한 하이폴리곤 캐릭터를 리깅하고 애니메이션할 때",
-    "3D 스캔 데이터의 불규칙하고 무거운 삼각형 메쉬를 가볍고 정돈된 구조로 정리할 때",
-    "수동 Quad Draw 작업 전에 빠르고 정확하게 Base Topology를 자동 생성할 때"
+    "스컬프팅 메쉬나 3D 스캔 데이터의 불규칙한 구조를 사각형으로 정리할 때",
+    "수동 Quad Draw 작업 전에 Base Topology를 빠르게 생성할 때",
+    "전체 메쉬를 한 번에 균일한 Topology로 리토폴로지할 때"
   ],
   "steps": [
-    "정리할 하이폴리곤 메쉬를 Viewport에서 선택합니다.",
-    "상단 메뉴 세트를 Modeling으로 변경합니다.",
-    "메뉴 바에서 Mesh → Retopologize 옵션 박스를 엽니다.",
-    "Target Face Count 및 Symmetry 값을 지정합니다.",
-    "Retopologize 버튼을 눌러 실행합니다."
+    "정리할 메쉬를 선택합니다.",
+    "Modeling 메뉴 세트로 전환합니다.",
+    "Mesh → Retopologize 옵션 상자를 엽니다.",
+    "Preprocess Mesh와 Keep Original 등의 설정을 지정합니다.",
+    "Retopologize를 실행하여 결과를 생성합니다.",
+    "작업 완료 후 Edit → Delete by Type → History를 실행해 히스토리를 정리합니다."
   ],
   "params": [
     {
@@ -46,34 +47,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 스컬프팅 메쉬 자동 정리",
+      "title": "밀도가 높은 메쉬 자동 정리",
       "steps": [
-        "외부에서 가져온 하이폴리곤 캐릭터 오브젝트를 선택합니다.",
-        "Mesh → Retopologize 메뉴를 실행합니다.",
-        "Target Face Count를 조절해 Low-Poly 메쉬를 얻습니다."
+        "하이폴리곤 메쉬를 선택하고 Mesh → Retopologize 옵션을 엽니다.",
+        "Preprocess Mesh를 켜서 연산 속도를 높이고 성공 확률을 높입니다.",
+        "Retopologize를 실행해 사각형 메쉬로 변환합니다."
       ]
     },
     {
-      "title": "대칭 구조 오브젝트 Retopology",
+      "title": "하드 서페이스 모델의 각진 형태 유지",
       "steps": [
-        "중앙 기준으로 대칭인 크리처 모델을 선택합니다.",
-        "Retopologize 옵션에서 Symmetry 축을 지정합니다.",
-        "대칭이 유지된 사각형 Topology 결과물을 확인합니다."
+        "하드 서페이스 모델을 선택한 후 옵션을 엽니다.",
+        "Topology Regularity와 Face Uniformity를 높이고 Anisotropy를 낮춥니다.",
+        "모든 페이스가 사각형으로 변환된 결과를 확인합니다."
       ]
     },
     {
-      "title": "스캔 데이터 Topology 최적화",
+      "title": "UV 전송을 통한 원본 속성 유지",
       "steps": [
-        "불규칙한 삼각형 구조의 3D 스캔 메쉬를 선택합니다.",
-        "Adaptivity 옵션을 높여 디테일 보존율을 조절합니다.",
-        "애니메이션 작업에 알맞은 균일한 사각형 메쉬로 변환합니다."
+        "원본 메쉬와 리토폴로지된 메쉬를 순서대로 선택합니다.",
+        "Mesh → Transfer Attributes를 실행합니다.",
+        "원본의 UV를 새 메쉬로 전달합니다."
       ]
     }
   ],
   "mistakes": [
-    "스케일 값이 틀어져 결과물이 왜곡됨 → Modify → Freeze Transformations를 실행해 스케일을 1로 고정합니다.",
-    "오류가 발생함 → Edit → Delete by Type → History로 히스토리를 정리한 후 다시 시도합니다.",
-    "목표 폴리곤 수가 너무 적어 디테일이 무너짐 → Target Face Count 값을 높이거나 Adaptivity 옵션을 조절합니다."
+    "Maya 2020 이전의 polyRetopo 노드가 남아 있음 → Delete History를 실행해 히스토리를 지운 후 다시 시도한다.",
+    "밀도가 높은 메쉬에서 작업이 멈춘 것처럼 보임 → 출력 창(Output window)을 열어 진행 상황을 확인하거나 Esc 키로 취소한다.",
+    "작업 후 메쉬 연산이 계속 반복됨 → 즉시 히스토리를 삭제(Edit → Delete by Type → History)하여 불필요한 재연산을 방지한다."
   ],
   "related": [
     "Quad Draw",
@@ -102,10 +103,13 @@
     "Retopologize"
   ],
   "at": "2026-11-08T08:42:41.722719+00:00",
-  "improved_at": "2026-12-21T20:36:33.250724+00:00",
-  "improve_note": "메뉴 경로와 단계 번호를 정돈하고 한국어 표현을 자연스럽게 다듬음",
+  "improved_at": "2026-12-24T21:29:13.552052+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 단계 순서와 히스토리 삭제 권장 사항을 정확하게 맞추어 수정함",
   "vid_ok": "2026-12-21T18:02:09+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Retopologize"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Retopologize",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:29:13.552052+00:00",
+  "checked_by": "ai-doc"
 }

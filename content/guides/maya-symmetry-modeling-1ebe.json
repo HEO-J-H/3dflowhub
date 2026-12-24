@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "Symmetry modeling",
   "title": "Symmetry — 대칭 편집",
-  "summary": "Maya의 Symmetry 기능을 사용하여 한쪽을 수정하면 반대쪽이 실시간으로 대칭 반영되도록 만드는 방법을 설명합니다. 캐릭터나 대칭형 메카닉 모델링 작업 시간을 줄일 때 유용합니다.",
+  "summary": "Maya의 MASH Symmetry 기능을 사용하여 네트워크를 대칭으로 반사하고 기준점을 설정하는 방법을 설명합니다. MASH 네트워크의 대칭 정렬 작업 시간을 줄일 때 유용합니다.",
   "when": [
-    "인간형 캐릭터나 크리처의 얼굴 및 바디 Topology를 잡을 때",
-    "좌우가 완벽히 대칭인 메카닉 파츠나 무기를 모델링할 때",
-    "UV 펼치기 전, 대칭 상태에서 한쪽만 수정해 작업 시간을 단축할 때"
+    "MASH 네트워크로 생성된 객체들을 대칭으로 배치할 때",
+    "바운딩 박스나 미러 플레인을 기준으로 대칭 기준점을 잡을 때",
+    "Strength Map을 사용해 대칭 효과의 범위를 제어할 때"
   ],
   "steps": [
-    "오브젝트를 선택한 상태에서 Modeling Toolkit 패널을 연다.",
-    "패널 하단의 Symmetry 설정을 찾는다.",
-    "드롭다운 메뉴에서 원하는 대칭 축을 지정한다.",
-    "Viewport에서 요소를 선택하고 이동해 대칭 편집 결과를 확인한다."
+    "애니메이션(Animation) 메뉴 세트에서 MASH 생성 메뉴를 열어 MASH 네트워크를 만든다.",
+    "아웃라이너에서 MASH_Symmetry 노드를 선택한다.",
+    "Attribute Editor에서 Symmetry Placement 옵션을 선택하여 기준 축을 정한다.",
+    "Axis 항목에서 대칭을 적용할 축을 지정한다."
   ],
   "params": [
     {
@@ -41,34 +41,32 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 얼굴 좌우 대칭 모델링",
+      "title": "MASH 네트워크 대칭 반사",
       "steps": [
-        "중앙선의 버텍스들이 X축 0에 정확히 위치하도록 정렬한다.",
-        "Symmetry 설정을 Object X로 활성화한다.",
-        "한쪽 눈두덩이나 입술 주변의 Vertex를 편집하여 반대쪽이 동시에 움직이는지 확인한다."
+        "MASH 네트워크에 Symmetry 노드를 추가한다.",
+        "Symmetry Placement를 Mirror Plane으로 설정해 대칭 기준점을 만든다.",
+        "Viewport에서 결과가 반사되는지 확인한다."
       ]
     },
     {
-      "title": "HardSurface 무기 대칭 디자인",
+      "title": "바운딩 박스 기준 대칭 적용",
       "steps": [
-        "대칭 기준이 되는 축을 확인하고 Symmetry를 World X로 설정한다.",
-        "익스트루드나 베벨을 사용해 한쪽 면을 돌출시킨다.",
-        "반대편에 동일한 디테일이 대칭 생성되는지 Viewport에서 확인한다."
+        "Symmetry Placement를 Bounding Box +로 변경한다.",
+        "네트워크의 양수 방향 바운딩 박스를 기준으로 대칭을 생성한다."
       ]
     },
     {
-      "title": "비대칭 Topology 보정",
+      "title": "Strength Map 연결하기",
       "steps": [
-        "Symmetry 모드를 Topology로 설정한다.",
-        "오브젝트의 형태가 살짝 틀어졌어도 연결 구조를 따라 대칭 편집을 수행한다.",
-        "대칭 축에서 벗어난 Vertex를 수정해 균형을 맞춘다."
+        "Strength Map 필드에 2D 텍스처를 연결한다.",
+        "Map Projection Axis를 설정하여 맵이 투영되는 축을 맞춘다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트의 피벗이 중심에 없음 → Modify 메뉴에서 Center Pivot을 실행하거나 스냅 기능을 이용해 피벗을 원점으로 이동한다.",
-    "중앙 Vertex가 축에 정확히 붙지 않음 → 웰드 기능을 사용하여 중앙선 Vertex를 하나로 합치거나 허용 오차 값을 조정한다.",
-    "대칭 방향이 반대로 적용됨 → 축 옵션이 올바른 방향으로 선택되어 있는지 확인한다."
+    "대칭 기준이 잘못됨 → Symmetry Placement 옵션을 Mirror Plane이나 Bounding Box로 변경한다.",
+    "오브젝트가 뒤집힘 → Allow Negative Scales 옵션을 활성화한다.",
+    "텍스처가 올바르게 투영되지 않음 → Map Helper에 동일한 텍스처를 할당한다."
   ],
   "related": [
     "Mirror",
@@ -101,10 +99,13 @@
     "defects": [],
     "fix_hint": "Maya Symmetry 기능 설명 시 피벗 위치와 축 설정의 중요성을 명확히 안내하여 실무 활용도를 높이세요."
   },
-  "improved_at": "2026-12-21T20:35:34.515358+00:00",
-  "improve_note": "문장의 종결어미를 다듬고 단계를 명확하게 수정함",
+  "improved_at": "2026-12-24T21:29:01.130886+00:00",
+  "improve_note": "제공된 MASH Symmetry 공식 문서 내용을 바탕으로 기존의 폴리곤 대칭 모델링 내용을 MASH 노드 설정 과정으로 수정함",
   "vid_ok": "2026-12-21T18:42:13+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Symmetry%20modeling"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Symmetry%20modeling",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:29:01.130886+00:00",
+  "checked_by": "ai-doc"
 }

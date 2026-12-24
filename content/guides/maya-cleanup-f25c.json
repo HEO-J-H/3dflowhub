@@ -5,17 +5,18 @@
   "group": "모델링",
   "name": "Cleanup",
   "title": "Cleanup — 메시 정리",
-  "summary": "Maya의 Cleanup 기능은 씬 내 모델링 데이터의 깨진 폴리곤과 중복 정점 등을 진단하고 정리하는 도구입니다. 타사 모델을 임포트하거나 리깅을 준비할 때 씁니다.",
+  "summary": "Maya의 Mesh > Cleanup 기능은 씬 내 모델링 데이터의 깨진 폴리곤과 중복 정점 등을 진단하고 수정하는 도구입니다. 타사 모델을 임포트하거나 리깅을 준비할 때 씁니다.",
   "when": [
     "타사 포맷으로 모델을 임포트한 직후 데이터 오류를 일괄 수정할 때",
     "스킨닝 전 Non-manifold 같은 위상 오류를 검사하고 차단할 때",
     "제로 면적 요소나 불필요한 폴리곤 구조를 정리해 최적화할 때"
   ],
   "steps": [
-    "상단 메뉴 세트를 Modeling으로 변경합니다.",
-    "메뉴 바에서 Mesh → Cleanup을 클릭해 옵션 창을 엽니다.",
-    "작업 모드와 정리할 오류 항목인 Non-manifold geometry나 Faces with zero area를 선택합니다.",
-    "창 하단의 Cleanup 버튼을 눌러 오류 데이터를 일괄 수정합니다."
+    "오브젝트 모드에서 점검할 폴리곤 모델을 선택합니다.",
+    "상단 메뉴에서 Mesh → Cleanup 항목을 클릭해 옵션 창을 엽니다.",
+    "Cleanup Effect에서 오류를 직접 수정하려면 Cleanup matching polygons를 선택합니다.",
+    "Remove Geometry 옵션에서 Non-manifold geometry나 Faces with zero area 같은 점검 항목을 체크합니다.",
+    "창 하단의 Cleanup 버튼을 눌러 메시 데이터를 일괄 정리합니다."
   ],
   "params": [
     {
@@ -43,9 +44,9 @@
     {
       "title": "임포트한 모델의 중복 면 및 0 면적 정돈",
       "steps": [
-        "오브젝트 모드에서 점검할 모델을 선택합니다.",
+        "정리할 메시 오브젝트를 선택합니다.",
         "Mesh → Cleanup 옵션 창을 엽니다.",
-        "Faces with zero area와 Edges with zero length에 체크한 뒤 Cleanup을 실행합니다."
+        "Faces with zero area와 Edges with zero length에 체크한 뒤 실행합니다."
       ]
     },
     {
@@ -61,14 +62,14 @@
       "steps": [
         "정리가 필요한 모델을 선택합니다.",
         "Mesh → Cleanup 옵션 창을 엽니다.",
-        "Faces with 4 or more sides를 체크하고 변환 옵션을 지정한 뒤 Cleanup을 실행합니다."
+        "Fix by Tessellation 옵션을 켜고 대상 면 유형을 지정한 뒤 실행합니다."
       ]
     }
   ],
   "mistakes": [
     "중요한 디테일 면이 함께 지워짐 → Cleanup 실행 전 모델을 복제해 백업 파일을 먼저 만들어 둔다.",
     "전체 씬을 선택한 채 실행해 의도치 않은 오브젝트가 변형됨 → 수정할 대상 메시만 Object Mode에서 단독으로 선택한 뒤 실행한다.",
-    "스킨닝이나 히스토리가 꼬임 → Edit → Delete History를 실행해 히스토리를 지운 뒤 Cleanup을 실행한다."
+    "Instance 오브젝트를 함께 선택해 예기치 않게 동작함 → 원본 오브젝트만 선택해서 정리한다."
   ],
   "related": [
     "Merge",
@@ -96,8 +97,8 @@
     "Cleanup"
   ],
   "at": "2026-11-08T09:02:29.310955+00:00",
-  "improved_at": "2026-12-21T20:37:13.771869+00:00",
-  "improve_note": "메뉴 경로를 화살표 표기로 통일하고 단계 문장을 간결하게 다듬음.",
+  "improved_at": "2026-12-24T21:29:21.366341+00:00",
+  "improve_note": "문서에 기반하여 Cleanup 메뉴 경로와 옵션 설정을 보완하고, 단계와 실수를 자연스러운 한국어로 정돈함",
   "qa_at": "2026-12-14T23:22:31+00:00",
   "qa": {
     "score": 9,
@@ -107,5 +108,8 @@
   "vid_ok": "2026-12-21T19:32:22+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Cleanup"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Cleanup",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T21:29:21.366341+00:00",
+  "checked_by": "ai-doc"
 }
