@@ -5,17 +5,17 @@
   "group": "모델링",
   "name": "Fill Hole",
   "title": "Fill Hole",
-  "summary": "Fill Hole은 선택된 경계 엣지에 면을 생성해 구멍을 메워주는 Maya의 Edit Mesh 기능입니다. 3D 모델링 중 메쉬가 손상되어 구멍이 생겼거나 열린 폴리곤을 복구할 때 씁니다.",
+  "summary": "Maya의 Fill Hole 기능으로 폴리곤 메쉬의 열린 구멍을 자동으로 메우는 방법입니다. 다른 프로그램에서 가져온 모델이 손상되었거나 빈 면을 빠르게 복구할 때 씁니다.",
   "when": [
-    "구멍이 난 메쉬를 빠르게 복구하고 싶을 때",
-    "다각형이 열려 있어 렌더링 오류가 발생할 때",
-    "다른 툴에서 가져온 모델에 누락된 면이 있을 때"
+    "외부 프로그램에서 가져온 모델에 구멍이 뚫려 있을 때",
+    "메쉬 편집 중 손상되어 열린 영역을 메우고 싶을 때",
+    "손상되거나 깨진 폴리곤 모델을 재구축할 때"
   ],
   "steps": [
-    "메쉬의 구멍 주변 엣지를 더블 클릭해 경계 엣지를 전체 선택한다",
-    "상단 메뉴에서 Modeling 세트로 전환한다",
-    "Edit Mesh → Fill Hole을 선택한다",
-    "필요시 채널 박스나 옵션에서 Fill Type을 설정한다"
+    "구멍을 메울 폴리곤 메쉬의 열린 경계 엣지를 선택한다",
+    "상단 메뉴 세트를 Modeling ( F2 )으로 전환한다",
+    "상단 메뉴에서 Mesh → Fill Hole을 선택한다",
+    "구멍에 3개 이상의 변을 가진 새 면이 생성되어 막히는 것을 확인한다"
   ],
   "params": [
     {
@@ -37,32 +37,32 @@
   ],
   "examples": [
     {
-      "title": "구멍 난 캐릭터 얼굴 복구",
+      "title": "외부에서 임포트한 모델의 구멍 메우기",
       "steps": [
-        "얼굴 메쉬에서 구멍 영역을 Edge Loop으로 선택한다",
-        "Edit Mesh → Fill Hole을 실행한다"
+        "다른 Software에서 가져온 메쉬의 뚫린 부분을 찾는다",
+        "구멍 주변의 테두리 엣지를 선택한다",
+        "Mesh → Fill Hole을 실행해 빈 면을 채운다"
       ]
     },
     {
-      "title": "불완전한 건축 모델의 바닥 메우기",
+      "title": "손상된 폴리곤 메쉬 복구",
       "steps": [
-        "바닥 경계 엣지를 전체 선택한다",
-        "Fill Hole 메뉴를 연다"
+        "변형되거나 깨진 영역의 경계 엣지를 선택한다",
+        "Fill Hole 기능으로 열린 공간에 면을 생성한다"
       ]
     },
     {
-      "title": "CAD 데이터의 열린 면 정리",
+      "title": "테두리 엣지 확인 후 구멍 채우기",
       "steps": [
-        "임포트한 메쉬의 끊어진 엣지를 확인한다",
-        "Fill Hole로 빈 영역을 메운다",
-        "Mesh Display → Reverse로 면 방향을 정돈한다"
+        "Display → Polygons → Border Edges를 켜서 끊어진 엣지를 찾는다",
+        "선택한 경계 엣지에 Fill Hole을 적용한다"
       ]
     }
   ],
   "mistakes": [
-    "구멍 경계가 정확히 선택되지 않음 → Edge Loop 전체를 선택하고 다시 시도",
-    "Triangulate 옵션을 켜지 않아 비정상적인 삼각형이 생김 → 옵션에서 Triangulate 활성화",
-    "새 면이 기존 메쉬와 다른 노멀 방향을 가짐 → Mesh Display → Reverse로 수정"
+    "구멍이 메워지지 않음 → 열린 영역이 닫힌 테두리 엣지로 완전히 둘러싸여 있는지 확인한다",
+    "polyCloseBorder 노드가 생성되는 것이 싫음 → Quad Draw 툴을 사용해 노드 생성 없이 구멍을 채운다",
+    "경계 엣지가 잘 보이지 않음 → Display → Polygons → Border Edges를 실행해 테두리 엣지를 강조 표시한다"
   ],
   "related": [
     "Merge Vertex",
@@ -90,10 +90,13 @@
     "Fill Hole"
   ],
   "at": "2026-11-08T02:01:42.026292+00:00",
-  "improved_at": "2026-12-21T13:53:43.467211+00:00",
-  "improve_note": "메뉴 경로와 단계를 실제 Maya 조작법에 맞게 다듬고 한국어 표현을 정돈함",
+  "improved_at": "2026-12-24T19:55:45.449720+00:00",
+  "improve_note": "공식 문서 내용을 반영해 메뉴 경로를 Mesh > Fill Hole로 수정하고, 불확실한 파라미터와 잘못된 Edit Mesh 경로를 바로잡음.",
   "vid_ok": "2026-12-21T17:02:39+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Fill%20Hole"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Fill%20Hole",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T19:55:45.449720+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,18 +5,17 @@
   "group": "에디터",
   "name": "Actor pivot and snapping",
   "title": "액터 피벗·스냅",
-  "summary": "Unreal Engine의 Actor Pivot과 Snapping 기능은 3D 공간에서 오브젝트의 기준점을 조절하고 표면이나 Grid에 정확하게 배치할 때 사용합니다.",
+  "summary": "Unreal Engine의 Edit Pivot 기능은 3D 모델의 기준점 위치를 수동이나 Preset으로 조절하여 회전과 스케일 기준을 바꿀 때 사용합니다.",
   "when": [
-    "건축 시각화에서 벽체나 바닥 타일을 Grid에 맞춰 정렬할 때",
-    "소품의 회전 중심이나 접지면이 달라 피벗을 조절할 때",
-    "오브젝트끼리 틈새 없이 맞닿게 배치해야 할 때"
+    "임포트한 메시의 피벗이 원점에 있어 원하는 중심축을 기준으로 회전시키지 못할 때",
+    "모델링 모드에서 메시의 피벗을 특정 표면이나 바운딩 박스 위치로 정밀하게 맞출 때",
+    "피벗 변경 내용을 스태틱 메시 에셋과 씬의 Instance에 영구적으로 반영할 때"
   ],
   "steps": [
-    "Viewport에서 편집할 대상 Actor를 선택합니다.",
-    "Alt + 중클릭으로 피벗 위치를 지정하여 임시로 이동합니다.",
-    "오브젝트를 우클릭하고 Pivot 메뉴에서 Set Pivot Offset 또는 Enable Pivot Editing을 선택해 기준점을 영구적으로 바꿉니다.",
-    "Viewport 상단 툴바에서 자석 아이콘을 눌러 Snapping을 켜고 Grid나 Surface 옵션을 활성화합니다.",
-    "원하는 단위나 표면 기준에 맞춰 Actor를 이동합니다."
+    "Modeling Mode로 진입하여 XForm 카테고리의 Edit Pivot 도구를 실행합니다.",
+    "레벨에 나타난 기즈모를 드래그하거나 Box Positions Preset을 선택해 피벗 위치를 바꿉니다.",
+    "옵션에서 Apply to All LODs나 Enable Snap Dragging 설정을 조정합니다.",
+    "Tool Confirmation 패널에서 Enter 키를 누르거나 수락 버튼을 눌러 변경 사항을 베이크합니다."
   ],
   "params": [
     {
@@ -42,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "바닥 타일 틈새 없이 배치하기",
+      "title": "바운딩 박스 하단으로 피벗 맞추기",
       "steps": [
-        "Viewport 상단 툴바에서 Grid Snapping 단위를 타일 크기에 맞춘 수치로 설정합니다.",
-        "타일 Actor를 선택하고 W 키를 눌러 Move 툴을 활성화합니다.",
-        "Grid 눈금에 맞춰 타일을 이동해 틈새 없이 맞닿도록 배치합니다."
+        "Edit Pivot 도구를 켠 상태에서 Box Positions 패널을 엽니다.",
+        "Bottom Preset을 눌러 피벗을 메시의 Z축 최하단으로 이동합니다.",
+        "Enter 키를 눌러 변경 사항을 확정합니다."
       ]
     },
     {
-      "title": "벽에 액자 걸기",
+      "title": "표면 노멀에 맞춰 피벗 정렬하기",
       "steps": [
-        "Viewport 툴바에서 Surface Snapping 옵션을 켭니다.",
-        "액자 Actor를 선택하고 벽면 쪽으로 이동합니다.",
-        "액자가 벽면 표면에 자연스럽게 밀착되는지 확인합니다."
+        "Enable Snap Dragging을 켜고 Rotation Mode를 Align으로 설정합니다.",
+        "메시 표면을 클릭하고 드래그하여 피벗을 원하는 위치에 스냅합니다.",
+        "기즈모의 Z축 방향이 메시 노멀과 일치하는지 확인하고 수락합니다."
       ]
     },
     {
-      "title": "소품 회전 중심 수정하기",
+      "title": "모든 LOD에 피벗 트랜스폼 반영하기",
       "steps": [
-        "회전 중심을 바꿀 소품 Actor를 선택합니다.",
-        "Alt + 중클릭으로 원하는 지점을 눌러 임시 피벗을 잡습니다.",
-        "E 키를 눌러 Rotate 툴로 변경하고 바뀐 중심축 기준으로 회전합니다."
+        "Edit Pivot 도구의 Options 섹션을 펼칩니다.",
+        "Apply to All LODs 옵션을 체크하여 모든 LOD 데이터에 피벗을 일괄 적용합니다.",
+        "Enter 키를 눌러 툴을 종료하고 에셋에 변경 사항을 저장합니다."
       ]
     }
   ],
   "mistakes": [
-    "스냅이 너무 둔감하게 움직임 → 툴바의 Grid Snapping 수치가 크게 설정되었는지 확인하고 단위를 낮춘다.",
-    "임시 Pivot이 초기화되지 않음 → Alt + 중클릭으로 변경한 임시 Pivot은 오브젝트 재선택 시 초기화되므로 영구 수정은 Pivot Offset 메뉴를 사용한다.",
-    "표면에 스냅되지 않고 공중에 뜸 → Surface Snapping이 꺼져있거나 콜리전 설정이 올바르지 않은 경우이므로 충돌 영역을 확인한다."
+    "피벗이 보이지 않음 → 레벨에서 줌아웃을 하거나 Box Positions에서 Center Preset을 선택해 위치를 찾는다.",
+    "에셋 전체가 수정되는 것을 원하지 않음 → Duplicate 툴로 메시를 복제한 후 피벗을 편집한다.",
+    "기즈모 정렬이 틀어짐 → CTRL + Drag Hotkey를 눌러 기즈모를 씬에 맞춘다."
   ],
   "related": [
     "Grid Snapping",
@@ -97,10 +96,13 @@
     "Actor"
   ],
   "at": "2026-11-08T01:21:30.300824+00:00",
-  "improved_at": "2026-12-21T12:21:45.992830+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-24T19:55:36.740921+00:00",
+  "improve_note": "Unreal Engine 공식 문서의 Edit Pivot 도구 설명에 맞춰 메뉴 경로, 옵션 이름, 단축키를 일치시키고 단계와 예시를 수정함.",
   "vid_ok": "2026-12-21T16:33:26+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Actor%20pivot%20and%20snapping"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Actor%20pivot%20and%20snapping",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T19:55:36.740921+00:00",
+  "checked_by": "ai-doc"
 }

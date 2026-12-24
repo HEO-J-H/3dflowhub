@@ -5,18 +5,18 @@
   "group": "이펙트",
   "name": "Chaos Destruction (Geometry Collection)",
   "title": "Chaos — 부수기",
-  "summary": "Unreal Engine의 Chaos Destruction 시스템과 Geometry Collection을 활용해 오브젝트와 건물이 부서지는 물리 시뮬레이션을 구현할 때 사용하는 기능이다.",
+  "summary": "Unreal Engine의 Chaos Destruction 시스템에서 Geometry Collection Asset을 생성하고 Fracture 모드로 파쇄하여 물리 시뮬레이션을 구현할 때 사용하는 기능이다.",
   "when": [
-    "플레이어의 공격으로 건물이 무너지는 파괴 연출을 만들 때",
-    "차량 충돌로 장애물이나 구조물이 산조각으로 부서질 때",
-    "Cinematic 영상에서 사실적인 잔해와 파편 시뮬레이션을 구현할 때"
+    "Unreal Engine의 Chaos Destruction 시스템을 활용해 오브젝트가 깨지는 시뮬레이션을 만들 때",
+    "정적 메시나 블루프루프 에셋을 기반으로 Geometry Collection Asset을 생성할 때",
+    "Fracture 모드의 Uniform fracture 기능으로 메시를 파쇄하고 충돌 테스트를 진행할 때"
   ],
   "steps": [
-    "Content Browser에서 파괴할 3D Mesh를 우클릭하고 Fracture 메뉴를 선택해 Fracture Editor를 연다.",
-    "Fracture 모드에서 Voronoi 등 파쇄 방식을 선택하고 점 개수를 조절한 뒤 Fracture 버튼을 누른다.",
-    "파쇄된 메시들을 선택하고 상단 메뉴에서 New Geometry Collection을 클릭하여 변환한다.",
-    "Outliner나 Content Browser에서 생성된 Geometry Collection 오브젝트를 Viewport로 드래그하여 배치한다.",
-    "Details 패널에서 Simulation 설정과 Physics 속성을 활성화하고 재생 버튼을 눌러 파괴 시뮬레이션을 확인한다."
+    "레벨에서 호환되는 Static Mesh Actor, Blueprint Actor 또는 Geometry Collection을 선택한다.",
+    "저장할 디렉터리 경로를 고르고 Geometry Collection Asset 이름을 입력한 뒤 Create Geometry Collection을 클릭한다.",
+    "레벨의 대상이 새로운 Geometry Collection으로 바뀌면 Viewport 상단의 모드 드롭다운에서 Fracture를 선택한다.",
+    "Fracture 섹션의 Uniform fracture 버튼을 누르고 기본 설정 상태에서 Fracture를 클릭해 파편을 생성한다.",
+    "Geometry Collection을 지면 위에 배치하고 재생 옵션에서 Simulate나 Selected Viewport를 눌러 충돌 시 파괴 결과를 확인한다."
   ],
   "params": [
     {
@@ -46,37 +46,34 @@
   ],
   "examples": [
     {
-      "title": "콘크리트 기둥 파괴",
+      "title": "정적 메시로 Geometry Collection 생성",
       "steps": [
-        "기둥 메시를 Fracture Editor로 불러온다.",
-        "Voronoi 파쇄를 적용하여 균일하지 않은 조각으로 쪼갠다.",
-        "Geometry Collection으로 변환 후 Details에서 Damage Threshold를 조정한다.",
-        "프로젝타일을 충돌시켜 기둥이 무너지는 것을 확인한다."
+        "레벨에서 Static Mesh Actor를 선택한다.",
+        "경로와 이름을 지정하여 Geometry Collection Asset을 생성한다.",
+        "레벨에 배치된 에셋을 Fracture 모드에서 균일하게 파쇄한다."
       ]
     },
     {
-      "title": "유리창 깨짐 연출",
+      "title": "블루프루프 에셋으로 파괴 오브젝트 만들기",
       "steps": [
-        "판 형태의 유리 메시를 선택한다.",
-        "Voronoi 방식으로 파편 간격을 촘촘하게 나눈다.",
-        "Anchor 설정을 통해 창틀에 붙어 있는 형태를 유지한다.",
-        "물체가 충돌할 때 유리 조각이 흩어지도록 설정한다."
+        "Static Mesh 컴포넌트를 포함한 Blueprint Actor를 레벨에 드래그한다.",
+        "생성 절차에 따라 Geometry Collection Asset으로 변환한다.",
+        "Fracture 모드로 들어가 파편을 나누고 시뮬레이션을 실행한다."
       ]
     },
     {
-      "title": "바닥 균열 시뮬레이션",
+      "title": "기존 Geometry Collection 결합하기",
       "steps": [
-        "평면 형태의 지형 메시를 Fracture Editor로 연다.",
-        "Cluster 설정을 적용하여 단계적인 파괴 구조를 만든다.",
-        "충돌 지점에 맞춰 Damage Threshold 값을 낮게 설정한다.",
-        "중간중간 파편이 떨어지며 바닥이 갈라지는 연출을 확인한다."
+        "둘 이상의 Geometry Collection Asset을 레벨에 배치한다.",
+        "에셋들을 함께 선택하고 새로운 Geometry Collection으로 생성한다.",
+        "Fracture 모드와 Physics 설정을 조정해 파괴 시뮬레이션을 테스트한다."
       ]
     }
   ],
   "mistakes": [
-    "파편 조각이 너무 많아 프레임이 떨어짐 → Fracture 설정에서 Min/Max Size를 키워 파편 개수를 최적화한다.",
-    "충돌해도 오브젝트가 꿈쩍도 하지 않음 → Geometry Collection의 Physics 설정에서 Simulate Physics가 켜져 있는지 확인한다.",
-    "파편이 제멋대로 공중에서 터짐 → Anchor 설정을 통해 고정할 Base 영역을 지정한다."
+    "Nanite 메시가 저사양 플랫폼에서 정상 작동하지 않음 → Nanite Fallback Mesh를 생성하여 시뮬레이션에 사용한다.",
+    "복수의 정적 메시를 선택했는데 피벗 위치가 의도와 다름 → 첫 번째로 선택한 Actor가 피벗 포인트 기준이 되므로 선택 순서를 확인한다.",
+    "내외부 표면의 원래 재질이 사라짐 → Level Details 패널의 Chaos Physics에서 Show Bone Colors 체크박스를 해제한다."
   ],
   "related": [
     "Geometry Collection",
@@ -111,10 +108,13 @@
       "skipped": true
     }
   ],
-  "improved_at": "2026-12-21T09:00:42.032681+00:00",
-  "improve_note": "문서 내 영어 UI와 단계를 자연스러운 한국어 서술형으로 정돈하고 검색용 요약문을 보완함.",
+  "improved_at": "2026-12-24T19:55:08.551740+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Geometry Collection 생성 단계와 Fracture 모드 사용 절차를 올바르게 수정함.",
   "vid_ok": "2026-12-21T16:33:25+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Chaos%20Destruction%20%28Geometry%20Collection%29"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Chaos%20Destruction%20%28Geometry%20Collection%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T19:55:08.551740+00:00",
+  "checked_by": "ai-doc"
 }
