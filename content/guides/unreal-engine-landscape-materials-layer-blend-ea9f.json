@@ -12,13 +12,10 @@
     "오픈 월드 레벨에서 자연스러운 야외 환경 디테일을 만들 때"
   ],
   "steps": [
-    "Content Browser에서 우클릭 후 Material을 생성하고 Material Editor를 엽니다.",
-    "Material Editor Graph 창에서 우클릭하고 LandscapeLayerBlend 노드를 추가합니다.",
-    "Layers 속성에서 + 버튼을 눌러 레이어 이름을 추가하고 Blending 방식을 설정합니다.",
-    "텍스처 샘플러 노드를 생성하여 LandscapeLayerBlend 노드의 입력 핀에 연결합니다.",
-    "머티리얼을 저장하고 Viewport의 Landscape를 선택한 뒤 Details 패널의 Landscape Material에 적용합니다.",
-    "Landscape 모드(Shift + 2)로 진입한 뒤 Paint 탭을 선택합니다.",
-    "레이어별로 Layer Info Table을 생성한 뒤 브러시로 지형 위에 텍스처를 칠합니다."
+    "Material Editor에서 LandscapeLayerBlend 노드를 추가합니다.",
+    "Details 패널의 Layers 속성에서 더사각형 아이콘을 눌러 레이어를 추가하고 이름을 입력합니다.",
+    "Blend Type을 설정한 뒤 텍스처 샘플 노드를 노드의 각 입력 핀에 연결합니다.",
+    "LandscapeLayerBlend 노드의 출력을 머티리얼의 Base Color에 연결하고 저장합니다."
   ],
   "params": [
     {
@@ -48,13 +45,13 @@
       "steps": [
         "Landscape Material에 잔디 레이어와 흙 레이어를 구성합니다.",
         "Landscape Paint 탭에서 흙 레이어를 선택합니다.",
-        "경로를 따라 Mouse로 드래그하여 잔디 위에 흙길을 칠합니다."
+        "경로를 따라 드래그하여 잔디 위에 흙길을 칠합니다."
       ]
     },
     {
       "title": "가파른 절벽에 바위 텍스처 적용",
       "steps": [
-        "Landscape Layer Blend와 Z-Up 기반 Mask를 연결합니다.",
+        "Landscape Layer Blend와 경사도 기반 노드를 연결합니다.",
         "경사도가 높은 구역에 바위 레이어가 섞이도록 설정합니다.",
         "절벽면에 바위 텍스처가 나타나는지 Viewport에서 확인합니다."
       ]
@@ -63,15 +60,15 @@
       "title": "해변가 모래와 풀밭 경계 표현",
       "steps": [
         "모래 레이어와 풀 레이어를 레이어 블렌드 노드에 등록합니다.",
-        "두 레이어의 블렌드 방식을 HeightBlend로 설정합니다.",
+        "두 레이어의 블렌드 방식을 LB Height Blend로 설정합니다.",
         "페인트 툴로 모래와 풀이 자연스럽게 섞이는 해변 경계면을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "머티리얼 적용 후 레이어 칠하기가 안 됨 → Landscape Paint 탭에서 타겟 레이어의 Layer Info Table을 생성하지 않아서 생기는 문제이므로 십자가 아이콘을 눌러 파일을 생성한다.",
-    "텍스처가 지형 전체에 너무 크게 늘어남 → Texture Coordinate 노드의 UTiling 또는 VTiling 값이 너무 낮기 때문이므로 값을 10~50 이상으로 높인다.",
-    "레이어를 칠해도 텍스처가 나타나지 않음 → LandscapeLayerBlend 노드의 입력 핀에 텍스처 BaseColor나 Roughness가 올바르게 연결되지 않았는지 확인한다."
+    "머티리얼 적용 후 레이어 칠하기가 안 됨 → Landscape Paint 탭에서 타겟 레이어의 Layer Info asset을 생성하지 않아서 생기는 문제이므로 십자가 아이콘을 눌러 파일을 생성한다.",
+    "텍스처가 지형 전체에 너무 크게 늘어남 → Texture Coordinate 노드의 U/V Tiling 값이 너무 낮기 때문이므로 값을 높인다.",
+    "레이어를 칠해도 텍스처가 나타나지 않음 → LandscapeLayerBlend 노드의 입력 핀에 텍스처가 올바르게 연결되었는지 확인한다."
   ],
   "related": [
     "Landscape tool",
@@ -96,10 +93,13 @@
     "LandscapeLayerBlend"
   ],
   "at": "2026-11-05T12:33:48.557140+00:00",
-  "improved_at": "2026-12-19T19:05:00.986606+00:00",
-  "improve_note": "제공된 가이드의 UI 경로와 단계가 정확하여 원본 구조를 유지하되 자연스러운 한국어 문장으로 다듬었습니다.",
+  "improved_at": "2026-12-24T16:26:06.386734+00:00",
+  "improve_note": "제공된 문서 내용과 일치하도록 단계 및 오탈자를 수정함",
   "vid_ok": "2026-12-21T19:02:08+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Landscape%20materials%20%28layer%20blend%29"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Landscape%20materials%20%28layer%20blend%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T16:26:06.386734+00:00",
+  "checked_by": "ai-doc"
 }

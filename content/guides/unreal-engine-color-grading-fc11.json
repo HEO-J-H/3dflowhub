@@ -5,17 +5,17 @@
   "group": "렌더링",
   "name": "Color grading",
   "title": "색 보정",
-  "summary": "Unreal Engine의 Color Grading은 렌더링된 씬의 색감, 대비, 화이트 밸런스, 필름 톤을 실시간으로 조정해 영화 같은 시각적 분위기를 완성하는 기능이다.",
+  "summary": "Unreal Engine의 Color Grading으로 HDR 씬을 LDR로 변환하고 톤 매핑과 색 보정을 적용해 시각적 완성도를 높이는 기능이다. 프로젝트 전반의 톤앤매너를 설정할 때 쓴다.",
   "when": [
-    "게임이나 Cinematic 영상의 전체적인 무드와 톤앤매너를 설정할 때",
-    "낮, 밤, 석양 등 시간대에 따른 극적인 분위기를 연출할 때",
-    "리얼하고 생동감 있는 화면 색감을 위해 콘텐트 룩을 보정할 때"
+    "게임이나 Cinematic 영상의 전체적인 색감과 분위기를 설정할 때",
+    "시간대나 환경에 따라 씬의 명암과 화이트 밸런스를 맞출 때",
+    "ACES 필름릭 톤매퍼를 활용해 일관된 색상을 유지할 때"
   ],
   "steps": [
-    "Quick Add (+) 버튼을 클릭하거나 Modes 패널을 연다.",
-    "Visual Effects 카테고리에서 Post Process Volume을 선택해 Viewport에 배치한다.",
+    "Viewport 상단의 Quick Add (+) 버튼을 클릭하거나 Modes 패널을 연다.",
+    "Visual Effects 카테고리에서 Post Process Volume을 선택해 레벨에 배치한다.",
     "Details 패널에서 Post Process Volume Settings의 Infinite Extent (Unbound)를 체크한다.",
-    "Details 패널의 Color Grading 항목에서 Global, Shadows, Midtones, Highlights 탭의 값을 조절한다."
+    "Details 패널의 Color Grading 항목에서 Global, Shadows, Midtones, Highlights 탭의 값과 필름 컨트롤을 조절한다."
   ],
   "params": [
     {
@@ -45,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "영화 같은 Cinematic 룩 연출",
+      "title": "Cinematic 룩 연출",
       "steps": [
         "Post Process Volume을 배치하고 Infinite Extent (Unbound)를 활성화한다.",
-        "Color Grading 카테고리의 Saturation을 낮춘다.",
-        "Shadows 탭에 푸른빛을 더하고, Highlights 탭에 주황빛을 더한다."
+        "Color Grading 속성에서 전체적인 톤을 프로젝트 전반의 룩에 맞게 설정한다.",
+        "Global 및 세부 탭을 조정하여 의도한 분위기를 잡는다."
       ]
     },
     {
-      "title": "차가운 사이버펑크 분위기",
+      "title": "노출 및 대비 미세 조정",
       "steps": [
-        "Post Process Volume을 선택한다.",
-        "Temperature 값을 낮추어 전체 화면을 푸른빛으로 채운다.",
-        "Contrast와 Gain을 높여 강렬한 명암 대비를 만든다."
+        "Post Process Volume의 Color Grading 속성을 연다.",
+        "Gain 대신 Lens의 Auto-Exposure 설정을 통해 씬의 노출을 맞춘다.",
+        "Offset을 소량 조절하여 어두운 영역의 밝기를 맞춘다."
       ]
     },
     {
-      "title": "따뜻한 석양빛 연출",
+      "title": "LUT와 색 보정 병행",
       "steps": [
-        "Post Process Volume의 Infinite Extent (Unbound)를 켠다.",
-        "Temperature 값을 높여 붉고 노란 온기를 더한다.",
-        "Gamma와 Gain을 조절해 노을빛을 만든다."
+        "Color Grading LUT를 활용해 빠르게 원하는 톤을 잡는다.",
+        "LUT가 톤 매핑 후에 적용되므로 모든 Display이에서 일관되게 보이도록 보정한다.",
+        "색 보정 속성을 함께 조절해 세부적인 색감을 맞춘다."
       ]
     }
   ],
   "mistakes": [
     "Infinite Extent (Unbound)를 켜지 않음 → 볼륨 영역을 벗어나면 효과가 사라지므로 체크한다.",
-    "과도한 채도 및 대비 조절 → 화면이 타거나 디테일이 깨지므로 미세하게 조절한다.",
-    "Weight 값 누락 → 효과가 적용되지 않을 때는 Weight를 1로 설정한다."
+    "Gain으로 노출을 조절함 → 대신 Lens의 Auto-Exposure에서 Exposure Bias를 사용한다.",
+    "LUT로만 색감을 잡음 → Display이 간 일관성을 위해 Color Grading 속성을 함께 활용한다."
   ],
   "related": [
     "Post Process Volume",
@@ -104,10 +104,13 @@
     "Post Process Volume Settings"
   ],
   "at": "2026-11-06T12:35:31.109988+00:00",
-  "improved_at": "2026-12-20T22:59:04.149285+00:00",
-  "improve_note": "단계와 실수를 정비하고 AI 말투를 다듬음",
+  "improved_at": "2026-12-24T16:29:44.654853+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 Post Process Volume 배치 단계와 톤매핑 및 색 보정 워크플로우를 정확하게 수정함",
   "vid_ok": "2026-12-21T19:54:26+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Color%20grading"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Color%20grading",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T16:29:44.654853+00:00",
+  "checked_by": "ai-doc"
 }

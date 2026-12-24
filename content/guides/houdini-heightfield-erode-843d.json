@@ -5,17 +5,18 @@
   "group": "노드",
   "name": "Heightfield Erode",
   "title": "Heightfield Erode — 침식",
-  "summary": "HeightField Erode 노드로 지형에 비와 바람, 중력 같은 자연 현상을 시뮬레이션해 산맥과 계곡 같은 사실적인 침식 지형을 만들 때 사용합니다.",
+  "summary": "Houdini의 HeightField Erode 노드로 강우와 풍화 작용을 시뮬레이션해 사실적인 지형 침식과 퇴적 결과물을 만드는 방법을 안내합니다.",
   "when": [
-    "급경사면에 자연스러운 물길과 계곡을 표현하고 싶을 때",
-    "봉우리와 능선에 비바람에 깎인 거친 디테일을 추가할 때",
-    "침식된 토사가 골짜기와 평지에 자연스럽게 쌓이게 만들 때"
+    "지형에 비와 중력을 이용한 수성 및 열풍화 침식을 시뮬레이션하고 싶을 때",
+    "서로 다른 스케일의 HeightField Erode 노드를 연결해 넓은 산맥부터 미세한 계곡 디테일까지 표현할 때",
+    "시뮬레이션 결과를 특정 프레임에 고정하여 안정적인 지형 레이어를 확보하고 싶을 때"
   ],
   "steps": [
-    "네트워크 뷰에서 Tab 키를 누른다.",
-    "heightfield erode를 입력하고 HeightField Erode 노드를 선택한다.",
-    "이전 HeightField 노드의 출력을 HeightField Erode 노드의 첫 번째 입력에 연결한다.",
-    "파라미터 창에서 Simulation 탭을 열고 Rainfall과 Thermal 값을 조절한다."
+    "Terrain FX 셸프 탭으로 이동한다.",
+    "Terrain: Mountain 또는 Terrain: Canyon Preset을 생성한다.",
+    "시작 프레임(Start Frame)으로 이동한 뒤 Timeline을 재생하여 시뮬레이션을 시작한다.",
+    "원하는 침식 단계가 되었을 때 Freeze at Frame 값을 설정해 출력을 고정한다.",
+    "HeightField Erode 노드를 추가로 연결하고 Erosion Feature Size를 더 세밀한 값으로 바꾼다."
   ],
   "params": [
     {
@@ -45,33 +46,34 @@
   ],
   "examples": [
     {
-      "title": "급경사 계곡 생성",
+      "title": "다중 스케일 침식으로 세밀한 지형 만들기",
       "steps": [
-        "HeightField Noise로 울퉁불퉁한 산 지형을 만든다.",
-        "HeightField Erode 노드를 연결한다.",
-        "Rainfall 값을 높여 물이 모이는 자리에 깊은 협곡을 파낸다."
+        "첫 번째 HeightField Erode 노드로 큰 규모의 산맥과 계곡 형태를 잡는다.",
+        "그 아래에 HeightField Erode 노드를 추가로 연결한다.",
+        "두 번째 노드의 Erosion Feature Size를 낮게 설정해 미세한 표면 디테일을 깎아낸다."
       ]
     },
     {
-      "title": "바위산 능선 풍화 표현",
+      "title": "Mask를 활용한 특정 구역 침식 제한",
       "steps": [
-        "HeightField Noise로 거친 산맥을 준비한다.",
-        "Thermal Weathering 값을 높여 가파른 능선이 무너져 내리게 한다.",
-        "Iterations를 낮게 유지하여 바위산 느낌을 낸다."
+        "침식을 제한할 영역을 Mask 레이어로 준비한다.",
+        "HeightField Erode 노드의 두 번째 포트에 Mask를 입력한다.",
+        "파라미터에서 해당 Mask 설정과 Erodability Mask를 켠다."
       ]
     },
     {
-      "title": "퇴적물 쌓기",
+      "title": "시뮬레이션 캐시 고정하기",
       "steps": [
-        "HeightField Erode 노드 파라미터에서 Sediment 관련 값을 조정한다.",
-        "계곡 하부와 평지에 토사가 쌓이는 형태를 관찰한다."
+        "Terrain FX Preset으로 침식 시뮬레이션을 재생한다.",
+        "원하는 형태가 나타나는 프레임을 확인한다.",
+        "Freeze 파라미터를 켜고 Freeze at Frame에 해당 프레임 번호를 입력하여 결과를 고정한다."
       ]
     }
   ],
   "mistakes": [
-    "시뮬레이션 시간이 너무 오래 걸린다 → Iterations 값을 낮추거나 Grid Resolution을 줄인다.",
-    "계곡이 파이지 않고 지형이 평평하다 → Rainfall이나 Hardness 값을 확인하고 지형의 높이 스케일을 높인다.",
-    "침식 결과가 튀거나 깨진다 → Sub-steps나 timestep 설정을 조정한다."
+    "프레임별로 시뮬레이션 결과가 튀거나 엉뚱한 결과가 나온다 → 여러 개의 비활성(unfrozen) HeightField Erode 노드를 연속으로 연결하면 순서대로 조리되지 않을 수 있으므로 원하는 지점에서 Freeze를 켠다.",
+    "침식 효과가 나타나지 않는다 → Start Frame에서 Timeline을 재생하여 시뮬레이션을 실행했는지 확인한다.",
+    "특정 영역에만 침식을 적용하고 싶다 → Mask 레이어를 두 번째 입력 포트에 연결하고 파라미터에서 Mask 설정을 활성화한다."
   ],
   "related": [
     "HeightField",
@@ -94,10 +96,13 @@
     "HeightField Erode"
   ],
   "at": "2026-11-06T11:35:04.535049+00:00",
-  "improved_at": "2026-12-20T21:19:10.627242+00:00",
-  "improve_note": "제공된 문서에 HeightField Erode 관련 구체적 메뉴나 명령어 언급이 없어 verdict를 no_doc으로 처리하고 문체를 매끄럽게 다듬었습니다.",
+  "improved_at": "2026-12-24T16:29:26.915657+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Terrain FX 셸프 생성, 프레임 고정(Freeze), 다중 노드 체이닝, 마스크 입력 경로 등 실제 가이드 절차와 파라미터 이름을 일치시켰습니다.",
   "vid_ok": "2026-12-21T17:42:11+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Heightfield%20Erode"
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Heightfield%20Erode",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T16:29:26.915657+00:00",
+  "checked_by": "ai-doc"
 }

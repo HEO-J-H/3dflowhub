@@ -5,18 +5,18 @@
   "group": "조명",
   "name": "Light Mobility (Static, Stationary, Movable)",
   "title": "조명 Mobility 차이",
-  "summary": "Unreal Engine의 Light Mobility(Static, Stationary, Movable)는 조명 연산 방식과 성능에 영향을 주는 설정입니다. 씬의 퍼포먼스와 시각적 품질 균형을 맞출 때 사용합니다.",
+  "summary": "Unreal Engine의 Light Mobility 설정으로 Static, Stationary, Movable 조명의 연산 방식과 퍼포먼스를 관리합니다. 씬의 성능과 시각적 품질 균형을 맞출 때 사용합니다.",
   "when": [
-    "고정된 실내 공간에서 부드러운 베이크드 간접광을 만들 때 (Static)",
-    "플레이어 움직임에 따라 실시간 그림자가 드리워지면서 퍼포먼스를 유지할 때 (Stationary)",
-    "동적으로 움직이는 오브젝트를 비추거나 태양광 변화를 표현할 때 (Movable)"
+    "고정된 실내 공간에서 베이크드 간접광을 구성할 때",
+    "실시간 직접광과 사전 계산된 간접광을 함께 활용할 때",
+    "Runtime에 움직이거나 색상·강도가 변하는 조명이 필요할 때"
   ],
   "steps": [
-    "Viewport 또는 World Outliner에서 원하는 Light를 선택합니다.",
-    "Details 패널에서 Mobility 섹션을 확인합니다.",
+    "Viewport 또는 World Outliner에서 원하는 Light 액터를 선택합니다.",
+    "Details 패널의 Transform 코디네이트 아래에 있는 Mobility 섹션으로 이동합니다.",
     "용도에 맞는 Mobility 옵션인 Static, Stationary, Movable 중 하나를 선택합니다.",
-    "Static 또는 Stationary 선택 후 툴바의 Build 메뉴에서 Build Lighting Only를 실행합니다.",
-    "Movable 선택 시 Viewport에 실시간으로 반영되는 조명과 그림자를 확인합니다."
+    "Static 또는 Stationary 선택 시 라이팅 빌드를 실행해 라이트맵을 생성합니다.",
+    "Movable 선택 시 Runtime에 반영되는 실시간 조명과 그림자를 확인합니다."
   ],
   "params": [
     {
@@ -48,9 +48,17 @@
     {
       "title": "실내 건축 시각화 (Static 활용)",
       "steps": [
-        "실내 공간의 Point Light 또는 Rect Light를 생성한다.",
-        "Mobility를 Static으로 설정한다.",
+        "실내 공간에 Point Light를 생성한다.",
+        "Details 패널에서 Mobility를 Static으로 설정한다.",
         "라이팅 빌드를 실행하여 바운스 Light를 생성한다."
+      ]
+    },
+    {
+      "title": "실내외 혼합 조명 (Stationary 활용)",
+      "steps": [
+        "Directional Light를 배치하고 Mobility를 Stationary로 설정한다.",
+        "실내 주요 영역에 Stationary Light를 추가한다.",
+        "라이팅을 빌드하여 동적 그림자와 베이크드 라이트맵을 함께 사용한다."
       ]
     },
     {
@@ -60,20 +68,12 @@
         "Mobility를 Movable로 설정한다.",
         "Light를 회전시켜 태양의 위치를 바꾸며 실시간 그림자 변화를 확인한다."
       ]
-    },
-    {
-      "title": "실내외 혼합 조명 (Stationary 활용)",
-      "steps": [
-        "Directional Light를 Stationary로 설정하여 실시간 그림자와 간접광을 동시에 활용한다.",
-        "실내 주요 영역에 Point Light를 Stationary로 배치한다.",
-        "오버랩 제한을 확인하며 라이팅을 빌드한다."
-      ]
     }
   ],
   "mistakes": [
-    "Stationary Light를 너무 많이 배치함 → 방향성 Light 기준 최대 개수를 초과하면 성능 저하가 발생하므로 중요한 메인 Light에만 사용",
-    "Static Light를 배치하고 빌드하지 않음 → Viewport에 경고가 표시되므로 Build Lighting 실행",
-    "모든 Light를 Movable로 설정하여 퍼포먼스 저하 → 모바일이나 저사양 플랫폼에서는 Static과 Stationary 중심으로 설계"
+    "Stationary Light를 너무 많이 배치함 → 동일한 액터에 너무 많은 Stationary Light가 영향을 주면 성능 저하가 발생하므로 주요 Light에만 사용",
+    "Static Light를 배치하고 빌드하지 않음 → Viewport에 조명 관련 경고가 표시되므로 라이팅 빌드를 실행",
+    "모든 Light를 Movable로 설정하여 퍼포먼스 저하 → 동적 그림자 연산 비용이 높으므로 플랫폼 사양에 맞춰 적절히 분산 배치"
   ],
   "related": [
     "Directional Light",
@@ -109,10 +109,13 @@
     ],
     "fix_hint": "Stationary 라이트 사용 시 오버랩 제한에 대한 주의사항을 더 명확하게 설명해 주세요."
   },
-  "improved_at": "2026-12-20T06:17:14.325178+00:00",
-  "improve_note": "메뉴 경로와 문체를 자연스럽고 간결하게 다듬고, 불필요한 반복 표현을 정돈함",
+  "improved_at": "2026-12-24T16:28:45.045901+00:00",
+  "improve_note": "Details 패널 내 Transform 위치 및 공식 문서의 Mobility 정의에 맞춰 단계와 파라미터를 보완함",
   "vid_ok": "2026-12-21T17:22:26+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Light%20Mobility%20%28Static%2C%20Stationary%2C%20Movable%29"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Light%20Mobility%20%28Static%2C%20Stationary%2C%20Movable%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T16:28:45.045901+00:00",
+  "checked_by": "ai-doc"
 }

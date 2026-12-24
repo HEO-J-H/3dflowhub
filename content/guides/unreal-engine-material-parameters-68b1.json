@@ -5,19 +5,17 @@
   "group": "재질",
   "name": "Material parameters",
   "title": "재질 파라미터",
-  "summary": "Unreal Engine의 Material Parameters 기능으로 재질의 색상과 거칠기를 동적으로 제어합니다. 마스터 재질로 다양한 Instance를 만들 때 씁니다.",
+  "summary": "Unreal Engine의 Material Instance 기능을 사용하여 마스터 재질을 기반으로 다양한 재질 변형을 만들고 편집합니다. 색상, 거칠기 등의 파라미터를 동적으로 제어할 때 씁니다.",
   "when": [
-    "하나의 마스터 재질로 다양한 색상의 아이템을 만들 때",
-    "게임플레이 중 데미지 효과나 계절 변화에 따라 재질을 바꿀 때",
-    "캐릭터 커스터마이제이션 시스템에서 옷이나 피부 색상을 조절할 때"
+    "하나의 마스터 재질로 다양한 색상과 질감의 에셋을 만들 때",
+    "캐릭터나 소품의 세부 속성을 에디터에서 실시간으로 조정할 때",
+    "파라미터가 많은 마스터 재질의 설정을 체계적으로 정리할 때"
   ],
   "steps": [
-    "Content Browser에서 Master Material을 더블 클릭해 Material Editor를 엽니다.",
-    "Graph 창에서 우클릭하고 Scalar Parameter나 Vector Parameter를 검색해 생성합니다.",
-    "Details 패널에서 파라미터 이름을 알아보기 쉽게 입력합니다.",
-    "파라미터 노드의 출력 핀을 Base Color나 Roughness 같은 속성 핀에 연결합니다.",
-    "Apply 버튼을 눌러 저장하고 에디터를 닫습니다.",
-    "Master Material을 우클릭해 Create Material Instance를 선택합니다."
+    "Content Browser에서 마스터 재질을 우클릭하고 Create Material Instance를 선택해 Material Instance를 생성합니다.",
+    "생성된 Material Instance를 더블 클릭하여 Material Instance Editor를 엽니다.",
+    "Details 패널에서 수정할 파라미터 체크박스를 활성화합니다.",
+    "슬라이더를 조절하거나 색상 피커를 사용해 실시간으로 재질 속성을 변경합니다."
   ],
   "params": [
     {
@@ -43,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "실시간 차량 색상 변경",
+      "title": "Vector Parameter로 차량 페인트 색상 바꾸기",
       "steps": [
-        "Vector Parameter를 생성해 Base Color 핀에 연결합니다.",
-        "Material Instance를 열고 파라미터 체크박스를 활성화합니다.",
-        "색상 피커로 차체 페인트 색상을 바꿉니다."
+        "마스터 재질 Graph에서 Vector Parameter를 Base Color에 연결합니다.",
+        "Material Instance Editor에서 색상 스치물을 클릭합니다.",
+        "컬러 피커로 원하는 차체 색상을 지정합니다."
       ]
     },
     {
-      "title": "표면 거칠기 조절",
+      "title": "Scalar Parameter로 표면 거칠기 조절하기",
       "steps": [
-        "Scalar Parameter를 생성해 Roughness 핀에 연결합니다.",
-        "기본값을 설정하고 마스터 재질을 저장합니다.",
-        "Instance에서 값을 조절해 유광과 무광을 바꿉니다."
+        "Scalar Parameter를 Roughness 입력에 연결합니다.",
+        "Material Instance에서 해당 파라미터 체크박스를 켭니다.",
+        "값을 조절해 유광과 무광 상태를 바꿉니다."
       ]
     },
     {
-      "title": "Runtime 텍스처 교체",
+      "title": "Group 기능으로 파라미터 정리하기",
       "steps": [
-        "Texture Parameter를 만들어 샘플러 노드에 연결합니다.",
-        "재질 Instance를 생성해 에세트 슬롯을 엽니다.",
-        "다른 텍스처 소스로 교체해 표면 무늬를 바꿉니다."
+        "마스터 재질의 Details 패널에서 Group 필드에 이름을 입력합니다.",
+        "동일한 그룹 이름을 가진 파라미터들을 묶어줍니다.",
+        "Material Instance Editor에서 카테고리별로 정렬된 파라미터를 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "파라미터 이름을 지정하지 않음 → Instance에서 구분이 어려우므로 명확한 이름을 입력한다.",
-    "거칠기 값을 범위를 넘어 설정함 → Metallic이나 Roughness는 0과 1 사이를 유지한다.",
-    "Instance에서 파라미터가 비활성화됨 → 마스터 재질에서 체크박스를 켜서 조절 권한을 연다."
+    "Instance에서 파라미터가 수정되지 않음 → Material Instance Editor에서 파라미터 이름 옆 체크박스를 활성화한다.",
+    "파라미터 이름이 무작위로 나옴 → 마스터 재질 노드의 Details 패널에서 명확한 이름을 지정한다.",
+    "파라미터 목록이 복잡함 → Group 필드에 이름을 입력해 Material attribute별로 정렬한다."
   ],
   "related": [
     "Material Instances",
@@ -94,10 +92,13 @@
     "Material Editor"
   ],
   "at": "2026-11-05T16:50:53.789360+00:00",
-  "improved_at": "2026-12-19T20:35:43.322519+00:00",
-  "improve_note": "문서가 제공되지 않아 기존 가이드의 자연스러운 한국어 윤문과 플레이북 규칙 준수에 집중함",
+  "improved_at": "2026-12-24T16:26:50.518343+00:00",
+  "improve_note": "문서에 기반하여 Material Instance 생성, 에디터 편집, 파라미터 활성화 및 그룹 설정 단계를 정확한 메뉴 경로와 순서로 다듬었습니다.",
   "vid_ok": "2026-12-21T16:53:22+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20parameters"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20parameters",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T16:26:50.518343+00:00",
+  "checked_by": "ai-doc"
 }

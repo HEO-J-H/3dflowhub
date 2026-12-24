@@ -5,19 +5,18 @@
   "group": "재질",
   "name": "Material Instances",
   "title": "Material Instance — 재질 변형 빨리",
-  "summary": "Unreal Engine의 Material Instance는 원본 Master Material을 다시 컴파일하지 않고 파라미터를 실시간으로 변경하는 기능입니다. 동일한 Shader를 공유하면서 색상이나 텍스처를 다르게 바꿀 때 씁니다.",
+  "summary": "Unreal Engine의 Material Instance는 마스터 머티리얼을 상속받아 재컴파일 없이 파라미터를 실시간으로 수정하는 기능입니다. 색상이나 거칠기 같은 속성을 다르게 변형할 때 씁니다.",
   "when": [
-    "동일한 머티리얼을 공유하면서 색상이나 텍스처만 미세하게 다른 여러 오브젝트를 만들 때",
-    "대형 프로젝트에서 머티리얼 Compile 시간을 줄이고 렌더링 성능을 최적화할 때",
-    "게임 플레이 중 Blueprint를 통해 머티리얼의 파라미터를 동적으로 변경하고 싶을 때"
+    "동일한 마스터 머티리얼을 공유하면서 색상이나 거칠기 같은 속성만 다르게 바꿀 때",
+    "머티리얼을 매번 새로 컴파일하는 시간을 줄이고 제작 워크플로를 간소화할 때",
+    "Material Instance Editor에서 실시간으로 파라미터 변화를 확인하며 조정할 때"
   ],
   "steps": [
-    "Content Browser에서 기반이 될 Master Material을 연다.",
-    "변경하고 싶은 속성의 노드 핀을 우클릭하고 'Convert to Parameter'를 선택해 파라미터로 바꾼다.",
-    "머티리얼을 저장하고 닫은 뒤, Content Browser에서 해당 머티리얼을 우클릭한다.",
-    "우클릭 메뉴에서 'Create Material Instance'를 선택해 Instance 에셋을 만든다.",
-    "생성된 Material Instance 에셋을 더블 클릭하여 연다.",
-    "Details 패널에서 파라미터 체크박스를 켜고 원하는 값으로 수정한다."
+    "Content Browser에서 기반이 될 표준 Material 노드 중 파라미터화할 노드를 우클릭한다.",
+    "컨텍스트 메뉴에서 'Convert to Parameter'를 선택하고 이름을 지정한 뒤 'Apply'와 'Save'를 클릭해 컴파일한다.",
+    "Content Browser에서 해당 머티리얼을 우클릭하고 'Create Material Instance'를 선택한다.",
+    "생성된 Material Instance 에셋을 더블 클릭해 Material Instance Editor를 연다.",
+    "Details 패널에서 수정할 파라미터의 체크박스를 켜고 값이나 색상을 변경한다."
   ],
   "params": [
     {
@@ -39,34 +38,32 @@
   ],
   "examples": [
     {
-      "title": "자동차 차체 색상 변경",
+      "title": "Base Color 변경하기",
       "steps": [
-        "차체용 Master Material에 Base Color를 Vector Parameter로 설정한다.",
-        "Material Instance를 여러 개 만든다.",
-        "각 인스턴스마다 Vector Parameter 값을 빨간색과 파란색으로 다르게 지정한다."
+        "Constant3Vector 노드를 우클릭하여 Parameter로 변환하고 BaseColor로 이름을 지정한다.",
+        "Material Instance Editor의 Details 패널에서 파라미터 체크박스를 켠다.",
+        "색상 견본을 클릭하여 원하는 색상으로 바꾼다."
       ]
     },
     {
-      "title": "벽면 타일의 거칠기 조절",
+      "title": "Roughness 조절하기",
       "steps": [
-        "타일 머티리얼의 Roughness 노드에 Scalar Parameter를 연결한다.",
-        "Material Instance를 생성하여 Roughness 값을 높여 건조한 느낌을 낸다.",
-        "다른 Instance에서는 Roughness 값을 낮추어 젖은 타일 표현을 만든다."
+        "Roughness 입력에 연결된 Scalar 파라미터를 Instance 에디터에서 활성화한다.",
+        "수치 입력 필드에 새 값을 입력하거나 슬라이더를 드래그하여 거칠기를 조절한다."
       ]
     },
     {
-      "title": "캐릭터 의상 패턴 교체",
+      "title": "파라미터 그룹 정렬하기",
       "steps": [
-        "의상 머티리얼의 텍스처 샘플러를 Texture Parameter로 변환한다.",
-        "Material Instance를 생성한다.",
-        "Instance에서 의상 텍스처를 다른 무늬의 텍스처로 교체한다."
+        "Parent Material의 Details 패널에서 Material 파라미터 노드를 선택한다.",
+        "Group 필드에 이름을 입력하여 파라미터를 카테고리별로 묶는다."
       ]
     }
   ],
   "mistakes": [
-    "Master Material에서 파라미터로 변환하지 않음 → Material Instance에서 값을 수정할 수 없다. 원본 머티리얼에서 'Convert to Parameter'를 먼저 실행한다.",
-    "너무 많은 수의 개별 Master Material 생성 → Shader Compile 부하가 증가하고 최적화가 저하된다. 공통된 속성은 Master Material로 묶고 Instance를 활용한다.",
-    "Instance 패널에서 오버라이드 체크박스를 켜지 않음 → 값을 입력해도 화면에 반영되지 않는다. 수정할 파라미터 이름 왼쪽에 있는 체크박스를 켠다."
+    "파라미터로 변환하지 않음 → Material Instance에서 값을 수정할 수 없다. 원본 머티리얼에서 'Convert to Parameter'를 먼저 실행한다.",
+    "Instance 패널에서 오버라이드 체크박스를 켜지 않음 → 값을 입력해도 화면에 반영되지 않는다. 수정할 파라미터 옆의 체크박스를 켠다.",
+    "부모 머티리얼을 저장하지 않음 → 변경 사항이 반영되지 않는다. 원본 수정 후 반드시 'Apply'와 'Save'를 누른다."
   ],
   "related": [
     "Master Material",
@@ -94,10 +91,13 @@
     "Master Material"
   ],
   "at": "2026-11-05T15:44:09.110151+00:00",
-  "improved_at": "2026-12-19T20:35:22.117992+00:00",
-  "improve_note": "no_doc",
+  "improved_at": "2026-12-24T16:26:45.008218+00:00",
+  "improve_note": "공식 문서의 단계와 일치하도록 파라미터 변환부터 인스턴스 생성 및 편집 과정까지의 메뉴 경로와 절차를 정돈함",
   "vid_ok": "2026-12-21T18:32:12+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20Instances"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20Instances",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-24T16:26:45.008218+00:00",
+  "checked_by": "ai-doc"
 }
