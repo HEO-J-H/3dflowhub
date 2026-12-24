@@ -1,0 +1,95 @@
+{
+  "id": "blender-rigify-9cae",
+  "guide_id": "blender-rigify-9cae",
+  "tool": "Blender",
+  "name": "Rigify",
+  "title": "Rigify — 자동 캐릭터 리그",
+  "overview": "Blender의 내장 애드온인 Rigify는 Python 기반의 메타 릭 Template을 실제 애니메이션용 Controller 구조로 변환하는 오토 리깅 시스템입니다. 복잡한 FK/IK 체인과 Driver를 수동으로 구축할 필요 없이 표준화된 관절 계층을 빠르게 생성합니다.",
+  "access": "Edit 메뉴 → Preferences → Add-ons 탭에서 Rigify 검색 후 체크하여 활성화합니다. Viewport에서 Shift+A 키를 누르고 Armature 메뉴를 열어 원하는 메타 릭(Human 등)을 생성합니다.",
+  "options": [
+    {
+      "name": "Generate Rig",
+      "value": "버튼",
+      "effect": "메타 릭 구조를 기반으로 실제 애니메이션용 Controller와 본 세트를 새로 생성합니다.",
+      "tip": "수정을 거친 뒤에는 기존 생성된 릭을 삭제하고 다시 생성해야 덮어씌워집니다."
+    },
+    {
+      "name": "Bone Layers",
+      "value": "32개 그룹 체크박스",
+      "effect": "화면에 표시할 본 그룹을 필터링하여 복잡한 Viewport를 정리합니다.",
+      "tip": "페이스 릭이나 손가락 Controller는 별도 레이어에 분리해두면 작업이 수월합니다."
+    },
+    {
+      "name": "IK/FK Switch",
+      "value": "0.0 ~ 1.0 슬라이더",
+      "effect": "팔다리의 움직임을 역기네마틱스(IK)와 순기네마틱스(FK) 모드 사이로 부드럽게 전환합니다.",
+      "tip": "포즈 랜드마크 고정 후 스위치를 올릴 때는 스냅 기능을 함께 활용해야 틀어지지 않습니다."
+    },
+    {
+      "name": "Rig Type",
+      "value": "드롭다운",
+      "effect": "각 개별 본(Bone)의 속성 탭에서 리깅 구조 유형(limb, spine, tail 등)을 지정합니다.",
+      "tip": "임의로 본 이름을 바꿀 때 접두어나 형식을 유지해야 Script 오류를 막습니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Pose Mode",
+      "desc": "생성된 Controller를 조작하여 캐릭터에 애니메이션 포즈를 잡는 모드입니다."
+    },
+    {
+      "name": "Edit Mode (Meta-rig)",
+      "desc": "메타 릭의 관절 위치와 길이를 캐릭터 메시의 프로포션에 맞게 조절하는 모드입니다."
+    },
+    {
+      "name": "Edit Mode (Generated Rig)",
+      "desc": "생성된 완성본 릭의 내부 구조를 직접 수정하는 모드이나, 보통 권장하지 않습니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "캐릭터 체형에 맞게 메타 릭 피팅하기",
+      "steps": [
+        "Shift+A 키를 누르고 Armature 메뉴에서 Human 메타 릭을 생성합니다.",
+        "X-Axis Mirror 옵션을 켜서 좌우 대칭 편집을 활성화합니다.",
+        "Edit Mode로 전환한 뒤 관절 위치를 캐릭터의 어깨, 팔꿈치, 무릎 위치에 정확히 맞춥니다.",
+        "정면과 측면 뷰를 번갈아 확인하며 뼈대가 메시 중심에 위치하는지 점검합니다."
+      ]
+    },
+    {
+      "title": "메타 릭으로부터 Controller 생성 및 바인딩",
+      "steps": [
+        "Object Mode에서 메타 릭을 선택한 상태로 Armature 데이터 탭을 엽니다.",
+        "Rigify 패널 아래에 있는 Generate Rig 버튼을 클릭합니다.",
+        "생성된 새 릭과 캐릭터 메시를 함께 선택한 후 Ctrl+P를 누릅니다.",
+        "With Automatic Weights를 선택하여 웨이트를 바인딩합니다."
+      ]
+    },
+    {
+      "title": "IK/FK 전환과 포즈 애니메이션 작업",
+      "steps": [
+        "Pose Mode에서 팔다리 Controller를 선택하고 Rig Main 속성 패널을 엽니다.",
+        "IK_FK 슬라이더 값을 조절하여 필요한 모드로 전환합니다.",
+        "Timeline에 Keyframe을 추가하며 걷기나 뛰기 동작을 만듭니다."
+      ]
+    }
+  ],
+  "performance": [
+    "페이스(Face) 릭까지 모두 생성하면 본 개수가 급증하여 Viewport 재생 속도가 느려질 수 있습니다.",
+    "필요 없는 본 레이어는 눈 아이콘을 꺼두어 연산 부하를 줄입니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "Generate Rig를 눌렀는데 에러가 발생하며 릭이 안 만들어집니다.",
+      "fix": "메타 릭의 본 이름을 임의로 변경했거나 구조가 손상되었을 확률이 높습니다. 메타 릭을 지우고 다시 생성합니다."
+    },
+    {
+      "symptom": "웨이트 자동 바인딩 후 어깨나 겨드랑이 메시가 찌그러집니다.",
+      "fix": "캐릭터 메시의 스케일 값이 1.0으로 Apply 되어 있는지 확인하고, 필요시 Weight Paint 모드에서 수동으로 수정합니다."
+    }
+  ],
+  "versions": "Blender 버전에 따라 Rigify 내부 Python Script와 Controller UI 디자인이 일부 다를 수 있습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/addons/rigify/index.html",
+  "grounded": false,
+  "at": "2026-12-24T14:24:32+00:00"
+}
