@@ -1560,11 +1560,54 @@ def filter_offtopic_news(candidates: list[dict]) -> list[dict]:
     return filtered
 
 
+def filter_off_topic(text: str) -> bool:
+    """주어진 텍스트가 3D/VFX/게임엔진/AI 3D 실무 주제와 무관한 오프토픽 텍스트인지 판정하는 함수.
+    주제 무관 단어 또는 하드웨어/비3D 인프라/로보틱스/자율주행 뉴스가 포함되어 있으면 True(오프토픽)를 반환합니다."""
+    if not isinstance(text, str) or not text.strip():
+        return True
+    
+    # 철저한 오프토픽 키워드 매칭 규칙 강화 (비-3D 인프라, 로보틱스, 자율주행, 가전 등)
+    off_topic_patterns = [
+        r"\b(robotics|autonomous vehicle|self-driving|robot|로보틱스|자율주행|로봇)\b",
+        r"\b(smartphone|phone|iphone|galaxy|스마트폰|핸드폰)\b",
+        r"\b(volleyball|soccer|baseball|concert|festival|recipe|travel|배구|축구|콘서트|여행|맛집)\b",
+        r"\b(stock|shares|dividend|market|economy|주식|증시|주가|배당|경제)\b",
+        r"\b(nuclear|bomb|missile|war|핵|미사일|전쟁)\b",
+        r"\b(kitchen|smoothie|juicer|cooking|recipe|주방|믹서기|요리)\b"
+    ]
+    
+    text_lower = text.lower()
+    for pat in off_topic_patterns:
+        if re.search(pat, text_lower, re.I):
+            return True
+
+    # 3D 핵심 전문 어휘가 포함되어 있는지 확인 (포함되어 있으면 오프토픽이 아님)
+    strong_3d_terms = [
+        "blender", "3ds max", "3dsmax", "maya", "houdini", "zbrush", "substance", "unreal", "unity", "godot",
+        "cinema 4d", "omniverse", "openusd", "render", "renderer", "shader", "modeling", "modelling", "rigging",
+        "vfx", "nanite", "lumen", "gaussian splat", "nerf", "geometry nodes", "maxscript", "python", "usd", "gltf",
+        "렌더링", "모델링", "애니메이션", "텍스처", "셰이더", "시뮬레이션", "플러그인", "스크립트", "블렌더", "맥스", "마야", "후디니"
+    ]
+    has_3d = any(term in text_lower for term in strong_3d_terms)
+    
+    # 비-3D 인프라 / 자율주행 뉴스의 대표 키워드
+    infra_keywords = ["infrastructure", "datacenter", "data center", "cloud computing", "인프라", "데이터센터"]
+    if any(kw in text_lower for kw in infra_keywords) and not has_3d:
+        return True
+
+    return False
+
+
 def filter_off_topic_feeds(candidates: list[dict]) -> list[dict]:
     """수집 단계 주제 밖 차단 (하드웨어·스마트폰 리뷰 등 및 무관 뉴스/할인 소스). 3D 작업과 관련된 글은 통과."""
     filtered = []
     for c in candidates:
-        why = off_topic_reason(f"{c.get('title', '')} {c.get('rss_summary', '')}")
+        combined_text = f"{c.get('title', '')} {c.get('rss_summary', '')}"
+        if filter_off_topic(combined_text):
+            log.info("오프토픽 필터링 함수(filter_off_topic)에 의해 차단: %s", c.get("title", ""))
+            RUN_ERRORS.append("off-topic")
+            continue
+        why = off_topic_reason(combined_text)
         if why:
             log.info("주제 밖(%s) 사전 차단: %s", why, c.get("title", ""))
             RUN_ERRORS.append("off-topic")
