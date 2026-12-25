@@ -1,0 +1,97 @@
+{
+  "title_ko": "SpecGS: 대규모 도시 3D 재원을 싱글 GPU로 최적화하는 주파수-공간 결합 3DGS",
+  "title": "SpecGS: Frequency-Spatial Support Coupled Gaussian Splatting for Memory-Efficient Large-Scale Scene Reconstruction",
+  "url": "https://arxiv.org/abs/2612.39900v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "3DGS",
+    "Gaussian Splatting",
+    "Large-Scale Scene",
+    "Urban Reconstruction",
+    "SpecGS"
+  ],
+  "summary": "대규모 도시 3D Gauss Splatting(3DGS) 재현에서 발생하는 과도한 메모리 문제를 주파수 유도 방식과 3단계 최적화로 해결하는 프레임워크입니다.",
+  "insight": "이 연구는 멀티 GPU나 복잡한 장면 분할 없이도 싱글 소비자용 GPU에서 대규모 도시 3D 재현이 가능함을 보여주어, 향후 실무 아티스트들이 하드웨어 제약을 극복하고 대형 야외 환경을 효율적으로 다루는 데 도움을 줄 수 있는 가능성을 제시합니다. 다만 실제 프로덕션 파이프라인에 곧바로 적용하기 위해서는 추가적인 툴 연동과 최적화 검증이 필요할 수 있습니다.",
+  "try_it": [
+    "프로젝트 페이지 방문 공식 프로젝트 페이지(https://cypressli01.github.io/SpecGS/)에 접속하여 상세한 데모와 자료를 확인합니다."
+  ],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "기존 3D Gauss Splatting(3DGS, Kerbl et al., 2023)은 실시간 렌더링에 성공했으나, 도시 규모의 대규모 장면에 적용할 때는 날카로운 모서리나 복잡한 텍스처 등 고주파 디테일을 담기 위해 과도한 Primitive 밀집화가 필요합니다. 이로 인해 멀티 GPU 학습이나 장면 분할 방식에 의존해야 하는 한계가 있었습니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "SpecGS는 이미지 공간의 주파수 응답에서 Gauss 수준의 고주파 증거를 추정하고, 이를 공간 지원 규제 및 밀집화 우선순위와 결합합니다. 이를 통해 표현 능력이 세밀한 디테일이 필요한 영역에 우선적으로 할당되도록 유도합니다."
+    },
+    {
+      "heading": "방법 (단계)",
+      "body": "안정적인 최적화를 위해 적응형 수렴 트리거(ACT)를 포함한 3단계 최적화 전략을 도입했습니다. 1단계와 2단계는 점진적으로 Resolution를 높이며 안정적인 기하학적 뼈대를 구축하고, 3단계에서는 Difference-of-Gaussians(DoG) 기반의 고주파 감독을 활성화하여 주파수 점수를 산출합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "Mill19 및 UrbanScene3D 데이터셋에서 실험한 결과, SpecGS는 기존 3DGS 및 여러 도시 규모 방법(VastGaussian, CityGaussian 등)과 비교하여 현저히 적은 Primitive와 감소된 메모리 소비로 경쟁력 있는 렌더링 품질과 우수한 PSNR, SSIM, LPIPS 지표를 달성했습니다."
+    },
+    {
+      "heading": "Limitations (아직 못 하는 것)",
+      "body": "논문 본문에서 별도의 한계점을 상세히 명시하진 않았으나, 대규모 도시 재구성에서 주파수 기반 Gauss 적응과 3단계 최적화 과정을 거치므로 특정 복잡한 뷰 종속 외형 모델링이나 초기 기하 구조 구축 단계의 파라미터 튜닝이 요구될 수 있습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "프로젝트 페이지(https://cypressli01.github.io/SpecGS/)가 공개되어 있으며, 논문에서는 관련 구현 및 결과 비교를 제공하고 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "SpecGS는 어떤 문제를 해결하기 위해 제안되었나요?",
+      "a": "기존 3DGS가 대규모 도시 장면에서 고주파 디테일을 표현하기 위해 과도한 Primitive 밀집화와 멀티 GPU 학습에 의존해야 했던 메모리 및 확장성 문제를 해결하기 위해 제안되었습니다."
+    },
+    {
+      "q": "Adaptive Convergence Trigger(ACT)는 어떤 역할을 하나요?",
+      "a": "훈련 손실의 상대적 개선이 포화 상태에 이르거나 현재 단계가 반복 한계에 도달했을 때 렌더링 Resolution를 자동으로 진행시켜 최적화를 안정화하는 역할을 합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.39900v1/head.png",
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.39900v1/head.png",
+        "caption": "Figure 1: (a) Existing city-scale 3D modeling methods rely on multi-GPU parallelization, including overlapping partitioning (causing merging artifacts), distributed training with distillation (introducing extra cost), and parallel hierarchical representations with batch rendering (still multi-GPU de",
+        "caption_ko": "그림 1: 기존 도시 규모 3D 모델링 방법과 SpecGS의 싱글 GPU 구동 및 디테일 비교"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.39900v1/pipeline.png",
+        "caption": "Figure 2: Overview of SpecGS.\nStages I and II progressively establish a stable geometric scaffold under\nACT.\nAt Stage III, DoG-based high-frequency evidence is aggregated into a\nGaussian-level frequency score f k f_{k} , which conditions spatial-support\nregularization and densification priority whil",
+        "caption_ko": "그림 2: SpecGS의 3단계 최적화 및 주파수 점수 기반 구조 개요"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.39900v1/signal.png",
+        "caption": "Figure 3: Numerical simulation results of different mixture-based representations are presented, demonstrating fitting performance on both high-frequency (Square) and low-frequency (Parabolic) signals via Mean Absolute Error (MAE) comparisons; NaN indicates fitting failure. Additional signal compari",
+        "caption_ko": "그림 3: 다양한 혼합 기반 표현의 수치적 시뮬레이션 결과 (MAE 비교)"
+      },
+      {
+        "src": "https://arxiv.org/html/2612.39900v1/rendervs.png",
+        "caption": "Figure 4: Qualitative comparison with existing methods on Mill-19 ( Turki et al., 2022b ) and UrbanScene3D ( Lin et al., 2022 ) .",
+        "caption_ko": "그림 4: Mill-19 및 UrbanScene3D 데이터셋에서의 기존 방법들과의 정성적 비교"
+      }
+    ]
+  },
+  "collected_at": "2026-12-25T17:08:14.356025+00:00",
+  "notion_id": "",
+  "id": "2026-12-25-49108ceaf2ac3319",
+  "img_tried": true,
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-25T17:08:26+00:00"
+}
