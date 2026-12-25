@@ -1236,6 +1236,27 @@ def test_summarize_high_cpc_niche(monkeypatch, tmp_path):
     assert "high_cpc_niche_metrics" in strat
 
 
+def test_summarize_cg_metrics(monkeypatch, tmp_path):
+    import evolve
+    monkeypatch.setattr(core, "POSTS_DIR", tmp_path / "posts")
+    (tmp_path / "posts").mkdir(parents=True, exist_ok=True)
+
+    core._save_json(tmp_path / "posts" / "p1.json", {
+        "domain": "3D DCC",
+        "category": "Blender",
+        "title_ko": "Blender 3D Modeling and Maxscript Tutorial",
+        "summary": "Blender script workflow.",
+        "tags": ["blender", "script"],
+        "sections": [{"heading": "Guide", "body": "Blender modeling and maxscript automation."}]
+    })
+
+    metrics = evolve.summarize_cg_metrics()
+    assert "cpc_metrics" in metrics
+    assert "distribution" in metrics
+    assert metrics["cpc_metrics"]["total_practical_posts"] == 1
+    assert metrics["distribution"]["total"] == 1
+
+
 def test_summarize_cpc_optimization_metrics(monkeypatch, tmp_path):
     import evolve
     monkeypatch.setattr(core, "POSTS_DIR", tmp_path / "posts")
