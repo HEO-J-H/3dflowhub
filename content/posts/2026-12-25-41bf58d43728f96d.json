@@ -1,0 +1,73 @@
+{
+  "title_ko": "Group-Splat: 노이즈에 강건한 3D 장면 분할을 위한 양자화된 Gauss 피처",
+  "title": "Group-Splat: Ray-Consistently Quantized Gaussian Features for 3D Scene Segmentation",
+  "url": "https://arxiv.org/abs/2612.41358v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "3D Gaussian Splatting",
+    "Scene Segmentation",
+    "Vector Quantization",
+    "Group-Splat",
+    "3D Scene Editing"
+  ],
+  "summary": "다중 뷰 의사 레이블(pseudo-label)의 노이즈와 알파 블렌딩(alpha-blending)으로 인한 피처 손실을 방지하기 위해 Gauss 피처를 이산형 Prototype으로 양자화하는 Group-Splat 기법을 제안합니다.",
+  "insight": "이 연구의 양자화 및 광선 일관성 제어 기법은 향후 3D 에디팅 및 Robotics 분야에서 노이즈가 섞인 스캔 데이터나 다중 뷰 비디오로부터 정밀한 3D Instance 세분화를 수행할 때 피처 붕괴를 막는 실무적 기준이 될 수 있습니다. (가능성)",
+  "try_it": [],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "3D 장면 세분화는 각 3D 요소에 일관된 Instance 레이블을 할당하는 작업입니다. 기존 3D Gaussian Splatting(3DGS) 기반 방식들은 2D 제로샷 추적 모델의 의사 레이블을 지도 학습에 사용하지만, 뷰 간 일치하지 않는 ID(가림 및 시점 전환에 따른 오류)로 인해 연속적인 Gauss 피처(Gaussian features)가 충돌하여 평균값으로 수렴하며 판별력을 잃는 문제가 발생합니다. 또한 알파 블렌딩 과정에서 서로 다른 피처가 섞여 픽셀 표현이 흐려집니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "Group-Splat은 학습 가능한 코드북의 가장 가까운 Prototype으로 각 Gauss 피처를 양자화(quantization)하여 중간 값으로의 붕괴를 막습니다. 여기에 직교성 정규화(orthogonality regularization)를 적용하여 프로토타입들이 서로 다른 방향을 유지하도록 하며, 광선 일관성 손실(ray consistency loss)을 통해 광선 위의 가우스들이 동일 그룹을 공유하도록 유도하여 픽셀 레벨의 피처 저하를 줄입니다."
+    },
+    {
+      "heading": "방법 (단계)",
+      "body": "첫째, 각 Gauss 피처 벡터를 l2 거리 기준으로 학습 가능한 코드북의 가장 가까운 Prototype에 매핑합니다. 둘째, 코드북 Prototype 간의 직교성 제약을 통해 그룹 간 변별력을 유지합니다. 셋째, 알파 블렌딩 시 광선 상의 가우스들이 동일한 그룹을 공유하도록 유도하는 광선 일관성 손실을 적용합니다. 넷째, 잘못된 의사 레이블의 영향을 줄이기 위해 대칭 교차 엔트로피 손실(symmetric cross-entropy loss)을 사용해 학습을 안정화합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "논문 실험 결과, Group-Splat은 노이즈가 많은 2D 의사 레이블 감독 환경에서도 견고함을 유지하며 오픈 vocab 및 클래스 비가관성 세분화 벤치마크에서 최첨단(state-of-the-art) 성능을 달성했습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "본 논문에서는 2D 트래커의 노이즈와 알파 블렌딩 문제를 해결하기 위한 양자화 및 광선 일관성 방식을 제안했으나, 복잡한 실내외 대규모 동적 환경에서의 실시간 상호작용 지연이나 극단적인 오클루전 상황에서의 한계에 대한 상세한 논의는 본문의 핵심 범위를 벗어납니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문 본문 내에 구체적인 오픈소스 코드 링크는 HTML 피드백 및 LaTeXML 저장소 링크(https://github.com/arXiv/html_feedback, https://github.com/brucemiller/LaTeXML) 외에 공식 구현체 저장소 주소는 명시되어 있지 않습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Group-Splat이 Gauss 피처 붕괴를 막기 위해 사용하는 핵심 메커니즘은 무엇인가요?",
+      "a": "Gauss 피처 벡터를 학습 가능한 코드북 내의 가장 가까운 Prototype에 양자화하여, 충돌하는 감독 신호 아래에서 중간 값으로 수렴하는 것을 방지합니다."
+    },
+    {
+      "q": "알파 블렌딩으로 인한 픽셀 레벨 피처 저하는 어떻게 해결하나요?",
+      "a": "광선(ray)을 따라 존재하는 가우스들이 동일한 그룹을 공유하도록 강제하는 광선 일관성 손실(ray consistency loss)을 사용하여 렌더링 시 피처 혼합을 줄입니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.41358v1/fig_1_v1.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-25T15:57:59.986244+00:00",
+  "notion_id": "",
+  "id": "2026-12-25-41bf58d43728f96d",
+  "img_tried": true,
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-25T15:58:20+00:00"
+}
