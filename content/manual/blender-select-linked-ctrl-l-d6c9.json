@@ -1,0 +1,113 @@
+{
+  "id": "blender-select-linked-ctrl-l-d6c9",
+  "guide_id": "blender-select-linked-ctrl-l-d6c9",
+  "tool": "Blender",
+  "name": "Select Linked (Ctrl+L)",
+  "title": "Blender Select Linked 연결된 메시 선택",
+  "overview": "Blender의 Select Linked 기능은 현재 선택한 지오메트리와 물리적으로 연결된 모든 Vertex, 에지, 페이스를 확장해 선택하는 도구입니다. 하나의 오브젝트 안에 서로 떨어져 있는 독립된 파트가 겹쳐 있을 때 특정 파트만 빠르게 분리하거나 선택할 수 있습니다.",
+  "access": "Edit Mode 진입 후 Viewport에서 대상 위에 Mouse를 올리고 L 키를 누르거나, 요소를 선택한 상태에서 Ctrl + L 키를 누릅니다. 상단 메뉴에서 Select ➔ Select Linked 경로로 실행할 수 있으며, 선택을 취소하려면 Shift + L 키를 사용합니다.",
+  "options": [
+    {
+      "name": "Delimit",
+      "value": "",
+      "effect": "특정 경계 조건을 만나면 선택 확장을 멈춥니다.",
+      "tip": "Shift + 클릭으로 여러 조건을 동시에 활성화할 수 있습니다."
+    },
+    {
+      "name": "Normal",
+      "value": "",
+      "effect": "면의 방향이 반대인 지점을 만나면 선택을 멈춥니다.",
+      "tip": "뒤집힌 법선이나 꺾인 면 경계를 구분할 때 씁니다."
+    },
+    {
+      "name": "Material",
+      "value": "",
+      "effect": "다른 머티리얼이 할당된 면 경계에서 선택 확장을 멈춥니다.",
+      "tip": "멀티 머티리얼 오브젝트에서 특정 재질 영역만 잡을 때 유용합니다."
+    },
+    {
+      "name": "Seam",
+      "value": "",
+      "effect": "UV Seam으로 지정된 에지에서 선택을 차단합니다.",
+      "tip": "전개된 UV 조각 단위로 메쉬를 선택할 때 활용합니다."
+    },
+    {
+      "name": "Sharp",
+      "value": "",
+      "effect": "Sharp로 지정된 에지를 만나면 선택을 멈춥니다.",
+      "tip": "하드 서페이스 모델에서 날카로운 모서리 경계를 유지할 때 씁니다."
+    },
+    {
+      "name": "UVs",
+      "value": "",
+      "effect": "UV 맵의 아일랜드 경계에서 선택을 멈춥니다.",
+      "tip": "UV 아일랜드 기준으로 면을 분리 선택합니다."
+    },
+    {
+      "name": "Sharpness",
+      "value": "0° ~ 180°",
+      "effect": "Linked Flat Faces 사용 시 평면으로 간주할 최대 각도를 설정합니다.",
+      "tip": "값이 클수록 완만한 경사도 하나의 평면으로 묶어 선택합니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Linked (Ctrl + L)",
+      "desc": "직간접적으로 연결된 전체 지오메트리를 선택합니다."
+    },
+    {
+      "name": "Shortest Path (Ctrl + LMB)",
+      "desc": "마지막에 선택한 두 요소 사이의 최단 경로를 따라 지오메트리를 선택합니다."
+    },
+    {
+      "name": "Linked Flat Faces",
+      "desc": "날카로운 모서리를 만날 때까지 연결된 평면 영역을 확장해 선택합니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "겹쳐 있는 독립 파트 분리하기",
+      "steps": [
+        "Tab 키를 눌러 Edit Mode로 진입합니다.",
+        "분리할 파트의 요소를 하나 클릭합니다.",
+        "L 키를 눌러 연결된 전체 파트를 선택합니다.",
+        "P 키를 누르고 Selection을 골라 별도 오브젝트로 분리합니다."
+      ]
+    },
+    {
+      "title": "Shortest Path로 루프 선택 대체하기",
+      "steps": [
+        "Edit Mode에서 시작 지점 Vertex를 클릭합니다.",
+        "Ctrl 키를 누른 채 도착 지점 Vertex를 클릭합니다.",
+        "두 점 사이의 최단 경로가 선택되는 것을 확인합니다.",
+        "필요시 Adjust Last Operation 패널에서 Face Stepping 등을 조절합니다."
+      ]
+    },
+    {
+      "title": "Linked Flat Faces로 평면 영역 빠르게 잡기",
+      "steps": [
+        "Select ➔ Select Linked ➔ Linked Flat Faces 경로를 실행합니다.",
+        "Adjust Last Operation 패널에서 Sharpness 값을 조정합니다.",
+        "인접한 평면 영역이 꺾인 모서리 전까지 한 번에 선택되는지 확인합니다."
+      ]
+    }
+  ],
+  "performance": [
+    "폴리곤 수가 수백만 개에 달하는 고밀도 메쉬에서는 Select Linked 연산에 약간의 지연이 발생할 수 있습니다.",
+    "불필요한 수정자가 켜져 있다면 적용(Apply)하거나 잠시 꺼두고 실행합니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "L 키를 눌렀는데 전체 메쉬가 다 선택됩니다.",
+      "fix": "메쉬 파트들이 물리적으로 분리되어 있지 않고 하나의 Vertex로 연결되어 있는지 확인합니다. Separate(P)나 Merge로 분리해야 합니다."
+    },
+    {
+      "symptom": "Shortest Path가 원하지 않는 길로 돌아갑니다.",
+      "fix": "중간에 Topology 흐름이 끊겼거나 불필요한 N-gon이 있는지 확인하고 엣지 흐름을 정리합니다."
+    }
+  ],
+  "versions": "Blender 버전에 따라 Adjust Last Operation 패널의 Delimit 항목 구성이 일부 다를 수 있으나 핵심 기능은 동일합니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/linked.html",
+  "grounded": true,
+  "at": "2026-12-25T02:36:27+00:00"
+}
