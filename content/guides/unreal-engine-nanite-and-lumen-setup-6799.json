@@ -5,18 +5,18 @@
   "group": "렌더링",
   "name": "Nanite and Lumen Setup",
   "title": "Unreal Engine Nanite 및 Lumen 설정 가이드",
-  "summary": "Nanite과 Lumen은 Unreal Engine에서 고밀도 폴리곤 에셋과 실시간 전역 조명을 성능 저하 없이 구현해 주는 핵심 그래픽 시스템입니다.",
+  "summary": "Unreal Engine에서 Nanite과 Lumen을 활성화하여 고밀도 폴리곤 에셋을 최적화하고 실시간 전역 조명과 반사를 구현하는 방법입니다.",
   "when": [
-    "영화 수준의 하이폴리곤 3D 스캔 에셋을 별도의 최적화 없이 그대로 게임이나 장면에 배치할 때",
-    "실내외 공간에서 실시간 빛의 반사와 간접광을 정교하게 표현하여 사실감을 높이고 싶을 때",
-    "전통적인 방식으로 라이트맵을 굽지 않고 다채로운 시간대(낮·해질녘·밤)의 조명을 빠르게 반복 검증할 때"
+    "영화 수준의 하이폴리곤 3D 에셋을 별도의 수동 최적화 없이 레벨에 배치할 때",
+    "실내외 공간에서 실시간 빛의 반사와 간접광을 정교하게 표현하여 시각적 사실감을 높일 때",
+    "전통적인 라이트맵 Baking 과정 없이 다양한 시간대와 동적 조명 환경을 빠르게 검증할 때"
   ],
   "steps": [
-    "Content Browser에서 Nanite을 적용할 Static Mesh 에셋을 더블 클릭하여 개별 에디터 창을 엽니다.",
-    "Details 패널에서 Nanite Settings 섹션을 찾고 Enable Nanite 체크박스를 활성화합니다.",
-    "Project Settings → Rendering에서 Global Illumination과 Reflections가 Lumen으로 설정되어 있는지 확인합니다.",
-    "Main Toolbar의 Lit 뷰모드 상단 메뉴에서 Visualization → Lumen을 선택하여 간접광과 반사 상태를 시각적으로 검증합니다.",
-    "Viewport에서 고밀도 메시와 실시간 간접 조명이 올바르게 렌더링되는지 확인합니다."
+    "Content Browser에서 Nanite을 적용할 Static Mesh 에셋을 선택하고 더블 클릭하여 메시 에디터 창을 엽니다.",
+    "Details 패널에서 Nanite Settings 섹션을 찾고 Enable Nanite 체크박스를 활성화한 뒤 저장합니다.",
+    "Project Settings → Engine → Rendering 패널로 이동합니다.",
+    "Global Illumination 및 Reflections 카테고리에서 각각의 메서드를 Lumen으로 설정합니다.",
+    "에디터를 재시작하여 변경된 렌더링 설정을 적용하고 Viewport에서 간접 조명과 반사 상태를 확인합니다."
   ],
   "params": [
     {
@@ -87,8 +87,9 @@
     }
   ],
   "mistakes": [
-    "Nanite이 켜지지 않음 → 스켈레탈 메시나 지원되지 않는 머티리얼(투명도 등)이 포함되어 있는지 확인하고 지원 규격을 맞춥니다.",
-    "Lumen 사용 시 프레임 저하 발생 → Hardware Ray Tracing을 켜거나 Software Ray Tracing Mode를 조정해 성능 부하를 낮춥니다."
+    "Nanite이 켜지지 않음 → 스켈레탈 메시나 지원되지 않는 머티리얼이 포함되어 있는지 확인하고 지원 규격을 맞춘다.",
+    "Lumen 사용 시 프레임 저하 발생 → Project Settings에서 하드웨어 레이트레이싱 옵션을 켜거나 Software 레이트레이싱 모드를 조정한다.",
+    "Lumen 활성화 후 기존 라이트맵이 검게 나옴 → Lumen은 사전 계산된 정적 라이팅을 대체하므로 스태틱 Light 설정을 동적 혹은 이동 가능으로 변경한다."
   ],
   "related": [
     "Nanite Assemblies",
@@ -159,9 +160,12 @@
     }
   ],
   "vid_ok": "2026-12-21T17:52:02+00:00",
-  "improved_at": "2026-12-22T13:15:54.733472+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T03:56:18.349695+00:00",
+  "improve_note": "문서에 언급된 Project Settings 경로와 Lumen 설정 항목을 정확히 일치하도록 단계를 수정하고, 과도한 에제 항목을 문서 범위에 맞게 정리함.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Nanite%20and%20Lumen%20Setup"
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Nanite%20and%20Lumen%20Setup",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T03:56:18.349695+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,17 @@
   "group": "재질 및 셰이딩",
   "name": "VRayBlendMtl",
   "title": "VRayBlendMtl — 여러 개의 재질을 레이어 형태로 혼합하여 복잡한 표면을 만드는 Shader",
-  "summary": "V-Ray의 VRayBlendMtl은 여러 개의 재질(Material)을 층층이 겹쳐서 금속 위의 페인트 벗김, 땀과 먼지가 묻은 가죽, 코팅된 나무처럼 복잡하고 사실적인 표면을 표현하는 블렌딩 재질입니다.",
+  "summary": "V-Ray의 VRayBlendMtl은 여러 V-Ray 호환 재질을 효율적으로 겹쳐서 자동차 도색이나 피부 같은 복잡한 표면을 표현할 때 쓰는 블렌딩 재질입니다.",
   "when": [
-    "페인트가 벗겨진 녹슨 금속 표면을 표현할 때",
-    "광택 코팅이 올라간 목재나 카본 파이버를 만들 때",
-    "먼지나 물기가 얹어진 복합 재질을 구현할 때"
+    "자동차 도색이나 피부처럼 여러 층이 겹친 재질을 표현할 때",
+    "기본 재질 위에 코팅 레이어를 얹어 사실적인 광택을 낼 때",
+    "서브 재질별로 렌더 엘리먼트를 따로 분리하고 싶을 때"
   ],
   "steps": [
-    "메인 툴바에서 Material Editor Hotkey M 를 눌러 Material Editor 창을 엽니다.",
-    "Material / Map Browser 에서 V-Ray 카테고리 아래 VRayBlendMtl 을 찾아 슬롯에 적용합니다.",
-    "Base Mtl 슬롯에 가장 밑에 깔릴 기본 재질(예: 금속 재질)을 연결합니다.",
-    "Coat Mtl 0(또는 Sub-mtl) 슬롯에 얹어질 재질(예: 페인트 재질)을 연결합니다.",
-    "Blend Amount 값이나 Map 슬롯에 흑백 텍스처(Mask)를 연결하여 두 재질이 섞이는 영역을 조절합니다.",
-    "Viewport에서 결과물을 확인하며 Blend 값과 맵의 타일링을 미세 조정합니다."
+    "Material Editor > Material/Map Browser > Materials > V-Ray > VRayBlendMtl 경로로 이동해 재질을 생성합니다.",
+    "Base material 슬롯에 다른 재질들이 얹어질 기본이 되는 재질을 연결합니다.",
+    "Coat materials 슬롯에 기본 재질 위에 겹칠 코팅 재질들을 지정합니다.",
+    "Blend amount 값이나 텍스처 맵을 조절해 코팅 레이어의 혼합 비율을 설정합니다."
   ],
   "params": [
     {
@@ -43,25 +41,34 @@
   ],
   "examples": [
     {
-      "title": "페인트 벗겨진 철제 드럼통",
+      "title": "자동차 도색 표현하기",
       "steps": [
-        "Base Mtl에 거친 녹슨 철(VRayMtl) 재질을 연결합니다.",
-        "Coat Mtl에 파란색 페인트(VRayMtl) 재질을 연결합니다.",
-        "Blend 슬롯에 긁힌 자국 모양의 흑백 마스크 맵을 연결하여 철제 표면이 드러나게 만듭니다."
+        "Base material에 금속 Base 재질을 연결합니다.",
+        "Coat materials에 투명 클리어 코트 재질을 지정합니다.",
+        "Blend amount를 조절해 표면의 반사 광택을 맞춥니다."
       ]
     },
     {
-      "title": "바니시 코팅된 원목 테이블",
+      "title": "코팅된 목재 가구 만들기",
       "steps": [
-        "Base Mtl에 무광 나이테 텍스처가 적용된 나무 재질을 연결합니다.",
-        "Coat Mtl에 반짝이는 유광 클리어 코팅 재질을 연결합니다.",
-        "Blend 값을 낮게 설정하여 전체적으로 매끄러운 코팅 광택만 은은하게 더합니다."
+        "Base material에 나이테가 있는 원목 재질을 연결합니다.",
+        "Coat materials에 바니시 유광 코팅 재질을 지정합니다.",
+        "텍스처 맵으로 부분적인 광택 차이를 부여합니다."
+      ]
+    },
+    {
+      "title": "서브 재질 렌더 엘리먼트 분리하기",
+      "steps": [
+        "VRayBlendMtl에 여러 층의 서브 재질을 구성합니다.",
+        "렌더 세팅에서 VRayMtl Select 렌더 엘리먼트를 추가합니다.",
+        "엘리먼트 설정에서 원하는 하위 재질을 지정해 개별 분리합니다."
       ]
     }
   ],
   "mistakes": [
-    "마스크 맵이 보이지 않음 → Blend 슬롯에 연결된 텍스처의 UV 코디네이트나 타일링 설정을 확인합니다.",
-    "렌더링이 너무 어둡거나 이상하게 나옴 → Additive mode 체크박스를 켜거나 섞이는 두 재질의 Diffuse/Reflection 값을 점검합니다."
+    "안개 색상(Fog color)이 흰색이 아님 → Base material이 아닌 Coat material의 Fog color는 무시되므로 기본 재질에서 설정한다.",
+    "에너지가 과도하게 반사됨 → Additive (shellac) mode는 빛을 더해 물리적으로 부정확할 수 있으므로 주의해서 켠다.",
+    "재질이 렌더링되지 않음 → V-Ray 호환이 아닌 일반 3ds Max 재질을 연결했는지 확인하고 V-Ray 재질로 교체한다."
   ],
   "related": [
     "VRayMtl",
@@ -90,7 +97,10 @@
   "at": "2026-11-17T09:48:55.971369+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayBlendMtl",
   "vid_ok": "2026-12-21T17:32:08+00:00",
-  "improved_at": "2026-12-22T13:17:33.619508+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T03:57:01.492065+00:00",
+  "improve_note": "공식 문서의 메뉴 경로와 파라미터 설정을 반영하여 단계를 간결하게 다듬고 문체를 자연스럽게 수정함",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T03:57:01.492065+00:00",
+  "checked_by": "ai-doc"
 }

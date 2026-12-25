@@ -5,19 +5,18 @@
   "group": "조명 및 환경",
   "name": "Light Mix",
   "title": "Light Mix — 렌더링 후 라이트의 색상과 세기를 실시간으로 조절하고 라이트 렌더 elementy를 생",
-  "summary": "V-Ray Light Mix는 렌더링을 다시 하지 않고도 Viewport에서 실시간으로 개별 라이트의 색상과 밝기를 조절할 수 있는 강력한 후가공 기능입니다. 조명 연출 수정 시간을 획기적으로 줄여줍니다.",
+  "summary": "V-Ray VRayLightMix 렌더 엘리먼트로 렌더링 도중이나 완료 후 VFB에서 Light 색상과 세기를 실시간 조절할 때 사용합니다.",
   "when": [
-    "인테리어 씬에서 주광과 간접 조명, 스포트라이트의 밝기 비율을 정교하게 맞추고 싶을 때",
-    "야간 씬과 주간 씬의 분위기를 하나의 렌더링 결과물에서 테스트하고 싶을 때",
-    "클라이언트 피드백에 따라 특정 조명의 색온도나 세기를 즉각적으로 수정해야 할 때"
+    "렌더링을 다시 하지 않고 V-Ray Frame Buffer에서 개별 Light의 색상과 밝기를 실시간으로 바꾸고 싶을 때",
+    "VFB에서 조정한 Light 세팅을 렌더링 종료 후 실제 3D 씬의 Light 파라미터에 그대로 옮기고 싶을 때",
+    "Self Illumination이나 Environment를 포함한 조명 그룹의 노출을 세밀하게 분리 제어하고 싶을 때"
   ],
   "steps": [
-    "V-Ray Asset Editor를 엽니다.",
-    "Render Elements 탭으로 이동하여 Add Render Element 버튼을 누릅니다.",
-    "LightMix 요소를 추가하여 렌더 엘리먼트 목록에 포함시킵니다.",
-    "씬을 평소처럼 렌더링(Render)합니다.",
-    "V-Ray Frame Buffer(VFB)의 상단 채널 드롭다운에서 LightMix를 선택합니다.",
-    "List 탭에서 개별 라이트나 그룹의 RGB Color와 Intensity 값을 조절하여 결과를 실시간으로 확인합니다."
+    "Render Setup → Render Elements 탭 → Add... → VRayLightMix를 선택해 렌더 엘리먼트를 추가한다.",
+    "씬을 렌더링한다.",
+    "V-Ray Frame Buffer(VFB)의 Layers 패널에서 Source를 LightMix로 설정한다.",
+    "VFB LightMix 컨트롤에서 개별 라이트나 그룹의 체크박스, Multiplier, Color Slot을 조절해 색상과 세기를 바꾼다.",
+    "필요시 To Scene 버튼을 눌러 VFB에서 수정한 Light 값을 실제 씬에 반영한다."
   ],
   "params": [
     {
@@ -39,24 +38,31 @@
   ],
   "examples": [
     {
-      "title": "거실 주광과 간접 조명 밸런스 맞추기",
+      "title": "실내 간접 조명 밝기 조절하기",
       "steps": [
-        "LightMix 패널에서 천장 간접등 그룹을 선택합니다.",
-        "Intensity 값을 낮춰 창문으로 들어오는 자연광과 대비를 줍니다.",
-        "Save to Scene을 눌러 씬에 값을 확정합니다."
+        "VFB LightMix 패널에서 해당 Light 소스의 Multiplier 값을 높인다.",
+        "Color Slot을 클릭해 빛의 색상을 바꾼다."
       ]
     },
     {
-      "title": "주간 씬을 야간 씬 분위기로 전환하기",
+      "title": "Light 설정 Preset 저장하고 불러오기",
       "steps": [
-        "창문을 비추는 Directional Light(태양광)의 Intensity를 0으로 낮춥니다.",
-        "실내 조명들의 Intensity와 Color 온도를 높여 야간 인공조명 느낌을 연출합니다."
+        "Save 버튼을 눌러 현재 LightMix 조절 값을 Preset 파일로 저장한다.",
+        "Load 버튼으로 저장해 둔 Preset을 불러와 다른 렌더 컷에 동일한 조명 세팅을 적용한다."
+      ]
+    },
+    {
+      "title": "Light 설정을 실제 씬에 그대로 옮기기",
+      "steps": [
+        "렌더링을 멈춘 상태에서 To Scene 버튼을 누른다.",
+        "VFB에서 맞춘 조명 색상과 세기가 3D 씬의 실제 Light 파라미터에 그대로 적용된다."
       ]
     }
   ],
   "mistakes": [
-    "LightMix 엘리먼트를 추가하지 않고 렌더링함 → Render Elements 탭에서 LightMix를 먼저 추가한 뒤 렌더링해야 합니다.",
-    "수정한 값을 씬에 적용하지 않음 → LightMix에서 맞춘 세팅을 유지하려면 반드시 Save to Scene 버튼을 눌러야 씬에 저장됩니다."
+    "LightMix 엘리먼트를 추가하지 않고 렌더링함 → Render Setup의 Render Elements에서 VRayLightMix를 먼저 추가한 뒤 렌더링해야 VFB에서 조절할 수 있다.",
+    "VFB Source가 다른 항목으로 설정됨 → VFB Layers에서 Source를 반드시 LightMix로 지정해야 Light 제어 패널이 나타난다.",
+    "렌더링 중 To Scene 버튼을 누름 → 렌더링이 진행 중일 때는 To Scene이 활성화되지 않으므로 렌더링을 멈춘 뒤 눌러야 한다."
   ],
   "related": [
     "Render Elements",
@@ -97,7 +103,10 @@
   },
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayLightMix",
   "vid_ok": "2026-12-21T18:32:06+00:00",
-  "improved_at": "2026-12-22T13:17:31.459107+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T03:56:44.326716+00:00",
+  "improve_note": "V-Ray 공식 문서 기준에 맞춰 LightMix 렌더 엘리먼트 추가 방법, VFB Layers Source 설정, To Scene 동작 조건 등 실제 메뉴 경로와 파라미터를 정확하게 수정함",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T03:56:44.326716+00:00",
+  "checked_by": "ai-doc"
 }

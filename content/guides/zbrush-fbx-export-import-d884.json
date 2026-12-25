@@ -5,18 +5,17 @@
   "group": "내보내기",
   "name": "FBX Export Import",
   "title": "FBX Export·가져오기",
-  "summary": "ZBrush에서 제작한 하이폴리곤 스컬프팅 모델을 FBX 포맷으로 내보내고 다른 DCC 툴이나 게임 엔진으로 가져오는 방법입니다. 고밀도 메쉬와 텍스처를 효율적으로 전달하기 위한 필수 설정 과정을 다룹니다.",
+  "summary": "ZBrush의 Zplugin Palette에서 FBX ExportImport 플러그인을 사용하여 3D 모델을 내보내고 가져오는 방법입니다. 게임 엔진이나 다른 DCC 툴과 에셋을 교환할 때 사용합니다.",
   "when": [
-    "ZBrush에서 스컬프팅한 캐릭터나 프랍을 Unreal Engine이나 Unity 같은 게임 엔진으로 가져갈 때",
-    "Blender, Maya, 3ds Max 등 다른 DCC 툴에서 리토폴로지나 리깅 작업을 진행할 때",
-    "서로 다른 작업자 간에 에셋을 FBX 포맷으로 공유하고 파이프라인을 연동할 때"
+    "ZBrush에서 스컬프팅한 모델을 Maya나 3ds Max 같은 다른 DCC 툴로 내보낼 때",
+    "외부 3D Software에서 제작한 FBX 파일을 ZBrush로 불러와 편집할 때",
+    "캐릭터와 프로퍼티의 텍스처, 폴리그룹, BlendShape를 FBX 포맷으로 일괄 교환할 때"
   ],
   "steps": [
-    "ZBrush 우측의 Tool 팔레트에서 내보내거나 가져올 서브툴(SubTool)을 선택합니다.",
-    "상단 메뉴에서 Tool → Export 또는 Tool → Import를 클릭합니다.",
-    "Export 시 Tool → Export 옵션 패널에서 축 방향(FlipAxis 등)과 스케일 값을 확인합니다.",
-    "SubTool 팔레트 하단의 All 버튼을 켜면 모든 서브툴을 하나의 FBX 파일로 일괄 내보낼 수 있습니다.",
-    "다른 툴에서 가져온 FBX 모델은 Tool 팔레트에서 드래그하여 Viewport에 배치하고 Edit (T) 키를 눌러 편집 모드로 전환합니다."
+    "ZBrush의 Edit 모드에서 내보낼 모델을 준비합니다.",
+    "Zplugin Palette에서 FBX ExportImport 메뉴를 엽니다.",
+    "내보낼 서브툴의 범위와 FBX 버전, 축 시스템 등의 옵션을 설정합니다.",
+    "Export 버튼을 눌러 FBX 파일로 저장합니다."
   ],
   "params": [
     {
@@ -44,24 +43,32 @@
     {
       "title": "게임 엔진용 캐릭터 FBX Export",
       "steps": [
-        "SubTool 팔레트에서 캐릭터의 각 파츠를 확인합니다.",
-        "Tool → Export 메뉴를 클릭하여 .fbx 포맷을 선택합니다.",
-        "Unreal Engine이나 Unity로 파일을 가져와 Import 설정을 확인합니다."
+        "ZBrush에서 SubTool Palette의 캐릭터 파츠를 확인합니다.",
+        "Zplugin Palette에서 FBX ExportImport를 실행하고 원하는 버전을 선택합니다.",
+        "Export 버튼을 클릭하여 FBX 파일로 저장합니다."
       ]
     },
     {
-      "title": "Blender로 베이스 메쉬 전달하기",
+      "title": "다른 DCC 툴 버전 호환성 맞추기",
       "steps": [
-        "ZBrush에서 대략적인 형태의 스컬프팅 메쉬를 준비합니다.",
-        "Tool → Export를 통해 FBX 파일로 저장합니다.",
-        "Blender에서 File → Import → FBX를 통해 모델을 불러옵니다."
+        "내보낼 타겟 Software 버전을 확인합니다.",
+        "FBX 2014 버튼을 반복해서 클릭해 알맞은 FBX 버전을 선택합니다.",
+        "Binary 또는 ASCII 형식을 지정하고 내보냅니다."
+      ]
+    },
+    {
+      "title": "외부 FBX 파일 가져오기",
+      "steps": [
+        "Zplugin Palette의 FBX ExportImport에서 Import를 클릭합니다.",
+        "불러올 FBX 파일을 선택합니다.",
+        "Tool Palette에 생성된 새 ZTool을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "편집 모드가 꺼진 상태에서 Export 시도 → Viewport에서 모델을 선택하고 T 키(Edit Mode)를 켠 후 Export",
-    "지나치게 높은 폴리곤 수로 인한 파일 깨짐 → Decimation Master를 사용하여 폴리곤을 적절히 줄인 후 Export",
-    "축 방향이 뒤틀려 가져와지는 현상 → Export 설정에서 축(Axis) 옵션을 확인하고 타겟 툴에 맞춰 조정"
+    "편집 모드가 꺼진 상태에서 Export 시도 → 메쉬를 선택하고 Edit 모드(T)를 켠 후 Export 실행",
+    "타겟 Software와 맞지 않는 FBX 버전 선택 → 대상 툴에 맞는 하위 FBX 버전 선택",
+    "텍스처 맵이 FBX에 포함되지 않음 → Tool Palette의 맵 서브 패레트에 맵이 할당되어 있는지 확인하고 Embed 옵션 켜기"
   ],
   "related": [
     "Decimation Master",
@@ -97,9 +104,12 @@
     "fix_hint": "ZBrush 내보내기 가이드 작성 시 SubTool 선택 상태와 툴 에디트(Edit) 모드의 관계를 명확하고 간결하게 설명해 주세요."
   },
   "vid_ok": "2026-12-21T15:04:23+00:00",
-  "improved_at": "2026-12-22T13:16:00.021538+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T03:56:32.631861+00:00",
+  "improve_note": "제공된 공식 문서를 바탕으로 Tool 메뉴 경로를 Zplugin 팔레트의 FBX ExportImport 경로로 수정하고, 단계와 실수를 실제 문서 내용에 맞게 바로잡음",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20FBX%20Export%20Import"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20FBX%20Export%20Import",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T03:56:32.631861+00:00",
+  "checked_by": "ai-doc"
 }
