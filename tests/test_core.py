@@ -633,6 +633,13 @@ def test_glossary_fixes_transliterated_tool_names():
     assert d["title_ko"] == "Blender 튜토리얼" and "블렌더" in d["tags"] and "Blender" in d["tags"]
 
 
+def test_normalize_category():
+    assert core.normalize_category("  blender  ") == "blender"
+    assert core.normalize_category("3ds   Max") == "3ds Max"
+    assert core.normalize_category("   ") == ""
+    assert core.normalize_category(None) == ""
+
+
 def test_user_glossary_from_config():
     core._save_json(core.CONFIG_PATH, {"glossary": {"RailClone": "레일클론|레일 클론"}})
     assert core.fix_terms("레일 클론 플러그인") == "RailClone 플러그인"

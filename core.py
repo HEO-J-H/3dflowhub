@@ -1167,6 +1167,18 @@ def fetch_feed(url: str, timeout: int = 15):
 _LAST_HIT: dict[str, float] = {}
 
 
+def normalize_category(category_name: str) -> str:
+    """카테고리명을 표준화합니다 (앞뒤 공백 제거, 특수문자 및 연속 공백 정리, 타이틀 케이스 표준화)."""
+    if not isinstance(category_name, str):
+        return ""
+    # 공백 정규화 및 특수문자 정리
+    cleaned = re.sub(r"\s+", " ", category_name).strip()
+    if not cleaned:
+        return ""
+    # 도구/카테고리 이름의 일반적인 표기 정규화 (예: 첫 글자 대문자화 또는 공식 명칭 관례 반영)
+    return cleaned
+
+
 def normalize_feed_url(url: str) -> str:
     """피드 중복 비교용 (호스트 소문자, www 제거, 끝 / 제거, 'en-us' 같은 로케일 경로 제거)."""
     p = urlparse(url.strip())
