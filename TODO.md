@@ -243,4 +243,4 @@
 - [x] (agent) app.render_nexus_cg_dashboard(): Streamlit 현황판에 고단가 실무 콘텐츠 집중도와 오프토픽 차단 결과를 시각화하여 렌더링하는 함수 구현 및 tests/test_core.py에 테스트 추가
 - [ ] (agent:보류) normalize_category(): 카테고리명을 표준화하고 tests/test_core.py에 테스트 추가 — PR #69 머지 실패: {"message":"Base branch was modified. Review and try the merge aga
 - [x] (agent) filter_off_topic(): 오프토픽 텍스트 필터링 함수와 테스트 추가
-- [ ] (agent) summarize_cg_metrics(): CG 포스트 메트릭 집계 함수와 테스트 추가
+- [x] (agent) summarize_cg_metrics(): CG 포스트 메트릭 집계 함수와 테스트 추가

@@ -1345,6 +1345,22 @@ def test_render_cpc_optimization_status(monkeypatch):
     assert metrics_called[1] == ("평균 CPC 점수", "3.50점")
 
 
+def test_summarize_cg_metrics(monkeypatch):
+    import evolve
+    monkeypatch.setattr("evolve.summarize_cpc_optimization_metrics", lambda: {"total_practical_posts": 5, "cpc_score_avg": 4.5, "domains_breakdown": {"3D DCC": 5}})
+    monkeypatch.setattr("evolve.analyze_3d_content_distribution", lambda: {"percentages": {"3D DCC": 100.0}, "total": 5})
+    monkeypatch.setattr("evolve.summarize_error_trends", lambda: {"전체": {"주제 무관/필터링됨": 2}})
+    monkeypatch.setattr("evolve.calculate_cpc_score_distribution", lambda: {"high_cpc_keywords": [{"keyword": "blender", "score": 3.0}]})
+
+    metrics = evolve.summarize_cg_metrics()
+    assert metrics["total_practical_posts"] == 5
+    assert metrics["cpc_score_avg"] == 4.5
+    assert metrics["total_analyzed"] == 5
+    assert metrics["offtopic_blocked_count"] == 2
+    assert "3D DCC" in metrics["domains_breakdown"]
+    assert len(metrics["high_cpc_keywords"]) == 1
+
+
 def test_render_niche_performance_dashboard(monkeypatch):
     import app
     monkeypatch.setattr("evolve.summarize_cpc_optimization_metrics", lambda: {"total_practical_posts": 4, "cpc_score_avg": 4.0, "domains_breakdown": {"3D DCC": 4}})

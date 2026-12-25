@@ -649,6 +649,29 @@ def summarize_high_cpc_niche() -> dict:
     return report
 
 
+def summarize_cg_metrics() -> dict:
+    """CG 포스트 메트릭 집계 함수 — 고CPC 실무 3D 콘텐츠 및 도메인별 성과 지표를 종합 집계합니다."""
+    cpc_metrics = summarize_cpc_optimization_metrics()
+    dist_report = analyze_3d_content_distribution()
+    error_trends = summarize_error_trends()
+    cpc_scores = calculate_cpc_score_distribution()
+    
+    total_practical = cpc_metrics.get("total_practical_posts", 0)
+    avg_score = cpc_metrics.get("cpc_score_avg", 0.0)
+    total_analyzed = dist_report.get("total", 0)
+    offtopic_total = sum(d.get("주제 무관/필터링됨", 0) for d in error_trends.values())
+
+    return {
+        "total_practical_posts": total_practical,
+        "cpc_score_avg": avg_score,
+        "total_analyzed": total_analyzed,
+        "offtopic_blocked_count": offtopic_total,
+        "domains_breakdown": cpc_metrics.get("domains_breakdown", {}),
+        "percentages": dist_report.get("percentages", {}),
+        "high_cpc_keywords": cpc_scores.get("high_cpc_keywords", [])
+    }
+
+
 def summarize_cpc_optimization_metrics() -> dict:
     """최근 발행된 고CPC 3D 튜토리얼 및 스크립트 콘텐츠의 성과 지표를 요약하여 리포트 데이터를 생성합니다."""
     return summarize_high_cpc_niche()
