@@ -5,18 +5,17 @@
   "group": "머티리얼 및 텍스처",
   "name": "MatCap and Shader Mixer",
   "title": "맷캡 및 Shader 믹서 — 기존 맷캡 재질의 속성을 혼합하고 반사, 음영 등을 커스텀하는 시스템",
-  "summary": "ZBrush의 MatCap과 Shader Mixer는 조명 연산 없이 표면 질감이나 반사를 빠르게 확인하고 커스텀 재질을 만드는 기능입니다. 스컬프 형태 검토와 렌더링 전 시각적 피드백을 높일 때 씁니다.",
+  "summary": "ZBrush의 Material Mixer로 셀셰이딩과 포스터리제이션 효과를 적용하는 기능입니다. 만화풍 외곽선이나 독창적인 재질을 만들 때 씁니다.",
   "when": [
-    "스컬프 초안 단계에서 조명 계산 없이 빠르게 형태와 하이라이트를 확인할 때",
-    "특정 질감이나 반사 효과를 가진 독창적인 재질을 직접 설계할 때",
-    "복잡한 렌더 설정 전 Viewport에서 실시간으로 최종 색감이나 재질 느낌을 검토할 때"
+    "만화나 카툰풍의 3D 셀셰이딩 효과를 빠르게 구현할 때",
+    "Material Mixer로 여러 Shader를 혼합해 독창적인 재질을 만들 때",
+    "Outline 슬라이더로 모델에 만화 같은 외곽선을 넣을 때"
   ],
   "steps": [
-    "ZBrush 우측 혹은 상단 셰조(Material) Palette를 클릭하여 MatCap 목록을 엽니다 (Hotkey M).",
-    "원하는 MatCap 재질을 선택하여 모델 표면에 적용합니다.",
-    "Shader Mixer 기능을 사용하려면 Material Palette 하단의 Modifiers나 Shaders 탭을 엽니다.",
-    "각 채널과 노드를 조절해 반사광, 음영, 텍스처 맵의 혼합 비율을 설정합니다.",
-    "Viewport에서 표면의 반사와 질감이 의도대로 표현되는지 확인합니다."
+    "Material Palette를 열어 원하는 재질을 선택하고 모델에 적용합니다.",
+    "Material Palette → Mixer 하위 메뉴로 이동합니다.",
+    "Steps 값을 높여 3D 셀셰이딩 및 포스터리제이션 단계를 설정합니다.",
+    "Outline 슬라이더를 조절해 모델 외곽선에 검은색 선을 더합니다."
   ],
   "params": [
     {
@@ -38,25 +37,31 @@
   ],
   "examples": [
     {
-      "title": "클레이 모델링 형태 검토",
+      "title": "만화풍 셀셰이딩 적용하기",
       "steps": [
-        "Material Palette(M)를 엽니다.",
-        "기본 점토 느낌의 MatCap RedWax나 Grey를 선택합니다.",
-        "스컬프 Viewport에서 브러시 자국과 형태의 흐름을 확인합니다."
+        "Material Palette에서 기본 재질을 선택합니다.",
+        "Material Palette → Mixer에서 Steps 값을 높여 톤 단계를 나눕니다."
       ]
     },
     {
-      "title": "금속성 반사 재질 설정",
+      "title": "외곽선 추가하기",
       "steps": [
-        "Material Palette에서 메탈릭 계열 MatCap을 고릅니다.",
-        "Modifiers 탭에서 채널 값을 조절해 하이라이트 위치를 바꿉니다.",
-        "표면의 광택과 반사 영역이 자연스러운지 확인합니다."
+        "Material Palette → Mixer 메뉴를 엽니다.",
+        "Outline 슬라이더를 조절하여 모델 윤곽에 선을 생성합니다."
+      ]
+    },
+    {
+      "title": "재질 저장하기",
+      "steps": [
+        " Mixer와 Shader 설정이 완료된 재질을 확인합니다.",
+        "완성된 재질을 저장하여 추후 작업에서 불러옵니다."
       ]
     }
   ],
   "mistakes": [
-    "MatCap 재질이 어두리거나 하이라이트가 안 보임 → 조명 각도가 고정된 MatCap 특성 상 다른 MatCap Preset으로 교체한다.",
-    "Shader Mixer에서 수치를 바꿨는데 변화가 없음 → Material 채널이 올바르게 선택되었는지 Material Palette에서 다시 확인한다."
+    "셀셰이딩 단계가 너무 단순함 → Material Mixer의 Steps 값을 늘려 단계를 세분화한다.",
+    "모델 외곽에 검은 선이 보이지 않음 → Material Mixer의 Outline 슬라이더 수치를 높인다.",
+    "재질 설정이 렌더링에 반영되지 않음 → 2D 후가공 형태의 렌더 속성과 믹서 설정을 다시 확인한다."
   ],
   "related": [
     "Material Palette",
@@ -83,9 +88,12 @@
   ],
   "at": "2026-12-18T00:08:24.418593+00:00",
   "vid_ok": "2026-12-21T18:42:10+00:00",
-  "improved_at": "2026-12-22T18:17:55.908288+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T10:37:57.175665+00:00",
+  "improve_note": "제공된 공식 문서 내용을 반영하여 Material Mixer의 Steps 및 Outline 설정 과정을 올바른 메뉴 경로와 4단계로 수정함.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20MatCap%20and%20Shader%20Mixer"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20MatCap%20and%20Shader%20Mixer",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T10:37:57.175665+00:00",
+  "checked_by": "ai-doc"
 }

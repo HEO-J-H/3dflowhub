@@ -5,18 +5,17 @@
   "group": "애니메이션",
   "name": "Ghosting Editor",
   "title": "고스팅 에디터 — 애니메이션 포즈와 타이밍을 시각적으로 비교하고 조절하는 도구",
-  "summary": "Maya Ghosting Editor는 애니메이션 캐릭터나 오브젝트의 이전 및 이후 프레임 잔상을 시각화하여 움직임의 타이밍과 궤적을 정교하게 다듬을 수 있는 기능입니다.",
+  "summary": "Maya Ghosting Editor는 애니메이션 캐릭터와 오브젝트의 잔상을 표시하여 움직임과 위치를 시각화하고 타이밍을 다듬을 수 있는 기능입니다.",
   "when": [
     "캐릭터의 점프나 달리기 동작에서 타이밍과 간격을 확인할 때",
-    "패스(Path)를 따라 움직이는 오브젝트의 속도감을 조절할 때",
-    "복잡한 꺾임이나 궤적에서 스페이싱(Spacing)을 수정할 때"
+    "패스를 따라 움직이는 오브젝트의 속도감을 조절할 때",
+    "복잡한 궤적에서 스페이싱을 수정할 때"
   ],
   "steps": [
-    "애니메이션이 적용된 오브젝트나 본(Bone)을 선택합니다.",
-    "메뉴바에서 Visualize → Ghost Selected 를 클릭하거나 Ghosting Editor 창을 엽니다.",
-    "タイム슬라이더를 움직여 Viewport에 표시되는 잔상(Ghost)을 확인합니다.",
-    "Ghosting Editor 패널에서 표시할 이전 및 이후 프레임의 개수와 간격을 조절합니다.",
-    "Viewport에서 잔상의 간격을 보며 Timeline의 Keyframe을 수정합니다."
+    "애니메이션 메뉴 세트(F4)로 전환합니다.",
+    "메뉴 바에서 Visualize → Ghost Editor를 클릭하여 Ghosting Editor를 엽니다.",
+    "애니메이션이 적용된 오브젝트를 선택하고 Create Ghost from Selection을 클릭합니다.",
+    "Ghost Mode와 프레임 필터 옵션을 조절하여 Viewport에 표시되는 잔상을 확인합니다."
   ],
   "params": [
     {
@@ -40,23 +39,32 @@
     {
       "title": "캐릭터 점프 동작 타이밍 조절",
       "steps": [
-        "점프 애니메이션이 적용된 캐릭터 루트 본을 선택합니다.",
-        "Visualize → Ghost Selected 를 실행해 공중 체공 구간의 잔상을 표시합니다.",
-        "잔상 간격이 좁아지고 넓어지는 스페이싱을 확인하며 Timeline 키를 이동합니다."
+        "점프 애니메이션이 적용된 캐릭터 리그를 선택합니다.",
+        "Ghosting Editor에서 Ghost Before & After 모드를 활성화합니다.",
+        "잔상 간격을 확인하며 Timeline의 Keyframe을 이동합니다."
       ]
     },
     {
-      "title": "투사체 궤적 수정",
+      "title": "특정 프레임 잔상 표시",
       "steps": [
-        "포물선을 그리며 날아가는 오브젝트를 선택합니다.",
-        "Ghosting Editor를 열어 Pre Frames와 Post Frames를 늘립니다.",
-        "Viewport의 잔상 곡선을 보며 궤적의 부드러움을 다듬습니다."
+        "애니메이션 오브젝트를 선택하고 Ghosting Editor를 엽니다.",
+        "Ghost Custom Frames 모드를 선택합니다.",
+        "표시할 프레임 번호를 직접 입력하거나 현재 프레임을 추가합니다."
+      ]
+    },
+    {
+      "title": "계층 구조 잔상 생성",
+      "steps": [
+        "캐릭터의 최상위 노드 그룹을 선택합니다.",
+        "Include Hierarchy 옵션을 켭니다.",
+        "그룹에 포함된 모든 지오메트리와 조인트의 잔상을 생성합니다."
       ]
     }
   ],
   "mistakes": [
-    "잔상이 보이지 않아요 → 오브젝트가 선택되었는지 확인하고 Ghost Selected를 다시 실행합니다.",
-    "잔상이 너무 많아 화면이 복잡해요 → Step Size 값을 높여 잔상 간격을 넓힙니다."
+    "잔상이 안 보여요 → 지오메트리나 조인트의 Object Type Behavior 설정이 꺼져 있는지 확인합니다.",
+    "기존 잔상에 필터가 적용되지 않아요 → 필터는 생성 시점에만 적용되므로 새로 생성해야 합니다.",
+    "타임 에디터와 함께 쓰는데 결과가 이상해요 → Time Editor와 Animation Layer Ghosts를 동시에 조합하지 않습니다."
   ],
   "related": [
     "Motion Trail",
@@ -82,9 +90,12 @@
   ],
   "at": "2026-12-23T00:08:00.424203+00:00",
   "vid_ok": "2026-12-23T00:17:43+00:00",
-  "improved_at": "2026-12-23T00:37:25.016649+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T10:38:17.242895+00:00",
+  "improve_note": "공식 문서의 메뉴 경로와 옵션에 맞춰 단계와 파라미터 설명을 수정함",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Ghosting%20Editor"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Ghosting%20Editor",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T10:38:17.242895+00:00",
+  "checked_by": "ai-doc"
 }

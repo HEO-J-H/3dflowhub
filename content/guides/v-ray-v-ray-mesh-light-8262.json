@@ -5,19 +5,17 @@
   "group": "라이팅",
   "name": "V-Ray Mesh Light",
   "title": "V-Ray Mesh Light — 임의의 3D 오브젝트를 광원으로 변환하는 방법",
-  "summary": "V-Ray Mesh Light는 일반 3D 지오메트리 오브젝트를 실제 빛을 내는 면광원으로 변환하는 기능입니다. 불규칙한 형태나 복잡한 구조물의 조명을 정교하게 표현할 때 사용합니다.",
+  "summary": "V-Ray Mesh Light는 일반 3D 메쉬 오브젝트를 실제 빛을 내는 광원으로 변환하는 기능입니다. 끈 조명이나 랜턴처럼 평면이나 구형이 아닌 복잡한 형태의 조명을 표현할 때 사용합니다.",
   "when": [
-    "네온사인이나 LED 조형물처럼 오브젝트 자체가 빛을 내야 할 때",
-    "불규칙한 곡선이나 독특한 형태의 조명 기구를 씬에 배치할 때",
-    "일반적인 표준 라이트(Plane, Sphere 등)로 표현하기 힘든 복잡한 모양의 광원이 필요할 때"
+    "스트링 라이트나 복잡한 펜던트 조명처럼 불규칙한 형태의 조명 기구를 씬에 배치할 때",
+    "오브젝트 자체가 네온사인이나 LED 조형물처럼 빛을 발산해야 할 때",
+    "기본 표준 Light(Plane, Sphere 등)로 표현하기 어려운 독특한 모양의 광원이 필요할 때"
   ],
   "steps": [
-    "빛으로 사용할 3D 오브젝트를 씬에 생성하거나 선택합니다 (예: Line을 Extrude한 네온사인 글자, 복잡한 펜던트 조명 메쉬).",
-    "Command Panel에서 Create 탭 또는 V-Ray Toolbar를 확인하거나, Create → Lights → V-Ray 메뉴로 이동합니다.",
-    "라이트 드롭다운 또는 V-Ray 카테고리에서 VRayMeshLight를 선택합니다.",
-    "Viewport에서 빛으로 변환할 메쉬 오브젝트를 Mouse로 클릭하여 연결합니다.",
-    "Modify 패널에서 Intensity, Color 등의 라이트 옵션을 조절하여 빛의 세기와 색상을 설정합니다.",
-    "V-Ray Frame Buffer(VFB)를 열고 Render를 실행하여 조명 결과가 올바르게 적용되었는지 확인합니다."
+    "Geometry 탭 또는 V-Ray Toolbar에서 V-Ray Mesh Light 버튼을 클릭하거나, V-Ray 메뉴 → Create → Lights → V-Ray Mesh Light를 선택합니다.",
+    "Viewport에서 클릭하고 드래그하여 Light를 생성한 뒤, Type을 Mesh로 지정합니다.",
+    "Mesh Light Rollout의 Pick mesh를 클릭하여 씬 안의 삼각형 메쉬 오브젝트를 선택합니다.",
+    "Modify 패널에서 Units, Multiplier, Color 등을 조절하여 빛의 세기와 색상을 설정합니다."
   ],
   "params": [
     {
@@ -49,26 +47,32 @@
     {
       "title": "네온사인 글자 조명 만들기",
       "steps": [
-        "Text 스플라인을 그리고 Extrude Modifier를 적용해 3D 입체 글자를 만듭니다.",
-        "Create → Lights → V-Ray에서 VRayMeshLight를 선택하고 글자 메쉬를 클릭합니다.",
-        "Modify 패널에서 Intensity를 높이고 원하는 네온 색상으로 Color를 변경합니다.",
-        "Interactive Rendering을 켜고 글자가 주변 벽면에 은은한 빛과 그림자를 만드는지 확인합니다."
+        "텍스트 스플라인을 생성하고 입체 형태의 메쉬 오브젝트로 변환합니다.",
+        "V-Ray Toolbar에서 V-Ray Mesh Light를 생성하고 텍스트 메쉬를 피킹합니다.",
+        "Color 옵션을 변경하여 네온사인 색상을 맞추고 Multiplier로 밝기를 높입니다."
       ]
     },
     {
-      "title": "디자인 펜던트 조명 갓 연출하기",
+      "title": "펜던트 등기구 내부 광원 연출",
       "steps": [
-        "특이한 곡선 형태의 갓 모델링을 준비합니다.",
-        "VRayMeshLight를 적용하여 갓 내부 안쪽 면이 광원 역할을 하도록 설정합니다.",
-        "Invisible 옵션을 켜서 광원 역할을 하는 메쉬 자체는 숨기고 빛만 발산되도록 연출합니다.",
-        "렌더링을 통해 하단으로 떨어지는 조명의 확산 범위를 점검합니다."
+        "특이한 곡선 형태의 갓 모델링을 씬에 배치합니다.",
+        "V-Ray Mesh Light를 생성한 뒤 Pick mesh로 갓 오브젝트를 지정합니다.",
+        "렌더링을 진행하여 갓 내부에서 빛이 자연스럽게 퍼지는지 확인합니다."
+      ]
+    },
+    {
+      "title": "끈 조명(스트링 Light) 구성하기",
+      "steps": [
+        "작은 전구 모양의 반복되는 메쉬 오브젝트들을 준비합니다.",
+        "V-Ray Mesh Light 기능을 이용해 각 메쉬를 개별 광원으로 등록합니다.",
+        "Units를 Luminous power(lm)로 설정하고 실제 전구 광량에 맞춰 값을 조절합니다."
       ]
     }
   ],
   "mistakes": [
-    "빛이 너무 약하거나 보이지 않음 → Intensity 값이 너무 낮거나 단위 설정이 잘못된 경우이므로 단위를 Lumens나 Watts로 변경하고 값을 높여줍니다.",
-    "원본 메쉬가 렌더링에 그대로 노출됨 → 조명만 남기고 메쉬 형태를 숨기고 싶을 때는 Mesh Light 옵션에서 Invisible을 체크합니다.",
-    "노이즈가 심하게 발생함 → 라이트의 서브디비전(Subdivs) 값이 낮거나 샘플링이 부족한 경우이므로 V-Ray Light 설정에서 샘플 값을 올려줍니다."
+    "빛이 너무 약하거나 노이즈가 발생함 → GI(Global Illumination)가 꺼져 있거나 단위 설정이 잘못된 경우이므로 GI를 켜고 단위를 Lumens나 Watts로 변경합니다.",
+    "메쉬 오브젝트가 렌더링에 그대로 남아 있음 → Replace mesh with light 옵션을 켜지 않았거나 복사본이 생성된 상태이므로 원본 메쉬를 숨기거나 설정을 조정합니다.",
+    "빛이 반대 방향으로 방출됨 → 메쉬의 노선 방향이 어긋난 경우이므로 Flip normals 옵션을 켜서 해결합니다."
   ],
   "related": [
     "VRayLightMtl",
@@ -102,8 +106,10 @@
   "at": "2026-11-27T02:12:48.600866+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/Mesh+Light",
   "vid_ok": "2026-12-21T19:32:24+00:00",
-  "improved_at": "2026-12-22T16:37:38.622726+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T10:37:31.007667+00:00",
+  "improve_note": "공식 문서의 UI 경로(Geometry > V-Ray Toolbar, V-Ray > Create > Lights 등)와 Pick mesh, Flip normals 등의 실제 파라미터 구조에 맞춰 단계와 파라미터를 수정함.",
   "vid_fit": true,
-  "improve_miss": true
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T10:37:31.007667+00:00",
+  "checked_by": "ai-doc"
 }

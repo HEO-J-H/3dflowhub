@@ -5,18 +5,17 @@
   "group": "마스킹 및 폴리그룹",
   "name": "Mask by Color",
   "title": "Mask 바이 컬러 — 폴리페인트나 텍스처의 색상 채널을 기반으로 자동으로 Mask를 생성하는 기능",
-  "summary": "ZBrush의 Mask by Color 기능은 모델의 특정 색상이나 마스킹된 영역을 기준으로 자동으로 Mask를 생성하여 세부 편집을 쉽게 만들어 줍니다.",
+  "summary": "ZBrush의 Mask by PolyPaint 기능은 8개의 색상 채널을 사용해 모델 표면의 폴리페인트 색상 영역을 선택하고 Mask를 생성할 때 씁니다.",
   "when": [
-    "특정 색상 영역에만 스컬프팅이나 디테일을 더하고 싶을 때",
-    "폴리페인트로 칠해진 부위별로 경계를 정확히 나누어 편집할 때",
-    "텍스처나 기존 색상 정보를 바탕으로 빠르고 깔끔한 Mask를 얻고 싶을 때"
+    "폴리페인트 색상 영역별로 Mask를 적용해 디테일을 다듬을 때",
+    "선택한 색상 채널을 조합하여 여러 부위를 동시에 보호하거나 해제할 때",
+    "Mask 영역을 활용해 3D 추출이나 세부 스컬프팅 작업을 할 때"
   ],
   "steps": [
-    "ZBrush에서 메쉬를 불러오고 Tool Palette를 엽니다.",
-    "Masking 하위 메뉴를 확장하여 Mask by Color 옵션을 찾습니다.",
-    "Picker(스포이트) 아이콘을 드래그하여 모델 표면에서 기준이 될 색상을 선택합니다.",
-    "Tolerance 값을 조절하여 선택할 색상의 허용 범위를 맞춥니다.",
-    "Mask by Color 버튼을 눌러 Mask를 생성합니다."
+    "Tool Palette에서 Masking 메뉴를 확장합니다.",
+    "Mask By PolyPaint 버튼을 클릭해 미리보기 창을 엽니다.",
+    "채널 색상 패치를 드래그하여 미리보기 내 모델의 폴리페인트 색상 위로 가져갑니다.",
+    "Tolerance 슬라이더를 조절해 선택된 색상의 Mask 번짐 범위를 맞춥니다."
   ],
   "params": [
     {
@@ -34,25 +33,33 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 피부톤 영역만 마스킹하기",
+      "title": "특정 폴리페인트 색상 영역 보호하기",
       "steps": [
-        "Tool Palette의 Masking 메뉴를 엽니다.",
-        "스포이트로 캐릭터 피부 색상을 클릭합니다.",
-        "Tolerance 값을 낮게 설정하여 경계를 깔끔하게 잡습니다."
+        "Mask By PolyPaint 미리보기 창을 엽니다.",
+        "Mask 채널에서 색상을 드래그해 모델의 특정 색상 부위를 지정합니다.",
+        "Tolerance 슬라이더로 Mask의 허용 범위를 조절합니다."
       ]
     },
     {
-      "title": "의상과 장신구 분리 편집하기",
+      "title": "여러 색상 채널 조합하기",
       "steps": [
-        "옷에 칠해진 색상을 스포이트로 선택합니다.",
-        "Mask by Color를 적용해 옷 영역만 Mask로 잠급니다.",
-        "Ctrl 키를 누르고 빈 곳을 클릭해 Mask를 반전시킵니다."
+        "여러 개의 Mask 채널을 각각 다른 색상에 연결합니다.",
+        "채널들을 조합하여 여러 색상 영역을 동시에 보호하거나 표시합니다."
+      ]
+    },
+    {
+      "title": "Mask 영역 반전 및 흐리게 처리하기",
+      "steps": [
+        "색상 채널로 생성된 Mask를 확인합니다.",
+        "Inverse Mask를 눌러 Mask 선택 영역을 반전시킵니다.",
+        "Blur Mask 값을 조절하여 Mask 경계를 부드럽게 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "색상 경계가 너무 흐리게 마스킹돼요 → Tolerance 값을 낮추고 다시 시도합니다.",
-    "원하지 않는 부분까지 Mask가 칠해져요 → 모델의 폴리곤 밀도를 높이거나 색상 대비를 확인합니다."
+    "Mask By PolyPaint 버튼이 비활성화되어 있어요 → SubTool에 가시적인 폴리페인트가 칠해져 있는지 확인합니다.",
+    "원하지 않는 색상까지 Mask에 포함돼요 → Tolerance 슬라이더를 낮춰 번짐 범위를 줄입니다.",
+    "기존 Mask가 사라져요 → Overwrite 대신 Mask 옵션을 활성화해 기존 Mask를 유지합니다."
   ],
   "related": [
     "Polypaint",
@@ -79,9 +86,12 @@
   ],
   "at": "2026-12-23T00:17:50.954737+00:00",
   "vid_ok": "2026-12-23T00:27:29+00:00",
-  "improved_at": "2026-12-23T00:37:25.436356+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T10:38:19.901310+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 메뉴 경로, 8개 색상 채널 드래그 방식, Tolerance 조절 및 SubTool 폴리페인트 가시성 조건 등 실제 작동 방식을 정확하게 수정함",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Mask%20by%20Color"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Mask%20by%20Color",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T10:38:19.901310+00:00",
+  "checked_by": "ai-doc"
 }
