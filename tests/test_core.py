@@ -237,6 +237,14 @@ def test_is_target_category():
     assert core.is_target_category(None) is False
 
 
+def test_normalize_category():
+    assert core.normalize_category("ue5") == "Unreal Engine"
+    assert core.normalize_category("3dsmax") == "3ds Max"
+    assert core.normalize_category("blender3d") == "Blender"
+    assert core.normalize_category("  custom tool  ") == "custom tool"
+    assert core.normalize_category("") == ""
+
+
 def test_short_post_warning_and_error(monkeypatch):
     monkeypatch.setattr(core, "RUN_ERRORS", [])
     short_item = {**ITEM, "sections": [{"heading": "Short", "body": "Too short"}]}
