@@ -5,19 +5,17 @@
   "group": "라이팅 및 렌더링",
   "name": "V-Ray Enmesh",
   "title": "V-Ray Enmesh — 지오메트리를 메모리 효율적으로 타일링하여 반복 패턴을 만드는 기능",
-  "summary": "V-Ray Enmesh는 거대한 지오메트리 파일을 반복 복제하지 않고 표면에 타일링하여 렌더링 메모리를 획기적으로 아껴주는 기능입니다. 철망, 직물, 벽돌 패턴 등을 가볍게 표현할 때 씁니다.",
+  "summary": "V-Ray Enmesh는 렌더링 시점에 지오메트리를 표면에 반복 타일링하여 메모리를 아껴주는 기능입니다. 철망, 직물, 그넷 등 반복 패턴을 가볍게 표현할 때 씁니다.",
   "when": [
     "체인 링크 펜스나 금속 철망처럼 복잡하고 반복되는 패턴을 표현할 때",
     "직물 원단의 세밀한 짜임새나 니트 패턴을 메모리 부담 없이 렌더링할 때",
     "벽돌 외벽이나 보도블록 같은 반복 패턴을 디테일하게 만들 때"
   ],
   "steps": [
-    "Material Editor(Hotkey M)를 열고 VRayMtl 재질을 생성합니다.",
-    "Diffuse 맵 슬롯에 VRayEnmesh 맵을 추가합니다.",
-    "Enmesh 소스로 사용할 디테일한 오브젝트(예: 철망 한 조각)를 Source Object 항목에서 지정합니다.",
-    "패턴을 적용할 Base 오브젝트(예: 평면 패널)를 선택하고 재질을 적용합니다.",
-    "UV Mapping 또는 Enmesh 자체 설정에서 타일링 간격과 크기를 조절합니다.",
-    "V-Ray 렌더러로 Viewport를 렌더링하여 패턴이 표면에 자연스럽게 배치되었는지 확인합니다."
+    "패턴을 적용할 대상을 선택한 뒤, Modify 패널 → Modifier List → VRayEnmeshMod 경로로 Modifier를 적용합니다.",
+    "Objects 리스트에 패턴으로 사용할 3D 오브젝트들을 추가합니다.",
+    "Crop box 크기와 위치를 조절하여 타일링될 샘플 영역을 맞춥니다.",
+    "Tiling U/V와 Offset 값을 조절하여 표면 위의 패턴 간격과 배치를 정돈합니다."
   ],
   "params": [
     {
@@ -47,26 +45,32 @@
   ],
   "examples": [
     {
-      "title": "금속 체인 펜스 제작",
+      "title": "토러스 객체를 활용한 타일링 패턴 제작",
       "steps": [
-        "철망 한 칸 모양의 3D 모델링을 준비합니다.",
-        "평면(Plane) 오브젝트를 만들고 V-Ray Enmesh 재질을 적용합니다.",
-        "Source Object로 철망 모델을 선택하고 타일링 간격을 조절합니다."
+        "평면 오브젝트에 VRayEnmeshMod를 적용합니다.",
+        "Objects 리스트에 토러스 오브젝트를 추가합니다.",
+        "Crop box의 X, Y, Z 크기를 조절해 토러스가 이음새 없이 이어지도록 맞춥니다."
       ]
     },
     {
-      "title": "니트 직물 패턴 표현",
+      "title": "By Instance ID를 활용한 텍스처 무작위화",
       "steps": [
-        "실이 꼬인 형태의 미세한 3D 모델링 조각을 준비합니다.",
-        "의류 형태의 Base 오브젝트에 Enmesh 재질을 할당합니다.",
-        "Width와 Length 값을 줄여 조밀한 니트 질감을 완성합니다."
+        "VRayUVWRandomizer 맵을 생성하고 렌더링 세팅에서 randomization 모드를 By instance ID로 설정합니다.",
+        "재질 편집기에서 여러 텍스처를 연결하여 Enmesh 패턴 수준에서 무작위 변화를 만듭니다."
+      ]
+    },
+    {
+      "title": "Use Mesh IDs를 활용한 재질 분할",
+      "steps": [
+        "패턴을 구성하는 오브젝트의 폴리곤 materialID를 설정합니다.",
+        "Use Mesh IDs 옵션을 활성화하여 Base 오브젝트 대신 패턴 오브젝트의 materialID로 셰이딩합니다."
       ]
     }
   ],
   "mistakes": [
-    "Source Object가 너무 복잡함 → 폴리곤 수가 너무 많은 소스는 렌더링 메모리를 과도하게 쓰므로 Low-Poly 형태로 최적화하세요.",
-    "패턴이 늘어나 보임 → Base 오브젝트의 UV 비율이 깨졌거나 Enmesh Width/Length 설정이 맞지 않아서 생기는 현상이므로 스케일을 재정렬하세요.",
-    "Viewport가 너무 무거워짐 → Viewport Display 설정을 Point나 Box로 낮추어 작업 화면의 부하를 줄이세요."
+    "Crop box 영역이 맞지 않음 → Crop box의 크기나 위치가 잘못되면 패턴이 어긋나므로 대상 오브젝트에 맞게 조절합니다.",
+    "재질 매핑이 꼬임 → Base 오브젝트의 매핑 대신 오브젝트 자체의 매핑을 쓰려면 Use mesh UVW mapping을 활성화합니다.",
+    "패턴 방향이 단조로움 → Random rotation과 Step counts를 조절하여 각 타일마다 무작위 회전각을 부여합니다."
   ],
   "related": [
     "V-Ray Proxy",
@@ -100,7 +104,10 @@
   "at": "2026-11-24T12:02:59.076465+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayEnmeshMod",
   "vid_ok": "2026-12-21T18:42:08+00:00",
-  "improved_at": "2026-12-22T14:57:17.022801+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T07:17:10.719359+00:00",
+  "improve_note": "공식 문서의 VRayEnmeshMod 메뉴 경로와 파라미터, 타일링 및 ID 설정 내용을 반영하여 단계와 예시를 수정함",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:10.719359+00:00",
+  "checked_by": "ai-doc"
 }

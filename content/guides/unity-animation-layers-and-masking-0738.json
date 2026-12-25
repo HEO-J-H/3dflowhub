@@ -5,19 +5,17 @@
   "group": "애니메이션",
   "name": "Animation Layers and Masking",
   "title": "애니메이션 레이어 및 마스킹 — Avatar의 신체 부위별로 애니메이션을 나누어 동시에 재생하는 기능",
-  "summary": "Unity Animator의 Animation Layers와 Masking은 캐릭터의 상하체 움직임을 분리하거나 특정 부위별로 다른 애니메이션을 동시에 재생할 수 있게 해 주는 기능입니다.",
+  "summary": "Unity Animator의 Animation Layers와 Masking은 캐릭터의 신체 부위별로 애니메이션을 나누어 동시에 재생할 때 사용하는 기능입니다.",
   "when": [
-    "달리면서 상체로 총을 쏘는 애니메이션을 조합할 때",
-    "캐릭터의 하체는 걷는 동안 상체만 감정 표현(제스처)을 할 때",
-    "특정 본(Bone) 그룹에만 별도의 애니메이션 오버라이드를 적용할 때"
+    "하체는 걷거나 뛰는 동안 상체로 투척이나 사격 동작을 재생할 때",
+    "기존 상태 머신의 구조를 유지하면서 부상당한 모션으로 동기화할 때",
+    "특정 레이어에 Additive 블렌딩을 적용해 모션을 자연스럽게 겹칠 때"
   ],
   "steps": [
-    "Project 창에서 우클릭 후 Create > Avatar Mask를 선택하여 새 Mask 에셋을 생성합니다.",
-    "Avatar Mask 설정 창에서 Humanoid 탭을 열고 Mask를 씌울 신체 부위(상체 등)를 활성화합니다.",
-    "Animator Windows(Window > Animation > Animator)를 열고 Layers 탭으로 이동합니다.",
-    "새 레이어(+)를 추가하고 이름(예: UpperBody)을 지정합니다.",
-    "레이어 설정 톱니바퀴 아이콘을 클릭하고 Mask 항목에 방금 만든 Avatar Mask를 드래그하여 연결합니다.",
-    "Weight 값을 1로 설정하고 상체 애니메이션 스테이트를 배치하여 결과를 확인합니다."
+    "Animator Windows의 좌측 상단 Layers 탭을 엽니다.",
+    "레이어 목록 아래의 + 버튼을 눌러 새 애니메이션 레이어를 추가합니다.",
+    "레이어 이름 우측의 톱니바퀴 아이콘을 클릭해 레이어 설정 창을 엽니다.",
+    "Mask 항목에 Avatar Mask를 지정하고 Blending 방식을 Override 또는 Additive로 설정합니다."
   ],
   "params": [
     {
@@ -43,24 +41,32 @@
   ],
   "examples": [
     {
-      "title": "걷기 상태에서 상체 제스처 재생하기",
+      "title": "상하체 분리 애니메이션 재생하기",
       "steps": [
-        "Base 레이어에 걷기 애니메이션을 무한 반복으로 설정합니다.",
-        "새 UpperBody 레이어를 만들고 Mask에 Upper Body 부위를 체크합니다.",
-        "UpperBody 레이어에 제스처 애니메이션 클립을 연결합니다."
+        "Base 레이어에 이동 애니메이션을 배치합니다.",
+        "새 레이어를 추가하고 상체 부위만 포함된 Mask를 적용합니다.",
+        "해당 레이어에 상체 전용 동작 클립을 연결합니다."
       ]
     },
     {
-      "title": "Additive 블렌딩으로 부상 피격 모션 추가하기",
+      "title": "Additive 블렌딩으로 모션 겹치기",
       "steps": [
-        "Hit 레이어를 추가하고 Blending을 Additive로 변경합니다.",
-        "기본 움직임 위에 깜짝 놀라는 피격 애니메이션을 얹어 자연스럽게 합성합니다."
+        "추가 레이어의 Blending 설정을 Additive로 변경합니다.",
+        "이전 레이어와 동일한 속성을 가진 애니메이션을 할당해 기본 모션 위에 얹습니다."
+      ]
+    },
+    {
+      "title": "레이어 동기화로 부상 모션 재사용하기",
+      "steps": [
+        "새 레이어를 생성하고 Sync 체크박스를 선택한 뒤 동기화할 원본 레이어를 지정합니다.",
+        "동기화된 레이어의 각 상태에 부상당한 애니메이션 클립을 할당합니다."
       ]
     }
   ],
   "mistakes": [
-    "Mask가 적용되지 않고 전체 몸이 움직임 → Avatar Mask에서 Humanoid 본 매핑이 올바르게 체크되었는지 확인하고 레이어 Weight가 1인지 확인합니다.",
-    "애니메이션이 부자연스럽게 떨림 → Override와 Additive 블렌딩 모드가 올바르게 선택되었는지 점검합니다."
+    "Mask가 적용되지 않고 전체 몸이 움직임 → Layers 탭의 톱니바퀴 설정에서 올바른 Mask 에셋이 연결되었는지 확인합니다.",
+    "Additive 블렌딩 애니메이션이 깨짐 → 추가 레이어의 애니메이션이 이전 레이어와 동일한 프로퍼티를 포함하고 있는지 점검합니다.",
+    "동기화된 레이어의 구조가 수정되지 않음 → Sync 레이어는 원본 레이어의 상태 머신 구조를 공유하므로 원본 레이어에서 구조를 변경합니다."
   ],
   "related": [
     "Animator Controller",
@@ -93,9 +99,12 @@
   ],
   "at": "2026-11-26T00:38:25.007216+00:00",
   "vid_ok": "2026-12-21T19:12:25+00:00",
-  "improved_at": "2026-12-22T15:03:32.127226+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T07:17:48.777315+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Animator Controller의 Layers 탭 설정과 동기화 및 블렌딩 관련 설명으로 단계와 예시를 보완함",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Animation%20Layers%20and%20Masking"
+  "doc_old": "https://www.google.com/search?q=Unity%20Animation%20Layers%20and%20Masking",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:48.777315+00:00",
+  "checked_by": "ai-doc"
 }

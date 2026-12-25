@@ -5,18 +5,18 @@
   "group": "최적화",
   "name": "LOD Cross Fade",
   "title": "LOD Cross 페이드 — LOD 단계 전환 시 부드러운 디졸브 효과를 주어 깜빡임을 줄이는 최적화 기법",
-  "summary": "Unity의 LOD Cross Fade는 카메라 거리에 따라 레벨 오브 셋(LOD)이 전환될 때 발생하는 갑작스러운 팝핑 현상을 부드러운 페이드 효과로 자연스럽게 연결해 주는 기능입니다.",
+  "summary": "Unity의 LOD Cross Fade는 URP와 LOD Group 컴포넌트를 이용해 레벨 오브 셋(LOD) 단계 전환 시 발생하는 팝핑 현상을 부드럽게 연결해 주는 최적화 기능입니다.",
   "when": [
-    "오브젝트가 멀어지거나 가까워질 때 LOD 모델 전환이 눈에 거슬릴 때",
-    "오픈월드 게임에서 나무나 바위 같은 에셋의 전환 부하를 시각적으로 숨기고 싶을 때",
-    "그래픽 품질과 시각적 몰입감을 동시에 유지해야 하는 최적화 작업 시"
+    "카메라 거리에 따라 LOD 모델이 바뀔 때 깜빡임이나 팝핑 현상이 눈에 거슬릴 때",
+    "오픈월드 환경에서 나무나 오브젝트의 레벨 오브 셋 전환을 시각적으로 매끄럽게 숨기고 싶을 때",
+    "Unity URP 프로젝트에서 그래픽 최적화와 시각적 자연스러움을 동시에 챙겨야 할 때"
   ],
   "steps": [
+    "Project 창에서 Universal Render Pipeline (URP) Asset을 선택합니다.",
+    "Inspector 창에서 LOD Cross Fade 항목을 찾아 활성화합니다.",
     "Scene 뷰 또는 Hierarchy에서 LOD Group 컴포넌트가 적용된 GameObject를 선택합니다.",
-    "Inspector 창의 LOD Group 컴포넌트 UI에서 'Fade Mode' 옵션을 'Cross Fade' 또는 'Speed Tree'로 변경합니다.",
-    "LOD 단계별로 전환되는 바(Bar) 영역을 조절하여 Cross Fade가 일어날 임계값(Distance)을 설정합니다.",
-    "Project 창에서 LOD 전환 대상인 Material을 선택하고, Inspector에서 'Enable Instancing' 또는 Shader 설정에서 LOD Cross Fade를 활성화합니다.",
-    "Game 뷰에서 카메라를 앞뒤로 움직이며 LOD 모델이 부드럽게 교차 페이드되는지 확인합니다."
+    "Inspector 창의 LOD Group 컴포넌트에서 Fade Mode를 Cross Fade 또는 Speed Tree로 설정합니다.",
+    "Animate Cross-fading 옵션과 Fade Transition Width를 조절하여 전환 거리를 맞춥니다."
   ],
   "params": [
     {
@@ -38,25 +38,31 @@
   ],
   "examples": [
     {
-      "title": "오픈월드 숲 속 나무 최적화",
+      "title": "숲 속 수목 에셋 LOD 전환 자연스럽게 만들기",
       "steps": [
-        "나무 모델에 LOD 0, LOD 1, LOD 2 단계를 구성한 LOD Group을 추가합니다.",
-        "Fade Mode를 Cross Fade로 설정하여 원거리 나무의 모델 교체 흔적을 감춥니다.",
-        "플레이어가 다가갈 때 나뭇잎 디테일이 부드럽게 나타나도록 페이드 구간을 조정합니다."
+        "SpeedTree 모델을 임포트하여 LOD Group 컴포넌트를 적용합니다.",
+        "Fade Mode를 Speed Tree로 설정하여 모델 지오메트리가 점진적으로 변하도록 지정합니다."
       ]
     },
     {
-      "title": "대형 건물 및 구조물 팝핑 제거",
+      "title": "원거리 오브젝트 팝핑 현상 줄이기",
       "steps": [
-        "복잡한 파사드 구조를 가진 빌딩 프리팹에 LOD Group 컴포넌트를 부착합니다.",
-        "카메라가 멀어질 때 벽면 매핑과 지오메트리가 툭 끊기는 현상을 방지하기 위해 Cross Fade를 켭니다.",
-        "전환 거리를 세밀하게 조절하여 성능을 지키면서 시각적 이질감을 없애줍니다."
+        "LOD Group 컴포넌트에서 Animate Cross-fading을 끕니다.",
+        "각 LOD 단계별로 Fade Transition Width 값을 설정해 전환 구간을 조절합니다."
+      ]
+    },
+    {
+      "title": "시간 기반 교차 페이드 적용하기",
+      "steps": [
+        "LOD Group 컴포넌트에서 Animate Cross-fading을 켭니다.",
+        "LODGroup.crossFadeAnimationDuration API를 활용해 전환 시간을 제어합니다."
       ]
     }
   ],
   "mistakes": [
-    "Material에서 페이드 설정을 켜지 않음 → 머티리얼 Shader에 Cross Fade 옵션이 지원되는지 확인하고 활성화하세요.",
-    "페이드 구간이 너무 좁음 → LOD Bar의 전환 영역을 넓혀서 팝핑 현상이 완전히 부드러워지도록 수정하세요."
+    "LOD 전환이 눈에 띄게 끊김 → Animate Cross-fading 옵션을 켜거나 Fade Transition Width 값을 늘린다.",
+    "SpeedTree 모델에서 부드러운 전환이 안 됨 → .st9 파일 형식 대신 .spm이나 .st 형식인지 확인하고 Cross Fade 모드로 변경한다.",
+    "URP 환경에서 페이드가 동작하지 않음 → URP Asset에서 LOD Cross Fade가 켜져 있는지 확인한다."
   ],
   "related": [
     "LOD Group",
@@ -95,9 +101,12 @@
     "fix_hint": "유니티 LOD Cross Fade 설명 시 머티리얼 및 셰이더 설정 단계에서 셰이더 그래프 내 Cross Fade 노드 활성화 과정을 정확하게 기술해주세요."
   },
   "vid_ok": "2026-12-21T17:02:38+00:00",
-  "improved_at": "2026-12-22T16:37:08.653999+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T07:17:58.533434+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 URP Asset 활성화 및 LOD Group의 Cross Fade 설정 단계와 메뉴 경로를 정확하게 수정함.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20LOD%20Cross%20Fade"
+  "doc_old": "https://www.google.com/search?q=Unity%20LOD%20Cross%20Fade",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:58.533434+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,18 @@
   "group": "오디오",
   "name": "Audio Mixer Snapshots",
   "title": "Audio 믹서 스냅샷 — 게임 상황에 따라 Audio 믹서의 파라미터 상태를 부드럽게 전환하는 기능",
-  "summary": "Unity Audio Mixer Snapshots는 믹서 내부의 볼륨, Effect, 피치 등의 파라미터 상태를 저장하고, 게임 내 상황에 따라 부드럽게 전환(Transition)하는 도구입니다.",
+  "summary": "Unity Audio Mixer Snapshots 기능은 믹서 내부의 볼륨과 효과 파라미터 상태를 저장하고 게임 내 상황에 따라 부드럽게 전환할 때 씁니다.",
   "when": [
-    "플레이어가 실내에서 실외로 이동할 때 배경음악과 환경음의 리버브를 전환할 때",
-    "게임이 일시정지(Pause) 상태가 되거나 메뉴 화면에 진입할 때 Audio 볼륨을 낮출 때",
-    "플레이어가 전투 상태에 돌입했을 때 전투 음악(Combat Theme)과 Effect를 강조할 때"
+    "플레이어가 실내에서 실외로 이동할 때 배경음악과 리버브를 전환할 때",
+    "게임이 일시정지 상태가 되거나 메뉴 화면에 진입할 때 Audio 볼륨을 낮출 때",
+    "플레이어가 전투 상태에 돌입했을 때 전투 음악과 효과를 강조할 때"
   ],
   "steps": [
-    "Project 창에서 Audio Mixer 에셋을 더블클릭하여 Audio Mixer 창을 엽니다.",
-    "Audio Mixer 창 우측 상단의 Snapshots 탭을 클릭합니다.",
-    "하단의 + 버튼을 눌러 새로운 Snapshot(예: Combat)을 생성합니다.",
-    "Snapshots 탭에서 기본 믹서 상태와 새로 만든 Snapshot을 선택하며 필요한 볼륨과 Effect 파라미터를 조절합니다.",
-    "Transition Time 값을 설정하여 스냅샷 간 전환 시간을 지정합니다.",
-    "Script에서 Snapshot.TransitionTo(float timeToReach) 함수를 호출하여 게임 내에서 스냅샷을 전환합니다."
+    "Project 창에서 Audio Mixer 에셋을 두 번 클릭해 Audio Mixer 창을 엽니다.",
+    "Audio Mixer 창의 Snapshots 탭을 클릭합니다.",
+    "더하기 버튼을 눌러 새로운 스냅샷을 만듭니다.",
+    "만든 스냅샷을 선택한 상태에서 그룹의 볼륨과 효과 파라미터를 조절합니다.",
+    "전환 시간을 설정하고 Script에서 전환 함수를 호출합니다."
   ],
   "params": [
     {
@@ -35,25 +34,33 @@
   ],
   "examples": [
     {
-      "title": "Pause 메뉴 사운드 전환",
+      "title": "일시정지 메뉴 사운드 전환",
       "steps": [
-        "Audio Mixer 창에서 Pause 스냅샷을 새로 만듭니다.",
-        "Pause 스냅샷을 활성화한 상태에서 Master 볼륨을 낮추고 LowPassFilter Effect를 적용합니다.",
-        "게임 일시정지 시 Script로 Pause 스냅샷을 TransitionTo()로 호출합니다."
+        "Audio Mixer 창에서 일시정지용 스냅샷을 새로 만듭니다.",
+        "해당 스냅샷을 활성화한 상태에서 마스터 볼륨을 낮추고 로우패스 필터를 적용합니다.",
+        "일시정지 시 Script로 해당 스냅샷을 호출합니다."
       ]
     },
     {
       "title": "전투 상황 배경음악 전환",
       "steps": [
-        "Combat 스냅샷을 생성하고 배경음악 그룹의 볼륨을 높입니다.",
-        "평화로운 탐험 상태와 전투 상태 스냅샷을 각각 설정합니다.",
-        "적을 만나는 순간 Combat 스냅샷으로 부드럽게 전환합니다."
+        "전투용 스냅샷을 만들고 배경음악 그룹의 볼륨을 높입니다.",
+        "탐험 상태와 전투 상태 스냅샷을 각각 설정합니다.",
+        "적을 만나는 순간 전투 스냅샷으로 부드럽게 전환합니다."
+      ]
+    },
+    {
+      "title": "실내외 환경음 전환",
+      "steps": [
+        "실내와 실외 스냅샷을 각각 생성합니다.",
+        "실내 스냅샷에 리버브 효과를 추가합니다.",
+        "장소 이동에 맞춰 스냅샷 전환 함수를 실행합니다."
       ]
     }
   ],
   "mistakes": [
-    "스냅샷 편집 모드에서 값을 바꿨는데 다른 스냅샷이 수정됨 → Audio Mixer 창에서 현재 수정 중인 Snapshot이 올바르게 선택되어 있는지 확인하세요.",
-    "전환 시간이 즉시 반영되지 않음 → Transition Time 값이 너무 길게 설정되어 있는지 확인하고 Script의 파라미터를 점검하세요."
+    "스냅샷 편집 모드에서 값을 바꿨는데 다른 스냅샷이 수정됨 → Audio Mixer 창에서 현재 수정 중인 스냅샷이 올바르게 선택되어 있는지 확인하세요.",
+    "전환 시간이 즉시 반영되지 않음 → 전환 시간 값이 올바르게 입력되었는지 확인하고 Script의 파라미터를 점검하세요."
   ],
   "related": [
     "Audio Mixer",
@@ -91,9 +98,12 @@
     "fix_hint": "Audio Mixer 스냅샷 가이드를 작성할 때는 파라미터 노출(Expose Parameter)과 블렌딩을 위한 스크립트 예시를 함께 제공하세요."
   },
   "vid_ok": "2026-12-21T17:42:11+00:00",
-  "improved_at": "2026-12-22T15:03:34.849508+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T07:17:51.860235+00:00",
+  "improve_note": "제공된 문서 내용과 일치하도록 단계와 예시를 검토하고 어색한 표현을 정돈함.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Audio%20Mixer%20Snapshots"
+  "doc_old": "https://www.google.com/search?q=Unity%20Audio%20Mixer%20Snapshots",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:51.860235+00:00",
+  "checked_by": "ai-doc"
 }

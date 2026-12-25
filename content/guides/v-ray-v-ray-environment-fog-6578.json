@@ -5,19 +5,17 @@
   "group": "환경 및 대기",
   "name": "V-Ray Environment Fog",
   "title": "V-Ray 엔바이론먼트 포그 — 장면에 볼륨감 있는 안개와 빛줄기(God Rays) 효과를 더하는 법",
-  "summary": "V-Ray Environment Fog는 씬 전체에 대기 안개를 적용해 원거리 오브젝트를 흐리게 하고 깊이감을 부여하는 환경 맵입니다.",
+  "summary": "V-Ray Environment Fog 기능으로 씬에 대기 안개와 볼륨감을 더하는 방법. 넓은 야외 풍경이나 실내 창문으로 빛줄기를 표현할 때 씁니다.",
   "when": [
-    "넓은 야외 씬에서 원근감과 대기 효과를 강조할 때",
-    "실내에 큰 창문이나 개방형 공간이 있어 배경 안개가 필요할 때",
-    "렌더에 자연스러운 색감 감소와 채도 저하를 적용하고 싶을 때"
+    "넓은 야외 씬에서 원근감과 대기 효과를 표현할 때",
+    "실내 창문 사이로 들어오는 빛줄기(God Rays)를 연출할 때",
+    "오브젝트 주변에 안개와 대기 먼지 밀도를 시뮬레이션할 때"
   ],
   "steps": [
-    "3ds Max 상단 메뉴 Rendering → Environment (단축키 8)로 Environment and Effects 창을 엽니다.",
-    "Atmosphere 롤아웃에서 Add 버튼을 누릅니다.",
+    "Rendering 메뉴에서 Environment를 선택해 Environment and Effects 창을 엽니다.",
+    "Atmosphere 항목에서 Add 버튼을 누릅니다.",
     "목록에서 VRayEnvironmentFog를 선택합니다.",
-    "Parameters 창에서 Fog Color, Fog Density 등 원하는 값 입력",
-    "필요 시 Fog Start와 Fog Height 로 범위 조절",
-    "렌더링 후 Viewport에서 안개가 적용된 모습을 확인"
+    "Parameters 롤아웃에서 Fog Color와 Fog Distance 값을 조절합니다."
   ],
   "params": [
     {
@@ -47,27 +45,34 @@
   ],
   "examples": [
     {
-      "title": "산악 풍경에 원근감 부여",
+      "title": "산악 풍경에 원근감 부여하기",
       "steps": [
-        "V-Ray Environment Fog 추가",
-        "Fog Color를 회색 톤으로 설정",
-        "Fog Density를 0.02 정도로 낮게 설정",
-        "Fog Start를 500, Fog Height를 2000으로 지정"
+        "VRayEnvironmentFog를 추가하고 Fog Color를 은은한 회색 톤으로 설정합니다.",
+        "Fog Distance 값을 조정해 안개 밀도와 투명도를 맞춥니다.",
+        "Fog Height를 조절해 안개가 차오르는 높이를 씬에 맞게 맞춥니다."
       ]
     },
     {
-      "title": "실내 큰 창문에 안개 효과",
+      "title": "텍스처를 활용한 노이즈 줄이기",
       "steps": [
-        "Fog Color를 차가운 파란색으로 설정",
-        "Fog Density를 0.05로 높게 설정",
-        "Fog Start를 0으로 설정해 카메라 바로 앞부터 적용"
+        "Checker 텍스처를 Fog density에 연결합니다.",
+        "Step size 값을 낮추어 볼륨 Shading의 노이즈를 줄이고 부드럽게 만듭니다.",
+        "밀도가 높은 볼륨일수록 Step size를 더 작게 설정해 결과물을 매끄럽게 만듭니다."
+      ]
+    },
+    {
+      "title": "Gizmo를 이용해 안개 영역 제한하기",
+      "steps": [
+        "Box gizmo 헬퍼 오브젝트를 씬에 배치합니다.",
+        "VRayEnvironmentFog 설정의 Gizmos 목록에 해당 박스를 추가합니다.",
+        "박스 내부로 안개 효과의 범위를 제한합니다."
       ]
     }
   ],
   "mistakes": [
-    "Fog Density가 너무 높음 → 값을 낮추어 안개 강도를 감소시킵니다",
-    "Fog Start가 카메라보다 멀어 안개가 보이지 않음 → Start 값을 카메라에 가깝게 조정합니다",
-    "안개가 하늘에까지 적용돼 색이 흐림 → Fog Height를 낮추거나 Fog Mode를 Linear로 변경합니다"
+    "안개가 너무 어둡게 나옴 → Fog height가 너무 높아서 태양광이 차단된 것이므로 Fog distance를 늘려 투명하게 조정합니다.",
+    "텍스처 볼륨에 노이즈가 심함 → Step size 값이 너무 큰 것이므로 더 작은 값으로 설정합니다.",
+    "카메라가 안개 볼륨 안으로 들어갔을 때 밝기가 급격히 떨어짐 → Fog distance와 density 값을 재조정해 카메라 근처의 투명도를 확보합니다."
   ],
   "related": [
     "V-Ray Aerial Perspective",
@@ -100,7 +105,10 @@
   "at": "2026-11-25T02:16:04.471130+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayEnvironmentFog",
   "vid_ok": "2026-12-21T16:14:21+00:00",
-  "improved_at": "2026-12-22T15:02:32.043959+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T07:17:38.000202+00:00",
+  "improve_note": "실제 V-Ray 문서의 UI 경로(Rendering menu > Environment > Add > VRayEnvironmentFog)와 파라미터 설명(Fog Color, Fog distance, Step size 등)을 바탕으로 메뉴 경로와 단계를 수정했습니다.",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:38.000202+00:00",
+  "checked_by": "ai-doc"
 }

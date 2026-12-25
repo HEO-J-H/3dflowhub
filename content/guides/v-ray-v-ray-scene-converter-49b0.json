@@ -5,17 +5,17 @@
   "group": "유틸리티 및 최적화",
   "name": "V-Ray Scene Converter",
   "title": "V-Ray Scene Converter — 타사 렌더러의 재질과 라이트를 V-Ray 표준으로 일괄 변환하는 ",
-  "summary": "V-Ray Scene Converter는 다른 렌더러 또는 구버전 V-Ray에서 만든 재질·조명·프록시 등을 V-Ray 최신 포맷으로 일괄 변환해 주는 도구입니다.",
+  "summary": "V-Ray Scene Converter는 다른 렌더러의 재질, 조명, 맵을 V-Ray 포맷으로 일괄 변환하는 도구입니다. 타사 렌더러 씬을 V-Ray로 전환할 때 씁니다.",
   "when": [
-    "다른 렌더러(Arnold, Redshift 등)에서 V-Ray로 교체할 때",
-    "구버전 V-Ray(3.x·4.x) 씬을 최신 V-Ray(5.x 이상)로 업그레이드할 때",
-    "Autodesk Material library 항목이 포함된 레거시 씬을 열 때"
+    "타사 렌더러로 제작된 씬을 V-Ray 환경으로 전환할 때",
+    "구버전 V-Ray 재질이나 맵 설정을 최신 규격으로 갱신할 때",
+    "비트맵을 .tx 포맷으로 일괄 변환하여 렌더링 효율을 높일 때"
   ],
   "steps": [
-    "3ds Max 상단 메뉴에서 V-Ray → Scene Converter 선택 (Hotkey 없음)",
-    "Convert From 드롭다운에서 원본 렌더러(예: Arnold)를 선택",
-    "Convert To 드롭다운에서 V-Ray를 선택하고 변환 대상(재질, 조명, 프록시) 체크",
-    "Convert 버튼을 클릭하고 변환이 완료될 때까지 기다린 뒤 파일을 저장"
+    "3ds Max 상단 메뉴에서 V-Ray → Converters → V-Ray scene converter를 클릭",
+    "Scene Converter 창에서 변환할 맵 및 카메라 옵션을 선택",
+    "Convert selected nodes only 옵션을 체크하여 선택 영역만 변환할지 전체 씬을 변환할지 지정",
+    "Start Conversion 버튼을 클릭하여 변환 프로세스를 실행"
   ],
   "params": [
     {
@@ -45,37 +45,34 @@
   ],
   "examples": [
     {
-      "title": "구버전 V-Ray 씬 Upgrade",
+      "title": "Standard 재질을 VRayMtl로 변환",
       "steps": [
-        "V-Ray → Scene Converter 열기",
-        "Convert From에 V-Ray 3.6 선택",
-        "Convert To에 V-Ray 5 선택",
-        "재질·조명 모두 체크 후 Convert 실행"
+        "V-Ray menu → Converters → V-Ray scene converter 열기",
+        "Materials 항목에서 Standard 재질 변환 옵션 확인",
+        "Start Conversion을 클릭해 VRayMtl로 일괄 변환"
       ]
     },
     {
-      "title": "Arnold 재질을 V-Ray 재질로 변환",
+      "title": "비트맵을 .tx 포맷으로 변환",
       "steps": [
-        "V-Ray → Scene Converter 열기",
-        "Convert From에 Arnold 선택",
-        "Convert To에 V-Ray 선택",
-        "Convert Materials만 체크하고 변환"
+        "V-Ray scene converter 창 열기",
+        "Convert all V-Ray Bitmap loaders' textures to .TX format 체크",
+        "Start Conversion을 눌러 타일 맵 생성"
       ]
     },
     {
-      "title": "Autodesk Material library 제거",
+      "title": "선택한 객체만 골라서 변환",
       "steps": [
-        "V-Ray → Scene Converter 열기",
-        "Convert From에 Autodesk Material 선택",
-        "Convert To에 V-Ray 선택",
-        "Delete Original 활성화 후 변환"
+        "Viewport에서 변환할 객체 선택",
+        "Convert selected nodes only 옵션 활성화",
+        "Start Conversion 클릭"
       ]
     }
   ],
   "mistakes": [
-    "변환 전 백업을 하지 않음 → 파일 → Save As 로 복사본을 만든 뒤 변환",
-    "지원되지 않는 노드를 변환 시도 → 변환 후 해당 노드를 수동으로 V-Ray 재질로 교체",
-    "UV 보존 옵션을 끄고 변환 → 텍스처가 뒤틀리면 Preserve UVs 를 켜고 다시 변환"
+    "Autodesk 재질이 변환되지 않아요 → Autodesk 재질은 3ds Max 기본 Native 변환기를 사용한다.",
+    "쿼드 메뉴에서 변환기를 찾을 수 없어요 → V-Ray 6 이후부터는 3ds Max 쿼드 메뉴가 아니라 상단 V-Ray 메뉴에서 연다.",
+    "2021 이하 버전에서 메뉴 경로가 달라요 → 3ds Max 2022 미만 버전에서는 구버전 변환기를 사용한다."
   ],
   "related": [
     "VRayMtl",
@@ -116,7 +113,10 @@
   },
   "doc_old": "https://docs.chaos.com/display/VMAX/V-Ray+Scene+Converter",
   "vid_ok": "2026-12-21T16:53:29+00:00",
-  "improved_at": "2026-12-22T15:02:31.308795+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T07:17:26.911896+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 V-Ray 6 기준 상단 메뉴 경로와 세부 옵션을 올바르게 수정함",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:26.911896+00:00",
+  "checked_by": "ai-doc"
 }

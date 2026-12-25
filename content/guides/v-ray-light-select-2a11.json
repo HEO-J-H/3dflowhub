@@ -5,20 +5,17 @@
   "group": "조명",
   "name": "Light Select",
   "title": "Light Select — 씬 내 특정 라이트만 선택해 빠르게 미리보기",
-  "summary": "V-Ray Light Select는 렌더링된 이미지에서 개별 라이트의 기여도를 분리하여 채널로 추출하는 렌더 엘리먼트 도구입니다. 합성(Compositing) 단계에서 조명의 색상과 강도를 자유롭게 조절할 수 있게 해줍니다.",
+  "summary": "V-Ray Light Select 렌더 엘리먼트는 특정 Light의 조명 기여도를 분리하여 추출하는 기능입니다. 렌더링 후 합성 단계에서 개별 조명의 색상과 밝기를 수정할 때 사용합니다.",
   "when": [
-    "Post 프로덕션 단계에서 특정 조명만 밝기를 조절하고 싶을 때",
-    "키 라이트와 필 라이트의 색상을 렌더링 후 독립적으로 변경하고 싶을 때",
-    "Client 피드백에 따라 라이팅 수정 후 전체 렌더링을 다시 걸기 시간 없을 때"
+    "렌더링을 다시 하지 않고 합성 단계에서 특정 조명만 밝기를 조절하고 싶을 때",
+    "백라이트나 키 Light의 색상을 독립적으로 변경하고 싶을 때",
+    "씬에 배치된 특정 Light의 디퓨즈와 스펙큘러 기여도를 분리하여 조정할 때"
   ],
   "steps": [
-    "3ds Max 상단 메뉴 바에서 Rendering → Render Setup (Hotkey F10)을 엽니다.",
-    "Render Setup 창에서 Render Elements 탭을 클릭합니다.",
-    "Add 버튼을 눌러 Render Elements 대화 상자를 엽니다.",
-    "목록에서 VRayLightSelect를 찾아 선택하고 OK를 누릅니다.",
-    "생성된 VRayLightSelect를 선택한 뒤, Parameter 패널에서 Lights 목록의 (+) 버튼을 누릅니다.",
-    "Viewport에서 분리하고 싶은 개별 라이트를 클릭하여 추가합니다.",
-    "Render를 실행하고 V-Ray Frame Buffer의 Channel 드롭다운에서 해당 Light Select 요소를 확인합니다."
+    "Render Setup window → Render Elements tab → Add 버튼을 누릅니다.",
+    "목록에서 VRayLightSelect를 선택하고 추가합니다.",
+    "Parameters 패널에서 Include lights 목록의 (+) 버튼을 눌러 대상 Light를 등록합니다.",
+    "렌더링을 실행한 뒤 V-Ray VFB에서 해당 Light Select 채널을 확인합니다."
   ],
   "params": [
     {
@@ -44,24 +41,30 @@
   ],
   "examples": [
     {
-      "title": "실내 인테리어 창가 조명 밝기 조절",
+      "title": "백라이트 조명 색상 변경",
       "steps": [
-        "Render Elements 탭에서 VRayLightSelect를 추가합니다.",
-        "햇빛을 담당하는 V-Ray Sun을 Light Select 목록에 등록합니다.",
-        "VFB에서 창가 햇빛 채널의 노출 값을 올려 실내 분위기를 화사하게 바꿉니다."
+        "백라이트 역할을 하는 Light를 VRayLightSelect에 등록합니다.",
+        "렌더링 완료 후 VFB에서 해당 엘리먼트 채널의 컬러를 수정합니다."
       ]
     },
     {
-      "title": "제품 광고 림 라이트(Rim Light) 색상 변경",
+      "title": "실내 Interior 창가 조명 밝기 조절",
       "steps": [
-        "제품 외곽을 강조하는 백라이트에 대한 Light Select 요소를 생성합니다.",
-        "렌더링 완료 후 합성 프로그램이나 VFB에서 해당 채널의 컬러만 푸른빛으로 바꿉니다."
+        "창가의 V-Ray Sun을 Light Select에 추가합니다.",
+        "Multiplier 값을 조절하여 실내 조명 분위기를 바꿉니다."
+      ]
+    },
+    {
+      "title": "자체 발광 재질 기여도 분리",
+      "steps": [
+        "발광 재질이 적용된 물체를 Material 항목에 지정합니다.",
+        "발광체에서 나오는 빛의 효과만 독립적으로 추출합니다."
       ]
     }
   ],
   "mistakes": [
-    "라이트를 추가했는데 렌더 엘리먼트 목록이 비어있음 → Render Elements 탭의 Lights 목록에 해당 라이트가 정확히 등록되었는지 확인합니다.",
-    "합성 프로그램에서 채널을 조절해도 변화가 없음 → 렌더링 시 EXR 등의 멀티채널 포맷으로 저장되었는지, 32-bit float 형식이 맞는지 확인합니다."
+    "Light를 추가했는데 렌더 엘리먼트 결과가 비어 있음 → Render Elements 탭의 Light 목록에 대상이 올바르게 등록되었는지 확인합니다.",
+    "합성 프로그램에서 채널이 분리되지 않음 → EXR 등 멀티채널 형식을 지원하는 포맷으로 저장되었는지 확인합니다."
   ],
   "related": [
     "V-Ray Frame Buffer",
@@ -95,7 +98,10 @@
   "at": "2026-11-27T02:02:16.238280+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayLightSelect",
   "vid_ok": "2026-12-21T17:52:03+00:00",
-  "improved_at": "2026-12-22T16:37:38.391753+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T07:18:01.409327+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 파라미터 설명을 정확하게 수정하고, 불필요한 중복 항목을 정리함.",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:18:01.409327+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,18 @@
   "group": "재질 및 텍스처",
   "name": "VRayBitmap",
   "title": "VRayBitmap — 타일링, 색공간, 메모리 최적화 기능이 포함된 전용 텍스처 맵",
-  "summary": "VRayBitmap은 V-Ray 렌더러에서 고해상도 텍스처를 효율적으로 불러오고 메모리를 최적화하여 렌더링 속도를 높여주는 표준 맵 노드입니다.",
+  "summary": "VRayBitmap은 V-Ray에서 고해상도 이미지와 타일 텍스처를 효율적으로 불러오고 메모리를 최적화하여 렌더링하는 전용 텍스처 맵입니다.",
   "when": [
-    "4K 이상의 고해상도 텍스처를 3ds Max 슬롯에 불러와 렌더링할 때",
-    "UDIM 타일 텍스처를 사용하여 캐릭터나 복잡한 오브젝트를 렌더링할 때",
-    "텍스처 메모리 부족(Out of Memory) 현상을 방지하고 효율적으로 관리할 때"
+    "4K 이상의 고해상도 이미지를 3ds Max 슬롯에 불러와 렌더링할 때",
+    "UDIM 타일 텍스처를 사용하여 복잡한 모델을 렌더링할 때",
+    "대용량 텍스처로 인한 메모리 부족 현상을 방지할 때"
   ],
   "steps": [
-    "메인 툴바에서 Material Editor Hotkey M 을 눌러 머티리얼 에디터를 엽니다.",
-    "Material/Map Browser 에서 V-Ray 카테고리를 찾거나 검색창에 VRayBitmap 을 입력합니다.",
-    "VRayBitmap 노드를 작업 영역으로 드래그 앤 드롭하여 생성합니다.",
-    "파일 탐색기 창이 뜨면 렌더링할 이미지 텍스처(.exr, .png, .jpg 등)를 선택합니다.",
-    "생성된 VRayBitmap 노드를 스탠다드 머티리얼 또는 VRayMtl 의 Diffuse Map 슬롯에 연결합니다.",
-    "Viewport에서 텍스처가 올바르게 매핑되었는지 확인하고 렌더링을 실행합니다."
+    "Material Editor > Material > Map Browser > Maps > V-Ray > VRayBitmap 경로에서 맵을 생성합니다.",
+    "파일 탐색기 창이 열리면 불러올 이미지 파일을 선택합니다.",
+    "생성된 VRayBitmap 노드를 머티리얼의 Diffuse Map 슬롯에 연결합니다.",
+    "필요에 따라 Color Space와 RGB primaries를 설정해 색감을 맞춥니다.",
+    "Viewport 설정을 확인하고 렌더링을 실행합니다."
   ],
   "params": [
     {
@@ -43,25 +42,33 @@
   ],
   "examples": [
     {
-      "title": "건축 외장벽 콘크리트 타일 텍스처 적용",
+      "title": "콘크리트 타일 텍스처 적용",
       "steps": [
-        "VRayMtl 의 Diffuse 슬롯에 VRayBitmap 을 연결합니다.",
-        "콘크리트 디퓨즈 맵 파일을 불러옵니다.",
-        "Color Space 를 sRGB 로 올바르게 설정하여 색감 왜곡을 방지합니다."
+        "VRayMtl의 Diffuse 슬롯에 VRayBitmap을 연결합니다.",
+        "콘크리트 텍스처 파일을 불러옵니다.",
+        "Color Space를 설정하여 올바른 색감을 맞춥니다."
       ]
     },
     {
-      "title": "UDIM 방식을 이용한 캐릭터 피부 텍스처 렌더링",
+      "title": "UDIM 텍스처 렌더링",
       "steps": [
-        "VRayBitmap 을 생성하고 UDIM 명명 규칙에 맞는 첫 번째 텍스처를 선택합니다.",
+        "VRayBitmap을 생성하고 UDIM 명명 규칙에 맞는 텍스처를 선택합니다.",
         "자동으로 인식된 UDIM 모드 설정을 확인합니다.",
-        "VRayMtl 에 연결하여 심리스하게 이어지는 피부 텍스처를 렌더링합니다."
+        "머티리얼에 연결하여 텍스처를 배치합니다."
+      ]
+    },
+    {
+      "title": "타일형 OpenEXR 텍스처 불러오기",
+      "steps": [
+        "img2tiledexr 도구로 변환한 tiled EXR 파일을 준비합니다.",
+        "VRayBitmap을 통해 타일 파일을 불러옵니다.",
+        "필요한 부분만 메모리에 로드되는지 확인하며 렌더링합니다."
       ]
     }
   ],
   "mistakes": [
-    "감마(Gamma) 설정 오류로 텍스처가 너무 밝거나 어둡게 나옴 → Color Space 옵션을 sRGB 또는 Raw로 올바르게 재설정",
-    "파일 경로가 유실되어 텍스처가 검게 표시됨 → Asset Tracking System(Shift + T)을 열어 누락된 경로를 다시 지정"
+    "감마 설정 오류로 이미지가 왜곡됨 → Color Space 옵션을 sRGB 또는 Raw로 올바르게 설정한다.",
+    "파일 경로가 유실되어 텍스처가 보이지 않음 → Asset Tracking System에서 누락된 경로를 다시 지정한다."
   ],
   "related": [
     "VRayMtl",
@@ -89,8 +96,10 @@
   "at": "2026-11-18T17:38:15.796313+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayBitmap",
   "vid_ok": "2026-12-21T19:32:25+00:00",
-  "improved_at": "2026-12-22T13:17:41.787628+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T07:16:50.772179+00:00",
+  "improve_note": "문서에 명시된 UI 경로와 용어에 맞추어 단계를 수정하고 예시를 보완함",
   "vid_fit": true,
-  "improve_miss": true
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:16:50.772179+00:00",
+  "checked_by": "ai-doc"
 }

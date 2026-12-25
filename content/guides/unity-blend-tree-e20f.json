@@ -5,19 +5,18 @@
   "group": "애니메이션",
   "name": "Blend Tree",
   "title": "블렌드 트리 — 파라미터 값에 따라 여러 애니메이션을 부드럽게 혼합하는 상태 머신 기능",
-  "summary": "Unity Blend Tree는 여러 애니메이션을 파라미터(예: 속도, 방향)에 따라 부드럽게 섞어 자연스러운 연속 움직임을 만드는 2D/1D 블렌딩 도구입니다.",
+  "summary": "Unity Blend Tree는 여러 애니메이션을 파라미터에 따라 부드럽게 섞어 자연스러운 연속 움직임을 만드는 2D/1D 블렌딩 도구입니다.",
   "when": [
     "캐릭터의 걷기와 뛰기 속도를 매끄럽게 연결하고 싶을 때",
     "상하좌우 이동 방향에 따라 알맞은 모션을 자연스럽게 전환할 때",
-    "체력 상태나 무게에 따라 캐릭터의 대기 자세를 다르게 섞어줄 때"
+    "비슷한 성격의 여러 애니메이션을 하나의 파라미터로 결합할 때"
   ],
   "steps": [
-    "Project 창에서 애니메이션 Controller(Animator Controller) 에셋을 더블클릭하여 Animator 창을 엽니다.",
-    "Animator 창 빈 공간에 우클릭 → Create State → From New Blend Tree를 선택합니다.",
-    "생성된 Blend Tree 노드를 더블클릭하여 내부 블렌드 트리 에디터로 진입합니다.",
-    "Inspector 창에서 Parameters 영역의 + 버튼을 눌러 Float 타입의 파라미터(예: Speed, Direction)를 생성합니다.",
-    "Inspector 창의 Parameters 항목에 방금 만든 파라미터를 지정하고, Add Motion Field로 애니메이션 클립들을 추가합니다.",
-    "각 클립의 Threshold 또는 Pos X/Y 값을 설정한 뒤, 뷰포트나 프리뷰 창에서 파라미터를 움직여 모션이 잘 섞이는지 확인합니다."
+    "Animator Controller 뷰의 빈 공간을 우클릭하고 Create State → From New Blend Tree를 선택한다.",
+    "생성된 Blend Tree 노드를 더블클릭하여 내부 Graph로 진입한다.",
+    "Inspector 창에서 Parameters 영역에 필요한 파라미터를 추가한다.",
+    "Inspector 창의 Motion 필드 아래의 더하기 아이콘을 눌러 애니메이션 클립들을 추가한다.",
+    "Inspector 창의 슬라이더를 움직여 애니메이션이 파라미터에 따라 잘 섞이는지 확인한다."
   ],
   "params": [
     {
@@ -47,26 +46,34 @@
   ],
   "examples": [
     {
-      "title": "Idle에서 Walk, Run으로 이어지는 1D 이동",
+      "title": "속도에 따른 1D 이동 블렌딩",
       "steps": [
-        "Blend Type을 1D로 설정하고 Speed 파라미터를 연결합니다.",
-        "Idle(0), Walk(2), Run(5) 순으로 모션을 추가합니다.",
-        "파라미터 슬라이더를 움직여 정지에서 질주까지 부드러운 전환을 확인합니다."
+        "Blend Type을 1D로 설정하고 Speed 파라미터를 연결한다.",
+        "정지와 걷기, 뛰기 애니메이션 클립을 순서대로 추가한다.",
+        "슬라이더를 움직여 속도 변화에 따른 전환을 확인한다."
       ]
     },
     {
-      "title": "전후좌우 자유로운 이동을 위한 2D 방향 블렌딩",
+      "title": "방향에 따른 2D 모션 블렌딩",
       "steps": [
-        "Blend Type을 2D Freeform Directional로 설정하고 MoveX, MoveY 파라미터를 지정합니다.",
-        "정면, 후면, 좌측, 우측 이동 애니메이션을 좌표(X, Y)에 맞게 배치합니다.",
-        "대각선 이동 시 인접한 모션들이 정확히 섞이는지 프리뷰로 검증합니다."
+        "Blend Type을 2D 블렌딩으로 설정하고 X, Y 파라미터를 지정한다.",
+        "전후좌우 이동 애니메이션을 좌표에 맞게 배치한다.",
+        "파라미터 값을 조절해 인접한 모션들이 잘 섞이는지 검증한다."
+      ]
+    },
+    {
+      "title": "유사한 타이밍의 클립 혼합",
+      "steps": [
+        "정규화된 시간에 발걸음 타이밍이 일치하는 클립들을 준비한다.",
+        "블렌드 트리에 클립들을 추가하고 파라미터를 연결한다.",
+        "Preview 창에서 어색한 끊김이 없는지 확인한다."
       ]
     }
   ],
   "mistakes": [
-    "파라미터 타입 오류 → Inspector에서 Blend Tree가 참조하는 파라미터가 Float 타입인지 확인합니다.",
-    "애니메이션 속도 부조화 → 모션 간의 발걸음 타이밍이나 이동 거리가 크게 다르면 어색하므로 루트 모션이나 클립 속성을 조절합니다.",
-    "Threshold 값 겹침 → 1D 트리에서 동일한 임계값에 여러 모션이 겹치면 떨림 현상이 발생하므로 값을 서로 다르게 분산시킵니다."
+    "파라미터 타입 오류 → Animator Controller에서 사용하는 파라미터 타입이 올바른지 확인한다.",
+    "타이밍 불일치 → 섞이는 모션 간의 발걸음이나 동작 타이밍을 정규화 시간에 맞춰 조정한다.",
+    "노드 선택 문제 → Viewport에서 올바른 블렌드 트리 노드가 선택되었는지 Inspector 창을 확인한다."
   ],
   "related": [
     "Animator Controller",
@@ -99,9 +106,12 @@
   ],
   "at": "2026-11-27T00:52:17.915147+00:00",
   "vid_ok": "2026-12-21T18:42:06+00:00",
-  "improved_at": "2026-12-22T16:37:02.665608+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T07:17:55.116659+00:00",
+  "improve_note": "공식 문서의 메뉴 경로와 생성 방식을 기준으로 단계를 간결하게 다듬음",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Blend%20Tree"
+  "doc_old": "https://www.google.com/search?q=Unity%20Blend%20Tree",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:55.116659+00:00",
+  "checked_by": "ai-doc"
 }

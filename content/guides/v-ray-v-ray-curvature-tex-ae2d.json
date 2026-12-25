@@ -5,18 +5,18 @@
   "group": "재질 및 텍스처",
   "name": "V-Ray Curvature Tex",
   "title": "V-Ray Curvature Tex — 오브젝트의 곡률(오목/볼록)을 감지하여 웨어 앤 테어 효과를 주는 텍",
-  "summary": "V-Ray Curvature Tex는 3D 모델의 표면 곡률(기울기 변화)을 분석하여 볼록한 부분과 오목한 부분을 절차적(Procedural) 텍스처로 생성해 주는 맵입니다. UV 펼치기 없이도 자연스러운 웨더링, 오일 누출, 엣지 마모 효과를 렌더링할 수 있습니다.",
+  "summary": "V-Ray Curvature Tex는 3D 모델의 표면 곡률을 분석하여 볼록하거나 오목한 영역을 텍스처로 생성하는 기능입니다. UV 매핑 없이 엣지 마모나 구석 먼지 표현을 만들 때 씁니다.",
   "when": [
-    "모델링의 모서리나 틈새에 자연스러운 마모(Wear & Tear) 효과를 줄 때",
-    "오목한 곳에 먼지나 때가 낀 듯한 웨더링 표현이 필요할 때",
-    "UV 매핑 작업 없이 퀵하게 흑백 Mask를 추출해 머티리얼을 섞을 때"
+    "모델링의 모서리나 엣지에 자연스러운 마모 표현을 만들 때",
+    "오목한 틈새에 먼지나 때가 낀 듯한 웨더링을 표현할 때",
+    "UV 펼치기 없이 흑백 Mask를 추출해 머티리얼을 섞을 때"
   ],
   "steps": [
-    "Material Editor (Hotkey M)를 엽니다.",
-    "V-Ray Material을 생성하고 Diffuse 또는 Bump 등의 슬롯을 클릭합니다.",
-    "Material/Map Browser에서 V-Ray Curvature Tex를 찾아 적용합니다.",
-    "Preview 창을 보며 Mode와 Radius 값을 조절하여 곡률 감지 범위를 맞춥니다.",
-    "생성된 흑백 맵을 Blend Material의 Mask나 컬러 코렉션 노드에 연결하여 렌더링 결과를 확인합니다."
+    "Material Editor를 엽니다.",
+    "Material Browser에서 Maps → V-Ray → VRayCurvature 경로로 맵을 생성합니다.",
+    "Mode를 선택하고 Radius와 Sample Spread 값을 조절하여 곡률 감지 범위를 맞춥니다.",
+    "필요에 따라 Output min color, Output max color, Output gain 등을 조절하여 맵의 콘트라스트를 다듬습니다.",
+    "생성된 맵을 VRayBlendMtl의 Blend amount나 Diffuse 슬롯에 연결하여 렌더링 결과를 확인합니다."
   ],
   "params": [
     {
@@ -38,25 +38,33 @@
   ],
   "examples": [
     {
-      "title": "금속 모서리 까짐 표현",
+      "title": "금속 모서리 마모 표현",
       "steps": [
-        "V-Ray Curvature Tex의 Mode를 Convex로 설정합니다.",
+        "VRayCurvature의 Mode를 Convex로 설정합니다.",
         "Radius 값을 작게 주어 뾰족한 엣지 부분만 흰색으로 감지되도록 맞춥니다.",
-        "이 맵을 V-Ray Blend Material의 Mask로 사용하여 Base 금속 위에 페인트 레이어를 얹습니다."
+        "Output max color를 높여 모서리 밝기를 조절합니다."
       ]
     },
     {
       "title": "구석진 곳의 먼지 표현",
       "steps": [
-        "V-Ray Curvature Tex의 Mode를 Concave로 설정합니다.",
-        "Radius 값을 적당히 주어오목한 틈새에 어두운 영역이 생기도록 합니다.",
-        "Color Correction 등을 거쳐 Diffuse 슬롯의 먼지 색상 레이어에 연결합니다."
+        "VRayCurvature의 Mode를 Concave로 설정합니다.",
+        "Radius를 조절하여 오목한 틈새에 어두운 영역이 생기도록 합니다.",
+        "Mix 맵의 Mask로 연결하여 어두운 재질을 섞어줍니다."
+      ]
+    },
+    {
+      "title": "Both 모드를 활용한 컬러 그라데이션",
+      "steps": [
+        "VRayCurvature의 Mode를 Both로 설정해 적색과 녹색의 그라데이션을 얻습니다.",
+        "Color Correction 맵을 통해 빨간색과 초록색 성분을 각각 분리하여 두 개의 모노크롬 Mask를 만듭니다.",
+        "각각의 Mask를 활용해 복합적인 재질 블렌딩을 구성합니다."
       ]
     }
   ],
   "mistakes": [
-    "모서리에 아무 효과도 나타나지 않음 → Radius 값이 모델 크기에 비해 너무 작거나 클 수 있으므로 단위를 확인하고 값을 조절하세요.",
-    "렌더링 결과가 너무 거칠고 노이즈가 심함 → Samples 값이 너무 낮기 때문이므로 샘플 수를 높여서 부드럽게 만드세요."
+    "모서리에 효과가 나타나지 않음 → Radius 값이 모델 크기에 비해 맞지 않으므로 값을 늘리거나 줄여서 확인하세요.",
+    "렌더링 결과가 단색으로 나옴 → Output min color와 Output max color 범위를 확인하고 기본값인지 점검하세요."
   ],
   "related": [
     "V-Ray Edge Tex",
@@ -89,7 +97,10 @@
   "at": "2026-11-25T01:12:58.704254+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayCurvature",
   "vid_ok": "2026-12-21T18:02:04+00:00",
-  "improved_at": "2026-12-22T15:02:30.572202+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T07:17:20.830915+00:00",
+  "improve_note": "공식 문서의 UI 경로와 매개변수 설정을 반영하여 단계를 수정하고, Both 모드 활용 예시를 구체적으로 보완함.",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:20.830915+00:00",
+  "checked_by": "ai-doc"
 }

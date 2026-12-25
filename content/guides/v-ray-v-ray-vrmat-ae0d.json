@@ -5,18 +5,18 @@
   "group": "재질 및 텍스처",
   "name": "V-Ray VRmat",
   "title": "V-Ray VRmat — 다양한 Application 간에 V-Ray 재질을 공유하기 위한 파일 포맷",
-  "summary": "V-Ray VRmat은 서로 다른 3D Application과 V-Ray 지원 렌더러 간에 머티리얼을 손실 없이 공유할 수 있는 표준 재질 파일 형식입니다.",
+  "summary": "V-Ray VRmat은 .vrmat, .vrscene, .mtlx 파일에 저장된 머티리얼을 불러와 여러 3D 툴과 V-Ray 렌더러 간에 공유할 때 사용합니다.",
   "when": [
-    "3ds Max, Maya, Rhino 등 여러 툴에서 동일한 V-Ray 머티리얼을 일관되게 사용할 때",
-    "제조사나 외부 라이브러리에서 제공하는 V-Ray 전용 재질 파일을 불러올 때",
-    "프로젝트 간 머티리얼 에셋을 별도로 패키징하여 재사용할 때"
+    "서로 다른 3D Application과 V-Ray 지원 렌더러 간에 재질을 공유할 때",
+    "외부 라이브러리에서 제공하는 .vrmat, .vrscene, .mtlx 파일을 불러올 때",
+    "프로젝트 간 머티리얼 에셋을 표준 포맷으로 재사용할 때"
   ],
   "steps": [
-    "V-Ray Asset Editor를 엽니다.",
-    "Material 탭에서 Mouse 우클릭을 하고 Add Material을 선택합니다.",
-    "목록에서 VRmat Material을 선택하여 새로운 VRmat 재질 노드를 생성합니다.",
-    "Parameter 패널에서 File 경로 버튼을 눌러 준비된 .vrmat 파일을 불러옵니다.",
-    "Viewport의 오브젝트에 해당 재질을 드래그하여 적용합니다."
+    "Material Editor를 엽니다.",
+    "Material 브라우저를 엽니다.",
+    "Materials → V-Ray 항목에서 VRayVRmatMtl을 선택합니다.",
+    "File 파라미터에서 경로 버튼을 누르고 .vrmat, .vrscene 또는 .mtlx 파일을 불러옵니다.",
+    "Material name 목록에서 사용할 특정 재질을 선택합니다."
   ],
   "params": [
     {
@@ -38,25 +38,34 @@
   ],
   "examples": [
     {
-      "title": "외부 .vrmat 가죽 재질 적용하기",
+      "title": ".vrmat 파일 불러오기",
       "steps": [
-        "V-Ray Asset Editor에서 VRmat Material을 생성합니다.",
-        "제조사 제공 .vrmat 파일을 파일 경로에 로드합니다.",
-        "소파 모델링에 재질을 할당하고 V-Ray Frame Buffer로 렌더링을 확인합니다."
+        "Material Editor의 Material 브라우저에서 VRayVRmatMtl을 생성합니다.",
+        "File 파라미터에서 외부에서 제작된 .vrmat 재질 파일을 선택합니다.",
+        "Material name 목록에서 적용할 재질을 지정합니다."
       ]
     },
     {
-      "title": "여러 툴 간 머티리얼 동기화",
+      "title": ".vrscene 재질 활용하기",
       "steps": [
-        "3ds Max에서 완성된 커스텀 VRmat 재질을 파일로 내보냅니다.",
-        "Maya의 V-Ray Asset Editor에서 동일한 .vrmat 파일을 불러옵니다.",
-        "씬 전체의 머티리얼 일관성을 유지하며 렌더링합니다."
+        "VRayVRmatMtl 노드를 생성합니다.",
+        "File 경로에 재질과 지오메트리가 포함된 .vrscene 파일을 로드합니다.",
+        "포함된 재질 목록에서 원하는 항목을 선택합니다."
+      ]
+    },
+    {
+      "title": "MaterialX 표준 재질 사용하기",
+      "steps": [
+        "VRayVRmatMtl 노드를 불러옵니다.",
+        "File 파라미터에서 .mtlx 파일을 선택합니다.",
+        "Material name에서 MaterialX Shading 네트워크를 지정합니다."
       ]
     }
   ],
   "mistakes": [
-    "경로 내 한글이나 특수문자 포함 → 파일 경로와 이름을 영문 및 숫자로만 구성하여 해결합니다.",
-    "텍스처 누락 → .vrmat 파일과 함께 제공된 외부 맵 소스 폴더가 같은 경로에 있는지 확인합니다."
+    "재질이 보이지 않아요 → Material name 목록에서 올바른 재질이 선택되었는지 확인합니다.",
+    "구버전 툴과의 차이 → V-Ray 6 Update 1 이후 VRmat converter 도구가 폐기되었으므로 버전에 맞춰 파일을 준비합니다.",
+    "파일 포맷 호환성 문제 → V-Ray 6 Update 2 이상 환경에서 .mtlx 파일을 불러오고 있는지 확인합니다."
   ],
   "related": [
     "V-Ray Material",
@@ -83,7 +92,10 @@
   "at": "2026-11-25T01:13:09.436927+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayVRmatMtl",
   "vid_ok": "2026-12-21T16:03:21+00:00",
-  "improved_at": "2026-12-22T15:02:30.930026+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T07:17:23.703199+00:00",
+  "improve_note": "공식 문서의 UI 경로와 파라미터 항목인 File, Material name 내용을 반영하고, V-Ray 6 업데이트에 따른 변경 사항을 확인하여 수정함.",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:23.703199+00:00",
+  "checked_by": "ai-doc"
 }

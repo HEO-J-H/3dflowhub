@@ -5,19 +5,17 @@
   "group": "재질 및 텍스처",
   "name": "VRayTriplanarTex",
   "title": "VRayTriplanarTex — UV展开 없이도 3D 오브젝트에 텍스처를 이음새 없이 자연스럽게 매핑해주는",
-  "summary": "VRayTriplanarTex는 복잡한 UV 펼치기 작업 없이도 3D 모델의 표면에 텍스처를 3차원 공간(X, Y, Z축)에서 삼면 투영 방식으로 자연스럽게 입혀주는 핵심 맵입니다.",
+  "summary": "VRayTriplanarTex는 복잡한 UV 좌표 없이도 3D 오브젝트의 X, Y, Z축 표면에 텍스처를 삼면 투영 방식으로 빠르게 입혀주는 V-Ray 맵입니다. UV 펼치기 작업이 어려운 모델에 텍스처를 이음새 없이 자연스럽게 매핑할 때 씁니다.",
   "when": [
-    "UV 좌표를 미리 펴지 않은 하이폴리곤 모델이나 CAD 데이터에 빠르게 텍스처를 넣을 때",
-    "지형이나 바위 같은 자연물 표면에 타일링 반복 무늬(Seam)를 눈에 띄지 않게 처리할 때",
-    "오브젝트의 모서리나 접합면에서 텍스처가 늘어나는 현상 없이 균일하게 매핑할 때"
+    "복잡한 UV 전개 작업 없이 오브젝트에 텍스처를 삼면 투영 방식으로 빠르게 입힐 때",
+    "지형이나 오브젝트의 모서리에서 텍스처가 늘어나는 현상 없이 균일하게 맞출 때",
+    "여러 오브젝트에 동일한 삼면 투영을 적용하여 일관된 매핑을 보여줄 때"
   ],
   "steps": [
-    "Material Editor를 열고 V-Ray Material을 생성합니다.",
-    "Diffuse 또는 Bump 등 텍스처를 연결할 슬롯 옆의 버튼을 클릭합니다.",
-    "Material/Map Browser에서 VRayTriplanarTex를 검색하여 선택합니다.",
-    "Texture 슬롯에 원하는 비트맵 이미지를 불러옵니다.",
-    "Blend Amount 값을 조절하여 X, Y, Z축 투영 면이 만나는 경계 부위를 부드럽게 섞어줍니다.",
-    "Viewport에서 텍스처가 자연스럽게 적용되었는지 렌더링하여 확인합니다."
+    "Material Editor에서 재질을 생성하고 Diffuse 또는 Bump 슬롯 옆의 맵 버튼을 누릅니다.",
+    "Material/Map Browser에서 V-Ray 아래의 VRayTriplanarTex를 선택합니다.",
+    "Texture 슬롯에 투영할 비트맵 이미지를 지정합니다.",
+    "Texture mode와 Space 값을 조정해 축 투영 방식을 설정합니다."
   ],
   "params": [
     {
@@ -43,26 +41,31 @@
   ],
   "examples": [
     {
-      "title": "벽돌 벽 건축 모델링에 빠르게 텍스처 입히기",
+      "title": "UV 좌표가 없는 모델에 텍스처 빠르게 입히기",
       "steps": [
-        "Material Editor에서 VRayMaterial을 생성합니다.",
-        "Diffuse 슬롯에 VRayTriplanarTex를 연결합니다.",
-        "Texture에 벽돌 이미지를 넣고 Scale 값을 조절해 크기를 맞춥니다.",
-        "복잡한 UV 전개 없이 건물 전체에 벽돌을 일관되게 적용합니다."
+        "UV를 전개하지 않은 3D 오브젝트에 V-Ray Material을 할당합니다.",
+        "Diffuse 슬롯에 VRayTriplanarTex를 연결한 뒤 이미지를 넣습니다."
       ]
     },
     {
-      "title": "자연물 지형에 바위 텍스처 적용하기",
+      "title": "서로 다른 텍스처를 X, Y, Z축에 각각 배치하기",
       "steps": [
-        "지형 오브젝트에 V-Ray Material을 할당합니다.",
-        "Bump 슬롯에 VRayTriplanarTex를 넣고 바위 노멀 맵을 연결합니다.",
-        "Blend Amount를 높여 가파른 경사면과 평면 사이의 이음새를 없앱니다."
+        "Texture mode를 Different texture on each axis로 변경합니다.",
+        "X, Y, Z축 슬롯에 각각 다른 이미지를 지정해 투영합니다."
+      ]
+    },
+    {
+      "title": "V-Ray GPU에서 맵 사용할 때 범프 설정하기",
+      "steps": [
+        "비트맵 외의 다른 맵을 함께 쓸 때는 VRayColor2Bump를 거쳐 범프 슬롯에 연결합니다.",
+        "정상적으로 렌더링 결과가 반영되는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "경계면이 부자연스럽게 선으로 나타남 → Blend Amount 값을 높여 투영면 사이의 혼합 영역을 넓혀 해결합니다.",
-    "텍스처 크기가 너무 크거나 작음 → Scale 파라미터나 매핑 크기를 조절하여 스케일을 맞춥니다."
+    "투영 경계면이 선처럼 갈라져 보임 → Blend 값을 높여 면이 만나는 부위를 부드럽게 섞어 해결합니다.",
+    "V-Ray GPU에서 범프 맵이 작동하지 않음 → 비트맵 외의 맵이 포함된 경우 VRayColor2Bump 맵을 경유하도록 연결합니다.",
+    "VRayNormalMap이 정상 반영되지 않음 → 맵을 VRayTriplanarTex의 Texture 슬롯에 먼저 할당한 뒤 재질에 연결합니다."
   ],
   "related": [
     "V-Ray Dirt",
@@ -96,7 +99,10 @@
   "at": "2026-11-24T09:01:21.224511+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayTriplanarTex",
   "vid_ok": "2026-12-21T17:12:14+00:00",
-  "improved_at": "2026-12-22T14:57:16.469249+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T07:17:03.580090+00:00",
+  "improve_note": "V-Ray 공식 문서의 UI 경로, 텍스처 모드, GPU 사용 시 주의사항을 반영하여 단계를 다듬고, 실수 항목을 문서 내용에 맞게 수정함",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T07:17:03.580090+00:00",
+  "checked_by": "ai-doc"
 }
