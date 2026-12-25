@@ -1,55 +1,96 @@
 {
-  "title_ko": "AI 3D 시대의 씬 Graph 구조와 월드 스테이트 추상화",
+  "title_ko": "파운데이션 모델 시대의 씬 Graph 재조명: 시각 관계에서 월드 스테이트 추상화로",
   "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
   "url": "https://arxiv.org/abs/2612.41457v1",
   "domain": "AI 3D",
   "category": "로보틱스·월드모델",
   "topic": "연구·논문",
   "tags": [
-    "Scene Graph",
-    "Foundation Model",
-    "3D Scene",
-    "World-State",
-    "Multimodal"
+    "Scene Graphs",
+    "Foundation Models",
+    "3D Vision",
+    "World Models",
+    "Multimodal AI"
   ],
-  "summary": "Multimodal 파운데이션 모델 시대에 씬 Graph가 시각적 관계를 넘어 월드 스테이트 추상화로 어떻게 진화하는지 다룬 논문입니다.",
-  "insight": "74페이지 분량의 이 서베이 논문은 이미지와 3D, 4D 시퀀스에서 추출된 씬 Graph가 Multimodal 파운데이션 모델과 공존하며 검증, 편집, 재사용 과정에서 갖는 가치를 분석합니다. 복잡한 3D 공간 데이터를 명시적으로 관리하고 시간에 따른 상태 변화를 추적해야 하는 연구자와 실무 시뮬레이션 설계에 시사점을 줍니다.",
+  "summary": "본 논문은 파운데이션 모델 시대에 씬 Graph(Scene Graph)가 단순한 시각적 관계 기술을 넘어 3D 공간과 로봇 제어를 위한 월드 스테이트 추상화(World-State Abstraction)로 어떻게 진화했는지 분석합니다.",
+  "insight": "이 서베이는 향후 3D 공간 이해 및 AI 기반 에이전트 구축에 있어 씬 Graph가 어떤 역할을 해야 하는지 명확한 기준을 제시합니다. 3D 아티스트와 개발자 관점에서, 생성형 AI의 할루시네이션을 통제하고 3D 공간 객체의 상태를 정확히 추적·수정하기 위한 구조화된 데이터(씬 Graph 등)의 중요성이 더욱 커질 것으로 보입니다. (가능성)",
   "try_it": [],
   "sections": [
     {
-      "heading": "씬 Graph의 진화와 Multimodal 모델의 등장",
-      "body": "초기 씬 Graph는 이미지 속 객체와 그 사이의 관계를 기술하기 위해 도입되었습니다. 이후 연구자들은 이를 다중 시점의 환경, 시간에 따라 변화하는 장면, 에이전트의 계획 및 행동을 위한 상태 공간으로 확장해 왔습니다. 하지만 Multimodal 파운데이션 모델이 명시적인 씬 Graph 없이도 객체와 속성, 관계에 대한 질문에 답변할 수 있게 되면서 씬 Graph 구축의 효용성을 다시 묻게 만듭니다."
+      "heading": "무엇을 풀려는가",
+      "body": "Multimodal 파운데이션 모델이 명시적인 씬 Graph 없이도 객체와 속성, 관계를 직접 답변할 수 있게 된 시대에, 명시적인 씬 Graph를 구축하는 것이 과연 어떤 가치가 있는지 검토합니다. 특히 추론, 행동, 학습에 사용되는 씬 Graph가 이미지, 텍스트, 비디오, 3D 및 4D 시퀀스에서 공간과 시간을 어떻게 표현하고 다운스트림 태스크를 지원하는지 살펴봅니다."
     },
     {
-      "heading": "다양한 데이터 형식과 상태 충분성(State Sufficiency)",
-      "body": "연구진은 이미지, 텍스트, 비디오, 3D 장면, 4D 시퀀스 전반의 씬 Graph를 조사했습니다. 이들은 공간과 시간을 어떻게 대표하며 다운스트림 작업을 지원하는지 분석합니다. 각 작업에서 씬 Graph가 필요한 모든 정보를 유지하는지를 상태 충분성이라는 기준으로 평가합니다."
+      "heading": "핵심 아이디어",
+      "body": "씬 Graph는 시스템이 관측한 내용 중 일부 변수만 남기고 나머지는 버리는 압축적 표현입니다. 논문은 씬 Graph의 세 가지 축으로 '공간적 범위(Spatial Scope)', '시간적 범위(Temporal Scope)', '그리고 기능적 역할(Functional Role)'을 제시하며, 이를 통해 단일 이미지 설명에서 로봇의 계획 수립을 위한 세계 상태 추상화로 발전하는 과정을 정리합니다."
     },
     {
-      "heading": "구축과 활용의 과제",
-      "body": "구축 측면에서 파운데이션 모델은 어휘와 상식적 지식을 제공하지만 관측 간 엔티티 연결과 상태 업데이트는 여전히 해결해야 할 과제로 남아 있습니다. 제어된 비교 연구에 따르면 씬 Graph는 검색, 질의응답, 생성, 시뮬레이션된 내비게이션에 기여합니다. 다만 씬 Graph만 읽는 모델은 원본 입력을 직접 읽는 모델보다 낮은 점수를 기록했습니다."
+      "heading": "방법",
+      "body": "파운데이션 모델은 씬 Graph 구축 시 어휘(Vocabulary)와 상식적 지식을 제공하지만, 여러 관측에 걸쳐 개체를 연결(Association)하고 상태를 업데이트하는 것은 여전히 과제로 남아 있습니다. 기존 시스템은 주로 기하학적 정보나 렌더링 잔차 등을 통해 이를 처리하며, 텍스트 프롬프트나 다중 뷰 관측을 바탕으로 Graph를 생성합니다."
     },
     {
-      "heading": "평가 체계와 명시적 씬 Graph의 가치",
-      "body": "기존의 평가 지표는 희소한 어노테이션과의 일치도를 측정할 뿐 다중 시점 간 일관성이나 업데이트의 정확성을 테스트하는 표준 프로토콜은 부재합니다. 저자들은 파운데이션 모델과 독립적으로 검증하고, 시간에 따라 질의하며, 편집하거나 재사용해야 하는 콘텐츠에서는 명시적인 씬 Graph를 유지할 가치가 있다고 결론 내립니다."
+      "heading": "결과 및 상태 충분성",
+      "body": "제어된 비교 연구에 따르면 씬 Graph는 이미지 검색, 질의응답(Question Answering), 생성(Generation), 그리고 시뮬레이션된 내비게이션(Simulated Navigation)에 기여합니다. 다만 씬 Graph 단독을 읽는 모델이 원본 입력을 직접 읽는 모델보다 점수가 낮다는 연구 결과도 존재하며, 태스크가 요구하는 모든 정보를 유지하는 '상태 충분성(State Sufficiency)'을 완벽히 만족하는지는 여전히 검증이 필요합니다."
+    },
+    {
+      "heading": "Limitations 및 아직 못 하는 것",
+      "body": "로봇 조작(Manipulation)에 필요한 객체 상태는 주로 수동 어노테이션이나 Simulator에서 오며, 자신이 추정한 씬 Graph가 자신의 행동에 따라 어떻게 변화할지 스스로 예측하는 시스템은 아직 완성되지 않았습니다. 기존 평가 지표는 희소한 어노테이션과의 일치도만 측정할 뿐, 뷰 간의 일관성이나 업데이트의 정확성을 테스트하는 표준 프로토콜은 부재합니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "논문에서는 arXiv:2612.41457v1으로 발표된 서베이 논문으로, GitHub 이슈 Report 등 오픈소스 관련 링크(예: https://github.com/arXiv/html_feedback, https://github.com/brucemiller/LaTeXML)가 기술 문서 작성 과정에서 언급되었습니다."
     }
   ],
   "faq": [
     {
-      "q": "이 논문은 어떤 내용을 다루나요?",
-      "a": "Multimodal 파운데이션 모델 시대에 이미지, 3D, 4D 시퀀스의 씬 Graph가 어떻게 활용되고 구축되며 평가되는지 종합적으로 분석한 서베이 논문입니다."
+      "q": "씬 Graph의 공간적 범위(Spatial Scope)는 어떻게 구분되나요?",
+      "a": "단일 이미지나 텍스트에서 파생되어 하나의 관측에만 국한되는 '관측 중심(Observation-centric)'과, 여러 관측을 병합하여 환경 전체를 다루는 '환경 중심(Environment-centric)'으로 구분됩니다."
     },
     {
-      "q": "씬 Graph를 명시적으로 구축하는 이유는 무엇인가요?",
-      "a": "파운데이션 모델과 별개로 콘텐츠를 독립적으로 검증하고, 시간에 따라 추적하며, 편집하거나 재사용해야 하는 경우 명시적인 씬 Graph가 여전히 유용하기 때문입니다."
+      "q": "파운데이션 모델 시대에 씬 Graph를 유지하는 이유는 무엇인가요?",
+      "a": "파운데이션 모델이 구성적·공간적 관계에서 오류를 범하고 환각(Hallucination)을 일으키는 반면, 명시적인 씬 Graph는 각 관계를 개별적으로 기록하여 독립적으로 검증, 수정 및 시간에 따른 유지가 가능하기 때문입니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2612.41457v1/figures/scenes/viewAc.jpg",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.41457v1/figures/scenes/viewAc.jpg",
+        "caption": "Figure 1 : Scene graphs, from visual relations to world-state abstractions. The same living room in four graphs, each object in one color throughout. (a) A graph of one photograph; (b) a graph of the room that agrees across two cameras; (c) the graph after a person enters and the mug moves to the sh",
+        "caption_ko": "그림 1: 시각적 관계에서 월드 스테이트 추상화로 진화하는 씬 그래프의 예시 (단일 사진, 다중 카메라, 시간 변화, 로봇 계획 수립)."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.41457v1/figures/scenes/viewAc.jpg",
+        "caption": "Figure 4 : One scene graph of a room in four forms of grounding, with each object in one color throughout. (a) Bounding boxes in image coordinates; (b) segmentation masks; (c) 3D point segments in the frame of the room; (d) boxes tracked over two frames and the intervals of three relations; (e) the ",
+        "caption_ko": "그림 4: 네 가지 형태의 그라운딩(바운딩 박스, 세분화 마스크, 3D 포인트, 추적된 박스 및 관계)으로 표현된 방의 씬 그래프."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.41457v1/figures/scenes/isoT2.jpg",
+        "caption": "Figure 6 : One detailed scene graph (SG) of a room and two coarser SGs derived from it for different tasks. (a) The room at time t t ; (b) the detailed SG; (c) the SG for navigation, in which gray nodes are places and merged furniture; (d) the SG for picking up the mug.",
+        "caption_ko": "그림 6: 방의 상세한 씬 그래프와, 내비게이션 및 물건 집기를 위해 더 단순화된 파생 씬 그래프 비교."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.41457v1/figures/scenes/streetB.jpg",
+        "caption": "Figure 8 : Open-vocabulary and foundation-model-based scene graph generation, with each object in one color throughout. (a) Captions and LLMs as supervision; (b) synthetic graphs from a teacher; (c) text-embedding classifier; (d) hypothesize and verify. Blue boxes are trained modules and amber boxes",
+        "caption_ko": "그림 8: 캡션, LLM, 합성 그래프, 텍스트 임베딩 분류기 등을 활용한 오픈 어휘 및 파운데이션 모델 기반 씬 그래프 생성 방법."
+      }
+    ]
   },
   "collected_at": "2026-12-25T15:41:24.481127+00:00",
   "notion_id": "",
   "id": "2026-12-25-34f86ead7f44edaf",
   "img_tried": true,
-  "img_ok": "2026-12-25T15:58:00+00:00"
+  "img_ok": "2026-12-25T15:58:00+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-25T18:49:00+00:00"
 }
