@@ -5,19 +5,19 @@
   "group": "재질 및 텍스처",
   "name": "VRayMtl - Glass",
   "title": "VRayMtl - Glass — 투명도, 굴절, 아베(Abbe) 수 등을 설정하여 사실적인 유리 재질을 만드",
-  "summary": "VRayMtl의 Glass 재질은 물리 기반 투명·굴절 효과를 제공해 현실적인 유리를 구현합니다.",
+  "summary": "V-Ray의 VRayMtl로 표준 투명 유리, 색상이 들어간 유색 유리, 표면이 거친 유백색 유리를 제작하는 방법을 설명합니다. 건축 시각화나 유리 제품을 렌더링할 때 사용합니다.",
   "when": [
-    "실제 유리 창문·문·파사드 등 건축 시각화 시",
-    "반사·굴절이 강조되는 제품 렌더링(병·컵 등)",
-    "투명한 재질과 불투명 재질을 구분해야 할 경우"
+    "건축 Interior 시각화에서 창문이나 유리 파사드를 렌더링할 때",
+    "유리병이나 컵 같은 투명한 제품 렌더링 작업을 할 때",
+    "투명도와 굴절률을 조절해 유색 유리나 불투명한 유리를 표현할 때"
   ],
   "steps": [
-    "M키를 눌러 Material Editor를 열고 새 Material Slot을 선택",
-    "Material/Map Browser에서 V-Ray→VRayMtl을 더블클릭",
-    "Material Type을 'VRayMtl'로 유지하고 'Diffuse' 색을 흰색으로 설정",
-    "Reflection 탭에서 'Reflection'을 활성화하고 Glossiness를 0.98 이상으로 설정",
-    "Refraction 탭에서 'Refraction'을 켜고 IOR을 1.5~1.6으로 입력",
-    "Transparency 값을 0~0.1로 낮춰 투명도 조절 후 객체에 적용"
+    "VRayMtl 재질을 생성하고 Diffuse 색상을 검은색으로 설정해 기본 색상을 제거한다.",
+    "Reflect 옵션을 밝은 회색으로 높여 반사 효과를 주고, Reflection Glossiness를 0.95로 미세하게 낮춘다.",
+    "Refract 옵션을 흰색에 가깝게 설정해 완전한 투명도를 부여하고 Refraction Glossiness를 0.99로 조절한다.",
+    "재질의 굴절률(IOR)을 표준 유리 값인 1.517로 입력한다.",
+    "Max depth(Reflect와 Refract 모두)를 8로 설정해 광선이 투과하는 깊이를 늘린다.",
+    "재질을 유리 객체에 할당하고 렌더링을 실행한다."
   ],
   "params": [
     {
@@ -47,16 +47,35 @@
   ],
   "examples": [
     {
-      "title": "건축 유리 파사드",
+      "title": "기본 투명 유리",
       "steps": [
-        "객체에 VRayMtl 적용",
-        "Refraction IOR을 1.52로 설정",
-        "Reflection Glossiness를 0.99로 높임",
-        "Thin Glass 옵션을 켜서 두께 효과 적용"
+        "Diffuse 색상을 검은색으로 지정한다.",
+        "Reflect를 밝은 회색으로 설정하고 Reflection Glossiness를 0.95로 맞춘다.",
+        "Refract를 흰색에 가깝게 설정하고 IOR을 1.517로 입력한다."
+      ]
+    },
+    {
+      "title": "유색 유리",
+      "steps": [
+        "기본 유리 재질 설정에서 Fog color를 파란색 등 원하는 색상으로 바꾼다.",
+        "Fog multiplier 값을 낮춰 짙은 정도를 조절한다.",
+        "두꺼운 부분에 색상이 진하게 나타나는지 테스트 렌더링으로 확인한다."
+      ]
+    },
+    {
+      "title": "프로스트 유리",
+      "steps": [
+        "기본 유리 재질 설정을 마친다.",
+        "Reflection Glossiness를 0.8로 낮춰 반사를 흐리게 만든다.",
+        "Refraction Glossiness를 0.8로 설정해 표면이 뿌연 서리 효과를 낸다."
       ]
     }
   ],
-  "mistakes": [],
+  "mistakes": [
+    "유리가 불투명하게 나옵니다 → Refract 색상을 흰색에 가깝게 설정했는지 확인한다.",
+    "반사가 너무 완벽해서 가짜처럼 보입니다 → Reflection Glossiness를 1이 아닌 0.95로 낮춘다.",
+    "유색 유리의 색이 너무 진합니다 → Fog multiplier 값을 낮추어 짙은 정도를 줄인다."
+  ],
   "related": [],
   "videos": [
     {
@@ -83,9 +102,12 @@
   ],
   "at": "2026-11-24T01:10:45.427473+00:00",
   "vid_ok": "2026-12-21T16:14:21+00:00",
-  "improved_at": "2026-12-22T14:57:15.148375+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T05:38:10.979626+00:00",
+  "improve_note": "V-Ray 공식 문서 내용을 바탕으로 기본 유리, 유색 유리, 프로스트 유리 설정 단계를 정리하고 파라미터 이름을 일치시켰습니다.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:56:32+00:00",
-  "doc_old": "https://www.google.com/search?q=V-Ray%20VRayMtl%20-%20Glass"
+  "doc_old": "https://www.google.com/search?q=V-Ray%20VRayMtl%20-%20Glass",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T05:38:10.979626+00:00",
+  "checked_by": "ai-doc"
 }

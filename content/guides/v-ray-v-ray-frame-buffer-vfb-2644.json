@@ -5,17 +5,18 @@
   "group": "렌더링 설정 및 최적화",
   "name": "V-Ray Frame Buffer (VFB)",
   "title": "V-Ray Frame Buffer — 렌더링 결과물을 확인하고 색상 보정 및 레이어 합성 작업을 수행하는 전",
-  "summary": "V-Ray Frame Buffer(VFB)는 V-Ray 전용 뷰어로, 실시간 렌더 결과 확인·노출·색보정·렌더 요소 관리 등을 한 화면에서 할 수 있습니다.",
+  "summary": "V-Ray Frame Buffer(VFB)는 V-Ray 전용 뷰어로, 실시간 렌더 결과 확인·노출·색보정·렌더 요소 관리 등을 한 화면에서 수행할 때 사용합니다.",
   "when": [
-    "전체 렌더 결과를 바로 확인하고 미세 조정이 필요할 때",
-    "렌더 요소를 개별 레이어로 추출해 합성 작업을 할 때",
-    "지역 렌더(Region Render)로 특정 영역만 빠르게 재렌더링하고 싶을 때"
+    "렌더링 결과물을 전체 화면으로 확인하고 노출과 색감을 실시간으로 보정할 때",
+    "지역 렌더(Region Render)로 화면의 특정 부분만 빠르게 다시 렌더링할 때",
+    "Ctrl+클릭이나 Shift+클릭으로 렌더 뷰에서 직접 객체를 선택하거나 재질을 가져올 때"
   ],
   "steps": [
-    "Render Setup (F10) → V-Ray 탭 → V-Ray Frame Buffer 체크 후 Render 버튼 클릭",
-    "렌더가 시작되면 VFB가 자동으로 열립니다. Shift+Q는 마지막 설정으로 바로 렌더합니다",
-    "VFB 상단 툴바에서 Exposure, White Balance 등 파라미터를 조정하면 실시간으로 반영됩니다",
-    "Region Render이 필요하면 VFB 툴바의 Region render 버튼을 켜고 영역을 드래그한 뒤 다시 Render 버튼을 클릭합니다"
+    "Render Setup 창을 열고 V-Ray 탭의 Frame buffer 항목에서 설정을 확인합니다",
+    "Render 버튼을 눌러 렌더링을 시작하면 V-Ray Frame Buffer(VFB)가 열립니다",
+    "VFB 렌더 영역을 Ctrl+클릭하여 장면 객체를 직접 선택하거나 Shift+클릭하여 재질을 가져옵니다",
+    "VFB 상단 툴바에서 Region render 버튼을 켜거나 Mouse 드래그로 영역을 지정해 특정 부분만 렌더링합니다",
+    "VFB 파일 메뉴에서 저장 경로와 형식을 지정해 전체 프레임이나 채널별 이미지를 저장합니다"
   ],
   "params": [
     {
@@ -45,28 +46,34 @@
   ],
   "examples": [
     {
-      "title": "밤 장면 노출 보정",
+      "title": "VFB에서 객체 직접 선택하기",
       "steps": [
-        "Render → VFB 열기",
-        "Exposure 슬라이더를 오른쪽으로 이동해 밝기 상승",
-        "White Balance를 약간 푸르게 조정해 차가운 느낌 강화",
-        "변경 사항이 만족스러우면 Save Image 클릭"
+        "V-Ray 렌더링을 실행하여 VFB 창을 엽니다",
+        "키보드의 Ctrl 키를 누른 채 VFB 렌더링 영역의 객체를 클릭합니다",
+        "장면에서 해당 객체가 직접 선택되는 것을 확인합니다"
       ]
     },
     {
-      "title": "창문 부분만 고해상도 재렌더",
+      "title": "VFB에서 재질 가져오기",
       "steps": [
-        "VFB에서 G 키 눌러 Region Render 활성화",
-        "창문 영역을 드래그하여 선택",
-        "Render 버튼을 다시 눌러 선택 영역만 재렌더",
-        "완료 후 전체 이미지와 합성"
+        "렌더링이 진행 중인 VFB 화면을 준비합니다",
+        "Shift 키를 누른 채 렌더링된 객체를 VFB 창 안에서 클릭합니다",
+        "재질 편집기가 열리며 해당 객체의 재질이 선택되는지 확인합니다"
+      ]
+    },
+    {
+      "title": "영역 지정 렌더링 수행",
+      "steps": [
+        "VFB 툴바에서 Region render 기능을 켭니다",
+        "렌더링 영역에서 Mouse를 드래그해 사각형 영역을 지정합니다",
+        "다시 렌더링을 실행하여 선택한 부분만 갱신되는지 확인합니다"
       ]
     }
   ],
   "mistakes": [
-    "변경 후 바로 저장하지 않음 → Apply 버튼을 누르거나 재렌더링해야 반영됩니다",
-    "VFB를 비활성화하고 Render → System Frame Buffer 사용 → V-Ray 전용 기능을 사용할 수 없습니다 → V-Ray Frame Buffer 옵션을 켜세요",
-    "Region Render 후 영역을 해제하지 않아 전체 재렌더가 안 됨 → G 키를 다시 눌러 영역 선택을 해제합니다"
+    "Hotkey가 VFB 창 외부에서 작동함 → Ctrl+클릭이나 Shift+클릭 Hotkey는 반드시 VFB 창에 포커스가 있을 때만 작동합니다",
+    "G-Buffer 레이어가 VFB에 표시되지 않음 → VFB는 Coverage 같은 G-Buffer 레이어를 직접 표시하지 않으므로 렌더 엘리먼트 설정을 확인해야 합니다",
+    "맥스 기본 RFW와 V-Ray VFB가 충돌함 → 3ds Max Common 탭에서 출력을 지정하면 기본 RFW가 저장되므로 V-Ray 탭의 렌더 채널 옵션을 사용합니다"
   ],
   "related": [
     "Render Elements",
@@ -97,8 +104,8 @@
   ],
   "at": "2026-11-24T01:00:31.423055+00:00",
   "vid_ok": "2026-12-21T19:22:58+00:00",
-  "improved_at": "2026-12-22T19:57:34.461030+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T05:38:07.539210+00:00",
+  "improve_note": "제공된 V-Ray 문서의 VFB 제어 단축키(Ctrl+클릭 객체 선택, Shift+클릭 재질 가져오기, Alt+클릭 포커스 거리 설정)와 영역 렌더링 및 파일 저장 경로 내용을 반영해 단계를 수정함",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:56:32+00:00",
   "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20Frame%20Buffer%20%28VFB%29",
@@ -110,5 +117,8 @@
       "구글 검색 주소만 참조된 출처 표기로 인해 공식 매뉴얼 직접 연동 보완 필요"
     ],
     "fix_hint": "공식 문서의 정확한 메뉴 명칭과 파라미터 경로를 사용하고, 임의의 단축키나 지어낸 기능을 포함하지 않도록 주의합니다."
-  }
+  },
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T05:38:07.539210+00:00",
+  "checked_by": "ai-doc"
 }

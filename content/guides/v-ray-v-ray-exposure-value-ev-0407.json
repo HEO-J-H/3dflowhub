@@ -5,19 +5,17 @@
   "group": "카메라 및 노출",
   "name": "V-Ray Exposure Value (EV)",
   "title": "V-Ray Exposure Value (EV) — 물리적 카메라와 V-Ray 렌더 설정에서 노출 값을 조절하",
-  "summary": "V-Ray Exposure Value (EV)는 실제 카메라의 노출 제어 원리를 빌려 렌더링 이미지의 전체적인 밝기를 정밀하게 조절하는 기능입니다. 빛의 양을 직관적인 수치로 통제하여 과도하게 밝거나 어두운 씬을 균형 있게 맞춥니다.",
+  "summary": "V-Ray Exposure Value (EV)는 실제 카메라의 노출 원리를 이용해 렌더링 이미지의 밝기를 제어하는 기능입니다. 물리적 카메라 없이 씬 전체의 노출과 화이트 밸런스를 일관되게 맞출 때 사용합니다.",
   "when": [
-    "실내 인테리어 렌더링에서 창밖의 밝은 햇빛과 어두운 실내의 노출 차이를 조절할 때",
-    "야간 외관 씬에서 조명 강도를 일일이 높이지 않고 카메라 감도와 노출로 전체 밝기를 끌어올릴 때",
-    "여러 컷의 렌더링 이미지 간 전체적인 밝기 톤을 일관되게 맞추고 싶을 때"
+    "물리적 카메라 노출 설정을 직접 Viewport 카메라에 의존하지 않고 전역에서 제어할 때",
+    "Shutter speed와 f-number 같은 사진학적 수치로 렌더링 밝기를 세밀하게 조절할 때",
+    "실외 씬에서 Daylight Preset을 적용해 자연스러운 화이트 밸런스를 맞출 때"
   ],
   "steps": [
-    "3ds Max Viewport에서 기존에 배치된 V-Ray Physical Camera를 선택합니다.",
-    "Command Panel의 Modify 탭으로 이동합니다.",
-    "Camera 파라미터 그룹을 열고 Exposure 옵션에 체크하여 활성화합니다.",
-    "Exposure value (EV) 수치 입력창을 클릭합니다.",
-    "값을 낮추면(예: 10 이하) 화면이 밝아지고, 높이면(예: 15 이상) 화면이 어두워집니다.",
-    "V-Ray Frame Buffer(VFB)에서 렌더링을 실행하여 바뀐 밝기를 확인합니다."
+    "Rendering 메뉴에서 Exposure Control...을 클릭합니다.",
+    "Environment and Effects Windows의 Environment 탭으로 이동합니다.",
+    "Exposure Control 롤아웃에서 드롭다운을 열고 VRay Exposure Control을 선택합니다.",
+    "Mode에서 원하는 제어 방식을 선택하고 EV, Shutter speed, f-number 등의 파라미터를 조절합니다."
   ],
   "params": [
     {
@@ -43,25 +41,33 @@
   ],
   "examples": [
     {
-      "title": "어두운 실내 씬 전체 밝기 확보",
+      "title": "물리적 카메라 없이 노출 제어하기",
       "steps": [
-        "V-Ray Physical Camera의 Exposure value (EV) 기본값을 확인합니다.",
-        "수치를 기본값보다 2~3 단계 낮게(예: 14에서 11로) 입력합니다.",
-        "VFB에서 렌더링을 다시 실행하여 실내 디테일이 잘 보이는지 확인합니다."
+        "Environment and Effects Windows에서 VRay Exposure Control을 활성화합니다.",
+        "Mode를 From EV parameter로 설정합니다.",
+        "Exposure value (EV) 값을 조절해 씬 전체의 밝기를 맞춥니다."
       ]
     },
     {
-      "title": "대낮 야외 건축 렌더링 노출 안정화",
+      "title": "사진학적 노출 파라미터 활용",
       "steps": [
-        "햇빛이 너무 강해 하얗게 타오르는 영역(Burn)을 확인합니다.",
-        "Exposure value (EV)를 높여(예: 13에서 15로) 전체적인 노출을 낮춥니다.",
-        "Highlight burn 옵션을 함께 조절하여 밝은 영역의 디테일을 살립니다."
+        "Mode를 Photographic으로 설정합니다.",
+        "Shutter speed, f-number, ISO 값을 직접 입력합니다.",
+        "실제 카메라의 노출 원리와 동일하게 렌더링 밝기를 제어합니다."
+      ]
+    },
+    {
+      "title": "화이트 밸런스 설정으로 색상 보정",
+      "steps": [
+        "White balance preset을 Daylight로 선택하여 외관 씬의 색감을 맞춥니다.",
+        "필요한 경우 White balance를 Temperature로 설정하고 색온도 값을 조절합니다."
       ]
     }
   ],
   "mistakes": [
-    "EV 값을 극단적으로 높이거나 낮춤 → 조명 라이트를 수정하는 대신 카메라 EV 값을 적정 범위 내(일반적으로 9~15 사이)에서 조절하세요.",
-    "ISO나 Shutter speed와 중복으로 밝기를 키워 노이즈 발생 → 카메라 파라미터 전체의 조합을 확인하고 EV 값 하나로 전체 노출을 먼저 맞추세요."
+    "V-Ray 6 이하 버전을 쓰는데 노출 제어가 안 됨 → V-Ray Global Switches에서 Use 3ds Max photometric scale 옵션을 켭니다.",
+    "화이트 밸런스 지정 시 밝기까지 조절하려 함 → 화이트 밸런스는 색상과 색조만 반영하며 밝기는 무시됩니다.",
+    "카메라 뷰가 없는데 V-Ray 물리 카메라 노출을 쓰려 함 → VRayExposureControl은 실제 카메라 뷰 없이도 노출을 제어합니다."
   ],
   "related": [
     "V-Ray Physical Camera",
@@ -96,9 +102,12 @@
     "fix_hint": "공식 UI 명칭과 물리적 카메라의 노출 제어 원리를 정확히 반영하여 실무 활용도를 높입니다."
   },
   "vid_ok": "2026-12-21T17:52:05+00:00",
-  "improved_at": "2026-12-22T14:57:15.522345+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T05:38:24.524592+00:00",
+  "improve_note": "공식 문서의 UI 경로와 모드 설정을 반영하여 단계를 수정하고, V-Ray 버전별 주의 사항을 오류 해결에 반영했습니다.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:56:32+00:00",
-  "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20Exposure%20Value%20%28EV%29"
+  "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20Exposure%20Value%20%28EV%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T05:38:24.524592+00:00",
+  "checked_by": "ai-doc"
 }

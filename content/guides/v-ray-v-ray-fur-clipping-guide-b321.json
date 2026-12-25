@@ -12,12 +12,11 @@
     "카펫이나 러그의 특정 패턴 모양대로 털을 다듬고 싶을 때"
   ],
   "steps": [
-    "털을 심을 메쉬 오브젝트를 선택하고 Create 패널 → Geometry → VRay 카테고리에서 VRayFur를 클릭합니다 (모디파이어가 아니라 별도 오브젝트로 생성됨).",
-    "Clipping을 적용하려면 맵(Map) 채널 또는 흑백 마스크 텍스처를 준비합니다.",
-    "VRayFur 오브젝트를 선택하고 Modify 탭의 Parameters에서 Maps 롤아웃을 열어 마스크 맵을 연결합니다 (롤아웃 이름은 버전에 따라 다를 수 있음).",
-    "Guide 털을 사용하려면 스라인(Spline)이나 별도의 가이드 메쉬를 준비합니다.",
-    "Guide 롤아웃에서 Add 버튼을 누르고 Viewport의 가이드 오브젝트를 선택하여 털의 흐름을 제어합니다.",
-    "Viewport에서 렌더링 결과(V-Ray Frame Buffer)를 확인하며 Clipping과 Guide 수치를 조절합니다."
+    "털을 생성할 메쉬 오브젝트를 선택합니다.",
+    "Command panel의 Create tab에서 Geometry 카테고리를 선택하고 VRay 카테고리에서 VRayFur 버튼을 누릅니다.",
+    "Modify 탭의 Parameters에서 Source object를 확인하고 Length, Thickness, Gravity 등의 수치를 조절합니다.",
+    "Maps 롤아웃에서 Density map이나 Bend map 등의 텍스처를 연결하여 털의 형태와 분포를 세부 조정합니다.",
+    "Viewport Display 롤아웃에서 Preview in viewport 옵션을 켜고 Max. hairs 값을 조절하여 작업 속도를 유지하면서 결과물을 확인합니다."
   ],
   "params": [
     {
@@ -42,8 +41,8 @@
       "title": "잔디밭 사이로 난 오솔길 표현",
       "steps": [
         "지형 메쉬에 VRayFur를 적용해 전체 잔디를 심습니다.",
-        "길 모양의 검은색 영역이 포함된 흑백 마스크 텍스처를 제작합니다.",
-        "Clipping 롤아웃의 Map 슬롯에 텍스처를 연결하여 길 부근의 잔디를 지웁니다."
+        "길 모양의 검은색 영역이 포함된 흑백 Mask 텍스처를 준비합니다.",
+        "해당 텍스처를 Density map 또는 적절한 Mask 슬롯에 연결하여 길 부근의 잔디를 지웁니다."
       ]
     },
     {
@@ -51,14 +50,22 @@
       "steps": [
         "캐릭터 머리 부위에 VRayFur를 생성합니다.",
         "머릿결 방향대로 Spline 라인을 배치합니다.",
-        "Guide 롤아웃에서 해당 Spline들을 추가하여 털이 갈라지는 형태를 만듭니다."
+        "텍스처 맵을 활용해 털의 방향과 흐름을 제어합니다."
+      ]
+    },
+    {
+      "title": "카펫의 밀도와 굵기 변화 주기",
+      "steps": [
+        "바닥 메쉬에 VRayFur를 적용하여 카펫 Base를 만듭니다.",
+        "모노크롬 맵을 제작하여 Length map과 Thickness map에 각각 연결합니다.",
+        "렌더링을 확인하며 털의 길이와 두께가 자연스럽게 그라데이션되는지 점검합니다."
       ]
     }
   ],
   "mistakes": [
-    "Clipping 맵이 보이지 않거나 반대로 적용됨 → 맵의 채널(Map Channel) 번호가 올바르지 않거나 Invert 옵션을 확인하세요.",
-    "Guide 털이 형태를 따르지 않고 엉뚱하게 뻗음 → 가이드 스라인의 Vertex 방향(Normal)과 피벗 위치를 확인하세요.",
-    "렌더링 시 털의 밀도가 너무 높아 멈춤 → Viewport Display 수치를 낮추고 Render 시의 Density만 높여서 테스트하세요."
+    "VRayFur 버튼이 회색으로 비활성화됨 → 메쉬 오브젝트가 선택되지 않았거나 VRayFur와 호환되지 않는 오브젝트를 선택한 상태입니다.",
+    "털이 렌더링되지 않거나 엉뚱한 위치에 생김 → Source object가 올바르게 지정되었는지 Modify 탭에서 확인하세요.",
+    "Viewport가 너무 무거워짐 → Viewport Display 롤아웃의 Max. hairs 값을 낮추어 표시되는 털의 최대 개수를 줄이세요."
   ],
   "related": [
     "VRayFur",
@@ -89,9 +96,12 @@
   ],
   "at": "2026-11-18T16:54:39.873258+00:00",
   "vid_ok": "2026-12-21T15:22:00+00:00",
-  "improved_at": "2026-12-22T19:57:34.341629+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T05:37:33.158059+00:00",
+  "improve_note": "제공된 공식 문서 내용을 기반으로 메뉴 경로와 파라미터 설명을 사실에 맞게 수정함",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:56:32+00:00",
-  "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20Fur%20%28Clipping/Guide%29"
+  "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20Fur%20%28Clipping/Guide%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T05:37:33.158059+00:00",
+  "checked_by": "ai-doc"
 }

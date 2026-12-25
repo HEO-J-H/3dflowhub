@@ -5,18 +5,17 @@
   "group": "렌더링",
   "name": "Render passes for compositing",
   "title": "렌더 패스",
-  "summary": "ZBrush Render Passes는 Diffuse, Shadow, Depth 등의 렌더 요소를 개별 이미지 파일로 분리하여 Photoshop이나 합성 프로그램에서 자유롭게 보정할 수 있게 해주는 기능입니다.",
+  "summary": "ZBrush Render Passes는 BPR 렌더링 시 Shadow, Ambient Occlusion 등의 요소를 개별 이미지로 분리해 Photoshop 등에서 합성할 때 씁니다.",
   "when": [
-    "캐릭터의 피부 톤, 그림자, 하이라이트를 합성 단계에서 세밀하게 조절하고 싶을 때",
-    "포커스(Depth of Field) 효과나 안개(Fog) 효과를 후가공으로 자연스럽게 넣고 싶을 때",
-    "머리카락이나 복잡한 파츠의 윤곽을 선명하게 따기 위해 마스크 패스가 필요할 때"
+    "Shadow나 Ambient Occlusion 등의 ZBrush BPR 패스를 개별 파일로 저장하고 싶을 때",
+    "Photoshop 같은 외부 합성 프로그램에서 렌더 요소별로 세밀한 보정을 거치고 싶을 때",
+    "Shaded 패스의 거친 외곽선 문제를 Mask 패스를 이용해 자연스럽게 처리하고 싶을 때"
   ],
   "steps": [
-    "Document 메뉴를 열고 ZBrush 작업창의 Resolution(Width, Height)를 원하는 크기로 설정한 뒤 Resize를 누릅니다.",
-    "Tool 패널에서 모델을 불러와 Viewport에 배치하고 PolyF나 Material을 확인합니다.",
-    "Render 메뉴에서 Render Passes 탭을 열고 원하는 패스(예: Shadows, AO, Depth, Diffuse)를 활성화합니다.",
-    "Render 메뉴 상단의 BPR (Best Render) 버튼을 누르거나 Shift+R을 눌러 렌더링을 실행합니다.",
-    "Render 메뉴의 BPR Filters 또는 각 패스 아래의 Save As 버튼을 눌러 개별 패스 이미지를 파일로 저장합니다."
+    "Render 메뉴에서 Render Properties 하위 Palette를 열어 Shadow나 Ambient Occlusion 등 필요한 렌더 옵션을 미리 켠다.",
+    "키보드의 Shift + R을 눌러 BPR(Best Preview Render)을 실행한다.",
+    "Render 메뉴에서 BPR RenderPass 하위 Palette를 연다.",
+    "저장하려는 패스의 아이콘을 클릭한 뒤, 표시되는 Save As 대화상자에서 파일 형식을 선택하고 디스크에 저장한다."
   ],
   "params": [
     {
@@ -46,25 +45,34 @@
   ],
   "examples": [
     {
-      "title": "합성 프로그램에서 그림자와 볼륨감 조절하기",
+      "title": "Ambient Occlusion 패스로 입체감 강화하기",
       "steps": [
-        "Render Passes에서 Shadows와 AO 패스를 각각 활성화합니다.",
-        "Shift+R을 눌러 BPR 렌더링을 수행한 뒤 이미지를 저장합니다.",
-        "Photoshop에서 기본 렌더 이미지 위에 패스들을 불러오고 레이어 블렌딩 모드를 Multiply로 설정합니다."
+        "Render Properties에서 Ambient Occlusion 옵션을 활성화한다.",
+        "Shift + R을 눌러 BPR 렌더링을 실행한다.",
+        "Render > BPR RenderPass 하위 Palette에서 AmOc 아이콘을 눌러 이미지를 저장한다.",
+        "Photoshop 등의 합성 프로그램에서 기본 렌더 이미지 위에 불러와 레이어 모드를 조절한다."
       ]
     },
     {
-      "title": "Depth 패스를 이용한 아웃포커싱(DOF) 효과",
+      "title": "Shadow 패스로 그림자 분리하기",
       "steps": [
-        "Render Passes에서 Depth 패스를 활성화하고 BPR 렌더링을 실행합니다.",
-        "Photoshop의 Lens Blur 필터나 After Effects의 채널 블러에 Depth 패스를 소스로 연결합니다.",
-        "초점이 맞을 거리와 강도를 조절하여 전경이나 배경을 부드럽게 흐립니다."
+        "Render Properties에서 Shadow 옵션을 켠 상태로 BPR 렌더링을 수행한다.",
+        "Render > BPR RenderPass 하위 Palette에서 Shadow 패스 아이콘을 클릭한다.",
+        "열리는 Save As 대화상자에서 원하는 이미지 포맷으로 저장한다."
+      ]
+    },
+    {
+      "title": "Mask 패스로 외곽선 배경 합성하기",
+      "steps": [
+        "BPR 렌더링을 완료한 후 BPR RenderPass 하위 Palette에서 Mask 패스를 저장한다.",
+        "Photoshop에서 Mask 패스를 불러와 모델 영역의 Mask를 생성한다.",
+        "원하는 배경 이미지를 하단 레이어에 배치한다."
       ]
     }
   ],
   "mistakes": [
-    "Standard 렌더를 사용해 패스가 제대로 나오지 않음 → 해결: 반드시 BPR (Shift+R) 렌더링을 실행해야 렌더 패스가 계산됩니다. → 반드시 BPR (Shift+R) 렌더링을 실행해야 렌더 패스가 계산됩니다.",
-    "캔버스 Resolution가 낮아 합성 시 이미지가 깨짐 → 해결: 렌더링 전에 Document 크기를 작업할 최종 Resolution로 먼저 맞추어야 합니다. → 렌더링 전에 Document 크기를 작업할 최종 Resolution로 먼저 맞추어야 합니다."
+    "Shadow나 Ambient Occlusion 패스 파일이 나타나지 않음 → 해결: Render > Render Properties 하위 Palette에서 해당 옵션을 미리 켠 후 BPR 렌더링을 실행해야 한다.",
+    "Shaded 패스의 모델 외곽선 주변이 거칠게 나옴 → 해결: Shaded 패스는 외곽선에 안티앨리어싱이 적용되지 않는 것이 정상이며, Mask 패스를 별도로 추출해 합성해야 한다."
   ],
   "related": [
     "BPR (Best Preview Render)",
@@ -105,10 +113,12 @@
     "fix_hint": "해결책 작성 시 동일한 문장이 중복되지 않도록 최종 검수 과정을 거쳐야 합니다."
   },
   "vid_ok": "2026-12-21T17:42:16+00:00",
-  "improved_at": "2026-12-22T13:15:58.858713+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T05:37:10.165156+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로와 단계를 수정하고, BPR RenderPass 및 Render Properties 하위 팔레트 경로를 정확히 반영함.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
   "doc_old": "https://help.maxon.net/search?q=ZBrush%20Render%20passes%20for%20compositing",
-  "improve_miss": true
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T05:37:10.165156+00:00",
+  "checked_by": "ai-doc"
 }

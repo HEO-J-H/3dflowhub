@@ -5,18 +5,18 @@
   "group": "유틸리티 및 씬 관리",
   "name": "V-Ray Scene",
   "title": "V-Ray Scene — 다른 3D 씬 데이터를 참조 형태로 불러와서 효율적으로 렌더링하는 기능",
-  "summary": "V-Ray Scene(.vrscene)은 조명, 재질, 카메라, 지오메트리 데이터를 포함한 전체 씬 설정을 외부 파일로 내보내고 불러오는 기능입니다. 거대한 씬을 가볍게 참조하여 메모리를 절약하고 협업 효율을 높입니다.",
+  "summary": "V-Ray Scene(.vrscene)은 외부 3D 데이터와 에셋을 V-Ray로 불러와 렌더링하는 기능입니다. 무거운 씬을 가볍게 참조하여 메모리를 절약하고 에셋을 공유할 때 씁니다.",
   "when": [
-    "수백만 개의 폴리곤과 복잡한 재질이 포함된 외부 씬을 메인 프로젝트에 가볍게 불러와야 할 때",
-    "다른 3D DCC(Maya, Houdini 등)에서 작업한 V-Ray 셋업을 3ds Max로 완벽하게 가져와 렌더링할 때",
-    "렌더팜이나 타 시스템으로 무거운 씬 데이터를 빠르고 안전하게 전달해야 할 때"
+    "수백만 개의 폴리곤과 복잡한 에셋이 포함된 외부 씬을 메인 프로젝트에 가볍게 불러와야 할 때",
+    "다른 3D 플랫폼에서 작업한 V-Ray 셋업을 3ds Max로 가져와 렌더링할 때",
+    "USD 파일을 V-Ray 씬 노드로 불러와 렌더링 작업을 수행할 때"
   ],
   "steps": [
-    "3ds Max에서 내보낼 씬 설정을 완료한 뒤, 상단 메뉴에서 V-Ray 툴바 또는 Export 메뉴를 열어 V-Ray Scene(.vrscene) 파일로 저장합니다.",
-    "새로운 3ds Max 프로젝트를 열고, 상단 메뉴 바에서 Create → Geometry → V-Ray를 선택하거나 Import 메뉴를 엽니다.",
-    "Command Panel에서 V-Ray Scene 오브젝트를 Viewport에 생성하고 클릭합니다.",
-    "Modify 패널의 File 경로 설정에서 저장해 둔 .vrscene 파일을 불러옵니다.",
-    "Viewport 디스플레이 모드를 조절하여 Viewport 속도를 최적화하고 렌더링 결과를 확인합니다."
+    "Command Panel → Create tab → Geometry → VRay category → VRayScene을 클릭해 Viewport에 생성합니다. 또는 .vrscene 파일을 Viewport에 직접 드래그 앤 드롭합니다.",
+    "Modify 패널에서 File 매개변수의 파일 경로 지정 버튼을 눌러 불러올 .vrscene 또는 USD 파일을 선택합니다.",
+    "Load mode와 Flip Axis 설정을 조절해 씬의 지오메트리 로드 방식과 수직 축 방향을 맞춥니다.",
+    "필요한 경우 Animation 영역에서 Use Anim. Overrides를 켜고 재생 방식과 오프셋을 설정합니다.",
+    "Scene Overrides 영역에서 필요에 따라 외부 씬의 재질이나 오브젝트 가시성을 코드로 수정합니다."
   ],
   "params": [
     {
@@ -42,24 +42,34 @@
   ],
   "examples": [
     {
-      "title": "대규모 조경 숲 세트 참조",
+      "title": "외부에서 내보낸 .vrscene 파일 불러오기",
       "steps": [
-        "별도로 제작된 고품질 나무 숲 씬을 .vrscene 파일로 저장합니다.",
-        "메인 건축 시각화 씬에서 V-Ray Scene을 생성하고 해당 파일을 불러옵니다.",
-        "Viewport에서는 Bounding Box로 가볍게 위치를 잡고 최종 렌더링을 수행합니다."
+        "다른 플랫폼이나 3ds Max에서 저장한 .vrscene 파일을 준비합니다.",
+        "Command Panel의 Create 탭에서 VRayScene을 생성합니다.",
+        "File 설정에서 .vrscene 파일을 지정해 Viewport에서 렌더링 결과를 확인합니다."
       ]
     },
     {
-      "title": "부서 간 에셋 공유 및 렌더링",
+      "title": "애니메이션 시퀀스 에셋 렌더링",
       "steps": [
-        "라이팅 아티스트가 완성한 조명 및 카메라 셋업을 .vrscene으로 내보냅니다.",
-        "에셋 제작 팀의 메인 파일에 V-Ray Scene으로 참조하여 일관된 룩을 유지합니다."
+        "프레임 번호 패턴이 포함된 .vrscene 시퀀스 파일을 준비합니다.",
+        "File 경로에 시퀀스 문자열 규칙을 적용해 파일을 불러옵니다.",
+        "Animation 설정에서 재생 방식과 시작 프레임을 조절합니다."
+      ]
+    },
+    {
+      "title": "스니펫을 활용한 씬 오버라이드 적용",
+      "steps": [
+        "Scene Overrides 옵션을 켜고 Edit Override Snippet을 실행합니다.",
+        "코드 편집 창에서 특정 오브젝트의 재질이나 가시성을 수정하는 코드를 작성합니다.",
+        "오버라이드가 적용된 상태로 씬을 렌더링합니다."
       ]
     }
   ],
   "mistakes": [
-    "파일 경로가 상대 경로로 꼬여 렌더링 시 오브젝트가 보이지 않음 → 절대 경로로 지정하거나 에셋 트래킹(Asset Tracking)에서 경로를 재설정합니다.",
-    "외부 씬의 유닛(Unit) 스케일이 달라 크기가 너무 크거나 작게 나옴 → Export 전 3ds Max 시스템 단위를 통일하거나 스케일 값을 조정합니다."
+    "파일 경로가 잘못 지정되어 렌더링 시 오브젝트가 보이지 않음 → File 경로를 다시 확인하고 올바른 .vrscene 파일을 지정한다.",
+    "지오메트리 축 방향이 어긋나 오브젝트가 뒤집혀 보임 → Flip Axis 설정을 Auto나 Flip으로 변경해 수직 축을 맞춘다.",
+    "애니메이션 재생 구간이 맞지 않음 → Animation 설정에서 Start와 Length 값을 조절한다."
   ],
   "related": [
     "V-Ray Proxy",
@@ -80,8 +90,11 @@
   "at": "2026-11-17T10:39:30.329635+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayScene",
   "vid_ok": "2026-12-21T16:14:27+00:00",
-  "improved_at": "2026-12-22T13:17:34.868183+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T05:37:14.210809+00:00",
+  "improve_note": "공식 문서의 메뉴 경로와 파라미터 구조에 맞춰 UI 경로와 단계를 수정함",
   "vid_fit": true,
-  "visuals_at": "2026-12-23T16:40:38+00:00"
+  "visuals_at": "2026-12-23T16:40:38+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T05:37:14.210809+00:00",
+  "checked_by": "ai-doc"
 }

@@ -5,19 +5,18 @@
   "group": "재질 및 텍스처",
   "name": "V-Ray Hair Next Mtl",
   "title": "V-Ray Hair Next Mtl — 사실적인 머리카락과 털의 하이라이트 및 반사를 표현하는 전용 재질",
-  "summary": "V-Ray Hair Next Mtl은 V-Ray에서 3ds Max Hair and Fur나 V-Ray Proxy 등의 머리카락·털 가닥을 사실적으로 렌더링하기 위해 특화된 전용 재질입니다. 빛의 투과와 반사를 정밀하게 계산하여 자연스러운 실크나 머릿결 질감을 표현합니다.",
+  "summary": "V-Ray Hair Next Mtl은 실제 머리카락의 생리학적 구조를 바탕으로 헤어와 퍼를 렌더링하는 전용 재질입니다. 멜라닌 슬라이더와 정교한 반사·투과 제어가 필요할 때 사용합니다.",
   "when": [
-    "캐릭터의 머리카락이나 동물 털을 실사 수준의 퀄리티로 렌더링할 때",
-    "카펫이나 러그 같은 섬세한 섬유질 디테일을 표현할 때",
-    "빛이 머리카락을 통과할 때 생기는 하이라이트(Glint) 효과를 연출할 때"
+    "캐릭터의 머리카락을 멜라닌 수치 기반으로 자연스럽게 표현할 때",
+    "VRayOrnatrixMod나 VRayFur로 생성한 털의 하이라이트와 반사를 정밀하게 조절할 때",
+    "다중 산란(Multiple Scattering) 바운스를 높여 빛이 스며드는 깊이감을 낼 때"
   ],
   "steps": [
-    "메쉬 오브젝트에 머리카락이나 털(Hair and Fur Modifier 등)을 생성합니다.",
-    "Material Editor (M 키)를 열고 슬롯을 선택한 뒤, Material/Map Browser에서 V-Ray Material을 누르고 V-Ray Hair Next Mtl을 선택합니다.",
-    "Diffuse 컬러 항목에서 머리카락의 기본 색상을 설정합니다.",
-    "Transmission 패널에서 빛이 가닥을 통과하는 투과(Translucency) 정도를 조절합니다.",
-    "Specular 패널에서 반사 광원의 위치와 광택(Glossiness) 값을 조절하여 머릿결의 하이라이트를 만듭니다.",
-    "완성된 V-Ray Hair Next Mtl을 Viewport의 털 오브젝트에 드래그하여 적용하고 V-Ray 렌더러로 결과를 확인합니다."
+    "Material Editor에서 Material/Map Browser → Materials → V-Ray → VRayHairNextMtl 경로로 재질을 생성합니다.",
+    "Preset 항목에서 원하는 머리카락 색상 Preset을 선택하거나 멜라닌 슬라이더로 색상을 조절합니다.",
+    "Primary tint와 Secondary tint에서 바깥쪽 표면과 내부 반사광의 색상 틴트를 설정합니다.",
+    "Advanced rollout의 Bounces 값을 조정하여 다중 산란이 미치는 영향을 계산합니다.",
+    "생성한 VRayHairNextMtl을 씬의 머리카락 오브젝트나 VRayFur, VRayOrnatrixMod에 적용하여 렌더링 결과를 확인합니다."
   ],
   "params": [
     {
@@ -43,25 +42,31 @@
   ],
   "examples": [
     {
-      "title": "사람 캐릭터의 금발 머리카락 렌더링",
+      "title": "멜라닌 슬라이더로 금발 머리 표현하기",
       "steps": [
-        "Hair and Fur Modifier로 두피에 머리카락 가닥을 생성합니다.",
-        "V-Ray Hair Next Mtl을 적용하고 Diffuse를 밝은 노란색으로 설정합니다.",
-        "Primary Specular Glossiness 값을 높여 실크 같은 매끄러운 하이라이트를 만듭니다."
+        "VRayHairNextMtl을 적용하고 Preset에서 Golden Blond를 선택합니다.",
+        "Primary tint와 Secondary tint를 조절해 하이라이트 색감을 맞춘 뒤 렌더링합니다."
       ]
     },
     {
-      "title": "동물의 갈색 털 표현",
+      "title": "동물 털에 다중 산란 적용하기",
       "steps": [
-        "동물 모델링 표면에 털 메쉬 또는 가닥 시스템을 배치합니다.",
-        "V-Ray Hair Next Mtl의 Transmission 값을 조정하여 빛이 털 사이로 부드럽게 스며들게 합니다.",
-        "Secondary Specular를 이용해 자연스러운 털의 윤기를 더합니다."
+        "VRayFur오브젝트에 V-Ray Hair Next Mtl을 할당합니다.",
+        "Advanced rollout의 Bounces 값을 밝은 털 기준에 맞춰 높여 털 속으로 빛이 부드럽게 스며들게 합니다."
+      ]
+    },
+    {
+      "title": "랜덤 IOR로 가닥별 반사 차이 주기",
+      "steps": [
+        "재질 파라미터에서 Random IOR 값을 입력해 가닥마다 반사율에 무작위성을 부여합니다.",
+        "각 가닥이 서로 다른 방향으로 빛을 반사하여 사실적인 광택을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "재질이 적용되지 않고 검게 나오는 경우 → 오브젝트에 올바른 UV가 없거나 V-Ray Hair Next Mtl이 올바른 털 채널에 할당되지 않았는지 확인합니다.",
-    "렌더링 시간이 지나치게 오래 걸리는 경우 → Subdivs 값이 너무 높게 설정되어 있는지 확인하고 적정 값으로 낮춥니다."
+    "재질이 털에 제대로 적용되지 않는 경우 → 3ds Max Hair & Fur Modifier의 mr Parameters 섹션에서 재질 연결 경로를 올바르게 지정했는지 확인한다.",
+    "밝은 색 머리카락에서 빛 바운스가 부족해 보이는 경우 → Advanced rollout의 Bounces 값을 어두운 털보다 높은 30 이상으로 늘린다.",
+    "하이라이트 위치가 가닥마다 똑같이 나오는 경우 → Random tangent 값을 조절하여 탄젠트에 무작위 오프셋을 더한다."
   ],
   "related": [
     "Hair and Fur",
@@ -90,7 +95,10 @@
   "at": "2026-11-18T15:57:50.684270+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayHairNextMtl",
   "vid_ok": "2026-12-21T16:03:20+00:00",
-  "improved_at": "2026-12-22T13:17:40.637851+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T05:37:22.209070+00:00",
+  "improve_note": "문서에 없는 임의의 Diffuse, Specular 패라미터 대신 Preset, Tint, Bounces 등 공식 문서에 등장하는 파라미터와 실제 메뉴 경로로 단계를 수정함.",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T05:37:22.209070+00:00",
+  "checked_by": "ai-doc"
 }

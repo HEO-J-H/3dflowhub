@@ -5,20 +5,17 @@
   "group": "재질 및 텍스처",
   "name": "VRayCarPaintMtl",
   "title": "VRayCarPaintMtl — 자동차 도색 특유의 플레이크(반짝이)와 다층 코팅을 표현하는 전문 재질",
-  "summary": "V-Ray의 VRayCarPaintMtl은 자동차 도색 특유의 미세한 금속 입자(Flake)와 여러 겹의 투명 클리어 코트(Clear Coat) 광택을 정교하게 표현하는 특화된 셰이더입니다.",
+  "summary": "V-Ray의 VRayCarPaintMtl은 자동차 도색의 미세한 금속 입자와 클리어 코트 광택을 정교하게 표현하는 기능입니다. 자동차 외관 재질을 설정할 때 씁니다.",
   "when": [
     "자동차 외관이나 금속성 하이엔드 제품의 페인트 표면을 렌더링할 때",
-    "빛의 각도에 따라 색이 변하는 플레이크(Flake) 효과를 사실적으로 표현하고 싶을 때",
-    "깊이감 있는 클리어 코트 반사와 오렌지 필(Orange Peel) 질감을 동시에 주고 싶을 때"
+    "빛의 각도에 따라 반짝이는 플레이크 효과를 사실적으로 표현하고 싶을 때",
+    "깊이감 있는 클리어 코트 반사 질감을 함께 부여할 때"
   ],
   "steps": [
-    "메인 툴바에서 Material Editor (Shortcut: M)를 엽니다.",
-    "Material / Map Browser에서 V-Ray 탭을 펼치고 VRayCarPaintMtl을 선택하여 슬롯에 적용합니다.",
-    "모델링된 오브젝트를 선택하고 Assign Material to Selection 버튼을 눌러 재질을 할당합니다.",
-    "Attribute Editor 또는 Material Parameter 패널에서 Base color를 설정하여 기본 페인트 색상을 정합니다.",
-    "Flake 옵션을 활성화하고 Flake scale과 Density 값을 조절해 미세한 금속 입자의 크기와 조밀함을 맞춥니다.",
-    "Clear coat 관련 파라미터에서 Glossiness와 IOR 값을 조절해 투명 코팅층의 반사 광택을 다듬습니다.",
-    "라이트를 배치하고 IPR(Interactive Production Rendering)을 켜서 Viewport에서 반사 질감을 확인합니다."
+    "Material Editor > Material > Map Browser > Materials > V-Ray 경로로 이동합니다.",
+    "VRayCarPaintMtl을 선택해 슬롯에 불러옵니다.",
+    "Base color와 Flake 파라미터를 조절해 기본 색상과 금속 입자 질감을 맞춥니다.",
+    "렌더링을 진행해 반사 결과물을 확인합니다."
   ],
   "params": [
     {
@@ -51,23 +48,28 @@
       "title": "스포츠카 메탈릭 레드 도색",
       "steps": [
         "Base color를 진한 와인 붉은색으로 지정합니다.",
-        "Flake scale을 작게 설정해 미세하고 고급스러운 금속 입자를 표현합니다.",
-        "Clear coat glossiness를 높여 단단하고 매끄러운 코팅 광택을 연출합니다."
+        "Flake density와 scale 값을 조절해 미세하고 균일한 금속 입자를 배치합니다."
       ]
     },
     {
       "title": "무광 펄 프리미엄 세단",
       "steps": [
-        "Base color를 짙은 회색으로 설정합니다.",
-        "Clear coat glossiness를 낮추어 빛이 은은하게 퍼지는 무광 느낌을 줍니다.",
-        "Flake density를 조절해 어두운 곳에서도 은은하게 반짝이는 펄 입자를 살립니다."
+        "Base color를 짙은 회색조로 설정합니다.",
+        "Flake orientation 값을 높여 불규칙하게 반짝이는 펄 입자 질감을 줍니다."
+      ]
+    },
+    {
+      "title": "표준형 블루 메탈릭 페인트",
+      "steps": [
+        "Base color에 선명한 파란색을 입력합니다.",
+        "Flake filtering을 Directional로 설정해 원거리에서도 일정한 외관을 유지합니다."
       ]
     }
   ],
   "mistakes": [
-    "플레이크 크기가 너무 클 때 → Flake scale 값을 낮추고 뷰포트나 IPR로 입자의 세밀함을 다시 확인합니다.",
-    "하이라이트가 너무 인위적일 때 → Clear coat glossiness와 IOR 값을 현실적인 범위로 낮춰줍니다.",
-    "렌더링 시 노이즈가 심할 때 → V-Ray Settings에서 Light Cache나 Universal/Bucket 렌더링 샘플링 값을 올려줍니다."
+    "Flake glossiness가 너무 높을 때 → Artifact 방지를 위해 0.9 이하로 설정한다.",
+    "Flake orientation이 너무 높을 때 → 0.5를 초과하면 깨짐 현상이 생기므로 값을 낮춘다.",
+    "큰 맵 크기에서 램 사용량이 급증할 때 → Directional 필터 사용 시 맵 크기와 메모리 점유율을 확인한다."
   ],
   "related": [
     "VRayBlendMtl",
@@ -96,7 +98,10 @@
   "at": "2026-11-18T17:04:35.311738+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayCarPaintMtl",
   "vid_ok": "2026-12-21T16:03:17+00:00",
-  "improved_at": "2026-12-22T13:17:41.253496+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T05:37:36.427785+00:00",
+  "improve_note": "공식 문서의 UI 경로와 파라미터 설명에 맞춰 단계를 수정하고, 임의로 추가되었던 비공식 항목을 정리함",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T05:37:36.427785+00:00",
+  "checked_by": "ai-doc"
 }
