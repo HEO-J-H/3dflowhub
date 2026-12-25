@@ -1458,9 +1458,34 @@ def register_new_option(domain: str, category: str) -> str:
     return category
 
 
+def normalize_category(category: str) -> str:
+    """카테고리명/툴명을 표준화하여 일관된 명명 규칙을 보장합니다."""
+    if not isinstance(category, str):
+        return ""
+    cat = category.strip()
+    # 공백 및 특수문자 정규화, 주요 툴 표기 표준화
+    cat = re.sub(r"\s+", " ", cat)
+    # 대표적인 툴 별칭 매핑 표준화
+    mappings = {
+        "ue5": "Unreal Engine",
+        "ue4": "Unreal Engine",
+        "unreal": "Unreal Engine",
+        "3dsmax": "3ds Max",
+        "max": "3ds Max",
+        "blender3d": "Blender",
+        "z brush": "ZBrush",
+        "c4d": "Cinema 4D",
+    }
+    lower_cat = cat.lower()
+    for alias, standard in mappings.items():
+        if lower_cat == alias or lower_cat == alias + "s":
+            return standard
+    return cat
+
+
 def register_category(domain: str, category: str) -> str:
-    """세부 카테고리 확정. 새 이름이면 memory.json 에 추가 (도메인당 최대 개수 초과 시 첫 카테고리로 대체)."""
-    category = clean_tool_name(domain, category)
+    """세부 카테고리 확정. 표준화(normalize_category) 후 새 이름이면 memory.json 에 추가."""
+    category = normalize_category(clean_tool_name(domain, category))
     cats = load_categories()[domain]
     fallback = next((c for c in cats if c.startswith("기타")), cats[0] if cats else "기타")  # 미분류는 '기타 …'
     if not category:
