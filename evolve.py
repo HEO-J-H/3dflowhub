@@ -590,6 +590,19 @@ def analyze_3d_content_distribution() -> dict[str, float]:
     return {"counts": dist, "total": total, "percentages": percentages}
 
 
+def summarize_cg_metrics() -> dict:
+    """CG 포스트 메트릭 집계 함수: 저장된 포스트들의 도메인별 분포 및 고CPC 실무 지표를 종합 요약."""
+    high_cpc_res = summarize_high_cpc_niche()
+    dist_report = analyze_3d_content_distribution()
+    error_trends = summarize_error_trends()
+    return {
+        "cpc_metrics": high_cpc_res,
+        "distribution": dist_report,
+        "error_trends": error_trends,
+        "summary_at": datetime.now(timezone.utc).isoformat()
+    }
+
+
 def summarize_high_cpc_niche() -> dict:
     """고단가 실무 3D 툴 및 애드온 관련 콘텐츠의 성과 요약 리포트를 집계하여 반환합니다."""
     posts_dir = core.POSTS_DIR
