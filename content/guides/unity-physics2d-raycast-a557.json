@@ -1,0 +1,91 @@
+{
+  "id": "unity-physics2d-raycast-a557",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "물리",
+  "name": "Physics2D.Raycast",
+  "title": "Physics2D.Raycast — 2D 물리 레이캐스트로 충돌 검사 수행",
+  "summary": "Unity의 Physics2D.Raycast는 2D 공간에서 특정 지점부터 레이저를 쏘아 부딪히는 오브젝트를 감지하는 물리 기능입니다. 시야각 확인이나 총알 발사 판정에 씁니다.",
+  "when": [
+    "캐릭터 앞 장애기물이나 적 캐릭터를 감지할 때",
+    "Mouse 클릭 위치에 있는 2D 오브젝트를 선택할 때",
+    "바닥 감지를 통해 캐릭터의 점프 가능 여부를 판단할 때"
+  ],
+  "steps": [
+    "Project 창에서 C# Script를 생성하고 열어 코드를 작성합니다.",
+    "RaycastHit2D hit = Physics2D.Raycast(origin, direction, maxDistance); 형태로 코드를 입력합니다.",
+    "Hierarchy 창에서 Script를 적용할 2D 오브젝트를 선택합니다.",
+    "Inspector 패널에서 Add Component 버튼을 클릭해 Script를 등록합니다.",
+    "Scene 뷰에서 Debug.DrawRay를 활용해 레이저의 궤적을 시각적으로 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "origin",
+      "desc": "레이저가 발사되는 시작 위치의 Vector2 좌표"
+    },
+    {
+      "name": "direction",
+      "desc": "레이저가 나아가는 방향 벡터"
+    },
+    {
+      "name": "distance",
+      "desc": "레이저가 도달할 수 있는 최대 거리"
+    },
+    {
+      "name": "layerMask",
+      "desc": "특정 레이어만 감지하도록 제한하는 필터"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Mouse 클릭으로 2D 오브젝트 선택",
+      "steps": [
+        "Camera.main.ScreenToWorldPoint를 통해 Mouse 위치를 2D 좌표로 변환합니다.",
+        "Physics2D.Raycast를 Mouse 위치와 방향으로 발사합니다.",
+        "hit.collider가 null이 아닌 경우 선택된 오브젝트의 처리를 수행합니다."
+      ]
+    },
+    {
+      "title": "플레이어 바닥 체크",
+      "steps": [
+        "플레이어의 발 위치를 origin으로 설정합니다.",
+        "아래쪽 방향 Vector2.down으로 짧은 레이를 쏩니다.",
+        "결과가 감지되면 IsGrounded 변수를 true로 바꿉니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "레이가 아무것도 감지하지 않음 → Collider가 없는 오브젝트인지 확인하고 LayerMask 설정을 확인한다.",
+    "자기자신을 감지하여 멈춤 → Raycast 시작 위치를 플레이어 외곽으로 미세하게 이동시키거나 Layer를 조정한다."
+  ],
+  "related": [
+    "Rigidbody2D",
+    "BoxCollider2D",
+    "CircleCollider2D",
+    "Physics.Raycast"
+  ],
+  "videos": [
+    {
+      "id": "fJyi7l2tWKo",
+      "title": "Raycasts, Explained. Every Physics \"Cast\" Visualized | Unity Tutorial",
+      "author": "LlamAcademy"
+    },
+    {
+      "id": "92DYkgBJBBo",
+      "title": "How to Raycast in Unity (isGrounded)",
+      "author": "Wild Cockatiel Games"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Physics2D.Raycast",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Project",
+    "Script",
+    "RaycastHit2D",
+    "Physics2D",
+    "Raycast",
+    "Distance"
+  ],
+  "at": "2026-12-25T00:25:44.240560+00:00"
+}
