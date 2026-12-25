@@ -1,50 +1,54 @@
 {
-  "title_ko": "Adaptive Multi-Primitive Splatting — 적응형 3D 복원 기술",
+  "title_ko": "Adaptive Multi-Primitive Splatting으로 3D 장면 재구성",
   "title": "Adaptive Multi-Primitive Splatting for 3D Scene Reconstruction",
   "url": "https://arxiv.org/abs/2612.40857v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
-    "Gaussian Splatting",
-    "3D Scene Reconstruction",
+    "3DGS",
+    "Splatting",
     "AMPS",
-    "3DV 2027",
-    "Computer Vision"
+    "Novel View Synthesis",
+    "Reconstruction"
   ],
-  "summary": "AMPS Framework는 Gaussian, 베타, 삼각형 등 여러 원시 요소를 장면에 적응형으로 할당하여 적은 메모리로 정밀한 3D 장면 복원과 실시간 렌더링을 구현합니다.",
-  "insight": "AMPS는 단일 유형의 원시 요소만 강제하던 기존 방식에서 벗어나, 장면의 국소적인 Geometry과 외형 특성에 맞춰 다양한 요소를 조합해 렌더링 효율을 극대화합니다. 복잡한 실내외 환경에서 불필요한 연산 비용을 줄이고 고품질 복원이 필요한 연구자와 실무 개발자에게 유용한 대안을 제시합니다.",
-  "try_it": [
-    "논문 저자가 제공하는 프로젝트 페이지와 공개 소스코드를 확인합니다.",
-    "가우시안 외에 베타 및 삼각형 프리미티브를 결합하는 렌더링 파이프라인의 구조를 살펴봅니다.",
-    "기존 3D Gaussian Splatting 베이스라인과 비교하여 메모리 사용량과 렌더링 품질을 테스트합니다."
-  ],
+  "summary": "AMPS는 단일 Primitive 유형의 한계를 극복하기 위해 학습 중 Gaussian, 베타, 삼각형 Primitive를 장면에 맞게 적응형으로 재할당하는 3D 래스터화 프레임워크입니다.",
+  "insight": "이 연구는 향후 3D 실무에서 단일 표현 방식에 얽매이지 않고, 표면의 재질과 디테일에 따라 최적의 Primitive를 자동으로 배정하는 효율적인 렌더링 파이프라인으로 발전할 가능성을 보여줍니다. 특히 메모리 용량 대비 고품질 표현이 중요한 실내외 3D 씬 재구성 작업에서 자원 효율성을 크게 높일 수 있는 단서가 됩니다.",
+  "try_it": [],
   "sections": [
     {
-      "heading": "AMPS Framework의 개념과 특징",
-      "body": "기존 3D Gaussian Splatting 기법은 장면 전체에 단일한 원시 요소를 균일하게 적용하여 콘텐츠의 특성과 상관없이 일정한 표현 비용을 지불해야 했습니다. 이를 개선하기 위해 도입된 Adaptive Multi-Primitive Splatting(AMPS)은 학습 과정에서 장면의 국소 Geometry과 외형에 따라 원시 요소를 적응형으로 재배치합니다. 스펙큘러, 깊이, 시인성, 엣지 정보를 활용해 원시 요소를 효율적으로 할당합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존 3D Gaussian Splatting(3DGS)과 관련 방법들은 장면 전체에 단일 Primitive 유형을 일률적으로 사용하여 광택이 나는 조리대, 거대한 평면 구조물, 미세한 기하학적 형태 등 이질적인 실제 장면의 특성을 효율적으로 반영하지 못하는 한계가 있었습니다."
     },
     {
-      "heading": "단일 패스 통합 래스터라이저",
-      "body": "AMPS는 모든 원시 요소 유형을 단일 패스로 렌더링하는 통합 래스터라이저를 제공합니다. 이 시스템은 이종 밀집화(heterogeneous densification)와 용량 할당을 위한 적응형 예산을 지원합니다. 이를 통해 다양한 Primitive가 충돌 없이 하나의 화면으로 조합될 수 있습니다."
+      "heading": "핵심 아이디어",
+      "body": "AMPS(Adaptive Multi-Primitive Splatting)는 보완적인 귀납적 편향을 가진 여러 Primitive(Gaussian, 베타, 삼각형)를 단일 미분 가능한 래스터라이저 안에서 공동 최적화합니다. 스펙큘러, 깊이, 가시성, 에지 정보를 바탕으로 Primitive를 지역적 특성에 맞게 동적으로 재할당합니다."
     },
     {
-      "heading": "다양한 Primitive를 활용한 장면 복원 결과",
-      "body": "연구팀은 Gaussian, 베타, 삼각형 Primitive를 조합하여 다양한 실내외 장면을 평가했습니다. 적응형 이종 구성은 더 적은 Primitive를 사용하면서도 기존 최첨단 베이스라인과 동등하거나 그 이상의 복원 품질을 기록했습니다. 이는 용량 대비 효율성 메커니즘이 단일 유형을 고집하는 것보다 우수함을 증명합니다."
+      "heading": "방법",
+      "body": "학습 뷰 전반에서 수집된 스펙큘러 응답, 깊이, 가시성, 에지 등의 신호를 바탕으로 Primitive 특징 벡터를 구성하고, 학습 반복 과정에서 최적의 유형으로 주기적으로 변환합니다. 변환된 Primitive는 콜드스타트 최적화를 피하기 위해 파라미터를 상속받으며, 공유되는 전역 예산(adaptive budget)으로 용량을 조절합니다."
     },
     {
-      "heading": "발표 및 관련 연구 정보",
-      "body": "본 연구는 3DV 2027 학회에 채택되었으며 총 17페이지 분량으로 구성되어 있습니다. Stanley Edward를 포함한 5명의 연구진이 참여하였으며, 상세한 프로젝트 페이지와 논문 PDF는 arXiv를 통해 확인할 수 있습니다."
+      "heading": "결과",
+      "body": "다양한 실내 및 실외 장면에 걸쳐 Gaussian, Beta, Triangle Primitive를 평가한 결과, 더 적은 Primitive 개수로도 기존 최신 기준선(state-of-the-art baselines)과 동등하거나 그 이상의 재구성 품질을 달성했습니다."
+    },
+    {
+      "heading": "한계점",
+      "body": "장면의 이질적인 특성에 맞춰 Primitive 구성을 동적으로 전환하는 과정에서 추가적인 신호 수집 및 라우팅 오버헤드가 발생하며, 각 Primitive 유형의 장점을 극대화하기 위한 정교한 예산 할당 규칙이 필요합니다."
+    },
+    {
+      "heading": "코드 및 프로젝트 공개",
+      "body": "연구진은 프로젝트 페이지(https://humansensinglab.github.io/amps/)를 통해 관련 내용을 공개하고 있으며, 논문 본문에는 arXiv:2612.40857v1으로 등록되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "AMPS는 기존 3D Gaussian Splatting과 무엇이 다릅니까?",
-      "a": "기존 방식이 단일 Primitive만 사용한 것과 달리, AMPS는 Gaussian, 베타, 삼각형 등 여러 Primitive를 장면에 적응형으로 섞어 사용하여 더 적은 용량으로 높은 품질을 냅니다."
+      "q": "AMPS는 어떤 Primitive 유형들을 사용하나요?",
+      "a": "Gaussian(Gaussians), 베타(Betas), 삼각형(Triangles) 등 세 가지 Primitive 가족을 사용합니다."
     },
     {
-      "q": "어떤 정보를 기반으로 Primitive가 재배치됩니까?",
-      "a": "스펙큘러, 깊이, 시인성, 엣지 정보를 포함한 장면 특화 신호를 기반으로 국소 Geometry과 외형에 맞춰 할당됩니다."
+      "q": "Primitive 재할당은 어떤 기준으로 이루어지나요?",
+      "a": "스펙큘러, 깊이, 가시성, 에지 구조 등 장면에서 파생된 신호를 바탕으로 누적된 특징 벡터를 이용해 이루어집니다."
     }
   ],
   "media": {
@@ -55,5 +59,16 @@
   "notion_id": "",
   "id": "2026-12-25-80d6bc93b2860f04",
   "img_tried": true,
-  "img_ok": "2026-12-25T16:48:09+00:00"
+  "img_ok": "2026-12-25T16:48:09+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-25T18:18:36+00:00"
 }
