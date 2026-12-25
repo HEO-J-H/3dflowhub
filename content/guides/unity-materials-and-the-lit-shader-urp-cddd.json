@@ -5,19 +5,18 @@
   "group": "재질",
   "name": "Materials and the Lit shader (URP)",
   "title": "재질과 URP Lit Shader",
-  "summary": "Unity Universal Render Pipeline (URP)의 기본 Lit Shader는 물리 기반 렌더링(PBR)을 사용하여 금속, 플라스틱, 나무 등 다양한 재질의 표면 질감을 사실적으로 표현합니다.",
+  "summary": "Unity Universal Render Pipeline(URP)의 Lit shader에서 Surface Options와 PBR 속성을 설정해 다양한 표면 질감을 표현하는 방법을 다룹니다.",
   "when": [
-    "게임 캐릭터나 환경 오브젝트에 기본 머티리얼을 적용할 때",
-    "PBR 텍스처(Base Map, Normal, Metallic 등)를 조합하여 사실적인 표면을 만들 때",
-    "URP 환경에서 성능과 시각적 품질의 균형을 맞춘 표준 재질이 필요할 때"
+    "게임 내 오브젝트에 표준 PBR 재질을 적용할 때",
+    "URP 프로젝트에서 금속이나 투명한 표면의 반사 및 투명도를 조절할 때",
+    "Lit shader의 Surface Options와 속성 설정을 변경할 때"
   ],
   "steps": [
-    "Project 창에서 빈 공간 우클릭 후 Create → Material 을 선택합니다.",
-    "생성된 머티리얼을 선택하고 Inspector 패널 상단의 Shader 드롭다운을 엽니다.",
-    "Universal Render Pipeline → Lit 을 선택하여 Shader를 변경합니다.",
-    "Base Map 슬롯에 컬러 텍스처를 드래그 앤 드롭하여 적용합니다.",
-    "Metallic 및 Smoothness 값을 조절하여 표면의 반사 광택을 설정합니다.",
-    "씬(Scene) 뷰의 3D 오브젝트에 머티리얼을 드래그하여 적용 결과를 확인합니다."
+    "Project 창에서 우클릭 후 Create → Material을 선택해 새 머티리얼을 생성합니다.",
+    "생성한 머티리얼을 선택하고 Inspector 패널 상단의 Shader 드롭다운에서 Universal Render Pipeline → Lit을 선택합니다.",
+    "Surface Options에서 Workflow Mode, Surface Type, Blending Mode를 프로젝트 용도에 맞게 설정합니다.",
+    "Base Map 슬롯에 텍스처를 연결하고 Metallic 및 Smoothness 속성을 조절하여 표면 질감을 완성합니다.",
+    "완성된 머티리얼을 Scene 뷰의 3D 오브젝트에 드래그하여 적용 상태를 확인합니다."
   ],
   "params": [
     {
@@ -49,24 +48,31 @@
     {
       "title": "금속 재질 머티리얼 만들기",
       "steps": [
-        "Project 창에서 새 Material을 만들고 URP Lit Shader를 적용합니다.",
+        "Workflow Mode를 Metallic으로 설정합니다.",
         "Metallic 값을 1.0으로 올려 금속 특유의 반사를 활성화합니다.",
-        "Smoothness 값을 0.7 이상으로 주어 매끄럽고 광나는 표면을 만듭니다."
+        "Smoothness 값을 조절해 표면의 광택 선명도를 맞춥니다."
       ]
     },
     {
-      "title": "나뭇잎 투명도 설정하기",
+      "title": "투명한 유리 재질 설정하기",
       "steps": [
         "Surface Type을 Transparent로 변경합니다.",
-        "Render Face를 Both로 설정하여 양면 모두 렌더링되도록 합니다.",
-        "Base Map에 알파 채널이 포함된 나뭇잎 텍스처를 연결합니다."
+        "Blending Mode를 Alpha 또는 Premultiply로 선택합니다.",
+        "Base Map의 알파 값을 낮추어 투명도를 조절합니다."
+      ]
+    },
+    {
+      "title": "스페큘러 워크플로 사용하기",
+      "steps": [
+        "Workflow Mode를 Specular로 변경합니다.",
+        "Specular 컬러 입력을 통해 비금속 표면의 반사 밝기와 색조를 정의합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처를 적용했는데 오브젝트가 하얗게 보임 → Base Map 컬러가 흰색이 아닌지 확인하고 텍스처가 올바르게 연결되었는지 확인합니다.",
-    "메탈릭 값을 높였는데 빛 반사가 어둡고 이상함 → Scene에 URP에 맞는 Directional Light와 Reflection Probe가 배치되어 있는지 확인합니다.",
-    "투명한 머티리얼 뒤의 오브젝트가 안 보임 → Surface Type이 Opaque로 설정되어 있는지 확인하고 Transparent로 변경합니다."
+    "투명한 머티리얼 뒤의 오브젝트가 안 보임 → Surface Type이 Opaque로 설정되어 있는지 확인하고 Transparent로 변경한다.",
+    "스페큘러 하이라이트가 사라짐 → Preserve Specular Lighting 옵션을 확인하여 투명 표면에서 하이라이트가 유지되도록 설정한다.",
+    "배치 성능이 저하됨 → 사용하지 않는 기능이나 Shader 베리언트가 과도하게 활성화되지 않았는지 점검한다."
   ],
   "related": [
     "Universal Render Pipeline",
@@ -103,9 +109,12 @@
     "fix_hint": "URP Lit Shader의 주요 속성 경로와 설정 방법이 정확하며 실무에서 바로 활용할 수 있습니다."
   },
   "vid_ok": "2026-12-21T15:12:09+00:00",
-  "improved_at": "2026-12-22T11:37:29.487311+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T02:17:45.439872+00:00",
+  "improve_note": "문서에 명시된 URP Lit shader의 Surface Options(Workflow Mode, Surface Type, Blending Mode, Preserve Specular Lighting) 내용을 반영하여 가이드를 정돈함.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Materials%20and%20the%20Lit%20shader%20%28URP%29"
+  "doc_old": "https://www.google.com/search?q=Unity%20Materials%20and%20the%20Lit%20shader%20%28URP%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T02:17:45.439872+00:00",
+  "checked_by": "ai-doc"
 }

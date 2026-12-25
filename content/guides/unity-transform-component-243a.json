@@ -5,19 +5,17 @@
   "group": "입문",
   "name": "Transform component",
   "title": "Transform — 위치·회전·크기",
-  "summary": "Unity Transform component는 3D 공간에서 모든 GameObject의 위치, 회전, 크기를 제어하는 가장 기본적인 컴포넌트입니다. 가상 세계에 오브젝트를 배치하고 구조를 조립할 때 반드시 사용합니다.",
+  "summary": "Unity Transform component는 3D 공간에서 모든 GameObject의 위치, 회전, 크기를 저장하고 제어하는 컴포넌트입니다. 오브젝트를 씬에 배치하고 계층 구조를 구성할 때 사용합니다.",
   "when": [
-    "캐릭터나 소품을 게임 씬 안에서 원하는 위치로 이동시키고 싶을 때",
-    "오브젝트의 방향을 회전시키거나 크기를 키우고 줄일 때",
+    "캐릭터나 소품을 3D 공간에서 원하는 위치로 이동시키고 싶을 때",
+    "오브젝트의 방향을 회전시키거나 크기를 조절할 때",
     "부모-자식 계층 구조를 만들어 오브젝트들을 함께 움직이게 할 때"
   ],
   "steps": [
-    "Hierarchy 창에서 대상을 선택하거나 Mouse 우클릭 후 Create Empty를 눌러 새 GameObject를 생성합니다.",
-    "Hierarchy 창에서 해당 GameObject를 클릭하여 선택합니다.",
-    "Inspector 패널 최상단에서 Transform 컴포넌트가 활성화되어 있는지 확인합니다.",
-    "Position, Rotation, Scale 입력 칸에 원하는 수치를 직접 입력하거나 Mouse로 드래그하여 조절합니다.",
-    "Scene 뷰 상단 툴바에서 W(이동), E(회전), R(크기) Hotkey를 눌러 Viewport 기즈모로 직접 조작합니다.",
-    "Scene 뷰에서 기즈모의 축(화살표 또는 핸들)을 드래그하여 결과가 반영되는 것을 확인합니다."
+    "Unity Editor의 Hierarchy 창에서 오브젝트를 Mouse 우클릭하거나 빈 공간을 눌러 GameObject를 선택합니다.",
+    "Inspector 패널 상단에서 Transform 컴포넌트의 Position, Rotation, Scale 항목을 확인합니다.",
+    "입력 필드에 원하는 수치를 직접 입력하거나 Scene 뷰의 기즈모를 사용해 조절합니다.",
+    "Scene 뷰 상단 툴바에서 이동, 회전, 크기 조절 모드를 전환하며 결과가 씬에 반영되는 것을 확인합니다."
   ],
   "params": [
     {
@@ -37,23 +35,29 @@
     {
       "title": "오브젝트 배치 및 크기 조절",
       "steps": [
-        "Hierarchy 창에서 3D Object > Cube를 생성합니다.",
-        "Inspector 패널의 Transform에서 Scale 값을 X: 2, Y: 0.5, Z: 2로 입력하여 넓고 납작한 바닥 판을 만듭니다.",
-        "Position 값을 X: 0, Y: 0, Z: 0으로 정렬합니다."
+        "Hierarchy 창에서 Cube를 생성합니다.",
+        "Inspector 패널의 Transform 컴포넌트에서 Scale 값을 수정해 바닥 판 형태를 만듭니다."
       ]
     },
     {
-      "title": "부모-자식 계층 구조 만들기",
+      "title": "부모-자식 계층 구조 설정",
       "steps": [
-        "자동차 역할을 할 빈 GameObject를 만들고 이름을 Car로 지정합니다.",
-        "바퀴 역할을 할 Cylinder를 생성하여 Car 오브젝트 안으로 드래그하여 자식(Child)으로 넣습니다.",
-        "부모인 Car의 Transform Position을 이동시키면 자식 바퀴도 함께 움직이는지 확인합니다."
+        "부모가 될 빈 GameObject를 생성하고 자식 오브젝트를 안으로 드래그합니다.",
+        "부모 오브젝트의 Transform을 이동시켜 자식이 함께 움직이는지 확인합니다."
+      ]
+    },
+    {
+      "title": "Script를 통한 Transform 제어",
+      "steps": [
+        "C# Script를 작성하여 Transform API로 위치 값을 실시간으로 수정합니다.",
+        "Play 버튼을 눌러 Script 실행에 따른 오브젝트 이동을 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "부모 오브젝트의 Scale이 0일 때 → 자식 오브젝트의 크기도 0이 되어 보이지 않게 됩니다. 부모의 Scale을 1 이상으로 되돌려 해결합니다.",
-    "로컬 좌표계와 월드 좌표계의 혼동 → 회전된 상태에서 이동 축이 꺾이는 경우, 툴바의 Pivot/Global 토글을 확인하거나 Local 모드로 변경합니다."
+    "부모 오브젝트의 Scale 값이 0으로 설정된 경우 → 자식 오브젝트의 크기도 0이 되어 보이지 않게 됩니다. 부모의 Scale을 1 이상으로 수정합니다.",
+    "로컬 좌표와 월드 좌표를 혼동하는 경우 → 이동 축이 꺾여 보일 수 있으니 툴바의 좌표계 모드를 Local 또는 Global로 확인합니다.",
+    "Script에서 unmanaged TransformHandle API를 잘못 호출하는 경우 → 컴포넌트 연결 상태와 Burst Compile 설정을 점검합니다."
   ],
   "related": [
     "GameObjects and Components",
@@ -86,9 +90,12 @@
   ],
   "at": "2026-11-12T02:39:33.429684+00:00",
   "vid_ok": "2026-12-21T14:51:45+00:00",
-  "improved_at": "2026-12-22T11:37:10.380523+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T02:17:36.247009+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Transform 컴포넌트의 기본 조작 단계와 예시를 정비하고 한국어 표현을 자연스럽게 다듬음",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Transform%20component"
+  "doc_old": "https://www.google.com/search?q=Unity%20Transform%20component",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T02:17:36.247009+00:00",
+  "checked_by": "ai-doc"
 }

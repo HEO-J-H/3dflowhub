@@ -5,19 +5,17 @@
   "group": "VFX",
   "name": "VFX Graph basics",
   "title": "VFX Graph — GPU Particle",
-  "summary": "Unity VFX Graph는 GPU 기반으로 수백만 개의 Particle을 실시간으로 시뮬레이션하고 제어하는 노드 기반 시각적 툴입니다. 복잡한 파판, 불꽃, 연기 등 대규모 시각 효과를 고성능으로 구현할 때 사용합니다.",
+  "summary": "Unity VFX Graph는 GPU 기반으로 대규모 시각 효과를 시뮬레이션하고 제어하는 노드 기반 시스템입니다. 수많은 Particle을 고성능으로 구현할 때 사용합니다.",
   "when": [
-    "수만 개 이상의 Particle을 멈춤 없이 부드럽게 렌더링해야 할 때",
-    "GPU 가속을 활용해 복잡한 물리 연산과 시뮬레이션을 구현할 때",
-    "노드 네트워크를 연결하여 정교하고 동적인 커스텀 시각 효과를 만들 때"
+    "수많은 Particle을 GPU 가속으로 부드럽게 렌더링해야 할 때",
+    "복잡한 물리 연산과 시뮬레이션을 정교하게 제어할 때",
+    "노드 네트워크를 연결하여 커스텀 시각 효과를 만들 때"
   ],
   "steps": [
     "Unity 에디터의 Project 창에서 우클릭합니다.",
-    "Create → Visual Effect → Visual Effect Graph를 선택하여 에셋을 생성합니다.",
-    "씬 뷰(Scene View)에 해당 에셋을 드래그하여 드롭합니다.",
-    "생성된 에셋을 더블클릭하여 VFX Graph 창을 엽니다.",
-    "Context 노드와 Operator 노드를 연결하여 Particle의 생성, 이동, 렌더링 설정을 구성합니다.",
-    "Viewport와 Inspector 창에서 결과물을 실시간으로 확인합니다."
+    "Create → Visual Effect → Visual Effect Graph를 선택해 에셋을 생성합니다.",
+    "생성한 에셋을 씬 뷰(Scene View)에 드래그하여 Visual Effect 컴포넌트를 배치합니다.",
+    "에셋을 더블클릭해 VFX Graph 창을 열고 노드를 구성해 결과물을 확인합니다."
   ],
   "params": [
     {
@@ -49,24 +47,32 @@
     {
       "title": "마법진 불꽃 효과",
       "steps": [
-        "Initialize 블록에서 Particle의 초기 위치를 원형(Circle) 형태로 설정합니다.",
-        "Update 블록에 Force 노드를 추가해 위로 솟구치는 중력 반대 방향의 힘을 줍니다.",
-        "Output Particle Quad를 사용하여 불꽃 텍스처를 적용하고 블렌드 모드를 Additive로 바꿉니다."
+        "Initialize 블록에서 Particle의 초기 위치를 원형 형태로 설정한다.",
+        "Update 블록에 Force 노드를 추가해 위로 솟구치는 힘을 준다.",
+        "Output Particle Quad를 사용하여 불꽃 텍스처를 적용하고 블렌드 모드를 바꾼다."
       ]
     },
     {
       "title": "떨어지는 빗방울",
       "steps": [
-        "Spawn 블록에서 Constant Rate를 높여 비가 내리는 밀도를 조절합니다.",
-        "Initialize 블록에서 수명을 짧게 설정하고 초기 속도를 아래쪽(Y축 음수)으로 지정합니다.",
-        "Output Particle Mesh를 사용하여 실제 빗방울 3D 모델을 연결합니다."
+        "Spawn 블록에서 생성 속도를 조절한다.",
+        "Initialize 블록에서 수명을 짧게 설정하고 초기 속도를 아래쪽으로 지정한다.",
+        "Output Particle Mesh를 사용하여 빗방울 3D 모델을 연결한다."
+      ]
+    },
+    {
+      "title": "연기 시뮬레이션",
+      "steps": [
+        "Initialize 블록에서 Particle 크기를 점진적으로 커지게 설정한다.",
+        "Update 블록에서 공기 저항과 상승 기류를 추가한다.",
+        "Output 블록에서 반투명 텍스처를 적용한다."
       ]
     }
   ],
   "mistakes": [
-    "URP 또는 HDRP가 아닌 기본 렌더 파이프라인(Built-in) 프로젝트에서 사용함 → 호환되는 렌더 파이프라인 패키지로 프로젝트 환경을 변경합니다.",
-    "Capacity 값을 너무 높게 설정해 프레임 저하가 발생함 → 씬에 필요한 적정 수치로 용량을 낮추거나 최적화합니다.",
-    "Bounds 범위를 너무 작게 잡아 Particle이 카메라 시야에서 사라짐 → Scene 뷰에서 Bounds즈를 시각적으로 확인하며 크기를 넓혀줍니다."
+    "지원하지 않는 렌더 파이프라인 프로젝트에서 사용함 → 호환되는 렌더 파이프라인 Package로 프로젝트 환경을 변경한다.",
+    "Capacity 값을 너무 높게 설정해 프레임 저하가 발생함 → 씬에 필요한 적정 수치로 용량을 낮춘다.",
+    "Bounds 범위를 너무 작게 잡아 Particle이 시야에서 사라짐 → Scene 뷰에서 영역을 확인하며 크기를 넓힌다."
   ],
   "related": [
     "Shader Graph",
@@ -99,9 +105,12 @@
   ],
   "at": "2026-11-13T00:09:42.674611+00:00",
   "vid_ok": "2026-12-21T16:22:03+00:00",
-  "improved_at": "2026-12-22T11:38:33.137604+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T02:18:10.763781+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로를 정리하고 예시와 실수를 다듬음",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:35:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20VFX%20Graph%20basics"
+  "doc_old": "https://www.google.com/search?q=Unity%20VFX%20Graph%20basics",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T02:18:10.763781+00:00",
+  "checked_by": "ai-doc"
 }

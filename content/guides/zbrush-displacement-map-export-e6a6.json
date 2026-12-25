@@ -5,19 +5,18 @@
   "group": "맵",
   "name": "Displacement map export",
   "title": "디스플레이스먼트 맵 Export",
-  "summary": "ZBrush의 고밀도 모델(Sculpt) 디테일을 텍스처로 추출하여 로우폴리곤 모델에 적용할 수 있는 흑백 높이맵(Displacement Map)을 생성합니다.",
+  "summary": "ZBrush Displacement Map 서브팔레트에서 흑백 높이맵을 생성하고 내보내는 기능입니다. 하이폴리곤 모델의 미세한 표면 디테일을 로우폴리곤 모델에 적용할 때 사용합니다.",
   "when": [
     "게임 엔진이나 렌더러에서 사용할 로우폴리곤 모델에 미세한 표면 디테일을 살리고 싶을 때",
-    "지형(Terrain)이나 피부의 주름, 갑옷의 미세한 흠집을 가벼운 맵으로 표현하고 싶을 때",
+    "지형이나 피부의 주름, 갑옷의 흠집을 가벼운 높이맵으로 표현하고 싶을 때",
     "Substance Painter나 다른 3D DCC 툴로 디테일 데이터를 넘겨야 할 때"
   ],
   "steps": [
-    "최상위 서브디비전 레벨에서 모델의 UV가 올바르게 펴져 있는지 확인합니다.",
-    "Tool 팔레트에서 Geometry 서브팔레트를 열고 SubD 슬라이더를 이용해 가장 낮은 레벨(Lowest Level, 예: Level 1)로 이동합니다.",
-    "Tool 팔레트에서 Displacement 서브팔레트를 엽니다.",
-    "Create Disp 버튼을 클릭하여 디스플레이스먼트 맵을 생성합니다.",
-    "생성된 맵을 확인하려면 Alpha 팔레트에서 결과를 선택한 뒤, Clone Disp 버튼을 눌러 텍스처로 복사합니다.",
-    "Texture 팔레트로 이동하여 Flip V 버튼을 눌러 이미지 상하를 반전시킨 후 Export를 클릭하여 16비트 EXR 또는 TIFF 형식으로 저장합니다."
+    "Tool Palette에서 Texture Map 메뉴를 열고 흰색 텍스처를 적용합니다.",
+    "Tool Palette에서 Displacement Map 서브팔레트를 엽니다.",
+    "Create DispMap 버튼을 클릭하여 Display이스먼트 맵을 생성합니다.",
+    "Clone Disp 버튼을 눌러 생성된 맵을 Alpha Palette로 복사합니다.",
+    "Alpha Palette에서 해당 맵을 선택한 후 Export를 클릭해 파일로 저장합니다."
   ],
   "params": [
     {
@@ -49,26 +48,32 @@
     {
       "title": "게임 캐릭터 피부 주름 맵 추출",
       "steps": [
-        "SubD 레벨 1에서 UV를 확인합니다.",
-        "SubD 레벨을 최고 단계로 올려 조형된 피부 주름을 정돈합니다.",
-        "Displacement 서브팔레트에서 Create Disp를 실행합니다.",
-        "결과물을 EXR 파일로 내보내어 Unreal Engine이나 Blender의 디스플레이스먼트 슬롯에 연결합니다."
+        "모델에 기본 텍스처를 적용한 상태로 Displacement Map 서브팔레트를 엽니다.",
+        "Create DispMap을 실행해 피부 주름 높이맵을 생성합니다.",
+        "Clone Disp로 맵을 복사한 뒤 파일로 내보내어 렌더러에 연결합니다."
       ]
     },
     {
-      "title": "하드서페이스 패널 라인 및 볼트 표현",
+      "title": "HardSurface 패널 라인 표현",
       "steps": [
-        "하드서페이스 모델의 엣지와 패널 라인을 스컬프팅합니다.",
-        "가장 낮은 레벨로 내려간 뒤 Dpth 값을 조절합니다.",
-        "Create Disp로 높이맵을 생성하고 텍스처로 복사합니다.",
-        "Flip V 적용 후 저장하여 렌더러의 Bump 또는 Displacement 채널에 적용합니다."
+        "패널 라인이 스컬프팅된 HardSurface 모델을 준비합니다.",
+        "Create DispMap 버튼을 눌러 맵을 생성합니다.",
+        "Alpha Palette에서 맵을 확인하고 필요한 포맷으로 내보냅니다."
+      ]
+    },
+    {
+      "title": "지형(Terrain) 높이맵 Export",
+      "steps": [
+        "하이폴리곤으로 제작된 지형 모델의 서브팔레트에서 맵 생성 옵션을 확인합니다.",
+        "Create DispMap을 실행해 지형의 높낮이 데이터를 맵으로 만듭니다.",
+        "생성된 맵을 알파 Palette에서 선택해 외부 편집 툴로 내보냅니다."
       ]
     }
   ],
   "mistakes": [
-    "UV가 겹쳐 있거나 펴지지 않음 → UV Master 또는 외부 툴을 이용해 겹치지 않는 올바른 UV를 먼저 펴야 합니다.",
-    "내보낸 맵이 상하 반전됨 → Texture 팔레트에서 Flip V를 누르지 않고 저장했기 때문이며, 저장 전 반드시 Flip V를 실행합니다.",
-    "낮은 SubD 레벨에서 디테일이 깨짐 → 최하위 레벨이 너무 고폴리곤이거나 형태가 변형된 상태이므로 정밀한 베이스 메쉬 상태에서 추출해야 합니다."
+    "텍스처가 적용되지 않음 → Tool Texture Map 메뉴에서 흰색 텍스처를 먼저 적용해야 맵 생성이 정상적으로 작동합니다.",
+    "맵이 생성되지 않음 → Intensity 슬라이더 값이 0으로 설정되어 있는지 확인하고 값을 높여야 합니다.",
+    "디테일이 부정확함 → Create DispMap 실행 전 Adaptive 버튼을 활성화하여 정확도를 높입니다."
   ],
   "related": [
     "Normal Map",
@@ -101,9 +106,12 @@
   ],
   "at": "2026-11-13T00:59:37.767253+00:00",
   "vid_ok": "2026-12-21T16:41:59+00:00",
-  "improved_at": "2026-12-22T13:15:50.699371+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T02:18:24.369277+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 CreateDispMap, Clone Disp, 텍스처 선행 적용 조건 등의 단계를 바로잡았습니다.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Displacement%20map%20export"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Displacement%20map%20export",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T02:18:24.369277+00:00",
+  "checked_by": "ai-doc"
 }

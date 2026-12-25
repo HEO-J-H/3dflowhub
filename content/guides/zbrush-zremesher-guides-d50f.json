@@ -5,18 +5,17 @@
   "group": "리토폴로지",
   "name": "ZRemesher guides",
   "title": "ZRemesher Guide — 흐름 지정",
-  "summary": "ZRemesher는 하이폴리 모델을 애니메이션과 시뮬레이션에 알맞은 사각형 기반 Topology로 자동으로 바꿉니다. 복잡한 스컬프팅 메쉬를 리깅용 저폴리곤으로 정돈할 때 씁니다.",
+  "summary": "ZBrush의 ZRemesher 설정과 기능을 활용해 스컬프팅 모델을 사각형 기반 Topology로 정돈하는 방법을 다룹니다. 캐릭터나 복잡한 오브젝트를 리깅과 애니메이션에 알맞은 저폴리곤 구조로 바꿀 때 씁니다.",
   "when": [
-    "복잡한 스컬프팅 메쉬를 리깅용 저폴리곤으로 바꿀 때",
-    "다른 프로그램으로 Export 전에 Topology를 정돈하고 싶을 때",
-    "같은 서브툴 안에서 여러 파트의 폴리곤 수를 균일하게 맞출 때"
+    "복잡한 스컬프팅 메쉬를 리깅과 애니메이션에 알맞은 저폴리곤으로 바꿀 때",
+    "다른 프로그램으로 Export 전에 Topology를 사각형 중심로 정돈하고 싶을 때",
+    "서브툴의 폴리곤 밀도를 목표 수치에 맞게 균일하게 조절할 때"
   ],
   "steps": [
-    "SubTool Palette에서 리토폴로지할 서브툴을 선택한다.",
-    "Tool Palette에서 Geometry 탭을 연다.",
-    "ZRemesher 하위 탭에서 Target Polygons 값을 정한다.",
-    "ZRemesher 버튼을 누른다.",
-    "Viewport에서 메쉬가 사각형 형태로 바뀐 것을 확인한다."
+    "Tool Palette에서 리토폴로지할 서브툴을 선택한다.",
+    "Geometry 탭을 열고 ZRemesher 하위 메뉴를 펼친다.",
+    "Target Polygons Count와 Adaptive Size 등 필요한 설정을 조정한다.",
+    "ZRemesher 버튼을 눌러 계산을 실행한다."
   ],
   "params": [
     {
@@ -46,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "캐릭터 얼굴 Retopology",
+      "title": "캐릭터 얼굴 Topology 정돈",
       "steps": [
-        "얼굴 서브툴을 고르고 Geometry 탭에서 ZRemesher를 연다.",
-        "Target Polygons를 30k로 설정하고 Adaptive를 켠다.",
-        "ZRemesher를 실행해 얼굴 구조를 정돈한다."
+        "얼굴 서브툴을 선택하고 Geometry 탭에서 ZRemesher를 연다.",
+        "Target Polygons Count 값을 입력하고 Adaptive Size를 조절한다.",
+        "ZRemesher 버튼을 눌러 얼굴의 곡선 흐름에 맞는 사각형 메쉬를 생성한다."
       ]
     },
     {
-      "title": "파이프 모델 정리",
+      "title": "곡선 가이드로 엣지 흐름 제어",
       "steps": [
-        "파이프 서브툴을 고르고 Geometry 탭에서 ZRemesher를 연다.",
-        "Target Polygons를 5k로 낮추고 Adaptive를 끈다.",
-        "ZRemesher를 실행해 균일한 사각형 파이프를 만든다."
+        "ZRemesher Guide 브러시로 모델 표면에 원하는 곡선 흐름을 직접 그린다.",
+        "Geometry 탭의 ZRemesher에서 Curve Strength 값을 높여 곡선 반영 강도를 조절한다.",
+        "ZRemesher 버튼을 실행해 그려둔 곡선에 맞춘 엣지 루프를 만든다."
       ]
     },
     {
-      "title": "갑옷 파츠 Topology 단순화",
+      "title": "폴리페인트로 밀도 조절",
       "steps": [
-        "갑옷 서브툴을 선택하고 Geometry 탭의 ZRemesher를 연다.",
-        "Keep Groups를 켜서 폴리그룹 경계를 유지한다.",
-        "ZRemesher를 실행하여 깔끔한 사각형 면으로 정리한다."
+        "모델의 특정 부위에 붉은색이나 푸른색으로 PolyPaint를 칠해 밀도를 지정한다.",
+        "Use PolyPaint를 켜서 색상에 따른 폴리곤 밀도 반영을 활성화한다.",
+        "ZRemesher 버튼을 눌러 칠해진 색상 밀도에 맞춰 새 Topology를 생성한다."
       ]
     }
   ],
   "mistakes": [
-    "Mask가 칠해져서 결과가 이상해요 → Mask를 지우고 다시 실행한다.",
-    "디테일이 무너져요 → 서브디비전 레벨을 높인 뒤에 ZRemesher를 적용한다.",
-    "형태가 일그러져요 → Adaptive를 켠 채 목표 폴리곤 수를 너무 낮게 잡았기 때문이며 값을 올린다."
+    "목표 폴리곤 수와 결과물의 면 개수가 달라요 → Adaptive Density가 켜져 있으면 형태 유지를 우선하므로 정확한 수치를 원할 때는 이 기능을 끈다.",
+    "곡선 가이드라인이 반영되지 않아요 → Curve Strength 값이 너무 낮거나 곡선 브러시가 올바르게 그려졌는지 확인한다.",
+    "열린 구멍 부근의 Vertex 위치가 틀어져요 → Freeze border를 켜서 열린 개구부의 정점 번호와 위치를 유지한다."
   ],
   "related": [
     "Dynamesh",
@@ -104,10 +103,13 @@
     "Target Polygons"
   ],
   "at": "2026-11-10T05:11:29.137731+00:00",
-  "improved_at": "2026-12-22T08:15:08.945056+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T02:17:25.751900+00:00",
+  "improve_note": "Tool > Geometry > ZRemesher 경로와 공식 문서에 등장하는 파라미터(Adaptive Size, Target Polygons Count, Curve Strength, Use PolyPaint, Freeze border 등)를 기준으로 설명과 단계를 일치시켰음.",
   "vid_ok": "2026-12-21T19:32:24+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20ZRemesher%20guides"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20ZRemesher%20guides",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T02:17:25.751900+00:00",
+  "checked_by": "ai-doc"
 }

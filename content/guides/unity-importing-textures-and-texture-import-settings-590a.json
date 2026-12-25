@@ -5,20 +5,17 @@
   "group": "가져오기",
   "name": "Importing textures and texture import settings",
   "title": "텍스처 가져오기·압축 설정",
-  "summary": "Unity에 이미지 파일을 Texture 2D로 가져와 3D 모델의 머티리얼에 적용할 수 있는 실시간 렌더링용 에셋으로 변환하는 기초 작업입니다. 색상(Albedo), 노멀(Normal Map), 픽셀 아트 등 텍스처 성격에 맞는 압축 및 채널 설정을 지정하며, Preset Manager를 통해 자동화할 수 있습니다.",
+  "summary": "Unity의 Texture Import Settings 창에서 이미지 에셋의 텍스처 유형과 플랫폼별 압축 방식을 설정하는 방법을 안내합니다. 프로젝트 폴더로 이미지를 가져와 렌더링에 적용할 때 사용합니다.",
   "when": [
-    "3D 모델에 색상이나 질감을 입히기 위해 외부에서 제작한 이미지 파일을 Unity 프로젝트로 처음 가져올 때",
-    "평면 이미지를 입체적인 요철감으로 표현하기 위해 Normal Map 설정을 변경해야 할 때",
-    "게임 최적화를 위해 텍스처의 해상도나 압축 포맷을 용도에 맞게 조절해야 할 때",
-    "픽셀 아트나 특정 에셋의 Import 설정을 반복 작업 없이 자동으로 적용하고 싶을 때"
+    "외부 이미지 파일을 Unity 프로젝트의 Assets 폴더로 가져와 3D 모델에 적용할 때",
+    "Texture Import Settings 창에서 텍스처 유형과 압축 방식을 변경할 때",
+    "플랫폼별 텍스처 오버라이드 패널을 통해 빌드 최적화를 수행할 때"
   ],
   "steps": [
-    "탐색기의 이미지 파일을 Unity의 Project 패널 내 Assets 폴더 안의 원하는 위치로 드래그 앤 드롭하여 가져옵니다.",
-    "Project 패널에서 해당 텍스처 에셋을 클릭하여 선택합니다.",
-    "우측 Inspector 패널에서 Texture Type을 용도(예: Default, Normal map 등)에 맞게 변경합니다.",
-    "Advanced 또는 기본 설정 항목에서 Texture Compression 포맷과 Max Size를 프로젝트 환경에 맞게 조절합니다.",
-    "패널 하단의 Apply 버튼을 클릭하여 변경 사항을 최종 적용합니다.",
-    "씬 뷰나 Material의 Albedo/Normal 슬롯에 텍스처를 드래그하여 적용 결과가 올바른지 확인합니다."
+    "이미지 파일을 Unity 프로젝트의 Assets 폴더로 가져옵니다.",
+    "Project 패널에서 가져온 텍스처 에셋을 클릭합니다.",
+    "Inspector 패널에서 Texture Import Settings 창의 Texture type and shape settings를 확인합니다.",
+    "패널 하단의 Platform-specific texture overrides 패널에서 플랫폼별 설정을 조정합니다."
   ],
   "params": [
     {
@@ -48,26 +45,34 @@
   ],
   "examples": [
     {
-      "title": "Albedo(컬러) 텍스처 설정",
+      "title": "Default 텍스처 설정 확인하기",
       "steps": [
-        "Project 패널에서 컬러 이미지 선택하기",
-        "Inspector에서 Texture Type을 Default로 유지하고 sRGB 체크 확인하기",
-        "Max Size를 적절히 설정한 뒤 Apply 누르기"
+        "Project 패널에서 이미지 에셋 선택",
+        "Inspector 패널의 Texture Import Settings 창 확인",
+        "기본 텍스처 옵션 검토"
       ]
     },
     {
-      "title": "Normal Map(노멀) 텍스처 설정",
+      "title": "플랫폼별 텍스처 오버라이드 설정하기",
       "steps": [
-        "Project 패널에서 노멀 이미지 선택하기",
-        "Inspector에서 Texture Type을 Normal map으로 변경하기",
-        "상단에 나타나는 Fix Now 경고가 있다면 클릭하여 수정하고 Apply 누르기"
+        "텍스처 에셋 선택 후 Inspector 패널 하단 이동",
+        "Platform-specific texture overrides 패널 열기",
+        "특정 플랫폼 탭에서 설정 변경"
+      ]
+    },
+    {
+      "title": "텍스처 Import 설정 검토하기",
+      "steps": [
+        "Assets 폴더의 텍스처 선택",
+        "Texture Import Settings 창에서 세부 속성 확인",
+        "필요한 설정 값 조정"
       ]
     }
   ],
   "mistakes": [
-    "Normal Map에 sRGB가 켜져 있는 경우 → Inspector에서 sRGB(Color Texture) 체크를 해제하고 Fix Now를 실행하세요.",
-    "텍스처가 너무 흐리거나 깨져 보이는 경우 → Max Size 값이 너무 낮게 설정되어 있는지 확인하고 Resolution를 높이세요.",
-    "텍스처를 수정했는데 화면에 반영되지 않는 경우 → Inspector 하단의 Apply 버튼을 눌렀는지 확인하세요."
+    "Texture Import Settings 창이 보이지 않는 경우 → Project 패널에서 텍스처 에셋을 올바르게 선택했는지 확인하세요.",
+    "설정 변경 사항이 적용되지 않는 경우 → Inspector 창 하단의 적용 버튼을 확인하세요.",
+    "플랫폼별 설정이 반영되지 않는 경우 → Platform-specific texture overrides 패널의 해당 플랫폼 탭을 확인하세요."
   ],
   "related": [
     "Material",
@@ -108,9 +113,12 @@
     }
   ],
   "vid_ok": "2026-12-21T16:22:06+00:00",
-  "improved_at": "2026-12-22T11:37:29.386748+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T02:17:41.830710+00:00",
+  "improve_note": "Unity 6.7 공식 문서의 Texture Import Settings window reference 항목을 기준으로 실제 메뉴 구조와 일치하도록 단계를 수정하고 가이드라인을 반영함.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Importing%20textures%20and%20texture%20import%20settings"
+  "doc_old": "https://www.google.com/search?q=Unity%20Importing%20textures%20and%20texture%20import%20settings",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T02:17:41.830710+00:00",
+  "checked_by": "ai-doc"
 }

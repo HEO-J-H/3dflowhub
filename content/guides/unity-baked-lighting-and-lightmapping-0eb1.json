@@ -5,19 +5,17 @@
   "group": "조명",
   "name": "Baked lighting and Lightmapping",
   "title": "라이트맵 굽기 (Baked GI)",
-  "summary": "Unity Baked Lighting과 Lightmapping은 실시간 연산 부하를 줄이기 위해 라이트와 그림자 정보를 미리 계산하여 텍스처(Lightmap)로 저장하는 시스템입니다.",
+  "summary": "Unity Baked Lighting과 Lightmapping을 활용해 조명과 그림자 정보를 미리 계산하고 텍스처로 저장하는 방법을 안내합니다.",
   "when": [
-    "모바일 기기나 저사양 플랫폼에서 높은 프레임 레이트를 유지해야 할 때",
-    "실시간 연산이 어려운 복잡한 간접광과 부드러운 글로벌 일루미네이션(GI)을 표현할 때",
-    "건축 시각화나 실내 배경처럼 움직이지 않는 정적 환경을 사실적으로 렌더링할 때"
+    "모바일이나 저사양 플랫폼에서 프레임 레이트를 유지할 때",
+    "실시간 연산이 부담스러운 복잡한 간접광과 부드러운 글로벌 일루미네이션을 표현할 때",
+    "움직이지 않는 정적 환경을 효율적으로 렌더링할 때"
   ],
   "steps": [
-    "Hierarchy 창에서 조명을 선택하고 Inspector 패널 상단에서 Light Mode를 Baked로 설정합니다.",
-    "조명을 받을 스태틱 메시 오브젝트들을 선택하고 Inspector 우측 상단의 Static 드롭다운에서 Contribute GI를 체크합니다.",
-    "Window 메뉴에서 Rendering > Lighting을 선택하여 Lighting 창을 엽니다.",
-    "Lighting 창의 Scene 탭에서 Lightmapping Settings를 확인하고 Mixed Lighting 또는 Baked Global Illumination 옵션을 활성화합니다.",
-    "Lighting 창 하단의 Generate Lighting 버튼을 클릭하여 라이트맵 Baking을 시작합니다.",
-    "Baking이 완료되면 Viewport에서 조명과 그림자 결과물이 적용된 것을 확인합니다."
+    "Window 메뉴에서 Rendering → Lighting을 선택하여 Lighting 창을 엽니다.",
+    "Lighting Settings Asset을 생성하고 장면에 할당합니다.",
+    "Hierarchy 창에서 조명을 선택한 뒤 Inspector 패널에서 설정을 조정합니다.",
+    "Lighting 창에서 Generate Lighting을 클릭해 라이트맵을 굽습니다."
   ],
   "params": [
     {
@@ -47,26 +45,34 @@
   ],
   "examples": [
     {
-      "title": "실내 인테리어 공간의 부드러운 간접광 연출",
+      "title": "실내 Interior 간접광 연출",
       "steps": [
-        "방 안의 주요 광원(Point Light 또는 Spot Light)을 Baked 모드로 설정합니다.",
-        "벽과 바닥, 가구 오브젝트에 Contribute GI 스태틱 옵션을 켭니다.",
-        "Lighting 창에서 Generate Lighting을 실행해 창가로 들어오는 빛의 반사광을 표현합니다."
+        "방 안의 주요 광원을 설정합니다.",
+        "벽과 바닥 오브젝트를 정적 환경으로 지정합니다.",
+        "Lighting 창에서 라이트맵을 굽습니다."
       ]
     },
     {
-      "title": "야간 가로등 주변의 고정된 그림자 Baking",
+      "title": "야간 가로등 그림자 고정",
       "steps": [
-        "가로등 밑의 Spot Light를 Baked로 지정합니다.",
-        "지면과 건물 매시에 스태틱 옵션을 적용합니다.",
-        "Lightmap Resolution을 높여 그림자의 경계선을 선명하게 굽습니다."
+        "가로등 광원을 배치합니다.",
+        "지면과 건물 매시에 설정을 적용합니다.",
+        "Resolution를 조절해 그림자를 생성합니다."
+      ]
+    },
+    {
+      "title": "야외 지형 라이팅 Baking",
+      "steps": [
+        "Directional Light를 배치합니다.",
+        "지형 데이터에 라이트맵 설정을 연결합니다.",
+        "조명 데이터를 갱신합니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트가 Static으로 설정되지 않음 → Inspector 창에서 Contribute GI 또는 GameObject Static을 체크합니다.",
-    "라이트맵 UV가 겹치거나 왜곡됨 → 모델링 툴에서 겹치지 않는 2번 UV 채널을 생성하거나 Unity의 Generate Lightmap UVs 옵션을 켭니다.",
-    "Baking 후 검은색 얼룩(Lightmap Seams) 발생 → Lightmap Padding 값을 늘리고 UV 마진을 확보합니다."
+    "오브젝트가 정적으로 지정되지 않음 → Inspector 창에서 설정을 확인합니다.",
+    "라이트맵 UV가 겹침 → UV 매핑을 다시 확인합니다.",
+    "라이트맵 이음새에 얼룩 발생 → 패딩 값을 늘립니다."
   ],
   "related": [
     "Light Probes",
@@ -97,9 +103,12 @@
   ],
   "at": "2026-11-12T03:09:49.634124+00:00",
   "vid_ok": "2026-12-21T19:23:02+00:00",
-  "improved_at": "2026-12-22T11:37:33.968057+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T02:17:54.463513+00:00",
+  "improve_note": "Unity 공식 문서 내용과 메뉴 경로에 맞춰 단계를 간소화하고 문체를 다듬었습니다.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Baked%20lighting%20and%20Lightmapping"
+  "doc_old": "https://www.google.com/search?q=Unity%20Baked%20lighting%20and%20Lightmapping",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T02:17:54.463513+00:00",
+  "checked_by": "ai-doc"
 }

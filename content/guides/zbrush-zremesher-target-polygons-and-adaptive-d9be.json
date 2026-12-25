@@ -5,18 +5,17 @@
   "group": "리토폴로지",
   "name": "ZRemesher Target Polygons and Adaptive",
   "title": "ZRemesher 옵션",
-  "summary": "ZBrush의 ZRemesher에서 Target Polygons와 Adaptive 옵션으로 폴리곤 수와 밀도를 제어해 애니메이션에 알맞은 사각형 메쉬를 만듭니다.",
+  "summary": "ZBrush의 ZRemesher에서 Target Polygons Count와 Adaptive Size 설정으로 폴리곤 수와 밀도를 제어하여 애니메이션에 알맞은 사각형 메쉬를 만듭니다.",
   "when": [
-    "캐릭터 얼굴이나 관절처럼 디테일이 필요한 부위의 폴리곤 밀도를 높이고 싶을 때",
-    "게임이나 렌더링을 위해 전체 폴리곤 수를 목표치로 엄격하게 제한해야 할 때",
-    "불규칙한 하이폴리 스컬프팅 모델을 애니메이션용 사각형 구조로 최적화할 때"
+    "캐릭터 얼굴이나 손가락처럼 디테일이 필요한 부위의 폴리곤 밀도를 높이고 싶을 때",
+    "게임이나 렌더링을 위해 전체 폴리곤 수를 목표치로 엄격하게 맞추어야 할 때",
+    "불규칙한 스컬프팅 모델을 애니메이션용 사각형 구조로 최적화할 때"
   ],
   "steps": [
-    "Tool Palette → SubTool에서 리토폴로지할 모델을 선택합니다.",
-    "Tool Palette → Geometry → ZRemesher를 엽니다.",
-    "Target Polygons 슬라이더로 목표 폴리곤 수를 지정하거나 Half, Same, Double 중 선택합니다.",
-    "Adaptive 체크박스를 켜거나 꺼서 메쉬 흐름과 밀도 분배 방식을 결정합니다.",
-    "ZRemesher 버튼을 클릭하여 Retopology를 실행합니다."
+    "Tool 패널을 열고 Geometry 하위의 ZRemesher 섹션을 확장합니다.",
+    "Target Polygons Count 슬라이더로 목표 폴리곤 수를 지정하거나 Half, Same, Double 버튼을 선택합니다.",
+    "Adaptive Size 및 Adaptive Density 모드를 통해 굴곡에 따른 밀도 분배 방식을 결정합니다.",
+    "ZRemesher 버튼을 클릭하여 Retopology 계산을 실행합니다."
   ],
   "params": [
     {
@@ -48,32 +47,32 @@
     {
       "title": "캐릭터 얼굴 메쉬 최적화",
       "steps": [
-        "Tool Palette의 Geometry 탭에서 ZRemesher 메뉴를 엽니다.",
-        "Adaptive 옵션을 켜서 눈과 입 주변의 굴곡진 부위에 폴리곤을 더 배분합니다.",
-        "Target Polygons를 설정한 뒤 ZRemesher를 실행해 표정 애니메이션용 메쉬를 얻습니다."
+        "Tool 패널의 Geometry 탭에서 ZRemesher 메뉴를 엽니다.",
+        "Adaptive Density 모드를 켜서 눈과 입 주변의 굴곡진 부위에 폴리곤을 배분합니다.",
+        "Target Polygons Count를 설정한 뒤 ZRemesher를 실행해 표정 애니메이션용 메쉬를 얻습니다."
       ]
     },
     {
-      "title": "하드서페이스 소품 폴리곤 감축",
+      "title": "HardSurface 소품 폴리곤 감축",
       "steps": [
-        "고밀도로 스컬프팅된 하드서페이스 모델을 준비합니다.",
-        "Target Polygons 슬라이더에서 Half나 원하는 수치를 선택합니다.",
-        "Adaptive 옵션을 끄고 균일한 크기의 사각형 메쉬로 정리합니다."
+        "고밀도로 스컬프팅된 HardSurface 모델을 준비합니다.",
+        "Target Polygons Count 슬라이더에서 Half나 원하는 수치를 선택합니다.",
+        "Adaptive Density 모드를 끄고 균일한 크기의 사각형 메쉬로 정리합니다."
       ]
     },
     {
-      "title": "PolyGroup 경계 유지 Retopology",
+      "title": "목표 폴리곤 수 정확히 맞추기",
       "steps": [
-        "모델의 부위별로 PolyGroup을 미리 나눕니다.",
-        "ZRemesher 설정에서 KeepGroups 옵션을 켭니다.",
-        "ZRemesher를 실행하여 그룹 경계선이 보존된 메쉬를 얻습니다."
+        "Tool의 ZRemesher 메뉴에서 Adaptive Density 옵션을 끕니다.",
+        "Target Polygons Count 슬라이더로 원하는 폴리곤 수치를 정확히 입력합니다.",
+        "ZRemesher를 실행하여 목표치에 가까운 메쉬를 생성합니다."
       ]
     }
   ],
   "mistakes": [
     "폴리곤 수가 너무 많아서 ZRemesher가 멈출 때 → Subdivision Level을 낮추거나 Decimation Master로 폴리곤을 먼저 줄인 후 실행합니다.",
-    "눈이나 입 같은 주요 디테일이 뭉개질 때 → Adaptive 옵션을 켜고 해당 부위에 PolyGroup을 나누어 경계선을 지정합니다.",
-    "원하는 폴리곤 수와 결과물이 크게 다를 때 → Target Polygons 수치를 재조정하거나 Half, Double 배율을 다시 확인합니다."
+    "눈이나 입 같은 주요 디테일이 뭉개질 때 → Adaptive Size 설정을 활용하고 적절한 폴리곤 목표치를 재조정한다.",
+    "원하는 폴리곤 수와 결과물이 크게 다를 때 → Adaptive Density 모드가 켜져 있는지 확인하고 끄거나 Target Polygons Count를 재조정한다."
   ],
   "related": [
     "ZRemesher",
@@ -103,10 +102,13 @@
     "ZRemesher"
   ],
   "at": "2026-11-10T08:12:54.419934+00:00",
-  "improved_at": "2026-12-22T08:15:10.069799+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T02:17:29.039131+00:00",
+  "improve_note": "문서 내용을 바탕으로 Target Polygons Count와 Adaptive Density 관련 설명 및 단계를 공식 명칭에 맞게 수정함.",
   "vid_ok": "2026-12-21T17:32:08+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20ZRemesher%20Target%20Polygons%20and%20Adaptive"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20ZRemesher%20Target%20Polygons%20and%20Adaptive",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T02:17:29.039131+00:00",
+  "checked_by": "ai-doc"
 }
