@@ -5,18 +5,18 @@
   "group": "셰이더 및 머티리얼",
   "name": "Terrain Details",
   "title": "지형 세부 묘사 — 터레인 위에 풀과 나무 같은 디테일 오브젝트를 배치하는 기능",
-  "summary": "Unity Terrain Details는 터레인 표면에 풀(Grass)과 세부 디테일 메시를 대량으로 배치해 자연스러운 초원이나 숲 바닥을 만드는 기능입니다. 지형의 밀도와 바람 효과를 실시간으로 제어합니다.",
+  "summary": "Unity Terrain Details 기능은 터레인 표면에 풀과 돌멩이 같은 세부 오브젝트를 배치해 자연스러운 숲 바닥과 초원을 만드는 도구입니다. 넓은 지형에 풀을 대량으로 배치할 때 사용합니다.",
   "when": [
     "바람에 흔들리는 넓은 초원이나 잔디밭을 만들 때",
-    "지형 표면에 돌멩이, 나뭇가지 같은 디테일 오브젝트를 무작위로 뿌릴 때",
-    "풀의 밀도와 색상을 조절해 원거리 최적화를 할 때"
+    "지형 표면에 돌멩이나 나뭇가지 같은 디테일 오브젝트를 배치할 때",
+    "풀의 밀도와 크기를 조절해 자연스러운 지형 디테일을 살릴 때"
   ],
   "steps": [
     "Hierarchy 창에서 Terrain 오브젝트를 선택합니다.",
-    "Inspector 패널의 Terrain 컴포넌트에서 Paint Details 아이콘(세 번째 탭)을 클릭합니다.",
-    "Detail Layers 항목 아래의 Edit Details 버튼을 누르고 Add Grass Texture 또는 Add Detail Mesh를 선택합니다.",
-    "프로젝트 폴더에서 사용할 풀 텍스처 프리팹을 지정하고 Add를 누릅니다.",
-    "브러시 크기와 밀도를 설정한 뒤, Viewport의 터레인 위를 Mouse로 드래그하여 풀을 칠합니다."
+    "Terrain Inspector 툴바에서 Paint Details 버튼을 클릭합니다.",
+    "Edit Details 버튼을 누르고 Add Detail Mesh 또는 Add Grass Texture를 선택합니다.",
+    "표시되는 창에서 프로젝트의 Prefab 또는 Texture 에셋을 지정하고 추가합니다.",
+    "브러시 크기와 밀도를 설정한 뒤, 터레인 위를 드래그하여 풀과 오브젝트를 칠합니다."
   ],
   "params": [
     {
@@ -48,23 +48,32 @@
     {
       "title": "바람에 흔들리는 넓은 초원 만들기",
       "steps": [
-        "Paint Details 탭에서 풀 텍스처를 추가합니다.",
-        "Bend Factor 값을 높여 바람 효과를 줍니다.",
+        "Paint Details 탭에서 Add Grass Texture를 눌러 풀 텍스처를 추가합니다.",
+        "Bend Factor 값을 조절해 바람 효과를 설정합니다.",
         "터레인 전반에 브러시로 칠해 초원을 완성합니다."
       ]
     },
     {
       "title": "숲 바닥에 돌멩이와 작은 풀 배치하기",
       "steps": [
-        "Add Detail Mesh를 선택해 돌멩이 모델을 등록합니다.",
+        "Add Detail Mesh를 선택해 돌멩이 Prefab을 등록합니다.",
         "Min/Max Width와 Height를 조절해 크기를 다양하게 만듭니다.",
         "나무 아래 지역에 집중적으로 칠해 디테일을 더합니다."
+      ]
+    },
+    {
+      "title": "Instance 메시로 최적화된 잔디 배치하기",
+      "steps": [
+        "Add Detail Mesh를 클릭하여 메시를 추가합니다.",
+        "Use GPU Instancing 옵션을 활성화합니다.",
+        "지형에 브러시로 칠해 성능을 유지하며 잔디를 채웁니다."
       ]
     }
   ],
   "mistakes": [
     "풀이 보이지 않아요 → Inspector 하단의 Terrain Settings에서 Detail Distance 거리가 너무 짧게 설정되었는지 확인하고 늘립니다.",
-    "프레임이 급격히 떨어져요 → Detail Distance와 Density를 낮추거나 너무 많은 폴리곤의 메시를 사용했는지 확인합니다."
+    "프레임이 급격히 떨어져요 → Detail Distance와 Density를 낮추거나 너무 많은 폴리곤의 메시를 사용했는지 확인합니다.",
+    "에셋이 추가되지 않아요 → 사용할 에셋의 Read/Write 속성이 활성화되어 있는지 확인합니다."
   ],
   "related": [
     "Terrain Layer",
@@ -88,10 +97,13 @@
   ],
   "at": "2026-12-06T00:22:47.796599+00:00",
   "vid_ok": "2026-12-21T16:03:20+00:00",
-  "improved_at": "2026-12-22T16:42:43.185481+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T08:58:55.996244+00:00",
+  "improve_note": "공식 문서 내용을 반영하여 Paint Details 접근 경로와 3가지 예시 및 실수 항목을 보완함",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://www.google.com/search?q=Unity%20Terrain%20Details",
-  "visuals_at": "2026-12-23T16:30:28+00:00"
+  "visuals_at": "2026-12-23T16:30:28+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:58:55.996244+00:00",
+  "checked_by": "ai-doc"
 }

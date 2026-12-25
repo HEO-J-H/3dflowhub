@@ -5,19 +5,18 @@
   "group": "머티리얼",
   "name": "Terrain Layer",
   "title": "터레인 레이어 — 지형(Terrain) 시스템에서 모래, 풀, 바위 등의 텍스처와 물리 재질을 설정하는 기능",
-  "summary": "Unity Terrain Layer는 지형(Terrain) 표면에 흙, 풀, 바위 등의 텍스처와 노멀맵을 적용하여 자연스러운 지표면 질감을 만드는 머티리얼 설정 기능입니다. 레이어별로 타일링 크기나 물리 속성을 다르게 주어 사실적인 야외 환경을 구축합니다.",
+  "summary": "Unity Terrain Layer는 지형 표면에 풀, 모래, 바위 등의 텍스처를 입혀 자연스러운 지표면 질감을 만드는 에셋 설정 기능입니다. 오픈월드 지형에서 다양한 재질을 섞어 칠할 때 사용합니다.",
   "when": [
     "대규모 오픈월드 지형에 풀밭이나 흙길 텍스처를 입히고 싶을 때",
-    "지형의 표면 재질에 따라 발소리나 물리 반응을 다르게 설정하고 싶을 때",
-    "지형 레이어 페인팅(Paint Texture) 브러시로 여러 재질을 자연스럽게 섞을 때"
+    "지형 레이어 페인팅 브러시로 여러 재질을 자연스럽게 섞을 때",
+    "여러 지형 타일에서 동일한 표면 텍스처 에셋을 재사용하고 싶을 때"
   ],
   "steps": [
-    "Project 창에서 우클릭 후 Create → Terrain Layer를 선택해 새 레이어 파일을 만듭니다.",
-    "생성된 Terrain Layer를 선택하고 Inspector 패널의 Diffuse 슬롯에 원하는 텍스처를 드래그하여 할당합니다.",
-    "Hierarchy 창에서 Terrain 오브젝트를 선택하고 Inspector 패널에서 Paintbrush 아이콘(Paint Texture)을 클릭합니다.",
-    "Brushes 아래의 Layers 목록에서 Edit Layers → Add Layer를 눌러 방금 만든 Terrain Layer를 추가합니다.",
-    "지형 위로 Mouse를 가져가 좌클릭과 드래그로 브러시를 칠해 지형에 텍스처를 적용합니다.",
-    "Viewport에서 지형에 텍스처가 브러시로 잘 칠해졌는지 확인합니다."
+    "Project 창에서 우클릭하고 Create → Terrain Layer를 선택해 새 레이어 에셋을 만듭니다.",
+    "생성된 Terrain Layer를 선택하고 Inspector 창의 Diffuse 슬롯에서 사용할 텍스처를 지정합니다.",
+    "Terrain 오브젝트를 선택하고 Terrain Inspector에서 Paintbrush 아이콘(Paint Texture)을 클릭합니다.",
+    "Layers 섹션에서 Edit Terrain Layers를 누르고 Add Layer를 선택해 방금 만든 레이어를 추가합니다.",
+    "지형 위에 Mouse를 올리고 클릭하여 브러시로 텍스처를 칠해 결과를 확인합니다."
   ],
   "params": [
     {
@@ -49,24 +48,32 @@
     {
       "title": "초원과 흙길 표현",
       "steps": [
-        "풀 텍스처가 담긴 Terrain Layer와 흙 텍스처가 담긴 Terrain Layer를 각각 생성합니다.",
-        "Terrain의 Paint Texture 모드에서 기본으로 풀 레이어를 전체 지형에 칠합니다.",
-        "브러시를 흙 레이어로 변경하고 플레이어가 다니는 길 모양을 따라 드래그하여 흙길을 만듭니다."
+        "풀과 흙 텍스처가 담긴 Terrain Layer 두 개를 각각 생성합니다.",
+        "Terrain Inspector에서 Edit Terrain Layers를 눌러 두 레이어를 모두 추가합니다.",
+        "기본 풀 레이어로 전체 지형을 칠한 뒤 흙 레이어로 길 모양을 따라 칠합니다."
       ]
     },
     {
       "title": "바위산 경사면 표현",
       "steps": [
-        "바위 텍스처로 구성된 Terrain Layer를 추가합니다.",
-        "Terrain 설정에서 세부 경사도(Slope) 필터를 활용하거나 수동 브러시로 가파른 산등성이를 칠합니다.",
-        "Tile Size를 조절해 바위 패턴이 너무 반복되어 보이지 않도록 맞춥니다."
+        "바위 텍스처로 구성된 Terrain Layer를 프로젝트에 추가합니다.",
+        "Terrain에 해당 레이어를 등록하고 가파른 산등성이 위주로 브러시를 적용합니다.",
+        "Tile Size 값을 조절해 바위 패턴이 지나치게 반복되어 보이지 않도록 맞춥니다."
+      ]
+    },
+    {
+      "title": "모래 해변 표현",
+      "steps": [
+        "모래 텍스처가 적용된 Terrain Layer를 새로 만듭니다.",
+        "해변가 주변 지형에 레이어를 추가하고 브러시 투명도를 조절합니다.",
+        "초원과 모래 경계 지역을 부드럽게 칠해 자연스러운 전환을 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처 반복 무늬가 너무 눈에 띄는 현상 → Terrain Layer의 Tile Size 값을 키우거나 노이즈 텍스처를 조합해 반복감을 줄입니다.",
-    "레이어를 추가했는데 지형에 칠해지지 않는 현상 → Paint Texture 툴의 Layers 목록에서 해당 레이어가 선택(하이라이트)되어 있는지 확인합니다.",
-    "텍스처가 흐릿하게 깨져 보이는 현상 → 고해상도 Diffuse 텍스처를 사용하고 프로젝트 압축 설정을 확인합니다."
+    "텍스처 반복 무늬가 너무 눈에 띄는 현상 → Terrain Layer의 Tile Size 값을 키우거나 타일링 간격을 조정합니다.",
+    "레이어를 추가했는데 지형에 칠해지지 않는 현상 → Paint Texture 툴의 Layers 목록에서 해당 레이어가 선택되어 있는지 확인합니다.",
+    "지형에 텍스처가 보이지 않고 체크보드 무늬가 나오는 현상 → Terrain에 아직 Terrain Layer가 할당되지 않은 상태이므로 Add Layer로 레이어를 추가합니다."
   ],
   "related": [
     "Terrain",
@@ -91,9 +98,12 @@
   ],
   "at": "2026-11-29T00:50:45.259729+00:00",
   "vid_ok": "2026-12-21T19:42:20+00:00",
-  "improved_at": "2026-12-22T16:40:03.327173+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T08:58:29.853101+00:00",
+  "improve_note": "공식 문서의 Terrain Layer 생성 및 추가 경로(Edit Terrain Layers → Create Layer / Add Layer)에 맞춰 단계를 수정하고, 한국어 표현을 다듬음",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Terrain%20Layer"
+  "doc_old": "https://www.google.com/search?q=Unity%20Terrain%20Layer",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:58:29.853101+00:00",
+  "checked_by": "ai-doc"
 }

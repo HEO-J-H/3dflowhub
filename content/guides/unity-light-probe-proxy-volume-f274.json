@@ -5,19 +5,18 @@
   "group": "라이팅 및 렌더링",
   "name": "Light Probe Proxy Volume",
   "title": "Light 프로브 프록시 볼륨 — 대형 움직이는 오브젝트에 Light 프로브를 부드럽게 적용하는 컴포넌트",
-  "summary": "Unity의 Light Probe Proxy Volume(LPPV)은 거대한 동적 오브젝트에 단일 Light 프로브 대신 Grid 형태로 여러 프로브를 할당하여, 대형 캐릭터나 탈것이 공간의 조명 변화에 따라 자연스럽게 라이팅을 받도록 돕는 최적화 컴포넌트입니다.",
+  "summary": "Unity의 Light Probe Proxy Volume(LPPV)은 거대한 동적 오브젝트에 3D Grid 기반의 보간된 라이팅을 적용하여 공간의 조명 변화를 자연스럽게 표현하는 최적화 컴포넌트입니다.",
   "when": [
-    "건물이나 거대한 크리처처럼 크기가 큰 동적 오브젝트(Skinned Mesh Renderer 등)에 단일 Light 프로브의 조명이 어색하게 적용될 때",
-    "어두운 실내에서 밝은 야외로 이동하는 대형 탈것의 라이팅 변화를 부드럽고 균일하게 처리하고 싶을 때",
-    "대형 캐릭터가 한 장면 안에서 빛과 그림자의 강한 대비를 정확하게 반영해야 할 때"
+    "Skinned Mesh Renderer나 대형 Particle System에 단일 Light 프로브의 조명이 균일하게 적용되어 어색할 때",
+    "빛과 그림자의 대비가 강한 공간을 통과하는 거대한 동적 오브젝트의 라이팅을 부드럽게 처리할 때",
+    "라이트맵을 사용할 수 없는 대형 오브젝트에 공간적 구배(spatial gradient)를 부여하고자 할 때"
   ],
   "steps": [
-    "Hierarchy 패널에서 Light 프로브 조명을 받을 대형 GameObject를 선택합니다.",
+    "Hierarchy 패널에서 Light Probe Proxy Volume을 적용할 대형 GameObject를 선택합니다.",
     "Inspector 패널 하단의 Add Component 버튼을 누릅니다.",
-    "Light Probe Proxy Volume 을 검색하여 컴포넌트를 추가합니다.",
-    "Mesh Renderer 또는 Skinned Mesh Renderer 컴포넌트의 Light Probes 설정이 Custom Provided 로 자동 또는 수동 변경되었는지 확인합니다.",
-    "Inspector 창에서 Resolution X, Y, Z 값을 조절하여 오브젝트 크기에 맞는 프로브 Grid Resolution를 설정합니다.",
-    "Scene 뷰에서 씬에 생성된 그리드즈(Gizmos)를 확인하며 오브젝트 내부에 프로브가 알맞게 배치되었는지 검토합니다."
+    "Light Probe Proxy Volume을 검색하여 컴포넌트를 추가합니다.",
+    "컴포넌트의 Resolution X, Y, Z 설정에서 3D Grid의 Resolution를 지정합니다.",
+    "Scene 뷰에서 그리드즈를 확인하며 Bounding Volume의 크기와 위치를 조정합니다."
   ],
   "params": [
     {
@@ -49,26 +48,32 @@
     {
       "title": "거대한 보스 몬스터 라이팅 개선",
       "steps": [
-        "보스 몬스터 오브젝트를 선택합니다.",
-        "Light Probe Proxy Volume 컴포넌트를 추가합니다.",
+        "보스 몬스터 오브젝트를 선택하고 Light Probe Proxy Volume 컴포넌트를 추가합니다.",
         "Bounding Box 크기를 몬스터의 전체 체적에 맞게 조절합니다.",
-        "Resolution 값을 높여 몬스터의 머리와 몸통이 각각 다른 조명 상태를 반영하도록 설정합니다."
+        "Resolution 값을 높여 몬스터의 부위별 조명 상태를 다르게 반영합니다."
       ]
     },
     {
-      "title": "대형 차량(탱크·트럭)의 실내외 이동 연출",
+      "title": "대형 탈것의 실내외 이동 연출",
       "steps": [
         "차량 메쉬 오브젝트에 LPPV 컴포넌트를 추가합니다.",
         "Bounding Box Center를 차량 내부 공간에 맞게 정렬합니다.",
-        "Resolution X, Y, Z를 적절히 배분하여 차체 전면과 후면의 간접광 차이를 표현합니다.",
-        "Play 모드에서 터널이나 그늘진 곳을 통과할 때 차체 조명이 부드럽게 변하는지 확인합니다."
+        "Resolution X, Y, Z를 배분하여 차체 전면과 후면의 간접광 차이를 표현합니다."
+      ]
+    },
+    {
+      "title": "대형 파티션 시스템 라이팅 적용",
+      "steps": [
+        "Particle 시스템 오브젝트를 선택합니다.",
+        "LPPV 컴포넌트를 추가하고 Grid 영역을 Particle 발생 범위로 설정합니다.",
+        "3D 텍스처 샘플링을 통해 Particle의 조명 구배를 자연스럽게 만듭니다."
       ]
     }
   ],
   "mistakes": [
-    "단일 오브젝트가 너무 작음 → 일반 Light Probe 컴포넌트나 기본 설정만으로 충분한 경우에 과도하게 LPPV를 추가하면 드로우 콜과 연산 성능만 낭비되므로 제거합니다.",
-    "Bounding Box가 메쉬보다 너무 작음 → 오브젝트가 프로브 영역을 벗어나 라이팅이 완전히 검게 나오거나 튀는 현상이 발생하므로 박스 크기를 메쉬 전체를 감싸도록 키워줍니다.",
-    "Resolution를 무리하게 높임 → 불필요하게 많은 프로브가 생성되어 Runtime 성능에 부담을 주므로 필요한 최소한의 Grid 단위로 설정합니다."
+    "단일 오브젝트가 너무 작음 → 일반 Light Probe 설정으로 충분한 작은 오브젝트에 LPPV를 추가하면 연산 성능이 낭비되므로 기본 프로브를 사용한다.",
+    "Bounding Box가 메쉬보다 작음 → 오브젝트가 프로브 영역을 벗어나 라이팅이 검게 나오거나 튀는 현상이 발생하므로 박스 크기를 메쉬 전체 크기로 키운다.",
+    "Resolution을 무리하게 높임 → 불필요한 프로브가 생성되어 Runtime 성능에 부담을 주므로 필요한 최소한의 Grid 단위로 설정한다."
   ],
   "related": [
     "Light Probes",
@@ -93,9 +98,12 @@
   ],
   "at": "2026-11-30T03:36:03.889409+00:00",
   "vid_ok": "2026-12-21T17:22:27+00:00",
-  "improved_at": "2026-12-22T16:40:54.647504+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T08:58:51.269811+00:00",
+  "improve_note": "문서 내용과 일치하도록 컴포넌트 추가 및 3D 그리드 설정 단계와 설명을 다듬음.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Light%20Probe%20Proxy%20Volume"
+  "doc_old": "https://www.google.com/search?q=Unity%20Light%20Probe%20Proxy%20Volume",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:58:51.269811+00:00",
+  "checked_by": "ai-doc"
 }

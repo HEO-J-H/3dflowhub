@@ -5,18 +5,17 @@
   "group": "시뮬레이션",
   "name": "FLIP Fluids and Pyro FX",
   "title": "Houdini FLIP 유체 및 파이로 시뮬레이션 기초",
-  "summary": "Houdini FLIP Fluids와 Pyro FX로 물과 불꽃, 연기 같은 유체 역학 현상을 시뮬레이션할 때 사용한다. 정교한 액체 움직임과 대기 효과를 구현한다.",
+  "summary": "Houdini FLIP Fluids의 Particle Fluid Object 노드로 유체 입자를 생성하고 Particle Separation과 Viscosity 파라미터로 디테일과 점성을 설정할 때 사용한다.",
   "when": [
-    "물결이나 강물 등 정교한 액체 움직임이 필요한 작업",
-    "폭발과 화재 같은 불꽃 및 열기 표현 작업",
-    "연기, 안개 등 공기 중으로 퍼지는 효과 제작"
+    "FLIP Fluid Object로 물과 액체 Particle 시뮬레이션을 초기화할 때",
+    "Particle Separation과 점성 값을 조절해 유체 디테일을 맞출 때",
+    "충돌 객체와의 거리와 마찰력을 세부 설정할 때"
   ],
   "steps": [
-    "Network View에서 Tab 키를 누르고 Geometry 노드를 생성한 뒤 내부로 들어간다.",
-    "Tab 키를 누르고 FLIP Tank 또는 Pyro Source 노드를 만들어 기본 소스를 생성한다.",
-    "FLIP Solver나 Pyro Solver 노드를 추가하고 소스 노드와 연결한다.",
-    "파라미터 패널에서 Particle Separation과 소스 밀도를 설정한다.",
-    "Timeline 하단의 재생 버튼을 눌러 Viewport에서 시뮬레이션 결과를 확인한다."
+    "Geometry 노드 내부로 들어가서 FLIP Fluid Object 노드를 생성한다.",
+    "Particle Separation 파라미터로 입자 간격을 조절하여 Resolution와 시뮬레이션 속도를 맞춘다.",
+    "Physical 탭에서 Density와 Viscosity 값을 설정하여 유체의 밀도와 점성을 정의한다.",
+    "Collisions 탭의 Volume Offset으로 충돌 지오메트리와의 거리 간격을 조정한다."
   ],
   "params": [
     {
@@ -42,34 +41,34 @@
   ],
   "examples": [
     {
-      "title": "물컵에 떨어지는 물방울",
+      "title": "점성이 높은 액체 표현",
       "steps": [
-        "FLIP Tank로 물 채우기",
-        "Sphere 노드로 물방울 소스 생성",
-        "FLIP Solver로 충돌 계산"
+        "FLIP Fluid Object 노드 생성",
+        "Viscosity 값을 1000 이상으로 올려 꿀 같은 진한 점성 설정",
+        "Enable Viscosity 옵션을 켜서 점성 계산 활성화"
       ]
     },
     {
-      "title": "모닥불 화염 효과",
+      "title": "충돌체와 유체의 거리 조절",
       "steps": [
-        "Pyro Source로 불꽃 발생 위치 지정",
-        "Pyro Solver로 연소 및 상승 기류 시뮬레이션",
-        "Volume Visualization으로 화염 렌더링 세팅"
+        "충돌 객체와 유체 노드 연결",
+        "Collisions 탭의 Volume Offset 파라미터 수정",
+        "입자가 충돌체 표면에서 떨어져 충돌하는 위치 확인"
       ]
     },
     {
-      "title": "헬리콥터 이륙 숏 대형 연기",
+      "title": "이전 시뮬레이션 데이터 재시작",
       "steps": [
-        "지형 및 헬리콥터 지오메트리 불러오기",
-        "Pyro 소스를 생성하고 헬리콥터 하단 위치에 배치",
-        "Pyro Solver로 대형 연기 구름 시뮬레이션 실행"
+        "기존 Particle 지오메트리 로드",
+        "Initialize Velocity 옵션을 조정하여 초기 속도 유지",
+        "재시작 및 병합 작업 실행"
       ]
     }
   ],
   "mistakes": [
-    "Particle Separation 값을 너무 낮게 설정함 → 초기 테스트는 높은 값으로 시작하여 속도 저하와 메모리 부족을 방지한다.",
-    "Substeps가 부족하여 유체가 표면을 뚫고 나감 → Substeps 값을 올려 충돌 Precision를 높인다.",
-    "Pyro 연기가 너무 빨리 사라짐 → Dissipation 파라미터 값을 낮춰 연기의 유지 시간을 늘린다."
+    "Particle Separation 값을 지나치게 낮게 설정함 → 시뮬레이션 속도가 급격히 느려지므로 초기 테스트는 높은 값으로 시작한다.",
+    "Viscosity 파라미터를 수정해도 점성이 반영되지 않음 → FLIP Solver의 Viscosity 탭에서도 Enable Viscosity를 켠다.",
+    "충돌체와 유체가 너무 붙어서 통과함 → Collisions 탭의 Volume Offset 값을 조절하여 충돌 위치를 넓힌다."
   ],
   "related": [
     "FLIP Tank",
@@ -110,9 +109,12 @@
     }
   ],
   "vid_ok": "2026-12-21T18:02:09+00:00",
-  "improved_at": "2026-12-22T16:37:41.563493+00:00",
-  "improve_note": "세 번째 예시의 외부 툴 언급을 Houdini 작업 내용으로 바로잡고, 한국어 자연스러움과 플레이북 기준에 맞춰 문장을 정돈함.",
+  "improved_at": "2026-12-25T08:57:45.029235+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 FLIP Fluid Object 노드의 실제 파라미터와 설정 단계로 수정함",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20FLIP%20Fluids%20and%20Pyro%20FX"
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20FLIP%20Fluids%20and%20Pyro%20FX",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:57:45.029235+00:00",
+  "checked_by": "ai-doc"
 }

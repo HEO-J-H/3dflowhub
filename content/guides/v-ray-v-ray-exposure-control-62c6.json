@@ -5,19 +5,17 @@
   "group": "카메라 및 후가공",
   "name": "V-Ray Exposure Control",
   "title": "V-Ray 노출 제어 — 씬의 전체적인 밝기와 노출을 물리적 카메라 기준으로 조절하는 기능",
-  "summary": "V-Ray Exposure Control은 3ds Max의 표준 노출 시스템을 활용해 V-Ray 렌더링 이미지의 전체적인 밝기와 톤을 실제 카메라처럼 정밀하게 제어하는 기능입니다.",
+  "summary": "VRayExposureControl을 사용해 물리적 카메라를 직접 렌더링하지 않고도 V-Ray 렌더링 이미지의 전체적인 밝기와 노출을 정밀하게 제어합니다.",
   "when": [
-    "실내 렌더링 결과물이 창문 빛 때문에 지나치게 하얗게 날아갈 때",
-    "야간 외관 씬에서 조명이 부족해 전체적으로 너무 어두울 때",
-    "물리적 카메라를 사용하지 않고 기본 Viewport 환경에서 노출을 일괄 제어하고 싶을 때"
+    "물리적 카메라를 배치하지 않고 씬 전체의 노출을 일괄 관리하고 싶을 때",
+    "EV 값을 조절해 렌더링 결과물의 전체적인 밝기를 빠르게 맞출 때",
+    "화이트 밸런스 Preset을 적용해 씬의 색온도를 일관되게 유지할 때"
   ],
   "steps": [
-    "3ds Max 상단 메뉴 바에서 Rendering을 클릭합니다.",
-    "목록에서 Environment (Hotkey: 8)를 선택하여 Environment and Effects 대화상자를 엽니다.",
-    "Exposure Control 영역에서 드롭다운 메뉴를 클릭합니다.",
-    "V-Ray Exposure Control을 선택합니다.",
-    "Parameters 탭에서 Exposure Value (EV) 값을 조절하여 Viewport 및 렌더 밝기를 맞춥니다.",
-    "Production 렌더링(Shift+Q)을 실행하여 결과물의 밝기를 최종 확인합니다."
+    "Rendering 메뉴 → Exposure Control을 클릭하여 Environment and Effects 대화상자를 엽니다.",
+    "Environment 탭의 Exposure Control 영역에서 드롭다운 메뉴를 클릭합니다.",
+    "목록에서 VRay Exposure Control을 선택합니다.",
+    "Mode를 설정하고 Shutter speed, f-number, ISO 등의 파라미터를 조절해 밝기를 맞춥니다."
   ],
   "params": [
     {
@@ -43,26 +41,31 @@
   ],
   "examples": [
     {
-      "title": "실내 인테리어 씬 밝기 균형 맞추기",
+      "title": "실내 Interior 씬 밝기 균형 맞추기",
       "steps": [
-        "Rendering → Environment (Hotkey: 8)를 엽니다.",
-        "Exposure Control을 V-Ray Exposure Control로 설정합니다.",
-        "EV 값을 높여 과도하게 밝은 창가 영역의 노출을 낮춥니다.",
-        "렌더링을 다시 실행해 어두운 실내 디테일이 잘 보이는지 확인합니다."
+        "Rendering 메뉴에서 Exposure Control을 엽니다.",
+        "VRay Exposure Control을 선택하고 Mode를 Photographic으로 지정합니다.",
+        "EV 값을 조절해 과도하게 밝은 창가 영역의 노출을 낮춥니다."
       ]
     },
     {
       "title": "야간 외관 조명 씬 밝히기",
       "steps": [
-        "Environment and Effects 대화상자를 엽니다.",
-        "EV 값을 낮추어 전체적인 씬의 감도를 밝게 만듭니다.",
-        "ISO 값을 올려 어두운 골목이나 건물의 디테일을 살립니다."
+        "Environment and Effects 대화상자에서 VRay Exposure Control을 활성화합니다.",
+        "ISO 값을 올려 어두운 외부 건물의 디테일을 살립니다."
+      ]
+    },
+    {
+      "title": "화이트 밸런스 Preset으로 색조 맞추기",
+      "steps": [
+        "White balance preset 옵션을 Daylight로 설정합니다.",
+        "야외 씬의 색온도를 자연스럽게 보정합니다."
       ]
     }
   ],
   "mistakes": [
-    "EV 값을 과도하게 높임 → 이미지 전체가 너무 어두워져 디테일이 사라지므로 적정 수치(-2 ~ +15 범위 내)로 조절합니다.",
-    "물리적 카메라 설정과 중복 적용됨 → V-Ray Physical Camera를 사용 중일 때는 Exposure Control을 No Control로 설정하거나 카메라 자체 옵션을 사용합니다."
+    "V-Ray 6 이전 버전에서 노출 제어가 작동하지 않음 → V-Ray Global Switches에서 Use 3ds Max photometric scale 옵션을 켠다.",
+    "EV 값을 과도하게 높임 → 이미지 전체가 너무 어두워지므로 적정 수치 내에서 조절한다."
   ],
   "related": [
     "V-Ray Physical Camera",
@@ -115,7 +118,10 @@
   },
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayExposureControl",
   "vid_ok": "2026-12-21T15:22:03+00:00",
-  "improved_at": "2026-12-22T16:40:52.314789+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T08:58:37.067714+00:00",
+  "improve_note": "공식 문서의 경로와 메뉴 이름을 반영해 단계를 수정하고 실제 파라미터 이름을 맞춤",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:58:37.067714+00:00",
+  "checked_by": "ai-doc"
 }

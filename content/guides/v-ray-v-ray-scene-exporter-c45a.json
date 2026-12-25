@@ -5,19 +5,17 @@
   "group": "유틸리티 및 데이터",
   "name": "V-Ray Scene Exporter",
   "title": "V-Ray 씬 Export — 씬 데이터를 다른 프로그램이나 파이프라인으로 호환되게 내보내는 기능",
-  "summary": "V-Ray Scene Exporter는 3ds Max 등의 3D 씬 데이터(지오메트리, 재질, 조명, 카메라)를 독립된 .vrscene 파일로 내보내어 다른 씬에서 참조하거나 분산 렌더링에 활용하는 기능입니다.",
+  "summary": "V-Ray Scene Exporter는 3ds Max 씬 데이터를 .vrscene 파일로 내보내 V-Ray Standalone으로 렌더링하거나 Maya 등 다른 프로그램으로 에셋을 전송할 때 사용합니다.",
   "when": [
-    "복잡한 지오메트리와 무거운 프록시 데이터를 가볍게 참조하여 Viewport 속도를 유지하고 싶을 때",
-    "대형 건축 시각화 프로젝트에서 씬을 여러 파일로 분할하여 협업할 때",
-    "V-Ray Standalone 또는 네트워크 렌더링 팜으로 씬 데이터를 효율적으로 넘겨야 할 때"
+    "3ds Max의 씬 데이터를 독립된 .vrscene 파일로 내보내어 V-Ray Standalone에서 직접 렌더링하고 싶을 때",
+    "3ds Max에서 작업한 Shader와 씬 정보를 Maya 등 다른 프로그램으로 전환하여 활용할 때",
+    "MAXScript의 vrayExportVRScene Command로 씬과 에셋을 자동화하여 내보내야 할 때"
   ],
   "steps": [
-    "3ds Max 상단 메뉴 바에서 V-Ray 툴바 또는 Rendering 메뉴를 엽니다.",
-    "Export 서브메뉴에서 V-Ray Scene (.vrscene) Export 옵션을 선택합니다.",
-    "대화상자에서 내보낼 파일 경로와 이름을 지정합니다.",
-    "Export 창(Export Settings)에서 지오메트리, 애니메이션, 재질 등 포함할 데이터를 선택합니다.",
-    "Export 버튼을 눌러 .vrscene 파일 생성을 완료합니다.",
-    "Viewport에서 결과물을 확인하거나 V-Ray Proxy / V-Ray Scene 노드로 불러와 렌더링합니다."
+    "V-Ray 메뉴에서 .vrscene exporter를 선택하여 Export 창을 엽니다.",
+    "Export path 항목에서 .vrscene 파일이 저장될 경로와 이름을 지정합니다.",
+    "Archive 또는 애니메이션 범위 등 필요한 Export 세부 옵션을 설정합니다.",
+    "Export 버튼을 눌러 .vrscene 파일을 생성합니다."
   ],
   "params": [
     {
@@ -43,25 +41,34 @@
   ],
   "examples": [
     {
-      "title": "무거운 숲 배경을 프록시처럼 참조하기",
+      "title": "V-Ray Standalone으로 씬 렌더링하기",
       "steps": [
-        "나무 모델링 씬을 V-Ray Scene 파일로 각각 내보냅니다.",
-        "메인 씬에서 Import 또는 V-Ray Scene 노드를 이용해 .vrscene 파일을 불러옵니다.",
-        "Instance 복제를 통해 가볍게 대규모 숲 배경을 구성하고 렌더링합니다."
+        "V-Ray Scene Exporter를 사용해 3ds Max 씬을 .vrscene 파일로 저장합니다.",
+        "V-Ray Standalone 명령 Prompt를 실행합니다.",
+        "Command를 입력하여 내보낸 .vrscene 파일을 독립 실행형으로 렌더링합니다."
       ]
     },
     {
-      "title": "외부 렌더 팜으로 씬 넘기기",
+      "title": "MAXScript로 GPU 씬 Export 자동화",
       "steps": [
-        "작업 중인 전체 씬 설정을 .vrscene 포맷으로 한 번에 내보냅니다.",
-        "텍스처 경로와 에셋이 올바르게 포함되었는지 확인합니다.",
-        "V-Ray Standalone 환경에서 파일을 로드하여 렌더링을 실행합니다."
+        "V-Ray GPU를 현재 프로덕션 렌더러로 설정합니다.",
+        "vrayExportVRScene MAXScript Command를 실행합니다.",
+        "필요한 플래그 값을 지정하여 원하는 씬 구성요소를 추출합니다."
+      ]
+    },
+    {
+      "title": "에셋을 포함한 아카이브 파일 생성",
+      "steps": [
+        "Archive 옵션을 활성화하여 텍스처와 프록시 등 연관 에셋을 함께 모읍니다.",
+        "필요에 따라 Archive as ZIP 옵션을 켜서 .zip 파일로 묶어 내보냅니다.",
+        "외부 파이프라인이나 협업 작업자에 파일을 전달합니다."
       ]
     }
   ],
   "mistakes": [
-    "텍스처 경로가 유실됨 → Export 전 에셋 Tracking(Asset Tracking)에서 경로가 상대 경로이거나 올바른지 확인합니다.",
-    "애니메이션이 깨짐 → Export 설정에서 애니메이션 체크박스가 활성화되었고 프레임 범위가 올바른지 확인합니다."
+    "V-Ray 6에서 쿼드 메뉴에 보이지 않아요 → V-Ray 6에서는 쿼드 메뉴가 아니라 V-Ray 메뉴에서 .vrscene exporter를 실행한다.",
+    "V-Ray GPU 렌더 설정이 반영되지 않아요 → V-Ray GPU를 현재 프로덕션 렌더러로 지정한 상태에서 Export를 진행한다.",
+    "텍스처나 프록시 에셋이 누락돼요 → Archive 옵션을 켜서 관련 에셋이 폴더나 압축 파일에 함께 포함되도록 설정한다."
   ],
   "related": [
     "V-Ray Scene",
@@ -92,8 +99,11 @@
   "at": "2026-11-29T03:01:00.336998+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/V-Ray+Scene+Exporter",
   "vid_ok": "2026-12-21T16:14:27+00:00",
-  "improved_at": "2026-12-22T16:40:53.200663+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T08:58:40.411788+00:00",
+  "improve_note": "V-Ray 6 메뉴 경로 변경 사항과 Standalone 및 MAXScript 활용법을 공식 문서 기준으로 수정함.",
   "vid_fit": true,
-  "visuals_at": "2026-12-23T16:40:38+00:00"
+  "visuals_at": "2026-12-23T16:40:38+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:58:40.411788+00:00",
+  "checked_by": "ai-doc"
 }

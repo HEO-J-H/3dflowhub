@@ -5,19 +5,18 @@
   "group": "오디오",
   "name": "Audio Reverb Zone",
   "title": "Audio Reverb Zone — 특정 영역에 진입할 때 Audio 소스에 동굴이나 방 같은 반향(리버브) 효",
-  "summary": "Unity의 Audio Reverb Zone은 3D 공간 안에서 플레이어의 위치에 따라 실시간으로 메아리(리버브) 효과를 다르게 적용하여 공간감을 극대화하는 컴포넌트입니다.",
+  "summary": "Unity의 Audio Reverb Zone은 Audio 리스너의 위치에 따라 Audio 클립의 잔향을 조절하여 동굴 같은 공간감을 만드는 컴포넌트입니다. 밀폐된 장소에 진입할 때 활용합니다.",
   "when": [
-    "동굴, 터널, 하수구 같은 밀폐된 실내 공간에 진입했을 때",
-    "거대한 대성당이나 지하 주차장처럼 울림이 큰 장르적 연출이 필요할 때",
-    "플레이어가 방에서 복도로 이동할 때 소리의 잔향 변화를 자연스럽게 표현하고 싶을 때"
+    "동굴이나 터널 같은 밀폐된 실내 공간에 진입할 때",
+    "대성당이나 지하 주차장처럼 울림이 큰 장소에 들어갈 때",
+    "플레이어가 방에서 복도로 이동할 때 소리의 잔향 변화를 표현하고 싶을 때"
   ],
   "steps": [
     "Hierarchy 패널에서 리버브를 적용할 빈 GameObject를 생성합니다.",
     "Inspector 패널에서 Add Component 버튼을 클릭합니다.",
     "Audio Reverb Zone을 검색하여 컴포넌트를 추가합니다.",
-    "Scene 뷰에서 노란색 와이어프레임 구체를 확인하며 Min Distance와 Max Distance를 조절합니다.",
-    "Reverb Preset 드롭다운 메뉴에서 원하는 공간 타입(예: Cave, Hallway, Room 등)을 선택합니다.",
-    "플레이어 오브젝트에 Audio Listener 컴포넌트가 있는지 확인하고 Viewport에서 테스트합니다."
+    "Scene 뷰에서 Min Distance와 Max Distance를 조절합니다.",
+    "Reverb Preset 드롭다운 메뉴에서 원하는 리버브 효과를 선택합니다."
   ],
   "params": [
     {
@@ -43,26 +42,33 @@
   ],
   "examples": [
     {
-      "title": "지하 동굴 스테이지 제작",
+      "title": "동굴 진입 연출",
       "steps": [
-        "동굴 입구 중앙에 Audio Reverb Zone 컴포넌트가 부착된 오브젝트를 배치합니다.",
+        "동굴 입구에 Audio Reverb Zone 컴포넌트를 추가한 오브젝트를 배치합니다.",
         "Reverb Preset을 Cave로 설정합니다.",
-        "Min Distance를 동굴 내부 크기에 맞게 넓힙니다.",
-        "플레이어가 동굴 안으로 걸어 들어갈 때 울림이 깊어지는지 확인합니다."
+        "Min Distance와 Max Distance를 조절하여 울림 범위를 맞춥니다."
       ]
     },
     {
-      "title": "실내 복도 메아리 연출",
+      "title": "복도 공간감 설정",
       "steps": [
-        "좁은 복도 영역을 감싸도록 Audio Reverb Zone을 배치합니다.",
-        "Reverb Preset을 Hallway로 선택합니다.",
-        "Decay Time을 짧게 조절하여 좁은 공간의 짧은 반사음을 만듭니다."
+        "좁은 복도 구역을 감싸도록 Audio Reverb Zone을 배치합니다.",
+        "Reverb Preset을 Hallway 계열로 선택합니다.",
+        "반사음 범위가 복도 크기에 맞는지 확인합니다."
+      ]
+    },
+    {
+      "title": "복합 효과 혼합",
+      "steps": [
+        "두 개 이상의 Audio Reverb Zone을 겹쳐서 배치합니다.",
+        "각 구역의 Min Distance와 Max Distance 값을 다르게 설정합니다.",
+        "영역을 이동하며 잔향이 혼합되는지 테스트합니다."
       ]
     }
   ],
   "mistakes": [
-    "Audio Listener가 구역 내부에 없음 → 플레이어(또는 Camera)에 Audio Listener 컴포넌트가 부착되어 있는지 확인합니다.",
-    "Min Distance와 Max Distance가 0으로 설정됨 → Scene 뷰에서 와이어프레임 크기가 플레이어를 감싸도록 값을 키웁니다."
+    "Audio Listener가 구역 내부에 없음 → 플레이어 또는 카메라에 Audio Listener 컴포넌트가 부착되어 있는지 확인합니다.",
+    "Min Distance와 Max Distance가 0으로 설정됨 → Scene 뷰에서 와이어프레임 크기가 올바르게 표시되도록 값을 키웁니다."
   ],
   "related": [
     "Audio Source",
@@ -100,9 +106,12 @@
     "fix_hint": "공식 컴포넌트의 주요 프로퍼티와 사용법이 정확하게 기술되어 있으며, 실제 게임 제작 과정에 바로 적용할 수 있도록 잘 작성되었습니다."
   },
   "vid_ok": "2026-12-21T15:04:19+00:00",
-  "improved_at": "2026-12-22T16:39:30.833900+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T08:58:09.547911+00:00",
+  "improve_note": "문서에 명시된 Audio Reverb Zone 클래스의 속성 및 기능에 맞춰 설명과 단계를 수정함",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.google.com/search?q=Unity%20Audio%20Reverb%20Zone"
+  "doc_old": "https://www.google.com/search?q=Unity%20Audio%20Reverb%20Zone",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:58:09.547911+00:00",
+  "checked_by": "ai-doc"
 }

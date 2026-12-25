@@ -5,19 +5,17 @@
   "group": "재질 및 텍스처",
   "name": "V-Ray VRayBitmap Gamma",
   "title": "V-Ray VRayBitmap Gamma — 비트맵 텍스처의 감마 값과 색공간을 정밀하게 제어하는 텍스처 맵",
-  "summary": "V-Ray VRayBitmap Gamma는 텍스처 이미지의 감마(Gamma) 값을 조절하여 렌더링 시 밝기와 색상의 정확도를 맞추는 필수 옵션입니다. 잘못된 감마로 인해 어둡거나 지나치게 밝아지는 색상 왜곡을 방지합니다.",
+  "summary": "V-Ray VRayBitmap Gamma 기능으로 텍스처 이미지의 감마 값과 색공간을 조절하는 방법을 다룹니다. 선형 워크플로우에서 비트맵의 밝기와 색상 정확도를 보정할 때 사용합니다.",
   "when": [
-    "텍스처 이미지가 뷰포트나 렌더 결과물에서 실제보다 너무 밝거나 어둡게 보일 때",
-    "Linear Workflow(선형 워크플로우) 환경에서 수동으로 텍스처 감마를 보정해야 할 때",
-    "외부에서 가져온 비정상적인 색상의 맵 파일을 올바른 컬러 스페이스로 맞출 때"
+    "텍스처 이미지가 렌더링 결과물에서 실제보다 너무 밝거나 어둡게 보일 때",
+    "Linear Workflow 환경에서 텍스처의 감마 값을 수동으로 보정해야 할 때",
+    "외부 이미지 파일의 컬러 스페이스를 정확하게 일치시켜야 할 때"
   ],
   "steps": [
-    "메인 툴바에서 Material Editor (Shortcut: M)를 엽니다.",
-    "Material/Map Browser에서 V-Ray 카테고리를 찾거나 검색창에 VRayBitmap을 입력합니다.",
-    "VRayBitmap 노드를 슬롯에 드래그하여 생성하고, 사용할 이미지 파일을 선택합니다.",
-    "슬롯에서 VRayBitmap 노드를 더블 클릭하여 Parameter Editor를 엽니다.",
-    "Bitmap properties 롤아웃에서 Gamma 관련 옵션을 확인합니다.",
-    "Gamma 값을 목적에 맞게 수정(예: sRGB 보정을 위해 2.2 설정)하고 뷰포트나 V-Ray Frame Buffer에서 결과를 확인합니다."
+    "Material Editor에서 Map Browser를 열고 V-Ray 카테고리에서 VRayBitmap을 선택하여 생성합니다.",
+    "불러올 이미지 파일을 지정하고 맵 노드를 머티리얼의 Diffuse 등 필요한 채널에 연결합니다.",
+    "VRayBitmap 파라미터 패널에서 감마 관련 설정 항목을 찾습니다.",
+    "목적에 맞춰 감마 값이나 색공간 옵션을 수정하고 V-Ray Frame Buffer에서 결과를 확인합니다."
   ],
   "params": [
     {
@@ -38,22 +36,30 @@
       "title": "Diffuse 맵 감마 보정",
       "steps": [
         "VRayBitmap으로 컬러 텍스처를 불러옵니다.",
-        "Parameter Editor에서 Gamma 값을 2.2로 설정합니다.",
-        "Diffuse 파라미터에 연결하여 실제와 일치하는 밝기를 확인합니다."
+        "감마 값을 2.2로 설정하여 sRGB 보정을 적용합니다.",
+        "Diffuse 채널에 연결해 실제 밝기와 일치하는지 확인합니다."
       ]
     },
     {
       "title": "Roughness 맵 선형 유지",
       "steps": [
-        "거칠기(Roughness) 텍스처를 VRayBitmap에 불러옵니다.",
-        "Gamma 값을 1.0(Linear)으로 고정합니다.",
-        "반사 맵의 물리적 정확도가 유지되는지 확인합니다."
+        "거칠기 텍스처를 VRayBitmap을 통해 불러옵니다.",
+        "감마 보정을 적용하지 않도록 설정하여 물리적 값을 유지합니다.",
+        "반사 거칠기 결과가 의도대로 나오는지를 검토합니다."
+      ]
+    },
+    {
+      "title": "타일링된 OpenEXR 텍스처 활용",
+      "steps": [
+        "고해상도 타일링 OpenEXR 또는 TIFF 파일을 VRayBitmap에 불러옵니다.",
+        "필요한 부분만 렌더링 시 로드되도록 텍스처 설정을 확인합니다.",
+        "대형 Resolution 맵을 효율적으로 처리하는지 렌더링을 진행합니다."
       ]
     }
   ],
   "mistakes": [
-    "Roughness나 Normal 맵에 Gamma 2.2를 적용함 → 맵의 물리적 값이 왜곡되므로 Gamma를 1.0(Linear)으로 설정해야 합니다.",
-    "이미지 편집 프로그램에서 이미지를 수정하고도 감마 중복 적용을 인지하지 못함 → 렌더링 결과가 지나치게 밝아지므로 Gamma 값을 재확인합니다."
+    "Roughness나 Normal 맵에 잘못된 감마 값을 적용함 → 물리적 데이터가 왜곡되므로 올바른 선형 설정이나 감마 값을 유지해야 합니다.",
+    "감마 보정이 이미 적용된 파일에 중복으로 감마를 수정함 → 렌더링 결과가 지나치게 밝아지므로 원본 이미지의 저장 상태를 재확인합니다."
   ],
   "related": [
     "VRayBitmap",
@@ -86,9 +92,12 @@
   ],
   "at": "2026-11-27T03:22:53.847736+00:00",
   "vid_ok": "2026-12-21T16:53:25+00:00",
-  "improved_at": "2026-12-22T16:37:42.657736+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T08:58:06.450434+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 메뉴 경로와 파라미터 설명을 정돈하고, 불필요한 단정적 표현과 중복을 다듬어 가독성을 높임",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:56:32+00:00",
-  "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20VRayBitmap%20Gamma"
+  "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20VRayBitmap%20Gamma",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:58:06.450434+00:00",
+  "checked_by": "ai-doc"
 }

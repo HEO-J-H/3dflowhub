@@ -5,18 +5,18 @@
   "group": "라이팅 및 렌더링",
   "name": "V-Ray Toon",
   "title": "V-Ray Toon — 3D 모델에 만화 스타일의 외곽선과 카툰 렌더링 효과를 부여하는 Effect",
-  "summary": "V-Ray Toon은 3D 렌더링 결과물에 만화나 일러스트 스타일의 외곽선(Outline)을 생성해 주는 효과입니다. 실사적인 3D 모델에 손그림 같은 감성과 스타일라이즈드(Stylized) 비주얼을 부여합니다.",
+  "summary": "V-Ray Toon은 3D 렌더링에 만화 스타일의 외곽선(Outline)을 생성하는 대기 효과입니다. 웹툰이나 Illustration 풍의 렌더링 결과물이 필요할 때 사용합니다.",
   "when": [
-    "3D 모델을 웹툰, 애니메이션, 카툰 일러스트 스타일로 렌더링하고 싶을 때",
+    "3D 모델을 웹툰이나 애니메이션, 카툰 Illustration 스타일로 렌더링하고 싶을 때",
     "건축 시각화나 제품 렌더링에 스케치북이나 도면 같은 그래픽적 포인트를 더하고 싶을 때",
     "복잡한 3D 오브젝트의 실루엣을 명확하게 강조하여 시인성을 높이고 싶을 때"
   ],
   "steps": [
-    "Rendering → Environment and Effects (단축키 8) 창을 엽니다.",
-    "Effects 탭에서 Add 버튼을 누릅니다.",
-    "목록에서 V-Ray Toon을 선택하여 추가합니다.",
-    "V-Ray Toon 파라미터 패널에서 Line Width(외곽선 두께)와 Color를 조절합니다.",
-    "Render(Shift+Q)를 실행하여 Viewport에서 외곽선이 적용된 결과물을 확인합니다."
+    "Rendering 메뉴에서 Environment를 선택하여 Environment and Effects 창을 엽니다.",
+    "Environment 탭의 Effect 항목에서 Add 버튼을 누릅니다.",
+    "목록에서 VRayToon을 선택하여 추가합니다.",
+    "VRayToon 파라미터 패널에서 Line color와 Pixels 값을 조절합니다.",
+    "렌더링을 실행하여 외곽선이 적용된 결과물을 확인합니다."
   ],
   "params": [
     {
@@ -44,25 +44,32 @@
     {
       "title": "카툰 스타일 캐릭터 렌더링",
       "steps": [
-        "캐릭터 모델링 파일을 불러옵니다.",
-        "Render Setup의 Effects에서 V-Ray Toon을 추가합니다.",
-        "Line Width를 얇게 설정하고 Line Color를 어두운 갈색이나 검정색으로 지정합니다.",
-        "V-Ray Toon Mtl과 조합하여 셀 애니메이션 풍의 렌더링을 완성합니다."
+        "캐릭터 모델링 파일을 준비합니다.",
+        "Environment and Effects 창에서 VRayToon을 추가합니다.",
+        "Pixels 값을 얇게 설정하고 Line color를 어두운 색상으로 지정합니다."
       ]
     },
     {
-      "title": "건축 도면 스타일 일러스트",
+      "title": "건축 도면 스타일 Illustration",
       "steps": [
-        "건축 매스 모델링을 준비합니다.",
-        "V-Ray Toon 효과를 추가하고 배경을 흰색으로 설정합니다.",
-        "Line Width를 조절하여 스케치한 듯한 외곽선을 강조합니다."
+        "건축 매스 모델링을 불러옵니다.",
+        "VRayToon 효과를 추가하고 배경 색상을 조정합니다.",
+        "Pixels 값을 조절하여 스케치한 듯한 외곽선을 강조합니다."
+      ]
+    },
+    {
+      "title": "반사 및굴절에서의 외곽선 표현",
+      "steps": [
+        "유리나 금속 재질이 포함된 장면에 VRayToon을 적용합니다.",
+        "Do reflections/refractions 옵션을 활성화합니다.",
+        "반사면 안쪽에서도 외곽선이 올바르게 나타나는지 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "외곽선이 너무 두껍게 나옴 → Line Width 값을 낮추거나 카메라와의 거리에 따른 보정 옵션을 확인합니다.",
-    "원하지 않는 곳에 선이 생김 → Normal Threshold 값을 조절하여 내부 엣지의 민감도를 낮춥니다.",
-    "선이 끊기거나 렌더링되지 않음 → V-Ray Effects 목록에 Toon이 올바르게 추가되었는지 확인하고 렌더 엔진 설정을 점검합니다."
+    "외곽선이 너무 두껍게 나옴 → Pixels 값을 낮추거나 World 단위를 확인한다.",
+    "원하지 않는 내부 선이 생김 → Normal threshold 값을 조절하여 민감도를 낮춘다.",
+    "반사된 표면에서 선이 보이지 않음 → Do reflections/refractions 옵션을 켠다."
   ],
   "related": [
     "V-Ray Toon Mtl",
@@ -95,7 +102,10 @@
   "at": "2026-11-28T03:26:59.877726+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayToon",
   "vid_ok": "2026-12-21T17:22:28+00:00",
-  "improved_at": "2026-12-22T16:40:02.371224+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true
+  "improved_at": "2026-12-25T08:58:15.802040+00:00",
+  "improve_note": "공식 문서의 메뉴 경로와 파라미터 명칭에 맞춰 단계를 수정하고 예시와 실수를 정비함",
+  "vid_fit": true,
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:58:15.802040+00:00",
+  "checked_by": "ai-doc"
 }

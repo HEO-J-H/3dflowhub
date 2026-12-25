@@ -5,19 +5,17 @@
   "group": "조명 및 환경",
   "name": "V-Ray Ambient Light",
   "title": "V-Ray Ambient Light — 씬 전체에 균일한 주변광을 추가하여 그림자 영역을 밝혀주는 라이트",
-  "summary": "V-Ray Ambient Light는 씬 전체에 균일한 전방향 환경광을 제공하여, 렌더링 시 암부의 디테일을 살리고 대비를 부드럽게 조절하는 조명 기능입니다.",
+  "summary": "V-Ray Ambient Light는 특정 방향이 없는 균일한 주변광을 생성하는 V-Ray 조명 기능이다. 암부의 디테일을 채우거나 GI를 시뮬레이션할 때 쓴다.",
   "when": [
-    "직사광선이나 포인트 라이트만으로는 닿지 않는 어두운 코너나 틈새의 암부를 밝게 채우고 싶을 때",
-    "실내 인테리어 렌더링에서 전반적인 기본 밝기(Base 라이트)를 높여야 할 때",
-    "콘트라스트가 너무 강해 어두운 영역의 디테일이 완전히 묻힐 때 부드러운 느낌을 추가할 때"
+    "특정 방향이 없는 전방향 균일광으로 씬의 어두운 암부를 채우고 싶을 때",
+    "직사광선이나 간접광만으로 표현하기 어려운 틈새의 기본 밝기를 조절할 때",
+    "물리 카메라의 노출 설정과 상관없이 주변광 색상을 일정하게 유지하고 싶을 때"
   ],
   "steps": [
-    "3ds Max 또는 Maya 등 DCC 툴에서 V-Ray 렌더러가 활성화된 씬을 엽니다.",
-    "3ds Max: Create 패널 → Lights → VRay 카테고리로 이동합니다.",
-    "VRayAmbientLight를 클릭해 씬에 만듭니다.",
-    "Viewport에 라이트를 배치하고 Modify (또는 Attribute Editor) 패널을 엽니다.",
-    "Modify 탭에서 Color(색)와 Multiplier(세기)를 조정합니다.",
-    "V-Ray Frame Buffer(VFB)에서 IPR(Interactive Production Rendering)을 켜고 결과물을 확인합니다."
+    "Command panel → Create tab → Lights → V-Ray 선택 후 드롭다운에서 VRayAmbientLight를 고른다.",
+    "Viewport에서 클릭하고 드래그해 Light를 배치한다.",
+    "Modify 패널에서 Color와 Intensity를 설정한다.",
+    "Mode를 지정해 Direct나 GI에 미치는 영향을 조절한다."
   ],
   "params": [
     {
@@ -47,25 +45,31 @@
   ],
   "examples": [
     {
-      "title": "실내 건축 렌더링의 어두운 코너 채우기",
+      "title": "실내 어두운 코너 밝히기",
       "steps": [
-        "창가에서 들어오는 빛이 닿지 않는 깊은 실내 공간에 V-Ray Ambient Light를 배치합니다.",
-        "Intensity 값을 낮게 설정하여 과도한 노출을 방지합니다.",
-        "Color를 약간의 푸른빛이나 따뜻한 톤으로 주어 공간의 기본 무드를 잡습니다."
+        "창가 빛이 닿지 않는 깊은 공간에 VRayAmbientLight를 놓는다.",
+        "Intensity를 낮게 설정해 과도한 노출을 방지한다."
       ]
     },
     {
-      "title": "제품 디자인 컷의 암부 디테일 살리기",
+      "title": "GI 레이 제어하기",
       "steps": [
-        "Studio 라이팅 세팅 완료 후 복잡한 파츠 사이의 그림자가 너무 어둡게 뭉칠 때 적용합니다.",
-        "Affect Diffuse를 켜고 Intensity를 미세하게 조절해 어두운 틈새를 부드럽게 밝힙니다.",
-        "Specular는 꺼서 불필요한 인위적 하이라이트가 생기지 않도록 방지합니다."
+        "Mode를 GI로 설정해 간접광에만 Light가 작용하게 만든다.",
+        "GI min distance를 조절해 오브젝트 근접 거리의 영향을 바꾼다."
+      ]
+    },
+    {
+      "title": "카메라 노출 보정하기",
+      "steps": [
+        "VRayPhysicalCamera와 함께 사용할 때 Compensate exposure를 켠다.",
+        "카메라 노출 설정이 주변광 색상에 영향을 주지 않도록 고정한다."
       ]
     }
   ],
   "mistakes": [
-    "Intensity를 너무 높게 설정함 → 씬의 입체감과 깊이감이 사라지고 평면적으로 변합니다. 값을 낮추고 미세하게 조절하세요.",
-    "모든 그림자가 사라짐 → Ambient Light는 전방향 균일광이므로 과다 사용 시 그림자가 지워집니다. 간접광(GI)과 조화롭게 섞어 쓰세요."
+    "VRayAmbientLight가 V-Ray GPU에서 렌더링되지 않음 → V-Ray CPU(Production) 렌더러를 사용한다.",
+    "Intensity를 너무 높게 설정함 → 입체감이 사라지므로 낮게 조절한다.",
+    "물리 카메라 노출과 색상이 틀어짐 → Compensate exposure를 켜서 해결한다."
   ],
   "related": [
     "V-Ray Dome Light",
@@ -86,8 +90,11 @@
   "at": "2026-11-27T02:42:30.934469+00:00",
   "doc_old": "https://docs.chaos.com/display/VMAX/VRayAmbientLight",
   "vid_ok": "2026-12-21T15:12:10+00:00",
-  "improved_at": "2026-12-22T16:37:42.116405+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T08:57:56.408073+00:00",
+  "improve_note": "공식 문서의 UI 경로와 V-Ray GPU 미지원 제약, Mode 설정을 반영해 단계를 바로잡았다.",
   "vid_fit": true,
-  "visuals_at": "2026-12-23T16:40:38+00:00"
+  "visuals_at": "2026-12-23T16:40:38+00:00",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:57:56.408073+00:00",
+  "checked_by": "ai-doc"
 }

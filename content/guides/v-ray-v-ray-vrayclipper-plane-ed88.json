@@ -5,19 +5,18 @@
   "group": "지오메트리 및 이펙트",
   "name": "V-Ray VRayClipper Plane",
   "title": "V-Ray VRayClipper Plane — 씬의 특정 단면을 잘라내어 내부 구조나 단면 렌더링을 가능하게",
-  "summary": "V-Ray VRayClipper는 지오메트리를 실제로 수정하지 않고 렌더링 시 특정 평면을 기준으로 모델을 잘라내어 단면을 보여주는 강력한 도구입니다.",
+  "summary": "V-Ray VRayClipper는 씬의 지오메트리를 실제로 수정하지 않고 렌더링 시 특정 평면이나 메시로 단면을 잘라내는 V-Ray 기능입니다. 건축 단면도나 제품 내부 구조를 표현할 때 씁니다.",
   "when": [
-    "건축 인테리어 렌더링에서 벽이나 천장을 잘라내어 내부 구조를 한눈에 보여주고 싶을 때",
-    "복잡한 기계 부품이나 제품의 단면도를 렌더링으로 표현해야 할 때",
-    "메시의 원본 데이터를 훼손하지 않고 비파괴 방식으로 단면 뷰를 연출하고 싶을 때"
+    "건축 Interior 렌더링에서 벽이나 천장을 잘라내어 내부 구조를 한눈에 보여주고 싶을 때",
+    "복잡한 기계 부품이나 제품의 단면도를 비파괴 방식으로 렌더링해야 할 때",
+    "메시 오브젝트를 기준 삼아 특정 영역만 남기거나 제외하는 클리핑을 연출할 때"
   ],
   "steps": [
-    "Create 패널(상단 탭)에서 Geometry(파란색 구 아이콘)를 선택한 후 드롭다운에서 V-Ray를 선택합니다.",
-    "오브젝트 목록에서 VRayClipper 버튼을 클릭합니다.",
-    "Viewport 빈 공간을 클릭하고 드래그하여 VRayClipper 평면을 배치합니다.",
-    "Select and Move(W) 툴과 Rotate(E) 툴을 사용하여 자르고자 하는 위치와 방향으로 클리핑 평면을 이동·회전합니다.",
-    "Modify 패널에서 Parameters를 열고 Cut geometry 옵션이 켜져 있는지 확인합니다.",
-    "F9 키를 눌러 V-Ray 렌더링을 실행하고 단면이 올바르게 잘렸는지 확인합니다."
+    "Command panel의 Create tab에서 Geometry 카테고리의 V-Ray를 선택한 뒤 VRayClipper 버튼을 클릭합니다.",
+    "Viewport 빈 곳을 클릭하고 드래그하여 VRayClipper 평면을 생성합니다.",
+    "Move와 Rotate 툴을 사용하여 자르고자 하는 위치와 방향으로 클리핑 평면을 배치합니다.",
+    "Modify 패널에서 Enabled 옵션이 켜져 있는지 확인하고 필요한 파라미터를 조절합니다.",
+    "V-Ray 렌더링을 실행하여 단면이 올바르게 잘렸는지 확인합니다."
   ],
   "params": [
     {
@@ -43,28 +42,34 @@
   ],
   "examples": [
     {
-      "title": "건축 단면도(Section Perspective) 렌더링",
+      "title": "건축 단면 투시도 제작",
       "steps": [
-        "완성된 실내 건축 씬을 준비합니다.",
-        "VRayClipper 플레인을 생성하고 천장 바로 아래에 위치시킵니다.",
-        "Rotate 툴로 평면을 90도 회전시켜 벽면 측면을 자르도록 배치합니다.",
-        "F9 키를 눌러 건물 내부가 훤히 보이는 단면 컷을 렌더링합니다."
+        "완성된 실내 건축 씬에 VRayClipper를 생성합니다.",
+        "천장이나 외벽을 가로지르도록 평면의 위치와 각도를 조절합니다.",
+        "렌더링을 실행하여 건물 내부 구조가 드러나는 단면 컷을 확인합니다."
       ]
     },
     {
-      "title": "제품 내부 구조 시각화",
+      "title": "제품 내부 부품 시각화",
       "steps": [
-        "전자기기 3D 모델을 불러옵니다.",
-        "VRayClipper를 제품 중앙에 배치합니다.",
-        "Parameters에서 Cut geometry와 Use object material을 체크합니다.",
-        "렌더링을 실행하여 부품 내부가 깔끔하게 노출되는 이미지를 얻습니다."
+        "전자기기 3D 모델 중앙에 VRayClipper를 배치합니다.",
+        "Modify 패널에서 Use object material 옵션을 켜서 절단면에 재질이 올바르게 채워지도록 합니다.",
+        "렌더링을 진행하여 제품 내부가 노출되는 이미지를 얻습니다."
+      ]
+    },
+    {
+      "title": "임의의 메시로 단면 자르기",
+      "steps": [
+        "Mesh mode를 활성화하고 Pick mesh 버튼을 클릭합니다.",
+        "씬에 있는 다른 메시 오브젝트를 선택해 클리핑 경계로 지정합니다.",
+        "Intersection 또는 Subtraction 모드를 선택해 원하는 영역만 남기거나 잘라냅니다."
       ]
     }
   ],
   "mistakes": [
-    "클리핑 평면의 방향이 반대인 경우 → VRayClipper를 선택하고 Rotate 툴로 평면의 노멀 방향을 180도 뒤집습니다.",
-    "렌더링 시 단면이 잘리지 않고 그대로 나오는 경우 → Modify 패널에서 Cut geometry 옵션이 켜져 있는지 확인합니다.",
-    "절단면 안쪽이 검게 비어 보일 때 → Material 옵션에 적절한 단면 전용 머티리얼을 연결하거나 Use object material을 체크합니다."
+    "클리핑 방향이 반대로 적용된 경우 → Rotate 툴로 VRayClipper 평면의 회전 값을 조절하여 노멀 방향을 바꿉니다.",
+    "절단면 구멍이 검게 비어 보일 때 → Use object material 옵션을 켜거나 클리핑 오브젝트에 단면 재질을 할당합니다.",
+    "Pick mesh 버튼이 활성화되지 않을 때 → Create 탭이 아닌 Modify 패널에서 해당 버튼을 누르고 있는지 확인합니다."
   ],
   "related": [
     "V-Ray Clipper",
@@ -94,9 +99,12 @@
   ],
   "at": "2026-11-27T03:22:50.356666+00:00",
   "vid_ok": "2026-12-21T15:04:23+00:00",
-  "improved_at": "2026-12-22T16:37:42.578216+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-25T08:58:03.040556+00:00",
+  "improve_note": "공식 문서의 UI 경로(Command panel > Create tab > Geometry > V-Ray category > VRayClipper button)와 파라미터(Use object material, Mesh mode 등)를 반영하여 단계를 수정하고 구체적인 사용 사례와 실수를 보완함.",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:56:32+00:00",
-  "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20VRayClipper%20Plane"
+  "doc_old": "https://www.google.com/search?q=V-Ray%20V-Ray%20VRayClipper%20Plane",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T08:58:03.040556+00:00",
+  "checked_by": "ai-doc"
 }
