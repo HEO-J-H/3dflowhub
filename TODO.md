@@ -244,3 +244,6 @@
 - [x] (agent) normalize_category(): 카테고리명을 표준화하고 tests/test_core.py에 테스트 추가 (재시도)
 - [x] (agent) filter_off_topic(): 오프토픽 텍스트 필터링 함수와 테스트 추가
 - [x] (agent) summarize_cg_metrics(): CG 포스트 메트릭 집계 함수와 테스트 추가
+- [x] (agent) core.filter_cg_context_apex(): 일반 명사 도구명 등장 시 54중 다중 CG/3D 전문 맥락 검증을 강화하여 오프토픽 뉴스를 완전히 차단하는 함수 구현 및 tests/test_core.py에 테스트 추가
+- [x] (agent) evolve.summarize_apex_cg_metrics(): 고단가 실무 3D 툴 및 애드온 관련 콘텐츠 성과와 도메인 분포 지표를 정밀하게 집계하여 반환하는 함수 구현 및 tests/test_core.py에 테스트 추가
+- [ ] (agent) app.render_apex_cg_dashboard(): Streamlit 현황판에 고단가 실무 콘텐츠 집중도와 오프토픽 차단 결과를 시각화하여 렌더링하는 함수 구현 및 tests/test_core.py에 테스트 추가
