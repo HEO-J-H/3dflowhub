@@ -1,49 +1,58 @@
 {
-  "title_ko": "Gaussian Splatting 기반 Semantic-ATDOM 논문 발표",
+  "title_ko": "Semantic-ATDOM: UAV 영상 기반 실시간 의미론적 TDOM 생성",
   "title": "Semantic-ATDOM: Open-Vocabulary Semantic Active TDOM Generation from UAV Imagery",
   "url": "https://arxiv.org/abs/2612.40864v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
+    "3DGS",
+    "UAV Imagery",
+    "Semantic TDOM",
+    "Open-Vocabulary Segmentation",
     "Gaussian Splatting",
-    "UAV",
-    "Semantic Segmentation",
-    "SfM",
-    "Orthophoto"
+    "Online SfM"
   ],
-  "summary": "드론 영상에서 온라인 SfM과 3D Gaussian Splatting, 2D 개방형 어휘 세분화를 결합해 실시간으로 의미론적 정사영상 지도를 생성하는 Semantic-ATDOM Framework가 공개되었습니다.",
-  "insight": "온라인 SfM과 증분형 3D Gaussian Splatting 최적화에 계층적 구조를 도입해 대규모 드론 환경에서도 지연 시간을 낮췄습니다. 재난 대응 등 실시간 처리가 요구되는 현장에서 기존 방식보다 향상된 의미론적 정확도를 보여줍니다. 파운데이션 모델의 픽셀 단위 라벨을 신뢰도 가중치 매핑으로 3D 표면에 전달하는 방식을 취합니다.",
+  "summary": "드론 영상 촬영 중 온라인 SfM과 3D Gaussian Splatting(3DGS), 오픈보캐러셔리 2D 세그멘테이션을 결합해 실시간으로 의미론적 True Digital Orthophoto Map(TDOM)을 생성하는 프레임워크입니다.",
+  "insight": "이 기술은 드론 및 항공 촬영 기반 대규모 3D 공간 데이터 구축 Pipeline 수동으로 후가공하던 토지 피복 분류 작업을 자동화할 수 있는 가능성을 보여줍니다. 실무 아티스트와 Engineer는 드론 촬영본으로부터 3D 지형과 의미론적 정보가 결합된 정사영 맵을 실시간으로 얻어 도시 모델링과 GIS 분석 워크플로우를 크게 단축할 수 있을 것으로 기대됩니다.",
   "try_it": [
-    "arXiv:2612.40864 논문 원문을 통해 온라인 SfM과 증분형 3D Gaussian Splatting 결합 구조를 확인한다.",
-    "프로젝트 페이지에 방문하여 대규모 드론 영상 처리 데이터셋과 오픈 뷰캐벌러리 세분화 구현 방식을 검토한다."
+    "프로젝트 웹페이지(https://semantic-atdom.pages.dev/)에 접속하여 Semantic-ATDOM의 데모 결과와 상세 내용을 확인합니다.",
+    "arXiv:2612.40864v1 논문 본문을 참고하여 UAV 영상 기반 3DGS 및 의미론적 융합 파이프라인의 수식과 구조를 연구합니다."
   ],
   "sections": [
     {
-      "heading": "Semantic-ATDOM Framework의 핵심 구조",
-      "body": "Semantic-ATDOM은 온라인 구조생성(SfM)과 증분형 3D Gaussian Splatting 최적화, 2D 개방형 어휘 세분화를 통합하여 실시간으로 의미론적 2D Panorama 지도를 생성합니다. 기초 모델의 픽셀 단위 의미 라벨을 신뢰도 가중치 매핑을 통해 3D 표면에 전달합니다. 드론 영상 취득 과정에서 지연 없는 처리를 달성하는 데 초점을 맞추었습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "재난 대응 등 시간 제약이 큰 응용 분야에서는 드론(UAV) 영상 취득과 동시에 토지 피복 분류(건물, 도로, 식생 등)가 포함된 의미론적 TDOM(True Digital Orthophoto Map)을 실시간으로 생성하는 것이 중요합니다. 하지만 드론 매핑은 깊이 측정 부재, 큰 시점 변화, 제한된 프레임 간 중첩 등 기존 3DGS 기반 실시간 방식의 가정과 달라 정합 오차와 의미론적 충돌이 쉽게 발생합니다."
     },
     {
-      "heading": "다중 뷰 의미론적 라벨 융합 메커니즘",
-      "body": "뷰 간 일치하지 않는 의미론적 라벨 문제를 해결하기 위해 과거와 유입되는 이미지 컨텍스트를 활용합니다. 이를 통해 3D Gaussian의 의미 상태를 점진적으로 업데이트하여 정합성을 높입니다. 여러 시점에서 수집된 데이터의 충돌을 줄이는 데 기여합니다."
+      "heading": "핵심 아이디어",
+      "body": "Semantic-ATDOM은 온라인 구조에서 SfM(Structure from Motion), 계층적 3D Gaussian Splatting(3DGS), 그리고 오픈보캐러셔리(Open-Vocabulary) 2D 세그멘테이션을 결합합니다. 2D 파운데이션 모델의 픽셀 단위 레이블을 신뢰도 가중치 매핑을 통해 3D Gaussian에 전파하며, 다중 뷰 간의 모순을 해결하는 기하학적 의미론적 융합 메커니즘을 도입했습니다."
     },
     {
-      "heading": "정사영상 출력을 위한 휴리스틱 필터링 전략",
-      "body": "안정적인 정사영상 출력을 보장하기 위해 과도한 스케일을 가지거나 뷰 방향 지원이 부족한 Gaussian 요소를 제거하는 휴리스틱 전략을 적용합니다. 이를 통해 노이즈를 줄이고 시각적 정확도를 유지합니다. 불필요한 요소를 걸러내어 최종 결과물의 신뢰성을 확보합니다."
+      "heading": "방법 (단계)",
+      "body": "1) 온라인 SfM과 오픈보캐러셔리 세그멘테이션을 통해 카메라 포즈와 픽셀 레이블을 병렬로 처리합니다. 2) Compositing 가중치(compositing weight)와 경계 가중치(boundary weight)를 사용해 2D 레이블을 3D Gaussian으로 전파하고 관측 지상고(observation support)를 계산합니다. 3) 활성 그룹(active group) 업데이트와 일관성 가중치(consistency weighting)를 통해 다중 뷰 충돌을 해결하며 Dirichlet 농도 파라미터 기반의 상태를 갱신합니다. 4) 스케일 및 시점 방향 필터링을 거쳐 RGB TDOM과 완벽히 정렬된 의미론적 정사영 맵을 렌더링합니다."
     },
     {
-      "heading": "실내 및 대규모 드론 장면에 대한 실험 결과",
-      "body": "실내 장면에서 최신 기법들과 경쟁력 있는 성능을 보여주며, 대규모 드론 촬영 장면에서는 의미론적 정확도와 이미지당 처리 지연 시간 측면에서 기존 접근 방식들을 지속적으로 능가합니다. 제한된 시간 내에 대규모 공간을 파악해야 하는 조건에서 실효성을 입증했습니다."
+      "heading": "결과 (논문 수치)",
+      "body": "실험 결과, 제안하는 Framework는 실내 장면에 최신 기법들과 경쟁력 있는 성능을 보였으며, 대규모 UAV 장면에서는 의미론적 정확도(semantic accuracy)와 이미지당 처리 지연(per-image latency) 측면에서 기존 접근 방식들을 일관되게 능가했습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "드론 영상 특유의 넓은 시점 변화와 제한된 오버랩 구간, 그리고 복잡한 지형의 경계면 처리에서 여전히 오차가 발생할 수 있으며, 진화하는 3DGS Topology 변화에 따른 실시간 동기화 부하를 지속적으로 관리해야 합니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "프로젝트 페이지(https://semantic-atdom.pages.dev/)가 공개되어 있으며, 논문 본문 및 구현과 관련된 Source Code는 arXiv:2612.40864v1을 통해 발표되었습니다."
     }
   ],
   "faq": [
     {
-      "q": "Semantic-ATDOM은 어떤 문제를 해결하기 위한 기술인가요?",
-      "a": "드론 영상에서 재난 대응 등에 필수적인 근실시간 의미론적 정사영상(True TDOM) 생성을 위해 활성 및 저지연 처리를 수행하는 프레임워크입니다."
+      "q": "Semantic-ATDOM은 어떤 입력 데이터를 기반으로 동작합니까?",
+      "a": "UAV(드론) 영상 및 이를 통한 온라인 SfM(Structure from Motion) 카메라 포즈, 그리고 오픈보캐러셔리 2D 세그멘테이션 모델의 픽셀 단위 레이블을 입력으로 사용합니다."
     },
     {
-      "q": "어떤 기술 요소들이 결합되어 있나요?",
-      "a": "온라인 SfM, 증분형 3D Gaussian Splatting 최적화, 2D 개방형 어휘 세분화 기술이 통합되어 있습니다."
+      "q": "다중 뷰 간의 의미론적 충돌이나 노이즈는 어떻게 해결하나요?",
+      "a": "Compositing 및 경계 가중치를 활용한 2D-to-3D 레이블 전송과 함께, 활성 그룹(active group) 내 뷰 둥록 및 Jensen-Shannon 다이버전스 기반의 일관성 가중치(consistency weighting)를 적용하여 과거 이력과의 충돌을 줄이고 상태를 갱신합니다."
     }
   ],
   "media": {
@@ -56,5 +65,16 @@
   "img_tried": true,
   "enriched": "2026-12-25",
   "img_ok": "2026-12-25T16:38:37+00:00",
-  "vid_ok": "2026-12-25T16:38:38+00:00"
+  "vid_ok": "2026-12-25T16:38:38+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-25T16:48:24+00:00"
 }

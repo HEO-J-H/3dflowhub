@@ -1,0 +1,74 @@
+{
+  "title_ko": "컴팩트하고 통합된 피드포워드 4D Gauss Splatting",
+  "title": "Compact and Unified Feed-Forward 4D Gaussian Splatting",
+  "url": "https://arxiv.org/abs/2612.40687v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "4D Gaussian Splatting",
+    "Feed-Forward",
+    "Autoregressive",
+    "Dynamic Scene Reconstruction",
+    "Multi-View"
+  ],
+  "summary": "본 논문은 카메라 위치를 모르는 다중 뷰 비디오에서 길고 일관성 있는 4D Gauss Splatting(4DGS) 표현을 효율적으로 재구성하는 피드포워드 Framework를 제안합니다.",
+  "insight": "본 연구의 피드포워드 4DGS 재구성 및 청크 간 Gauss 재사용 기법이 향후 실시간 가상 프로덕션이나 스포츠 중계 등에서 대규모 동적 장면을 가볍고 빠르게 처리하는 파이프라인의 기초 기술로 활용될 수 있는 가능성이 있습니다. 카메라 위치 추정 없이도 긴 영상에서 파라미터를 공유할 수 있다면 실무 작업에서 최적화 소요 시간을 크게 줄일 수 있을 것으로 기대됩니다.",
+  "try_it": [],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "기존의 4D Gaussian Splatting(4DGS) 방법들은 개별 장면에 대한 최적화가 필요하여 재구성 지연과 연산 비용이 큽니다. 최근의 피드포워드 방식들은 긴 다중 뷰 시퀀스에서 공간·시간적 일관성을 유지하기 어렵거나, 픽셀 정렬된 예측으로 인해 중복된 Gauss를 반복 생성하는 문제가 있습니다. 본 연구는 카메라 위치를 모르는(pose-free) 입력에서 카메라 파라미터를 공유하고 시간 청크를 통합하여 컴팩트한 4D 장면을 재구성하고자 합니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "첫째, 전체 시퀀스에 걸친 전역 어텐션(global attention)의 연산 부담을 피하기 위해 청크 단위 처리와 키-값(KV) 캐시를 결합한 자기회귀(autoregressive) 재구성 방식을 도입합니다. 둘째, 비디오 압축의 예측 및 보정 원리에서 영감을 받아, 재구성 오차가 필요한 곳에만 새로운 Gauss를 할당하고 이전에 재구성된 Gauss를 재사용하여 중복을 줄입니다."
+    },
+    {
+      "heading": "방법 (단계)",
+      "body": "1) 고정된 카메라와 다중 뷰 비디오 프레임을 청크 단위로 분할하여 입력합니다. 2) 지오메트리 브랜치와 어피어런스 브랜치를 분리하여 각각 깊이 언프로젝션과 2x2 패치당 하나의 Gauss를 예측합니다. 3) 모션 브랜치를 통해 전후방 선형 및 각속도를 예측하고 비대칭 가시성을 모델링합니다. 4) 참조 메모리와 이전 메모리를 담은 KV 캐시를 통해 청크 간 공간 및 시간적 일관성을 유지합니다. 5) 오차 유도형 Gauss 선택을 통해 청크 내부 및 청크 간에 필요한 Gauss만 유지하고 재사용합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "N3DV 및 ExoRecon 데이터셋에서 NoPo4D 대비 93%~95% 더 적은 Gauss를 사용하면서도 더 높은 PSNR을 달성했습니다. 구체적으로 N3DV에서 NoPo4D보다 95.2% 적은 Gauss를 사용하며 0.53 dB 높은 PSNR을 기록했고, ExoRecon에서는 93% 적은 Gauss로 1.82 dB 높은 PSNR을 보였습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "N3DV에서 SSIM과 LPIPS 측면에서 약간의 비용(성능 저하)이 발생할 수 있으며, 논문 본문에서는 긴 시퀀스의 청크 경계에서 발생하는 떨림을 줄이기 위한 노력을 다루고 있으나 모든 복잡한 동적 환경에서의 완벽한 한계 극복 여부에 대해서는 추가적인 검토가 필요합니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문 본문에서 별도의 공식 코드 저장소 링크나 오픈소스 코드 주소는 명시되어 있지 않으며, 주로 N3DV 및 ExoRecon 데이터셋을 사용한 실험 결과를 보고합니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "본 Framework는 어떤 카메라 설정의 비디오를 입력으로 사용합니까?",
+      "a": "정적이고 동기화된 카메라로 촬영된, 카메라 위치가 알려지지 않은(unposed) 다중 뷰 비디오를 입력으로 사용합니다."
+    },
+    {
+      "q": "청크 간 공간 및 시간적 일관성을 유지하기 위해 어떤 메모리를 사용합니까?",
+      "a": "참조 청크의 컨텍스트를 유지하는 참조 메모리와 직전 청크의 컨텍스트를 유지하는 이전 메모리를 결합한 키-값(KV) 캐시를 사용합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.40687v1/figs/teaser2.jpg",
+    "video": ""
+  },
+  "collected_at": "2026-12-25T16:48:09.632940+00:00",
+  "notion_id": "",
+  "id": "2026-12-25-934a8be3b2aef3be",
+  "img_tried": true,
+  "enriched": "2026-12-25",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-25T16:48:34+00:00"
+}

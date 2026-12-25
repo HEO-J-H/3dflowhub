@@ -1,5 +1,5 @@
 {
-  "title_ko": "Gaussian Splatting SLAM 논문 — HyViGS-SLAM",
+  "title_ko": "HyViGS-SLAM: 고전적 VIO와 기하 기초 모델을 결합한 Hybrid GS-SLAM",
   "title": "HyViGS-SLAM: Hybrid Gaussian Splatting SLAM with Classical Visual-Inertial Estimation and Geometric Foundation Model",
   "url": "https://arxiv.org/abs/2612.41122v1",
   "domain": "AI 3D",
@@ -9,38 +9,48 @@
     "Gaussian Splatting",
     "SLAM",
     "Visual-Inertial",
-    "Geometric Foundation Model",
-    "3D Reconstruction"
+    "Foundation Model",
+    "3DGS"
   ],
-  "summary": "HyViGS-SLAM은 고전적 비주얼-인어셜 추정 방식과 기하학적 파운데이션 모델을 결합해 메모리 사용량과 연산 속도를 대폭 개선한 Hybrid Gaussian Splatting SLAM 시스템입니다.",
-  "insight": "VINGS-Mono 및 VIGS-SLAM 대비 ORI 시퀀스에서 최대 3.02배의 프레임 레이트를 기록하고 피크 GPU 메모리를 57.9%~71.8% 절감했습니다. 실시간 고정밀 3D 맵핑 연산 부하를 줄여야 하는 Robotics 및 가상 공간 스캔 Pipeline 주목할 만한 접근입니다.",
-  "try_it": [],
+  "summary": "HyViGS-SLAM은 고전적인 시각-관성 추정(Visual-Inertial Estimation)과 기하 기초 모델(GFM)을 비동기식으로 결합하여 렌더링 품질과 연산 효율을 높인 새로운 3D Gaussian Splatting SLAM 시스템입니다.",
+  "insight": "이 연구의 비동기 아키텍처와 배치 단위 Gaussian 매핑 기법은 향후 실시간 3D 스캔 및 Robotics 분야에서 무거운 딥러닝 추론의 부하를 줄이면서도 고품질의 3D Gaussian Splatting(3DGS) 지도를 만드는 표준적인 접근법 중 하나로 자리 잡을 가능성이 있습니다. 실무 아티스트와 개발자 관점에서도 실시간 모바일 3D 매핑이나 현장 스캔 도구의 효율성을 크게 끌어올리는 참고 사례가 될 수 있습니다.",
+  "try_it": [
+    "저자 소스 코드 저장소 방문 https://geneta2580.github.io/HyViGS-SLAM.io/ 추후 코드가 릴리스되면 소스 코드와 구현 상세를 확인할 수 있습니다."
+  ],
   "sections": [
     {
-      "heading": "HyViGS-SLAM의 비동기 Hybrid 아키텍처",
-      "body": "기존 Gaussian Splatting 기반 SLAM은 렌더링 품질과 실시간 처리 속도 사이의 균형을 잡기 어려웠습니다. HyViGS-SLAM은 고전적 비주얼-인어셜 추정기로 실시간 포즈를 산출하고, 기하학적 파운데이션 모델이 피드포워드 추론으로 밀집된 기하학적 사전 정보를 제공하는 비동기 구조를 채택했습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존 3D Gaussian Splatting(3DGS) 기반 SLAM 시스템은 고품질 렌더링과 밀집 지도 구축이 가능하지만, 위치 추정 정확도, 렌더링 품질, 연산 효율성의 균형을 맞추기 어렵습니다. 고전적 스파스 SLAM은 효율적인 위치 추정만 제공하고 Gaussian 매핑에 필요한 기하학적 사전 정보(Geometric Priors)가 부족하며, 학습 기반 밀집 시각 추정은 과도한 연산 비용을 요구하는 한계가 있습니다."
     },
     {
-      "heading": "배치 단위 맵 확장과 밀도 제어",
-      "body": "연산 효율을 극대화하기 위해 Gaussian 맵 확장과 최적화를 배치 단위로 구성했습니다. 또한 맵핑 과정에서 밀도 제어와 최적화 반복 횟수를 분리하여 불필요한 연산 부하를 줄였습니다."
+      "heading": "핵심 아이디어",
+      "body": "위치 추정(Camera Tracking), 밀집 기하 예측, Gaussian 매핑을 세 개의 비동기 모듈로 분리합니다. 고전적 시각-관성 추정기(PyVINS)가 고주파수(High-frequency)로 카메라 위치를 추정하고, 기하 기초 모델(DA3)이 배치 단위로 밀집 기하학적 사전 정보를 예측하여 Gaussian 맵의 초기화와 최적화를 효율화합니다."
     },
     {
-      "heading": "실제 데이터셋 성능 검증 결과",
-      "body": "다양한 실환경 데이터셋 실험에서 경쟁력 있는 위치 추정 정확도와 고품질 렌더링을 동시에 입증했습니다. 특히 ORI 시퀀스 R03-R05 기준 기존 VINGS-Mono 및 VIGS-SLAM 대비 2.36배에서 3.02배 높은 프레임 레이트를 달성했습니다."
+      "heading": "방법 (단계)",
+      "body": "1) 고전적 시각-관성 추정기가 스파스 시각 관측과 IMU preintegration을 결합해 실시간으로 메트릭 카메라 포즈를 계산합니다. 2) 카메라 모션 조건에 따라 Keyframe을 선별하고 Depth Anything 3(DA3)을 통해 깊이와 신뢰도 맵을 예측합니다. 3) Umeyama 메서드를 사용하여 예측된 카메라 센터를 VIO 카메라 센터에 정렬해 메트릭 스케일을 복원합니다. 4) 배치 단위의 맵 확장과 최적화를 수행하며 밀도 제어를 최적화 예산과 분리하여 중복 Gaussian Primitive를 줄입니다."
     },
     {
-      "heading": "GPU 메모리 효율성",
-      "body": "기하학적 파운데이션 모델과 고전적 추정 방식의 결합 덕분에 연산 및 메모리 요구량이 크게 감소했습니다. 실제 테스트에서 피크 GPU 메모리 사용량이 기존 시스템 대비 57.9%에서 71.8%까지 낮아진 것으로 나타났습니다."
+      "heading": "결과 (논문 수치)",
+      "body": "ORI 데이터셋 R03~R05 시퀀스에서 HyViGS-SLAM은 VINGS-Mono 및 VIGS-SLAM 대비 2.36배~3.02배 수준의 보고된 프레임 레이트를 달성했으며, 보고된 피크 GPU 메모리 사용량을 57.9%~71.8% 절감했습니다."
+    },
+    {
+      "heading": "Limitations · 아직 못 하는 것",
+      "body": "논문에서는 실내외 실제 데이터셋에서의 성능을 입증했으나, 극도로 동적인 환경이나 센서 유실이 빈번한 극한의 환경에서의 강건성에 대해서는 추가적인 검증이 필요할 수 있습니다."
+    },
+    {
+      "heading": "코드 · 데이터 공개 여부",
+      "body": "저자들은 소스 코드를 공개할 예정이며, 공개 주소는 https://geneta2580.github.io/HyViGS-SLAM.io/ 입니다."
     }
   ],
   "faq": [
     {
-      "q": "HyViGS-SLAM은 어떤 기술들을 결합했나요?",
-      "a": "고전적 비주얼-인어셜(Visual-Inertial) 위치 추정 방식과 밀집 기하학적 사전 정보를 생성하는 기하학적 파운데이션 모델(GFM)을 비동기 구조로 결합한 Gaussian Splatting SLAM 시스템입니다."
+      "q": "HyViGS-SLAM은 카메라 포즈 추정을 어떻게 처리하나요?",
+      "a": "GTSAM 기반의 슬라이딩 Windows 최적화를 사용하는 고전적 시각-관성 추정기(PyVINS)를 통해 고주파수로 메트릭 카메라 포즈를 추정합니다."
     },
     {
-      "q": "기존 Gaussian Splatting SLAM과 비교해 어떤 점이 개선되었나요?",
-      "a": "ORI 시퀀스 R03-R05 테스트에서 기존 VINGS-Mono 및 VIGS-SLAM 대비 최대 3.02배 빠른 프레임 레이트를 보여주며, 피크 GPU 메모리 사용량은 최대 71.8%까지 줄였습니다."
+      "q": "밀집 기하 예측에는 어떤 모델이 사용되었나요?",
+      "a": "Depth Anything 3(DA3) 기하 기초 모델(GFM)을 사용하여 배치 단위로 깊이 맵과 신뢰도 맵을 예측합니다."
     }
   ],
   "media": {
@@ -51,5 +61,16 @@
   "notion_id": "",
   "id": "2026-12-25-bdf0a055da828d87",
   "img_tried": true,
-  "img_ok": "2026-12-25T16:28:19+00:00"
+  "img_ok": "2026-12-25T16:28:19+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-25T16:48:29+00:00"
 }
