@@ -1,0 +1,18 @@
+<!-- TITLE: C3Splat - Gaussian Splatting 압축 기술 연구 | TAGS: Gaussian Splatting,3D 압축,DL3DV-Benchmark,CodecSplat,인과 엔트로피 모델,연구·논문 | CATEGORY: AI 3D/가우시안 스플래팅 | NOTION:  -->
+<p style="font-size:1.05em;"><b>한 줄 요약</b> — C3Splat은 피드포워드 3D Gaussian Splatting 모델에서 뷰 간 중복성을 줄이기 위해 인과적 교차 뷰 압축 방식을 제안하는 연구입니다.</p>
+<p style="color:#888;">분류: AI 3D › 가우시안 스플래팅 › 연구·논문</p>
+<h2>C3Splat Framework와 인과적 교차 뷰 압축</h2>
+<p>기존 피드포워드 3D Gaussian Splatting 압축 기법들은 뷰별 중간 피처를 독립적으로 엔트로피 코딩하여 뷰 간 기하학적 상관관계를 충분히 활용하지 못했습니다. C3Splat은 각 뷰의 엔트로피 모델이 이전에 디코딩된 뷰와 디코더가 이용 가능한 기하학적 정보를 조건부로 삼도록 설계되었습니다.</p>
+<h2>깊이 예측과 카메라 Geometry을 활용한 피처 정렬</h2>
+<p>이 Framework는 예측된 깊이와 카메라 Geometry을 사용하여 디코딩된 기준 피처를 현재 뷰에 정렬합니다. 공간적 신뢰성에 따라 기준을 적응적으로 집계하고, 기존의 단일 뷰 계층적 사전 확률과 결합하여 산술 코딩에 사용되는 확률 분포를 개선합니다.</p>
+<h2>DL3DV-Benchmark 성능 결과와 비트레이트 절감</h2>
+<p>8뷰 DL3DV-Benchmark에서 C3Splat은 CodecSplat 대비 PSNR BD-rate -21.26%를 달성했습니다. 비트레이트 절감 효과는 기하학적 뷰 중첩과 강한 상관관계를 보이며, 입력 뷰 수가 증가할수록 더 커지는 경향을 확인했습니다.</p>
+<h2>💡 에디터 코멘트</h2>
+<blockquote style="border-left:4px solid #4a90e2;padding:8px 14px;">DL3DV-Benchmark에서 CodecSplat 대비 PSNR BD-rate -21.26% 성능 향상을 기록하며 데이터 용량을 줄입니다. 멀티뷰 기반 Gaussian Splatting 데이터 전송 및 저장 용량을 최적화해야 하는 실무 환경에서 적용 가능성을 검토할 수 있습니다.</blockquote>
+<h2>❓ 자주 묻는 질문</h2>
+<p><b>Q. C3Splat은 어떤 문제를 해결하나요?</b><br/>A. 피드포워드 3D Gaussian Splatting 압축 과정에서 뷰별 레이턴트 스트림이 독립적으로 엔트로피 코딩되면서 발생하는 뷰 간 중복성 활용 부족 문제를 해결합니다.</p>
+<p><b>Q. CodecSplat과 비교해 어떤 성능 차이가 있나요?</b><br/>A. 8뷰 DL3DV-Benchmark 환경에서 CodecSplat 대비 PSNR BD-rate 기준 -21.26% 향상된 압축 효율을 보여줍니다.</p>
+<h2>📚 함께 보면 좋은 글</h2>
+<ul><li><a href="https://3dflowhub.kr/p/2026-12-25-41bf58d43728f96d.html">Group-Splat: 노이즈에 강건한 3D 장면 분할을 위한 양자화된 Gauss 피처</a></li><li><a href="https://3dflowhub.kr/p/2026-12-24-47375ad21adfbd9b.html">EViL: 3D Gaussian Splatting을 위한 Tomographic Error-Volume 기반 </a></li><li><a href="https://3dflowhub.kr/p/2026-12-24-5281fd49d3c18e22.html">WorldVerse: 다양한 시점과 궤적을 통합하는 생성형 3D 월드 모델</a></li></ul>
+<hr/><p>원문:<a href="https://arxiv.org/abs/2612.41138v1" target="_blank" rel="noopener nofollow">C$^3$Splat: Causal Cross-View Compression for Feed-Forward 3D Gaussian Splatting</a></p>
+<p style="color:#999;font-size:0.85em;">본 글은 3dflowhub가 원문을 요약·번역한 큐레이션 콘텐츠입니다.</p>

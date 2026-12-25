@@ -1,0 +1,58 @@
+{
+  "title_ko": "C3Splat - Gaussian Splatting 압축 기술 연구",
+  "title": "C$^3$Splat: Causal Cross-View Compression for Feed-Forward 3D Gaussian Splatting",
+  "url": "https://arxiv.org/abs/2612.41138v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "Gaussian Splatting",
+    "3D 압축",
+    "DL3DV-Benchmark",
+    "CodecSplat",
+    "인과 엔트로피 모델"
+  ],
+  "summary": "C3Splat은 피드포워드 3D Gaussian Splatting 모델에서 뷰 간 중복성을 줄이기 위해 인과적 교차 뷰 압축 방식을 제안하는 연구입니다.",
+  "insight": "DL3DV-Benchmark에서 CodecSplat 대비 PSNR BD-rate -21.26% 성능 향상을 기록하며 데이터 용량을 줄입니다. 멀티뷰 기반 3D Gaussian Splatting 데이터 전송 및 저장 용량을 최적화해야 하는 환경에서 도입을 검토할 수 있습니다. 입력 뷰 수가 늘어날수록 비트레이트 절감 폭이 커지므로, 다중 시점 데이터셋을 다룰 때 유리한 결과를 냅니다.",
+  "try_it": [
+    "DL3DV-Benchmark 기반의 8뷰 테스트 환경에서 CodecSplat과 C3Splat의 비트레이트 및 품질 지표를 비교합니다.",
+    "입력 뷰 수의 변화에 따른 기하학적 뷰 중첩과 비트레이트 절감율의 상관관계를 분석합니다."
+  ],
+  "sections": [
+    {
+      "heading": "C3Splat Framework와 인과적 교차 뷰 압축",
+      "body": "기존 피드포워드 3D Gaussian Splatting 압축 기법들은 뷰별 중간 피처를 독립적으로 엔트로피 코딩하여 뷰 간 기하학적 상관관계를 충분히 활용하지 못했습니다. C3Splat은 각 뷰의 엔트로피 모델이 이전에 디코딩된 뷰와 디코더가 이용 가능한 기하학적 정보를 조건부로 삼도록 설계되었습니다."
+    },
+    {
+      "heading": "깊이 예측과 카메라 Geometry을 활용한 피처 정렬",
+      "body": "이 Framework는 예측된 깊이와 카메라 Geometry을 사용하여 디코딩된 기준 피처를 현재 뷰에 정렬합니다. 공간적 신뢰성에 따라 기준을 적응적으로 집계하고, 기존의 단일 뷰 계층적 사전 확률과 결합하여 산술 코딩에 사용되는 확률 분포를 개선합니다."
+    },
+    {
+      "heading": "DL3DV-Benchmark 성능 결과와 비트레이트 절감",
+      "body": "8뷰 DL3DV-Benchmark에서 C3Splat은 CodecSplat 대비 PSNR BD-rate -21.26%를 달성했습니다. 비트레이트 절감 효과는 기하학적 뷰 중첩과 강한 상관관계를 보이며, 입력 뷰 수가 증가할수록 더 커지는 경향을 확인했습니다."
+    },
+    {
+      "heading": "교차 뷰 인과적 엔트로피 모델링의 구조적 특징",
+      "body": "이 연구는 멀티뷰 특징 스트림을 독립적으로 처리하는 한계를 극복하기 위해 제안되었습니다. 디코딩 순서에 따른 뷰 간 종속성을 엔트로피 모델에 반영하여 압축률을 극대화합니다. 결과적으로 3D Gaussian Splatting 표현의 전송 부하를 낮추는 방향을 제시합니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "C3Splat은 어떤 문제를 해결하나요?",
+      "a": "피드포워드 3D Gaussian Splatting 압축 과정에서 뷰별 레이턴트 스트림이 독립적으로 엔트로피 코딩되면서 발생하는 뷰 간 중복성 활용 부족 문제를 해결합니다."
+    },
+    {
+      "q": "CodecSplat과 비교해 어떤 성능 차이가 있나요?",
+      "a": "8뷰 DL3DV-Benchmark 환경에서 CodecSplat 대비 PSNR BD-rate 기준 -21.26% 향상된 압축 효율을 보여줍니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.41138v1/intro.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-25T16:08:38.127206+00:00",
+  "notion_id": "",
+  "id": "2026-12-25-4bd800b5b6706076",
+  "img_tried": true,
+  "enriched": "2026-12-25"
+}
