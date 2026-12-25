@@ -5,18 +5,19 @@
   "group": "리깅",
   "name": "Orient Joints",
   "title": "Orient Joint — 축 정리",
-  "summary": "Maya Orient Joint 기능은 뼈대 계층 구조의 회전 축을 정렬하여 애니메이션 시 관절이 뒤틀리는 현상을 막는 리깅 작업 도구입니다. 캐릭터 팔다리 본을 심거나 미러링한 뒤 축 방향을 일치시킬 때 씁니다.",
+  "summary": "Maya Orient Joint 기능은 본의 로컬 회전 축을 자동으로 정렬하여 애니메이션 시 관절이 뒤틀리는 현상을 막는 리깅 도구입니다. 캐릭터 팔다리 본을 심거나 계층 구조를 정리할 때 씁니다.",
   "when": [
-    "캐릭터 리깅 과정에서 팔과 다리의 관절 축 방향을 통일할 때",
-    "FK/IK 전환 시 관절이 원치 않는 방향으로 튀는 문제를 잡을 때",
-    "미러링 작업 이후 반대쪽 본의 회전 축이 뒤바뀌었을 때"
+    "캐릭터 리깅 과정에서 팔다리 본의 로컬 회전 축 방향을 일치시킬 때",
+    "계층 구조가 복잡한 본 세트에 일관된 축 정렬 설정을 적용할 때",
+    "미러링 작업 이후 자식 본까지 포함해 회전 축을 한꺼번에 정리할 때"
   ],
   "steps": [
-    "상단 메뉴 세트를 Rigging으로 바꾼다.",
-    "Viewport나 Outliner에서 축을 정렬할 Joint 계층을 고른다.",
-    "Skeleton → Orient Joint 옵션 박스를 연다.",
-    "Primary Axis와 Secondary Axis 값을 목적에 맞게 지정한다.",
-    "Apply를 눌러 회전 축을 정렬하고 Viewport에서 XYZ 방향을 확인한다."
+    "Viewport나 Outliner에서 로컬 회전 축을 정렬할 본을 선택한다.",
+    "Display 메뉴 세트를 열거나 상단 메뉴에서 Display → Transform Display → Local Rotation Axes 경로를 골라 현재 본의 로컬 회전 축을 화면에 띄운다.",
+    "상단 메뉴 세트를 Rigging으로 바꾼다(Hotkey F3).",
+    "Skeleton → Orient Joint 항목의 옵션 상자 아이콘을 누른다.",
+    "Orient Joint Options 창에서 필요한 축과 자식 본 포함 여부 설정을 바꾼다.",
+    "Orient 버튼을 눌러 회전 축을 정렬하고 옵션 창을 닫거나, Apply 버튼을 눌러 창을 유지한 채 적용한다."
   ],
   "params": [
     {
@@ -40,34 +41,32 @@
     {
       "title": "팔 관절 축 일괄 정렬",
       "steps": [
-        "어깨부터 손목까지 이어지는 팔 본 계층 구조를 선택한다.",
+        "어깨부터 손목까지 이어지는 팔 본 계층 구조에서 기준 본을 선택한다.",
+        "Skeleton → Orient Joint 옵션 창을 열고 원하는 축 방향을 설정한다.",
+        "Orient Children of Selected Joints 옵션을 켜서 하위 본까지 한 번에 맞춘 뒤 Apply를 누른다."
+      ]
+    },
+    {
+      "title": "하위 본까지 한 번에 정렬하기",
+      "steps": [
+        "정렬할 계층 구조의 최상단 루트 본을 선택한다.",
         "Skeleton → Orient Joint 옵션 창을 연다.",
-        "Primary Axis를 x, Secondary Axis를 y로 설정한다.",
-        "Apply를 눌러 팔꿈치가 한쪽으로 접히도록 축을 맞춘다."
+        "Orient Children of Selected Joints 옵션을 활성화하여 전체 하위 본의 회전 축을 통일한다."
       ]
     },
     {
-      "title": "다리 미러링 후 축 수정",
+      "title": "옵션 창 유지하며 수치 조정하기",
       "steps": [
-        "오른쪽 다리 본을 복사해 미러링한 뒤 해당 본들을 선택한다.",
-        "Skeleton → Orient Joint 옵션을 연다.",
-        "양쪽 다리의 방향이 맞도록 Secondary Axis 옵션을 조정한다.",
-        "Apply를 눌러 회전 축 대칭을 맞춘다."
-      ]
-    },
-    {
-      "title": "하위 본 일괄 정렬",
-      "steps": [
-        "척추의 최상단 루트 본을 선택한다.",
-        "Skeleton → Orient Joint 옵션에서 Orient Children of Selected Joints를 켠다.",
-        "Apply를 눌러 모든 하위 본의 축을 한 번에 정렬한다."
+        "정렬 대상 본을 선택하고 Skeleton → Orient Joint 옵션을 연다.",
+        "설정값을 입력한 뒤 Apply 버튼을 눌러 결과를 확인한다.",
+        "필요하면 옵션을 바꿔가며 여러 본에 반복 적용한다."
       ]
     }
   ],
   "mistakes": [
-    "축 정렬 후 본이 엉뚱한 방향으로 회전함 → Modify → Freeze Transformations를 먼저 적용한 뒤 Orient Joint를 실행한다.",
-    "IK를 켰을 때 팔다리가 반대로 꺾임 → Secondary Axis 설정이 잘못된 상태이므로 본의 방향을 확인하고 다시 정렬한다.",
-    "미러링 후 한쪽 본의 축이 뒤집힘 → Orient Joint 옵션에서 보조 축 방향을 반대 값으로 바꿔 적용한다."
+    "Orient Joint를 실행했는데 축이 원하지 않는 방향으로 정렬됨 → Orient Joint Options에서 Primary Axis와 Secondary Axis 설정값을 다시 확인한다.",
+    "선택한 본 하나만 정렬되고 하위 본은 그대로임 → Orient Joint Options에서 Orient Children of Selected joints 옵션을 켠 뒤 다시 적용한다.",
+    "설정을 바꾼 뒤 창이 바로 닫혀버림 → Orient 대신 Apply 버튼을 눌러 옵션 창을 켠 채로 수치를 조정한다."
   ],
   "related": [
     "Maya Joint",
@@ -99,10 +98,13 @@
     "Orient Joint"
   ],
   "at": "2026-11-10T02:40:36.524710+00:00",
-  "improved_at": "2026-12-22T04:55:24.892466+00:00",
-  "improve_note": "문단 연결어미와 반복 표현을 다듬고 한국어 어색함을 정돈함",
+  "improved_at": "2026-12-25T00:46:19.357142+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 메뉴 경로와 단계별 실행 과정을 정확하게 수정함",
   "vid_ok": "2026-12-21T17:52:03+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Orient%20Joints"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Orient%20Joints",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T00:46:19.357142+00:00",
+  "checked_by": "ai-doc"
 }

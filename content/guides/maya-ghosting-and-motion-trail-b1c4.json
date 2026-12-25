@@ -5,18 +5,18 @@
   "group": "애니메이션",
   "name": "Ghosting and Motion Trail",
   "title": "Motion Trail",
-  "summary": "Maya Ghosting과 Motion Trail은 애니메이션 캐릭터의 잔상과 이동 경로를 Viewport에 표시해 타이밍과 궤적을 수정하는 기능입니다. 점프 동작이나 투사체 궤적을 정교하게 다듬을 때 씁니다.",
+  "summary": "Maya Ghosting Editor와 Motion Trail로 애니메이션 잔상과 이동 경로를 Viewport에 표시해 타이밍과 포즈를 수정합니다. 점프 동작이나 오브젝트의 궤적을 정교하게 다듬을 때 씁니다.",
   "when": [
     "캐릭터의 점프나 달리기 동작 타이밍과 간격을 확인할 때",
-    "투사체의 비행 궤적을 수정할 때",
-    "포징 사이의 간지와 호를 분석할 때"
+    "애니메이션 Keyframe 사이의 포즈 변화를 비교할 때",
+    "오브젝트의 이동 궤적과 간격을 시각적으로 분석할 때"
   ],
   "steps": [
-    "애니메이션이 적용된 오브젝트나 본을 선택한다.",
-    "메뉴바에서 Animate → Create Editable Motion Trail 또는 Visualize → Ghost Selected를 실행한다.",
-    "모션 트레일의 경우 Viewport에 나타난 포인트를 드래그해 경로를 수정한다.",
-    "고스팅의 경우 Timeline을 재생해 잔상 간격을 확인한다.",
-    "어트리뷰트 에디터에서 프레임 범위와 간격 옵션을 조정한다."
+    "애니메이션 메뉴 세트(F4)에서 Visualize → Ghost Editor를 실행한다.",
+    "씬에서 애니메이션이 적용된 오브젝트를 선택한다.",
+    "Ghosting Editor 창에서 Create Ghost from Selection을 클릭해 잔상을 생성한다.",
+    "Ghost mode 아이콘을 골라 현재 프레임 기준 앞뒤 잔상 표시 방식을 설정한다.",
+    "Timeline을 재생하며 Viewport에 나타난 잔상과 궤적을 확인한다."
   ],
   "params": [
     {
@@ -42,34 +42,34 @@
   ],
   "examples": [
     {
-      "title": "공이 튀어 오르는 포물선 궤적 수정",
+      "title": "캐릭터 점프 동작의 잔상 간격 분석",
       "steps": [
-        "공 오브젝트를 선택하고 Create Editable Motion Trail을 실행한다.",
-        "Viewport에 나타난 포물선 커브의 포인트를 선택한다.",
-        "이동 툴을 사용해 높이와 위치를 미세 조정해 호를 만든다."
+        "애니메이션이 적용된 캐릭터 리그를 선택한다.",
+        "Ghosting Editor를 열고 Ghost Before & After 모드를 활성화한다.",
+        "Timeline을 재생하며 최고점 전후의 잔상 간격을 확인한다."
       ]
     },
     {
-      "title": "캐릭터 점프 동작의 타이밍 분석",
+      "title": "지오메트리 고스팅 설정 변경",
       "steps": [
-        "캐릭터의 루트 본을 선택한다.",
-        "Visualize 메뉴에서 Ghost Selected를 활성화한다.",
-        "Timeline을 재생하며 최고점에서의 잔상 간격을 확인한다."
+        "Ghosting Editor의 Object Type Behavior에서 원하는 구성 요소 옵션을 켠다.",
+        "Include Hierarchy를 켜서 하위 계층까지 한 번에 잔상을 만든다.",
+        "Create Ghost from Selection을 눌러 Viewport에 잔상을 적용한다."
       ]
     },
     {
-      "title": "무기 휘두르기 궤적 점검",
+      "title": "Keyframe 기반 잔상 생성",
       "steps": [
-        "무기 오브젝트를 선택하고 모션 트레일을 생성한다.",
-        "프레임별 키포인트를 확인하며 궤적의 형태를 점검한다.",
-        "필요시 트레일 속성에서 Step 값을 조절해 가독성을 높인다."
+        "Ghosting Editor에서 Ghost Key Frames 아이콘을 클릭한다.",
+        "애니메이션의 각 Keyframe 위치에만 잔상이 나타나도록 설정한다.",
+        "필요시 Preset에서 프레임 간격을 조정한다."
       ]
     }
   ],
   "mistakes": [
-    "잔상이 너무 많아 화면이 복잡해짐 → Step 값을 늘려 표시 간격을 넓힌다.",
-    "모션 트레일 경로가 편집되지 않음 → 일반 모션 트레일 대신 Create Editable Motion Trail을 사용했는지 확인한다.",
-    "고스팅 잔상이 보이지 않음 → Visualize 메뉴에서 올바른 오브젝트가 선택되었는지 확인한다."
+    "고스팅 잔상이 화면에 나타나지 않음 → Create Ghost from Selection 버튼을 눌렀는지 확인한다.",
+    "잔상이 너무 많아 화면이 복잡해짐 → Frame Step 값을 늘려 잔상 표시 간격을 넓힌다.",
+    "타임에디터와 함께 사용 시 결과가 불안정함 → Ghosting Editor와 Time Editor를 동시에 조합하지 않는다."
   ],
   "related": [
     "Graph Editor",
@@ -111,10 +111,13 @@
       "skipped": true
     }
   ],
-  "improved_at": "2026-12-22T04:55:02.756401+00:00",
-  "improve_note": "문장 종결어미를 평서문으로 통일하고 자연스러운 한국어 표현으로 다듬음",
+  "improved_at": "2026-12-25T00:46:09.566799+00:00",
+  "improve_note": "문서에 맞추어 Ghosting Editor 실행 경로와 Create Ghost from Selection 생성 단계를 정확한 메뉴 기준으로 수정함",
   "vid_ok": "2026-12-21T19:42:26+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:22:40+00:00",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Ghosting%20and%20Motion%20Trail"
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Ghosting%20and%20Motion%20Trail",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T00:46:09.566799+00:00",
+  "checked_by": "ai-doc"
 }

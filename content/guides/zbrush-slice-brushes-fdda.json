@@ -5,19 +5,18 @@
   "group": "브러시",
   "name": "Slice brushes",
   "title": "Slice — Polygroup 나누기",
-  "summary": "ZBrush Slice 브러시로 모델에 선을 그어 폴리그룹을 나누고 서브툴을 분리하는 기능을 안내합니다. HardSurface 패널 라인 분할과 의상 조각 작업에 씁니다.",
+  "summary": "ZBrush Slice 브러시로 모델에 절단선을 그려 폴리그룹을 나누고 서브툴을 분리하는 기능을 안내합니다. HardSurface 패널 라인 분할과 의상 조각 작업에 씁니다.",
   "when": [
     "HardSurface 모델링에서 갑옷이나 패널 라인을 날카롭게 분할할 때",
     "캐릭터의 의상 조각이나 장신구를 잘라내어 별도의 서브툴로 나누고 싶을 때",
-    "불필요한 메쉬 영역을 깔끔한 직선이나 곡선 형태로 잘라내어 정돈할 때"
+    "메쉬 표면에 독립된 폴리그룹 영역을 정확하게 생성할 때"
   ],
   "steps": [
-    "ZBrush Viewport에서 편집할 서브툴을 선택한다.",
-    "B 키를 누른 뒤 S 키를 눌러 브러시 목록을 연다.",
-    "SliceCurve, SliceRect, SliceCircle 중 알맞은 브러시를 고른다.",
-    "Ctrl + Shift 키를 누른 채 Mouse를 드래그하여 모델 위에 절단선을 그린다.",
-    "Mouse를 떼면 선을 기준으로 면이 나뉘며 서로 다른 폴리그룹 색상이 지정된다.",
-    "SubTool 패널의 Split → Group Split 기능을 실행해 나뉜 폴리그룹을 각각 독립된 서브툴로 분리한다."
+    "편집할 메쉬를 선택하고 다중 서브디비전 레벨이 있다면 Freeze Subdivision Levels를 켜거나 레벨을 삭제한다.",
+    "키보드 Hotkey Ctrl + Shift를 누른 채 브러시 Palette를 클릭해 Slice 브러시 계열을 선택한다.",
+    "Ctrl + Shift 키를 유지한 상태로 모델 위에 드래그하여 절단선을 그린다.",
+    "Mouse를 떼면 선을 기준으로 면이 나뉘며 서로 다른 폴리그룹이 지정된다.",
+    "Tool > SubTool > Group Split 메뉴를 실행해 나뉜 폴리그룹을 각각 독립된 서브툴로 분리한다."
   ],
   "params": [
     {
@@ -41,32 +40,29 @@
     {
       "title": "갑옷 패널 라인 분할",
       "steps": [
-        "SliceCurve 브러시를 선택한다.",
-        "갑옷 표면에 원하는 곡선 절단선을 그려 폴리그룹을 나눈다.",
-        "나뉜 폴리그룹을 활용해 마스킹과 디테일 조각을 이어간다."
+        "Slice 브러시를 활성화한다.",
+        "갑옷 표면에 원하는 곡선 절단선을 그려 폴리그룹을 나눈다."
       ]
     },
     {
       "title": "캐릭터 의상 조각 나누기",
       "steps": [
-        "SliceRect 브러시를 선택한다.",
-        "의상 특정 영역을 사각형 형태로 지정해 자른다.",
-        "서브툴 분할 기능을 실행해 상하의 파츠를 독립된 개체로 분리한다."
+        "Slice 브러시로 의상 특정 영역을 지정해 자른다.",
+        "Group Split 기능을 실행해 상하의 파츠를 독립된 개체로 분리한다."
       ]
     },
     {
-      "title": "불필요한 메쉬 영역 정돈",
+      "title": "다이나메시 결합 절단",
       "steps": [
-        "SliceCircle 브러시를 선택한다.",
-        "정리할 부위에 원형 절단선을 그린다.",
-        "생성된 폴리그룹을 숨김 처리하거나 삭제해 외곽을 깔끔하게 다듬는다."
+        "DynaMesh와 Group 옵션을 켠 상태에서 모델을 자른다.",
+        "리메시 과정을 거쳐 메쉬가 두 개의 독립된 피스로 나뉘는지 확인한다."
       ]
     }
   ],
   "mistakes": [
     "일반 드래그로 선이 안 그려져요 → Ctrl + Shift 조합키를 누른 채 드래그해야 절단선이 활성화된다.",
-    "자른 뒤 면이 깨져요 → 메쉬 Resolution가 낮을 때 생기므로 다이나메시나 디비전을 높인 뒤 다시 시도한다.",
-    "원하지 않는 방향으로 잘려요 → Viewport 시점을 정면이나 측면으로 정확히 맞춘 뒤 드래그 방향을 살핀다."
+    "다중 서브디비전이 있어 안 잘려요 → Tool > Geometry 메뉴의 Freeze Subdivision Levels를 먼저 켠다.",
+    "폴리그룹이 나뉘었지만 서브툴은 하나예요 → Tool > SubTool 메뉴의 Group Split을 실행해 서브툴로 분리한다."
   ],
   "related": [
     "TrimRect",
@@ -97,10 +93,13 @@
     "SliceRect"
   ],
   "at": "2026-11-10T01:40:18.901709+00:00",
-  "improved_at": "2026-12-22T04:55:00.903526+00:00",
-  "improve_note": "단계와 설명을 자연스러운 한국어 문체로 다듬고 불필요한 외래어 표기를 정돈함",
+  "improved_at": "2026-12-25T00:46:06.761661+00:00",
+  "improve_note": "문서 내용을 바탕으로 브러시 접근 방식과 서브디비전 제약, SubTool 분리 경로를 정확하게 수정함",
   "vid_ok": "2026-12-21T17:02:45+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Slice%20brushes"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Slice%20brushes",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T00:46:06.761661+00:00",
+  "checked_by": "ai-doc"
 }

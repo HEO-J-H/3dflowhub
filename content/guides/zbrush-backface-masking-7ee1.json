@@ -5,17 +5,17 @@
   "group": "브러시",
   "name": "Backface Masking",
   "title": "Backface Mask",
-  "summary": "ZBrush에서 Backface Masking 기능을 사용해 카메라 시선 방향의 반대편 폴리곤을 자동으로 마스크하고 외부 표면만 정밀하게 스컬프팅할 때 쓴다.",
+  "summary": "ZBrush의 Brush > Auto Masking 메뉴에서 BackfaceMask 기능을 사용해 카메라 반대 방향의 뒷면을 자동으로 마스크하고 얇은 두께의 표면을 정밀하게 스컬프팅할 때 쓴다.",
   "when": [
-    "복잡한 내부 구조가 있는 모델을 스컬프팅할 때 외부 표면만 안전하게 작업한다.",
-    "겹쳐 있는 서브툴에서 앞면만 보이게 두고 브러시를 적용한다.",
-    "카메라 시점에 따라 보이지 않는 뒷면의 의도치 않은 변형을 방지한다."
+    "종이처럼 얇은 두께의 모델 한쪽 면을 스컬프팅할 때 반대편에 브러시 획이 닿는 것을 방지한다.",
+    "카메라 시선에서 보이지 않는 뒷면 표면의 세부 형태와 디테일을 유지한다.",
+    "자동 Mask 효과를 동적으로 적용하여 뒷면이 의도치 않게 변형되는 것을 막는다."
   ],
   "steps": [
-    "ZBrush 우측 Palette에서 Tool을 연다.",
-    "Tool Palette 아래쪽의 Masking 메뉴를 확장한다.",
-    "Masking 하위의 Backface Mask 항목을 켠다.",
-    "스컬프팅 브러시로 모델을 칠해 뒷면이 마스크되는지 확인한다."
+    "ZBrush에서 스컬프팅할 메쉬 모델을 화면에 불러온다.",
+    "상단 Palette에서 Brush 메뉴를 연다.",
+    "Brush Palette 하단의 Auto Masking 서브팔레트를 확장한다.",
+    "BackfaceMask 버튼을 켜서 카메라 반대 방향 면이 자동으로 마스크되도록 설정한다."
   ],
   "params": [
     {
@@ -45,34 +45,34 @@
   ],
   "examples": [
     {
-      "title": "외부 표면만 스컬프팅",
+      "title": "얇은 가죽 표면 스컬프팅",
       "steps": [
-        "SubTool을 선택하고 Masking 메뉴에서 Backface Mask를 켠다.",
-        "모델의 바깥쪽 면을 향해 스컬프팅 브러시를 사용한다.",
-        "뒷면 폴리곤이 마스크되어 내부가 보호된다."
+        "Brush 메뉴의 Auto Masking 서브팔레트에서 BackfaceMask를 켠다.",
+        "가죽 모델의 바깥쪽 면을 향해 스컬프팅 브러시를 드래그한다.",
+        "반대편 면으로 브러시 효과가 새어 나가지 않고 바깥쪽만 수정된다."
       ]
     },
     {
-      "title": "내부 파이프와 겹친 메카닉 디테일링",
+      "title": "입체 형태의 세부 디테일 정리",
       "steps": [
-        "복잡한 파이프 구조가 포함된 모델을 불러온다.",
-        "Backface Mask를 활성화한 상태로 바깥쪽 외판에 브러시를 적용한다.",
-        "내부 파이프가 Mask 상태로 유지되어 외부 표면만 깔끔하게 다듬어진다."
+        "두께가 얇은 오브젝트를 Viewport에 배치한다.",
+        "BackfaceMask가 활성화된 상태에서 브러시 반경을 크게 설정한다.",
+        "브러시 크기가 모델 두께보다 커도 뒷면이 보호되는지 확인하며 작업한다."
       ]
     },
     {
-      "title": "얇은 두께의 판재 면 정리",
+      "title": "곡면 오브젝트 외곽 수정",
       "steps": [
-        "양면이 인접한 얇은 오브젝트를 화면에 배치한다.",
-        "Backface Mask를 켜고 뷰를 정면으로 맞춘다.",
-        "반대편 면에 브러시 획이 닿지 않음을 확인하며 세부 묘사를 넣는다."
+        "Brush > Auto Masking 메뉴에서 BackMaskInt 슬라이더를 조절한다.",
+        "카메라 시점에 따라 동적으로 변하는 Mask 범위를 확인한다.",
+        "정면 표면만 브러시로 칠해 형태를 다듬는다."
       ]
     }
   ],
   "mistakes": [
-    "Backface Mask가 켜져 있는데 뒷면이 칠해짐 → Brush 메뉴의 Automask에서 Backface 설정이 꺼져 있는지 확인하고 켠다",
-    "모든 서브툴에 일괄 적용되지 않음 → SubTool마다 개별적으로 Backface Mask를 활성화한다",
-    "Mask 영역이 거칠게 적용됨 → 메쉬의 폴리곤 밀도가 너무 낮기 때문이므로 서브디비전을 높인다"
+    "BackfaceMask가 켜져 있는데 뒷면이 같이 칠해져요 → Brush > Auto Masking의 BackfaceMask 활성화 상태와 슬라이더 수치를 확인한다",
+    "Mask 영역이 시각적으로 표시되지 않아요 → BackfaceMask는 실시간 자동 적용되는 기능이라 별도의 Mask 텍스처가 화면에 보이지 않는다",
+    "브러시 반경이 너무 커서 반대편이 깎여요 → BackMaskInt 값을 높여 자동 Mask 강도를 더 강하게 조절한다"
   ],
   "related": [
     "Masking",
@@ -101,10 +101,13 @@
     "Backface Mask"
   ],
   "at": "2026-11-10T03:12:14.901975+00:00",
-  "improved_at": "2026-12-22T06:34:30.245888+00:00",
-  "improve_note": "확인함 — 수정 없음",
+  "improved_at": "2026-12-25T00:46:21.883172+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 잘못된 메뉴 경로(Masking 메뉴 대신 Brush > Auto Masking)와 기능을 바로잡고 단계와 실수를 수정함",
   "vid_ok": "2026-12-21T19:32:26+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Backface%20Masking"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Backface%20Masking",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T00:46:21.883172+00:00",
+  "checked_by": "ai-doc"
 }

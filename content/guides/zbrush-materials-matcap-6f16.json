@@ -5,17 +5,19 @@
   "group": "페인트",
   "name": "Materials (MatCap)",
   "title": "MatCap 재질",
-  "summary": "ZBrush에서 조명 설정 없이 표면 색과 반사를 즉시 미리 보는 기능인 MatCap 재질의 사용법을 다룹니다. 스컬프 초안 단계에서 형태와 하이라이트를 빠르게 확인하거나 렌더링 전 색감을 검토할 때 씁니다.",
+  "summary": "ZBrush MatCap 도구로 사진에서 재질과 조명을 캡처하는 방법입니다. 사진을 활용해 실제 질감과 반사 특성을 가진 커스텀 재질을 만들 때 씁니다.",
   "when": [
-    "스컬프 초안 단계에서 형태와 하이라이트를 빠르게 확인하고 싶을 때",
-    "렌더링 전 전체 모델에 일관된 Shading 효과를 간단히 적용해 색감을 검토할 때",
-    "텍스처 작업 전 기본 재질 색과 반사도를 미리 확인하고 싶을 때"
+    "사진에서 재질과 조명 정보를 추출해 새로운 MatCap 재질을 만들고 싶을 때",
+    "균일한 단색과 다양한 각도가 담긴 사진으로 표면 반사를 시뮬레이션할 때",
+    "캡처한 노멀과 스펙큘러를 조정해 세부 질감을 정교하게 다듬을 때"
   ],
   "steps": [
-    "Material Palette 열기 (Hotkey M)",
-    "원하는 MatCap 재질 미리보기 아이콘 클릭",
-    "적용할 서브툴 선택 후 캔버스에 메쉬 배치",
-    "상단 메뉴의 Color에서 FillObject를 눌러 서브툴 전체에 재질 적용"
+    "Texture Palette에 재질을 추출할 사진을 불러온다.",
+    "Flat Color 재질을 선택한 뒤 Texture: CropandFill을 실행한다.",
+    "Tool 메뉴에서 MatCap 도구를 선택하고 Material 메뉴에서 MatCap White 같은 기준 재질을 고른다.",
+    "이미지 위를 클릭하고 드래그해 표면 노멀을 정의한다. (4~8회 반복)",
+    "필요한 경우 Mouse를 누른 채 Ctrl 키를 누르고 움직여 스펙큘러 하이라이트를 설정한다.",
+    "Material > MatCap Maker 하위 메뉴에서 세부 조정을 마친다."
   ],
   "params": [
     {
@@ -45,33 +47,32 @@
   ],
   "examples": [
     {
-      "title": "스컬프 초안에 빠른 Shading 적용",
+      "title": "사진에서 재질 캡처하기",
       "steps": [
-        "Material Palette (M)에서 기본 MatCap 선택",
-        "서브툴 선택 후 FillObject로 재질 적용",
-        "Modifier 메뉴에서 Specular 값을 조절해 하이라이트 강조"
+        "Texture Palette에 단색과 다양한 각도가 있는 사진을 로드한다.",
+        "Flat Color 재질 선택 후 Texture: CropandFill을 누른다.",
+        "Tool 메뉴의 MatCap 도구와 Material 메뉴의 MatCap White를 선택한다."
       ]
     },
     {
-      "title": "렌더링 전 전체 모델 색감 검토",
+      "title": "노멀 및 스펙큘러 지정하기",
       "steps": [
-        "Material Palette에서 프로젝트 색감에 맞는 MatCap 로드",
-        "모든 서브툴에 동일 MatCap 재질 적용",
-        "Viewport에서 전체 모델의 색과 반사 확인"
+        "사진 위를 클릭하고 드래그해 각도별로 노멀을 4~8회 정의한다.",
+        "스펙큘러 반사 위치를 클릭한 뒤 Ctrl 키를 누르고 Mouse를 움직여 하이라이트를 조절한다."
       ]
     },
     {
-      "title": "머티리얼 세부 조정",
+      "title": "세부 질감 미세 조정하기",
       "steps": [
-        "Material Palette의 Modifiers 하위 메뉴에서 Bump 값 조정",
-        "Diffuse와 Specular로 질감 대비 보강"
+        "Material > MatCap Maker 하위 메뉴를 연다.",
+        "캡처된 재질의 외형을 다듬고 최종 결과물을 모델에 적용한다."
       ]
     }
   ],
   "mistakes": [
-    "MatCap 적용 후 기존 색이 그대로 보인다 → FillObject를 실행할 때 Color 메뉴에서 Material만 활성화되어 있는지 확인한다",
-    "특정 부분만 재질이 바뀐다 → 서브툴이 마스킹되어 있는지 확인하고 Mask를 해제한 뒤 다시 적용한다",
-    "재질의 반사나 요철이 어색하다 → Modifiers 메뉴에서 Bump와 Specular 값을 초기값으로 되돌린다"
+    "스펙큘러 하이라이트 위치에 일반 노멀을 샘플링했다 → 하이라이트 영역이 아닌 곳에 노멀을 다시 지정한다",
+    "노멀 방향이 잘못 지정되었다 → 사각형 마커가 나타날 때까지 커서를 움직인 뒤 다시 클릭하고 드래그한다",
+    "표면 노멀 정보가 부족해 재질이 어색하다 → 서로 다른 각도의 표면을 선택해 노멀 샘플을 4~8회 이상 추가한다"
   ],
   "related": [
     "Material Palette",
@@ -96,10 +97,13 @@
   "images": [],
   "menu_path": [],
   "at": "2026-11-10T04:31:52.473573+00:00",
-  "improved_at": "2026-12-22T06:35:00.466726+00:00",
-  "improve_note": "ZBrush 표준 MatCap 적용 방식에 맞춰 단계와 실수를 수정함",
+  "improved_at": "2026-12-25T00:46:36.236577+00:00",
+  "improve_note": "제공된 공식 문서 내용을 바탕으로 MatCap 도구 사용 순서와 노멀·스펙큘러 정의 과정을 정확하게 수정함",
   "vid_ok": "2026-12-21T18:42:08+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:23:16+00:00",
-  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Materials%20%28MatCap%29"
+  "doc_old": "https://help.maxon.net/search?q=ZBrush%20Materials%20%28MatCap%29",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-25T00:46:36.236577+00:00",
+  "checked_by": "ai-doc"
 }
