@@ -1,46 +1,54 @@
 {
-  "title_ko": "VCSplat: 뷰 일관성 색상 추정 기반 피드포워드 3D Gaussian Splatting 논문",
+  "title_ko": "VCSplat: 뷰 일관성 색상 추정으로 FF-3DGS Geometry 학습",
   "title": "VCSplat: Learning Geometry through View-Consistent Color Estimation for Feed-Forward 3D Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.38456v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
-    "Gaussian Splatting",
-    "3D Reconstruction",
-    "Feed-Forward",
-    "Computer Vision",
-    "3D AI"
+    "3D Gaussian Splatting",
+    "Feed-Forward 3DGS",
+    "VCSplat",
+    "Differentiable Solver",
+    "Geometry Estimation"
   ],
-  "summary": "VCSplat은 파라미터가 없는 미분 가능 솔버 레이어를 통해 뷰 일관성 있는 색상을 추정하고 지오메트리를 학습하는 새로운 피드포워드 3D Gaussian Splatting 프레임워크입니다.",
-  "insight": "기존 피드포워드 3D Gaussian Splatting 모델은 입력 컨텍스트 뷰보다 보이지 않는 타겟 뷰를 더 제대로 재구성하지 못하는 역설적인 문제를 지니고 있었습니다. 본 논문은 Gaussian 렌더링의 색상에 대한 선형성을 활용하여 다중 뷰의 Gaussian 색상을 정규화된 최소 자승법으로 함께 해결하는 방식을 제시합니다. 추가 재학습 없이도 기존 모델의 노벨 뷰 PSNR 성능을 개선합니다.",
+  "summary": "VCSplat은 피드포워드 3D Gauss Splatting(FF-3DGS)에서 입력 뷰와 재구성된 장면의 일관성을 높이기 위해, 미분 가능한 최소자승 솔레이어를 통해 Geometry과 색상 추정을 분리하고 최적화하는 프레임워크입니다.",
+  "insight": "이 연구는 피드포워드 3DGS에서 입력으로 사용한 컨텍스트 뷰가 결과물에서 왜곡되는 문제를 수치적 최소자승 최적화로 해결했다는 점에서 의의가 있습니다. 향후 실무 파이프라인에 적용될 경우, 적은 수의 사진만으로도 입력 소스와 완벽하게 일치하는 3D 장면을 생성하여 후반 수정 작업을 크게 줄여줄 가능성이 있습니다. 다만, 실제 프로덕션 환경의 복잡한 셰이더나 동적 조명 조건에서도 동일한 선형성이 유지되는지는 추가 검증이 필요합니다.",
   "try_it": [],
   "sections": [
     {
-      "heading": "피드포워드 3D Gaussian Splatting의 한계와 VCSplat의 접근",
-      "body": "포즈가 없는 피드포워드 3D Gaussian Splatting 방식은 재구성된 씬이 입력 컨텍스트 뷰를 보이지 않는 타겟 뷰보다 제대로 재현하지 못하는 반직관적인 한계를 보입니다. VCSplat은 카메라와 지오메트리를 예측하는 동시에 파라미터가 없는 미분 가능 솔버 레이어를 통해 색상을 복원하여 이 문제를 해결합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "최근 포즈 프리(pose-free) 피드포워드 3D Gauss Splatting(Feed-Forward 3D Gaussian Splatting, FF-3DGS) 방법들은 입력 컨텍스트 뷰보다 보이지 않는 타겟 뷰를 더 정확하게 재구성하는 직관에 어긋나는 문제를 보였습니다. 이는 입력 관측값과 재구성된 3D 장면 간의 일관성이 부족하기 때문입니다."
     },
     {
-      "heading": "Gaussian 렌더링 선형성을 활용한 최소 자승법 솔버",
-      "body": "Gaussian 렌더링이 색상에 대해 선형성을 갖는 특성을 활용합니다. 이 레이어는 정규화된 최소 자승법을 거쳐 여러 컨텍스트 뷰로부터 Gaussian 색상을 공동으로 계산합니다."
+      "heading": "핵심 아이디어",
+      "body": "색상에 대한 Gauss 렌더링의 선형성(linearity of Gaussian rendering)을 활용하여, 여러 컨텍스트 뷰에 걸쳐 Gauss 색상을 정규화된 최소자승법(regularized least squares)으로 공동 추정합니다. 이를 통해 네트워크가 예측한 Geometry이 컨텍스트 관측값에 가장 잘 맞는 색상을 생성하도록 유도합니다."
     },
     {
-      "heading": "지오메트리 학습과 컨텍스트 뷰 재구성 성능 향상",
-      "body": "솔버를 통한 미분은 컨텍스트 관측치에 가장 잘 부합하는 색상에 미치는 영향을 고려하면서 지오메트리를 학습할 수 있게 만듭니다. 세 가지 데이터셋 실험에서 대부분의 평가 설정에서 향상된 결과가 확인되었습니다."
+      "heading": "방법 (단계)",
+      "body": "다중 뷰 백본이 컨텍스트 뷰와 카메라 토큰을 인코딩하고, 디코더가 카메라 파라미터와 Gauss Geometry을 예측합니다. 매개변수가 없는 미분 가능한 솔레이어(parameter-free differentiable solver layer)가 렌더링 가중치를 계산하고, 사전 조건화된 공액 경사법(PCG)을 사용하여 릿지 정규화된 최소자승법으로 Gauss 색상을 계산합니다."
     },
     {
-      "heading": "기존 모델과의 호환성 및 추가 성능 이득",
-      "body": "제안된 색상 솔버는 별도의 재학습 과정 없이도 기존 피드포워드 3D Gaussian Splatting 모델의 노벨 뷰 PSNR 수치를 끌어올립니다. 아울러 솔버를 통해 지오메트리를 학습하는 방식은 회귀 기반으로 학습된 지오메트리에 솔버를 적용하는 것보다 추가적인 성능 향상을 이끌어냅니다."
+      "heading": "결과 (논문 수치)",
+      "body": "RealEstate10K 및 DL3DV 데이터셋에서 6, 12, 24개의 컨텍스트 뷰로 평가한 결과, VCSplat은 경쟁력 있는 재구성 성능을 달성했습니다. 또한 기존 FF-3DGS 모델에 재학습 없이 색상 솔이버만 적용해도 신규 뷰 PSNR이 향상되었으며, 솔이버를 통한 Geometry 학습은 추가적인 성능 향상으로 이어졌습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "본문에서는 희소한 입력 뷰 환경과 미분 가능한 솔루션을 통한 최적화 과정을 다루고 있으나, 매우 극단적인 조명 변화나 가려짐(occlusion)이 심한 복잡한 동적 장면에서의 한계에 대해서는 추가적인 검토가 필요합니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문 본문과 초록에 공식 프로젝트 페이지(https://wwwjjn.github.io/VCSplat-project_page/)가 안내되어 있으나, 구체적인 오픈소스 코드 저장소 링크는 본문 텍스트 내에 명시되지 않았습니다."
     }
   ],
   "faq": [
     {
-      "q": "VCSplat은 어떤 문제를 해결하기 위한 프레임워크인가요?",
-      "a": "포즈가 없는 기존 피드포워드 3D Gaussian Splatting 방식에서 씬이 입력 컨텍스트 뷰를 타겟 뷰보다 제대로 재현하지 못하는 비정상적인 거동을 해결합니다."
+      "q": "VCSplat은 어떤 문제를 해결하기 위해 제안되었나요?",
+      "a": "기존 포즈 프리 FF-3DGS 모델들이 보이지 않는 타겟 뷰에 비해 입력으로 사용된 컨텍스트 뷰를 제대로 복원하지 못하는 일관성 부족 문제를 해결하기 위해 제안되었습니다."
     },
     {
-      "q": "기존 3D Gaussian Splatting 모델 성능을 높이려면 재학습이 필수인가요?",
-      "a": "아닙니다. 논문에서 제안하는 색상 솔버는 재학습 과정 없이도 기존 피드포워드 모델의 노벨 뷰 PSNR 성능을 개선할 수 있습니다."
+      "q": "VCSplat의 색상 솔이버는 어떤 방식을 사용하나요?",
+      "a": "Gauss 렌더링이 색상에 대해 선형적이라는 점을 이용하여, 사전 조건화된 공액 경사법(PCG)을 활용한 정규화된 최소자승법(regularized least squares)으로 여러 컨텍스트 뷰 전반의 Gauss 색상을 공동 추정합니다."
     }
   ],
   "media": {
@@ -51,5 +59,16 @@
   "notion_id": "",
   "id": "2026-12-26-d9f8c357e886384b",
   "img_tried": true,
-  "img_ok": "2026-12-26T15:31:58+00:00"
+  "img_ok": "2026-12-26T15:31:58+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-26T16:14:07+00:00"
 }
