@@ -1,0 +1,96 @@
+{
+  "id": "unity-navmeshobstacle-d379",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "물리",
+  "name": "NavMeshObstacle",
+  "title": "NavMeshObstacle — 네비게이션 메시에서 동적인 장애물 정의",
+  "summary": "Unity의 NavMeshObstacle 컴포넌트는 고정되거나 움직이는 장애물을 AI 에이전트가 피해 가도록 내비게이션 영역에 구멍을 뚫거나 실시간으로 경로를 수정하는 기능입니다.",
+  "when": [
+    "열려 있는 문이나 움직이는 바리케이드처럼 AI가 피해야 할 동적 장애물을 만들 때",
+    "플레이어나 오브젝트가 특정 구역으로 들어가지 못하게 통제하고 싶을 때",
+    "맵의 특정 구조물을 내비게이션 Bake 영역에서 제외하고 실시간으로 처리할 때"
+  ],
+  "steps": [
+    "장애물로 사용할 3D 오브젝트를 씬에 배치합니다.",
+    "해당 오브젝트를 선택한 뒤 Inspector 패널 하단의 Add Component를 클릭합니다.",
+    "검색창에 NavMeshObstacle을 입력하여 컴포넌트를 추가합니다.",
+    "Shape 옵션을 Box 또는 Capsule 중 오브젝트 형태에 맞게 선택합니다.",
+    "Center와 Size 값을 조절하여 붉은색 와이어프레임 영역이 장애물 크기와 일치하도록 맞춥니다."
+  ],
+  "params": [
+    {
+      "name": "Shape",
+      "desc": "장애물의 기본 충돌 형태를 Box 또는 Capsule로 설정합니다."
+    },
+    {
+      "name": "Carve",
+      "desc": "체크하면 내비게이션 메시 영역에 실제로 구멍을 뚫어 에이전트가 우회 경로를 계산합니다."
+    },
+    {
+      "name": "Move Threshold",
+      "desc": "장애물이 움직일 때 내비게이션 메시를 다시 깎아내는 기준이 되는 최소 이동 거리입니다."
+    },
+    {
+      "name": "TimeToStationary",
+      "desc": "정지 상태로 판단하여 정적 장애물로 간주하기까지 대기하는 시간입니다."
+    },
+    {
+      "name": "Center",
+      "desc": "오브젝트 피벗을 기준으로 장애물 영역의 중심 위치를 조절합니다."
+    },
+    {
+      "name": "Size",
+      "desc": "장애물 영역의 가로, 세로, 높이 크기를 지정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "닫히는 철문 구현하기",
+      "steps": [
+        "문 오브젝트에 NavMeshObstacle을 추가합니다.",
+        "Carve 옵션을 활성화하여 문이 닫혔을 때 AI가 길을 우회하도록 설정합니다.",
+        "문이 열릴 때는 Script로 Carve를 끄거나 오브젝트를 비활성화합니다."
+      ]
+    },
+    {
+      "title": "움직이는 장애물 피하기",
+      "steps": [
+        "왕복 운동하는 플랫폼 오브젝트에 NavMeshObstacle을 추가합니다.",
+        "Carve와 Carve Only Stationary를 조합하여 움직이는 동안에도 에이전트가 실시간으로 피하게 만듭니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Carve가 꺼져 있어요 → Carve를 체크해야 내비게이션 영역에 구멍이 뚫려 에이전트가 우회합니다.",
+    "장애물 영역이 너무 작아요 → Size와 Center 값을 조절해 와이어프레임이 실제 오브젝트 크기를 감싸도록 맞춥니다.",
+    "움직이는 장애물인데 반응이 없어요 → Move Threshold 값이 너무 크면 작은 움직임이 무시되므로 값을 낮춥니다."
+  ],
+  "related": [
+    "NavMesh Agent",
+    "Off-Mesh Link",
+    "NavMeshData",
+    "NavMesh Surface"
+  ],
+  "videos": [
+    {
+      "id": "SMWxCpLvrcc",
+      "title": "AI Navigation 2.0 - NavMesh basics",
+      "author": "Unity"
+    },
+    {
+      "id": "qw72TIHRLvQ",
+      "title": "Unity 6 NavMesh Tutorial: Bake, Obstacles & Fix Agents Not Moving",
+      "author": "DevForge Unity"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20NavMeshObstacle",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Inspector",
+    "Add Component",
+    "NavMeshObstacle"
+  ],
+  "at": "2026-12-26T00:01:52.546626+00:00"
+}

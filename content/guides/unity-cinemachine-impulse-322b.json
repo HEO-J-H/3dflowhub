@@ -1,0 +1,97 @@
+{
+  "id": "unity-cinemachine-impulse-322b",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "시네마틱",
+  "name": "Cinemachine Impulse",
+  "title": "Cinemachine Impulse — 카메라 흔들림 효과를 손쉽게 구현",
+  "summary": "Unity Cinemachine Impulse는 폭발이나 충돌 같은 이벤트가 발생할 때 카메라에 물리적인 흔들림을 주어 타격감을 극대화하는 기능입니다. 게임 내 연출이나 액션 시퀀스에서 실감 나는 카메라 진동을 구현할 때 사용합니다.",
+  "when": [
+    "총기 발사나 거대한 물체가 지면에 충돌할 때 화면에 진동을 주고 싶을 때",
+    "폭발이나 피격 순간 카메라가 떨리는 연출을 구현할 때",
+    "플레이어의 액션에 맞춰 동적인 피드백을 전달하고 싶을 때"
+  ],
+  "steps": [
+    "Hierarchy 창에서 우클릭 후 Cinemachine → Cinemachine Camera를 생성하여 메인 카메라와 연동합니다.",
+    "충격 효과를 발생시킬 GameObject를 만들고, Component 추가에서 Cinemachine Impulse Source를 검색해 부착합니다.",
+    "Cinemachine Camera에 Cinemachine Impulse Listener 컴포넌트가 추가되어 있는지 확인합니다.",
+    "Impulse Source의 Raw Signal 항목에 흔들림 패턴(Noise Settings)을 지정합니다.",
+    "스위치나 Script를 통해 impulseSource.GenerateImpulse() 메서드를 호출하여 흔들림을 테스트합니다."
+  ],
+  "params": [
+    {
+      "name": "Raw Signal",
+      "desc": "카메라 흔들림의 움직임 패턴(노이즈 프로필)을 지정합니다."
+    },
+    {
+      "name": "Amplitude Gain",
+      "desc": "흔들림의 강도(크기)를 조절합니다."
+    },
+    {
+      "name": "Frequency Gain",
+      "desc": "흔들림의 속도(주파수)를 조절합니다."
+    },
+    {
+      "name": "Impulse Shape",
+      "desc": "시간에 따른 흔들림의 감쇠 및 곡선 형태를 설정합니다."
+    },
+    {
+      "name": "Radius",
+      "desc": "충격파가 미치는 공간적 반경을 지정합니다."
+    },
+    {
+      "name": "Falloff",
+      "desc": "거리에 따른 충격 감쇠 방식을 선택합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "폭발 지점 근처 카메라 흔들림",
+      "steps": [
+        "폭발 오브젝트에 Cinemachine Impulse Source를 추가합니다.",
+        "Raw Signal에 기본 6D Shake 프로필을 연결합니다.",
+        "Radius 값을 늘려 폭발 반경을 넓게 설정합니다.",
+        "폭발 시점에 GenerateImpulse()를 실행해 진동을 확인합니다."
+      ]
+    },
+    {
+      "title": "근접 무기 타격감 연출",
+      "steps": [
+        "타격 판정 위치에 Impulse Source를 배치합니다.",
+        "Amplitude Gain을 낮게 설정하여 미세한 떨림을 만듭니다.",
+        "타격 이벤트 발생 시 Script로 신호를 호출합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "카메라에 Impulse Listener가 없을 때 → Cinemachine Camera에 Cinemachine Impulse Listener 컴포넌트를 추가합니다.",
+    "흔들림이 전혀 느껴지지 않을 때 → Amplitude Gain 값을 높이거나 Raw Signal이 올바르게 지정되었는지 확인합니다."
+  ],
+  "related": [
+    "Cinemachine Camera",
+    "Cinemachine Brain",
+    "Cinemachine Confiner",
+    "Cinemachine Target Group"
+  ],
+  "videos": [
+    {
+      "id": "AhLnbRw0SuQ",
+      "title": "Unity: Camera Shake using Cinemachine Impulse [Tutorial(better quality)]",
+      "author": "Antn L"
+    },
+    {
+      "id": "xldh2lS8atY",
+      "title": "Managing Screenshake with Cinemachine Impulse in Unity",
+      "author": "jean-gobert de coster"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Cinemachine%20Impulse",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Hierarchy",
+    "Cinemachine",
+    "Cinemachine Camera"
+  ],
+  "at": "2026-12-26T00:02:08.848959+00:00"
+}

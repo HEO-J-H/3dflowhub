@@ -1,0 +1,94 @@
+{
+  "id": "unity-navmeshsurface-f5a5",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "네비게이션",
+  "name": "NavMeshSurface",
+  "title": "NavMeshSurface — 씬 전체에 NavMesh를 자동으로 베이킹하는 컴포넌트",
+  "summary": "Unity NavMeshSurface는 씬의 특정 지형을 기준으로 에이전트가 이동할 수 있는 내비메시(NavMesh) 영역을 자동으로 생성하고 관리하는 컴포넌트입니다.",
+  "when": [
+    "복잡한 3D 지형이나 동적으로 생성되는 절차적(Procedural) 맵에서 길찾기 영역을 만들 때",
+    "플레이어 외에 여러 종류의 AI 캐릭터나 적이 각기 다른 크기와 조건으로 이동해야 할 때",
+    "특정 오브젝트나 구역만 골라서 내비메시를 국소적으로 Bake하고 싶을 때"
+  ],
+  "steps": [
+    "Hierarchy 패널에서 내비메시를 적용할 부모 게임 오브젝트를 선택합니다.",
+    "Inspector 패널 하단의 Add Component 버튼을 누릅니다.",
+    "NavMeshSurface를 검색하여 컴포넌트를 추가합니다.",
+    "Agent Type에서 이동할 에이전트의 크기 조건을 선택합니다.",
+    "Collect Objects 드롭다운에서 Bake 대상 범위를 지정합니다.",
+    "하단의 Bake 버튼을 클릭하여 내비메시 영역을 생성합니다."
+  ],
+  "params": [
+    {
+      "name": "Agent Type",
+      "desc": "이동할 AI 에이전트의 크기(반경·높이) 프로필을 선택합니다."
+    },
+    {
+      "name": "Collect Objects",
+      "desc": "지형을 수집할 범위를 All, Volume, 또는 Children 중에서 지정합니다."
+    },
+    {
+      "name": "Include Layers",
+      "desc": "내비메시 생성 시 포함할 3D 지형의 레이어를 설정합니다."
+    },
+    {
+      "name": "Use Geometry",
+      "desc": "렌더러(Renderers)를 기준으로 베이크할지, 물리 콜라이더(Colliders)를 기준으로 할지 결정합니다."
+    },
+    {
+      "name": "Default Area",
+      "desc": "생성된 내비메시 영역의 기본 비용(Cost) 속성을 지정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "절차적 생성 맵에 길찾기 영역 만들기",
+      "steps": [
+        "맵 전체를 관리하는 빈 GameObject에 NavMeshSurface 컴포넌트를 추가합니다.",
+        "스크립트나 Runtime 환경에서 맵 조각이 모두 배치된 시점에 Bake 메서드를 호출합니다.",
+        "씬 뷰에서 에이전트가 이동할 수 있는 파란색 영역이 생성되었는지 확인합니다."
+      ]
+    },
+    {
+      "title": "특정 구역만 따로 내비메시 베이크하기",
+      "steps": [
+        "지형 중 특정 섬이나 건물 오브젝트에만 개별 NavMeshSurface를 추가합니다.",
+        "Collect Objects를 Volume으로 설정하고 크기를 조절합니다.",
+        "해당 구역의 Bake 버튼만 눌러 부분적으로 내비메시를 갱신합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "지형 오브젝트가 Navigation Static으로 설정되지 않음 → Bake 대상 오브젝트의 인스펙터 우측 상단의 Static 체크박스나 내비메시 소스 설정을 확인합니다.",
+    "에이전트가 생성된 영역으로 이동하지 못함 → Agent Type의 반경(Radius)이나 경사도(Max Slope) 값이 지형과 맞는지 확인합니다."
+  ],
+  "related": [
+    "NavMesh Agent",
+    "NavMesh Obstacle",
+    "Off Mesh Link",
+    "Navigation Window"
+  ],
+  "videos": [
+    {
+      "id": "SMWxCpLvrcc",
+      "title": "AI Navigation 2.0 - NavMesh basics",
+      "author": "Unity"
+    },
+    {
+      "id": "Ffz42LimEVA",
+      "title": "Unity NavMesh Agent Tutorial: Updated AI Navigation Setup from Scratch",
+      "author": "Console Catalysts "
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20NavMeshSurface",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Hierarchy",
+    "Inspector",
+    "Add Component",
+    "NavMeshSurface"
+  ],
+  "at": "2026-12-26T00:02:01.405428+00:00"
+}
