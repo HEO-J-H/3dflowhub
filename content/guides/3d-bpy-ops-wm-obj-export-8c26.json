@@ -1,0 +1,91 @@
+{
+  "id": "3d-bpy-ops-wm-obj-export-8c26",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "블렌더 자동화",
+  "name": "bpy.ops.wm.obj_export",
+  "title": "bpy.ops.wm.obj_export — Blender Python을 이용한 Native OBJ 파일 자동 Export",
+  "summary": "Blender의 Python API인 bpy.ops.wm.obj_export를 사용하여 3D 모델의 OBJ 파일 Export를 자동화하는 공정입니다. 반복적인 대량 에셋 변환 작업을 Script 하나로 처리할 때 씁니다.",
+  "when": [
+    "수백 개의 게임 에셋을 일괄적으로 OBJ 파일로 변환할 때",
+    "빌드 파이프라인이나 Python Script 내에서 모델 Export를 자동화할 때",
+    "수동 Mouse 클릭 없이 일정한 설정으로 씬을 내보내야 할 때"
+  ],
+  "steps": [
+    "Blender에서 상단 메뉴바의 Scripting 워크스페이스 탭을 클릭한다.",
+    "텍스트 편집기(Text Editor) 창에서 New 버튼을 눌러 새 Script 파일을 연다.",
+    "코드 입력창에 import bpy를 작성해 Python API를 불러온다.",
+    "Export 함수인 bpy.ops.wm.obj_export(filepath='경로/파일명.obj') 코드를 추가한다.",
+    "상단의 실행 버튼(Run Script)을 누르거나 Alt+P를 눌러 Script를 실행한다.",
+    "지정한 폴더 경로에 OBJ 파일이 정상적으로 생성되었는지 확인한다."
+  ],
+  "params": [
+    {
+      "name": "filepath",
+      "desc": "내보낼 파일의 전체 경로와 이름"
+    },
+    {
+      "name": "export_selected_objects",
+      "desc": "체크 시 현재 선택된 오브젝트만 내보냄"
+    },
+    {
+      "name": "apply_modifiers",
+      "desc": "모디파이터가 적용된 상태로 메시를 내보냄"
+    },
+    {
+      "name": "export_uv",
+      "desc": "메시의 UV 좌표를 함께 내보냄"
+    },
+    {
+      "name": "export_normals",
+      "desc": "커스텀 법선 데이터를 함께 포함하여 내보냄"
+    }
+  ],
+  "examples": [
+    {
+      "title": "선택한 에셋만 일괄 OBJ로 Export",
+      "steps": [
+        "Viewport에서 내보낼 오브젝트를 드래그하여 선택한다.",
+        "Script 편집기에서 export_selected_objects=True 옵션을 포함한 코드를 작성한다.",
+        "Script를 실행하여 지정된 폴더에 파일이 생성되는지 확인한다."
+      ]
+    },
+    {
+      "title": "모디파이터를 적용한 상태로 자동 Export",
+      "steps": [
+        "Subdivision Surface나 Solidify가 적용된 모델을 준비한다.",
+        "apply_modifiers=True 옵션을 지정하여 Script를 작성한다.",
+        "Script를 실행해 모디파이터가 결합된 OBJ 파일을 얻는다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "경로 지정 오류 → 파일 경로에 백슬래시(\\)를 사용할 경우 슬래시(/)로 변경하거나 앞에 r을 붙여 원시 문자열로 지정한다.",
+    "선택 오브젝트 누락 → export_selected_objects가 True인데 선택된 에셋이 없으면 빈 파일이 생성되므로 선택 상태를 먼저 확인한다."
+  ],
+  "related": [
+    "bpy.ops.export_scene.obj",
+    "Geometry Nodes",
+    "Mesh Saver",
+    "Blender Python API"
+  ],
+  "videos": [
+    {
+      "id": "nExsVQLe9fw",
+      "title": "blender  error  bpy,ops , python tutorial",
+      "author": "Charles job"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20bpy.ops.wm.obj_export",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Blender",
+    "Scripting",
+    "Text Editor",
+    "New",
+    "Script",
+    "Python API"
+  ],
+  "at": "2026-12-26T00:19:44.108374+00:00"
+}
