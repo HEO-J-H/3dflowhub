@@ -3,113 +3,134 @@
   "guide_id": "blender-curve-to-mesh-node-e9b8",
   "tool": "Blender",
   "name": "Curve to Mesh node",
-  "title": "Curve to Mesh — 커브에 단면",
-  "overview": "Blender의 Geometry Nodes 환경에서 1차원 곡선(Curve) 데이터에 2차원 프로파일 단면을 적용하여 입체적인 3차원 폴리곤 메쉬(Mesh)로 실시간 변환하는 노드입니다. 수학적 커브 구조를 유지하면서도 두께와 캡을 가진 완전한 지오메트리를 Procedural 방식으로 생성할 수 있어 케이블, 파이프, 넝쿨 등을 제작할 때 핵심적인 역할을 합니다.",
-  "access": "Geometry Nodes 에디터(Node Editor)에서 Shift+A 키를 누른 뒤, 검색창에 'Curve to Mesh'를 입력하거나 Mesh 카테고리에서 선택하여 노드 네트워크에 추가합니다.",
+  "title": "Blender 커브를 메쉬로 변환하기 — Convert와 Curve to Mesh",
+  "overview": "Blender 4.2에서 커브를 설정만 바꿔 가며 변환해 보고 정리했습니다. 같은 Bezier 커브(점 2개, Depth 0.1)라도 설정에 따라 면 수가 크게 달라집니다.",
+  "access": "Convert: Object → Convert → Mesh, 또는 3D Viewport에서 우클릭. 노드: Geometry Nodes 편집기에서 Shift+A를 누르고 Curve to Mesh를 검색합니다.",
   "options": [
     {
-      "name": "Curve",
-      "value": "Geometry Socket",
-      "effect": "메쉬로 변환할 대상 원본 곡선 데이터를 입력받습니다.",
-      "tip": "입력되는 곡선 데이터의 Resolution가 낮으면 생성된 메쉬가 각져 보일 수 있습니다."
+      "name": "Resolution 12 · Bevel 4",
+      "value": "기본 해상도",
+      "effect": "면 144개",
+      "tip": "대부분의 파이프는 이 정도면 충분합니다."
     },
     {
-      "name": "Profile Curve",
-      "value": "Geometry Socket",
-      "effect": "커브를 따라 생성될 단면 모양을 결정하는 프로파일 곡선 데이터를 입력받습니다.",
-      "tip": "Curve Circle 노드를 연결하면 원형 파이프를 만들 수 있고, 별도의 커브를 연결해 독특한 형태의 몰딩을 만들 수 있습니다."
+      "name": "+ Fill Caps",
+      "value": "켬",
+      "effect": "면 164개",
+      "tip": "양 끝이 보이는 파이프에 켭니다."
     },
     {
-      "name": "Fill Caps",
-      "value": "Boolean (True/False / 기본값: False)",
-      "effect": "변환된 튜브형 메쉬의 시작점과 끝점의 열린 단면을 채워 평평한 면(N-gon)으로 막아줍니다.",
-      "tip": "내부가 보이지 않는 밀폐된 고체 형태를 만들 때 활성화합니다."
+      "name": "Resolution 4 · Bevel 1",
+      "value": "낮춤",
+      "effect": "면 24개",
+      "tip": "멀리 있는 전선이나 게임용 모델에 맞습니다."
     },
     {
-      "name": "Mesh",
-      "value": "Geometry Socket",
-      "effect": "변환 작업이 완료된 최종 폴리곤 메쉬 데이터를 출력합니다.",
-      "tip": "출력된 메쉬는 Set Material이나 Set Shade Smooth 노드를 거쳐 렌더링 준비를 마칩니다."
+      "name": "Resolution 4 · Bevel 0",
+      "value": "최소",
+      "effect": "면 16개",
+      "tip": "단면이 사각형이 됩니다."
+    },
+    {
+      "name": "Resolution 64 · Bevel 4",
+      "value": "높임",
+      "effect": "면 768개",
+      "tip": "크게 휘는 부분을 가까이 보여 줄 때만 씁니다."
+    },
+    {
+      "name": "Curve Circle Resolution",
+      "value": "노드 기본값 32",
+      "effect": "면 384개",
+      "tip": "노드로 만들면 단면이 촘촘합니다. 8로 낮추면 96개입니다."
     }
   ],
-  "modes": [],
+  "modes": [
+    {
+      "name": "커브 (3D)",
+      "desc": "굵기가 없으면 변환해도 면이 없습니다. 닫힌 원도 테두리 선만 나옵니다."
+    },
+    {
+      "name": "커브 (2D)",
+      "desc": "닫힌 커브의 Shape를 2D로 바꾸면 안쪽이 채워져 납작한 면이 나옵니다. 로고 모양을 만들 때 씁니다."
+    },
+    {
+      "name": "텍스트",
+      "desc": "같은 메뉴로 바로 면이 있는 메쉬가 됩니다. 글자는 더 고칠 수 없으니 원본을 남겨 두세요."
+    },
+    {
+      "name": "선만 있는 메쉬",
+      "desc": "반대로 Object → Convert → Curve를 누르면 커브로 바뀝니다. 이때는 곡선이 아니라 꺾은선(Poly)이 됩니다."
+    }
+  ],
   "recipes": [
     {
-      "title": "파이프 및 케이블 번들 제작",
+      "title": "노드로 만든 결과를 메쉬로 확정하기",
       "steps": [
-        "1. Shift+A를 눌러 Bezier Curve를 생성하고 형태를 원하는 경로로 구부립니다.",
-        "2. Modifier 패널에서 Geometry Nodes를 추가하고 노드 에디터를 엽니다.",
-        "3. Curve to Mesh 노드를 Group Input과 Group Output 사이에 배치합니다.",
-        "4. Shift+A로 Curve Circle 노드를 추가하고 Curve to Mesh의 Profile Curve 입력단자에 연결합니다.",
-        "5. Curve Circle의 Radius 값을 조절하여 파이프의 두께를 설정하고 Viewport에서 결과를 확인합니다."
+        "커브를 선택하고 Object Mode인지 확인합니다.",
+        "모디파이어의 Apply 대신 Object → Convert → Mesh를 누릅니다.",
+        "노드와 모디파이어가 모두 적용된 메쉬 하나가 남습니다."
       ]
     },
     {
-      "title": "단면 캡이 있는 건축용 몰딩 생성",
+      "title": "로고 테두리를 채워진 면으로 바꾸기",
       "steps": [
-        "1. 경로가 될 메인 커브 오브젝트에 Geometry Nodes Modifier를 추가합니다.",
-        "2. Curve to Mesh 노드를 연결하고 Profile Curve에 직사각형 형태의 단면 커브를 연결합니다.",
-        "3. Fill Caps 옵션을 체크하여 몰딩의 양 끝단 단면을 마감합니다.",
-        "4. Set Material 노드를 연결하여 벽면 몰딩 재질을 할당합니다."
+        "닫힌 커브를 선택하고 Object Data Properties → Shape를 2D로 바꿉니다.",
+        "Geometry의 Extrude로 두께를 줍니다.",
+        "Object → Convert → Mesh를 누릅니다."
       ]
     },
     {
-      "title": "두께가 점진적으로 변하는 유기농 넝쿨 제작",
+      "title": "다른 프로그램으로 내보내기 전 준비",
       "steps": [
-        "1. Curve to Mesh 노드 앞단에 Set Curve Radius 노드를 추가합니다.",
-        "2. Spline Parameter 노드의 Factor 출력을 Set Curve Radius의 Radius 입력에 연결합니다.",
-        "3. Profile Curve로 작은 Curve Circle을 연결하여 시작과 끝의 두께가 다른 테이퍼 형태의 넝쿨을 완성합니다."
+        "Keep Original을 켜고 변환해 원본 커브를 따로 남깁니다.",
+        "커브에 준 크기는 변환해도 남으므로 Ctrl+A → Scale로 적용합니다.",
+        "메쉬만 골라 내보냅니다."
       ]
     }
   ],
   "performance": [
-    "원본 커브의 Resolution 값이 너무 높으면 폴리곤 수가 급격히 증가하여 Viewport가 느려질 수 있으므로 적절한 값으로 유지합니다.",
-    "Profile Curve로 사용되는 곡선 오브젝트의 제어점 개수 역시 전체 메쉬 연산량에 영향을 주므로 단순한 형태를 유지하는 것이 좋습니다.",
-    "복잡한 다중 커브(Instance나 분기된 커브)를 한 번에 처리할 때는 Join Geometry 전후의 연산 부하를 모니터링합니다."
+    "전선이 많으면 Resolution Preview U부터 낮춥니다. 4로만 낮춰도 면이 3분의 1로 줄어듭니다.",
+    "같은 전선을 여러 개 쓸 때는 변환한 뒤 Alt+D로 복제하면 메쉬 데이터를 함께 씁니다."
   ],
   "troubleshoot": [
     {
-      "symptom": "커브를 연결했는데 Viewport에 아무것도 나타나지 않습니다.",
-      "fix": "Profile Curve 입력단자에 Curve Circle 등 유효한 단면 데이터가 정상적으로 연결되어 있는지 확인하세요."
+      "symptom": "Convert 메뉴가 눌리지 않습니다.",
+      "fix": "Edit Mode입니다. Tab을 눌러 Object Mode로 나오세요."
     },
     {
-      "symptom": "생성된 파이프 메쉬의 단면이 지나치게 각져 보입니다.",
-      "fix": "Profile Curve로 사용된 커브(예: Curve Circle)의 Resolution 값을 높여 세밀도를 증가시킵니다."
+      "symptom": "노드를 연결했더니 화면이 거대한 튜브로 가득 찹니다.",
+      "fix": "Curve Circle의 Radius 기본값이 1입니다. 0.05 정도로 낮추세요."
     },
     {
-      "symptom": "Fill Caps를 켜도 렌더링 시 끝면이 깨지거나 구멍이 뚫립니다.",
-      "fix": "원본 커브가 닫힌(Closed) 형태인지 열린 형태인지 확인하고, N-gon 구조의 정렬 상태를 점검합니다."
+      "symptom": "최신 버전 강좌에 나오는 Scale 입력이 노드에 없습니다.",
+      "fix": "4.2의 Curve to Mesh 노드에는 Curve, Profile Curve, Fill Caps만 있습니다. 굵기는 앞에 Set Curve Radius를 넣어 조절하세요."
     }
   ],
-  "versions": "Blender 3.0 이상에서 Geometry Nodes 시스템 도입과 함께 정식 지원되었으며, 이후 버전에서 Fill Caps 등 세부 제어 옵션이 안정화되었습니다.",
-  "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Curve%20to%20Mesh%20node",
-  "grounded": true,
+  "versions": "메뉴 이름과 수치는 Blender 4.2 LTS 기준입니다. 새 버전의 Curve to Mesh 노드에는 굵기를 조절하는 Scale 입력이 추가됐습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/curve/operations/curve_to_mesh.html",
+  "grounded": false,
   "at": "2026-11-19T21:08:28+00:00",
   "videos": [
+    {
+      "id": "wvaN0gTltbI",
+      "title": "How to Convert a Curve to a Mesh in Blender",
+      "author": "Ryan King Art"
+    },
     {
       "id": "nBb8hNgqgns",
       "title": "Learn to Level Up the Curve to Mesh Node in Blender",
       "author": "Johnny Matthews"
-    },
-    {
-      "id": "KQt2TDmPuYA",
-      "title": "Blender Curve to Mesh with Shortcut",
-      "author": "blenderian"
     }
   ],
   "menu_path": [
-    "Curve",
-    "Geometry Nodes"
+    "Object",
+    "Convert",
+    "Mesh"
   ],
   "images": [],
   "visuals_at": "2026-11-19T21:20:03+00:00",
-  "shots": [],
   "qa_at": "2026-11-23T08:25:02+00:00",
-  "qa": {
-    "score": 10,
-    "defects": [],
-    "fix_hint": "공식 문서의 입력 소켓과 옵션, 실무 활용 절차가 정확하게 반영된 모범적인 매뉴얼입니다."
-  },
   "vid_ok": "2026-12-21T21:32:46+00:00",
-  "vid_fit": true
+  "vid_fit": true,
+  "improved_at": "2026-12-27T06:57:07.627158+00:00"
 }

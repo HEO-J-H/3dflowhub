@@ -5,97 +5,134 @@
   "group": "지오메트리 노드",
   "name": "Curve to Mesh node",
   "title": "Blender 커브를 메쉬로 변환하기 — Convert와 Curve to Mesh",
-  "summary": "Blender에서 커브를 메쉬로 바꾸는 두 가지 방법입니다. 한 번에 바꾸는 Object → Convert → Mesh와, 커브를 계속 고칠 수 있는 Curve to Mesh 노드의 차이와 사용법을 정리했습니다.",
+  "summary": "블렌더 커브를 메쉬로 바꾸는 방법입니다. 한 번에 확정하려면 Object → Convert → Mesh, 나중에도 경로와 굵기를 고치려면 Geometry Nodes의 Curve to Mesh 노드를 씁니다. 굵기부터 줘야 선이 아닌 면이 나옵니다.",
   "when": [
-    "Curve로 그린 경로를 두께가 있는 3D 파이프나 케이블로 바꿀 때",
-    "Geometry Nodes 안에서 커브를 메쉬 구조로 바꿔 추가 모델링을 이어갈 때",
-    "Procedural 방식으로 커브 형태에 따라 실시간으로 굵기가 변하는 튜브를 만들 때"
+    "커브로 만든 파이프·전선·난간을 점과 면 단위로 편집하고 싶을 때",
+    "커브나 텍스트로 만든 모델을 게임 엔진 등 다른 프로그램으로 내보낼 때",
+    "경로와 굵기를 계속 바꿔야 하는 케이블·넝쿨을 만들 때 (Curve to Mesh 노드)"
   ],
   "steps": [
-    "메쉬로 바꿀 곡선 오브젝트를 선택하고 Geometry Nodes 작업 공간을 엽니다.",
-    "Modifier Properties 패널에서 New 버튼을 눌러 Geometry Nodes Modifier를 추가합니다.",
-    "노드 편집기에서 Shift+A 키를 누르고 검색창에 Curve to Mesh를 입력해 노드를 꺼냅니다.",
-    "Curve to Mesh 노드를 Group Input과 Group Output 사이에 연결합니다.",
-    "Curve to Mesh 노드의 Profile Curve 입력에 Curve Circle 노드를 연결해 단면 두께를 부여합니다.",
-    "Viewport에서 곡선이 입체 메쉬로 바뀌었는지 확인합니다."
+    "Object Mode에서 커브를 선택합니다. Edit Mode에서는 변환 메뉴를 쓸 수 없습니다.",
+    "굵기가 필요하면 Object Data Properties(초록색 커브 아이콘) → Geometry → Bevel에서 Depth를 올립니다. 0이면 면이 생기지 않습니다.",
+    "양 끝을 막으려면 같은 Bevel 항목의 Fill Caps를 켭니다.",
+    "Object → Convert → Mesh를 누릅니다. 3D Viewport에서 우클릭해도 변환 메뉴가 나옵니다.",
+    "원본 커브를 남기려면 왼쪽 아래에 뜨는 작업 패널에서 Keep Original을 켭니다.",
+    "Tab을 눌러 Edit Mode로 들어가 점과 면이 생겼는지 확인합니다."
   ],
   "params": [
     {
-      "name": "Curve",
-      "desc": "메쉬로 변환할 원본 곡선 입력 데이터입니다."
+      "name": "Bevel Depth",
+      "desc": "커브의 굵기(반지름)입니다. 기본값 0에서는 변환해도 선만 나옵니다."
     },
     {
-      "name": "Profile Curve",
-      "desc": "커브의 단면 모양을 결정하는 프로파일 곡선 입력 데이터입니다."
+      "name": "Resolution Preview U",
+      "desc": "점과 점 사이를 몇 칸으로 나눌지 정합니다. 기본값은 12이고, 낮출수록 면이 줄고 휘는 곳이 각집니다."
     },
     {
-      "name": "Scale",
-      "desc": "커브의 각 지점에서 단면 크기를 조절합니다. 줄기처럼 굵기가 변하는 형태에 씁니다."
+      "name": "Bevel Resolution",
+      "desc": "파이프 단면의 둥근 정도입니다. 기본값은 4이고, 낮출수록 면이 줄어듭니다."
     },
     {
       "name": "Fill Caps",
-      "desc": "변환된 튜브의 양 끝 단면을 막아 면으로 채워줍니다."
+      "desc": "파이프 양 끝을 면으로 막습니다. 기본은 꺼짐입니다. Curve to Mesh 노드에도 같은 옵션이 있습니다."
+    },
+    {
+      "name": "Keep Original",
+      "desc": "변환할 때 원본 커브를 지우지 않고 남깁니다. 기본은 꺼짐입니다."
+    },
+    {
+      "name": "Profile Curve",
+      "desc": "Curve to Mesh 노드에서 단면 모양을 넣는 입력입니다. 비워 두면 선만 나옵니다. 보통 Curve Circle을 연결합니다."
     }
   ],
   "examples": [
     {
-      "title": "네온사인 전구 케이블 만들기",
+      "title": "파이프를 메쉬로 확정하기 (Convert)",
       "steps": [
-        "Bezier 커브로 자유로운 형태의 전선 경로를 그립니다.",
-        "Geometry Nodes Modifier를 달고 Curve to Mesh 노드를 연결합니다.",
-        "Profile Curve 소켓에 Curve Circle 노드를 연결해 얇은 전선 두께를 만듭니다."
+        "Shift+A → Curve → Bezier로 커브를 만들고 Edit Mode에서 경로를 잡습니다.",
+        "Object Mode로 나와 Bevel Depth를 0.1, Fill Caps를 켭니다.",
+        "Object → Convert → Mesh를 누릅니다. UV도 함께 만들어집니다."
       ]
     },
     {
-      "title": "건축 외관 파이프 라인 생성",
+      "title": "나중에도 고칠 수 있는 전선 만들기 (노드)",
       "steps": [
-        "건물 외벽을 따라 지나는 Path 형태의 커브를 배치합니다.",
-        "Curve to Mesh 노드로 두께를 부여하고 Fill Caps를 켭니다.",
-        "Set Material 노드를 연결해 금속 질감을 입힙니다."
+        "커브를 선택하고 Geometry Nodes 작업 공간에서 New를 누릅니다.",
+        "Shift+A로 Curve to Mesh를 찾아 Group Input과 Group Output 사이에 넣습니다.",
+        "Curve Circle을 Profile Curve에 연결하고 Radius를 0.05로 낮춥니다. 기본값 1은 매우 굵습니다.",
+        "커브 점을 움직이면 전선도 바로 따라 바뀝니다."
       ]
     },
     {
-      "title": "식물의 넝쿨과 줄기 표현",
+      "title": "끝으로 갈수록 가늘어지는 넝쿨",
       "steps": [
-        "노이즈 소스로 흔들리는 곡선을 준비합니다.",
-        "Curve to Mesh 노드로 단면을 생성하고 프로파일 크기를 조절합니다.",
-        "굵기가 자연스럽게 가늘어지도록 세부 노드를 다듬습니다."
+        "Curve to Mesh 앞에 Set Curve Radius 노드를 넣습니다.",
+        "Spline Parameter의 Factor를 Set Curve Radius의 Radius에 연결합니다.",
+        "시작점은 뾰족하고 끝점으로 갈수록 굵어집니다. 반대로 하려면 커브를 Edit Mode에서 Segments → Switch Direction으로 뒤집습니다."
       ]
     }
   ],
   "mistakes": [
-    "단면이 보이지 않고 선만 유지됨 → Curve to Mesh 노드의 Profile Curve 입력에 Curve Circle 등의 단면 셰이프가 연결되어 있는지 확인합니다.",
-    "파이프 단면이 각져 보임 → Profile Curve에 연결한 Curve Circle의 Resolution을 높입니다. 휘어지는 방향이 각지면 원본 커브의 Resolution을 높입니다.",
-    "튜브 양 끝이 뚫려 있음 → Curve to Mesh 노드의 Fill Caps 옵션을 체크합니다."
+    "변환했더니 면 없이 선만 나온다 → Bevel Depth가 0입니다. Ctrl+Z로 되돌려 Depth를 올린 뒤 다시 변환합니다. 노드라면 Profile Curve가 비어 있는지 봅니다.",
+    "노드 모디파이어의 Apply를 누르면 \"Cannot apply constructive modifiers on curve\" 오류가 난다 → 커브에는 Apply가 안 됩니다. Object → Convert → Mesh를 쓰면 노드 결과까지 한 번에 메쉬가 됩니다.",
+    "면이 너무 많다 → 변환한 뒤 줄이는 것보다 변환 전에 Resolution Preview U와 Bevel Resolution을 낮추는 편이 깔끔합니다.",
+    "복제한 커브까지 함께 메쉬로 바뀌었다 → Alt+D로 복제한 커브는 데이터를 함께 씁니다. 따로 두려면 Shift+D로 복제합니다."
   ],
   "related": [
     "Curve Circle",
-    "Resample Curve",
-    "Geometry Nodes",
-    "Set Curve Radius"
+    "Set Curve Radius",
+    "Bevel Depth",
+    "Decimate"
   ],
   "videos": [
+    {
+      "id": "wvaN0gTltbI",
+      "title": "How to Convert a Curve to a Mesh in Blender",
+      "author": "Ryan King Art"
+    },
     {
       "id": "nBb8hNgqgns",
       "title": "Learn to Level Up the Curve to Mesh Node in Blender",
       "author": "Johnny Matthews"
-    },
-    {
-      "id": "KQt2TDmPuYA",
-      "title": "Blender Curve to Mesh with Shortcut",
-      "author": "blenderian"
     }
   ],
   "doc": "https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/curve/operations/curve_to_mesh.html",
   "grounded": false,
-  "images": [],
+  "images": [
+    {
+      "src": "/manual/blender-curve-to-mesh-node-e9b8/line.jpg",
+      "alt": "굵기 없는 커브를 메쉬로 변환해 선만 남은 모습",
+      "caption": "Depth 0으로 변환 — 면 없이 선만 남음"
+    },
+    {
+      "src": "/manual/blender-curve-to-mesh-node-e9b8/bevel.jpg",
+      "alt": "Bevel Depth를 준 커브를 메쉬로 변환한 파이프",
+      "caption": "Depth를 올리고 변환 — 파이프가 됨"
+    },
+    {
+      "src": "/manual/blender-curve-to-mesh-node-e9b8/taper.jpg",
+      "alt": "Curve to Mesh 노드로 한쪽이 가늘어지는 튜브",
+      "caption": "Curve to Mesh 노드 — 끝으로 갈수록 굵기가 변함"
+    },
+    {
+      "src": "/manual/blender-curve-to-mesh-node-e9b8/dense.jpg",
+      "alt": "해상도가 높아 면이 많은 파이프 와이어프레임",
+      "caption": "Resolution 24 · Bevel Resolution 8 — 면 996개"
+    },
+    {
+      "src": "/manual/blender-curve-to-mesh-node-e9b8/light.jpg",
+      "alt": "해상도를 낮춰 면이 적은 파이프 와이어프레임",
+      "caption": "Resolution 4 · Bevel Resolution 1 — 면 56개"
+    }
+  ],
   "menu_path": [
-    "Curve",
-    "Geometry Nodes"
+    "Object",
+    "Convert",
+    "Mesh"
   ],
   "at": "2026-11-04T15:10:56.279535+00:00",
-  "improved_at": "2026-12-23T14:04:42.211858+00:00",
-  "improve_note": "검색한 사람이 찾는 Object → Convert → Mesh 방법을 추가하고 두 방법의 차이를 공식 문서로 확인",
+  "improved_at": "2026-12-27T06:57:07.627158+00:00",
+  "improve_note": "Blender 4.2에서 직접 변환해 확인: 굵기 0이면 선만 나옴, 해상도별 면 수, 노드 Apply 오류, 겹치는 글 합침",
   "title_old": "Curve to Mesh — 커브에 단면",
   "title_at": "2026-12-23T14:04:42.211858+00:00",
   "title_checked": true,
@@ -106,22 +143,26 @@
   "answers": [
     {
       "q": "블렌더에서 커브를 메쉬로 바로 바꾸려면?",
-      "a": "Object Mode에서 커브를 선택하고 Object → Convert → Mesh를 누릅니다. 바꾼 뒤에는 커브로 편집할 수 없으니, 먼저 Shift+D로 복제해 두면 안전합니다."
-    },
-    {
-      "q": "Convert와 Curve to Mesh 노드 중 무엇을 쓰나요?",
-      "a": "모양이 정해졌고 점·면을 직접 편집하거나 내보낼 거라면 Convert가 간단합니다. 경로나 굵기를 나중에 또 바꿀 거라면 원본 커브가 남는 Geometry Nodes의 Curve to Mesh 노드가 맞습니다."
+      "a": "Object Mode에서 커브를 선택하고 Object → Convert → Mesh를 누릅니다. 바꾼 뒤에는 커브로 편집할 수 없으니, 왼쪽 아래 패널에서 Keep Original을 켜거나 먼저 Shift+D로 복제해 두세요."
     },
     {
       "q": "변환했더니 면 없이 선만 나와요.",
-      "a": "커브에 단면이 없어서입니다. Convert 전에 커브의 Object Data Properties → Geometry → Bevel에서 Depth를 올려 굵기를 주세요. 노드에서는 Profile Curve에 Curve Circle을 연결합니다."
+      "a": "커브에 굵기가 없어서입니다. 변환하기 전에 Object Data Properties → Geometry → Bevel에서 Depth를 0보다 크게 올리세요. 노드에서는 Profile Curve에 Curve Circle을 연결합니다."
+    },
+    {
+      "q": "Convert와 Curve to Mesh 노드 중 무엇을 쓰나요?",
+      "a": "모양이 정해졌고 점·면을 직접 편집하거나 내보낼 거라면 Convert가 간단합니다. 경로나 굵기를 나중에 또 바꿀 거라면 원본 커브가 남는 Curve to Mesh 노드가 맞습니다."
     },
     {
       "q": "변환된 메쉬의 면이 너무 많아요.",
-      "a": "변환할 때 커브에 설정된 해상도가 그대로 메쉬가 됩니다. Convert 전에 커브의 Resolution과 Bevel의 Resolution을 낮추세요."
+      "a": "변환할 때 커브의 해상도가 그대로 면이 됩니다. 같은 커브를 직접 변환해 보니 Resolution 24·Bevel Resolution 8은 면 996개, 4와 1로 낮추면 56개였습니다. 변환 전에 두 값을 낮추세요."
+    },
+    {
+      "q": "커브 변환 단축키가 있나요?",
+      "a": "기본 키 설정에는 없습니다. Alt+C는 옛 2.7 방식 키 설정에서만 됩니다. 3D Viewport에서 우클릭해 변환 메뉴를 여는 것이 빠릅니다."
     }
   ],
-  "checked_at": "2026-12-23T14:04:42.211858+00:00",
-  "checked_by": "claude-doc",
+  "checked_at": "2026-12-27T06:57:07.627158+00:00",
+  "checked_by": "claude-blender",
   "doc_verdict": "ok"
 }

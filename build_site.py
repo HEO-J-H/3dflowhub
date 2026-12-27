@@ -1902,9 +1902,9 @@ def doc_figures(images: list[dict]) -> str:
     import guides
     figs = []
     for im in images:
-        if not im.get("source"):  # 직접 캡처한 화면 (static/manual)
+        if not im.get("source"):  # 직접 캡처·렌더한 그림 (static/manual)
             figs.append(f'<figure class="docfig"><img src="{e(im["src"])}" alt="{e(im["alt"])}" loading="lazy">'
-                        f'<figcaption>{e(im["caption"])} · 직접 캡처</figcaption></figure>')
+                        f'<figcaption>{e(im["caption"])} · 직접 제작</figcaption></figure>')
             continue
         host = urlparse(im["source"]).netloc
         name, lic, lic_url = guides.DOC_IMAGE_LICENSE.get(host, (host, "", ""))
