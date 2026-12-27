@@ -583,7 +583,7 @@ pre.code{max-height:520px;overflow:auto;padding:14px;border-radius:12px;backgrou
 .params th,.params td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .params tr:last-child td{border-bottom:0}.params th{font-size:13px;color:var(--muted);font-weight:600}
 .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap .params{min-width:640px}.tblwrap .params tbody th{color:var(--text);font-size:15px;white-space:nowrap}
-.params code{font-weight:600;color:var(--text)}
+.params th code{overflow-wrap:normal;word-break:keep-all}.params code{font-weight:600;color:var(--text)}
 .ex{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .ex .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .ex .box h3{font-size:16px;margin:0 0 6px}.ex ol{margin:0;padding-left:20px}
@@ -1902,6 +1902,10 @@ def doc_figures(images: list[dict]) -> str:
     import guides
     figs = []
     for im in images:
+        if not im.get("source"):  # 직접 캡처한 화면 (static/manual)
+            figs.append(f'<figure class="docfig"><img src="{e(im["src"])}" alt="{e(im["alt"])}" loading="lazy">'
+                        f'<figcaption>{e(im["caption"])} · 직접 캡처</figcaption></figure>')
+            continue
         host = urlparse(im["source"]).netloc
         name, lic, lic_url = guides.DOC_IMAGE_LICENSE.get(host, (host, "", ""))
         cap = im.get("caption") or im.get("alt") or ""
@@ -2007,7 +2011,7 @@ def build_learn(guides_: list[dict], posts: list[dict] | None = None) -> None:
                else '<p class="aiby">🤖 공식 문서·튜토리얼 영상을 바탕으로 AI 가 정리 · ')
             + ('<b class="ok">✔ 에디터 검토 완료</b>' if g.get("reviewed") else '에디터 검토 전')
             # 누가·어떻게·언제 (구글 '유용한 콘텐츠' 기준: 근거·작성일 공개)
-            + (' · 근거: 공식 문서 본문' if g.get("grounded") else ' · 근거: 공식 문서 링크·영상')
+            + (' · 근거: Blender 4.2에서 직접 실행해 확인' if g.get("checked_by") == "claude-blender" else ' · 근거: 공식 문서 본문' if g.get("grounded") else ' · 근거: 공식 문서 링크·영상')
             + (f' · 작성 {e(g["at"][:10])}' if g.get("at") else "")
             + ' · ' + report_button("[3dflowhub] 가이드 오류 제보: " + g["title"][:40], "오류 제보") + '</p>'
             + f'<p class="lead">{e(g.get("summary", ""))}</p>' + updates_html(g)
