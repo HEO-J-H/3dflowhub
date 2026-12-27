@@ -583,7 +583,7 @@ pre.code{max-height:520px;overflow:auto;padding:14px;border-radius:12px;backgrou
 .params th,.params td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .params tr:last-child td{border-bottom:0}.params th{font-size:13px;color:var(--muted);font-weight:600}
 .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.tblwrap .params{min-width:640px}.tblwrap .params tbody th{color:var(--text);font-size:15px;white-space:nowrap}
-.params th code{overflow-wrap:normal;word-break:keep-all}.params code{font-weight:600;color:var(--text)}
+.params td:first-child{min-width:128px}.params code{font-weight:600;color:var(--text)}
 .ex{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .ex .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .ex .box h3{font-size:16px;margin:0 0 6px}.ex ol{margin:0;padding-left:20px}
