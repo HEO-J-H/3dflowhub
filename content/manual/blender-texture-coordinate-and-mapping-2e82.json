@@ -1,0 +1,121 @@
+{
+  "id": "blender-texture-coordinate-and-mapping-2e82",
+  "guide_id": "blender-texture-coordinate-and-mapping-2e82",
+  "tool": "Blender",
+  "name": "Texture Coordinate and Mapping",
+  "title": "Blender 텍스처 맵핑 — 크기·위치·반복 조절",
+  "overview": "Blender 4.2에서 좌표를 색으로 바꿔 렌더한 뒤 값을 재서 정리했습니다. 텍스처 노드는 표면의 각 점에서 좌표 하나를 받아 그 자리의 색을 돌려줍니다. Mapping은 그림이 아니라 이 좌표를 바꾸는 노드라서, 그림은 값과 반대로 움직이는 것처럼 보입니다.",
+  "access": "Shader Editor에서 Shift+A → Input → Texture Coordinate, Shift+A → Vector → Mapping. Node Wrangler를 켰다면 텍스처 노드를 선택하고 Ctrl+T를 누르면 둘 다 추가됩니다.",
+  "options": [
+    {
+      "name": "Location X 0.2 (Point)",
+      "value": "좌표 +0.2",
+      "effect": "그림이 왼쪽으로 20% 이동",
+      "tip": "오른쪽으로 옮기려면 -0.2를 넣습니다."
+    },
+    {
+      "name": "Location X 0.2 (Texture)",
+      "value": "좌표 -0.2",
+      "effect": "그림이 오른쪽으로 20% 이동",
+      "tip": "값과 같은 방향으로 움직이는 쪽이 편하면 Texture를 고릅니다."
+    },
+    {
+      "name": "Scale 3 (Point)",
+      "value": "좌표 ×3",
+      "effect": "3번 반복, 무늬는 3분의 1 크기",
+      "tip": "타일 횟수를 정할 때 씁니다."
+    },
+    {
+      "name": "Scale 3 (Texture)",
+      "value": "좌표 ÷3",
+      "effect": "무늬가 3배로 커짐",
+      "tip": "로고 크기를 맞출 때 씁니다."
+    },
+    {
+      "name": "Rotation Z 90° (Point)",
+      "value": "왼쪽 아래 모서리 기준",
+      "effect": "그림이 시계 방향으로 90도 회전",
+      "tip": "Clip으로 한 장만 붙였다면 화면 밖으로 나갑니다. Location X를 1로 두면 제자리에서 돕니다."
+    },
+    {
+      "name": "Scale 0",
+      "value": "모든 좌표가 0",
+      "effect": "한 가지 색만 보임",
+      "tip": "한 축만 0이면 그 방향으로 줄무늬가 됩니다."
+    }
+  ],
+  "modes": [
+    {
+      "name": "Point",
+      "desc": "기본값입니다. Scale, Rotation, Location 순서로 좌표를 바꿉니다."
+    },
+    {
+      "name": "Texture",
+      "desc": "Point를 거꾸로 적용합니다. 그림 자체를 옮기고 키우는 것처럼 움직입니다."
+    },
+    {
+      "name": "Vector",
+      "desc": "방향 값에 쓰며 Location이 없습니다."
+    },
+    {
+      "name": "Normal",
+      "desc": "노멀 방향에 쓰며 결과 길이를 1로 맞춥니다."
+    }
+  ],
+  "recipes": [
+    {
+      "title": "무늬 크기를 여러 이미지에 한꺼번에 적용",
+      "steps": [
+        "Mapping 노드는 하나만 둡니다.",
+        "Mapping의 Vector를 Color, Roughness, Normal 이미지의 Vector에 모두 연결합니다.",
+        "Scale을 한 번만 바꾸면 세 이미지가 함께 바뀝니다."
+      ]
+    },
+    {
+      "title": "Scale 하나로 가로세로 함께 조절",
+      "steps": [
+        "Shift+A → Input → Value 노드를 추가합니다.",
+        "Value를 Mapping의 Scale에 연결합니다. X, Y, Z에 같은 값이 들어갑니다.",
+        "Value 숫자 하나로 반복 횟수를 조절합니다."
+      ]
+    },
+    {
+      "title": "흐르는 물결 만들기",
+      "steps": [
+        "Noise Texture 앞에 Object → Mapping을 연결합니다.",
+        "1프레임에서 Location X 칸에 마우스를 올리고 I를 눌러 기록합니다.",
+        "마지막 프레임에서 값을 바꾸고 다시 I를 누릅니다."
+      ]
+    }
+  ],
+  "performance": [
+    "Box 투영은 경계를 섞는 Blend를 올릴수록 이미지를 여러 번 읽습니다. 경계가 보이지 않으면 0으로 둡니다.",
+    "같은 설정의 Mapping을 여러 개 만들지 말고 하나를 나눠 쓰면 고칠 때 실수가 줄어듭니다."
+  ],
+  "troubleshoot": [
+    {
+      "symptom": "이미지 대신 단색만 보입니다.",
+      "fix": "UV 맵이 없으면 모든 점의 좌표가 0이 되어 이미지의 한 점만 보입니다. Object Data Properties의 UV Maps가 비어 있는지 확인하세요."
+    },
+    {
+      "symptom": "Empty로 붙인 로고가 반대쪽 면에도 나옵니다.",
+      "fix": "좌표의 X, Y만 쓰기 때문에 물체를 뚫고 양쪽에 찍힙니다. 로고를 붙일 면에만 별도 재질을 지정하세요."
+    },
+    {
+      "symptom": "같은 이미지인데 물체마다 무늬 크기가 다릅니다.",
+      "fix": "UV는 물체 크기와 상관없이 0~1에 맞춰집니다. 크기를 똑같이 맞추려면 Ctrl+A → Scale을 적용하고 Object 좌표를 쓰세요."
+    }
+  ],
+  "versions": "메뉴 이름과 값은 Blender 4.2 LTS 기준입니다. Musgrave Texture는 4.1부터 Noise Texture에 합쳐졌습니다.",
+  "doc": "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/texture_coordinate.html",
+  "grounded": false,
+  "at": "2026-12-27T07:59:45.972836+00:00",
+  "menu_path": [
+    "Shader Editor",
+    "Add",
+    "Vector",
+    "Mapping"
+  ],
+  "images": [],
+  "improved_at": "2026-12-27T07:59:45.972836+00:00"
+}

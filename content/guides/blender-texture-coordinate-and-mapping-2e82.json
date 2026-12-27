@@ -4,72 +4,86 @@
   "domain": "3D DCC",
   "group": "재질",
   "name": "Texture Coordinate and Mapping",
-  "title": "Mapping — 텍스처 위치·크기",
-  "summary": "Texture Coordinate와 Mapping 노드로 쉐이더의 좌표계를 선택하고 변환합니다. UV나 Generated 등 다양한 기준으로 텍스처의 위치, 회전, 크기를 조절할 때 사용합니다.",
+  "title": "Blender 텍스처 맵핑 — 크기·위치·반복 조절",
+  "summary": "블렌더에서 텍스처의 크기, 위치, 반복 횟수를 바꾸는 방법입니다. Texture Coordinate의 UV를 Mapping 노드에 연결하고 Scale을 올리면 무늬가 작아지며 더 많이 반복됩니다. UV가 없는 모델은 Object 좌표와 Box 투영을 씁니다.",
   "when": [
-    "UV가 없어 모델에 텍스처를 자연스럽게 배치하기 어려울 때",
-    "Generated나 Object 좌표로 텍스처 위치와 크기를 조절하고 싶을 때",
-    "Mapping 노드로 텍스처의 반복 횟수와 오프셋을 바꿀 때"
+    "벽돌이나 나무 무늬가 너무 크거나 작아서 반복 횟수를 바꾸고 싶을 때",
+    "UV를 펴지 않은 모델에 이미지 텍스처를 입히고 싶을 때",
+    "로고나 스티커를 원하는 자리에 붙이고 옮기고 싶을 때"
   ],
   "steps": [
-    "Shader Editor 열기",
-    "Shift+A → Input → Texture Coordinate 노드 추가",
-    "Shift+A → Vector → Mapping 노드 추가",
-    "Texture Coordinate의 원하는 출력 값을 Mapping 노드의 Vector 입력에 연결",
-    "Mapping 노드의 Vector 출력을 Image Texture 노드의 Vector 입력에 연결",
-    "Mapping 노드의 Location, Rotation, Scale 값 조절"
+    "모델을 선택하고 Shading 작업 공간을 엽니다. 아래쪽이 Shader Editor입니다.",
+    "Shift+A → Texture → Image Texture를 추가해 이미지를 열고, Color를 Principled BSDF의 Base Color에 연결합니다.",
+    "Shift+A → Input → Texture Coordinate, Shift+A → Vector → Mapping을 추가합니다.",
+    "Texture Coordinate의 UV → Mapping의 Vector → Image Texture의 Vector 순서로 연결합니다.",
+    "Mapping의 Scale X와 Y를 3으로 올립니다. 무늬가 3분의 1 크기로 줄고 가로세로 3번씩 반복됩니다.",
+    "Location으로 위치를, Rotation Z로 방향을 맞춥니다. Viewport를 Material Preview로 두면 바로 보입니다."
   ],
   "params": [
     {
+      "name": "UV",
+      "desc": "펴 놓은 UV 맵을 따라 붙입니다. 이미지 텍스처의 기본 선택입니다."
+    },
+    {
+      "name": "Generated",
+      "desc": "모델을 감싸는 상자를 0~1로 나눈 좌표입니다. Noise 같은 무늬 노드에 맞고, 이미지를 그대로 붙이면 옆면이 늘어납니다."
+    },
+    {
+      "name": "Object",
+      "desc": "오브젝트 원점이 0인 실제 길이 좌표입니다. Object 칸에 Empty를 넣으면 그 Empty가 기준이 됩니다."
+    },
+    {
       "name": "Location",
-      "desc": "텍스처를 X/Y/Z 축으로 이동시켜 오프셋을 조정합니다."
+      "desc": "좌표에 더하는 값입니다. X를 올리면 그림은 왼쪽으로 움직입니다."
     },
     {
       "name": "Rotation",
-      "desc": "텍스처를 지정 축을 중심으로 회전시킵니다."
+      "desc": "평면 이미지는 Z만 돌립니다. 이미지 가운데가 아니라 왼쪽 아래 모서리를 중심으로 돕니다."
     },
     {
       "name": "Scale",
-      "desc": "텍스처의 크기와 반복 횟수를 조절합니다."
-    },
-    {
-      "name": "Vector (Texture Coordinate output)",
-      "desc": "UV, Object, Generated 등 좌표 원천을 선택합니다."
+      "desc": "반복 횟수입니다. 3이면 3번 반복되고, 0.5면 그림이 2배로 커집니다."
     }
   ],
   "examples": [
     {
-      "title": "Generated 출력으로 텍스처 반복 설정",
+      "title": "벽돌 무늬를 더 촘촘하게",
       "steps": [
-        "Texture Coordinate 노드의 Generated 출력을 Mapping 노드의 Vector 입력에 연결",
-        "Mapping 노드의 Scale 값을 X와 Y 방향 모두 5로 설정"
+        "UV → Mapping → Image Texture로 연결합니다.",
+        "Scale X와 Y를 같은 값으로 올립니다. 다르게 넣으면 벽돌이 찌그러집니다.",
+        "색뿐 아니라 Roughness, Normal 이미지에도 같은 Mapping의 Vector를 연결해야 무늬가 어긋나지 않습니다."
       ]
     },
     {
-      "title": "Object 출력을 이용해 텍스처 배치",
+      "title": "UV 없이 상자 모델에 이미지 입히기",
       "steps": [
-        "Texture Coordinate 노드의 Object 출력을 Mapping 노드의 Vector 입력에 연결",
-        "Mapping 노드의 Rotation Z 값을 90도로 설정"
+        "Ctrl+A → Scale로 오브젝트 크기를 먼저 적용합니다.",
+        "Texture Coordinate의 Object를 Mapping에 연결합니다.",
+        "Image Texture의 Flat을 Box로 바꿉니다. 여섯 방향에서 붙여 옆면이 늘어나지 않습니다.",
+        "면이 만나는 경계가 눈에 띄면 Blend 값을 0.2 정도로 올립니다."
       ]
     },
     {
-      "title": "UV 좌표로 텍스처 위치 조정",
+      "title": "Empty로 로고 위치 옮기기",
       "steps": [
-        "Texture Coordinate 노드의 UV 출력을 Mapping 노드의 Vector 입력에 연결",
-        "Mapping 노드의 Location X 값을 0.2로 설정"
+        "Shift+A → Empty → Plain Axes를 추가하고, Empty의 Z축이 붙일 면의 바깥쪽을 향하도록 돌립니다. 반대로 향하면 로고가 좌우로 뒤집힙니다.",
+        "Texture Coordinate의 Object 칸에 Empty를 고르고 Object 출력을 Mapping에 연결합니다.",
+        "Mapping의 Location X와 Y를 0.5로 두면 로고 가운데가 Empty에 맞습니다.",
+        "Image Texture의 Repeat을 Clip으로 바꾸고, 이미지의 Alpha로 바탕색과 섞습니다. 이제 Empty를 움직이면 로고도 움직입니다."
       ]
     }
   ],
   "mistakes": [
-    "Scale 값을 0으로 설정해 텍스처가 보이지 않음 → Scale 값을 1 이상의 적절한 값으로 조정",
-    "Mapping 노드와 Image Texture 노드 사이의 Vector 연결 누락 → Mapping 노드의 Vector 출력을 Image Texture 노드의 Vector 입력에 연결",
-    "UV가 없는 상태에서 UV 출력을 사용해 텍스처가 안 나옴 → Generated 또는 Object 출력으로 변경"
+    "Generated로 이미지를 붙였더니 옆면이 줄무늬로 늘어난다 → Flat 투영은 위에서 한 방향으로만 붙입니다. UV로 바꾸거나 Image Texture를 Box로 바꿉니다.",
+    "Scale을 올렸는데 그림이 오히려 작아진다 → 정상입니다. Type이 Point일 때 Scale은 반복 횟수입니다. 값만큼 커지게 하려면 Type을 Texture로 바꿉니다.",
+    "이미지 대신 한 가지 색만 보인다 → 모델에 UV 맵이 없습니다. Edit Mode에서 A로 모두 고르고 U를 눌러 UV를 펴거나 Object 좌표를 씁니다. Scale이 0이어도 같은 증상이 납니다.",
+    "Object 좌표를 썼더니 무늬가 한쪽으로 늘어난다 → 오브젝트 크기가 적용되지 않았습니다. Ctrl+A → Scale을 누릅니다."
   ],
   "related": [
-    "UV Map",
-    "Vector Math",
-    "Normal Map",
-    "Image Texture"
+    "UV Editor",
+    "Image Texture",
+    "Noise Texture",
+    "Node Wrangler"
   ],
   "videos": [
     {
@@ -85,15 +99,47 @@
   ],
   "doc": "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/texture_coordinate.html",
   "grounded": false,
-  "images": [],
+  "images": [
+    {
+      "src": "/manual/blender-texture-coordinate-and-mapping-2e82/nodes.jpg",
+      "alt": "Texture Coordinate UV 출력을 Mapping과 Image Texture에 연결한 Shader Editor 화면",
+      "caption": "기본 연결 — UV → Mapping → Image Texture → Base Color"
+    },
+    {
+      "src": "/manual/blender-texture-coordinate-and-mapping-2e82/uv.jpg",
+      "alt": "UV 좌표로 격자 이미지를 입힌 상자",
+      "caption": "UV — 모든 면에 고르게 붙음"
+    },
+    {
+      "src": "/manual/blender-texture-coordinate-and-mapping-2e82/scale.jpg",
+      "alt": "Mapping Scale을 3으로 올려 무늬가 촘촘해진 상자",
+      "caption": "Mapping Scale 3 — 3배 촘촘하게 반복"
+    },
+    {
+      "src": "/manual/blender-texture-coordinate-and-mapping-2e82/generated.jpg",
+      "alt": "Generated 좌표로 이미지를 붙여 옆면이 줄무늬로 늘어난 상자",
+      "caption": "Generated + Flat — 옆면이 줄무늬로 늘어남"
+    },
+    {
+      "src": "/manual/blender-texture-coordinate-and-mapping-2e82/object-box.jpg",
+      "alt": "Object 좌표와 Box 투영으로 이미지를 입힌 상자",
+      "caption": "Object + Box — UV 없이도 고르게 붙음"
+    },
+    {
+      "src": "/manual/blender-texture-coordinate-and-mapping-2e82/decal.jpg",
+      "alt": "Empty를 기준으로 상자 앞면에 이미지 한 장을 붙인 모습",
+      "caption": "Empty 기준 + Clip — 원하는 자리에 한 장만"
+    }
+  ],
   "menu_path": [
     "Shader Editor",
-    "Input",
-    "Texture Coordinate"
+    "Add",
+    "Vector",
+    "Mapping"
   ],
   "at": "2026-11-02T02:18:38.480084+00:00",
-  "improved_at": "2026-12-23T14:20:33.898997+00:00",
-  "improve_note": "공식 문서의 Texture Coordinate 출력값 항목과 Mapping 노드 연동 방식을 반영하여 단계와 실수를 수정함",
+  "improved_at": "2026-12-27T07:59:45.972836+00:00",
+  "improve_note": "Blender 4.2에서 좌표값을 직접 재고 비교 그림 제작: Location 방향, 회전 중심, Flat 투영의 옆면 늘어남, UV 없을 때 결과",
   "title_checked": true,
   "vid_ok": "2026-12-21T16:14:27+00:00",
   "vid_fit": true,
@@ -101,15 +147,29 @@
   "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Texture%20Coordinate%20and%20Mapping",
   "answers": [
     {
-      "q": "Blender에서 텍스처 맵핑 위치를 바꾸려면 어떻게 하나요?",
-      "a": "Shader Editor에서 Shift+A를 눌러 Texture Coordinate 노드와 Mapping 노드를 추가한 뒤, 좌표 출력을 Mapping 노드의 Vector에 연결하고 Location 값을 조절합니다."
+      "q": "블렌더에서 텍스처 크기를 바꾸려면 어떻게 하나요?",
+      "a": "Shader Editor에서 Texture Coordinate의 UV를 Mapping에, Mapping을 Image Texture의 Vector에 연결하고 Scale을 바꿉니다. 값을 올리면 무늬가 작아지며 더 많이 반복되고, 1보다 낮추면 커집니다."
     },
     {
-      "q": "Texture Coordinate 노드의 Object 출력은 무엇인가요?",
-      "a": "Object는 객체 공간을 좌표 원천으로 사용하는 출력이며, 빈 오브젝트(Empty) 등을 활용해 텍스처 위치를 쉽게 배치할 때 씁니다."
+      "q": "UV, Generated, Object 중 무엇을 써야 하나요?",
+      "a": "이미지 텍스처는 UV, Noise 같은 무늬 노드는 Generated나 Object가 맞습니다. UV를 펴지 않은 모델에 이미지를 붙일 때는 Object를 연결하고 Image Texture를 Box로 바꾸세요."
+    },
+    {
+      "q": "Texture Coordinate를 연결하지 않으면 어떻게 되나요?",
+      "a": "노드마다 기본 좌표를 씁니다. Blender 4.2에서 직접 비교해 보니 Image Texture는 UV를 연결한 것과, Noise Texture는 Generated를 연결한 것과 결과가 같았습니다."
+    },
+    {
+      "q": "텍스처가 옆면에서 줄무늬처럼 늘어나요.",
+      "a": "Generated나 Object 좌표에 Flat 투영을 쓰면 위에서 내려다본 방향으로만 이미지가 붙어서 생깁니다. Image Texture의 Flat을 Box로 바꾸거나 UV를 펴서 UV 출력을 쓰세요."
+    },
+    {
+      "q": "Mapping 노드를 단축키로 한 번에 추가할 수 있나요?",
+      "a": "기본 애드온인 Node Wrangler를 켜고 Image Texture 노드를 선택한 뒤 Ctrl+T를 누르면 Texture Coordinate와 Mapping이 연결된 채로 추가됩니다."
     }
   ],
   "doc_verdict": "ok",
-  "checked_at": "2026-12-23T14:20:33.898997+00:00",
-  "checked_by": "ai-doc"
+  "checked_at": "2026-12-27T07:59:45.972836+00:00",
+  "checked_by": "claude-blender",
+  "title_old": "Mapping — 텍스처 위치·크기",
+  "title_at": "2026-12-27T07:59:45.972836+00:00"
 }
