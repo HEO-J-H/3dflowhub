@@ -5,78 +5,95 @@
   "group": "재질",
   "name": "Node Wrangler add-on",
   "title": "Node Wrangler — 노드 작업 빠르게",
-  "summary": "Node Wrangler는 Blender에서 노드 편집기(Node Editor) 작업을 빠르게 처리하는 공식 애드온이다. 복잡한 Shader를 만들거나 텍스처를 일괄로 불러올 때 쓴다.",
+  "summary": "Node Wrangler는 Blender에 들어 있는 노드 작업용 애드온입니다. Preferences에서 켜면 Ctrl+Shift+T로 PBR 텍스처를 한 번에 연결하고, Ctrl+T로 텍스처와 Mapping 노드를 바로 붙일 수 있습니다. 기본은 꺼져 있습니다.",
   "when": [
-    "복잡한 머티리얼 Shader를 구성할 때",
-    "PBR 텍스처 여러 장을 한 번에 연결할 때",
-    "노드 정렬과 라벨 관리를 효율적으로 할 때"
+    "내려받은 PBR 텍스처 여러 장을 재질에 한 번에 연결할 때",
+    "텍스처 크기나 방향을 조절할 Mapping 노드를 빨리 붙일 때",
+    "노드가 많아 선 연결·섞기·정리를 단축키로 줄이고 싶을 때"
   ],
   "steps": [
-    "Edit 패널 → Preferences → Add-ons에서 Node Wrangler 검색 후 활성화",
-    "노드 편집기에서 Shift + W를 눌러 빠른 접근 메뉴 호출",
-    "Shader Editor에서 Shader 노드를 선택하고 Ctrl + T를 눌러 텍스처 설정 추가",
-    "Principled BSDF 노드를 선택하고 Shift + Ctrl + T를 눌러 텍스처 파일 일괄 불러오기"
+    "Edit → Preferences → Add-ons에서 Node Wrangler를 검색해 체크합니다. 설치할 필요는 없습니다.",
+    "Shader Editor를 열고 재질의 Principled BSDF 노드를 클릭해 선택합니다.",
+    "마우스를 노드 편집기 안에 둔 채 Ctrl+Shift+T를 누릅니다.",
+    "파일 창에서 Base Color, Roughness, Normal 등 텍스처를 모두 선택하고 Principled Texture Setup을 누릅니다.",
+    "각 텍스처가 맞는 칸에 연결됐는지 확인합니다. AO 이미지는 불러오기만 하고 연결하지 않습니다.",
+    "다른 기능은 Shift+W를 눌러 나오는 메뉴에서 찾습니다."
   ],
   "params": [
     {
-      "name": "Lazy Connect",
-      "desc": "Ctrl + Shift + Click 으로 입력·출력을 즉시 연결"
+      "name": "Ctrl+Shift+T",
+      "desc": "Principled Texture Setup. 고른 텍스처를 파일 이름으로 구분해 Principled BSDF에 연결합니다."
     },
     {
-      "name": "Auto‑Preview",
-      "desc": "Ctrl + P 로 선택 노드에 Viewer Node를 자동으로 연결"
+      "name": "Ctrl+T",
+      "desc": "Texture Setup. 선택한 노드 앞에 Image Texture, Mapping, Texture Coordinate를 붙입니다. 텍스처 노드에서 누르면 뒤의 두 개만 붙습니다."
     },
     {
-      "name": "Swap Nodes",
-      "desc": "Ctrl + Shift + M 으로 두 노드의 연결을 교환"
+      "name": "Alt+우클릭 드래그",
+      "desc": "Lazy Connect. 소켓을 정확히 집지 않아도 두 노드를 연결합니다. Shift를 더하면 소켓을 고르는 메뉴가 나옵니다."
     },
     {
-      "name": "Viewer Node",
-      "desc": "Ctrl + Alt + Shift + S 로 현재 노드 결과를 Viewer에 실시간 표시"
+      "name": "Ctrl+Shift+우클릭 드래그",
+      "desc": "Lazy Mix. 두 노드를 이어 섞는 노드를 만듭니다."
     },
     {
-      "name": "Add Texture Nodes",
-      "desc": "Shift + Ctrl + T 로 파일 탐색기 없이 바로 이미지 텍스처 노드 생성"
+      "name": "Ctrl+0",
+      "desc": "선택한 노드들을 Mix 노드로 합칩니다. Ctrl+=는 더하기, Ctrl+8은 곱하기입니다."
     },
     {
-      "name": "Clear Viewer",
-      "desc": "Ctrl + Alt + Shift + C 로 Viewer Node 연결을 해제"
+      "name": "Alt+S",
+      "desc": "Swap Links. 선택한 두 노드의 출력 연결을 서로 바꿉니다."
+    },
+    {
+      "name": "Shift+=",
+      "desc": "Align Nodes. 선택한 노드를 가지런히 정렬합니다."
+    },
+    {
+      "name": "Alt+X",
+      "desc": "Delete Unused Nodes. 쓰이지 않는 노드를 지웁니다."
+    },
+    {
+      "name": "Shift+W",
+      "desc": "Node Wrangler 전체 메뉴를 엽니다."
     }
   ],
   "examples": [
     {
-      "title": "PBR 텍스처 세트 한 번에 불러오기",
+      "title": "PBR 텍스처 세트 한 번에 연결하기",
       "steps": [
-        "Principled BSDF 노드를 선택",
-        "Shift + Ctrl + T를 눌러 파일 탐색기 열기",
-        "Base 컬러와 노멀 등 텍스처 파일들을 다중 선택하여 자동 연결 완료"
+        "텍스처 이름이 brick_basecolor, brick_roughness, brick_normal처럼 되어 있는지 봅니다.",
+        "Principled BSDF를 선택하고 Ctrl+Shift+T를 누릅니다.",
+        "파일을 모두 선택하고 실행합니다. Normal Map과 Displacement 노드도 자동으로 들어갑니다."
       ]
     },
     {
-      "title": "텍스처 좌표 노드 추가하기",
+      "title": "텍스처 반복 횟수 조절하기",
       "steps": [
-        "텍스처 노드나 Shader 노드를 선택",
-        "Ctrl + T를 눌러 Texture Coordinate 및 Mapping 노드 세트 생성"
+        "Image Texture 노드를 선택하고 Ctrl+T를 누릅니다.",
+        "새로 생긴 Mapping 노드의 Scale에서 X와 Y를 같은 값으로 올립니다.",
+        "값이 클수록 무늬가 작아지고 더 많이 반복됩니다."
       ]
     },
     {
-      "title": "노드 정렬하기",
+      "title": "중간 노드 결과만 미리 보기",
       "steps": [
-        "정렬할 노드들을 함께 선택",
-        "Shift + = 를 눌러 간격을 고르게 정렬"
+        "3D Viewport를 Material Preview로 바꿉니다.",
+        "Shader Editor에서 볼 노드를 Ctrl+Shift+클릭합니다. 이 기능은 Blender 기본 기능이라 애드온이 꺼져 있어도 됩니다.",
+        "끝나면 Principled BSDF를 Ctrl+Shift+클릭해 원래 재질로 돌아옵니다."
       ]
     }
   ],
   "mistakes": [
-    "Hotkey가 작동하지 않는다면 → Preferences의 Add-ons에서 Node Wrangler 애드온이 켜져 있는지 확인",
-    "텍스처 자동 연결이 안 된다면 → 파일 이름이 텍스처 종류를 구분할 수 있는 규칙에 맞는지 확인",
-    "빠른 접근 메뉴가 안 뜬다면 → Mouse 커서가 노드 편집기 내부에 있는지 확인"
+    "단축키가 안 먹는다 → 애드온이 켜져 있는지, 마우스가 노드 편집기 안에 있는지 확인합니다.",
+    "Ctrl+Shift+T만 안 된다 → Principled BSDF가 활성 노드여야 합니다. 클릭해서 선택한 뒤 다시 누릅니다.",
+    "노멀이나 러프니스가 빠졌다 → wood_n, wood_r처럼 한 글자로 줄인 이름은 인식하지 못합니다. normal, roughness로 이름을 바꿉니다.",
+    "노멀맵만 연결되지 않는다 → 이름에 dx나 directx가 있으면 건너뜁니다. Blender는 OpenGL 방식을 쓰므로 GL용 파일을 고릅니다."
   ],
   "related": [
-    "Shader Editor",
-    "Compositor",
-    "Image Texture",
-    "Viewer Node"
+    "Shader Editor",
+    "Principled BSDF",
+    "Texture Coordinate",
+    "Mapping"
   ],
   "videos": [
     {
@@ -90,25 +107,55 @@
       "author": "Ryan King Art"
     }
   ],
-  "doc": "https://docs.blender.org/manual/en/latest/addons/node_wrangler.html",
+  "doc": "https://docs.blender.org/manual/en/4.2/addons/node/node_wrangler.html",
   "grounded": false,
-  "images": [],
+  "images": [
+    {
+      "src": "/manual/blender-node-wrangler-add-on-cbff/principled-setup.png",
+      "alt": "Ctrl+Shift+T로 텍스처 6장이 Principled BSDF에 자동 연결된 노드 화면",
+      "caption": "Ctrl+Shift+T — 텍스처 6장이 자동 연결됨 (맨 위 AO는 연결 안 됨)"
+    },
+    {
+      "src": "/manual/blender-node-wrangler-add-on-cbff/ctrl-t.png",
+      "alt": "Ctrl+T로 Texture Coordinate, Mapping, Image Texture 노드가 붙은 화면",
+      "caption": "Ctrl+T — 텍스처와 Mapping 노드가 한 번에 붙음"
+    }
+  ],
   "menu_path": [
     "Edit",
-    "Mode",
-    "Shader",
-    "Editor",
     "Preferences",
-    "Add"
+    "Add-ons"
   ],
   "at": "2026-11-02T03:18:26.137044+00:00",
-  "improved_at": "2026-12-23T22:31:27.153844+00:00",
-  "improve_note": "문서에 없는 가상의 단축키(Ctrl + Shift + Click 등)를 공식 문서 기준 단축키(Ctrl + T, Shift + Ctrl + T 등)로 전면 수정함.",
+  "improved_at": "2026-12-27T07:33:25.124146+00:00",
+  "improve_note": "Blender 4.2에 실제 등록된 단축키와 대조해 틀린 단축키를 바로잡고, 텍스처 자동 연결과 파일 이름 규칙을 직접 실행해 확인",
   "vid_ok": "2026-12-21T19:12:34+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Node%20Wrangler%20add-on",
   "doc_verdict": "ok",
-  "checked_at": "2026-12-23T22:31:27.153844+00:00",
-  "checked_by": "ai-doc"
+  "checked_at": "2026-12-27T07:33:25.124146+00:00",
+  "checked_by": "claude-blender",
+  "answers": [
+    {
+      "q": "Node Wrangler는 어떻게 켜나요?",
+      "a": "Edit → Preferences → Add-ons에서 Node Wrangler를 검색해 체크합니다. Blender에 이미 들어 있어 따로 내려받지 않아도 되지만, 기본은 꺼져 있습니다."
+    },
+    {
+      "q": "Ctrl+Shift+T가 작동하지 않아요.",
+      "a": "Shader Editor에서 Principled BSDF 노드를 클릭해 선택하고, 마우스를 노드 편집기 안에 둔 채 누르세요. 그래도 안 되면 Preferences에서 Node Wrangler가 켜져 있는지 확인합니다."
+    },
+    {
+      "q": "텍스처 파일 이름은 어떻게 지어야 하나요?",
+      "a": "이름에 basecolor·albedo·diffuse, roughness·rough, metallic, normal·nor, height·disp 같은 단어를 넣고 밑줄로 나눕니다. _n, _r처럼 한 글자로 줄이면 인식하지 못합니다."
+    },
+    {
+      "q": "AO 텍스처는 왜 연결되지 않나요?",
+      "a": "오류가 아닙니다. Principled BSDF에는 AO 칸이 없어서 이미지 노드만 만들어 둡니다. 쓰려면 Mix Color 노드를 Multiply로 바꿔 Base Color와 곱하세요."
+    },
+    {
+      "q": "노드 미리보기 단축키는 무엇인가요?",
+      "a": "Ctrl+Shift+클릭입니다. Blender 4.2에서는 기본 기능이라 Node Wrangler를 켜지 않아도 됩니다."
+    }
+  ]
 }
