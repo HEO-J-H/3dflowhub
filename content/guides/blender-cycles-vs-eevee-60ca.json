@@ -31,20 +31,20 @@
       "desc": "광선 반사/굴절 횟수, Cycles 전용"
     },
     {
-      "name": "Ambient Occlusion",
-      "desc": "EEVEE에서 그림자와 접촉면 어두움을 강화"
+      "name": "Fast GI Approximation",
+      "desc": "EEVEE의 Raytracing 안에 있는 간접광 옵션. 구석의 어두움과 주변에서 튕긴 빛을 빠르게 계산"
     },
     {
-      "name": "Screen Space Reflections",
-      "desc": "EEVEE에서 반사 효과를 실시간으로 제공"
+      "name": "Raytracing",
+      "desc": "EEVEE에서 반사·굴절·간접광을 켜는 스위치. 4.1까지의 Screen Space Reflections를 대신함"
     },
     {
-      "name": "Bloom",
-      "desc": "EEVEE에서 밝은 영역 주변에 빛 번짐 효과"
+      "name": "Glare (Bloom)",
+      "desc": "밝은 곳 주변의 빛 번짐. 4.2부터 EEVEE 옵션이 아니라 Compositor의 Glare 노드로 추가"
     },
     {
       "name": "Light & Shadow Linking",
-      "desc": "EEVEE에서 Cycles와 동일한 수준으로 특정 광선과 그림자 영향 제어 가능"
+      "desc": "특정 라이트와 그림자가 영향을 줄 오브젝트를 고르는 기능. EEVEE는 Blender 4.3부터 지원"
     },
     {
       "name": "Dispersion & Anisotropic Roughness",
@@ -69,8 +69,8 @@
       "title": "게임 레벨 Preview",
       "steps": [
         "Render Engine을 EEVEE로 설정",
-        "Screen Space Reflections를 활성화",
-        "Bloom과 Ambient Occlusion을 켜기",
+        "Render Properties에서 Raytracing을 켜서 반사와 간접광 표시",
+        "빛 번짐이 필요하면 Compositor에 Glare 노드를 넣고 종류를 Bloom으로 선택",
         "Viewport에서 실시간으로 씬 확인"
       ]
     },
@@ -85,8 +85,9 @@
   ],
   "mistakes": [
     "노이즈가 많이 보일 때 → Samples 값을 올리거나 Denoising을 사용",
-    "반사가 어색할 때 → EEVEE에서 Screen Space Reflections를 활성화",
-    "그림자가 깨질 때 → Shadow Mode 설정을 확인하고 조정"
+    "EEVEE에서 주변이 반사되지 않을 때 → Render Properties에서 Raytracing을 켠다. 화면 밖에 있는 물체는 Light Probe(Sphere, Plane)를 놓아야 반사된다.",
+    "EEVEE 그림자가 거칠거나 끊길 때 → Render Properties의 Sampling → Shadows에서 Rays와 Steps를 올린다.",
+    "강좌에 나오는 Bloom, Ambient Occlusion, Screen Space Reflections 체크박스가 안 보일 때 → Blender 4.2에서 EEVEE가 새로 바뀌며 없어진 옵션이다. 반사는 Raytracing, 빛 번짐은 Compositor의 Glare를 쓴다."
   ],
   "related": [
     "Light Paths",
@@ -163,8 +164,8 @@
       ]
     }
   ],
-  "improved_at": "2026-12-27T07:44:01.297829+00:00",
-  "improve_note": "단축키를 Blender 4.2 기본 키 설정과 대조해 틀린 것을 바로잡음",
+  "improved_at": "2026-12-27T07:53:14.363950+00:00",
+  "improve_note": "Blender 4.2에서 없어지거나 이름이 바뀐 기능을 실제 프로그램과 대조해 바로잡음",
   "doc_verdict": "no_doc",
   "vid_ok": "2026-12-21T17:52:06+00:00",
   "vid_fit": true,

@@ -4,7 +4,7 @@
   "tool": "Blender",
   "name": "Emission shader",
   "title": "Emission — 빛나는 재질",
-  "overview": "Blender의 Emission 쉐이더는 표면에서 직접 빛을 방출하여 자체 발광하는 재질을 만듭니다. Eevee 렌더러에서는 Bloom 효과와 결합해 네온사인이나 디스플레이를 표현하고, Cycles 렌더러에서는 실제 주변 오브젝트를 비추는 광원(Mesh Light) 역할로 활용됩니다.",
+  "overview": "Blender의 Emission 쉐이더는 표면에서 직접 빛을 방출하여 자체 발광하는 재질을 만듭니다. Eevee 렌더러에서는 Compositor의 Bloom 효과와 결합해 네온사인이나 디스플레이를 표현하고, Cycles 렌더러에서는 실제 주변 오브젝트를 비추는 광원(Mesh Light) 역할로 활용됩니다.",
   "access": "Properties 패널 → Material Properties 탭 → New 클릭 후 Surface를 Emission으로 변경하거나, Shader Editor(Shift+F3)에서 Shift+A → Shader → Emission 노드를 추가합니다.",
   "options": [
     {
@@ -33,9 +33,9 @@
     },
     {
       "name": "Bloom",
-      "value": "Render Properties → Bloom 체크",
-      "effect": "Eevee 렌더에서 밝은 발광 부위 주변으로 빛이 번지는 후가공 효과를 줍니다.",
-      "tip": "Threshold와 Radius 값을 조절해 빛 번짐의 세기를 제어합니다."
+      "value": "Compositor → Glare 노드 → Bloom",
+      "effect": "밝은 발광 부위 주변으로 빛이 번지는 후가공 효과를 줍니다. Blender 4.2에서 EEVEE의 Bloom 옵션이 없어져 Compositor에서 추가합니다.",
+      "tip": "Threshold를 낮추면 더 넓은 부분이 번집니다."
     }
   ],
   "modes": [
@@ -84,7 +84,7 @@
   "performance": [
     "Cycles 렌더러에서 Emission 메쉬의 크기가 너무 작고 Strength가 높으면 심한 노이즈(Fireflies)가 발생합니다.",
     "Mesh Light 사용 시 Object Properties → Ray Visibility에서 Shadow나 Camera 옵션을 끄면 연산 속도를 최적화할 수 있습니다.",
-    "Eevee에서 블룸(Bloom) 수치를 너무 높이면 모바일이나 저사양 기기에서 프레임 저하가 발생할 수 있습니다."
+    "작업 화면에서 Compositor의 빛 번짐을 계속 켜 두면 느려질 수 있으므로, 확인할 때만 Viewport Shading의 Compositor를 켭니다."
   ],
   "troubleshoot": [
     {
@@ -97,7 +97,7 @@
     },
     {
       "symptom": "Eevee에서 주변을 밝히지 않고 표면만 밝게 보입니다.",
-      "fix": "Eevee는 기본적으로 실시간 광원 계산을 하지 않으므로, 주변을 비추려면 별도의 Point Light나 Area Light를 배치하거나 Screen Space Reflections 설정을 켜야 합니다."
+      "fix": "Render Properties에서 Raytracing을 켜면 발광 면이 주변을 비춥니다. 화면 밖의 발광 면은 반영되지 않으므로, 더 확실하게 비추려면 같은 색의 Area Light를 함께 놓습니다."
     }
   ],
   "versions": "Blender 4.0 이후 Principled BSDF 노드의 구조가 개편되었으나, Emission 입력 포트는 독립된 쉐이더 노드로 유지되어 기존 작업 방식과 동일하게 호환됩니다.",

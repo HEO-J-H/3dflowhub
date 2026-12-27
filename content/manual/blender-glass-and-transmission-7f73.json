@@ -8,7 +8,7 @@
   "access": "Properties 패널 → Material Properties 탭 → Surface 섹션에서 Principled BSDF 선택. 또는 Shading 워크스페이스에서 Shift+A → Shader → Principled BSDF 노드 추가 후 Material Output의 Surface에 연결.",
   "options": [
     {
-      "name": "Transmission",
+      "name": "Transmission Weight",
       "value": "0.0 - 1.0 (기본값 0.0)",
       "effect": "재질이 빛을 얼마나 투과하는지 결정합니다. 1.0으로 설정하면 완전한 투명 유리가 됩니다.",
       "tip": "부분적으로 투명한 재질을 만들 때는 텍스처를 연결하여 조절할 수 있습니다."
@@ -26,13 +26,13 @@
       "tip": "투명하고 깨끗한 유리는 0~0.05로 낮추고, 불투명하거나 서리가 낀 유리는 0.3 이상으로 높입니다."
     },
     {
-      "name": "Specular",
+      "name": "Specular IOR Level",
       "value": "0.0 - 1.0 (기본값 0.5)",
       "effect": "정반사(Specular Reflection)의 강도를 조절합니다.",
       "tip": "일반적인 유리를 만들 때는 기본값 0.5를 유지하는 것이 물리적으로 정확합니다."
     },
     {
-      "name": "Weight",
+      "name": "Coat Weight",
       "value": "0.0 - 1.0 (기본값 0.0)",
       "effect": "Coat 레이어의 가중치를 조절하여 코팅된 유리 표현에 사용합니다.",
       "tip": "유리 표면에 유약이나 특수 코팅이 된 느낌을 줄 때 활용합니다."
@@ -44,10 +44,10 @@
       "tip": "코팅된 표면의 반사 블러 효과를 세밀하게 제어할 때 씁니다."
     },
     {
-      "name": "Thin Walled",
-      "value": "체크박스 (켜기/끄기)",
-      "effect": "두께가 없는 단일 폴리곤 메시를 물리적 두께가 있는 것처럼 간소화하여 렌더링합니다.",
-      "tip": "창문 유리나 전구 같은 얇은 오브젝트에 켜면 렌더링 속도가 빨라집니다."
+      "name": "Thickness Mode",
+      "value": "Sphere / Slab (EEVEE, Material Properties → Settings → Surface)",
+      "effect": "EEVEE가 굴절을 계산할 때 물체를 둥근 덩어리로 볼지, 얇은 판으로 볼지 정합니다.",
+      "tip": "창문 유리처럼 얇고 평평한 물체는 Slab으로 바꾸면 굴절이 자연스럽습니다."
     },
     {
       "name": "Volume Absorption",
@@ -65,11 +65,11 @@
   "modes": [
     {
       "name": "Cycles 렌더 엔진",
-      "desc": "패스 Tracing 기반으로 유리 내부의 다중 반사와 정확한 굴절, 카이닉스(Caustics)를 완벽하게 계산합니다."
+      "desc": "패스 Tracing 기반으로 유리 내부의 다중 반사와 정확한 굴절, 커스틱(Caustics)까지 계산합니다."
     },
     {
       "name": "Eevee 렌더 엔진",
-      "desc": "실시간 렌더 엔진으로, Screen Space Reflections와 Refraction 옵션을 활성화해야 투명 유리 효과가 정상 작동합니다."
+      "desc": "실시간 렌더 엔진입니다. Render Properties의 Raytracing과 재질의 Raytraced Transmission을 켜야 뒤쪽이 굴절되어 보입니다."
     }
   ],
   "recipes": [
@@ -77,7 +77,7 @@
       "title": "사실적인 투명 물병 만들기",
       "steps": [
         "오브젝트에 Solidify Modifier를 추가하여 실제 유리 두께를 부여합니다.",
-        "Material Properties에서 새 머티리얼을 만들고 Principled BSDF의 Transmission을 1.0으로 설정합니다.",
+        "Material Properties에서 새 머티리얼을 만들고 Principled BSDF의 Transmission Weight를 1.0으로 설정합니다.",
         "IOR 값을 1.5로 설정하고 Roughness를 0.01로 낮춥니다.",
         "렌더 엔진을 Cycles로 설정하고 World 배경에 HDR 이미지를 연결하여 반사 환경을 만듭니다."
       ]
@@ -86,7 +86,7 @@
       "title": "컬러 음료수가 담긴 유리 컵",
       "steps": [
         "유리 컵 내부 메시에 별도의 머티리얼을 할당합니다.",
-        "Principled BSDF의 Transmission을 1.0, IOR을 1.33(물 기준)으로 설정합니다.",
+        "Principled BSDF의 Transmission Weight를 1.0, IOR을 1.33(물 기준)으로 설정합니다.",
         "Volume 소켓에 Volume Absorption 노드를 연결하고 Color를 원하는 색상으로 지정합니다.",
         "Density 값을 조절하여 색상의 진한 정도를 맞춥니다."
       ]
@@ -94,7 +94,7 @@
     {
       "title": "서리가 낀 불투명 유리 창문",
       "steps": [
-        "유리 메시에 Principled BSDF 머티리얼을 적용하고 Transmission을 1.0으로 설정합니다.",
+        "유리 메시에 Principled BSDF 머티리얼을 적용하고 Transmission Weight를 1.0으로 설정합니다.",
         "Roughness 소켓에 Noise Texture 노드를 연결합니다.",
         "Color Ramp 노드를 사이에 추가하여 거칠기의 분포 대비를 조절합니다.",
         "Viewport에서 유리가 불투명하게 빛을 산란하는지 확인합니다."
@@ -102,14 +102,14 @@
     }
   ],
   "performance": [
-    "Eevee에서 투명 유리를 사용할 때는 Screen Space Reflections의 Refraction 옵션 연산이 무거울 수 있으므로 필요한 Viewport에만 켭니다.",
+    "Eevee에서 Raytraced Transmission은 연산이 무거우므로 굴절이 필요한 재질에만 켭니다.",
     "Cycles 렌더링 시 투명 유리는 Max Bounces(최대 반사 횟수)의 영향을 크게 받으므로 복잡한 씬에서는 횟수를 최적화합니다.",
-    "Thin Walled 옵션을 활용하면 두께가 얇은 유리 오브젝트의 불필요한 볼륨 연산 부하를 줄일 수 있습니다."
+    "Cycles에서 창문처럼 얇은 유리는 두께 없는 면 하나로 만들고 Transparent BSDF와 Glossy BSDF를 섞으면 훨씬 가볍습니다."
   ],
   "troubleshoot": [
     {
       "symptom": "Eevee 렌더러에서 유리가 완전히 검게 보이거나 투명해지지 않습니다.",
-      "fix": "Render Properties에서 Screen Space Reflections를 켜고 하위의 Refraction 체크박스를 활성화하세요. 또한 Material Settings에서 Screen Space Refraction을 켜야 합니다."
+      "fix": "Render Properties에서 Raytracing을 켜고, Material Properties의 Settings → Surface에서 Raytraced Transmission을 켜세요. 이 옵션은 Render Method가 Dithered일 때 보입니다. Blender 4.1까지는 Screen Space Reflections와 Screen Space Refraction이 같은 역할을 했습니다."
     },
     {
       "symptom": "유리 내부의 물체나 배경이 이상하게 깨지거나 굴절이 어색합니다.",
@@ -120,7 +120,7 @@
       "fix": "Edit Mode에서 전체 선택(A) 후 Shift+N을 눌러 노멀 방향을 바깥쪽으로 재계산하세요."
     }
   ],
-  "versions": "Blender 4.0 이후 버전부터는 Principled BSDF 노드가 재설계되어 기존 Specular/Transmission 관련 파라미터 배치가 변경되었습니다. 최신 버전 기준 경로를 따르세요.",
+  "versions": "Blender 4.0 이후 버전부터는 Principled BSDF 노드가 재설계되어 기존 Specular/Transmission 관련 파라미터 배치가 변경되었습니다. 4.2에서는 EEVEE의 Screen Space Reflections가 Raytracing으로 바뀌었습니다.",
   "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Glass%20and%20Transmission",
   "grounded": true,
   "at": "2026-12-01T04:09:47+00:00",

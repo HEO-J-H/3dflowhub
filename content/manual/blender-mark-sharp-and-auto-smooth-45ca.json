@@ -8,10 +8,10 @@
   "access": "Edit Mode에서 우클릭 후 Edge Context Menu 진입 또는 상단 Edge ➔ Mark Sharp 사용. Ctrl+E를 누르면 Edge 메뉴가 바로 열립니다. 전용 단축키는 없습니다.",
   "options": [
     {
-      "name": "Auto Smooth",
-      "value": "Check / Uncheck (Blender 4.1 이전 Object Data 속성, 4.2+ Modifie",
-      "effect": "설정된 각도를 기준으로 엣지의 부드러움과 날카로움을 자동 분기합니다.",
-      "tip": ""
+      "name": "Shade Auto Smooth",
+      "value": "Object Mode → 우클릭 → Shade Auto Smooth",
+      "effect": "Smooth by Angle Modifier를 추가해, 각도를 기준으로 엣지의 부드러움과 날카로움을 나눕니다.",
+      "tip": "Mark Sharp만으로 충분하면 Shade Smooth만 적용해도 됩니다."
     },
     {
       "name": "Angle",
@@ -35,7 +35,7 @@
   "modes": [
     {
       "name": "Object Mode",
-      "desc": "전체 오브젝트 단위에서 Shade Smooth 적용 및 Auto Smooth 각도 설정을 관리합니다."
+      "desc": "전체 오브젝트 단위에서 Shade Smooth 적용 및 Smooth by Angle 각도를 관리합니다."
     },
     {
       "name": "Edit Mode (Edge)",
@@ -49,7 +49,7 @@
         "Cylinder를 생성하고 Tab 키를 눌러 Edit Mode로 진입합니다.",
         "상단 캡 테두리 엣지를 Alt + Click으로 루프 선택합니다.",
         "우클릭 후 Mark Sharp를 실행하여 엣지를 지정합니다.",
-        "Object Mode로 돌아와 Auto Smooth를 켜고 각도를 35도로 맞춥니다."
+        "Object Mode로 돌아와 우클릭 → Shade Auto Smooth를 실행하고, Modifier 탭에서 Angle을 35도로 맞춥니다."
       ]
     },
     {
@@ -58,7 +58,7 @@
         "스컵팅이나 복잡한 베벨이 들어간 메쉬를 준비합니다.",
         "음영이 깨지는 각진 모서리를 엣지 선택 모드에서 고릅니다.",
         "Mark Sharp로 수동 지정하여 빛 반사를 반듯하게 유도합니다.",
-        "Auto Smooth 각도를 조절하여 미세한 곡면의 부드러움을 유지합니다."
+        "Smooth by Angle Modifier의 Angle을 조절하여 미세한 곡면의 부드러움을 유지합니다."
       ]
     },
     {
@@ -66,19 +66,19 @@
       "steps": [
         "로우폴리곤 모델 전체를 선택하고 Shade Smooth를 적용합니다.",
         "각져야 할 외곽선 모서리들에 일괄적으로 Mark Sharp를 마킹합니다.",
-        "Auto Smooth를 활성화하고 릴리즈 빌드에서 노멀 깨짐이 없는지 확인합니다.",
-        "FBX Export 시 Edge Sharp 속성이 포함되는지 체크합니다."
+        "Viewport를 돌려 보며 음영이 깨진 곳이 없는지 확인합니다. 각도 기준이 더 필요하면 Shade Auto Smooth를 실행합니다.",
+        "FBX Export에서 Geometry의 Smoothing을 Edge 또는 Normals Only로 맞춥니다."
       ]
     }
   ],
   "performance": [
     "노멀 계산은 CPU에서 처리되므로 폴리곤 수가 수백만 개를 넘어가면 Viewport 반응이 느려질 수 있습니다.",
-    "불필요하게 많은 엣지에 Mark Sharp를 수동 지정하기보다 Auto Smooth 각도를 먼저 활용하는 것이 효율적입니다."
+    "불필요하게 많은 엣지에 Mark Sharp를 수동 지정하기보다 Shade Auto Smooth의 각도를 먼저 활용하는 것이 효율적입니다."
   ],
   "troubleshoot": [
     {
       "symptom": "Mark Sharp를 지정했는데도 모서리가 여전히 부드럽게 나옵니다.",
-      "fix": "Object Data 속성에서 Auto Smooth 옵션이 꺼져 있는지 확인하거나 각도가 너무 높게 설정되어 있는지 점검합니다."
+      "fix": "오브젝트에 Shade Smooth가 적용되어 있는지 먼저 확인합니다. Smooth by Angle Modifier가 있다면 Ignore Sharpness가 꺼져 있어야 Mark Sharp가 반영됩니다."
     },
     {
       "symptom": "면이 검게 깨지거나 이상한 음영(Normal Shadow)이 생깁니다.",
@@ -89,7 +89,7 @@
       "fix": "Clear Sharp를 실행할 때 의도하지 않은 엣지가 함께 선택되었는지 확인하고 재지정합니다."
     }
   ],
-  "versions": "Blender 4.1까지는 Object Data Properties에 있던 Auto Smooth가 4.2 버전부터는 Modifier 및 Shading 노드 방식으로 개편되어 인터페이스 위치가 변경되었습니다.",
+  "versions": "Blender 4.1에서 Object Data Properties의 Auto Smooth 체크박스가 없어졌습니다. 지금은 Shade Auto Smooth를 실행하면 추가되는 Smooth by Angle Modifier가 같은 역할을 합니다. Mark Sharp는 Shade Smooth만 되어 있으면 바로 보입니다.",
   "doc": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Mark%20Sharp%20and%20Auto%20Smooth",
   "grounded": true,
   "at": "2026-12-10T12:43:38+00:00",
