@@ -1,0 +1,91 @@
+{
+  "id": "unity-timeline-signals-b976",
+  "tool": "Unity",
+  "domain": "Game Engine",
+  "group": "시네마틱",
+  "name": "Timeline Signals",
+  "title": "Timeline Signals — Timeline 이벤트와 Script 연결",
+  "summary": "Unity Timeline Signals는 Timeline의 특정 프레임에서 게임 내 스크립트나 함수를 트리거하여 애니메이션과 이벤트를 정밀하게 동기화하는 기능입니다. 컷시네 연출 중에 사운드를 재생하거나 캐릭터 대화를 시작할 때 사용합니다.",
+  "when": [
+    "Cinematic 연출 도중 특정 프레임에 캐릭터 대사나 사운드를 싱크 맞출 때",
+    "게임 Play 중 컷시네가 끝나는 시점에 UI를 열거나 카메라를 전환할 때",
+    "애니메이션 재생 중에 Particle 이펙트나 사운드 에미터를 정확히 실행할 때"
+  ],
+  "steps": [
+    "Hierarchy 창에서 Timeline 이 적용된 GameObject를 선택하고 Window → Sequencing → Timeline 을 엽니다.",
+    "Timeline 창의 좌측 트랙 영역에서 우클릭 후 Signal Track 을 추가합니다.",
+    "Timeline Play 헤드를 이벤트가 필요한 프레임으로 이동합니다.",
+    "Signal Track 상단에서 우클릭 후 Add Signal Emitter를 선택해 마커를 생성합니다.",
+    "Inspector 패널의 Signal Emitter 속성에서 Signal 항목에 새 Signal Asset을 연결합니다.",
+    "Signal Receiver 컴포넌트에서 Add New Element를 누르고 이벤트를 받을 오브젝트와 C# 함수를 연결합니다."
+  ],
+  "params": [
+    {
+      "name": "Signal",
+      "desc": "이벤트 발행을 위해 트리거 역할을 하는 시그널 에셋입니다."
+    },
+    {
+      "name": "Time",
+      "desc": "Timeline 내에서 시그널이 실행되는 정확한 시간 위치입니다."
+    },
+    {
+      "name": "Emit Once",
+      "desc": "루프 재생 시 시그널을 한 번만 발생시킬지 여부를 결정합니다."
+    },
+    {
+      "name": "Reaction",
+      "desc": "시그널을 받았을 때 실행할 UnityEvent 리스트입니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "컷시네 도중 사운드 효과음 재생",
+      "steps": [
+        "Signal Track을 생성하고 폭발 타이밍에 Signal Emitter를 배치합니다.",
+        "Signal Asset을 생성하고 Audio Source를 가진 오브젝트를 Signal Receiver에 등록합니다.",
+        "리시버의 UnityEvent에 AudioSource.Play를 연결합니다."
+      ]
+    },
+    {
+      "title": "애니메이션 종료 후 UI 화면 열기",
+      "steps": [
+        "Timeline 마지막 프레임에 Signal Emitter를 추가합니다.",
+        "UI 관리자 오브젝트를 Signal Receiver에 연결합니다.",
+        "이벤트로 UI 패널 활성화 함수를 지정합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Signal Emitter를 만들었는데 함수가 실행되지 않아요 → Signal Receiver 컴포넌트가 대상 GameObject에 추가되어 있는지, 이벤트가 올바르게 연결되었는지 확인합니다.",
+    "Timeline을 루프할 때 이벤트가 매번 발생하지 않아요 → Signal Emitter의 Emit Once 옵션이 켜져 있는지 확인합니다."
+  ],
+  "related": [
+    "Timeline",
+    "Signal Asset",
+    "Signal Receiver",
+    "Animation Track"
+  ],
+  "videos": [
+    {
+      "id": "VHb_UuTrNdE",
+      "title": "Timeline Signals in Unity | 2019.1 | Tutorial",
+      "author": "25games"
+    },
+    {
+      "id": "v14PdlcJnnA",
+      "title": "Timeline Signals in Unity 2019!",
+      "author": "Unity"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=Unity%20Timeline%20Signals",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Hierarchy",
+    "Timeline",
+    "GameObject",
+    "Window",
+    "Sequencing"
+  ],
+  "at": "2026-12-27T00:43:30.874816+00:00"
+}
