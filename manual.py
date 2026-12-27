@@ -45,8 +45,8 @@ def make(g: dict) -> dict | None:
         except Exception:  # noqa: BLE001
             doc = ""
     try:
-        from guides import _site_context
-        site = _site_context(f"{g['tool']} {g['name']} {g['title']}")
+        from guides import _site_context, shortcut_ref
+        site = _site_context(f"{g['tool']} {g['name']} {g['title']}") + shortcut_ref(g["tool"])
     except Exception:  # noqa: BLE001
         site = ""
     basics = {k: g.get(k) for k in ("summary", "steps", "params")}

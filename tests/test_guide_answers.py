@@ -78,3 +78,11 @@ def test_drifted_detects_topic_change():
     assert guides.drifted(old, ["Config 디렉터리로 이동", "DefaultDeviceProfiles.ini 를 연다", "LODBias 값을 고친다"])
     assert guides.drifted(old, old + ["pxr 모듈을 import 한다"])
     assert not guides.drifted(old, ["Content Browser에서 텍스처를 가져온다", "Texture Editor의 Details에서 Compression Settings와 sRGB를 정한다", "Save"])
+
+
+def test_shortcut_ref_only_blender():
+    import guides
+    ref = guides.shortcut_ref("Blender")
+    obj = next(l for l in ref.splitlines() if l.startswith("[Object Mode]"))
+    assert "K=Insert Keyframe Menu" in obj and "Alt+C=" not in obj  # Alt+C 변환은 옛 2.7 키
+    assert guides.shortcut_ref("Maya") == ""

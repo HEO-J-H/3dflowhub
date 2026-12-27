@@ -425,6 +425,16 @@ def _site_context(q: str) -> str:
         return ""
 
 
+def shortcut_ref(tool: str) -> str:
+    """Blender 글 프롬프트에 붙이는 실제 기본 단축키 목록 — 문서엔 단축키가 거의 없어 AI 가 옛 버전 키를 지어냄 (12/27 24개 글 수정)."""
+    if tool != "Blender":
+        return ""
+    keys = (core.ROOT / "knowledge" / "blender_keys.txt").read_text(encoding="utf-8")
+    return ("Real Blender 4.2 default shortcuts (ground truth). Mention a shortcut only if it is listed here for that mode "
+            "with that same action; otherwise give the menu path and no shortcut. Keys pressed while a tool is running "
+            f"(e.g. C, E, F during Loop Cut) and add-on keys are not in this list:\n{keys}\n")
+
+
 def _tool_en(tool: str) -> str:
     """한글 도구 이름 → 영어 (가우시안 스플래팅 → Gaussian Splatting) — 영상 검색은 영어 제목이 대부분."""
     extra = {"가우시안 스플래팅": "Gaussian Splatting", "AI 3D": "AI 3D model", "포토그래메트리": "Photogrammetry"}
@@ -445,6 +455,7 @@ def make_guide(tool: str, group: str, name: str, title_ko: str, url: str | None)
         f"Write a Korean beginner-to-intermediate reference guide for: {tool} — {name}.\n"
         + (f"Official documentation text (ground truth, prefer it):\n{doc}\n" if doc else
            "No documentation text available: use only well-established, version-independent facts; omit anything unsure.\n")
+        + shortcut_ref(tool)
         + "Readers are Korean 3D artists who prefer visuals; keep text short and practical. Keep official English "
           "names for tools, menus and parameters (e.g. Modifier List, Segments, Angle).\nReturn JSON:\n"
           ' "summary": 1-2 sentences — what it does,\n'
@@ -791,6 +802,7 @@ def improve(max_n: int = 4) -> list[str]:
         prompt = (
             f"Improve this Korean 3D tool guide for {g['tool']} — {g['name']}. Keep facts conservative; "
             + (f"official documentation (ground truth):\n{doc[:5000]}\n" if doc else "only well-established facts.\n")
+            + shortcut_ref(g["tool"])
             + "Current guide JSON:\n" + json.dumps({k: g.get(k) for k in ("title", "summary", "when", "steps", "params",
                                                                             "examples", "mistakes")}, ensure_ascii=False)
             + "\nReturn JSON with only these keys, improved in natural Korean (keep English UI names):\n"
