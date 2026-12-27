@@ -2194,10 +2194,10 @@ def indexnow_submit(hours: int = 3, full: bool = False) -> str:
                 return False
         urls = [f"{BASE_URL}/p/{p['id']}.html" for p in load_posts() if post_indexed(p) and recent(p.get("collected_at"))]
         import guides as _g
-        urls += [f"{BASE_URL}/{learn_url(g)}" for g in _g.load_all() if guide_indexed(g) and recent(g.get("at"))]
+        urls += [f"{BASE_URL}/{learn_url(g)}" for g in _g.load_all() if guide_indexed(g) and any(recent(g.get(k)) for k in ("at", "improved_at", "title_at"))]  # 고친 글도 (12/27: 새 글만 알려 보강한 글을 Bing 이 몰랐음)
         if not urls:
             return "새 페이지 없음"
-        urls += [f"{BASE_URL}/", f"{BASE_URL}/learn/"]
+        urls += [f"{BASE_URL}/{x}" for x in ("", "learn/", "ai-3d/", "ai-setup/", "ai-setup/mcp/", "ai-setup/skills/", "ai-setup/license/", "radar/", "events/")]
     body = {"host": BASE_URL.split("/")[2], "key": keys[0], "keyLocation": f"{BASE_URL}/{keys[0]}.txt",
             "urlList": list(dict.fromkeys(urls))[:10000]}
     r = requests.post("https://api.indexnow.org/indexnow", json=body, timeout=30,
