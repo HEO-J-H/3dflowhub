@@ -108,7 +108,7 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
         fx = refs.load("fix")
         thin = sum(1 for x in fx if not x.get("improved_at") and refs._fix_len(x) < 1400)
         improved = sum(1 for x in fx if x.get("improved_at"))
-        if 0 < d <= 8:
+        if 0 < d <= 8 and not cfg.get("adsense_reapplied"):
             out.append(_alert("warning" if thin > 20 else "info", f"애드센스 재신청 전 최종 점검 {dday(d)}",
                               f"남은 짧은 오류 글 {thin}개 · 최근 30일 방문 {pv}회 — Claude 에게 '재신청 전 점검'이라고 하면 "
                               "얇은 페이지·깨진 링크·검색 제외 비율을 확인합니다", d, "adsense"))
