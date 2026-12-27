@@ -4,19 +4,55 @@
   "domain": "Game Engine",
   "group": "재질",
   "name": "Texture import settings",
+  "related": [
+    "Material Editor",
+    "Static Mesh import (FBX)",
+    "Quixel Bridge and Fab assets",
+    "Nanite"
+  ],
+  "videos": [
+    {
+      "id": "-NCgcDPryjY",
+      "title": "UE5.5 - Texture Settings for UI Textures",
+      "author": "UI Made Simple"
+    }
+  ],
+  "doc": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Texture%20import%20settings",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Unreal Engine",
+    "Content Browser",
+    "PNG",
+    "TGA",
+    "EXR",
+    "Texture Editor"
+  ],
+  "at": "2026-11-05T15:54:30.320922+00:00",
+  "qa_at": "2026-11-08T02:34:58+00:00",
+  "qa": {
+    "score": 10,
+    "defects": [],
+    "fix_hint": ""
+  },
+  "improved_at": "2026-12-27T05:30:13.956087+00:00",
+  "improve_note": "보강이 다른 주제로 바꿔 이전 내용으로 되돌림",
+  "vid_ok": "2026-12-21T16:33:19+00:00",
+  "vid_fit": true,
+  "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "title": "텍스처 가져오기 설정(sRGB·압축)",
-  "summary": "Unreal Engine에서 프로젝트 메모리 절약을 위해 텍스처 Resolution와 LOD 설정 등을 관리하는 기능이다. 대규모 텍스처 메모리 사용량을 비파괴적으로 줄이고 최적화할 때 쓴다.",
+  "summary": "Unreal Engine에 이미지 파일을 텍스처로 가져와 머티리얼에 적용하는 기능이다. 알베도, 노멀, 거칠기 등 텍스처 성격에 맞는 압축과 sRGB 설정을 지정할 때 쓴다.",
   "when": [
-    "프로젝트의 텍스처 메모리 사용량을 줄이고 최적화 방안을 검토할 때",
-    "BaseDeviceProfiles.ini 파일에서 TextureGroup 프로퍼티를 수정할 때",
-    "게임 내 플랫폼별 텍스처 LOD 그룹과 최소·최대 Resolution를 조절할 때"
+    "외부 툴에서 제작한 알베도, 노멀, 거칠기 맵을 Unreal Engine에 처음 임포트할 때",
+    "임포트된 텍스처가 흐리거나 색감이 왜곡되어 보일 때 설정을 수정할 때",
+    "메모리 최적화를 위해 텍스처 최대 Resolution과 압축 포맷을 조절해야 할 때"
   ],
   "steps": [
-    "Unreal Engine 설치 폴더나 프로젝트 폴더의 Config 디렉터리로 이동한다.",
-    "DefaultDeviceProfiles.ini 파일을 텍스트 편집기로 연다.",
-    "[/Script/Engine.TextureLODSettings] 섹션을 찾아 원하는 TextureGroup 설정을 확인한다.",
-    "Group, MinLODSize, MaxLODSize, LODBias 값을 프로젝트 요구에 맞게 수정한다.",
-    "파일을 저장하고 엔진을 재시작해 변경된 텍스처 설정을 적용한다."
+    "Content Browser에서 텍스처를 저장할 폴더를 연다.",
+    "이미지 파일을 Content Browser 안으로 드래그 앤 드롭해 가져온다.",
+    "임포트된 텍스처 에셋을 더블 클릭해 Texture Editor 창을 연다.",
+    "Details 패널에서 텍스처 용도에 맞는 Compression Settings 및 sRGB 옵션을 설정한다.",
+    "상단 메뉴의 Save 버튼을 클릭해 변경 사항을 저장한다."
   ],
   "params": [
     {
@@ -42,71 +78,38 @@
   ],
   "examples": [
     {
-      "title": "월드 지형 텍스처 그룹 설정",
+      "title": "Albedo 텍스처 설정",
       "steps": [
-        "DefaultDeviceProfiles.ini 파일을 연다.",
-        "TEXTUREGROUP_World 항목의 MaxLODSize와 MipGenSettings를 확인한다.",
-        "필요에 따라 설정 값을 변경하고 파일을 저장한다."
+        "Content Browser에서 컬러 텍스처 에셋을 더블 클릭한다.",
+        "Details 패널에서 Compression Settings를 Default로 둔다.",
+        "sRGB 옵션이 켜져 있는지 확인한다.",
+        "Save를 눌러 저장한다."
       ]
     },
     {
-      "title": "캐릭터 노멀 맵 설정 확인",
+      "title": "Normal 맵 텍스처 설정",
       "steps": [
-        "DefaultDeviceProfiles.ini에서 TEXTUREGROUP_CharacterNormalMap 섹션을 찾는다.",
-        "LODBias 및 필터링 속성을 프로젝트 사양에 맞게 조정한다."
+        "Content Browser에서 노멀 맵 에셋을 더블 클릭한다.",
+        "Details 패널에서 Compression Settings를 Normalmap으로 변경한다.",
+        "sRGB 옵션이 자동으로 꺼졌는지 확인한다.",
+        "Save를 눌러 저장한다."
       ]
     },
     {
-      "title": "무기 텍스처 LOD 범위 수정",
+      "title": "Roughness 맵 최적화 설정",
       "steps": [
-        "TEXTUREGROUP_Weapon 항목의 MinLODSize와 MaxLODSize 범위를 확인한다.",
-        "플랫폼 메모리 예산에 맞춰 값을 수정한다."
+        "Content Browser에서 거칠기 맵 에셋을 더블 클릭한다.",
+        "Details 패널에서 sRGB 옵션을 끈다.",
+        "Compression Settings를 Grayscale 또는 Mask로 지정한다.",
+        "Save를 눌러 저장한다."
       ]
     }
   ],
   "mistakes": [
-    "BaseDeviceProfiles.ini를 직접 수정함 → 엔진 업데이트 시 설정이 덮어씌워진다. 프로젝트 폴더의 DefaultDeviceProfiles.ini를 수정한다.",
-    "에디터와 인게임 설정을 혼동함 → [SystemSettingsEditor]와 [SystemSettings] 섹션이 각각 다르므로 목적에 맞는 곳을 수정한다.",
-    "지원하지 않는 Resolution 값을 입력함 → 엔진 설정 범위를 벗어나 오류가 발생한다. 1x1부터 8192x8192 사이의 올바른 크기를 지정한다."
+    "Normal 맵에 sRGB가 켜져 있음 → 색감이 깨지고 표면 조명이 왜곡된다. Compression Settings를 Normalmap으로 변경해 sRGB를 해제한다.",
+    "Roughness 맵에 sRGB가 켜져 있음 → 반사 표현이 지나치게 밝아진다. sRGB를 끄고 압축 방식을 Mask 용도로 설정한다.",
+    "텍스처 Resolution가 불필요하게 큼 → 비디오 메모리가 낭비된다. Max Texture Size를 낮추거나 필요한 크기로 제한한다."
   ],
-  "related": [
-    "Material Editor",
-    "Static Mesh import (FBX)",
-    "Quixel Bridge and Fab assets",
-    "Nanite"
-  ],
-  "videos": [
-    {
-      "id": "-NCgcDPryjY",
-      "title": "UE5.5 - Texture Settings for UI Textures",
-      "author": "UI Made Simple"
-    }
-  ],
-  "doc": "https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-format-support-and-settings-in-unreal-engine",
-  "grounded": false,
-  "images": [],
-  "menu_path": [
-    "Unreal Engine",
-    "Content Browser",
-    "PNG",
-    "TGA",
-    "EXR",
-    "Texture Editor"
-  ],
-  "at": "2026-11-05T15:54:30.320922+00:00",
-  "qa_at": "2026-11-08T02:34:58+00:00",
-  "qa": {
-    "score": 10,
-    "defects": [],
-    "fix_hint": ""
-  },
-  "improved_at": "2026-12-24T16:35:49.350559+00:00",
-  "improve_note": "제공된 공식 문서(DefaultDeviceProfiles.ini, TextureLODSettings, TextureGroup) 내용을 바탕으로 설정 파일 경로와 프로퍼티 항목을 정확하게 수정함",
-  "vid_ok": "2026-12-21T16:33:19+00:00",
-  "vid_fit": true,
-  "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Texture%20import%20settings",
-  "doc_verdict": "ok",
-  "checked_at": "2026-12-24T16:35:49.350559+00:00",
-  "checked_by": "ai-doc"
+  "doc_verdict": "not_found",
+  "check_flag": "공식 문서에서 확인 안 됨"
 }

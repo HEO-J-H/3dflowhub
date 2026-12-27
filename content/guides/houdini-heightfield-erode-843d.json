@@ -4,19 +4,45 @@
   "domain": "3D DCC",
   "group": "노드",
   "name": "Heightfield Erode",
+  "related": [
+    "HeightField",
+    "HeightField Noise",
+    "HeightField Reconstruct",
+    "HeightField Mask By Feature"
+  ],
+  "videos": [
+    {
+      "id": "5svsRpnTZgQ",
+      "title": "Terrain Nodebook | HeightField Erode",
+      "author": "Houdini"
+    }
+  ],
+  "doc": "https://www.sidefx.com/docs/houdini/nodes/sop/heightfield_erode.html",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Network View",
+    "HeightField Erode"
+  ],
+  "at": "2026-11-06T11:35:04.535049+00:00",
+  "improved_at": "2026-12-27T05:30:13.956087+00:00",
+  "improve_note": "보강이 다른 주제로 바꿔 이전 내용으로 되돌림",
+  "vid_ok": "2026-12-21T17:42:11+00:00",
+  "vid_fit": true,
+  "doc_pick_at": "2026-12-23T12:24:18+00:00",
+  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Heightfield%20Erode",
   "title": "Heightfield Erode — 침식",
-  "summary": "Houdini의 HeightField Erode 노드로 강수와 풍화 작용을 시뮬레이션해 사실적인 지형과 협곡을 만들 때 사용합니다. 다중 스케일 침식을 연쇄로 적용하거나 프레임을 고정할 때 유용합니다.",
+  "summary": "HeightField Erode 노드로 지형에 비와 바람, 중력 같은 자연 현상을 시뮬레이션해 산맥과 계곡 같은 사실적인 침식 지형을 만들 때 사용합니다.",
   "when": [
-    "비와 열풍화 물리 현상을 시뮬레이션해 사실적인 지형을 만들고 싶을 때",
-    "여러 스케일의 침식 노드를 연쇄로 연결해 세밀한 계곡과 능선을 표현할 때",
-    "특정 프레임에서 시뮬레이션 결과를 고정하고 추가 디테일을 다듬고 싶을 때"
+    "급경사면에 자연스러운 물길과 계곡을 표현하고 싶을 때",
+    "봉우리와 능선에 비바람에 깎인 거친 디테일을 추가할 때",
+    "침식된 토사가 골짜기와 평지에 자연스럽게 쌓이게 만들 때"
   ],
   "steps": [
-    "Terrain FX 셰프 탭으로 이동한다.",
-    "Terrain: Mountain Preset을 생성한다.",
-    "Start Frame으로 이동한 뒤 Timeline을 재생하여 시뮬레이션을 확인한다.",
-    "Freeze at Frame 값을 원하는 프레임으로 설정해 결과를 고정한다.",
-    "HeightField Erode 노드를 추가로 연결하고 Erosion Feature Size를 더 세밀하게 조절한다."
+    "네트워크 뷰에서 Tab 키를 누른다.",
+    "heightfield erode를 입력하고 HeightField Erode 노드를 선택한다.",
+    "이전 HeightField 노드의 출력을 HeightField Erode 노드의 첫 번째 입력에 연결한다.",
+    "파라미터 창에서 Simulation 탭을 열고 Rainfall과 Thermal 값을 조절한다."
   ],
   "params": [
     {
@@ -46,61 +72,34 @@
   ],
   "examples": [
     {
-      "title": "협곡 및 물길 생성",
+      "title": "급경사 계곡 생성",
       "steps": [
-        "Terrain: Canyon Preset을 생성한다.",
-        "HeightField Erode 노드의 Hydro Flow Force 값을 조절해 물길을 만든다.",
-        "Rainfall Coverage를 높여 침식 강도를 키운다."
+        "HeightField Noise로 울퉁불퉁한 산 지형을 만든다.",
+        "HeightField Erode 노드를 연결한다.",
+        "Rainfall 값을 높여 물이 모이는 자리에 깊은 협곡을 파낸다."
       ]
     },
     {
-      "title": "세부 디테일 침식 추가",
+      "title": "바위산 능선 풍화 표현",
       "steps": [
-        "첫 번째 HeightField Erode 노드 뒤에 노드를 하나 더 연결한다.",
-        "Erosion Feature Size 값을 낮게 설정해 미세한 골짜기를 깎아낸다."
+        "HeightField Noise로 거친 산맥을 준비한다.",
+        "Thermal Weathering 값을 높여 가파른 능선이 무너져 내리게 한다.",
+        "Iterations를 낮게 유지하여 바위산 느낌을 낸다."
       ]
     },
     {
-      "title": "Mask를 활용한 부분 침식",
+      "title": "퇴적물 쌓기",
       "steps": [
-        "두 번째 입력 포트에 Mask 레이어를 연결한다.",
-        "관련 파라미터의 Mask 설정을 Mask On으로 바꾼다."
+        "HeightField Erode 노드 파라미터에서 Sediment 관련 값을 조정한다.",
+        "계곡 하부와 평지에 토사가 쌓이는 형태를 관찰한다."
       ]
     }
   ],
   "mistakes": [
-    "시뮬레이션이 순서대로 쿡 되지 않고 예상치 못한 결과가 나온다 → 여러 개의 HeightField Erode 노드를 쓸 때는 Freeze 기능을 켜서 결과를 고정한다.",
-    "침식 기능 크기가 너무 크거나 작다 → Erosion Feature Size 값을 미터 단위로 조절한다.",
-    "시뮬레이션 캐시를 처음부터 다시 비우고 싶다 → Reset Simulation 버튼을 Ctrl 키와 함께 클릭해 시작 프레임으로 돌린다."
+    "시뮬레이션 시간이 너무 오래 걸린다 → Iterations 값을 낮추거나 Grid Resolution을 줄인다.",
+    "계곡이 파이지 않고 지형이 평평하다 → Rainfall이나 Hardness 값을 확인하고 지형의 높이 스케일을 높인다.",
+    "침식 결과가 튀거나 깨진다 → Sub-steps나 timestep 설정을 조정한다."
   ],
-  "related": [
-    "HeightField",
-    "HeightField Noise",
-    "HeightField Reconstruct",
-    "HeightField Mask By Feature"
-  ],
-  "videos": [
-    {
-      "id": "5svsRpnTZgQ",
-      "title": "Terrain Nodebook | HeightField Erode",
-      "author": "Houdini"
-    }
-  ],
-  "doc": "https://www.sidefx.com/docs/houdini/nodes/sop/heightfield_erode.html",
-  "grounded": false,
-  "images": [],
-  "menu_path": [
-    "Network View",
-    "HeightField Erode"
-  ],
-  "at": "2026-11-06T11:35:04.535049+00:00",
-  "improved_at": "2026-12-24T16:36:47.396574+00:00",
-  "improve_note": "문서의 실제 기능과 셰프 탭 경로, Terrain 프리셋 생성 과정 및 Freeze 설정을 반영해 단계와 파라미터 설명을 현행화했습니다.",
-  "vid_ok": "2026-12-21T17:42:11+00:00",
-  "vid_fit": true,
-  "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://www.sidefx.com/search/?q=Houdini%20Heightfield%20Erode",
-  "doc_verdict": "ok",
-  "checked_at": "2026-12-24T16:36:47.396574+00:00",
-  "checked_by": "ai-doc"
+  "doc_verdict": "not_found",
+  "check_flag": "공식 문서에서 확인 안 됨"
 }

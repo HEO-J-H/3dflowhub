@@ -4,18 +4,48 @@
   "domain": "Game Engine",
   "group": "재질",
   "name": "Material parameters",
+  "related": [
+    "Material Instances",
+    "Master Material",
+    "Material Functions",
+    "Texture Sample"
+  ],
+  "videos": [
+    {
+      "id": "i4Z2r7mGA0o",
+      "title": "WTF Is? Material Parameter Collection in Unreal Engine 4 ( UE4 )",
+      "author": "Mathew Wadstein Tutorials"
+    }
+  ],
+  "doc": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-material-instances-in-unreal-engine",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Content Browser",
+    "Master Material",
+    "Material Editor"
+  ],
+  "at": "2026-11-05T16:50:53.789360+00:00",
+  "improved_at": "2026-12-27T05:30:13.956087+00:00",
+  "improve_note": "보강이 다른 주제로 바꿔 이전 내용으로 되돌림",
+  "vid_ok": "2026-12-21T16:53:22+00:00",
+  "vid_fit": true,
+  "doc_pick_at": "2026-12-23T12:24:18+00:00",
+  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20parameters",
   "title": "재질 파라미터",
-  "summary": "Unreal Engine의 Material Instance 기능을 활용하여 마스터 재질을 수정하지 않고 다양한 외형 변형을 효율적으로 만드는 방법을 설명합니다.",
+  "summary": "Unreal Engine의 Material Parameters 기능으로 재질의 색상과 거칠기를 동적으로 제어합니다. 마스터 재질로 다양한 Instance를 만들 때 씁니다.",
   "when": [
-    "하나의 마스터 재질로 색상이나 거칠기가 다른 여러 표면을 만들 때",
-    "재질의 속성을 실시간으로 조정하여 빠르게 테스트할 때",
-    "파라미터 그룹과 정렬 우선순위로 Instance 편집기를 깔끔하게 정리할 때"
+    "하나의 마스터 재질로 다양한 색상의 아이템을 만들 때",
+    "게임플레이 중 데미지 효과나 계절 변화에 따라 재질을 바꿀 때",
+    "캐릭터 커스터마이제이션 시스템에서 옷이나 피부 색상을 조절할 때"
   ],
   "steps": [
-    "Content Browser에서 마스터 재질을 우클릭하고 Create Material Instance를 선택합니다.",
-    "생성된 Material Instance를 더블 클릭하여 Material Instance Editor를 엽니다.",
-    "Details 패널에서 수정할 파라미터의 체크박스를 활성화합니다.",
-    "슬라이더를 조절하거나 색상 피커를 사용해 재질 값을 변경합니다."
+    "Content Browser에서 Master Material을 더블 클릭해 Material Editor를 엽니다.",
+    "Graph 창에서 우클릭하고 Scalar Parameter나 Vector Parameter를 검색해 생성합니다.",
+    "Details 패널에서 파라미터 이름을 알아보기 쉽게 입력합니다.",
+    "파라미터 노드의 출력 핀을 Base Color나 Roughness 같은 속성 핀에 연결합니다.",
+    "Apply 버튼을 눌러 저장하고 에디터를 닫습니다.",
+    "Master Material을 우클릭해 Create Material Instance를 선택합니다."
   ],
   "params": [
     {
@@ -41,27 +71,27 @@
   ],
   "examples": [
     {
-      "title": "벡터 파라미터로 색상 변경하기",
+      "title": "실시간 차량 색상 변경",
       "steps": [
-        "마스터 재질 Graph에서 Vector 파라미터를 BaseColor에 연결합니다.",
-        "Material Instance를 열고 파라미터 체크박스를 켭니다.",
-        "색상 피커로 원하는 색상을 지정합니다."
+        "Vector Parameter를 생성해 Base Color 핀에 연결합니다.",
+        "Material Instance를 열고 파라미터 체크박스를 활성화합니다.",
+        "색상 피커로 차체 페인트 색상을 바꿉니다."
       ]
     },
     {
-      "title": "스칼라 파라미터로 거칠기 조절하기",
+      "title": "표면 거칠기 조절",
       "steps": [
-        "Scalar 파라미터를 Roughness 입력에 연결합니다.",
-        "Apply와 Save를 눌러 마스터 재질을 컴파일합니다.",
-        "Instance 편집기에서 값을 조정해 표면 광택을 바꿉니다."
+        "Scalar Parameter를 생성해 Roughness 핀에 연결합니다.",
+        "기본값을 설정하고 마스터 재질을 저장합니다.",
+        "Instance에서 값을 조절해 유광과 무광을 바꿉니다."
       ]
     },
     {
-      "title": "파라미터 그룹으로 정렬하기",
+      "title": "Runtime 텍스처 교체",
       "steps": [
-        "마스터 재질의 Details 패널에서 Group 필드에 이름을 입력합니다.",
-        "연관된 파라미터들을 같은 그룹명으로 묶습니다.",
-        "Instance 편집기에서 카테고리별로 정돈된 파라미터를 확인합니다."
+        "Texture Parameter를 만들어 샘플러 노드에 연결합니다.",
+        "재질 Instance를 생성해 에세트 슬롯을 엽니다.",
+        "다른 텍스처 소스로 교체해 표면 무늬를 바꿉니다."
       ]
     }
   ],
@@ -70,35 +100,6 @@
     "거칠기 값을 범위를 넘어 설정함 → Metallic이나 Roughness는 0과 1 사이를 유지한다.",
     "Instance에서 파라미터가 비활성화됨 → 마스터 재질에서 체크박스를 켜서 조절 권한을 연다."
   ],
-  "related": [
-    "Material Instances",
-    "Master Material",
-    "Material Functions",
-    "Texture Sample"
-  ],
-  "videos": [
-    {
-      "id": "i4Z2r7mGA0o",
-      "title": "WTF Is? Material Parameter Collection in Unreal Engine 4 ( UE4 )",
-      "author": "Mathew Wadstein Tutorials"
-    }
-  ],
-  "doc": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-material-instances-in-unreal-engine",
-  "grounded": false,
-  "images": [],
-  "menu_path": [
-    "Content Browser",
-    "Master Material",
-    "Material Editor"
-  ],
-  "at": "2026-11-05T16:50:53.789360+00:00",
-  "improved_at": "2026-12-24T16:35:52.629738+00:00",
-  "improve_note": "제공된 공식 문서 내용을 바탕으로 Material Instance 생성 및 편집 단계를 실제 UI 경로와 일치하도록 수정함",
-  "vid_ok": "2026-12-21T16:53:22+00:00",
-  "vid_fit": true,
-  "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://dev.epicgames.com/community/search?query=Unreal%20Engine%20Material%20parameters",
-  "doc_verdict": "ok",
-  "checked_at": "2026-12-24T16:35:52.629738+00:00",
-  "checked_by": "ai-doc"
+  "doc_verdict": "not_found",
+  "check_flag": "공식 문서에서 확인 안 됨"
 }

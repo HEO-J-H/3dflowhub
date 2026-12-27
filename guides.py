@@ -752,6 +752,20 @@ def review_titles(max_n: int = 40) -> int:
     return back
 
 
+_CODE = re.compile(r"\bpxr\b|\bimport\b|\bPython API\b|\w+\(\)|\w+::\w+|\.ini\b|Usd\w*\.\w+|omni\.\w+")
+
+
+def drifted(old: list, new: list) -> bool:
+    """보강이 다른 글로 바꿔 놓았는지: 단계의 낱말이 거의 안 겹치거나, 메뉴로 하던 글이 코드 글이 됨.
+    12/27: 문서에 맞추다 '텍스처 가져오기'가 설정 파일 수정으로, '뷰포트 이동'이 NavMesh 로 바뀐 글이 416개 중 54개.
+    shortcut: 낱말 겹침만 봄 — 같은 낱말로 핵심 단계만 빠진 것은 못 잡음, 표본에서 또 나오면 AI 비교를 추가."""
+    words = lambda xs: set(re.findall(r"[a-z][a-z0-9.]+|[가-힣]{2,}", " ".join(map(str, xs)).lower()))
+    a, b = words(old), words(new)
+    if not a or not b:
+        return False
+    return len(a & b) / min(len(a), len(b)) < 0.25 or bool(_CODE.search(" ".join(map(str, new)))) and not _CODE.search(" ".join(map(str, old)))
+
+
 def improve(max_n: int = 4) -> list[str]:
     """이미 있는 가이드를 더 좋게 (애드센스 '가치 낮은 콘텐츠' 대응 — 새로 만들기보다 보강, 2026-12-01).
     예시·자주 하는 실수(→ 검색 결과 FAQ)·쓰는 때를 채우고, 단계에 틀린 메뉴 이름이 있으면 고침. 바뀐 칸만 덮어씀."""
@@ -781,7 +795,7 @@ def improve(max_n: int = 4) -> list[str]:
                                                                             "examples", "mistakes")}, ensure_ascii=False)
             + "\nReturn JSON with only these keys, improved in natural Korean (keep English UI names):\n"
               ' "steps": 4-7 steps — fix any wrong menu path or shortcut. One sequence a beginner follows from creating it to seeing the result: '
-              'never drop the creation/start step, never list alternative ways to open the same thing as successive steps,\n'
+              'never drop the creation/start step, never list alternative ways to open the same thing as successive steps. Keep the same task, the same beginner menu route and every part named in the title: if the documentation covers only one part (or shows Python/config files for a menu guide, or is a tutorial/another tool), keep the other steps as they are,\n'
               ' "examples": exactly 3 {"title","steps": 2-4 strings} concrete practical use cases,\n'
               ' "mistakes": 3-4 strings "common mistake → how to fix",\n'
               ' "when": 3 strings,\n'
@@ -850,6 +864,8 @@ def improve(max_n: int = 4) -> list[str]:
         new["improved_at"] = datetime.now(timezone.utc).isoformat()
         new["improve_note"] = str(out.get("checked", ""))[:200]
         verdict = str(out.get("verdict", "")).strip() if doc else "no_doc"
+        if verdict == "ok" and drifted(g.get("steps") or [], new.get("steps") or []):
+            verdict = "not_found"
         if verdict == "not_found":  # 엉뚱한 문서에 맞춰 쓴 글은 버림 — Edit Mode 대칭 글이 Sculpt Mode 글로 바뀌었음 (12/23)
             new = {**{k: v for k, v in g.items() if k != "improve_miss"}, "improved_at": new["improved_at"],
                    "improve_note": new["improve_note"], "answers": g.get("answers") or []}

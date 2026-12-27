@@ -71,3 +71,10 @@ def test_raw_search_words_are_not_questions(monkeypatch, tmp_path):
         {"verdict": "ok", "answers": [{"q": "blender bevel", "a": a}, {"q": "모서리를 깎으려면?", "a": a}]}))
     guides.improve(1)
     assert [x["q"] for x in guides.core._load_json(tmp_path / "a.json", {})["answers"]] == ["모서리를 깎으려면?"]
+
+
+def test_drifted_detects_topic_change():
+    old = ["Content Browser에서 텍스처를 가져온다", "Texture Editor에서 Compression Settings와 sRGB를 정한다", "Save를 누른다"]
+    assert guides.drifted(old, ["Config 디렉터리로 이동", "DefaultDeviceProfiles.ini 를 연다", "LODBias 값을 고친다"])
+    assert guides.drifted(old, old + ["pxr 모듈을 import 한다"])
+    assert not guides.drifted(old, ["Content Browser에서 텍스처를 가져온다", "Texture Editor의 Details에서 Compression Settings와 sRGB를 정한다", "Save"])

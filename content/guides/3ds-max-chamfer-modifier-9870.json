@@ -4,70 +4,6 @@
   "domain": "3D DCC",
   "group": "모디파이어",
   "name": "Chamfer modifier",
-  "title": "Chamfer — 모서리 깎기",
-  "summary": "Chamfer modifier는 3ds Max에서 엣지와 폴리곤 모서리를 절차적으로 베벨링해 사각형 폴리곤을 만들거나 부드러운 곡선을 만들 때 사용하는 기능이며, Edge 서브오브젝트 레벨에서 선택한 부분에 적용한다.",
-  "when": [
-    "날카로운 엣지를 부드럽게 만들 때",
-    "베벨링으로 메쉬 Resolution를 높이고 싶을 때",
-    "퀘드 기반 모델링을 유지하면서 모서리를 강조할 때"
-  ],
-  "steps": [
-    "Box 객체를 생성하고 Edit > Extrude를 사용해 위쪽으로 10 유닛 정도 내밀어 형태를 만든다.",
-    "Modify 패널 → Modifier List → Object‑Space Modifiers → Chamfer 를 선택해 Chamfer modifier를 적용한다.",
-    "Ctrl+2 로 Edge 서브오브젝트 레벨로 전환하고, 상단 내부 네 개의 엣지를 선택한다.",
-    "Chamfer 롤아웃에서 Amount 를 2.0, Segments 를 2 로 설정하고 Corner Options → Mitering 을 Quad 로 바꾼다.",
-    "Depth 를 0.5 로 낮추고 Segments 를 3 으로 늘려 부드러운 라운드 효과를 확인한다."
-  ],
-  "params": [
-    {
-      "name": "Amount",
-      "desc": "베벨 깊이를 지정합니다"
-    },
-    {
-      "name": "Segments",
-      "desc": "베벨에 추가될 면 수를 정합니다"
-    },
-    {
-      "name": "Edge Type",
-      "desc": "Chamfer, Bevel, Fillet 중 선택합니다"
-    },
-    {
-      "name": "Preserve Edge Flow",
-      "desc": "엣지 흐름을 유지하면서 베벨링합니다"
-    },
-    {
-      "name": "Vertex Welding",
-      "desc": "베벨 후 겹친 정점을 자동으로 합칩니다"
-    }
-  ],
-  "examples": [
-    {
-      "title": "박스 모서리 라운드",
-      "steps": [
-        "Box 객체를 만든 뒤 Chamfer modifier를 적용한다.",
-        "Edge 레벨에서 모든 외곽 엣스를 선택하고 Amount 1.0, Segments 2, Mitering Quad 로 설정한다."
-      ]
-    },
-    {
-      "title": "실린더 끝단 베벨링",
-      "steps": [
-        "Cylinder 객체를 만든 뒤 Chamfer modifier를 적용한다.",
-        "Edge 레벨에서 상단 엣지 루프를 선택하고 Depth 0.5, Segments 3, Mitering Uniform 로 설정한다."
-      ]
-    },
-    {
-      "title": "기계 부품 디테일 추가",
-      "steps": [
-        "날카로운 면을 가진 부품 모델에 Chamfer modifier를 적용한다.",
-        "Edge 레벨에서 강조하고 싶은 엣지를 선택하고 Edge Type 을 Quad Chamfer 로, Amount 와 Segments 를 적절히 조정한다."
-      ]
-    }
-  ],
-  "mistakes": [
-    "Amount 를 너무 크게 설정하면 모서리가 과도하게 변형된다 → 적절한 값(보통 0~2)으로 낮춘다.",
-    "Segments 를 0 으로 두면 베벨 효과가 보이지 않는다 → 최소 1 이상으로 설정한다.",
-    "Vertex Welding 옵션을 끈 상태에서 베벨링하면 겹친 정점이 남아 메쉬 오류가 발생한다 → Vertex Welding 을 활성화한다."
-  ],
   "related": [
     "Bevel modifier",
     "TurboSmooth",
@@ -94,13 +30,78 @@
     "Modifier List",
     "Chamfer"
   ],
-  "improved_at": "2026-12-24T01:56:06.259053+00:00",
-  "improve_note": "메뉴 경로와 서브오브젝트 선택 단계 수정",
+  "improved_at": "2026-12-27T05:30:13.956087+00:00",
+  "improve_note": "보강이 다른 주제로 바꿔 이전 내용으로 되돌림",
   "vid_ok": "2026-12-21T18:42:06+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
   "doc_old": "https://help.autodesk.com/view/3DSMAX/2026/ENU/?query=3ds%20Max%20Chamfer%20modifier",
-  "doc_verdict": "ok",
-  "checked_at": "2026-12-24T01:56:06.259053+00:00",
-  "checked_by": "ai-doc"
+  "title": "Chamfer — 모서리 깎기",
+  "summary": "3ds Max의 Chamfer modifier는 엣지와 폴리곤의 모서리를 둥글게 깎아 부드러운 형태를 만들 때 사용하는 기능이다. 날카로운 모서리를 정리할 때 쓴다.",
+  "when": [
+    "날카로운 모서리를 부드럽게 만들 때",
+    "기계 부품의 베벨을 표현할 때",
+    "모델에 작은 디테일을 추가하고 싶을 때"
+  ],
+  "steps": [
+    "모서리를 깎을 3D 객체를 Viewport에서 선택한다.",
+    "Modify 패널에서 Modifier List를 열고 Chamfer를 고른다.",
+    "Amount와 Segments 값을 조절해 모서리의 크기와 부드러움을 설정한다.",
+    "Edge Type과 Vertex Welding 옵션을 필요에 맞게 조정한다."
+  ],
+  "params": [
+    {
+      "name": "Amount",
+      "desc": "베벨 깊이를 지정합니다"
+    },
+    {
+      "name": "Segments",
+      "desc": "베벨에 추가될 면 수를 정합니다"
+    },
+    {
+      "name": "Edge Type",
+      "desc": "Chamfer, Bevel, Fillet 중 선택합니다"
+    },
+    {
+      "name": "Preserve Edge Flow",
+      "desc": "엣지 흐름을 유지하면서 베벨링합니다"
+    },
+    {
+      "name": "Vertex Welding",
+      "desc": "베벨 후 겹친 정점을 자동으로 합칩니다"
+    }
+  ],
+  "examples": [
+    {
+      "title": "박스 모서리 부드럽게 만들기",
+      "steps": [
+        "Box 객체를 생성하고 Modify 패널로 이동한다.",
+        "Modifier List에서 Chamfer Modifier를 적용한다.",
+        "Amount 값을 높여 모서리가 둥글게 깎이는 것을 확인한다."
+      ]
+    },
+    {
+      "title": "실린더 끝단 베벨링",
+      "steps": [
+        "Cylinder 객체를 생성하고 Modify 패널을 연다.",
+        "Modifier List에서 Chamfer를 추가한다.",
+        "Segments 값을 2 이상으로 주어 부드러운 곡선을 만든다."
+      ]
+    },
+    {
+      "title": "기계 부품 디테일 추가",
+      "steps": [
+        "각진 형태의 모델을 준비하고 Chamfer Modifier를 적용한다.",
+        "Edge Type을 Quad Chamfer 또는 Fillet으로 변경한다.",
+        "Amount와 Segments를 조절해 정교한 베벨을 완성한다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Amount를 너무 크게 설정해 모서리 변형이 과다해짐 → Amount 값을 낮추거나 적절한 단위를 설정한다.",
+    "Segments를 0으로 설정해 베벨 효과가 보이지 않음 → Segments를 최소 1 이상으로 설정한다.",
+    "Vertex Welding 옵션을 켜지 않아 정점이 겹침 → Vertex Welding을 활성화해 메쉬 오류를 방지한다."
+  ],
+  "doc_verdict": "not_found",
+  "check_flag": "공식 문서에서 확인 안 됨"
 }
