@@ -96,7 +96,7 @@ def collect(cfg: dict | None = None, runs: list[dict] | None = None, last_run: d
             out.append(_alert("warning", "애드센스 재신청할 때", f"최근 30일 방문 {pv}회 — adsense.google.com → 사이트 → 3dflowhub.kr → "
                               "'문제를 수정했음을 확인합니다' 체크 → 검토 요청. 방문이 적으면 2~4주 더 기다리는 것도 방법. "
                               "신청했으면 설정 adsense_reapplied 를 true 로", d, "adsense"))
-        elif d > 0:
+        elif d > 0 and not cfg.get("adsense_reapplied"):
             out.append(_alert("info", f"애드센스 재신청 {dday(d)}", f"{ra} 이후 재신청 (지금 최근 30일 방문 {pv}회 — 늘어날수록 승인에 유리)",
                               d, "adsense"))
     except ValueError:
