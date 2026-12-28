@@ -193,7 +193,21 @@ def _spam_repo(x: dict) -> bool:
     """상용 프로그램 '설치 파일' 미끼 저장소 (12/21 Octane·Megascans 가짜 다운로드 페이지 — 악성코드 유포 흔한 수법).
     주제(topic)를 '이름-windows·-setup·-pc' 식으로 도배하는 게 공통 표시."""
     ts = x.get("topics") or []
-    return sum(t.endswith(SPAM_TOPIC) for t in ts) >= 2  # 주제 수만으론 안 됨: 정상 작품도 16~20개 (HoloBurn·LumReels 등)
+    return sum(t.endswith(SPAM_TOPIC) or t.startswith(("install-", "how-to-install", "how-to-setup")) for t in ts) >= 2  # 주제 수만으론 안 됨: 정상 작품도 16~20개 (HoloBurn·LumReels 등)
+
+
+INSTALL_LURE = re.compile(r"\binstall\b[^<]{0,80}\bfor windows\b", re.I)
+
+
+def _install_lure(url: str) -> bool:
+    """데모 주소가 '작품'이 아니라 'Install X for Windows' 설치 유도 페이지인가 (12/29 Marvelous Designer·Blender 4.3 사칭:
+    열면 PowerShell 명령을 복사·실행하게 함). 글자만 읽고 실행·다운로드는 안 함. 못 읽으면 False (_alive 가 따로 봄)."""
+    import requests
+    try:
+        h = requests.get(url, headers={"User-Agent": "Mozilla/5.0 3dflowhub"}, timeout=12).text[:20000]
+    except requests.RequestException:
+        return False
+    return bool(INSTALL_LURE.search(h))
 
 
 def _github_web(n: int = 3, days: int = 21) -> list[dict]:
@@ -214,7 +228,7 @@ def _github_web(n: int = 3, days: int = 21) -> list[dict]:
             continue
         for x in r.json().get("items", []):
             home = (x.get("homepage") or "").strip()
-            if x["full_name"] in have or x.get("fork") or x.get("archived") or _spam_repo(x) or not home.startswith("https://") or _not_demo(home):
+            if x["full_name"] in have or x.get("fork") or x.get("archived") or _spam_repo(x) or not home.startswith("https://") or _not_demo(home) or _install_lure(home):
                 continue
             have.add(x["full_name"])
             out.append({"id": "gh-" + x["full_name"].replace("/", "-").lower(), "kind": "web", "title": x["name"][:80],
@@ -279,7 +293,7 @@ def _idea(i: dict, idea: str) -> str:
 
 def collect_auto() -> int:
     """매일 호출(evolve), 하루 3~5개. 새 작품 추가 수를 돌려준다."""
-    have = [i for i in check_alive(auto_items()) if not (i.get("kind") == "web" and _not_demo(i["url"]))]
+    have = [i for i in check_alive(auto_items()) if not (i.get("kind") == "web" and (_not_demo(i["url"]) or _install_lure(i["url"])))]  # 소개한 뒤 바뀐 페이지도 매일 내림
     seen = {i["id"] for i in have}
     week = int(datetime.now(timezone.utc).strftime("%V"))
     new = []

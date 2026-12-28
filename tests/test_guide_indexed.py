@@ -126,6 +126,17 @@ def test_showcase_spam_repo():
     assert not showcase._spam_repo(many)  # 주제가 많아도 정상 작품은 통과
 
 
+def test_showcase_install_lure(monkeypatch):
+    import requests
+    import showcase
+    page = {"t": '<meta property="og:title" content="Install Blender 4 3 for Windows 10/11">'}
+    monkeypatch.setattr(requests, "get", lambda *a, **k: type("R", (), {"text": page["t"]})())
+    assert showcase._install_lure("https://x.github.io/blender-4-3/")
+    page["t"] = "<title>Foliage</title><p>npm install three</p><p>Works on Windows and Mac</p>"
+    assert not showcase._install_lure("https://x.github.io/foliage/")
+    assert showcase._spam_repo({"topics": ["blender", "how-to-install-marvelous-designer", "how-to-setup-marvelous-designer"]})
+
+
 def test_offtopic_news_words():
     import core
     assert core.off_topic_reason("Adobe Creative Cloud Pro 57% 블랙프라이데이 세일")

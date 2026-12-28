@@ -93,6 +93,7 @@
 
 - 현황판 구성(2026-12-20 개편): 맨 위 할 일·Claude 부탁 → 🏠 오늘 / 🔎 검색·수익 / 🤖 AI 관리자 / 🛠 설정·기록. 같은 숫자는 한 곳에만, 안 쓰는 기능은 지우지 말고 접기에. 새 화면은 이 4칸 중 쓰는 빈도에 맞는 곳에.
 - (2026-12-21) 작품 소개 자동 수집: 상용 프로그램 이름으로 만든 "Install X for Windows" 가짜 다운로드 저장소(-windows·-setup·-pc 같은 주제 2개 이상; 주제 수만으로는 거르지 않음 — 정상 작품도 16~20개)는 악성코드 미끼 — 절대 소개하지 않음. showcase._spam_repo 가 거름.
+- (2026-12-29 사장님 제보) 같은 수법 재발: "marvelous-designer-14-enterprise"·"blender-4-3" — 주제 도배를 피해 통과함. 데모 페이지 제목이 "Install X for Windows"이고 PowerShell 명령을 복사·실행하게 함. 무료 프로그램(Blender) 이름도 미끼로 씀. showcase._install_lure 가 새 수집과 이미 소개한 작품을 매일 검사. 별 수는 믿을 근거가 아님(두 저장소 별 수가 똑같이 늘었음).
 - (2026-12-21) 소식 주제: 2D·영상 편집 전용(Premiere·Procreate·InDesign), 데이터센터 운영(Kubernetes·DCGM·Mission Control), 할인·블랙프라이데이, 감원 소식은 3D 공부와 무관 — 수집하지 않음(core.OFF_TOPIC_NEWS_WORDS·OFF_TOPIC_CATEGORIES). 단 3D 어휘 2개 이상이면 통과. 하드웨어 단어는 예전 글에 소급 적용하지 않음(3D 글 오차단).
 - (2026-12-21) 영상: 붙일 때만 확인하던 유튜브 영상을 30일마다 다시 확인(visuals.check_videos) — 삭제·비공개·임베드 금지(401/403/404)면 뺌. 첫 점검에서 38개 끊김.
 
