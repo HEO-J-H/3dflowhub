@@ -236,6 +236,9 @@ def triage(limit: int = TRIAGE_MAX) -> list[str]:
         elif v == "human":
             manager._append({"at": manager._now(), "kind": "applied", "id": p["id"],
                              "result": f"사람 할 일 — {str(d.get('how') or reason)[:400]}"})
+        elif v == "agent" and site not in TODO_URL:  # 코딩 에이전트가 없는 사이트 → 사장님이 아니라 Claude 할 일로
+            manager.add_claude_todo(p["title"], p.get("evidence", ""), p.get("proposal") or p["title"], site=site)
+            manager.decide(p["id"], "done", "Claude에게 부탁할 일로 옮김")
         # agent: 코딩 에이전트가 queue_manager_tasks() 로 가져감 (에이전트 대상 저장소일 때)
         out.append(f"{p['title'][:40]} → {v}")
     if out:

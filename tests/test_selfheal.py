@@ -88,3 +88,20 @@ def test_repeat_guard(tmp_path, monkeypatch):
     runs.parent.mkdir(parents=True)
     core._save_json(runs, [{"task": "build(): 새 일", "result": "held", "msg": "x"}] * 2)
     assert agents.repeat_guard("build(): 새 일").startswith("held:")
+
+
+def test_agent_verdict_without_coding_agent_goes_to_claude(monkeypatch, tmp_path):
+    import manager
+    import selfheal
+    monkeypatch.setattr(manager, "PROPOSALS_PATH", tmp_path / "p.json")
+    monkeypatch.setattr(selfheal.core, "background_ok", lambda n: True)
+    monkeypatch.setattr(selfheal.core, "site_paused", lambda s: False)
+    monkeypatch.setattr(selfheal, "_context_for", lambda site: "")
+    monkeypatch.setattr(selfheal, "classify", lambda p, ctx: {"verdict": "agent", "reason": "r"})
+    monkeypatch.setattr(selfheal, "log", lambda *a, **k: None)
+    for pid, site in (("a", "life-after-60"), ("b", "pix2poly")):
+        manager._append({"at": manager._now(), "kind": "proposal", "id": pid, "site": site, "title": f"일 {pid}", "proposal": "x"},
+                        {"at": manager._now(), "kind": "decision", "id": pid, "v": "accepted"})
+    selfheal.triage()
+    assert [p["id"] for p in manager.manual_todo()] == ["b"]
+    assert [p["title"] for p in manager.claude_todo()] == ["일 a"]
