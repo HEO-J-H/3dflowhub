@@ -5,17 +5,17 @@
   "group": "리깅 및 디포메이션",
   "name": "Delta Mush Deformer",
   "title": "델타 머쉬 디포머 — 스킨 웨이트 오류나 변형을 부드럽게 교정하는 Modifier",
-  "summary": "Maya Delta Mush 디포머는 스킨 웨이트가 매끄럽지 않아 찌그러지는 메쉬를 원형에 가깝게 부드럽게 복원하는 도구입니다. 캐릭터 관절 부위의 볼륨 손실을 막을 때 유용합니다.",
+  "summary": "Maya Delta Mush 디포머는 메쉬 변형 오류와 찌그러짐을 부드럽게 교정하는 도구입니다. 스킨 웨이트 작업 후 관절 부위의 볼륨을 복원할 때 씁니다.",
   "when": [
-    "캐릭터 어깨나 팔꿈치를 굽힐 때 메쉬가 일그러질 때",
-    "기본 스킨 웨이트 작업만으로는 부드러운 형태를 얻기 어려울 때",
-    "복잡한 웨이트 수정 없이 빠른 시간 안에 자연스러운 볼륨감을 복원하고 싶을 때"
+    "캐릭터 관절을 굽힐 때 메쉬가 찌그러질 때",
+    "스킨 웨이트 작업만으로는 부드러운 형태를 얻기 어려울 때",
+    "시뮬레이션 결과물을 거칠지 않게 다듬고 싶을 때"
   ],
   "steps": [
-    "상단 메뉴 세트를 Rigging으로 전환합니다.",
+    "상단 메뉴 세트를 Rigging으로 바꿉니다.",
     "변형을 적용할 폴리곤 오브젝트를 선택합니다.",
-    "메뉴바에서 Deform → (Legacy / 또는 최신 씬 메뉴) Delta Mush를 클릭합니다.",
-    "Attribute Editor에서 Smooth Count와 Smooth Iteration 값을 조절하여 부드러움 정도를 맞춥니다.",
+    "메뉴바에서 Deform → Delta Mush를 클릭합니다.",
+    "Attribute Editor에서 Smooth Count와 Smooth Iteration 값을 조절해 부드러움 정도를 맞춥니다.",
     "Viewport에서 캐릭터를 움직여 메쉬가 매끄럽게 복원되는지 확인합니다."
   ],
   "params": [
@@ -48,11 +48,20 @@
         "Delta Mush 디포머를 추가하고 속성 창을 엽니다.",
         "Smooth Iteration 값을 조절하여 접힘 부위를 자연스럽게 폅니다."
       ]
+    },
+    {
+      "title": "시뮬레이션 결과물 다듬기",
+      "steps": [
+        "거칠게 계산된 시뮬레이션 메쉬를 선택합니다.",
+        "Deform → Delta Mush를 적용해 표면을 부드럽게 필터링합니다.",
+        "원래의 디테일이 유지되는지 확인합니다."
+      ]
     }
   ],
   "mistakes": [
     "Delta Mush를 적용했는데 효과가 안 나타나요 → Smooth Count 값이 너무 낮거나 스킨 웨이트가 전혀 없는 상태인지 확인합니다.",
-    "디포머 적용 후 디테일이 너무 뭉개져요 → Smooth Iteration 값을 낮추고 필요한 부분에 Pinning을 설정합니다."
+    "디포머 적용 후 디테일이 너무 뭉개져요 → Smooth Iteration 값을 낮추고 필요한 부분에 Pinning을 설정합니다.",
+    "메쉬가 원래 형태에서 크게 벗어나요 → 라플라시안 스무딩 반복 횟수를 줄이고 기본 rest geometry 상태를 다시 확인합니다."
   ],
   "related": [
     "Lattice",
@@ -84,7 +93,10 @@
   "at": "2026-12-24T00:02:09.157803+00:00",
   "vid_ok": "2026-12-24T00:11:55+00:00",
   "vid_fit": true,
-  "improved_at": "2026-12-25T10:38:20.365926+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Delta%20Mush%20Deformer"
+  "improved_at": "2026-12-28T15:01:48.626555+00:00",
+  "improve_note": "공식 문서 내용을 바탕으로 Delta Mush의 라플라시안 스무딩 필터 기능과 사용법을 반영해 단계를 정리함.",
+  "doc_old": "https://help.autodesk.com/view/MAYAUL/2026/ENU/?query=Maya%20Delta%20Mush%20Deformer",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-28T15:01:48.626555+00:00",
+  "checked_by": "ai-doc"
 }

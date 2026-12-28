@@ -5,16 +5,16 @@
   "group": "스컬프트",
   "name": "Voxel Remesh",
   "title": "Voxel Remesh — 조각용 재구성",
-  "summary": "Blender Voxel Remesh는 모델 Topology를 균일한 사각형 구조의 메쉬로 다시 계산하는 기능입니다. 엉킨 형태를 하나로 합치거나 스컬프팅 기본형을 만들 때 씁니다.",
+  "summary": "Blender Voxel Remesh는 모델의 볼륨을 기반으로 균일한 사각형 메쉬를 다시 계산하는 기능입니다. 엉킨 형태를 하나로 합치거나 스컬프팅 전 디테일을 정리할 때 씁니다.",
   "when": [
     "여러 오브젝트를 겹쳐 하나로 합친 뒤 경계면을 정리할 때",
     "스컬프팅을 시작하기 전 늘어난 면을 균일하게 재배치할 때",
-    "고해상도 메쉬의 폴리곤 구조를 가볍게 정리할 때"
+    "고해상도 메쉬의 폴리곤 구조를 가볍게 정돈할 때"
   ],
   "steps": [
-    "Object Mode에서 대상 오브젝트를 선택합니다.",
-    "Properties 패널에서 Object Data Properties 탭을 엽니다.",
-    "Remesh 섹션에서 Voxel Size 값을 조절하여 폴리곤 크기를 설정합니다.",
+    "Sculpt Mode로 전환합니다.",
+    "Sculpt Mode Header의 Tool Settings에서 Remesh 패널을 엽니다.",
+    "Voxel Size 값을 조절하여 폴리곤 크기를 설정합니다.",
     "Voxel Remesh 버튼을 눌러 메쉬를 재구성합니다."
   ],
   "params": [
@@ -40,31 +40,31 @@
       "title": "캐릭터 스컬프팅 Base 만들기",
       "steps": [
         "기본 도형 여러 개를 조합해 대략적인 형태를 잡습니다.",
-        "Object Mode에서 Ctrl+J로 오브젝트를 결합합니다.",
-        "Object Data Properties에서 Voxel Remesh를 실행합니다."
+        "Sculpt Mode로 진입하여 Voxel Remesh 패널을 엽니다.",
+        "Voxel Size를 설정하고 Voxel Remesh를 실행합니다."
       ]
     },
     {
-      "title": "Boolean 결과물 정리하기",
+      "title": "불린 결과물 Topology 정리하기",
       "steps": [
-        "Boolean Modifier로 형태를 파낸 메쉬를 준비합니다.",
-        "Modifier를 적용하여 메쉬를 확정합니다.",
-        "Voxel Remesh를 실행해 교차면을 재정렬합니다."
+        "불린 연산으로 형태를 파낸 메쉬를 준비합니다.",
+        "Sculpt Mode에서 Remesh 패널을 엽니다.",
+        "Voxel Remesh를 적용해 교차면의 엉킨 구조를 정렬합니다."
       ]
     },
     {
       "title": "고밀도 스캔 데이터 가볍게 만들기",
       "steps": [
-        "외부에서 가져온 촘촘한 오브젝트를 불러옵니다.",
+        "외부에서 촘촘한 스캔 데이터를 불러옵니다.",
         "Voxel Size를 키워 전체적인 폴리곤 수를 낮춥니다.",
         "Voxel Remesh를 적용해 작업용 메쉬로 바꿉니다."
       ]
     }
   ],
   "mistakes": [
-    "오브젝트 스케일이 1이 아님 → Object 모드에서 Ctrl+A를 누르고 Scale을 적용해 복셀 크기가 왜곡되는 것을 막습니다.",
-    "Voxel Size를 지나치게 작게 설정함 → 프로그램이 멈추거나 메모리 부족 현상이 일어나므로 큰 값부터 줄여갑니다.",
-    "오브젝트에 열린 구멍이나 중복 면이 있음 → 비정상적인 지오메트리가 생기므로 리메시 전에 면 방향을 정리합니다."
+    "오브젝트 스케일이 1이 아님 → Object 모드에서 Ctrl+A를 누르고 Scale을 적용해 복셀 크기가 왜곡되는 것을 막는다.",
+    "Voxel Size를 지나치게 작게 설정함 → 프로그램이 멈추거나 메모리 부족 현상이 일어나므로 큰 값부터 줄여간다.",
+    "오브젝트에 열린 구멍이나 중복 면이 있음 → 비정상적인 지오메트리가 생기므로 리메시 전에 메쉬 상태를 확인한다."
   ],
   "related": [
     "Remesh Modifier",
@@ -95,10 +95,13 @@
     "Voxel"
   ],
   "at": "2026-10-31T02:19:39.330653+00:00",
-  "improved_at": "2026-12-24T11:25:16.220402+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
+  "improved_at": "2026-12-28T15:01:22.974230+00:00",
+  "improve_note": "공식 문서의 Sculpt Mode 기준 메뉴 경로와 파라미터명에 맞춰 단계와 설명을 수정함.",
   "vid_ok": "2026-12-21T15:22:00+00:00",
   "vid_fit": true,
   "doc_pick_at": "2026-12-23T12:24:18+00:00",
-  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Voxel%20Remesh"
+  "doc_old": "https://docs.blender.org/manual/en/latest/search.html?q=Blender%20Voxel%20Remesh",
+  "doc_verdict": "ok",
+  "checked_at": "2026-12-28T15:01:22.974230+00:00",
+  "checked_by": "ai-doc"
 }
