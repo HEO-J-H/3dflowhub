@@ -1,0 +1,87 @@
+{
+  "id": "3d-freecad-mesh-automation-f07d",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "CAD 및 역설계",
+  "name": "FreeCAD mesh automation",
+  "title": "FreeCAD mesh automation — Python을 활용한 파라메트릭 CAD 메쉬 자동 변환",
+  "summary": "FreeCAD mesh automation 기능으로 STEP 파일 같은 CAD 모델을 폴리곤 메쉬로 자동 변환합니다. 반복적인 기계 부품을 대량으로 렌더링용 에셋으로 바꿀 때 씁니다.",
+  "when": [
+    "수백 개의 CAD 부품을 게임 엔진이나 DCC 툴용 OBJ·FBX 폴리곤 파일로 한 번에 변환할 때",
+    "파라메트릭 형상에서 정밀한 테셀레이션(Tessellation) 설정을 코드로 일괄 적용할 때",
+    "수동 메뉴 조작 없이 Script 하나로 엔지니어링 에셋 파이프라인을 자동화할 때"
+  ],
+  "steps": [
+    "FreeCAD 실행 후 View 메뉴 → Panels 순서로 이동하여 Python console과 Selection view를 켭니다.",
+    "Python console 하단 입력창에 메쉬 변환을 위한 모듈을 가져옵니다 (import Mesh, import FreeCAD).",
+    "변환할 대상 Shape 객체를 지정하고 메쉬 생성 함수를 호출합니다 (mesh = Mesh.mesh(shape.Shape)).",
+    "테셀레이션 Precision 옵션 값을 입력하여 삼각형 개수와 곡면 품질을 조절합니다.",
+    "변환된 메쉬 데이터를 원하는 폴리곤 포맷으로 내보냅니다 (mesh.write(filename)).",
+    "Viewport에서 폴리곤 메쉬가 깨지지 않고 부드럽게 변환되었는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "Linear Deflection",
+      "desc": "곡면을 근사할 때 허용하는 최대 직선 오차 값으로, 낮을수록 정밀해집니다."
+    },
+    {
+      "name": "Angular Deflection",
+      "desc": "인접 삼각형 사이의 최대 각도 차이로, 곡선 부위의 메쉬 디테일을 결정합니다."
+    },
+    {
+      "name": "Relative",
+      "desc": "오차 계산 방식을 객체 크기에 상대적으로 적용할지 여부를 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "기계 부품 STEP 파일을 폴리곤 메쉬로 일괄 변환하기",
+      "steps": [
+        "FreeCAD Python 콘솔을 엽니다.",
+        "변환할 STEP 부품을 불러옵니다.",
+        "테셀레이션 파라미터를 지정해 메쉬 객체를 생성합니다.",
+        "Mesh.export로 파일 저장합니다."
+      ]
+    },
+    {
+      "title": "Script로 대량 에셋 자동 Export",
+      "steps": [
+        "Python Script 에디터에 반복 변환 코드를 작성합니다.",
+        "폴더 내 모든 CAD 파일을 순회합니다.",
+        "각 파일마다 메쉬 자동 변환 함수를 실행합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "메쉬가 너무 거칠게 깨져서 나옵니다 → Linear Deflection 값을 더 낮게 줄인다.",
+    "파일 변환 시 에러가 발생합니다 → STEP 파일이 올바르게 로드되었고 Shape 객체가 선택되었는지 확인한다."
+  ],
+  "related": [
+    "Open CASCADE mesh",
+    "bpy.ops.wm.obj_export",
+    "FreeCAD Python Automation"
+  ],
+  "videos": [
+    {
+      "id": "35YbrE6A7Dc",
+      "title": "Part 2/3 (1/2): Automate FEM in FreeCAD with Python (Parametric Study + Automatic Simulation)",
+      "author": "openCAE-solutions"
+    },
+    {
+      "id": "fedUZM6wc_w",
+      "title": "Part 2/3 (2/2): Automate FEM in FreeCAD with Python (Parametric Study + Automatic Simulation)",
+      "author": "openCAE-solutions"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20FreeCAD%20mesh%20automation",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "FreeCAD",
+    "View",
+    "Panels",
+    "Python",
+    "Selection"
+  ],
+  "at": "2026-12-29T01:12:41.301875+00:00"
+}
