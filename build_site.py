@@ -2712,6 +2712,16 @@ LT_CSS = ('<style>.lt-wrap{overflow-x:auto}.lt{width:100%;border-collapse:collap
 AI3D_LOCAL = ("TRELLIS.2", "TripoSG", "TripoSR", "Stable Fast 3D", "Hunyuan3D 2.1")  # 대표 페이지에 보일 무료 프로그램 (자료는 ai3d_licenses.json)
 
 
+# 12/29 PC의 Blender 4.2.16 으로 직접 잰 값: (그림, 이름, 삼각형, GLB 용량, 모양 차이 99% 지점 = 가장 긴 변 대비 %, 한 줄 평)
+AI3D_TEST_DATE = "2026-12-29"
+AI3D_TEST = [("original", "줄이기 전", 421532, "9.6MB", None, "선이 너무 촘촘해 표면이 까맣게 보여요"),
+             ("decimate-10", "Decimate 0.1", 42152, "742KB", 0.03, "눈으로는 원본과 구별하기 어려워요"),
+             ("decimate-2", "Decimate 0.02", 8430, "149KB", 0.10, "삼각형을 98% 줄여도 모양이 거의 그대로예요"),
+             ("decimate-05", "Decimate 0.005", 2106, "38KB", 0.26, "눈과 귀 둘레가 각지기 시작해요"),
+             ("decimate-01", "Decimate 0.001", 420, "8KB", 0.93, "멀리 두는 소품이 아니면 쓰기 어려워요"),
+             ("remesh", "Remesh (Voxel 0.06)", 8328, "147KB", 1.00, "면은 고르지만 눈과 코의 굴곡이 뭉개져요")]
+
+
 def build_ai3d_hub() -> int:
     """AI 3D 메뉴 첫 화면 (/ai-3d/) — 뜻·만드는 순서·도구 비교·다듬기 (12/23 사장님 결정: 'AI 3D' 검색과 AI 답변의 입구).
     웹 서비스는 content/ai3d_services.json, 무료 프로그램은 content/ai3d_licenses.json 을 그대로 써서 두 페이지 숫자가 어긋나지 않게."""
@@ -2767,6 +2777,7 @@ def build_ai3d_hub() -> int:
            ("AI로 만든 3D 모델을 판매하거나 회사 일에 써도 되나요?", "도구마다 달라요. Meshy 무료 결과물은 출처를 적어야 하고, Sloyd 무료는 개인용이에요. MIT 라이선스인 TRELLIS.2·TripoSG·TripoSR은 상업 사용이 허용돼요. 넣은 사진의 권리도 따로 확인하세요."),
            ("Hunyuan3D를 한국에서 써도 되나요?", "내려받아 쓰는 Hunyuan3D 2.1은 라이선스 원문에 한국에는 적용되지 않는다고 적혀 있어요. 한국에서는 사용 권리가 주어지지 않으니 MIT 라이선스 도구를 고르는 편이 안전해요."),
            ("AI가 만든 모델을 게임에 바로 넣어도 되나요?", "멀리 보이는 소품은 가능할 때도 있지만, 보통은 폴리곤을 줄이고 UV를 정리한 뒤 넣어요."),
+           ("AI 3D 모델의 폴리곤은 얼마나 줄여도 되나요?", "모델마다 달라요. 직접 재 보니 삼각형 42만 개짜리 연습용 모델은 Blender Decimate로 약 8,400개(2%)까지 줄여도 모양 차이가 가장 긴 변의 0.1% 안팎이었고, 2,100개부터 각진 곳이 보였어요. 0.1부터 시작해 조금씩 낮추며 확인하세요."),
            ("가우시안 스플래팅과 AI 3D 생성은 뭐가 다른가요?", "가우시안 스플래팅은 실제 사진 여러 장으로 그 장면을 복원해요. AI 3D 생성은 사진 한 장이나 글을 보고 안 보이는 면까지 새로 만들어요.")]
     vids = [v for v in ((guides_.get(i, {}).get("videos") or [None])[0] for i in
                         ("ai-3d-trellis-2-51da", "ai-3d-photos-to-gaussian-splatting-78d0", "blender-remesh-modifier-7ed3")) if v]
@@ -2782,10 +2793,17 @@ def build_ai3d_hub() -> int:
            '.h3-pick li{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}.h3-pick h3{margin:0 0 6px;font-size:18px}.h3-pick p{margin:0 0 8px}'
            '.h3-fix a,.h3-pick a,.lt th a,.as-page p.k a{text-decoration:underline;text-underline-offset:3px}.as-page .k{font-family:inherit}'
            '.h3-fix li{margin:0 0 10px;line-height:1.6}.as-page h2{margin-top:38px}.lt td small{display:block;margin-top:3px;color:var(--muted);line-height:1.45}'
+           '.h3-lab{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}'
+           '.h3-lab li{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}.h3-lab img{display:block;width:100%;height:auto}'
+           '.h3-lab h3{margin:12px 14px 4px;font-size:17px}.h3-lab p{margin:0 14px 10px;line-height:1.55;word-break:keep-all}.h3-lab p+p{color:var(--muted)}'
            '@media(max-width:640px){.h3-flow{grid-template-columns:1fr 1fr}.h3-flow li::before{display:none}}</style>')
     checked = data.get("checked", "")
+    lab = "".join(
+        f'<li><img src="{root}ai3d/polygon-{k}.webp" width="560" height="480" loading="lazy" alt="{e(n)}: 삼각형 {t:,}개로 만든 원숭이 머리 모델의 와이어프레임">'
+        f'<h3>{e(n)}</h3><p><b>삼각형 {t:,}개</b> · GLB {size}<br>' + (f"모양 차이 {d:.2f}%" if d is not None else "비교 기준") + f'</p><p>{e(note)}</p></li>'
+        for k, n, t, size, d, note in AI3D_TEST)
     body = ('<article class="as-page"><div class="as-hero"><p class="as-eyebrow">AI 3D 시작하기</p><h1>AI 3D란? 도구 비교와 시작하는 법</h1>'
-            '<p class="lead"><b>AI 3D는 글이나 사진을 넣으면 AI가 3D 모델과 텍스처를 만들어 주는 기술과 도구</b>를 말해요. 사진 여러 장으로 실제 공간을 복원하는 '
+            '<p class="lead"><b>AI 3D(AI3D)는 글이나 사진을 넣으면 AI가 3D 모델과 텍스처를 만들어 주는 기술과 도구</b>를 말해요. 사진 여러 장으로 실제 공간을 복원하는 '
             '가우시안 스플래팅도 함께 다뤄요. 결과는 몇 분이면 나오지만, 게임이나 실무에 쓰려면 Blender나 3ds Max에서 다듬는 과정이 필요해요.</p></div>'
             + LT_CSS + css
             + '<ol class="h3-flow" aria-label="AI로 3D 모델을 만드는 순서">' + "".join(f'<li><i aria-hidden="true">{n}</i><b>{t}</b><span>{d}</span></li>' for n, t, d in flow) + '</ol>'
@@ -2798,6 +2816,11 @@ def build_ai3d_hub() -> int:
             + f'<p class="k">다른 도구까지 보려면 <a href="{root}ai-setup/license/">AI 3D 라이선스 한눈에</a>를 보세요. 가격과 조건은 바뀔 수 있으니 결제나 상업 사용 전에 공식 페이지를 확인하세요.</p>'
             '<h2>만든 뒤 다듬는 순서</h2><p>AI가 만든 모델은 여기서부터 실무용이 돼요. 필요한 단계만 골라서 하세요.</p><ol class="h3-fix">'
             + "".join(f'<li><b>{t}</b> — {d} ' + " · ".join(ln(i, n) for i, n in ls) + '</li>' for t, d, ls in fixes) + '</ol>'
+            '<h2>직접 재 봤어요: 폴리곤을 얼마나 줄여도 될까?</h2>'
+            '<p><b>삼각형 42만 개를 8,400개로 98% 줄여도 모양은 거의 그대로였어요.</b> 비슷한 개수라면 모양을 지키는 데는 Decimate가, 면을 고르게 만드는 데는 Remesh가 나았어요.</p>'
+            f'<ul class="h3-lab">{lab}</ul>'
+            f'<p class="k">{AI3D_TEST_DATE} Blender 4.2.16에서 측정. AI가 만든 모델이 아니라, 촘촘한 AI 결과물과 비슷하게 만든 연습용 원숭이 머리(Suzanne)예요. '
+            '모양 차이는 원본 표면의 점들에서 줄인 표면까지 거리를 재서, 99%가 그 안에 드는 값을 모델의 가장 긴 변과 비교한 숫자예요. 텍스처와 UV는 재지 않았어요. 얇은 부분이 많은 모델은 더 빨리 망가질 수 있어요.</p>'
             + ('<h2>영상으로 먼저 보기</h2><div class="tvids">' + "".join(f"<div>{yt_facade(v)}</div>" for v in vids) + '</div>' if vids else "")
             + '<h2>AI 3D 더 보기</h2><nav class="as-quick" aria-label="AI 3D 메뉴">'
             + "".join(f'<a href="{root}{u}"><span aria-hidden="true">{ic}</span><b>{e(t)}</b><small>{e(d)}</small></a>' for u, ic, t, d in more) + '</nav>'
@@ -2805,7 +2828,8 @@ def build_ai3d_hub() -> int:
             + '<p class="aiby">🤖 AI 가 공식 페이지를 읽고 정리 · ' + report_button("[3dflowhub] AI 3D 페이지 제보", "틀린 내용 제보") + '</p>'
             + feedback_html() + '</article>')
     ld = jsonld({"@context": "https://schema.org", "@graph": [
-        {"@type": "Article", "headline": "AI 3D란? 도구 비교와 시작하는 법", "inLanguage": "ko-KR", "url": url, "dateModified": checked,
+        {"@type": "Article", "headline": "AI 3D란? 도구 비교와 시작하는 법", "inLanguage": "ko-KR", "url": url, "dateModified": max(checked, AI3D_TEST_DATE),
+         "image": [f"{BASE_URL}/ai3d/polygon-{x[0]}.webp" for x in AI3D_TEST],
          "author": {"@type": "Organization", "name": SITE_TITLE, "url": BASE_URL + "/"}},
         {"@type": "ItemList", "name": "AI 3D 도구", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": x["name"], "url": x["url"]} for i, x in enumerate(services + local, 1)]},
@@ -2813,8 +2837,8 @@ def build_ai3d_hub() -> int:
     d = OUT / "ai-3d"
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page(
-        f"AI 3D란? 무료·유료 도구 비교와 시작하는 법 - {SITE_TITLE}", body, root, canonical=url, extra_head=ld,
-        desc="AI 3D 뜻과 도구 비교. Meshy·Tripo·Rodin·TRELLIS.2·Hunyuan3D의 가격, 무료 범위, 상업 사용, 필요한 그래픽카드와 Blender·3ds Max에서 다듬는 순서까지 정리했어요."), encoding="utf-8")
+        f"AI 3D(AI3D)란? 무료·유료 도구 비교와 시작하는 법 - {SITE_TITLE}", body, root, canonical=url, extra_head=ld,
+        desc="AI 3D 뜻과 도구 비교. Meshy·Tripo·Rodin·TRELLIS.2·Hunyuan3D의 가격, 무료 범위, 상업 사용, 필요한 그래픽카드를 정리하고, Blender로 폴리곤을 줄여 직접 잰 결과까지 담았어요."), encoding="utf-8")
     return len(services) + len(local)
 
 
@@ -3635,6 +3659,7 @@ def build() -> dict:
     # 수정일 신호: 글은 수집일, 가이드는 작성일 (Google 이 다시 크롤할 페이지를 고를 때 사용)
     lastmod = {f"{BASE_URL}/p/{p['id']}.html": (p.get("collected_at") or "")[:10] for p in posts}
     lastmod.update({f"{BASE_URL}/{learn_url(g)}": (g.get("at") or "")[:10] for g in learn_guides})
+    lastmod[f"{BASE_URL}/ai-3d/"] = max(AI3D_TEST_DATE, core._load_json(core.ROOT / "content" / "ai3d_services.json", {}).get("checked", ""))
     lastmod.update({f"{BASE_URL}/fix/{x['id']}/": x.get("at", "")[:10] for x in ref_fixes})
     lastmod.update({f"{BASE_URL}/changes/{x['id']}/": x.get("at", "")[:10] for x in ref_changes})
     # 빠짐없이: 실제로 만들어진 페이지 중 검색 노출(noindex 아님)인 것은 모두 넣음 (게시판 2쪽 이후 등)

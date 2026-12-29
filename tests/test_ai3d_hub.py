@@ -11,3 +11,5 @@ def test_ai3d_hub(monkeypatch, tmp_path):
     assert set(build_site.AI3D_LOCAL) <= lic and n >= 10
     assert "적용 안 됨" in html and "Tripo" in html and "FAQPage" in html
     assert 'href="../learn/blender-' not in html
+    for k, *_ in build_site.AI3D_TEST:  # 실험 그림이 실제로 있고 페이지에 들어간다
+        assert (core.ROOT / "static" / "ai3d" / f"polygon-{k}.webp").exists() and f"polygon-{k}.webp" in html
