@@ -1,0 +1,60 @@
+{
+  "title_ko": "Gaussian Splatting 카메라 포즈 계산을 1초 이내로 단축하는 연구",
+  "title": "Subsecond Structure from Motion: From Photos to Trained Gaussians in About One Second",
+  "url": "https://arxiv.org/abs/2612.45186v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "Gaussian Splatting",
+    "Structure from Motion",
+    "RTX 4090",
+    "Mip-NeRF 360",
+    "InstantGS"
+  ],
+  "summary": "사진에서 Gaussian Splatting 모델 학습까지 전체 과정을 평균 1초 미만으로 단축하는 Structure-from-Motion 시스템 연구가 발표되었습니다.",
+  "insight": "기존 3D Gaussian Splatting 파이프라인에서 카메라 포즈 산출은 수 분이 소요되는 주요 병목 구간이었습니다. 이번에 발표된 Structure-from-Motion 시스템은 사진 디코딩부터 밴들 조정까지의 모든 연산을 단일 GPU 환경의 대규모 배치로 처리하여 이 한계를 돌파했습니다. RTX 4090 기준 Mip-NeRF 360 씬에서 포즈 계산에 평균 0.42초가 소요되며, InstantGS와 연동하면 원본 사진 파일에서 완전한 3D 모델 생성까지 1초 미만의 시간이 걸립니다.",
+  "try_it": [
+    "arXiv:2612.45186 논문 본문을 통해 GPU 배치 연산에 활용된 고전적 알고리즘 조합 구성을 확인한다.",
+    "RTX 4090 기반 하드웨어 환경에서 Mip-NeRF 360 데이터셋을 이용한 포즈 계산 속도 테스트 결과를 검토한다.",
+    "InstantGS 프레임워크와 결합하여 사진 파일에서 모델 학습까지 소요되는 전체 시간을 비교한다."
+  ],
+  "sections": [
+    {
+      "heading": "대규모 GPU 병렬 처리를 활용한 Structure-from-Motion 구조",
+      "body": "사진 디코딩부터 밴들 조정까지 모든 연산을 단일 GPU의 대규모 배치로 처리합니다. 학습 기반 방식 대신 SIFT, 5점 알고리즘, 회전 평균화, 밀집 Schur-complement 밴들 조정 등의 고전적 요소를 조합했습니다. 이를 통해 딥러닝 기반 추론의 불확실성을 배제하고 연산 속도를 극단적으로 끌어올렸습니다."
+    },
+    {
+      "heading": "RTX 4090 환경에서의 연산 속도 측정 결과",
+      "body": "Mip-NeRF 360의 9개 씬에서 사진 파일로부터 포즈를 계산하는 데 평균 0.42초가 소요됩니다. 기존 방식에 비해 카메라 포즈 산출에 걸리던 시간을 수 분에서 1초 미만으로 단축했습니다. 단일 하드웨어 가속을 극한까지 활용한 결과입니다."
+    },
+    {
+      "heading": "InstantGS 결합을 통한 전체 모델 학습 시간",
+      "body": "InstantGS와 결합할 경우 13개의 표준 씬에서 사진 파일이 완전히 학습된 모델로 변환되는 데 평균 0.95초가 걸립니다. 더 높은 품질을 설정하는 옵션을 사용하더라도 1.81초 만에 학습을 마칠 수 있습니다. 데이터 수집 직후 실시간에 가까운 에셋 생성이 가능해집니다."
+    },
+    {
+      "heading": "고전적 컴퓨터 비전 알고리즘의 재해석",
+      "body": "새로운 학습 기반 모델을 도입하는 대신 SIFT와 5점 알고리즘, 밴들 조정 같은 전통적인 기하학적 알고리즘을 GPU 병렬 처리에 맞게 재설계했습니다. 불필요한 머신러닝 학습 단계를 생략하고 순수 연산 최적화에 집중한 접근입니다. 복잡한 전처리 없이도 즉각적인 포즈 추정이 이루어집니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "카메라 포즈 계산에 걸리는 시간은 얼마나 단축되었나요?",
+      "a": "RTX 4090 기준 Mip-NeRF 360 씬에서 평균 0.42초 만에 사진 파일로부터 카메라 포즈를 계산합니다."
+    },
+    {
+      "q": "전체 3D Gaussian Splatting 학습까지 걸리는 시간은 얼마인가요?",
+      "a": "InstantGS와 결합하면 표준 씬에서 사진부터 학습된 모델까지 평균 0.95초가 소요되며, 고품질 설정 시 1.81초가 걸립니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.45186v1/teaser.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-29T16:34:54.674642+00:00",
+  "notion_id": "",
+  "id": "2026-12-29-d7c1e21503f0ae5f",
+  "img_tried": true,
+  "enriched": "2026-12-29",
+  "enriched_at": "skip"
+}
