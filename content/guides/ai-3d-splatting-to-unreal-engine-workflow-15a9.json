@@ -5,112 +5,80 @@
   "group": "가우시안 스플래팅",
   "name": "Splatting to Unreal Engine workflow",
   "title": "Gaussian Splatting 데이터를 Unreal Engine으로 임포트하는 법",
-  "summary": "Gaussian Splatting(.ply) 데이터를 Unreal Engine으로 임포트하고 실시간 렌더링 환경에 배치하는 워크플로우입니다. AI 3D 스캔 결과물을 게임이나 영상 배경으로 활용할 때 씁니다.",
+  "summary": "AI 3D Gaussian Splatting(.ply) 데이터를 Unreal Engine으로 임포트하고 실시간 렌더링 환경에 배치하는 워크플로우입니다. AI 3D 스캔 결과물을 게임이나 영상 배경으로 활용할 때 씁니다.",
   "when": [
-    "실제 공간이나 오브젝트를 고품질 AI 스캔 데이터로 빠르게 구현할 때",
-    "Unreal Engine의 실시간 렌더링 환경에서 스캔한 3D 공간을 배경으로 활용할 때",
-    "복잡한 폴리곤 모델링 없이 실사 수준의 3D 환경을 게임 엔진에 구축할 때"
+    "실제 공간이나 오브젝트를 AI 3D 스캔(.ply) 데이터로 가져와 레벨 배경으로 쓸 때",
+    "Unreal Engine에서 Gaussian Splatting 데이터를 실시간으로 렌더링하고 싶을 때",
+    "스캔한 3D 데이터를 게임 엔진 환경에서 조명과 함께 배치하고 검증할 때"
   ],
   "steps": [
-    "1. Luma AI나 Nerfstudio 같은 AI 3D 스캔 툴에서 3D Gaussian Splatting 데이터를 .ply 형식으로 Export 한다.",
-    "2. Unreal Engine 프로젝트에서 Plugins 창을 열고 Gaussian Splatting 관련 플러그인을 활성화한 뒤 에디터를 재시작한다.",
-    "3. Content Browser로 .ply 파일을 드래그 앤 드롭해 임포트한다.",
-    "4. 임포트된 Asset을 레벨 Viewport로 드래그해 배치한다.",
-    "5. Details 패널에서 Scale, Rotation, Location을 조절해 크기와 위치를 정렬한다.",
-    "6. Material 및 Rendering 옵션을 조절해 실시간 라이팅과 조화되도록 맞춘다."
+    "Luma AI나 Nerfstudio 같은 AI 3D 스캔 툴에서 Gaussian Splatting 데이터를 .ply 파일 형식으로 내보냅니다.",
+    "Unreal Engine 프로젝트를 열고 Content Browser에서 우클릭하여 .ply 파일을 임포트합니다.",
+    "임포트된 Gaussian Splatting 에셋을 드래그하여 Viewport 레벨에 배치합니다.",
+    "Details 패널에서 트랜스폼(Transform) 위치와 스케일을 조절하여 주변 환경과 맞춥니다.",
+    "Real-time Viewport에서 포인트 밀도와 렌더링 품질을 확인하고 머티리얼 설정을 조정합니다."
   ],
   "params": [
     {
-      "name": "Scale",
-      "desc": "Viewport에 배치된 Gaussian Splatting 전체 크기를 조절합니다."
+      "name": "Point Scale",
+      "desc": "Gaussian 포인트의 크기를 조절하여 렌더링 밀도를 보정합니다."
     },
     {
-      "name": "Density",
-      "desc": "포인트 클라우드 및 스플랫의 밀도와 투명도 균형을 조정합니다."
+      "name": "Opacity Threshold",
+      "desc": "불투명도 임계값을 조정해 불필요한 노이즈 포인트를 걸러냅니다."
     },
     {
-      "name": "Culling",
-      "desc": "카메라 거리나 시점에 따라 불필요한 스플랫을 숨겨 성능을 최적화합니다."
-    },
-    {
-      "name": "Lighting Mode",
-      "desc": "Unreal Engine의 실시간 조명 및 Lumen과의 상호작용 방식을 설정합니다."
+      "name": "Transform",
+      "desc": "레벨 내에서 스캔 데이터의 위치, 회전, 스케일을 설정합니다."
     }
   ],
   "examples": [
     {
-      "title": "실내 공간 스캔 배경 제작",
+      "title": "실내 공간 스캔 데이터 배경 배치",
       "steps": [
-        "스마트폰으로 실내를 스캔해 .ply 파일로 변환한다.",
-        "Unreal Engine에 .ply 파일을 임포트한다.",
-        "레벨에 배치하고 캐릭터와 상호작용할 배경 공간의 기준으로 삼는다."
+        "Luma AI로 스캔한 실내 .ply 파일을 Unreal 프로젝트에 임포트합니다.",
+        "Viewport에 에셋을 배치하고 Transform을 정렬합니다.",
+        "Point Scale을 조절해 공간의 빈 곳을 메웁니다."
       ]
     },
     {
-      "title": "야외 문화재 실시간 렌더링",
+      "title": "야외 오브젝트 레벨 합성",
       "steps": [
-        "드론 촬영본을 바탕으로 Gaussian Splatting 데이터를 준비한다.",
-        "Unreal Engine 프로젝트에 불러와 디테일을 확인한다.",
-        "Directional Light를 배치해 실제 태양광에 따른 그림자 반응을 테스트한다."
-      ]
-    },
-    {
-      "title": "가상 프로덕션 배경 구축",
-      "steps": [
-        "Studio 세트를 스캔해 Gaussian Splatting 에셋을 만든다.",
-        "Unreal Engine Virtual Studio 프로젝트에 에셋을 가져온다.",
-        "카메라 뷰에 맞춰 위치를 잡고 실시간 라이팅을 연동한다."
+        "야외 조형물 스캔 파일을 Content Browser에 드래그하여 불러옵니다.",
+        "지형 데이터와 높낮이를 맞추고 Details 패널에서 회전값을 수정합니다."
       ]
     }
   ],
   "mistakes": [
-    "파일 축이나 단위가 맞지 않아 오브젝트가 너무 크거나 작게 나옴 → Details 패널의 Scale 값과 Import Scale 설정을 확인한다.",
-    "Unreal Engine에서 렌더링 성능이 급격히 저하됨 → 고해상도 스플랫 데이터를 최적화하거나 Culling 옵션을 조정한다.",
-    "조명을 받았을 때 어색하게 보임 → Material 설정에서 Unreal Light 반응 옵션 및 Normal 설정을 확인한다."
+    "파일 포맷이 틀림 (.ply 외 다른 형식 사용) → Luma AI나 Nerfstudio에서 .ply 확장자로 다시 내보낸다.",
+    "스케일이 너무 크거나 작음 → Details 패널의 Scale 값을 조정해 레벨 크기에 맞춘다."
   ],
   "related": [
+    "Gaussian Splatting",
     "Nanite",
     "Lumen",
-    "Niagara",
     "Content Browser"
   ],
   "videos": [
     {
+      "id": "pBkRTS66N7E",
+      "title": "How to Capture, Train, and Import 3D Gaussian Splats Into Unreal Engine 5",
+      "author": "Trînc Gabriel"
+    },
+    {
       "id": "cjfsxL-s31Y",
       "title": "3D Gaussian Splats in Unreal Engine 5 Is Insane — and It’s Free",
       "author": "Stefan 3D AI"
-    },
-    {
-      "id": "wJL2WsWkowY",
-      "title": "Gaussian Splatting Changed How I Build in Unreal",
-      "author": "Urban Decoders"
     }
   ],
   "doc": "https://www.google.com/search?q=AI%203D%20Splatting%20to%20Unreal%20Engine%20workflow",
   "grounded": false,
   "images": [],
   "menu_path": [
-    "AI 3D",
     "Luma AI",
     "Nerfstudio",
-    "D Gaussian Splatting",
-    "Export"
+    "AI 3D",
+    "Gaussian Splatting"
   ],
-  "at": "2026-11-13T01:39:40.772040+00:00",
-  "improved_at": "2026-12-21T15:37:19.560744+00:00",
-  "improve_note": "문장의 연결어미 쉼표 사용을 정돈하고, 한국어 AI 말투를 다듬어 가독성을 높였다.",
-  "doc_verdict": "no_doc",
-  "vid_ok": "2026-12-21T16:33:21+00:00",
-  "vid_fit": true,
-  "qa_at": "2026-12-28T20:41:32+00:00",
-  "qa": {
-    "score": 5,
-    "defects": [
-      "Unreal Engine에서 Gaussian Splatting(.ply) 임포트를 위해 기본 제공하는 플러그인 또는 공식 에셋 로드 방식에 대한 구체적인 메뉴 경로가 누락되었습니다.",
-      "Details 패널에 있는 특정 스플랫 세부 파라미터(Density, Culling 등)의 실제 언리얼 엔진 플러그인 상의 정확한 명칭과 위치가 다소 추상적으로 기술되었습니다.",
-      "AI 3D 스캔 툴에서 Export 시 좌표계(Axis) 축 변환(예: Z-up vs Y-up) 관련 주의사항이 빠져 있습니다."
-    ],
-    "fix_hint": "Unreal Engine 내에서 가우시안 스플래팅 플러그인을 활성화하는 정확한 메뉴 경로와 실무에서 자주 발생하는 축 방향 차이 해결법을 명시해야 합니다."
-  },
-  "qa_redo": true
+  "at": "2026-12-29T00:01:44.005609+00:00"
 }
