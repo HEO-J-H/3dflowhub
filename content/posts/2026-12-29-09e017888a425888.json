@@ -1,5 +1,5 @@
 {
-  "title_ko": "SemChartGS Gaussian Splatting 텍스처 메시 변환",
+  "title_ko": "SemChartGS: Gauss Splatting에서 텍스처 메시 자산 복원",
   "title": "SemChartGS: Semantic Chart-Conditioned Reconstruction of Textured Mesh Assets from Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.44729v1",
   "domain": "AI 3D",
@@ -7,44 +7,48 @@
   "topic": "연구·논문",
   "tags": [
     "Gaussian Splatting",
-    "Mesh",
-    "UV",
-    "Textured Mesh",
-    "AAAI-27"
+    "Mesh Reconstruction",
+    "UV Parameterization",
+    "SemChartGS",
+    "Surface Chart"
   ],
-  "summary": "Gaussian Splatting 결과물을 표준 3D 메시, UV Parameterization, 텍스처 맵으로 동시에 변환하는 SemChartGS 연구 논문입니다.",
-  "insight": "기존 Gaussian 변환 방식들과 달리 의미론적 표면 차트를 활용해 정점 수와 삼각형 종횡비를 최적화합니다. UV 아일랜드 수를 기존 대비 64배 줄여 후속 텍스처 편집과 표면 시뮬레이션 과정을 간소화합니다.",
-  "try_it": [
-    "다중 시점 이미지 데이터셋을 준비하여 가우시안 스플래팅 학습을 진행합니다.",
-    "의미론적 표면 차트 기반의 메시 재구성 파이프라인을 적용합니다.",
-    "추출된 메시의 UV 아일랜드 밀도와 텍스처 맵 품질을 확인합니다."
-  ],
+  "summary": "Gauss Splatting(Gaussian Splatting) 표현을 의미론적 서피스 차트(surface chart)로 조직하여, 밀집되고 정규화된 메시 구조와 일관된 UV Domain, 명시적 텍스처를 동시에 복원하는 방법을 제안합니다.",
+  "insight": "이 기술이 상용화되거나 파이프라인에 도입되면, 스캔 데이터나 Gauss Splatting 결과물을 게임 엔진이나 DCC 툴에서 바로 쓸 수 있는 깨끗한 UV와 메시 자산으로 훨씬 빠르게 전환할 수 있을 것으로 보입니다. 특히 수십 배 적은 UV 아일랜드와 정규화된 Topology는 후속 텍스처 페인팅이나 표면 시뮬레이션 작업의 효율을 크게 높여줄 가능성이 있습니다.",
+  "try_it": [],
   "sections": [
     {
-      "heading": "기존 Gaussian 투 메시 방식의 한계",
-      "body": "Gaussian Splatting은 고품질의 신규 시점 합성을 지원하지만 연결성 없는 Primitive 특성상 표준 3D 메시가 요구하는 면 연결성, UV 좌표, 텍스처 맵이 결여되어 있습니다. 기존 연구들은 지오메트리와 Topology, UV, 외형을 개별적으로 처리하여 통합된 구조가 부족했습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "Gaussian Splatting은 고품질 신시내티 뷰 합성을 제공하지만, 연결되지 않은 Primitive(unconnected primitives) 구조로 인해 표준 메시 자산에 필수적인 면 연결성(face connectivity), UV 좌표, 텍스처 맵이 결여되어 있습니다. 기존 방법들은 Geometry, Topology, UV, 외형을 각각 따로 처리하여 일관성이 깨지고 파편화된 UV 아일랜드와 지원되지 않는 면을 발생시키는 문제가 있었습니다."
     },
     {
-      "heading": "SemChartGS의 의미론적 표면 차트 접근법",
-      "body": "연구진은 Gaussian 지오메트리와 의미론적 특징을 메시 재구성 및 UV Parameterization가 공유하는 표면 차트로 조직화하는 방안을 제시합니다. 차트 기반 메시 보정은 다중 시점 및 차트 로컬 감독하에 지오메트리와 Topology를 동시에 최적화합니다."
+      "heading": "핵심 아이디어",
+      "body": "핵심 아이디어는 Gauss Geometry과 의미론적 특징(semantic features)을 의미론적으로 유도된 서피스 차트(semantically guided surface charts)로 조직하여, 메시 정형화와 UV 매개변수화가 공유하는 로컬 Domain으로 사용하는 것입니다. 이를 통해 Gauss 증거와 메시 면 및 텍스처 Domain을 연결하는 공유 구조를 제공합니다."
     },
     {
-      "heading": "UV 아일랜드 감소 및 텍스처 정합성",
-      "body": "동일 차트 영역은 Gaussian 색상 전송과 텍스처 보정을 위한 일관된 UV Domain을 정의합니다. 여러 셋업 실험에서 최우선 대안 모델에 비해 64배 적은 UV 아일랜드를 생성하며 최적의 삼각형 종횡비를 달성했습니다."
+      "heading": "방법 (단계)",
+      "body": "1) 보정된 다중 뷰 이미지로부터 훈련된 2D Gaussian Splatting(2DGS) 표현과 초기 캐리어 메시를 얻습니다. 2) Gaussian VSA를 통해 Gauss Geometry과 PartField 의미론적 특징을 결합하여 서피스 차트를 구성하고 레이블을 캐리어 메시로 전달합니다. 3) 차트 조건부 메시 정형화(chart-conditioned mesh refinement)를 통해 다중 뷰 기하 증거와 실루엣, 차트 로컬 Gauss 지원을 바탕으로 Vertex 위치와 후보 면 존재 여부를 공동 최적화합니다. 4) 최종 차트 영역을 UV Domain으로 정의하고, Gauss 외형을 명시적 텍스처로 전송하여 다중 뷰 감독 하에 정제합니다."
     },
     {
-      "heading": "Export 자산의 활용성",
-      "body": "출력된 3D 자산은 후속 텍스처 편집 작업과 견고한 표면 시뮬레이션에 바로 활용할 수 있습니다. 해당 연구는 제41회 AAAI 인공지능 학회(AAAI-27) 채택되었습니다."
+      "heading": "결과 (논문 수치)",
+      "body": "여러 데이터셋 실험 결과, SemChartGS는 경쟁력 있는 표면 정확도를 유지하면서도 가장 적은 Vertex를 사용하고 평균 삼각형 가로세로비(mean triangle aspect ratio) 1.25를 달성했습니다. 또한 텍스처 자산 평가에서 차선책 베이스라인 대비 64배 적은 UV 아일랜드를 생성하며 가장 높은 PSNR과 SSIM을 기록했습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "논문 본문에서는 별도의 명시적인 한계점을 서술하고 있지 않으나, 파이프라인이 훈련된 2D Gaussian Splatting(2DGS) 표현과 캐리어 메시 추출 단계 및 파트필드 쿼리에 의존하므로 초기 2DGS 품질이나 의미론적 쿼리 정확도에 결과가 영향을 받을 수 있음을 시사합니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "본 논문 본문 및 공식 텍스트 내에는 직접적인 소스 코드나 깃허브 저장소 링크가 명시되어 있지 않으며(arXiv HTML Template 관련 기본 링크 제외), 논문 내 실험 데이터셋을 기반으로 평가가 수행되었습니다."
     }
   ],
   "faq": [
     {
-      "q": "SemChartGS는 어떤 문제를 해결하나요?",
-      "a": "Gaussian Splatting 결과물에서 면 연결성, UV 좌표, 텍스처 맵을 지닌 표준 3D 메시를 간결하게 복원하지 못하던 기존 한계를 해결합니다."
+      "q": "SemChartGS는 어떤 표현(representation)을 기반으로 시작하나요?",
+      "a": "보정된 다중 뷰 이미지로부터 훈련된 표준 2D Gaussian Splatting(2DGS) 표현과 캐리어 메시를 기반으로 시작합니다."
     },
     {
-      "q": "기존 방식과 비교해 어떤 차이가 있나요?",
-      "a": "의미론적 표면 차트를 공유 구조로 활용하여 지오메트리, Topology, UV를 동시에 최적화하며 UV 아일랜드 수를 64배 줄였습니다."
+      "q": "UV 아일랜드 생성 측면에서 베이스라인과 비교해 어떤 결과를 보였나요?",
+      "a": "차선책 베이스라인 대비 64배(64×) 적은 UV 아일랜드를 생성하는 결과를 보였습니다."
     }
   ],
   "media": {
@@ -55,5 +59,16 @@
   "notion_id": "",
   "id": "2026-12-29-09e017888a425888",
   "img_tried": true,
-  "img_ok": "2026-12-29T17:14:21+00:00"
+  "img_ok": "2026-12-29T17:14:21+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-29T18:35:48+00:00"
 }
