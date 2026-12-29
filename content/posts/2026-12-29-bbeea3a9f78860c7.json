@@ -1,49 +1,58 @@
 {
-  "title_ko": "TAC-4DGS 4D Gaussian Splatting 압축 기술 논문",
+  "title_ko": "TAC-4DGS: 4D Gaussian Splatting 압축률 높이는 궤적 압축 기법",
   "title": "TAC-4DGS: Trajectory-Aware Compression for Rate-Distortion Optimized 4D Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.44502v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
-    "4DGS",
-    "Gaussian Splatting",
-    "압축",
-    "WACV 2027",
-    "Computer 비전"
+    "4D Gaussian Splatting",
+    "TAC-4DGS",
+    "Compression",
+    "ECVQ",
+    "Neural Rendering",
+    "Wavelet Transform"
   ],
-  "summary": "TAC-4DGS는 웨이브릿 근사 계수와 회전 Keyframe을 재파라미터화하여 렌더링 파이프라인 변경 없이 4D Gaussian Splatting 용량을 크게 줄이는 궤적 인식 압축 방법입니다.",
-  "insight": "4D Gaussian Splatting 데이터 크기를 줄이면서도 시각적 품질 손실을 최소화하는 접근법입니다. 원시 신호의 그래디언트 불균형 문제를 데이터 적응형 로그 컴팬딩 변환으로 해결하여 안정적인 코드북 학습을 유도합니다. 기존 렌더링 엔진 코드를 수정하지 않고 코딩 수준에서 비트스트림을 압축할 수 있어 대규모 동적 시퀀스 저장에 유리합니다.",
+  "summary": "4D Gaussian Splatting의 대용량 모션 궤적 데이터를 비트스트림 손실 없이 효과적으로 압축하기 위해 웨이블릿 근사 계수와 회전 Keyframe을 재파라미터화하고 엔트로피 제약 벡터 양자화(ECVQ)를 적용한 연구입니다.",
+  "insight": "이 기술이 상용화되거나 실무 파이프라인에 도입되면, 수백 메가바이트에 달하는 동적 3D 비디오 및 4D 스캐닝 데이터를 모바일 기기나 웹 환경에서 훨씬 가볍게 스트리밍하고 저장할 수 있는 가능성이 열립니다. 특히 렌더링 파이프라인을 수정하지 않고 코딩 레벨에서 압축률을 극대화하므로, 대규모 다중시점 비디오 데이터셋을 다루는 실무 작업자들의 용량 부담을 크게 덜어줄 수 있을 것으로 기대됩니다.",
   "try_it": [
-    "WACV 2027에 발표된 TAC-4DGS 공식 프로젝트 페이지를 방문하여 소스 코드와 관련 자료를 확인합니다.",
-    "N3V 및 Technicolor 데이터셋 기반의 율-왜곡 최적화 압축 결과를 검토하여 본인의 동적 시퀀스 저장소 용량 설계에 대입해 봅니다."
+    "저자의 공식 프로젝트 페이지(https://stefanmschulz.github.io/TAC4DGS)에 방문하여 상세한 설명과 연동된 소스 코드를 확인하세요.",
+    "GitHub 저장소(https://github.com/StefanMSchulz/TAC-4DGS)에서 제공하는 코드를 통해 궤적 인식 압축 알고리즘을 직접 테스트해 보세요."
   ],
   "sections": [
     {
-      "heading": "4D Gaussian Splatting 압축의 한계",
-      "body": "4DGS는 복잡한 동적 장면을 실시간으로 렌더링하지만 궤적 표현을 저장하는 데 많은 용량이 필요합니다. 최근 율-왜곡 최적화 기법들이 등장했으나, 위치 웨이브릿 근사 계수와 회전 Keyframe이 전체 비트스트림의 30% 이상을 차지하는 문제가 여전히 남아 있습니다. 이 동적 컴포넌트들을 단순 양자화하는 방식만으로는 압축률과 화질을 동시에 잡기 어렵습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "4D Gaussian Splatting(4DGS)은 복잡한 동적 장면에 대한 실시간 렌더링을 제공하지만, 각 Gauss Primitive의 모션 궤적을 저장하는 비용이 매우 큽니다. 기존 최신 압축 방법인 RD4DGS는 정적 속성과 위치 궤적의 일부를 압축하지만, 전체 비트스트림의 30% 이상을 차지하는 위치 웨이블릿 근사 계수와 회전 Keyframe은 여전히 압축되지 않은 상태로 남아 저장 공간 문제를 유발합니다."
     },
     {
-      "heading": "TAC-4DGS의 재파라미터화 기법",
-      "body": "원시 형태의 신호는 코드북 학습에 악영향을 주어 양자화 인식 학습 중 그래디언트 불균형을 유발합니다. TAC-4DGS는 데이터 적응형 로그 컴팬딩 변환을 적용해 웨이브릿 근사 계수 스케일을 조절하고 안정적인 학습을 지원합니다. 거의 정적인 포인트부터 빠르게 움직이는 포인트까지 범위가 넓은 계수 크기를 효과적으로 다듬습니다."
+      "heading": "핵심 아이디어",
+      "body": "연구팀은 압축되지 않은 궤적 데이터를 속도 분산 및 크기 차이를 조절하는 데이터 적응형 로그 컴팬딩 변환을 거쳐 속도-왜곡 최적화 기반 엔트로피 제약 벡터 양자화(ECVQ) 파이프라인에 통합합니다. 또한 프레임 간 델타 회전 코딩(inter-frame delta rotation coding)과 기준 프레임 위치 차분(reference-frame position subtraction)을 도입해 양자화 전 예측 가능한 구조를 제거합니다."
     },
     {
-      "heading": "프레임 간 예측 구조 제거",
-      "body": "프레임 간 델타 회전 코딩과 기준 프레임 위치 뺄셈을 통해 양자화 전에 예측 가능한 구조를 제거합니다. 절대 회전과 위치에 남아 있는 시간적 변동성을 줄여 코드북 학습에 적합한 형태로 변환합니다. 이 과정은 렌더링 파이프라인의 수정 없이 코딩 수준의 확장으로 작동합니다."
+      "heading": "방법 (단계)",
+      "body": "1) 기준 중심 궤적 코딩(Reference-Centered Trajectory Coding): 초기 Keyframe을 앵커로 삼아 회전은 사원수 해밀턴 곱으로 연속적인 상대 회전(Δq)으로 변환하고, 위치는 초기 프레임 위치를 빼서 제로 센터(zero-centered) 변위 궤적을 만듭니다. 2) 1D Haar 웨이블릿 변환으로 분해된 근사 계수에 대해 데이터 적응형 로그 크기 컴팬딩 변환을 적용해 값의 크기 차이를 정규화합니다. 3) 정규화된 궤적 데이터를 엔트로피 제약 벡터 양자화(ECVQ)와 결합하여 학습하고 압축합니다."
     },
     {
-      "heading": "WACV 2027 채택 및 성능 결과",
-      "body": "본 연구는 WACV 2027 학회에 채택되었습니다. 압축되지 않은 4DGS 표현과 비교해 총 용량을 93.6%에서 99.1%까지 줄이는 뛰어난 압축 효율을 보여줍니다. N3V 데이터셋에서 기존 4D Gaussian Splatting 압축 대비 41.9%의 평균 비트스트림 감소를 달성하면서 PSNR 손실은 -0.31 dB에 불과합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "N3V 데이터셋에서 기존 최신 4DGS 압축 대비 평균 41.9%의 비트스트림 감소를 달성했으며, PSNR 차이는 -0.31 dB에 불과합니다. Technicolor 데이터셋에서는 33.8% 비트스트림 감소와 +0.40 dB의 PSNR 차이를 기록했습니다. 렌더링 파이프라인의 변경 없이 압축되지 않은 4DGS 표현 대비 93.6~99.1%의 총 크기 감소를 달성했습니다."
+    },
+    {
+      "heading": "Limitations (아직 못 하는 것)",
+      "body": "논문에서는 컴팬딩 변환과 ECVQ를 통해 웨이블릿 근사 계수와 회전 Keyframe의 기울기 불균형 문제를 해결했으나, 코딩 수준의 확장으로 기존 렌더링 파이프라인 변경 없이 동작하도록 설계되었기 때문에 렌더링 구조 자체의 혁신보다는 비트스트림 및 저장 공간 최적화에 초점이 맞춰져 있습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "프로젝트 페이지와 함께 소스 코드가 공개되어 있습니다. (https://stefanmschulz.github.io/TACinema 4DGS)"
     }
   ],
   "faq": [
     {
-      "q": "TAC-4DGS는 렌더링 파이프라인을 수정해야 하나요?",
-      "a": "아니오. 기존 렌더링 파이프라인의 변경 없이 코딩 수준에서 확장되는 압축 방법입니다."
+      "q": "TAC-4DGS는 어떤 컴포넌트들을 새로 압축 대상으로 포함했나요?",
+      "a": "기존에 압축되지 않고 남아 있던 위치 웨이블릿 근사 계수(position wavelet approximation coefficients)와 회전 Keyframe(rotation keyframes)을 엔트로피 제약 벡터 양자화(ECVQ) 대상에 포함시켰습니다."
     },
     {
-      "q": "어느 정도의 용량 절감 효과가 있나요?",
-      "a": "압축되지 않은 4DGS 표현 대비 93.6%에서 99.1%의 총 크기 감소를 기록했으며, N3V 데이터셋에서는 기존 최고 수준의 4DGS 압축 대비 비트스트림이 41.9% 감소했습니다."
+      "q": "N3V 데이터셋에서 어느 정도의 성능 향상을 기록했나요?",
+      "a": "N3V 데이터셋에서 기존 최신 4DGS 압축 대비 평균 41.9%의 비트스트림 감소를 기록했으며, PSNR 차이는 -0.31 dB였습니다."
     }
   ],
   "media": {
@@ -55,5 +64,17 @@
   "id": "2026-12-29-bbeea3a9f78860c7",
   "img_tried": true,
   "enriched": "2026-12-29",
-  "img_ok": "2026-12-29T17:24:20+00:00"
+  "img_ok": "2026-12-29T17:24:20+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/StefanMSchulz/TAC-4DGS",
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-29T17:45:17+00:00"
 }
