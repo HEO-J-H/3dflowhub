@@ -1,0 +1,25 @@
+name: 3dflowhub mail test
+
+on:
+  workflow_dispatch:   # 메일 비밀번호를 바꾼 뒤 한 번 눌러 바로 확인 (로그인 1회만 시도)
+
+permissions:
+  contents: read
+
+jobs:
+  mail:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+        run: |
+          python -c "import sys, morning_mail as m, core; from datetime import datetime; s, b = m.compose(datetime.now(m.KST)); sys.exit(0 if core.send_mail('[시험] ' + s, b) else 1)"

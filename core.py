@@ -2542,7 +2542,7 @@ def send_mail(subject: str, body: str) -> bool:
     from email.mime.text import MIMEText
 
     cfg = load_config()
-    user, pw, to = os.getenv("SMTP_USER", ""), os.getenv("SMTP_PASSWORD", ""), cfg.get("email_to", "")
+    user, pw, to = os.getenv("SMTP_USER", "").strip(), os.getenv("SMTP_PASSWORD", "").strip(), cfg.get("email_to", "")
     if not (user and pw and to):
         return False
     st = _load_json(ROOT / "memory" / "mail_log.json", {})
