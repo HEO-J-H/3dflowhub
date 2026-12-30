@@ -1,0 +1,93 @@
+{
+  "id": "3d-pdal-pipeline-9c0c",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "지형 및 GIS",
+  "name": "pdal pipeline",
+  "title": "pdal pipeline — JSON 기반 포인트 클라우드 처리 파이프라인 자동화",
+  "summary": "PDAL pipeline Command를 사용하여 대용량 포인트 클라우드 데이터를 JSON 기반의 다단계 필터링 및 변환 공정으로 자동화합니다.",
+  "when": [
+    "수백 개의 LiDAR 데이터를 일괄적으로 필터링하고 변환해야 할 때",
+    "노이즈 제거, 리샘플링, 포맷 변환을 하나의 파이프라인으로 묶어 실행할 때",
+    "서버 환경에서 CLI를 통해 대규모 3D 공간 데이터를 자동 처리할 때"
+  ],
+  "steps": [
+    "Terminal 또는 Command Prompt를 실행합니다.",
+    "작업할 포인트 클라우드 파일이 있는 디렉터리로 이동합니다.",
+    "텍스트 편집기로 JSON 형식의 파이프라인 설정 파일을 작성합니다.",
+    "명령줄에서 pdal pipeline 입력파일.json 명령을 실행합니다.",
+    "출력된 결과 파일이 지정한 경로에 생성되었는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "filename",
+      "desc": "입력 또는 출력 포인트 클라우드 파일의 경로"
+    },
+    {
+      "name": "type",
+      "desc": "적용할 필터 또는 리더/라이터 모듈의 종류"
+    },
+    {
+      "name": "filters.outlier",
+      "desc": "통계적 방법을 사용하여 노이즈 점을 제거"
+    },
+    {
+      "name": "filters.voxelgrid",
+      "desc": "공간을 복셀 단위로 나누어 포인트 개수를 간소화"
+    },
+    {
+      "name": "filters.reprojection",
+      "desc": "포인트 클라우드의 좌표계를 변환"
+    }
+  ],
+  "examples": [
+    {
+      "title": "LAS 노이즈 제거 및 다운샘플링 파이프라인",
+      "steps": [
+        "pipeline.json 파일을 생성하고 readers.las, filters.outlier, filters.voxelgrid, writers.las 단계를 설정합니다.",
+        "Terminal에서 pdal pipeline pipeline.json 명령을 입력합니다.",
+        "결과 파일에서 노이즈가 제거되고 데이터 용량이 줄어든 것을 확인합니다."
+      ]
+    },
+    {
+      "title": "대용량 E57을 LAS 포맷으로 일괄 변환",
+      "steps": [
+        "E57 파일을 입력받아 LAS로 출력하는 JSON 파이프라인을 작성합니다.",
+        "명령 Prompt에서 파이프라인을 실행하여 포맷을 변환합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "JSON 문법 오류 발생 → 쉼표나 괄호 누락 여부를 확인하고 JSON 밸리데이터로 검증한다",
+    "파일 경로 인식 실패 → 절대 경로를 사용하거나 실행 위치를 다시 확인한다"
+  ],
+  "related": [
+    "pdal translate",
+    "CloudCompare Command Line",
+    "CCBatch"
+  ],
+  "videos": [
+    {
+      "id": "QI4zqmaEbc4",
+      "title": "PDAL installation, pipelines and a bare-earth model",
+      "author": "ishibaro"
+    },
+    {
+      "id": "oHLgPAYzfy4",
+      "title": "Lesson 10h1 - Using the PDAL Pipeline and ArcGIS Pro to Create Derivative Elevation Products",
+      "author": "USGS Trainings"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20pdal%20pipeline",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Terminal",
+    "Command Prompt",
+    "JSON"
+  ],
+  "at": "2026-12-30T00:16:03.023201+00:00",
+  "doc_verdict": "no_doc",
+  "improved_at": "2026-12-30T00:16:09.111187+00:00",
+  "improve_note": "문서 못 읽음 — AI 안 씀"
+}
