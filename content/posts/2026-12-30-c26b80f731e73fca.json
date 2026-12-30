@@ -1,0 +1,74 @@
+{
+  "title_ko": "Sparse-View CT Reconstruction을 위한 레이어 기반 Gaussian Splatting",
+  "title": "Layer-Based Gaussian Splatting with 3D Error Guidance for Sparse-View CT Reconstruction",
+  "url": "https://arxiv.org/abs/2612.44019v1",
+  "domain": "AI 3D",
+  "category": "가우시안 스플래팅",
+  "topic": "연구·논문",
+  "tags": [
+    "Gaussian Splatting",
+    "CT Reconstruction",
+    "Sparse-View",
+    "3DGS",
+    "Computer Vision"
+  ],
+  "summary": "본 논문은 희소 뷰(Sparse-View) CT 재구성에서 발생하는 구조적 오정렬과 과적합 문제를 해결하기 위해, 3D 오차 유도 기반의 기하학적 레이어 기반 Gaussian Splatting(3DGS) 접근법을 제안합니다.",
+  "insight": "이 연구는 3D Gaussian Splatting에서 한 번에 모든 Primitive를 생성하는 대신, 잔차(residual)를 이용해 순차적으로 레이어를 쌓아가는 방식을 보여줍니다. 이는 향후 대규모 3D 씬 재구성이나 복잡한 볼륨 데이터를 효율적으로 다루는 파이프라인 설계에 응용될 가능성이 있습니다. 다만 본 논문은 의료 및 산업용 CT 재구성에 초점을 맞추고 있습니다.",
+  "try_it": [],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "기존의 3D Gaussian Splatting(3DGS) 기반 CT 재구성은 단일 밀집 초기화와 2D 투영 구배(projection gradients)를 통한 국소적 개선에 의존합니다. 하지만 희소 뷰 환경에서는 2D 감독 신호가 부족하여 3D 구조적 오정렬과 관측 뷰에 대한 과적합(overfitting)이 발생합니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "연구진은 3D Gaussian Primitive의 연속적인 레이어를 통해 체적 표현을 점진적으로 구축하는 가산적 재구성(additive reconstruction) 방식을 제안합니다. 이를 통해 coarse-to-fine 구조적 바이어스를 부여하고, 스캐너 기하 구조를 활용해 2D 잔차를 3D 오차 필드로 역투영하여 직접적인 3D 구조적 가이드를 제공합니다."
+    },
+    {
+      "heading": "방법 (단계)",
+      "body": "먼저 고전적 솔루터가 초기 볼륨과 객체 Mask를 생성하여 첫 번째 Gaussian 레이어의 샘플링을 유도합니다. 이후 학습된 이전 레이어가 남긴 잔차 오차를 수정하기 위해 점진적으로 더 작은 스케일과 낮은 밀도를 가진 새로운 Gaussian Primitive 레이어를 추가하고 결합합니다."
+    },
+    {
+      "heading": "결과 (논문 수치)",
+      "body": "논문에서는 희소 뷰 Computer 단층촬영(sparse-view computed tomography) 재구성 작업에서 기존 방법 대비 향상된 성능을 달성하여, 장면별 최적화(per-scene optimization) 방식 중 최신 성능(state-of-the-art)을 보여준다고 평가합니다."
+    },
+    {
+      "heading": "Limitations 및 아직 못 하는 것",
+      "body": "논문에서는 per-scene optimization 방법을 평가 대상으로 다루며, 대규모 스캔 데이터셋에서 사전 학습된 모델들과 비교할 때 타겟 스캔이나 장비 설정 변화에 따른 한계점 및 일반적인 학습 기반 방법과의 차이점에 대해 언급합니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "본 논문 텍스트 내에는 별도의 공식 오픈소스 저장소 주소가 명시되어 있지 않으며, arXiv HTML 뷰어 피드백 및 LaTeXML 관련 링크만 포함되어 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "본 연구에서 제안하는 레이어 기반 방식의 핵심 목적은 무엇인가요?",
+      "a": "희소 뷰(sparse-view) 설정에서 미결정된 2D 감독 신호로 인해 발생하는 3D 구조적 오정렬과 관측 뷰 과적합 문제를 해결하기 위함입니다."
+    },
+    {
+      "q": "3D 오차 유도(3D error guidance)는 어떤 역할을 하나요?",
+      "a": "알려진 스캐너 기하 구조를 활용해 2D 잔차를 역투영하여 3D 오차 맵을 만들고, 새로운 Primitive 배치와 중복 Primitive의 융합을 위한 직접적인 구조적 가이드를 제공합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.44019v1/pointcloud_layers-cropped.png",
+    "video": ""
+  },
+  "collected_at": "2026-12-30T16:48:28.723745+00:00",
+  "notion_id": "",
+  "id": "2026-12-30-c26b80f731e73fca",
+  "img_tried": true,
+  "enriched": "2026-12-30",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-30T16:49:09+00:00"
+}
