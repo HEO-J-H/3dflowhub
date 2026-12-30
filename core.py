@@ -2566,36 +2566,6 @@ def send_mail(subject: str, body: str) -> bool:
     return True
 
 
-def send_report_email(cfg: dict, state: dict, stats: dict) -> bool:
-    """네이버 SMTP로 실행 리포트 발송. 하루 email_per_day 회 초과 시 생략.
-    SMTP_USER / SMTP_PASSWORD 필요 (네이버 메일 → 환경설정 → POP3/IMAP 사용 설정,
-    2단계 인증 사용 시 '애플리케이션 비밀번호' 발급)."""
-    import smtplib
-    from email.mime.text import MIMEText
-
-    user, pw = os.getenv("SMTP_USER", ""), os.getenv("SMTP_PASSWORD", "")
-    if not (user and pw and cfg.get("email_to")) or cfg.get("email_per_day", 0) <= 0:
-        return False
-    today = datetime.now().strftime("%Y-%m-%d")
-    if state.get("mail_date") != today:
-        state["mail_date"], state["mail_count"] = today, 0
-    if state["mail_count"] >= cfg["email_per_day"]:
-        return False
-    body = "\n".join(f"{k}: {v}" for k, v in stats.items())
-    msg = MIMEText(f"3dflowhub 실행 결과\n\n{body}", _charset="utf-8")
-    msg["Subject"] = f"[3dflowhub] 저장 {stats['saved']} / 발행 {stats['published']}"
-    msg["From"], msg["To"] = user, cfg["email_to"]
-    try:
-        with smtplib.SMTP_SSL(os.getenv("SMTP_HOST", "") or ("smtp.gmail.com" if user.endswith("@gmail.com") else "smtp.naver.com"), 465, timeout=30) as s:
-            s.login(user, pw)
-            s.send_message(msg)
-        state["mail_count"] += 1
-        return True
-    except Exception as e:
-        log.warning("메일 발송 실패: %s", e)
-        return False
-
-
 def run_from_config(force: bool = False) -> dict | None:
     cfg, state = load_config(), load_state()
     if not force and not should_run(cfg, state):
@@ -2612,7 +2582,11 @@ def run_from_config(force: bool = False) -> dict | None:
             log.warning("자동 배분 실패 — 기본 수집량 사용: %s", e)
     # 한도 판단(주 AI + 예비 AI)과 실행 기록은 run_pipeline 이 담당
     stats = run_pipeline(n, cfg["domains"], cfg["publish"])
-    send_report_email(cfg, state, stats)
+    try:
+        import morning_mail
+        morning_mail.run(cfg, state)
+    except Exception as e:  # noqa: BLE001 — 메일 문제로 수집 기록 저장이 막히지 않게
+        log.warning("아침 메일 실패: %s", e)
     _save_json(STATE_PATH, state)
     return stats
 

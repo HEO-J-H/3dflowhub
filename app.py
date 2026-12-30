@@ -1541,7 +1541,7 @@ with t_set:
     with a, st.form("mail"):
         st.subheader("✉️ 메일 알림")
         email_to = st.text_input("받는 주소", cfg["email_to"])
-        email_per_day = st.number_input("하루 최대 수신 횟수", 0, 48, int(cfg["email_per_day"]))
+        email_per_day = int(st.toggle("아침 브리핑 메일 (8시 이후 하루 한 통)", int(cfg["email_per_day"]) > 0))
         if st.form_submit_button("💾 메일 설정 저장", width="stretch"):
             save({"email_to": email_to, "email_per_day": email_per_day}, "메일 설정")
     with b, st.form("add_domain", clear_on_submit=True):
