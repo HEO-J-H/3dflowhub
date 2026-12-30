@@ -1,0 +1,90 @@
+{
+  "id": "3d-gltf-transform-f361",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "에셋 최적화",
+  "name": "gltf-transform",
+  "title": "gltf-transform — glTF/GLB 에셋 압축, 최적화 및 변환 CLI 도구",
+  "summary": "gltf-transform은 명령줄 환경에서 GLTF 및 GLB 형식의 3D 모델 에셋 용량을 줄이고 압축하는 자동화 도구입니다. 수백 개의 파일을 일괄 처리할 때 Pipeline 주로 사용합니다.",
+  "when": [
+    "웹 및 모바일 앱에 3D 모델을 올리기 전에 파일 용량을 최적화할 때",
+    "여러 개의 GLB 에셋을 한 번에 압축하고 텍스처 포맷을 변환할 때",
+    "파이프라인 Script에 통합하여 3D 에셋 빌드를 자동화할 때"
+  ],
+  "steps": [
+    "Node.js 환경이 설치된 상태에서 Terminal 또는 명령 Prompt를 엽니다.",
+    "Command 'npm install --global @gltf-transform/cli'를 입력하여 도구를 설치합니다.",
+    "작업할 3D 모델 파일이 있는 폴더로 이동합니다.",
+    "텍스처 압축 Command 'gltf-transform WebP input.glb output.glb'를 실행합니다.",
+    "메시 압축 Command 'gltf-transform draco input.glb output.glb'를 실행하여 용량을 줄입니다.",
+    "뷰포트나 온라인 뷰어에 결과물 파일을 불러와 형태와 텍스처가 깨지지 않았는지 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "draco",
+      "desc": "Google Draco 알고리즘으로 메시 데이터를 압축하여 파일 용량을 크게 줄입니다."
+    },
+    {
+      "name": "webp",
+      "desc": "포함된 텍스처 이미지를 WebP 포맷으로 변환하여 로딩 속도를 최적화합니다."
+    },
+    {
+      "name": "resample",
+      "desc": "애니메이션 Keyframe 데이터의 샘플링 레이트를 조절해 용량을 줄입니다."
+    },
+    {
+      "name": "dedup",
+      "desc": "중복된 정점, 재질, 텍스처 데이터를 병합하여 에셋 크기를 줄입니다."
+    },
+    {
+      "name": "prune",
+      "desc": "사용되지 않는 노드, 재질, 애니메이션 채널 등 불필요한 데이터를 제거합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "웹용 GLB 에셋 용량 일괄 압축하기",
+      "steps": [
+        "Terminal에서 프로젝트 에셋 폴더로 이동합니다.",
+        "Command 'gltf-transform draco input.glb compressed.glb'를 입력해 메시를 압축합니다.",
+        "압축된 파일을 웹 뷰어에 업로드해 로딩 속도를 테스트합니다."
+      ]
+    },
+    {
+      "title": "텍스처를 WebP로 변환해 메모리 절약하기",
+      "steps": [
+        "Terminal을 열고 원본 모델이 있는 경로로 이동합니다.",
+        "Command 'gltf-transform webp model.glb model_optimized.glb'를 실행합니다.",
+        "결과 파일의 텍스처 품질과 용량 감소를 확인합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Node.js가 설치되지 않아 Command가 실행되지 않아요 → Node.js 공식 홈페이지에서 설치 후 다시 시도합니다.",
+    "압축률을 너무 높여 모델 형태가 깨져요 → Draco 압축 옵션의 압축 강도 수치를 낮추거나 기본값으로 설정합니다.",
+    "Command 경로를 찾지 못해요 → 파일이 있는 폴더 위치에서 Terminal을 열었는지 확인합니다."
+  ],
+  "related": [
+    "ImageMagick CLI",
+    "Autodesk FBX Converter CLI",
+    "Blender",
+    "USD"
+  ],
+  "videos": [
+    {
+      "id": "7uvniQ0q6TE",
+      "title": "GLB Optimizer - Setup glTF-Transform",
+      "author": "LOVIZ"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20gltf-transform",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Node",
+    "Terminal",
+    "Prompt",
+    "Command"
+  ],
+  "at": "2026-12-30T00:45:54.224740+00:00"
+}
