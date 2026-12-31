@@ -1,0 +1,90 @@
+{
+  "id": "3d-laspy-python-18db",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "포인트 클라우드",
+  "name": "Laspy Python",
+  "title": "Laspy Python — Python 환경에서 LiDAR 및 포인트 클라우드(.las/.laz) 데이터를 프로그",
+  "summary": "Laspy는 Python 환경에서 대용량 LiDAR 포인트 클라우드 데이터(LAS 및 LAZ 포맷)를 코드로 직접 읽고, 수정하고, 저장하는 핵심 라이브러리입니다. 포인트 좌표와 속성값을 Programming 방식으로 일괄 제어할 때 씁니다.",
+  "when": [
+    "수백 개의 LAS/LAZ 파일에서 특정 영역의 포인트만 Programming 방식으로 추출할 때",
+    "포인트 클라우드 데이터의 좌표계나 속성 필드를 일괄적으로 변환해야 할 때",
+    "Python Pipeline 포인트 데이터 분석 및 전처리를 자동화할 때"
+  ],
+  "steps": [
+    "Terminal 또는 명령 Prompt(Command Prompt)를 연다.",
+    "pip install laspy[lazrs] Command를 입력하여 Laspy 라이브러리와 LAZ 압축 지원 모듈을 설치한다.",
+    "Python Script 파일을 생성하고 import laspy 코드를 작성해 라이브러리를 불러온다.",
+    "laspy.read('파일명.las') 함수를 사용하여 포인트 클라우드 파일을 메모리에 로드한다.",
+    "points.x, points.y, points.z 속성을 호출하여 포인트 좌표 데이터를 확인하고 수정한다.",
+    "las.write('저장명.las') Command를 실행하여 변경된 데이터를 파일로 저장한다."
+  ],
+  "params": [
+    {
+      "name": "laspy.read",
+      "desc": "LAS 또는 LAZ 파일을 메모리로 불러와 포인트 데이터 객체를 생성합니다."
+    },
+    {
+      "name": "points.x / points.y / points.z",
+      "desc": "포인트의 3차원 공간 좌표 배열에 접근하거나 값을 변경합니다."
+    },
+    {
+      "name": "points.classification",
+      "desc": "지면, 건물, 식생 등 포인트의 분류(Classification) 속성 값을 확인하거나 수정합니다."
+    },
+    {
+      "name": "header.point_count",
+      "desc": "포인트 클라우드 파일에 포함된 전체 포인트의 개수를 반환합니다."
+    },
+    {
+      "name": "las.write",
+      "desc": "편집이 완료된 포인트 데이터 객체를 새로운 LAS 파일로 디스크에 저장합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "특정 높이 이상의 포인트 필터링",
+      "steps": [
+        "laspy.read()로 원본 LAS 파일을 불러온다.",
+        "Pipeline z 좌표가 특정 기준값보다 큰 포인트만 마스킹 연산으로 추출한다.",
+        "필터링된 포인트 데이터만 새로운 LAS 파일로 저장한다."
+      ]
+    },
+    {
+      "title": "포인트 분류값(Classification) 일괄 변경",
+      "steps": [
+        "포인트 클라우드 데이터를 로드한 후 classification 속성에 접근한다.",
+        "조건식을 사용해 특정 영역의 포인트 분류 코드를 일괄 수정한다.",
+        "수정된 데이터를 las.write()로 내보낸다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "LAZ 압축 파일 읽기 오류 → lazrs Package가 설치되지 않아 발생하는 문제이므로 pip install laspy[lazrs]로 재설치한다.",
+    "대용량 파일 메모리 부족 → 전체 파일을 한 번에 올리지 말고 chunk 단위로 나누어 처리하는 방식을 사용한다."
+  ],
+  "related": [
+    "pdal translate",
+    "CloudCompare Command Line",
+    "Potree Converter"
+  ],
+  "videos": [
+    {
+      "id": "mex7Ax-kYjw",
+      "title": "LasPy Tutorial: Process LiDAR Point Cloud Data Step by Step in Python",
+      "author": "LizardTech (a GeoWGS84 Company)"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20Laspy%20Python",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Terminal",
+    "Prompt",
+    "Command Prompt",
+    "Command",
+    "Laspy",
+    "LAZ"
+  ],
+  "at": "2026-12-31T00:10:39.416012+00:00"
+}
