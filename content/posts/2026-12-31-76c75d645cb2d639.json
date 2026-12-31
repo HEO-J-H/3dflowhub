@@ -1,62 +1,96 @@
 {
-  "title_ko": "ChartSplat: Gaussian Splatting 3D 복원 정확도 개선 논문",
+  "title_ko": "ChartSplat: 대응점 기반 로컬 지오메트리로 피드포워드 3D Gauss Splatting 강화",
   "title": "ChartSplat: Local Geometry from Correspondences for Feedforward Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.48076v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
+    "ChartSplat",
     "Gaussian Splatting",
-    "3D 복원",
-    "AAAI 2027",
-    "신경 반사율",
-    "AI 3D"
+    "Feedforward 3D",
+    "Surface Geometry",
+    "RE10K"
   ],
-  "summary": "ChartSplat은 희소 대응점의 기하학적 신호를 주변 Gaussian 센터로 전파하여 피드포워드 2D Gaussian Splatting의 복원 정확도를 높이는 새로운 학습 방법을 제안합니다.",
-  "insight": "RE10K 데이터셋에서 평균 PSNR을 SurfSplat 대비 0.46 dB 향상시켰으며, 추론 시에는 추가 모듈을 제거하여 기존 피드포워드 파이프라인을 그대로 유지할 수 있습니다.",
+  "summary": "ChartSplat은 뷰 간 검증된 매칭을 로컬 표면 차트로 변환하고 주변 Gauss 센터로 기하학적 신호를 전파하여, 피드포워드 3D Gauss Splatting의 기하학적 일관성과 복원 품질을 크게 높이는 방법론입니다.",
+  "insight": "['실무 3D 아티스트와 Engineer 관점에서, 피드포워드 방식의 3D Gauss Splatting이 고질적으로 겪던 뷰 간 기하학적 불일치 문제를 해결하여 더 정확하고 안정적인 복원 결과를 기대할 수 있습니다.', '특히 학습 단계에서만 차트 구축과 라우팅을 처리하고 추론 시에는 기존 파이프라인을 그대로 유지하므로, 실제 서비스나 렌더링 속도에 불필요한 부하를 주지 않는 효율적인 접근법입니다.', '향후 대규모 3D 씬 생성이나 스캔 데이터 기반 에셋 제작 Pipeline 카메라 정렬 품질과 표면 디테일을 동시에 잡는 표준적인 학습 기법으로 자리 잡을 가능성이 있습니다.']",
   "try_it": [],
   "sections": [
     {
-      "heading": "피드포워드 Gaussian Splatting의 기하학적 한계",
-      "body": "기존 피드포워드 2D Gaussian Splatting은 타겟 뷰 재구성 방식으로 학습되어 소스 뷰의 Gaussian 센터가 약하고 간접적인 기하학적 감독만을 받습니다. 희소 Cross 뷰 대응점이 신뢰할 수 있는 삼각측량 점을 제공하지만, 이는 매칭된 픽셀에서만 활용 가능한 한계가 있습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존 피드포워드 2D Gaussian Splatting(2DGS) 방식은 소스 뷰에서 Gauss 센터를 예측한 뒤 타깃 뷰 재구성 손실(target-view photometric loss)만으로 학습합니다. 이 과정에서 센터들은 약하고 간접적인 기하학적 감독만 받기 때문에, 두 소스 필드가 겉보기에는 타깃 뷰를 잘 렌더링하더라도 로컬 표면 구조나 뷰 간 일관성이 어긋나는 문제가 발생합니다."
     },
     {
-      "heading": "ChartSplat의 로컬 표면 차트 전파 방식",
-      "body": "ChartSplat은 검증된 각 매칭을 로컬 표면 차트로 변환하고 학습 중에 기하학적 신호를 주변 센터로 전파합니다. 공유 로컬 차트와 독립적으로 샘플링된 소스 측 센터 세트를 구성하여 세 가지 보완적 제약 조건으로 센터를 감독합니다."
+      "heading": "핵심 아이디어",
+      "body": "핵심은 희소한 크로스뷰 대응(cross-view correspondences)에서 얻은 신뢰성 있는 삼각 측량 점(triangulated anchor)을 매칭되지 않은 주변 센터들로 전파하는 '시드 로컬 차트(seeded local-chart) 감독'입니다. 차트는 공유 탄젠트 프레임(shared tangent frame)을 가진 연결되고 대략적으로 평면인 영역으로 정의되며, 매칭된 시드뿐만 아니라 독립적으로 샘플링된 주변 센터들도 로컬 통계로 비교할 수 있게 합니다."
     },
     {
-      "heading": "세 가지 상호 보완적 제약 조건",
-      "body": "시드 로컬라이제이션(seed localization)은 매칭된 3D 포인트를 고정하고, 플레인 어헤어런스(plane adherence)는 로컬 차트 내의 매칭되지 않은 센터를 제약합니다. 또한 Cross 뷰 세트 얼라인먼트(cross-view set alignment)는 두 센터 분포를 결합하여 Precision를 높입니다."
+      "heading": "방법 (단계)",
+      "body": "학습 과정에서 검증된 매치로 시드 픽셀과 3D 앵커를 얻고, 소스 뷰 전반에 걸쳐 연결된 영역을 키워 로컬 플레인을 검증한 뒤 독립적인 센터 세트를 감독합니다. 세 가지 상보적 제약(seed localization anchor, plane adherence, cross-view set alignment)을 적용하며, 기하학적 업데이트는 광도학 라우팅(photometric routing)과 제한된 차트 어댑터(Chart Adapter)를 통해 걸러져 적용됩니다. 추론 시에는 차트 구축 및 라우팅 모듈이 모두 제거되어 기존 피드포워드 파이프라인을 그대로 유지합니다."
     },
     {
-      "heading": "추론 파이프라인의 효율성 유지",
-      "body": "결과 기하학적 업데이트는 경계가 있는 센터 수정 브랜치를 통해 선택적으로 라우팅됩니다. 추론 단계에서는 모든 차트 구축 및 라우팅 모듈이 제거되어 학습된 수정 브랜치만 남기고 기존 피드포워드 파이프라인을 그대로 유지합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "RE10K 데이터셋에서 공식 SurfSplat 체크포인트 대비 평균 PSNR을 0.46 dB 향상시키고 LPIPS를 0.0050 감소시켰으며, 모든 오버랩 그룹에서 개선을 보였습니다. 또한 RE10K로 학습된 모델을 추가 타깃 데이터셋 적응(adaptation) 없이 ACID, DTU, ScanNet에 적용했을 때 비교 대상 포즈 입력(posed-input) 방법 중 가장 높은 PSNR을 달성했습니다."
     },
     {
-      "heading": "RE10K 및 주요 벤치마크 성능 결과",
-      "body": "AAAI 2027 포스터로 채택된 본 연구는 RE10K에서 SurfSplat을 평균 PSNR 기준 0.46 dB 초과하며 모든 오버랩 그룹에서 성능을 개선했습니다. 또한 ACID, DTU, ScanNet 비교 실험에서도 포즈 입력 방법 중 가장 높은 PSNR을 달성했습니다."
+      "heading": "Limitations 및 아직 못 하는 것",
+      "body": "본 논문은 정교한 카메라 포즈가 주어지는 포즈 뷰(posed two-view) 환경을 전제로 하므로, 카메라 포즈를 알 수 없는 비정렬 상황이나 매우 복잡한 Topology 변화가 일어나는 영역에서는 차트 구축과 평면 가정의 한계가 있을 수 있습니다. 또한 매칭 단계와 차트 구축은 학습 시에만 수행됩니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "논문 본문에는 구체적인 외부 GitHub 저장소 링크나 데이터셋 오픈소스 주소가 별도로 적혀 있지 않으나, RE10K, ACID, DTU, ScanNet 등 공개된 벤치마크 데이터셋을 기반으로 실험이 진행되었습니다."
     }
   ],
   "faq": [
     {
-      "q": "ChartSplat은 어떤 문제를 해결하나요?",
-      "a": "피드포워드 2D Gaussian Splatting 학습 시 소스 뷰 Gaussian 센터가 겪는 약한 기하학적 감독 문제를 희소 대응점의 로컬 표면 차트 전파로 해결합니다."
+      "q": "ChartSplat은 추론(inference) 과정에서 차트 구축 모듈을 계속 유지하나요?",
+      "a": "아니오. 추론 시에는 모든 차트 구축 및 라우팅 모듈이 제거되고, 학습된 보정 브랜치만 남겨 기존 피드포워드 파이프라인을 그대로 유지합니다."
     },
     {
-      "q": "추론 속도나 파이프라인에 부담을 주나요?",
-      "a": "아니오. 추론 단계에서는 차트 구축 및 라우팅 모듈이 모두 제거되므로 기존 피드포워드 파이프라인 속도와 구조를 그대로 유지합니다."
-    },
-    {
-      "q": "어떤 벤치마크에서 성능이 검증되었나요?",
-      "a": "RE10K, ACID, DTU, ScanNet 벤치마크에서 기존 포즈 입력 방식들보다 우수한 PSNR 성능을 기록했습니다."
+      "q": "ChartSplat은 어떤 데이터셋에서 SurfSplat 대비 성능 향상을 입증했나요?",
+      "a": "RE10K 데이터셋에서 평균 PSNR 0.46 dB 향상과 LPIPS 감소를 보였으며, ACID, DTU, ScanNet 데이터셋에서도 추가 적응 없이 가장 높은 PSNR을 달성했습니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2612.48076v1/Fig_1.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.48076v1/Fig_1.png",
+        "caption": "Figure 1: Cross-view center consistency on a selected RE10K example. Target-view projections from G 0 G_{0} (orange) and G 1 G_{1} (blue) remain separated with SurfSplat but align more closely with ChartSplat. For the displayed chart, d ⟂ / r d_{\\perp}/r denotes the normal-direction separation betwe",
+        "caption_ko": "그림 1: RE10K 예시에서 뷰 간 센터 일관성 비교. SurfSplat에 비해 ChartSplat이 타깃 뷰 투영 정렬을 더 가깝게 유지합니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.48076v1/Chart.png",
+        "caption": "Figure 2: Operational chart construction. A verified match joins two view-specific supports into one connected, approximately planar 3D region with a shared tangent frame ( t 1 , t 2 , n ) (t_{1},t_{2},n) . Neighboring centers need not correspond.",
+        "caption_ko": "그림 2: 작동 중인 차트 구축. 검증된 매치가 두 뷰의 지원 영역을 공유 탄젠트 프레임을 가진 하나의 연결된 평면형 3D 영역으로 결합합니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.48076v1/Fig2_pipeline.png",
+        "caption": "Figure 3: Overview of ChartSplat. G 0 G_{0} and G 1 G_{1} are the source-indexed fields. Verified matches provide anchors; connected regions and compatible planes define the shared chart. Source-side center sets are sampled independently from its common support, and MSE-guided routing filters and sc",
+        "caption_ko": "그림 3: ChartSplat의 전체 개요. 소스 인덱스 필드에서 검증된 매치가 앵커를 제공하고, 공통 지원 영역에서 샘플링된 센터들이 손실 기반 라우팅을 거칩니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.48076v1/Fig_3.png",
+        "caption": "Figure 4: Seeded local-chart supervision. A verified match yields anchor a m a_{m} ; detached connected regions and compatible planes define a shared chart. Corrected centers from G 0 G_{0} and G 1 G_{1} are independently sampled in its common support, so only the seeds correspond. ℒ seed \\mathcal{L",
+        "caption_ko": "그림 4: 시드 기반 로컬 차트 감독 상세. 앵커를 기준으로 독립적으로 샘플링된 수정된 센터들이 공통 지원 영역에 배치됩니다."
+      }
+    ]
   },
   "collected_at": "2026-12-31T17:12:16.994099+00:00",
   "notion_id": "",
   "id": "2026-12-31-76c75d645cb2d639",
-  "img_tried": true
+  "img_tried": true,
+  "img_ok": "2026-12-31T17:21:56+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-31T17:22:12+00:00"
 }
