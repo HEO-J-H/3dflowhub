@@ -1,46 +1,56 @@
 {
-  "title_ko": "Gaussian Splatting TWGS-Attack 논문 분석",
+  "title_ko": "TWGS-Attack — 피드포워드 3DGS를 겨냥한 테스트 타임 은닉 워터마크 공격",
   "title": "Hiding in Plain Sight: Test-Time Invisible Watermark Attack in Feed-Forward 3D Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.48688v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
-    "Gaussian Splatting",
-    "워터마크",
-    "adversarial attack",
-    "feed-forward",
-    "논문"
+    "3D Gaussian Splatting",
+    "Feed-Forward 3DGS",
+    "Invisible Watermark",
+    "Adversarial Attack",
+    "Test-Time Attack"
   ],
-  "summary": "입력 뷰에 은닉형 섭동을 가해 사전 학습된 Gaussian Splatting 모델을 변조하지 않고도 워터마크를 삽입하는 TWGS-Attack 기법을 제안합니다.",
-  "insight": "RealEstate10K 및 ACID 데이터셋 실험에서 90% 이상의 비트 정확도를 유지하면서 시각적 품질을 보존하는 점이 핵심입니다. 피드포워드 3DGS 모델 배포 시 입력단에서 발생할 수 있는 보안 취약점을 검토해야 합니다.",
-  "try_it": [],
+  "summary": "사전 학습된 피드포워드 3DGS 모델을 수정하지 않고 입력 시점에 은밀한 섭동을 주어, 렌더링된 신규 뷰에 공격자가 원하는 워터마크를 심는 테스트 타임 공격 방법론을 제안합니다.",
+  "insight": "이 연구는 피드포워드 3DGS 모델이 배포된 이후에도 입력 조작만으로 출력이 제어될 수 있는 보안 취약점을 보여줍니다. 향후 3D 모델을 서비스 형태로 배포하거나 오픈소스 Gaussian 모델을 활용할 때, 입력 데이터의 무결성 검증과 비가시적 워터마크를 악용한 무단 소유권 주장에 대응하는 보안 대책 마련이 중요해질 수 있음을 시사합니다.",
+  "try_it": [
+    "공식 GitHub 저장소(https://github.com/YangChenApril/TWGS-Attack)에 방문하여 소스 코드와 구현 상세를 확인합니다."
+  ],
   "sections": [
     {
-      "heading": "피드포워드 3DGS와 보안 취약점",
-      "body": "희소 컨텍스트 뷰로부터 실시간으로 새로운 시점을 생성하는 피드포워드 Gaussian Splatting(3DGS)은 상용화 Accessibility을 높였으나 권한 없는 콘텐츠 조작이라는 보안 리스크도 함께 낳았습니다. 기존의 워터마크 연구는 주로 모델 학습이나 파인튜닝 과정에서 소유권을 심는 데 집중했습니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존의 3D Gaussian Splatting(3DGS) 워터마크 연구는 학습이나 파인튜닝 과정에서 소유권을 보호하는 방어적 접근에 집중되어 있었습니다. 하지만 훈련된 모델을 수정하지 않고 입력 뷰를 조작하여 권한 없는 워터마크를 주입하는 공격자 관점의 위협은 아직 연구되지 않았습니다. 본 논문은 고정된(frozen) 피드포워드 3DGS 모델을 대상으로 테스트 타임에 작동하는 은닉 워터마크 공격(TWGS-Attack)의 가능성을 검증합니다."
     },
     {
-      "heading": "TWGS-Attack의 핵심 구조",
-      "body": "본 논문에서 제안하는 TWGS-Attack은 공개된 피드포워드 모델을 직접 수정하지 않고, 입력 컨텍스트 뷰에 은밀한 섭동을 주입하는 테스트 타임 인비저블 워터마크 공격입니다. 일반적인 사용자의 입력으로 위장하여 동결된 모델이 공격받은 새로운 시점을 충실히 렌더링하도록 유도합니다."
+      "heading": "핵심 아이디어",
+      "body": "공격자는 모델 파라미터를 건드리지 않고, 입력 컨텍스트 뷰(context views)에 인간의 눈에는 거의 띄지 않는 적대적 섭동(imperceptible perturbations)을 추가합니다. 이렇게 생성된 적대적 뷰가 고정된 피드포워드 3DGS 모델을 거쳐 렌더링될 때, 고정된 메시지 추출기(message extractor)가 복원할 수 있는 타겟 워터마크 숨은 메시지(target hidden message)를 함께 담아내도록 최적화합니다."
     },
     {
-      "heading": "은닉 보존 최적화와 비트 정확도",
-      "body": "기본 및 은닉 공격 파이프라인은 워터마크 디코딩 정확도와 렌더링 충실도 사이의 균형을 맞추기 위해 은닉 보존 최적화를 제안합니다. RealEstate10K 및 ACID 데이터셋을 활용한 실험에서 다양한 공격 설정 하에 90%를 상회하는 비트 정확도를 달성하면서도 시각적 품질을 유지했습니다."
+      "heading": "방법 (단계)",
+      "body": "본 논문은 기본 공격(Basic Attack)과 은닉 공격(Stealthy Attack)의 두 가지 변형을 개발합니다. 적대적 컨텍스트 구축, 적대적 워터마크, 그리고 은닉성을 보존하는 최적화 목표를 결합하여 워터마크 디코딩 정확도와 렌더링 시각 품질 사이의 균형을 맞춥니다. 렌더링 모델, 렌더러, 메시지 추출기는 모두 고정된 상태로 입력 뷰의 섭동 Δ*만 최적화합니다."
     },
     {
-      "heading": "강건성 평가와 파급 효과",
-      "body": "이미지 왜곡, Cross 뷰, Cross 모델 일반화 조건에서 평가를 진행하여 공격의 강건성을 입증했습니다. 이는 피드포워드 3DGS 시스템 전반에 걸쳐 치명적인 보안 위협이 존재함을 시사합니다."
+      "heading": "결과 (논문 수치)",
+      "body": "RealEstate10K 및 ACID 데이터셋에서 다양한 공격 설정을 거친 결과, 시각적 품질(rendering quality)을 보존하면서도 90% 이상의 비트 정확도(bit accuracy)를 일관되게 달성했습니다. 또한 이미지 왜곡, Cross 뷰(cross-view), Cross 모델(cross-model) 일반화 테스트를 통해 공격의 강건성을 입증했습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "논문에서는 입력 뷰에 대한 섭동 최적화와 일반화 성능을 입증했으나, 극단적인 이미지 왜곡 환경이나 완전히 다른 아키텍처를 가진 모델 간의 전이 학습 상황에서 발생할 수 있는 워터마크 손실 한계는 추가적인 연구가 필요합니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "연구에 사용된 소스 코드는 공식 GitHub 저장소(https://github.com/YangChenApril/TWGS-Attack)를 통해 공개되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "TWGS-Attack은 무엇인가요?",
-      "a": "사전 학습된 피드포워드 3DGS 모델을 직접 수정하지 않고, 입력 뷰에 은밀한 섭동을 가해 워터마크를 주입하는 테스트 타임 인비저블 워터마크 공격입니다."
+      "q": "기존 소유권 보호 방식과 본 연구의 차이점은 무엇인가요?",
+      "a": "기존 워터마크는 훈련이나 파인튜닝 과정에서 모델 소유자가 소유권을 내장하는 방어적 방식인 반면, 본 연구는 훈련된 모델을 수정하지 않고 입력 뷰 조작을 통해 테스트 타임에 워터마크를 주입하는 공격자 관점의 접근입니다."
     },
     {
-      "q": "어떤 데이터셋에서 성능이 검증되었나요?",
-      "a": "RealEstate10K 및 ACID 데이터셋을 대상으로 다양한 공격 설정에서 실험을 진행하여 90% 이상의 비트 정확도를 기록했습니다."
+      "q": "실험에서 달성한 비트 정확도는 어느 정도인가요?",
+      "a": "RealEstate10K 및 ACID 데이터셋에서 다양한 공격 설정 하에 90% 이상의 비트 정확도를 일관되게 달성했습니다."
     }
   ],
   "media": {
@@ -51,5 +61,17 @@
   "notion_id": "",
   "id": "2026-12-31-8785f63a436137c9",
   "img_tried": true,
-  "img_ok": "2026-12-31T17:12:17+00:00"
+  "img_ok": "2026-12-31T17:12:17+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/YangChenApril/TWGS-Attack",
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2026-12-31T17:42:17+00:00"
 }
