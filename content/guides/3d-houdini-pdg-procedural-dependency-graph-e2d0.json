@@ -1,0 +1,85 @@
+{
+  "id": "3d-houdini-pdg-procedural-dependency-graph-e2d0",
+  "tool": "3D 자동화 공정",
+  "domain": "3D DCC",
+  "group": "시뮬레이션",
+  "name": "Houdini PDG (Procedural Dependency Graph)",
+  "title": "Houdini PDG — 복잡한 3D 에셋 생성 및 시뮬레이션 파이프라인을 노드 기반으로 자동화하는 시스템",
+  "summary": "Houdini PDG(Procedural Dependency Graph)와 TOPs를 사용해 수많은 3D 에셋과 시뮬레이션을 병렬로 자동 처리하는 파이프라인을 구축합니다. 수작업 없이 대량의 데이터를 효율적으로 관리할 수 있습니다.",
+  "when": [
+    "수백 개가 넘는 오브젝트에 동일한 최적화와 Export 작업을 반복할 때",
+    "다양한 시드(Seed) 값이나 Resolution로 시뮬레이션을 대량 테스트해야 할 때",
+    "FBX, USD 등 다양한 포맷으로 대규모 에셋을 일괄 변환할 때"
+  ],
+  "steps": [
+    "Houdini 네트워크 뷰에서 Tab 키를 누릅니다.",
+    "검색창에 TOP Network 노드를 입력하고 생성하여 내부로 들어갑니다.",
+    "네트워크 내부에서 Tab 키를 누르고 File List 노드를 생성해 처리할 파일 경로를 지정합니다.",
+    "Rop Geometry 또는 USD Rop 노드를 연결하여 Export 규칙을 설정합니다.",
+    "노드 하단의 Generate 버튼을 눌러 작업 아이템(Work Items)을 생성합니다.",
+    "Execute 버튼을 눌러 병렬 처리를 시작하고 진행 상황을 확인합니다."
+  ],
+  "params": [
+    {
+      "name": "File Pattern",
+      "desc": "처리할 대상 파일들의 경로 및 확장자를 지정합니다."
+    },
+    {
+      "name": "Work Items",
+      "desc": "병렬로 처리될 개별 작업 단위의 총 개수를 표시합니다."
+    },
+    {
+      "name": "Batch Size",
+      "desc": "한 번에 처리할 작업 아이템의 묶음 단위를 조절합니다."
+    },
+    {
+      "name": "Max Processes",
+      "desc": "동시에 실행할 CPU 코어 수나 프로세스 제한을 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "대량 3D 모델 포맷 일괄 변환",
+      "steps": [
+        "File List 노드에 원본 FBX 폴더 경로를 입력합니다.",
+        "Python Script TOP 노드나 Rop Geometry 노드를 연결합니다.",
+        "저장 경로와 확장자를 USD로 설정한 뒤 Execute를 실행합니다."
+      ]
+    },
+    {
+      "title": "다양한 파라미터 시드 테스트",
+      "steps": [
+        "Parm Slice TOP 노드를 사용해 시드 번호 배열을 생성합니다.",
+        "Houdini Output 노드에 시드 값을 전달하여 서로 다른 형태의 지오메트리를 만듭니다.",
+        "각 결과물을 개별 파일로 자동 저장합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "작업 아이템이 생성되지 않아요 → File Pattern 경로가 올바르지 않거나 와일드카드(*) 문법이 틀렸는지 확인합니다.",
+    "프로그램이 멈춘 것처럼 보여요 → Max Processes 설정이 너무 높아 시스템 메모리를 초과했는지 확인하고 값을 낮춥니다."
+  ],
+  "related": [
+    "TOP Network",
+    "File List",
+    "Rop Geometry",
+    "Python Script"
+  ],
+  "videos": [
+    {
+      "id": "8SD1cePr16o",
+      "title": "How TOPs Actually Work in Houdini (PDG) | Procedural Dependency Graph | Image Manipulation Tutorial",
+      "author": "Charles Zhang"
+    },
+    {
+      "id": "1OoqGxN6i5A",
+      "title": "Houdini Foundations: PDG | Introduction",
+      "author": "Houdini"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=3D%20%EC%9E%90%EB%8F%99%ED%99%94%20%EA%B3%B5%EC%A0%95%20Houdini%20PDG%20%28Procedural%20Dependency%20Graph%29",
+  "grounded": false,
+  "images": [],
+  "menu_path": [],
+  "at": "2026-12-31T00:30:10.984107+00:00"
+}
