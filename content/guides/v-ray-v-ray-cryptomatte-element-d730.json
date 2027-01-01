@@ -1,0 +1,93 @@
+{
+  "id": "v-ray-v-ray-cryptomatte-element-d730",
+  "tool": "V-Ray",
+  "domain": "3D DCC",
+  "group": "렌더링 요소 및 유틸리티",
+  "name": "V-Ray Cryptomatte Element",
+  "title": "V-Ray Cryptomatte Element — 오브젝트나 재질별로 Mask를 자동 생성하여 합성 작업 효율",
+  "summary": "V-Ray Cryptomatte Element는 렌더링 이미지에서 오브젝트나 재질을 자동으로 분리하여 합성용 Mask를 생성하는 렌더 엘리먼트입니다. 패스 수정을 수동으로 할 필요 없이 정확한 엣지 Mask를 얻을 수 있습니다.",
+  "when": [
+    "Photoshop이나 Nuke 같은 합성 프로그램에서 특정 오브젝트만 골라 색보정을 할 때",
+    "머리카락, 투명 유리, 모션 블러가 들어간 엣지를 깔끔하게 분리해야 할 때",
+    "ID 매트의 컬러 앨리어싱(계단 현상) 없이 완벽한 앤티앨리어싱 Mask가 필요할 때"
+  ],
+  "steps": [
+    "Rendering 메뉴에서 Render Setup (F10) 창을 엽니다.",
+    "Render Elements 탭으로 이동합니다.",
+    "Add 버튼을 눌러 목록에서 VRayCryptomatte를 선택하고 추가합니다.",
+    "Render Elements 파라미터 패널에서 ID Type 등을 설정합니다.",
+    "V-Ray Frame Buffer에서 채널을 확인하고 렌더링을 실행합니다."
+  ],
+  "params": [
+    {
+      "name": "ID Type",
+      "desc": "오브젝트 이름, 재질 이름, 노드 인덱스 중 어떤 기준으로 Mask를 분리할지 선택합니다."
+    },
+    {
+      "name": "Enabled",
+      "desc": "해당 렌더 엘리먼트의 활성화 여부를 결정합니다."
+    },
+    {
+      "name": "Filename",
+      "desc": "멀티채널 EXR 파일로 저장할 때 경로와 파일 이름을 지정합니다."
+    },
+    {
+      "name": "Levels",
+      "desc": "겹쳐 있는 오브젝트를 몇 단계까지 투명하게 분리할지 지정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "유리잔과 액체 색상 수정",
+      "steps": [
+        "Render Elements 탭에서 VRayCryptomatte를 추가합니다.",
+        "ID Type을 Material로 설정합니다.",
+        "합성 프로그램에서 Cryptomatte 피커로 유리와 액체를 각각 선택합니다.",
+        "컬러 코렉션 노드를 연결해 색상을 다르게 바꿉니다."
+      ]
+    },
+    {
+      "title": "복잡한 제품 샷에서 특정 부품 분리",
+      "steps": [
+        "Render Elements 창에서 VRayCryptomatte를 활성화합니다.",
+        "ID Type을 Node Name으로 지정합니다.",
+        "EXR 파일로 렌더링을 완료합니다.",
+        "Nuke나 After Effects에서 Mask를 추출해 합성합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mask가 흰색이나 검은색으로만 나옵니다 → 합성 프로그램에서 Cryptomatte 전용 플러그인이나 피커 툴을 사용하여 채널을 지정해야 합니다.",
+    "오브젝트 이름이 겹쳐서 같이 선택됩니다 → 씬 내 오브젝트 이름을 고유한 이름으로 정리하거나 Material ID 타입으로 변경합니다."
+  ],
+  "related": [
+    "V-Ray Material ID",
+    "V-Ray MultiMatte",
+    "V-Ray Frame Buffer",
+    "Render Setup"
+  ],
+  "videos": [
+    {
+      "id": "H4YZOXXO5RQ",
+      "title": "3DS Max - V Ray - VrayCryptomatte - Render Element",
+      "author": "Miled Rizk"
+    },
+    {
+      "id": "3IqGGIYmZMI",
+      "title": "How to Use Cryptomatte in V-Ray for Maya and After Effects",
+      "author": "Vladi Dan"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=V-Ray%20V-Ray%20Cryptomatte%20Element",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Rendering",
+    "Render Setup",
+    "Render Elements",
+    "Add",
+    "VRayCryptomatte",
+    "ID Type"
+  ],
+  "at": "2027-01-01T00:13:47.101430+00:00"
+}
