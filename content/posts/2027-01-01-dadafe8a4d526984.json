@@ -1,5 +1,5 @@
 {
-  "title_ko": "Gaussian Splatting 플로터 제거하는 Patronus 논문",
+  "title_ko": "Patronus: 3D Gaussian Splatting의 그림자 기반 형상 지도 학습",
   "title": "Patronus: Lighting as Geometric Supervision for 3D Gaussian Splatting",
   "url": "https://arxiv.org/abs/2612.47729v1",
   "domain": "AI 3D",
@@ -7,54 +7,94 @@
   "topic": "연구·논문",
   "tags": [
     "3D Gaussian Splatting",
-    "Patronus",
-    "Shadow Consistency",
-    "Gaussian Splatting",
-    "논문"
+    "Shadows",
+    "Geometry",
+    "Floater Removal",
+    "Computer Vision"
   ],
-  "summary": "빛의 그림자 일관성을 기하학적 제약으로 활용해 3D Gaussian Splatting의 플로터 노이즈를 줄이고 깊이 오차를 낮추는 Patronus 기법을 제안합니다.",
-  "insight": "3D Gaussian Splatting 학습 시 빛과 그림자의 물리적 관계를 제약 조건으로 추가해 불필요한 노이즈를 제거하는 연구입니다. 그림자가 없는 영역에서는 표면과 광원 사이에 아무런 객체가 없어야 한다는 원리를 손실 함수로 구현했습니다. 기존 3D Gaussian Splatting 최적화 파이프라인의 구조를 바꾸지 않고 그대로 결합할 수 있어 기존 전용 노이즈 제거 방식과 함께 사용할 경우 추가적인 플로터 질량을 평균 35% 더 줄일 수 있습니다.",
+  "summary": "3D Gaussian Splatting(3DGS)의 오랜 문제인 플로터(띄워진 Gauss 객체)를 그림자 일관성 손실(shadow-consistency loss)을 통해 제거하는 방법론을 제안합니다.",
+  "insight": "이 연구는 물리적 현상인 그림자 정보를 3D 재구성 최적화에 직접 통합함으로써, 순수 RGB 학습의 모호성을 줄이고 기하학적 정확도를 높일 수 있음을 보여줍니다. 향후 다양한 3D 생성 및 최적화 Pipeline 인공물(Artifact)을 자동으로 걸러내는 후처리 또는 정규화 기법으로 응용될 가능성이 있습니다.",
   "try_it": [
-    "arXiv:2612.47729 원문 논문을 읽고 Patronus 손실 함수의 수식 구조를 확인합니다.",
-    "저자가 공개한 공식 코드 저장소를 방문해 3D Gaussian Splatting 최적화 파이프라인에 조명 제약 손실 함수를 적용하는 방식을 살펴봅니다.",
-    "실내 벤치마크 데이터셋을 활용해 기존 3D Gaussian Splatting 학습 과정과 섀도우맵 예측 네트워크를 연동해 테스트합니다."
+    "GitHub 저장소(https://github.com/liuyifan22/shadow)를 방문하여 3DGS 최적화 파이프라인에 Patronus 손실 함수를 플러그인 형태로 적용해 보세요."
   ],
   "sections": [
     {
-      "heading": "Patronus의 그림자 일관성 손실 함수",
-      "body": "이 논문은 그림자가 없는 곳에서는 표면과 광원 사이에 아무것도 없어야 한다는 사실을 바탕으로 Patronus 손실 함수를 제안합니다. 빛을 받는 픽셀의 광원을 가리는 Gaussian을 억제하여 불필요한 노이즈를 줄입니다. 이를 통해 3D Gaussian Splatting 모델의 기하학적 정확도를 높입니다."
+      "heading": "무엇을 풀려는가",
+      "body": "3D Gaussian Splatting(3DGS)은 입력 이미지의 RGB 손실만으로 최적화되기 때문에, 실제 지오메트리와 무관하게 빈 공간에 떠 있는 불필요한 Gauss 객체인 플로터(floater)가 쉽게 생성되는 문제가 있습니다."
     },
     {
-      "heading": "경량 네트워크를 통한 섀도우맵 예측",
-      "body": "필요한 섀도우맵과 광원 위치는 시뮬레이션된 가옥 데이터로만 학습된 경량 네트워크를 통해 입력 이미지에서 직접 예측됩니다. 이 손실 함수는 기존 3D Gaussian Splatting 최적화 파이프라인에 수정 없이 바로 적용할 수 있습니다. 별도의 복잡한 전처리 과정 없이 이미지 입력만으로 빛의 위치와 그림자 정보를 파악합니다."
+      "heading": "핵심 아이디어",
+      "body": "물리 법칙상 빈 공간이나 빛이 도달하는 표면 앞에 물체가 있다면 그림자가 생겨야 합니다. '빛을 가로막는 유령 같은 Gauss는 그림자를 만들지 않는다'는 점에 착안하여, 그림자 일관성을 강제하는 손실 함수인 Patronus를 도입합니다."
     },
     {
-      "heading": "실내 벤치마크 테스트 결과",
-      "body": "3개의 시뮬레이션 및 3개의 실제 실내 벤치마크에서 20장의 학습 뷰로 테스트한 결과, PSNR 손실 없이 3D Gaussian Splatting의 플로터 질량을 평균 50% 제거하고 깊이 오차를 21% 낮추는 결과를 보였습니다. 복잡한 실내 환경에서도 화질 저하 없이 깨끗한 깊이 추정이 가능함을 입증했습니다."
+      "heading": "방법",
+      "body": "사전 학습된 DINOv3 인코더 기반의 경량 섀도우 예측기(shadow predictor)를 사용해 입력 이미지로부터 섀도우 맵과 광원 위치를 추론합니다. ProcTHOR Simulator의 합성 데이터로만 학습된 이 예측기는 실제 캡처 데이터에도 잘 일반화되며, 계산된 섀도우 맵을 바탕으로 빛이 도달하는 픽셀 앞에 위치한 불필요한 Gauss의 투명도를 낮춥니다."
     },
     {
-      "heading": "기존 플로터 제거 방식과의 결합",
-      "body": "기존의 전용 플로터 제거 방법을 포함한 기존 기법에 Patronus를 추가로 적용했을 때, 추가적인 플로터 질량을 평균 35% 더 제거할 수 있음을 확인했습니다. 물리적 기반의 조명 단서를 활용하는 방식이 기존 기법들과 상호 보완적으로 작동함을 보여줍니다."
+      "heading": "결과",
+      "body": "세 개의 시뮬레이션 및 세 개의 실제 실내 벤치마크(20개의 학습 뷰)에서 3DGS의 플로터 질량을 평균 50% 제거했으며, PSNR 손실 없이 깊이 오차(depth error)를 21% 낮추었습니다. 기존 정규화 및 플로터 제거 방법들과 결합했을 때도 추가적으로 평균 35%의 플로터를 제거했습니다."
+    },
+    {
+      "heading": "아직 못 하는 것",
+      "body": "본 논문의 방법은 실내 벤치마크와 제한된 학습 뷰를 중심으로 검증되었으며, 광원 위치와 섀도우 맵 예측에 의존하므로 매우 복잡한 야외 환경이나 제어되지 않는 조명 조건에서의 한계는 추가 검증이 필요합니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "논문에 명시된 공식 구현 코드는 GitHub(https://github.com/liuyifan22/shadow)를 통해 공개되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "Patronus는 3D Gaussian Splatting에서 어떤 문제를 해결하나요?",
-      "a": "신뢰할 수 없는 기하학적 구조와 플로터 노이즈 문제를 해결하기 위해 그림자 일관성(shadow-consistency) 손실을 적용합니다."
+      "q": "Patronus 손실 함수는 어떤 속성을 사용하여 작동합니까?",
+      "a": "3DGS가 이미 가지고 있는 Gauss의 투명도(opacity) 속성만을 그대로 활용합니다."
     },
     {
-      "q": "섀도우맵과 광원 위치는 어떻게 얻나요?",
-      "a": "시뮬레이션된 가옥 데이터로만 학습된 경량 네트워크를 사용해 입력 이미지로부터 예측합니다."
+      "q": "섀도우 예측기를 학습할 때 실제 이미지가 사용되었습니까?",
+      "a": "아니오, 실제 이미지는 전혀 사용되지 않았으며 ProcTHOR Simulator에서 렌더링된 합성 데이터만으로 학습되었습니다."
     }
   ],
   "media": {
     "image": "https://arxiv.org/html/2612.47729v1/method.png",
-    "video": ""
+    "video": "",
+    "figures": [
+      {
+        "src": "https://arxiv.org/html/2612.47729v1/method.png",
+        "caption": "Figure 2 : Overview. (a) From each input view, a DINOv3 encoder with a pixel decoder predicts a shadow map s s (and a per-pixel confidence c c , which only an ablation uses); a light decoder predicts the lights, a varying number of them with\ndifferent strengths, which are triangulated across views. ",
+        "caption_ko": "그림 2: Patronus 방법론의 전체 개요. (a) DINOv3 기반 인코더가 섀도우 맵과 광원을 예측하고, (b) 3DGS 최적화 과정에서 그림자 일관성 손실을 적용해 플로터를 억제합니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.47729v1/dataset.png",
+        "caption": "Figure 3 : Training data. The predictor is trained on 411K ray-traced renders of 10K ProcTHOR houses, each with\none shadow map per light. No real images are used for training; real scenes only for evaluation.",
+        "caption_ko": "그림 3: 섀도우 예측기 학습에 사용된 ProcTHOR 시뮬레이터의 합성 렌더링 데이터 예시."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.47729v1/vis_main.png",
+        "caption": "Figure 4 : Qualitative results on held-out views (20 training views).\nThe shadow term removes floaters both from 3DGS and from Floaters No More.\nRed: floaters (Gaussians more than 10 cm from the reference surface); Blue: pixels with RGB error ∥ I ^ − I ∥ 2 > 0.25 \\lVert\\hat{I}-I\\rVert_{2}>0.25 , one",
+        "caption_ko": "그림 4: 20개의 학습 뷰를 사용한 벤치마크 결과. 빨간색은 플로터를, 파란색은 RGB 오차가 큰 픽셀을 나타냅니다."
+      },
+      {
+        "src": "https://arxiv.org/html/2612.47729v1/vis_appendix.png",
+        "caption": "Figure 5 : Shadows act as a brake on carving. Held-out views at 20 training views. Red : floaters; Blue : surfaces the render sees through (more than 10 cm behind the reference, or empty).\nWith all-lit shadow maps the term removes as many or more floaters in most scenes but, on real scenes, also car",
+        "caption_ko": "그림 5: 그림자 제약이 깎아내리기(carving) 과정에서 브레이크 역할을 하는 양상 비교."
+      }
+    ]
   },
   "collected_at": "2027-01-01T16:15:41.892254+00:00",
   "notion_id": "",
   "id": "2027-01-01-dadafe8a4d526984",
   "img_tried": true,
   "enriched": "2027-01-01",
-  "img_ok": "2027-01-01T16:25:25+00:00"
+  "img_ok": "2027-01-01T16:25:25+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML",
+      "https://github.com/liuyifan22/shadow"
+    ],
+    "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2027-01-01T16:45:58+00:00"
 }
