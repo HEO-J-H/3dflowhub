@@ -1,50 +1,57 @@
 {
-  "title_ko": "FIRST Framework — 단일 RGB 비디오로 시뮬레이션 가능한 디지털 트윈",
+  "title_ko": "단일 RGB 비디오로 충실하고 시뮬레이션 가능한 디지털 트윈 생성",
   "title": "FIRST: Faithful, Interactive, Realistic, Simulation-ready Twins",
   "url": "https://arxiv.org/abs/2612.51199v1",
   "domain": "AI 3D",
   "category": "가우시안 스플래팅",
   "topic": "연구·논문",
   "tags": [
+    "Digital Twin",
     "Gaussian Splatting",
-    "디지털 트윈",
-    "Instance 메시",
-    "물리 시뮬레이션",
-    "ScanNet++"
+    "Real-to-Sim",
+    "3D Reconstruction",
+    "Physics Simulation"
   ],
-  "summary": "단일 RGB 비디오 입력만으로 물리 시뮬레이션과 객체 재배치가 가능한 실사 수준의 실내 디지털 트윈을 복원하는 FIRST Framework가 발표되었습니다.",
-  "insight": "ScanNet++ 및 Seasoned Place 벤치마크 테스트에서 기존 최신 베이스라인 대비 Instance 매칭 재현율과 렌더링 품질이 향상되었습니다. 물리 시뮬레이션 이후에도 복원된 기하학적 형태의 Precision가 유지되므로 실내 공간 인터랙션 및 Robotics 시뮬레이션 구현 단계에 바로 적용할 수 있습니다.",
+  "summary": "FIRST는 단일 RGB 비디오에서 관측된 표면을 보존하면서 보이지 않는 영역을 채워 충실하고 시뮬레이션에 바로 쓸 수 있는 실내 디지털 트윈을 재구성합니다.",
+  "insight": "이 기술은 실내 공간을 휴대폰 비디오 등으로 스캔한 뒤, 로봇 시뮬레이터나 Interactive 콘텐츠에서 바로 물리 상호작용이 가능한 3D 에셋으로 변환할 수 있는 가능성을 보여줍니다. 향후 아키텍처 시각화나 XR 콘텐츠 제작에서 수동으로 배경과 오브젝트를 정리하던 공정을 크게 줄일 수 있을 것으로 기대됩니다 (가능성).",
   "try_it": [
-    "ScanNet++ 데이터셋을 활용하는 기존 3D 비전 파이프라인에서 입력 비디오를 구성합니다.",
-    "인스턴스 레벨 메시와 가우시안 스플래팅을 결합하여 구조 그래프(Structure Graph)를 생성합니다.",
-    "물리 제약 조건 및 접촉 조건을 적용하여 객체 배치 시뮬레이션을 실행하고 결과 품질을 비교합니다."
+    "프로젝트 페이지(https://first-real2sim.github.io)에 방문하여 결과물과 데모 영상을 확인해 보세요.",
+    "ScanNet++ 및 Seasoned Place 데이터셋 환경에서의 재구성과 시뮬레이션 결과 비교를 살펴보세요."
   ],
   "sections": [
     {
-      "heading": "단일 RGB 비디오 기반 디지털 트윈 복원",
-      "body": "FIRST는 단일 RGB 비디오 입력으로부터 실내 공간의 디지털 트윈을 복원합니다. 관측된 표면을 유지하면서 가려진 영역을 주변 환경과 일관되게 채우는 방식을 사용합니다. 기하학적 형태와 시각적 품질을 동시에 확보하여 시뮬레이션에 적합한 환경을 구축합니다."
+      "heading": "무엇을 풀려는가",
+      "body": "기존 비디오 기반 3D 재구성은 촬영된 경로에서는 실제와 같아 보이지만, 물체를 들추거나 물리 시뮬레이션을 적용하면 숨겨진 뒷면이 비어 있거나 물리적으로 불안정해지는 문제가 있습니다. Interactive 디지털 트윈은 관측된 세계에 충실하면서도 물체 재배치와 물리 법칙을 견뎌야 합니다."
     },
     {
-      "heading": "구조 Graph와 물리 제약 조건 적용",
-      "body": "시스템은 Instance 레벨의 메시와 Gaussian Splatting을 구축하고 객체 간의 물리적 관계를 인코딩하는 구조 Graph를 생성합니다. 생성형 사전 학습(Generative Priors)을 통해 가려진 지오메트리를 보완하고 관측, 접촉, 지지 제약 조건 아래에서 물리적으로 안정된 객체를 정제합니다."
+      "heading": "핵심 아이디어",
+      "body": "보 관측된 표면은 그대로 유지하고, 보이지 않는 영역은 주변 환경과 일관되게 채우는 것입니다. Instance 수준의 메시와 Gaussian Splatting을 재구성하고, 물체 간의 물리적 관계를 인코딩하는 구조 Graph(Structure Graph)를 구축합니다."
     },
     {
-      "heading": "메시 앵커 Gaussian 피팅과 외형 확장",
-      "body": "메시 앵커드 Gaussian(Mesh-anchored Gaussians)을 실제 이미지와 지오메트리 기반 합성 뷰에 공동으로 피팅합니다. 이를 통해 관측된 외형을 보이지 않는 표면까지 일관되게 확장하여 렌더링 품질을 높입니다."
+      "heading": "방법 (단계)",
+      "body": "1) 카메라 포즈와 표면 메시, 3DGS를 추정하고 SAM 3와 VLM을 통해 시맨틱 메시와 배경 플레인, 구조 Graph를 만듭니다. 2) 가려짐이 없는 뷰에서 물체 메시를 완성하고 구조 Graph의 접촉·지지 제약 조건에 맞춰 기하학적 정제를 거칩니다. 3) 실제 이미지와 합성된 뷰에 메시 앵커 기반의 Gaussian을 공동으로 피팅하여 보이지 않는 표면까지 일관된 외형을 확장합니다."
     },
     {
-      "heading": "ScanNet++ 및 Seasoned Place 벤치마크 성능",
-      "body": "ScanNet++와 Seasoned Place 데이터셋을 활용한 실험에서 Instance 매칭 재현율과 렌더링 품질 면에서 기존 최신 베이스라인을 상회하는 성능을 보였습니다. 물리 시뮬레이션 수행 후에도 재구성 충실도가 유지되는 특징이 있습니다."
+      "heading": "결과 (논문 수치)",
+      "body": "ScanNet++ 및 Seasoned Place 데이터셋에서 FIRST는 Instance 매칭 재현율(instance matching recall)과 렌더링 품질 측면에서 최신 베이스라인들을 뛰어넘었으며, 물리 시뮬레이션 이후에도 재구성 충실도를 유지했습니다."
+    },
+    {
+      "heading": "Limitations·아직 못 하는 것",
+      "body": "논문 본문에서 상세한 한계점 수치는 언급되지 않았으나, 복잡한 비정형 구조나 극도로 가려진 영역에서는 생성적 사전 학습(Generative priors)의 한계나 다중 뷰 파편화로 인해 완벽한 복원이 어려울 수 있습니다."
+    },
+    {
+      "heading": "코드·데이터 공개 여부",
+      "body": "프로젝트 페이지(https://first-real2sim.github.io)가 제공되며, 깃허브 이슈 Report 링크 등이 안내되어 있습니다."
     }
   ],
   "faq": [
     {
-      "q": "FIRST는 어떤 데이터를 입력으로 사용하나요?",
-      "a": "단일 RGB 비디오를 입력으로 사용하여 실내 공간의 디지털 트윈을 복원합니다."
+      "q": "FIRST는 어떤 입력 데이터로부터 디지털 트윈을 만드나요?",
+      "a": "단일 RGB 비디오 입력으로부터 실내 디지털 트윈을 재구성합니다."
     },
     {
-      "q": "기존 Gaussian Splatting 방식과의 차이점은 무엇인가요?",
-      "a": "가려진 영역을 붕괴시키지 않고 생성형 사전 학습과 구조 Graph를 통해 보완하며 물리 시뮬레이션과 객체 재배치가 가능하도록 시뮬레이션 레디 상태의 메사와 Gaussian을 함께 빌드합니다."
+      "q": "오브젝트의 보이지 않는 뒷면은 어떻게 처리되나요?",
+      "a": "생성적 사전 학습(Generative priors)을 통해 보이지 않는 영역을 채우고, 관측, 접촉, 지지 제약 조건 하에서 정제하여 물리적으로 안정한 물체로 완성합니다."
     }
   ],
   "media": {
@@ -55,5 +62,16 @@
   "notion_id": "",
   "id": "2027-01-01-47f26fa2739fbfe5",
   "img_tried": true,
-  "img_ok": "2027-01-01T15:37:04+00:00"
+  "img_ok": "2027-01-01T15:37:04+00:00",
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2027-01-01T18:46:09+00:00"
 }
