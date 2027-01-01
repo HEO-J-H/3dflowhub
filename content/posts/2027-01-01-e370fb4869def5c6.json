@@ -1,0 +1,76 @@
+{
+  "title_ko": "Next3DGen: 3D 생성 모델을 위한 통합 RL 후학습 Framework",
+  "title": "The Next Step in 3D Generation Post-Training",
+  "url": "https://arxiv.org/abs/2612.50153v1",
+  "domain": "AI 3D",
+  "category": "3D 생성 AI",
+  "topic": "연구·논문",
+  "tags": [
+    "Next3DGen",
+    "3D Generation",
+    "Post-Training",
+    "Reinforcement Learning",
+    "Text-to-3D",
+    "Image-to-3D"
+  ],
+  "summary": "Next3DGen은 텍스트 및 이미지 조건 3D 생성 모델의 시각적 품질과 정렬을 개선하기 위해 보상 기반 강화학습(RL) 후학습을 적용하는 통합 프레임워크입니다.",
+  "insight": "이 연구는 향후 3D 생성 AI 모델들이 사용자 선호도와 정밀한 세부 묘사를 반영하도록 후학습되는 표준 파이프라인을 제시합니다. 3D 아티스트들은 향후 텍스트나 단일 이미지에서 생성된 에셋의 보이지 않는 뒷면 결함이나 왜곡이 크게 줄어든 결과물을 기대할 수 있습니다. 다만, 실제 제작 파이프라인에 도입하기 위해서는 오픈소스 코드와 학습 자원의 가용성을 지속적으로 확인해야 합니다.",
+  "try_it": [
+    "프로젝트 페이지 방문"
+  ],
+  "sections": [
+    {
+      "heading": "무엇을 풀려는가",
+      "body": "기존의 사전 학습된 3D 생성 모델은 사용자 취향이나 다운스트림 작업에 최적화되지 않았으며, 기존 후학습 방법들은 주로 텍스트 기반 3D에만 한정되거나 특정 모델 아키텍처에만 적용되는 한계가 있었습니다. 또한 Viewport 설정과 보상 집계의 부족으로 인해 '보상 해킹(reward hacking)'이나 야누스 Artifact가 발생하는 문제가 있었습니다."
+    },
+    {
+      "heading": "핵심 아이디어",
+      "body": "Next3DGen은 텍스트 조건과 이미지 조건 생성 모두를 단일 및 다중 단계 아키텍처 전반에서 지원하는 통합 강화학습 후학습 프레임워크입니다. 텍스트 조건에는 미적 감각, Prompt 정렬, 3D 타당성을 결합한 보상을 사용하고, 이미지 조건에는 기준 뷰와 대척점(antipodal) 뷰에 상보적인 보상을 적용합니다."
+    },
+    {
+      "heading": "방법",
+      "body": "텍스트-to-3D 생성에서는 icosahedron 분포 Viewport를 사용해 넓은 고도 커버리지를 확보하고 최대값 집계를 적용하며, 포인트 클라우드 기반의 타당성 보상을 더합니다. 이미지-to-3D 생성에서는 입력 이미지 정렬과 보이지 않는 영역의 품질 향상을 분리합니다. 다중 단계 생성기의 경우, 지오메트리 후보가 여러 텍스처 변라이언트로 분기하는 트리 구조 롤아웃을 제안합니다."
+    },
+    {
+      "heading": "결과",
+      "body": "논문의 실험 결과에 따르면, Next3DGen은 기존 사전 학습된 모델 및 기존 후학습 Framework에 비해 전반적인 시각적 품질, 조건 정렬, 그리고 3D 타당성을 일관되게 향상시키면서도 높은 학습 효율성을 유지합니다."
+    },
+    {
+      "heading": "Limitations 및 아직 못 하는 것",
+      "body": "논문에서는 3D 생성 후학습의 효율성을 높였으나, 복잡한 다중 단계 Pipeline 여전히 최적화해야 할 Viewport 및 보상 설계 요소들이 존재하며, 모든 예외적인 Topology 오류를 완벽히 해결하지는 못할 수 있습니다."
+    },
+    {
+      "heading": "코드 및 데이터 공개 여부",
+      "body": "프로젝트 페이지(https://caoduycp03.github.io/projects/Next3DGen)가 제공되며, 텍스트 및 이미지 조건의 3D 생성 후학습을 위한 연구 소스 및 관련 정보가 공개되어 있습니다."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Next3DGen은 어떤 생성 방식을 지원합니까?",
+      "a": "텍스트 조건(text-conditioned)과 이미지 조건(image-conditioned) 생성을 모두 지원하며, 단일 단계 및 다중 단계 아키텍처 전반에 걸쳐 적용됩니다."
+    },
+    {
+      "q": "이미지-to-3D 생성에서 보상은 어떻게 적용됩니까?",
+      "a": "기준 뷰(reference-aligned view)에는 정렬 보상을, 그 대척점(antipodal view)에는 품질 보상을 적용하여 입력 정렬과 미확인 영역의 개선을 분리합니다."
+    }
+  ],
+  "media": {
+    "image": "https://arxiv.org/html/2612.50153v1/overview.png",
+    "video": ""
+  },
+  "collected_at": "2027-01-01T15:37:04.464035+00:00",
+  "notion_id": "",
+  "id": "2027-01-01-e370fb4869def5c6",
+  "img_tried": true,
+  "refs": [],
+  "videos": [],
+  "paper": {
+    "code": [
+      "https://github.com/arXiv/html_feedback",
+      "https://github.com/brucemiller/LaTeXML"
+    ],
+    "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "paper_v": 2,
+  "enriched_at": "2027-01-01T15:37:11+00:00"
+}
