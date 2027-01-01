@@ -5,75 +5,67 @@
   "group": "조명 및 환경",
   "name": "Global Illumination (Brute Force + Light Cache)",
   "title": "Global Illumination (Brute Force + Light Cache) — 사실적인 간접 조명",
-  "summary": "V-Ray의 Global Illumination은 Brute Force와 Light Cache 두 엔진을 결합해 정확한 간접광과 빠른 계산을 동시에 제공합니다. 렌더링 결과물이 밋밋해 보일 때 간접광 상호작용과 컬러 블리딩, 어두운 영역의 디테일을 교정하는 핵심 요소입니다.",
+  "summary": "V-Ray의 Global Illumination에서 Brute Force와 Light Cache 엔진을 조합해 사실적인 간접 조명과 빠른 렌더링 속도를 동시에 확보합니다. 렌더링 결과물이 어둡거나 밋밋할 때 빛의 반사와 컬러 블리딩을 정확하게 표현합니다.",
   "when": [
-    "복잡한 실내·실외 씬에서 부드러운 간접광이 필요할 때",
-    "노이즈를 최소화하면서 렌더 시간을 합리적으로 유지하고 싶을 때",
-    "Bake 없이 실시간 프리뷰와 최종 렌더 모두 같은 GI 설정을 쓰고 싶을 때"
+    "실내 건축 렌더링에서 창문으로 들어오는 빛이 방 안 구석까지 자연스럽게 퍼지게 할 때",
+    "제품 컷에서 반사광과 미세한 음영을 정확하게 표현해 입체감을 살릴 때",
+    "애니메이션 렌더링에서 깜빡임(Flickering) 없이 부드러운 간접광을 유지할 때"
   ],
   "steps": [
-    "Render Setup (F10) → V-Ray 탭 → Settings → Global Illumination 클릭",
-    "Primary Engine을 \"Brute Force\", Secondary Engine을 \"Light Cache\" 로 선택",
-    "Brute Force → Subdivisions → Min 200, Max 2000 (필요에 따라 조정)",
-    "Light Cache → Subdivisions → 4000, Use Adaptive Sampling 체크",
-    "Render (F9) 로 테스트 후 필요 시 Subdivisions 값 조정"
+    "Render Setup (F10) 창을 엽니다.",
+    "GI 탭으로 이동한 뒤 Global Illumination 을 켭니다.",
+    "Primary Engine을 Brute Force로 선택합니다.",
+    "Secondary Engine을 Light Cache로 선택합니다.",
+    "렌더링을 실행하여 간접 조명과 그림자 디테일을 확인합니다."
   ],
   "params": [
     {
       "name": "Primary Engine",
-      "desc": "Brute Force – 정확한 GI 계산, 노이즈 감소"
+      "desc": "직접광과 맞닿는 1차 반사 계산을 담당하며 디테일한 간접광을 표현합니다."
     },
     {
       "name": "Secondary Engine",
-      "desc": "Light Cache – 빠른 캐시 기반 보조 GI"
+      "desc": "빛이 여러 번 반사되는 2차 영역을 빠르게 캐싱하여 전체 조명 균형을 잡습니다."
     },
     {
-      "name": "Brute Force Subdivisions",
-      "desc": "샘플 수, 높을수록 노이즈 감소"
+      "name": "Subdivs",
+      "desc": "샘플링 품질을 결정하며 값이 높을수록 노이즈가 줄어듭니다."
     },
     {
-      "name": "Light Cache Subdivisions",
-      "desc": "캐시 샘플 수, 품질에 직접 영향"
+      "name": "Sample size",
+      "desc": "Light Cache 샘플 간격을 조절해 빛의 퍼짐과 Resolution를 맞춥니다."
     },
     {
-      "name": "Use Adaptive Sampling",
-      "desc": "Light Cache에서 샘플을 자동 조절, 효율 향상"
-    },
-    {
-      "name": "Max Bounces",
-      "desc": "광선 반사 횟수, GI 깊이 제어 (보통 2~3)"
+      "name": "Scale",
+      "desc": "샘플 크기의 단위를 화면 기준(Screen) 또는 3D 공간 기준(World)으로 설정합니다."
     }
   ],
   "examples": [
     {
-      "title": "실내 조명 – 부드러운 간접광",
+      "title": "실내 거실 Interior 조명 세팅",
       "steps": [
-        "HDRI와 인테리어 라이트 배치",
-        "Brute Force Subdivisions Min 300 Max 2500 설정",
-        "Light Cache Subdivisions 5000, Adaptive Sampling 활성화",
-        "Render (F9) 로 결과 확인"
+        "Render Setup (F10)에서 GI 탭을 엽니다.",
+        "Primary Engine을 Brute Force, Secondary Engine을 Light Cache로 설정합니다.",
+        "Light Cache Subdivs를 1000 이상으로 올려 모서리 노이즈를 줄입니다."
       ]
     },
     {
-      "title": "외부 건축 프리뷰 – 빠른 렌더",
+      "title": "제품 Studio 컷 간접광 보정",
       "steps": [
-        "Outdoor 씬에 태양광과 환경광 설정",
-        "Brute Force Subdivisions Min 100 Max 800 설정",
-        "Light Cache Subdivisions 2500, Adaptive Sampling 켜기",
-        "Render (F9) 로 빠르게 확인"
+        "Primary Engine Subdivs를 조절하여 제품 바닥면의 미세한 음영을 선명하게 만듭니다.",
+        "Render Setup에서 V-Ray Frame Buffer를 켜고 실시간으로 노이즈를 확인합니다."
       ]
     }
   ],
   "mistakes": [
-    "Subdivisions 값을 너무 낮게 설정 → 노이즈 발생 → 값을 높이거나 Adaptive Sampling 켜기",
-    "Light Cache를 끄고 Brute Force만 사용 → 렌더 시간이 급증 → Light Cache 활성화",
-    "Max Bounces를 0으로 설정 → 간접광이 전혀 나오지 않음 → 최소 2~3으로 설정"
+    "간접광이 너무 어둡고 밋밋해요 → GI 탭에서 Global Illumination이 꺼져 있는지 확인하고 켭니다.",
+    "렌더링 결과물에 지저분한 노이즈가 생겨요 → Primary Engine의 Subdivs 값을 높이거나 Light Cache 샘플 수를 늘립니다."
   ],
   "related": [
+    "Irradiance Map",
     "V-Ray Denoiser",
-    "V-Ray Render Elements",
-    "V-Ray Material",
-    "V-Ray Settings"
+    "Render Elements",
+    "V-Ray Light"
   ],
   "videos": [
     {
@@ -92,40 +84,8 @@
   "images": [],
   "menu_path": [
     "Render Setup",
-    "V-Ray",
-    "Settings",
+    "GI",
     "Global Illumination"
   ],
-  "at": "2026-11-17T02:27:41.273942+00:00",
-  "updates": [
-    {
-      "at": "2026-11-19T14:33:46+00:00",
-      "what": "최신 공식 문서 및 가이드를 바탕으로 Global Illumination이 밋밋한 렌더 결과물과 컬러 블리딩, 어두운 영역의 디테일에 미치는 영향에 대한 설명을 요약에 보강했습니다.",
-      "sources": [
-        {
-          "title": "V-Ray와 Corona로 이해하는 Global Illumination",
-          "url": "https://blog.chaos.com/what-is-global-illumination-rendering"
-        }
-      ],
-      "source_keys": [
-        "p:2026-11-17-4e8b115ccbaa03cb"
-      ]
-    }
-  ],
-  "vid_ok": "2026-12-21T16:14:26+00:00",
-  "doc_verdict": "no_doc",
-  "improved_at": "2026-12-22T13:17:32.459788+00:00",
-  "improve_note": "문서 못 읽음 — AI 안 씀",
-  "vid_fit": true,
-  "doc_pick_at": "2026-12-23T12:56:32+00:00",
-  "qa_at": "2026-12-30T02:46:01+00:00",
-  "qa": {
-    "score": 5,
-    "defects": [
-      "최근 V-Ray 버전의 GI 패널 구조와 파라미터(예: Brute Force Subdivisions 방식)가 구버전 기준이거나 실제 UI와 다릅니다.",
-      "시각 자료(이미지/영상)나 렌더 설정 전후 비교 화면이 없어 실습 흐름을 파악하기 어렵습니다."
-    ],
-    "fix_hint": "최신 V-Ray 버전의 공식 GI 설정 UI와 파라미터를 철저히 검증하고 시각 자료를 함께 배치하세요."
-  },
-  "qa_redo": true
+  "at": "2027-01-01T00:03:29.189817+00:00"
 }
