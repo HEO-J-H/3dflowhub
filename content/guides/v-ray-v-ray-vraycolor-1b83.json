@@ -1,0 +1,86 @@
+{
+  "id": "v-ray-v-ray-vraycolor-1b83",
+  "tool": "V-Ray",
+  "domain": "3D DCC",
+  "group": "재질 및 텍스처",
+  "name": "V-Ray VRayColor",
+  "title": "V-Ray VRayColor — 씬 내에서 정밀한 RGB 색상 값이나 감마 조정을 적용하기 위한 컬러 텍스처",
+  "summary": "V-Ray VRayColor는 렌더링 과정에서 정확한 RGB 색상 값을 지정하고 일관된 단색을 유지할 때 사용하는 텍스처 컬러 맵입니다. 맵 슬롯에 직접 색상을 입력하여 조명이나 Viewport 환경에 영향받지 않는 순수한 색상을 표현합니다.",
+  "when": [
+    "재질의 Diffuse나 Reflect 컬러 슬롯에 텍스처 이미지 대신 정확한 단색을 지정할 때",
+    "여러 머티리얼에서 동일한 브랜드 컬러나 특정 RGB 값을 정확하게 공유할 때",
+    "색상 보정이나 감마 설정의 영향을 받지 않는 순수한 컬러 값을 유지할 때"
+  ],
+  "steps": [
+    "3ds Max 상단 메뉴에서 Rendering → Material Editor를 클릭하여 슬롯을 연다.",
+    "Material Editor에서 표준 머티리얼(예: VRayMtl)의 Diffuse 색상 슬롯 옆의 빈 칸을 클릭한다.",
+    "Material/Map Browser 창이 열리면 V-Ray 카테고리에서 VRayColor를 찾아 더블클릭하여 생성한다.",
+    "VRayColor 파라미터 창에서 Color 견본 상자를 클릭해 원하는 색상을 고른다.",
+    "뷰포트나 렌더 프레임 Windows에서 지정된 색상이 올바르게 적용되었는지 확인한다."
+  ],
+  "params": [
+    {
+      "name": "Color",
+      "desc": "맵에서 출력할 기본 RGB 색상을 지정합니다."
+    },
+    {
+      "name": "Multiplier",
+      "desc": "선택한 색상의 밝기나 강도를 배수로 증폭합니다."
+    },
+    {
+      "name": "Gamma",
+      "desc": "컬러 출력에 적용할 감마 값을 조절합니다."
+    },
+    {
+      "name": "Alpha",
+      "desc": "출력 맵의 투명도 또는 알파 채널 값을 설정합니다."
+    }
+  ],
+  "examples": [
+    {
+      "title": "브랜드 로고 색상이 들어간 제품 재질 만들기",
+      "steps": [
+        "VRayMtl의 Diffuse 슬롯에 VRayColor 맵을 연결합니다.",
+        "VRayColor의 Color 견본을 열고 정확한 브랜드 헥스 코드나 RGB 값을 입력합니다.",
+        "반사 슬롯에 적절한 값을 주어 플라스틱이나 금속 질감을 더합니다."
+      ]
+    },
+    {
+      "title": "균일한 배경색을 가진 Studio 무대 연출",
+      "steps": [
+        "바닥과 벽면을 이루는 모델에 새 VRayMtl을 적용합니다.",
+        "Diffuse 슬롯에 VRayColor를 연결하고 순수한 회색을 지정합니다.",
+        "조명에 의해 색이 왜곡되지 않도록 Multiplier 값을 고정하고 렌더링합니다."
+      ]
+    }
+  ],
+  "mistakes": [
+    "VRayColor 대신 일반 3ds Max 기본 Color 맵을 사용하여 감마가 틀어짐 → VRayColor 맵으로 교체하여 선형 워크플로우 색상 유지",
+    "Multiplier 값이 너무 높아 렌더링이 하얗게 타버림 → Multiplier 값을 기본값인 1.0으로 낮추기"
+  ],
+  "related": [
+    "VRayBitmap",
+    "VRayMtl",
+    "VRayColorCorrection",
+    "VRayDirt"
+  ],
+  "videos": [
+    {
+      "id": "qHvBgLlMYOY",
+      "title": "VRayOverrideMtl - Color bleeding - Fixing Light leak",
+      "author": "Forensic_Animation"
+    }
+  ],
+  "doc": "https://www.google.com/search?q=V-Ray%20V-Ray%20VRayColor",
+  "grounded": false,
+  "images": [],
+  "menu_path": [
+    "Max",
+    "Rendering",
+    "Material Editor",
+    "VRayMtl",
+    "Diffuse",
+    "Material"
+  ],
+  "at": "2027-01-02T00:16:56.643495+00:00"
+}
